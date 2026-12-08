@@ -1,0 +1,205 @@
+{
+  "schemaVersion": 1,
+  "count": 5,
+  "scripts": [
+    {
+      "contentFile": "00-MVU.js",
+      "contentEol": "lf",
+      "contentSha256": "16e4dc809f2c904aae4ab2e5251a1942e2b33b842ffa9171fb54fc6fa25bf87b",
+      "keyOrder": [
+        "type",
+        "enabled",
+        "name",
+        "id",
+        "content",
+        "info",
+        "button",
+        "data",
+        "export_with"
+      ],
+      "entry": {
+        "type": "script",
+        "enabled": true,
+        "name": "MVU",
+        "id": "d0311ca6-5e9a-498e-a777-f74dc4dc6b12",
+        "info": "",
+        "button": {
+          "enabled": true,
+          "buttons": [
+            {
+              "name": "重新处理变量",
+              "visible": true
+            },
+            {
+              "name": "重新读取初始变量",
+              "visible": false
+            },
+            {
+              "name": "快照楼层",
+              "visible": false
+            },
+            {
+              "name": "重演楼层",
+              "visible": false
+            },
+            {
+              "name": "重试额外模型解析",
+              "visible": false
+            },
+            {
+              "name": "清除旧楼层变量",
+              "visible": false
+            }
+          ]
+        },
+        "data": {},
+        "export_with": {
+          "data": true,
+          "button": true
+        }
+      }
+    },
+    {
+      "contentFile": "01-XBW_Opening.js",
+      "contentEol": "lf",
+      "contentSha256": "f736eeb13adefc1b7c00fad4f671d1089bfd8e9ea87ae1a1c85e4436e7561f7b",
+      "keyOrder": [
+        "type",
+        "enabled",
+        "name",
+        "id",
+        "content",
+        "info",
+        "button",
+        "data",
+        "export_with"
+      ],
+      "entry": {
+        "type": "script",
+        "enabled": true,
+        "name": "XBW_Opening",
+        "id": "3d45b56d-1a67-4d8d-81ec-1276af876701",
+        "info": "",
+        "button": {
+          "enabled": true,
+          "buttons": []
+        },
+        "data": {},
+        "export_with": {
+          "data": true,
+          "button": true
+        }
+      }
+    },
+    {
+      "contentFile": "02-XBW_Console.js",
+      "contentEol": "lf",
+      "contentSha256": "b01db03db89ba24929c24148d0d7ab84795be0109be97c066bf858124a62a772",
+      "keyOrder": [
+        "type",
+        "enabled",
+        "name",
+        "id",
+        "content",
+        "info",
+        "button",
+        "data",
+        "export_with"
+      ],
+      "entry": {
+        "type": "script",
+        "enabled": true,
+        "name": "XBW_Console",
+        "id": "1d73e8fc-2c4d-4e6e-912b-0f5d179f3a02",
+        "info": "",
+        "button": {
+          "enabled": true,
+          "buttons": [
+            {
+              "name": "剧情控制台",
+              "visible": true
+            },
+            {
+              "name": "世界书控制",
+              "visible": true
+            }
+          ]
+        },
+        "data": {},
+        "export_with": {
+          "data": true,
+          "button": true
+        }
+      }
+    },
+    {
+      "contentFile": "03-Zod.js",
+      "contentEol": "lf",
+      "contentSha256": "8fe4d58cbc4cb7cde63a7c6e84c5e0e524f47e769afb04b530f149da12ada31f",
+      "keyOrder": [
+        "type",
+        "enabled",
+        "name",
+        "id",
+        "content",
+        "info",
+        "button",
+        "data",
+        "export_with"
+      ],
+      "entry": {
+        "type": "script",
+        "enabled": true,
+        "name": "Zod",
+        "id": "5b3b09af-35e3-4149-a0f7-2f08776ed6a1",
+        "info": "",
+        "button": {
+          "enabled": true,
+          "buttons": []
+        },
+        "data": {},
+        "export_with": {
+          "data": true,
+          "button": true
+        }
+      }
+    },
+    {
+      "contentFile": "04-XBW_Phone.js",
+      "contentEol": "lf",
+      "contentSha256": "aed429230e1d0c1076e681869082b6638d69231f4ca863bf6f0438b47cbb81c8",
+      "keyOrder": [
+        "type",
+        "enabled",
+        "name",
+        "id",
+        "content",
+        "info",
+        "button",
+        "data",
+        "export_with"
+      ],
+      "entry": {
+        "type": "script",
+        "enabled": true,
+        "name": "XBW_Phone",
+        "id": "8c4d9f12-7e3a-4b11-9d25-6a01e7f2b404",
+        "info": "以太通讯终端（小手机：联系人/头像/表情包/群聊/各地见闻论坛/API与预设对接/正文双向同步）与核心水晶异刃同调抽卡系统",
+        "button": {
+          "enabled": true,
+          "buttons": [
+            {
+              "name": "以太终端",
+              "visible": true
+            }
+          ]
+        },
+        "data": {},
+        "export_with": {
+          "data": true,
+          "button": true
+        }
+      }
+    }
+  ]
+}

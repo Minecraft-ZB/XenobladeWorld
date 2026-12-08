@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "fields": [
+    {
+      "key": "description",
+      "file": "description.md",
+      "eol": "crlf",
+      "bytes": 3040,
+      "sha256": "99e13353ea69a12d981d5163de8e2d3f34d5ff484882892416697d0a55976839"
+    },
+    {
+      "key": "first_mes",
+      "file": "first_mes.html",
+      "eol": "crlf",
+      "bytes": 517,
+      "sha256": "41eec129f73341e4952368175f66139f3edf73993931553a37d4a91e7c308ed2"
+    },
+    {
+      "key": "system_prompt",
+      "file": "system_prompt.md",
+      "eol": "crlf",
+      "bytes": 4050,
+      "sha256": "20b2a4632089caeaaac9fbba148e665ffaf78f4ed826e5b9d049e3d6739d8759"
+    },
+    {
+      "key": "post_history_instructions",
+      "file": "post_history_instructions.md",
+      "eol": "crlf",
+      "bytes": 597,
+      "sha256": "09f437fb7229f87e7dfc4ce1b7c55c807cbfb88cb5fc075a3b0cf4ce679e2972"
+    },
+    {
+      "key": "personality",
+      "file": "personality.md",
+      "eol": "lf",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "key": "scenario",
+      "file": "scenario.md",
+      "eol": "lf",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "key": "mes_example",
+      "file": "mes_example.md",
+      "eol": "lf",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "key": "creator_notes",
+      "file": "creator_notes.md",
+      "eol": "lf",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

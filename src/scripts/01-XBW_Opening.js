@@ -1,0 +1,3386 @@
+(async () => {
+  'use strict';
+
+  const BUILD = '0.14.0';
+  const MOUNT_ID = 'xbw-opening-mount';
+  const MOUNT_SELECTOR = `#${MOUNT_ID}`;
+  const OPENING_START = '[XBW_OPENING]';
+  const OPENING_END = '[/XBW_OPENING]';
+  const PROFILE_KEY = 'xenoblade-world:profiles:v1';
+  const SETTINGS_KEY = 'xenoblade-world:settings:v1';
+  const DRAFT_PREFIX = 'xenoblade-world:draft:v1:';
+  const PREPARED_PREFIX = 'xenoblade-world:prepared:';
+  const HOST = window.parent && window.parent !== window ? window.parent : window;
+  const DOC = HOST.document;
+  const ctx = HOST.SillyTavern?.getContext?.();
+
+  const WORKS = Object.freeze({
+    xb1: {
+      id: 'xb1', code: 'XB1', name: '异度之刃1', version: '异度之刃1 决定版 / 1.0',
+      chapters: [
+        ['序章 改变命运的机会', '巨神界·上部-巨神-剑谷-加拉哈德前线-战场遗迹-中央断崖'],
+        ['第1章 真正特别之物', '巨神界·上部-巨神-殖民地9-居住区-中央广场-居民服务区'],
+        ['第2章 让他们付出代价', '巨神界·上部-巨神-殖民地9-居住区-中央街道-居民生活区'],
+        ['第3章 与你一同成长', '巨神界·膝部-巨神-泰普拉洞窟-巨神之膝-洞窟主道-地下湖泊区'],
+        ['第4章 我们自己走一趟', '巨神界·腿部-巨神-巨神之腿-难民营地-营地主区-补给帐篷区'],
+        ['第5章 约定', '巨神界·上部-巨神-殖民地6-以太矿场-矿区主层-采掘平台'],
+        ['第6章 他会付出代价', '巨神界·腰部-巨神-萨托尔沼泽-湿地腹地-北部浅滩-毒沼水域'],
+        ['第7章 传说中的英雄诺彭', '巨神界·背部-巨神-玛克纳森林-边境村落-林冠平台-诺彭聚落'],
+        ['第8章 梅里亚·安提卡', '巨神界·头部-巨神-艾尔特海-阿尔卡莫斯-皇都主区-海皇宫殿'],
+        ['第9章 赞扎', '巨神界·头部-巨神-监狱岛-囚禁区-中央塔-封印回廊'],
+        ['第10章 美纳斯的使者', '巨神界·背部-巨神-瓦拉克山-雪线山道-山腹洞窟-梅纳斯祭坛'],
+        ['第11章 把他们全杀光', '巨神界·边界-剑谷-加拉哈德要塞-外围桥头-要塞中庭-核心指挥区'],
+        ['第12章 欢迎回来', '巨神界·下部-坠落的机神之臂-海岸坠落带-残骸平原-内部通路'],
+        ['第13章 混乱', '机神界·腿部-机神-机神之腿-中央工厂区-生产层-控制中枢'],
+        ['第14章 大家都爱着你', '机神界·胸部-机神-阿格尼拉萨都-皇都中枢-中央塔-机神宫殿'],
+        ['第15章 你不该那么做', '机神界·胸部-机神-机神核心-核心回廊-动力中枢-主反应层'],
+        ['第16章 命运之路', '巨神界·胸腔内部-巨神-巨神心脏-监狱岛内部-心脏回廊-封印核心'],
+        ['第17章 宣告终结', '巨神界·头部-巨神-监狱岛-神之居所-中枢大厅-最终祭坛'],
+        ['尾声 新的世界', '巨神界·上部-巨神-殖民地9-海岸区-港湾平台-复兴聚落'],
+      ],
+    },
+    xb2: {
+      id: 'xb2', code: 'XB2', name: '异度之刃2', version: '异度之刃2 / 1.0',
+      chapters: [
+        ['第一章 相遇', '阿尔特斯·云海-阿祖尔达-巨神兽船腹-打捞平台-港口作业区'],
+        ['第二章 适性', '古尔莫特-古拉领-托里戈斯-城镇中心-旅店街-莫拉格追捕区'],
+        ['第三章 我们自己的战争', '英维迪亚烈-尤拉雅腹中-加丰特-佣兵村落-村中心-凡萨·米玛港区'],
+        ['第四章 天之圣杯', '莫尔·阿尔丹-阿尔巴·卡瓦尼奇-旧工业区-市中心-工业设施区'],
+        ['第五章 主与仆', '雷斯弗利亚群岛-凡塞特村-临海聚居区-村中心-港湾栈道'],
+        ['第六章 伤痕', '洛修利亚-提奥索伊尔-王都中心-王宫区-冰雪街道'],
+        ['第七章 她背负的恐惧', '雷斯弗利亚群岛-灵核熔炉-埃尔皮斯-深层试炼区-核心封印区'],
+        ['第八章 世界树', '莫尔萨之地-世界树-树根层-旧世界都市遗址-下层通路'],
+        ['第九章 雨', '世界树-境界层-中枢平台-空间观测区-境界回廊'],
+        ['第十章 于是，少年遇见了少女', '世界树-乐园核心-核心祭坛-记忆空间-最终门扉'],
+      ],
+    },
+    xb3: {
+      id: 'xb3', code: 'XB3', name: '异度之刃3', version: '异度之刃3 / 1.0',
+      chapters: [
+        ['第一章 衔尾蛇', '艾欧尼翁·森特欧姆尼亚-梅尔纳斯之肩-战场遗迹-第九殖民地前线-衔尾蛇觉醒区'],
+        ['第二章 摩比斯', '艾欧尼翁·佛尼斯地区-米利克草原-草原营地-科维斯战线-摩比斯观测区'],
+        ['第三章 莎弗罗尼亚', '艾欧尼翁·彭特拉斯地区-里比平原-莎弗罗尼亚殖民地-殖民地主区-中央庭院'],
+        ['第四章 生命', '艾欧尼翁·佛尼斯地区-玛克萨密林-密林深处-古战场遗迹-生命调查区'],
+        ['第五章 日蚀', '艾欧尼翁·剑行域-中央大剑-剑锋营地-日蚀观测区-都市联络线'],
+        ['第六章 抉择', '艾欧尼翁·云之藏所-悬浮岛群-中枢平台-记忆回廊-抉择祭坛'],
+        ['第七章 时间重新流动', '起源-内部核心-时间回廊-世界融合中枢-最终决战区'],
+      ],
+    },
+    xbx: {
+      id: 'xbx', code: 'XBX', name: '异度之刃X', version: '异度之刃X / 1.0',
+      chapters: [
+        ['序章 觉醒', '米拉·原始大陆-星落盆地-坠毁区-白鲸残骸-求生营地'],
+        ['第一章 新洛杉矶', '米拉·原始大陆-新洛杉矶-行政中枢-中央城区-居住区'],
+        ['第二章 新边疆', '米拉·原始大陆-普里莫迪亚-中央平原-新边疆营地-探索前哨'],
+        ['第三章 传承缔造者', '米拉·原始大陆-普里莫迪亚-海风基地-港区-指挥中心'],
+        ['第四章 加恩格隆的威胁', '米拉·诺克蒂卢姆-荧光森林-深层林地-加恩格隆前线-侦察路线'],
+        ['第五章 马农行动', '米拉·奥布拉-桑迪·巴姆峡谷-峡谷驿道-马农行动区-补给据点'],
+        ['第六章 暗物质', '米拉·奥布拉-死人峡谷-荒原裂谷-暗物质调查区-地下通路'],
+        ['第七章 背叛', '米拉·原始大陆-生命保存舱遗迹-地下设施-核心调查区-数据中枢'],
+        ['第八章 风雨欲来', '米拉·原始大陆-新洛杉矶-行政区-政府中枢-议政大厅'],
+        ['第九章 罗斯的战士', '米拉·西尔瓦卢姆-白雾荒原-深部盆地-罗斯前哨-战士营地'],
+        ['第十章 祖法格的威胁', '米拉·西尔瓦卢姆-北西尔瓦卢姆-寒雾高地-祖法格据点-要塞外围'],
+        ['第十一章 后果', '米拉·考尔德罗斯-火山荒原-熔岩峡谷-后果调查区-临时营地'],
+        ['第十二章 深入核心', '米拉·考尔德罗斯-加恩格隆据点-要塞核心-主控塔-最终调查区'],
+        ['尾声 未竟的米拉', '米拉·高空轨道-漂浮大陆群-未竟航线-观测坐标-远航终点'],
+      ],
+    },
+    torna: {
+      id: 'torna', code: 'TORNA', name: '黄金之国伊拉', version: 'Torna: The Golden Country / 1.0',
+      chapters: [
+        ['第一章 灭灾后的阿拉斯', '阿拉斯·伊拉王国-伊拉王国森林-边境林道-灭灾后营地-救援集结点'],
+        ['第二章 劳拉与真', '阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所'],
+        ['第三章 阿德尔与光', '阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地'],
+        ['第四章 托里戈斯追查', '古尔莫特-古拉领-托里戈斯-城镇中心-追查路线'],
+        ['第五章 伊拉保卫战', '阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢'],
+        ['第六章 巨神兽觉醒', '伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢'],
+        ['第七章 奥雷斯科毁灭', '阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所'],
+        ['第八章 真成为食人种', '阿拉斯·伊拉王国-海伯村-村落边缘-真隐居处-食人种觉醒地'],
+      ],
+    },
+    fc: {
+      id: 'fc', code: 'FC', name: '相连的未来', version: 'Future Connected / 1.0',
+      chapters: [
+        ['第一章 巨神之肩', '巨神界·肩部-巨神之肩-坠落地-雾兽调查前线-幸存者营地'],
+        ['第二章 格兰戴尔与雾兽', '巨神界·肩部-格兰戴尔-雾兽森林-林地腹地-腹地祭坛'],
+        ['第三章 雾之王的真相', '巨神界·头部-阿尔卡莫斯-皇家庭园-庭园深处-雾之王真相区'],
+        ['第四章 梅里亚的加冕', '巨神界·头部-阿尔卡莫斯-皇都中枢-王宫区-加冕仪式厅'],
+      ],
+    },
+    fr: {
+      id: 'fr', code: 'FR', name: '崭新的未来', version: 'Future Redeemed / 1.0',
+      chapters: [
+        ['第一章 解放者', '艾欧尼翁·森特欧姆尼亚-殖民地9-解放者营地-都市难民前线-马修与A会合区'],
+        ['第二章 火光与尼科尔', '艾欧尼翁·森特欧姆尼亚-戈特洛克神谕遗迹-遗迹广场-火光与尼科尔会合区-调查路径'],
+        ['第三章 娜艾尔与阿尔法', '艾欧尼翁·森特欧姆尼亚-拉古埃尔湖-湖畔路线-娜艾尔与阿尔法调查区-湖岸营地'],
+        ['第四章 记忆空间', '起源-记忆空间-方舟-意识回廊-核心记忆区'],
+        ['第五章 崭新的未来', '起源-起源核心-中央核心区-世界融合枢纽-崭新的未来决战区'],
+      ],
+    },
+  });
+  const DEFAULT_WORK_ID = 'xb2';
+  const WORK_OPTIONS = Object.entries(WORKS).map(([id, config]) => [id, config.name]);
+  const AFFECTION_STAGES = Object.freeze([
+    { min: -100, max: -91, name: '仇恨憎恶', attitude: '称呼：只以“敌人”指代；语气：压低声量、短句打断，句尾带明确拒绝；行为：当面阻止玩家同行，并在玩家靠近时举起武器；边界：玩家解释、示好或靠近时立即攻击或驱逐；变化原因：正文已经发生该角色认定玩家不可共存的敌对事件。' },
+    { min: -90, max: -71, name: '深恶痛绝', attitude: '称呼：只称“你”或以身份职务称呼；语气：语速放缓，回答前停顿后明确拒绝；行为：当面结束话题并离开，拒绝并排行动；边界：玩家单独接近或替该角色解释时立即制止；变化原因：正文已经发生该角色持续排斥玩家并拒绝和解的事件。' },
+    { min: -70, max: -51, name: '厌恶', attitude: '称呼：以身份或职务称呼玩家；语气：用短句回应，被打断时明显加重语气；行为：只处理必要事务，完成后立刻离开；边界：玩家谈私人话题或靠近时转身避开；变化原因：正文已经发生该角色对玩家形成稳定负面印象的事件。' },
+    { min: -50, max: -31, name: '反感', attitude: '称呼：以职位、种族或“你”称呼；语气：音量克制，先反问再作答，带明显怀疑；行为：只在任务需要时合作，并保持一臂以上距离；边界：玩家开亲密玩笑或越界提问时直接拒绝；变化原因：正文已经发生让该角色对玩家产生明确戒心的事件。' },
+    { min: -30, max: -11, name: '冷淡', attitude: '称呼：直呼玩家姓名；语气：平稳短句，回应后不主动续话；行为：只回答必要问题，不主动分享自己的计划；边界：玩家追问私人经历或依赖关系时结束话题；变化原因：正文尚未发生足以让该角色主动拉近距离的事件。' },
+    { min: -10, max: 10, name: '陌生', attitude: '称呼：只称“你”；语气：音量正常，问题简短，回答留有停顿；行为：只在当前场合需要时交流，不透露私人安排；边界：玩家询问私密信息或提出同行时先确认理由；变化原因：正文已经发生该角色与玩家首次正式接触的事件。' },
+    { min: 11, max: 30, name: '留意', attitude: '称呼：直呼玩家姓名；语气：平稳交流，关键处主动追问一句；行为：愿意完成一次有限合作，并在事后观察玩家反应；边界：玩家索取重要秘密或要求站队时保留答复；变化原因：正文已经发生该角色确认玩家值得继续观察的具体事件。' },
+    { min: 31, max: 50, name: '熟知', attitude: '称呼：直呼玩家姓名；语气：自然对话，遇到分歧时直接指出；行为：主动分享一项与当前任务有关的计划，并邀请玩家合作；边界：玩家替该角色做决定时当面拒绝；变化原因：正文已经发生双方多次可靠合作并建立基本信任的事件。' },
+    { min: 51, max: 70, name: '友善', attitude: '称呼：直呼玩家姓名；语气：语速放松，开心时加重尾音，不满时直接说明；行为：主动询问玩家状况，并在任务中先照顾玩家；边界：玩家越权替该角色承诺或索取时明确拒绝；变化原因：正文已经发生玩家稳定支持并成为可信伙伴的事件。' },
+    { min: 71, max: 90, name: '亲近', attitude: '称呼：直呼玩家姓名；语气：在普通对话中直接说出高兴、担心或不满，不再用客套话遮掩；行为：主动要求同行，遇险时先确认玩家安全；边界：玩家刻意疏远或试探感情时当场追问；变化原因：正文已经发生双方形成稳定特殊羁绊的事件。' },
+    { min: 91, max: 100, name: '亲密', attitude: '称呼：直呼玩家姓名；语气：用贴近的低声或放松笑声表达关心，也能直接说出害怕失去对方；行为：主动提出共同计划，遇到危险时优先拉回玩家；边界：玩家伤害或背叛时停止亲近，当面质问并拉开距离；变化原因：正文已经发生双方长期互相扶持并确认特殊关系的事件。' },
+  ]);
+
+  const ATTITUDE_FORMAT_RE = /^称呼：.+；语气：.+；行为：.+；边界：.+；变化原因：.+$/;
+  const VAGUE_ATTITUDE_RE = /(?:普通称呼|熟悉而不过分亲昵的称呼|亲近但符合性格的称呼|带有私人情感的称呼|独特昵称|只属于双方的称呼|最自然的亲密称呼|更自然的称呼|符合身份与场合的称呼|生疏称呼|疏离或贬低的称呼|拒绝用正常称呼|愿意表达真实情绪)/;
+  const INDETERMINATE_ATTITUDE_RE = /(?:(?:若|如(?:果)?)(?:正文|设定|档案|资料|剧情)?(?:中|里)?(?:已经|已)?(?:出现|存在|有)(?:过)?(?:专属昵称|昵称|亲近称谓|称呼)|(?:正文|设定|档案|资料|剧情)(?:中|里)?(?:已经|已)出现[^；。]{0,24}(?:昵称|称谓|称呼)[^；。]{0,24}(?:则|就|再|才)?(?:使用|改用|采用)|(?:有|出现)(?:专属)?昵称(?:时|后)[^；。]{0,16}(?:使用|改用|采用|称呼)|必要时|视情况|视情形|按需|酌情)/;
+  const REDUNDANT_ATTITUDE_NOTE_RE = /[，,](?:不使用|不加|不用|不叫|避免|避开|不以)[^；。]*/g;
+
+  function normalizeAffection(value) {
+    return Math.max(-100, Math.min(100, Number(value) || 0));
+  }
+
+  function affectionStageFor(value) {
+    const score = normalizeAffection(value);
+    return AFFECTION_STAGES.find(stage => score >= stage.min && score <= stage.max) || AFFECTION_STAGES[5];
+  }
+
+  const TRUST_STAGES = Object.freeze([
+    Object.freeze({ min: 0, max: 19, name: '戒备观望' }),
+    Object.freeze({ min: 20, max: 39, name: '有限协作' }),
+    Object.freeze({ min: 40, max: 59, name: '可靠同伴' }),
+    Object.freeze({ min: 60, max: 79, name: '深度信赖' }),
+    Object.freeze({ min: 80, max: 94, name: '生死相托' }),
+    Object.freeze({ min: 95, max: 100, name: '绝对托付' }),
+  ]);
+
+  function normalizeTrust(value) {
+    const num = Number(value);
+    return Number.isFinite(num) ? Math.max(0, Math.min(100, Math.round(num))) : 0;
+  }
+
+  function trustStageFor(value) {
+    const score = normalizeTrust(value);
+    return TRUST_STAGES.find(stage => score >= stage.min && score <= stage.max) || TRUST_STAGES[0];
+  }
+
+  function normalizePlayerAttitude(value, fallback = '') {
+    const text = safeText(value).trim().replace(/\s+/g, ' ').replace(
+      /^(称呼：)([^；]+)(；)/,
+      (_, label, appellation, tail) => `${label}${appellation.replace(REDUNDANT_ATTITUDE_NOTE_RE, '')}${tail}`,
+    );
+    return ATTITUDE_FORMAT_RE.test(text) && !VAGUE_ATTITUDE_RE.test(text) && !INDETERMINATE_ATTITUDE_RE.test(text)
+      ? text
+      : safeText(fallback).trim();
+  }
+
+  function inferWorkId(value) {
+    const text = safeText(value).trim().toLowerCase();
+    if (!text) return DEFAULT_WORK_ID;
+    if (WORKS[text]) return text;
+    if (/异度之刃3|异度神剑3|xenoblade chronicles 3/.test(text)) return 'xb3';
+    if (/异度之刃x|异度神剑x|xenoblade chronicles x/.test(text)) return 'xbx';
+    if (/黄金国|伊拉|torna/.test(text)) return 'torna';
+    if (/相连的未来|future connected/.test(text)) return 'fc';
+    if (/崭新的未来|future redeemed/.test(text)) return 'fr';
+    if (/异度之刃1|异度神剑1|xenoblade chronicles(?: 1)?/.test(text)) return 'xb1';
+    return DEFAULT_WORK_ID;
+  }
+
+  function workConfig(workId) {
+    return WORKS[workId] ?? WORKS[DEFAULT_WORK_ID];
+  }
+
+  function workChapters(workId) {
+    return workConfig(workId).chapters;
+  }
+
+  function chapterLabel(workId, chapter) {
+    const chapters = workChapters(workId);
+    const index = Math.max(0, Math.min(chapters.length - 1, (Number(chapter) || 1) - 1));
+    return chapters[index]?.[0] || chapters[0]?.[0] || '第一章';
+  }
+
+  function chapterDefaultLocation(workId, chapter) {
+    const chapters = workChapters(workId);
+    const index = Math.max(0, Math.min(chapters.length - 1, (Number(chapter) || 1) - 1));
+    return chapters[index]?.[1] || chapters[0]?.[1] || '初始地点';
+  }
+
+  function splitLocationPath(value) {
+    return safeText(value)
+      .trim()
+      .replace(/^地点\s*[:：]\s*/, '')
+      .replace(/[>＞→/／|｜;；、,，]+/g, '-')
+      .replace(/[－—–]+/g, '-')
+      .split(/\s*-\s*/)
+      .map(part => part.trim())
+      .filter(Boolean)
+      .filter((part, index, list) => part !== list[index - 1]);
+  }
+
+  function normalizeLocationPath(value, reference = '', fallback = '初始地点') {
+    const referenceLayers = splitLocationPath(reference);
+    let layers = splitLocationPath(value);
+    if (!layers.length || layers.every(layer => /^(?:当前地点|当前场景|附近|室内|室外|未知地点|未记录地点|初始地点)$/.test(layer))) {
+      layers = referenceLayers;
+    }
+    if (layers.length < 4 && referenceLayers.length) {
+      let matchedIndex = -1;
+      for (let index = referenceLayers.length - 1; index >= 0; index -= 1) {
+        const referenceLayer = referenceLayers[index];
+        if (
+          referenceLayer === layers[0]
+          || referenceLayer.startsWith(layers[0])
+          || layers[0].startsWith(referenceLayer)
+        ) {
+          matchedIndex = index;
+          break;
+        }
+      }
+      const prefix = matchedIndex >= 0
+        ? referenceLayers.slice(0, matchedIndex)
+        : referenceLayers.slice(0, Math.max(0, Math.min(referenceLayers.length, 4 - layers.length)));
+      const suffixLength = matchedIndex >= 0
+        ? Math.max(0, 4 - prefix.length - layers.length)
+        : 0;
+      const suffix = matchedIndex >= 0
+        ? referenceLayers.slice(matchedIndex + 1, matchedIndex + 1 + suffixLength)
+        : [];
+      layers = [...prefix, ...layers, ...suffix]
+        .filter((layer, index, list) => layer && layer !== list[index - 1]);
+    }
+    if (layers.length > 8) layers = [...layers.slice(0, 4), ...layers.slice(-4)];
+    return layers.join('-') || fallback;
+  }
+
+  const OPENING_CSS = `
+#xbw-opening-root{--xbw-bg:#0d0f18;--xbw-panel:#131624;--xbw-panel2:#1a1e30;--xbw-line:rgba(139,130,170,.24);--xbw-line-strong:rgba(192,132,252,.42);--xbw-text:#f1effa;--xbw-sub:#9ca3bc;--xbw-accent:#3ddc97;--xbw-violet:#c084fc;--xbw-warn:#fb7185;color:var(--xbw-text);font:14px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;letter-spacing:0;text-align:left}
+#xbw-opening-root *{box-sizing:border-box;text-shadow:none!important}
+#xbw-opening-root [hidden]{display:none!important}
+#xbw-opening-root .xbw-shell{max-width:1080px;margin:14px auto;border:1px solid rgba(167,139,250,.26);border-radius:16px;background:linear-gradient(162deg,#0e101a 0%,#151424 54%,#0f121e 100%);box-shadow:0 24px 58px rgba(0,0,0,.56),inset 0 1px 0 rgba(255,255,255,.05);overflow:hidden}
+#xbw-opening-root .xbw-header{position:relative;display:flex;gap:18px;justify-content:space-between;align-items:flex-start;padding:22px 24px 20px;border-bottom:1px solid rgba(139,130,170,.22);background:radial-gradient(circle at 0% 0%,rgba(192,132,252,.2),transparent 46%),radial-gradient(circle at 100% 0%,rgba(61,220,151,.14),transparent 42%),linear-gradient(135deg,rgba(19,20,34,.96),rgba(13,15,24,.94))}
+#xbw-opening-root .xbw-header-main{min-width:0;flex:1}
+#xbw-opening-root h2,#xbw-opening-root h3,#xbw-opening-root p{margin:0}
+#xbw-opening-root h2{font-size:23px;font-weight:800;line-height:1.25;margin:8px 0 6px;color:#faf8ff;letter-spacing:.2px}
+#xbw-opening-root h3{font-size:14.5px;font-weight:750;color:#efeaff;letter-spacing:.2px}
+#xbw-opening-root .xbw-eyebrow{display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:999px;border:1px solid rgba(61,220,151,.36);background:rgba(16,185,129,.12);font-size:10.5px;letter-spacing:1.5px;color:#6ee7b7;font-weight:800}
+#xbw-opening-root .xbw-header p,#xbw-opening-root .xbw-note,#xbw-opening-root .xbw-field small{color:var(--xbw-sub);font-size:12px;line-height:1.55}
+#xbw-opening-root .xbw-summary-ribbon{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+#xbw-opening-root .xbw-summary-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:999px;border:1px solid rgba(167,139,250,.28);background:rgba(11,13,21,.76);font-size:12px;color:#d6d2ea}
+#xbw-opening-root .xbw-summary-chip span{color:#8f96b2;font-size:11px}
+#xbw-opening-root .xbw-summary-chip strong{color:#f6f3ff;font-weight:700}
+#xbw-opening-root .xbw-summary-chip.is-emerald{border-color:rgba(61,220,151,.34);background:rgba(15,41,34,.58)}
+#xbw-opening-root .xbw-summary-chip.is-emerald strong{color:#86efac}
+#xbw-opening-root .xbw-dependency{display:flex;flex-wrap:wrap;gap:7px;padding:10px 24px;border-bottom:1px solid rgba(139,130,170,.16);background:rgba(9,11,18,.78)}
+#xbw-opening-root .xbw-check{padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:600;border:1px solid var(--xbw-line)}
+#xbw-opening-root .xbw-check small{display:block;margin-top:2px;color:inherit;opacity:.88;font-size:10.5px;font-weight:400}
+#xbw-opening-root .xbw-ok{color:#a7f3d0;border-color:rgba(61,220,151,.36);background:rgba(16,84,64,.26)}
+#xbw-opening-root .xbw-error{color:#fecdd3;border-color:rgba(251,113,133,.46);background:rgba(136,19,55,.34)}
+#xbw-opening-root .xbw-body{display:grid;gap:14px;padding:18px 20px}
+#xbw-opening-root .xbw-section{border:1px solid var(--xbw-line);border-radius:13px;background:linear-gradient(180deg,rgba(22,24,38,.92) 0%,rgba(16,18,30,.94) 100%);padding:16px 18px;min-width:0;box-shadow:inset 0 1px 0 rgba(255,255,255,.03);transition:border-color .18s ease}
+#xbw-opening-root .xbw-section:hover{border-color:rgba(167,139,250,.32)}
+#xbw-opening-root .xbw-section.xbw-section-profile{padding:13px 16px;background:rgba(13,15,24,.88);border-style:dashed;border-color:rgba(139,130,170,.28)}
+#xbw-opening-root .xbw-section.xbw-section-hero{border-color:rgba(192,132,252,.36);background:radial-gradient(circle at 100% 0%,rgba(192,132,252,.09),transparent 45%),linear-gradient(180deg,rgba(25,24,42,.94) 0%,rgba(16,18,30,.96) 100%)}
+#xbw-opening-root .xbw-section>h3{display:flex;align-items:center;gap:9px;margin-bottom:13px;padding-bottom:10px;border-bottom:1px solid rgba(139,130,170,.16)}
+#xbw-opening-root .xbw-step-badge{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:22px;padding:0 7px;border-radius:999px;border:1px solid rgba(192,132,252,.44);background:linear-gradient(135deg,rgba(147,51,234,.28),rgba(61,220,151,.14));color:#f3e8ff;font-size:11px;font-weight:800;letter-spacing:.4px}
+#xbw-opening-root .xbw-step-badge.is-util{border-color:rgba(139,130,170,.32);background:rgba(30,33,50,.8);color:#c2c7dc}
+#xbw-opening-root .xbw-field{display:grid;gap:6px;min-width:0;align-content:start}
+#xbw-opening-root .xbw-field-wide{grid-column:1/-1}
+#xbw-opening-root .xbw-label{font-weight:700;color:#dfd9f4;font-size:12.5px}
+#xbw-opening-root input,#xbw-opening-root select,#xbw-opening-root textarea{appearance:none;-webkit-appearance:none;width:100%;min-width:0;margin:0;border:1px solid rgba(139,130,170,.3)!important;border-radius:9px!important;background:#0b0d15!important;color:#f1effa!important;padding:9px 12px!important;font:13.5px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif!important;outline:none;transition:border-color .16s ease,box-shadow .16s ease,background-color .16s ease}
+#xbw-opening-root input,#xbw-opening-root select{min-height:40px}
+#xbw-opening-root select{background-image:linear-gradient(45deg,transparent 50%,#b8a9dd 50%),linear-gradient(135deg,#b8a9dd 50%,transparent 50%)!important;background-position:calc(100% - 17px) 50%,calc(100% - 12px) 50%!important;background-size:5px 5px,5px 5px!important;background-repeat:no-repeat!important;padding-right:34px!important;cursor:pointer}
+#xbw-opening-root select option,#xbw-opening-root select optgroup{background:#121420;color:#eef0f8}
+#xbw-opening-root input:focus,#xbw-opening-root select:focus,#xbw-opening-root textarea:focus{border-color:#c084fc!important;box-shadow:0 0 0 3px rgba(192,132,252,.18)!important;background:#0e101b!important}
+#xbw-opening-root ::placeholder{color:#6d7591!important;opacity:1}
+#xbw-opening-root textarea{min-height:76px;line-height:1.58;resize:vertical}
+#xbw-opening-root .xbw-section:not(:has(.xbw-dynamic-list)){display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 14px}
+#xbw-opening-root .xbw-section:not(:has(.xbw-dynamic-list))>h3,#xbw-opening-root .xbw-section:not(:has(.xbw-dynamic-list))>.xbw-actions,#xbw-opening-root .xbw-section:not(:has(.xbw-dynamic-list))>.xbw-note{grid-column:1/-1}
+#xbw-opening-root .xbw-callout{padding:10px 13px;border-radius:10px;border:1px solid rgba(192,132,252,.28);background:linear-gradient(135deg,rgba(147,51,234,.11),rgba(16,185,129,.07));color:#d8d2ef!important;font-size:12.5px!important;line-height:1.6}
+#xbw-opening-root .xbw-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#xbw-opening-root .xbw-profile-actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(74px,1fr));gap:8px}
+#xbw-opening-root .xbw-profile-actions select{grid-column:1/-1}
+#xbw-opening-root .xbw-profile-actions .xbw-button{padding-inline:8px;font-size:12px;min-height:34px}
+#xbw-opening-root .xbw-played-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#xbw-opening-root .xbw-played-row select{flex:1 1 260px}
+#xbw-opening-root .xbw-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;margin:0;border:1px solid rgba(148,136,184,.32);border-radius:9px;background:#1c1f31;color:#ebe6fa;padding:8px 14px;font:700 12.5px/1.2 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;min-height:38px;white-space:nowrap;transition:border-color .16s ease,background .16s ease,color .16s ease,transform .12s ease,box-shadow .16s ease}
+#xbw-opening-root .xbw-button:hover{border-color:#b695e8;background:#27243d;color:#ffffff}
+#xbw-opening-root .xbw-button:active{transform:translateY(1px)}
+#xbw-opening-root .xbw-button:disabled{opacity:.46;cursor:not-allowed}
+#xbw-opening-root .xbw-primary{border-color:rgba(61,220,151,.58);background:linear-gradient(135deg,#116650 0%,#0f766e 100%);color:#ecfdf5;box-shadow:0 6px 18px rgba(16,185,129,.22)}
+#xbw-opening-root .xbw-primary:hover{border-color:#3ddc97;background:linear-gradient(135deg,#168266 0%,#149186 100%);color:#ffffff;box-shadow:0 8px 22px rgba(16,185,129,.3)}
+#xbw-opening-root .xbw-secondary{border-color:rgba(139,130,170,.28);background:#151828;color:#d8d3ec}
+#xbw-opening-root .xbw-secondary:hover{border-color:#c084fc;background:#231e38;color:#ffffff}
+#xbw-opening-root .xbw-close{min-height:34px;padding:6px 13px;border-color:rgba(139,130,170,.26);background:rgba(20,22,34,.84);color:#c7c1de}
+#xbw-opening-root .xbw-remove{border-color:rgba(251,113,133,.42);background:rgba(136,19,55,.46);color:#ffe4e6;min-height:30px;padding:4px 10px;font-size:12px}
+#xbw-opening-root .xbw-remove:hover{border-color:#fb7185;background:rgba(159,18,57,.74);color:#ffffff}
+#xbw-opening-root .xbw-footer{display:flex;gap:14px;justify-content:space-between;align-items:center;padding:15px 22px;border-top:1px solid rgba(139,130,170,.2);background:rgba(10,12,20,.92)}
+#xbw-opening-root .xbw-footer-actions{display:flex;gap:9px;flex-wrap:wrap}
+#xbw-opening-root .xbw-dynamic-list{display:grid;gap:10px;grid-column:1/-1}
+#xbw-opening-root .xbw-dynamic-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px;padding:12px;border:1px dashed rgba(148,136,184,.34);border-radius:10px;background:rgba(11,13,21,.76)}
+#xbw-opening-root .xbw-dynamic-head{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding-bottom:6px;border-bottom:1px solid rgba(139,130,170,.14)}
+#xbw-opening-root .xbw-dynamic-head strong{font-size:12.5px;color:#e4dcf8}
+#xbw-opening-root .xbw-dynamic-section{display:grid;gap:10px}
+#xbw-opening-root .xbw-disabled{opacity:.48}
+#xbw-opening-root .xbw-preview-box{width:100%;min-height:220px;margin-top:12px;border:1px solid rgba(139,130,170,.32);border-radius:12px;background:#0a0c14;color:#e7e2f5;padding:14px;font:12px/1.6 ui-monospace,Consolas,monospace;resize:vertical}
+@media(max-width:680px){#xbw-opening-root .xbw-header,#xbw-opening-root .xbw-footer{flex-direction:column;align-items:stretch;padding:16px}#xbw-opening-root .xbw-dependency{padding:9px 14px}#xbw-opening-root .xbw-body{padding:12px;gap:11px}#xbw-opening-root .xbw-section{padding:13px}#xbw-opening-root h2{font-size:19px}#xbw-opening-root .xbw-footer-actions .xbw-button{flex:1 1 auto}}
+`;
+
+  let mvu = null;
+  let mounted = false;
+  let activeRoot = null;
+  let activeDraftFlush = null;
+  let openingRootObserver = null;
+  let dependencyState = [];
+  let dependencyRecoveryTimer = null;
+  let dependencyRecoveryAttempts = 0;
+  let identityLockBusy = false;
+  let openingClosed = false;
+
+  const $ = (root, selector) => root.querySelector(selector);
+  const $$ = (root, selector) => [...root.querySelectorAll(selector)];
+  const safeText = value => String(value ?? '');
+  let mvuHostBridgeInstalled = false;
+
+  function createFallbackStatData() {
+    return {
+      元数据: { schema版本: 2, 卡版本: BUILD, 身份锁定: false, 最后更新: '' },
+      身份: {
+        姓名: '',
+        性别与代词: '男',
+        年龄或外观年龄: 18,
+        外貌: '',
+        性格: '',
+        种族或出身: '',
+        语言口音与称呼偏好: '',
+        身份来历: '原作世界本地人',
+        开局设定摘要: '',
+      },
+      世界: {
+        作品ID: 'xb2',
+        大版本: '异度之刃2',
+        小版本: '异度之刃2 / 1.0',
+        章节号: 1,
+        章节名: '第一章 相遇',
+        地点: { id: '', 显示名: chapterDefaultLocation('xb2', 1) },
+        时间点: '0001-01-01 08:00',
+        模式: '主线',
+      },
+      剧情状态: {
+        长期目标: '',
+        当前事件: '',
+        当前节点: '',
+        下一节点: '',
+        上一事件: '',
+        上一节点: '',
+        终止条件: '',
+      },
+      角色状态: {},
+      持有: { 道具: {}, 武器: {}, 素材: {} },
+      能力: { 能力条目: {}, 当前限制: {} },
+      世界线: {
+        原著主角处理模式: '存在且顶替',
+        原著主角是否存在: true,
+        顶替所有原著主角: true,
+        是否是原著主角: false,
+        扮演原著主角ID: '',
+        关键事件承担者: '玩家',
+        已发生世界线变化: {},
+        跨作品启用: true,
+      },
+      控制: {
+        详细角色上限: 3,
+        自由探索模式: false,
+        后日谈模式: false,
+        战斗力结算版本: 4,
+        世界书条目覆盖: {},
+        手动固定详细角色: {},
+        跨作品启用: true,
+      },
+    };
+  }
+
+  const PLAYABLE_PROTAGONISTS = Object.freeze([
+    Object.freeze({
+      id: 'XB1-CHAR-SHULK-001',
+      primaryWork: 'xb1',
+      works: ['xb1', 'fc'],
+      name: '修尔克',
+      roleLabel: '男主',
+      isMaleProtagonist: true,
+      aliases: ['XB1-CHAR-SHULK-001', 'FR-CHAR-SHULK-001', '修尔克', '舒尔克', 'shulk'],
+      pronoun: '男',
+      age: 18,
+      appearance: '金色短发，蓝眸，身高171cm，体型修长精炼；常穿红色高领防风马甲配深色战术长裤，背负或随身携行研究工具与莫纳德。',
+      personality: '温和好奇、善思谨慎，痴迷机械与以太研究；面对伙伴遇险时会毫不犹豫站出来，内心执着于改写既定命运。',
+      raceOrigin: '荷姆斯（9号殖民地武器开发研究所研究员）',
+      languageAndAddress: '通用语；习惯温和称呼伙伴姓名，自称“我”',
+      originSummary: '自幼在巨神界9号殖民地长大，十四年前雪塔远征队的唯一幸存者，专研神秘大剑莫纳德的构造。',
+      openingByWork: Object.freeze({
+        xb1: Object.freeze({
+          chapter: 2,
+          location: '巨神界·上部-巨神-殖民地9-居住区-武器开发实验室',
+          scene: '在9号殖民地武器开发实验室潜心拆解与研究莫纳德的构造，莱茵与菲奥伦正前来找你汇合，而平静的殖民地日常即将迎来转折。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '机械拆解与以太分析', summary: '擅长剖析古代遗物与机神兵残骸结构，迅速发现机械弱点与以太回路规律', limits: '需现场观察或接触目标结构' }),
+            Object.freeze({ name: '莫纳德研究直觉', summary: '对神秘大剑莫纳德具有奇异亲和力，能察觉细微以太波动', limits: '尚未正式挥剑觉醒未来视' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '废铁改装短刃', usage: '日常防身与野外探索用近战兵刃', limits: '1 把；研究所自制' }),
+            Object.freeze({ type: '道具', name: '便携机械工具包', usage: '用于拆解零件、检修以太装置与临时修理', limits: '1 套；随身携带' }),
+            Object.freeze({ type: '道具', name: '莫纳德研究笔记', usage: '记录多年研究莫纳德构造与以太反应的推演数据', limits: '1 册；个人手稿' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '莱茵（XB1-CHAR-REYN-001）', affection: 82, trust: 88, relation: '童年发小与挚友', info: '9号殖民地防卫队队员，从小一同长大的死党，总是冲在前面护着修尔克' }),
+            Object.freeze({ character: '菲奥伦（XB1-CHAR-FIORA-001）', affection: 85, trust: 90, relation: '青梅竹马与最重要之人', info: '丹邦的妹妹，从小相伴成长，常给沉迷研究的修尔克送饭' }),
+            Object.freeze({ character: '丹邦（XB1-CHAR-DUNBAN-001）', affection: 78, trust: 84, relation: '敬重的英雄兄长与前辈', info: '剑谷之战的英雄，因莫纳德反噬右手仍在休养中，对修尔克十分信任' }),
+          ]),
+        }),
+        fc: Object.freeze({
+          chapter: 1,
+          location: '巨神界·肩部-巨神之肩-坠落地-扬克斯号残骸-悬浮湖畔',
+          scene: '决战一年后，你驾驶扬克斯号与梅里亚重返悬浮皇都阿尔卡莫斯，却遭不明黑色激光击落，被迫迫降在巨神之肩的悬浮湖畔。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '仿制莫纳德战技与直觉', summary: '虽已失去神授未来视，凭大战经验与精密以太洞察仍具顶尖临场预判与破甲能力', limits: '依赖体能、观察与改装剑状态' }),
+            Object.freeze({ name: '高阶以太工程改装', summary: '擅长就地改装武器、修补飞船并解析雾兽异常以太', limits: '需对应零件与维修时间' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '仿制莫纳德 REX', usage: '亲手设计制造的高性能以太光剑，可释放多种仿制战技', limits: '1 把；自制主力佩剑' }),
+            Object.freeze({ type: '道具', name: '便携机械改装工具箱', usage: '维护扬克斯号、武器与以太器材', limits: '1 套；随身携带' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '梅里亚（XB1-CHAR-MELIA-001）', affection: 85, trust: 92, relation: '生死与共的至交战友', info: '一同经历巨神界大战的皇室挚友，本次携手重返阿尔卡莫斯' }),
+            Object.freeze({ character: '奇诺（FC-CHAR-KINO-001）', affection: 38, trust: 40, relation: '偷登飞船的诺彭少年', info: '力奇的养子，因崇拜英雄而与妮妮一同偷偷躲进扬克斯号' }),
+            Object.freeze({ character: '妮妮（FC-CHAR-NENE-001）', affection: 38, trust: 42, relation: '同船的诺彭少女', info: '力奇的亲生长女，担心奇诺而一同登上扬克斯号' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'XB1-CHAR-FIORA-001',
+      primaryWork: 'xb1',
+      works: ['xb1'],
+      name: '菲奥伦',
+      roleLabel: '女主',
+      isMaleProtagonist: false,
+      aliases: ['XB1-CHAR-FIORA-001', '菲奥伦', 'fiora'],
+      pronoun: '女',
+      age: 18,
+      appearance: '金色短发，碧蓝双眸，身高160cm，身形轻盈矫健；常穿浅米与红褐色搭配的轻便荷姆斯日常服，腰配双短刃。',
+      personality: '开朗直率、温柔体贴却极有主见，重视家人与发小，绝不肯只躲在别人身后被保护。',
+      raceOrigin: '荷姆斯（9号殖民地居民，英雄丹邦之妹）',
+      languageAndAddress: '通用语；语气亲切爽朗，自称“我”',
+      originSummary: '在9号殖民地与哥哥丹邦相依为命，擅长料理与双刃近战，是陪伴发小成长的青梅竹马。',
+      openingByWork: Object.freeze({
+        xb1: Object.freeze({
+          chapter: 2,
+          location: '巨神界·上部-巨神-殖民地9-居住区-中央广场-居民服务区',
+          scene: '9号殖民地的晨光洒满广场，你提着亲手做好的便当穿过居住区，准备去武器开发实验室看望埋头研究莫纳德的修尔克，却不知机神兵的阴影已悄然迫近。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '双短刃高速连击', summary: '身法轻盈灵活，贴身双刃连斩节奏紧凑利落', limits: '偏重轻装敏捷，不擅硬扛重型打击' }),
+            Object.freeze({ name: '料理与日常照料', summary: '厨艺出色，细心打理家中事务与同伴饮食', limits: '需食材与准备时间' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '荷姆斯制双短刃', usage: '贴身防卫与高速近战用双持短剑', limits: '1 对；日常随身佩戴' }),
+            Object.freeze({ type: '道具', name: '亲手准备的便当盒', usage: '给修尔克与莱茵补充体力的爱心料理', limits: '1 份；当日现做' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '修尔克（XB1-CHAR-SHULK-001）', affection: 85, trust: 90, relation: '青梅竹马与倾心之人', info: '从小一同长大的研究员发小，总因沉迷莫纳德忘记吃饭' }),
+            Object.freeze({ character: '丹邦（XB1-CHAR-DUNBAN-001）', affection: 90, trust: 95, relation: '相依为命的亲哥哥', info: '亲兄妹关系；剑谷之战后右臂负伤正在家中休养' }),
+            Object.freeze({ character: '莱茵（XB1-CHAR-REYN-001）', affection: 76, trust: 82, relation: '从小吵闹的发小', info: '性格直爽冲动的防卫队发小，三人一直形影不离' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'XB1-CHAR-MELIA-001',
+      primaryWork: 'fc',
+      works: ['fc', 'xb1'],
+      name: '梅里亚',
+      roleLabel: '女主',
+      isMaleProtagonist: false,
+      aliases: ['XB1-CHAR-MELIA-001', 'XB3-CHAR-MELIA-001', '梅里亚', '梅莉亚', 'melia'],
+      pronoun: '女',
+      age: 88,
+      appearance: '银白色长发配双翼发饰，淡蓝瞳孔，头顶生有较短的高阶层羽翼，身高170cm，仪态端庄；着蓝白相间皇室以太礼装，手持以太法杖。',
+      personality: '端庄克制、外冷内热，兼具皇室担当与少女柔情；习惯把沉重责任扛在肩上，对信赖的同伴极其真诚。',
+      raceOrigin: '高阶层与荷姆斯混血（阿尔卡莫斯皇室第一王女）',
+      languageAndAddress: '通用语；举止典雅礼貌，自称“我”',
+      originSummary: '背负高阶层皇室血脉与未来重任的混血王女，精通元素以太召唤术。',
+      openingByWork: Object.freeze({
+        fc: Object.freeze({
+          chapter: 1,
+          location: '巨神界·肩部-巨神之肩-坠落地-扬克斯号残骸-悬浮湖畔',
+          scene: '决战一年后，你与修尔克乘扬克斯号重返悬浮皇都阿尔卡莫斯，却遭未知黑色激光袭落，迫降在迷雾笼罩的巨神之肩湖畔，神秘雾兽正悄然逼近。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '高阶层元素以太召唤', summary: '凝聚火、水、冰、雷、风、地六系以太精元攻防兼备并强化同伴', limits: '高强度连续施术会消耗大量精神与以太' }),
+            Object.freeze({ name: '皇室决断与以太感应', summary: '历经大战洗礼后的冷静统御力，对特雷西亚与以太异变格外敏锐', limits: '受现场情报与政治局势制约' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '皇室星辉以太法杖', usage: '引导与释放元素以太术式的主力法杖', limits: '1 根；高阶层皇室精制' }),
+            Object.freeze({ type: '道具', name: '阿尔卡莫斯王室徽记', usage: '证明高阶层王位继承人身份的信物', limits: '1 枚；随身保管' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '修尔克（XB1-CHAR-SHULK-001）', affection: 85, trust: 92, relation: '生死与共的挚友战友', info: '并肩经历巨神界决战的最可信赖伙伴，一同乘船重返阿尔卡莫斯' }),
+            Object.freeze({ character: '泰蕾娅（FC-CHAR-TYREA-001）', affection: 42, trust: 38, relation: '关系复杂的异父异母继姐妹', info: '曾奉尤梅亚之命刺杀自己，经历大战后正逐步走向微妙理解' }),
+            Object.freeze({ character: '拉兹达姆（FC-CHAR-RADZAM-001）', affection: 62, trust: 72, relation: '信赖的高阶层旧臣学者', info: '在格兰戴尔致力于研究雾兽与特雷西亚问题的稳重长者' }),
+            Object.freeze({ character: '奇诺（FC-CHAR-KINO-001）', affection: 38, trust: 40, relation: '同船的诺彭少年', info: '力奇养子，怀抱英雄梦想偷偷躲上扬克斯号' }),
+            Object.freeze({ character: '妮妮（FC-CHAR-NENE-001）', affection: 38, trust: 42, relation: '同船的诺彭少女', info: '力奇长女，细心照顾奇诺并一同乘船来到巨神之肩' }),
+          ]),
+        }),
+        xb1: Object.freeze({
+          chapter: 8,
+          location: '巨神界·背部-巨神-玛克纳森林-失色森林-密林深处',
+          scene: '护卫在森林特雷西亚突袭中尽数折损，你强行引爆高浓度以太脱身并跌入玛克纳森林的失色林深处；以太几近枯竭之际，几道陌生的荷姆斯脚步声正由远及近。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '高阶层元素以太召唤', summary: '凭借混血皇室天赋操控高阶元素以太攻防与增益', limits: '刚强行引爆以太脱身，此刻体力与魔力尚处透支状态' }),
+            Object.freeze({ name: '皇室以太护身术', summary: '危急时汇聚以太形成冲击或护壁', limits: '过度透支会直接陷入昏迷' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '皇室以太法杖', usage: '引导元素召唤术的皇室制式法杖', limits: '1 根；随身携带' }),
+            Object.freeze({ type: '道具', name: '隐匿身份旅行斗篷', usage: '低调潜行调查森林特雷西亚时的外披斗篷', limits: '1 件；已有战斗破损' }),
+          ]),
+          relationships: Object.freeze([]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'XB2-CHAR-REX-001',
+      primaryWork: 'xb2',
+      works: ['xb2'],
+      name: '莱克斯',
+      roleLabel: '男主',
+      isMaleProtagonist: true,
+      aliases: ['XB2-CHAR-REX-001', 'FR-CHAR-REX-001', '莱克斯', '雷克斯', 'rex'],
+      pronoun: '男',
+      age: 15,
+      appearance: '棕色碎短发，琥珀金色眼睛，身高165cm，少年体态结实利落；身穿蓝棕配色云海打捞服与金色腰扣，随身配钩索与打捞头盔。',
+      personality: '乐观直率、重情重义、不轻言放弃；虽然年少冲动，但遇到在乎的人和约定一定会拼尽全力守到底。',
+      raceOrigin: '人类（雷斯弗利亚·凡塞特村出身的年轻打捞员）',
+      languageAndAddress: '通用语；语气温热直爽，常引用打捞员守则，自称“我”',
+      originSummary: '由巨神兽爷爷阿祖尔达抚养长大的打捞员少年，靠打捞寄钱回凡塞特村，梦想找到传说中的“乐园”。',
+      openingByWork: Object.freeze({
+        xb2: Object.freeze({
+          chapter: 1,
+          location: '阿尔特斯·云海-阿祖尔达-巨神兽船腹-打捞平台-港口作业区',
+          scene: '云海晨风拂过阿祖尔达的背脊，你刚完成一趟日常打捞准备前往阿伐利缇亚商会交货，一笔高额而神秘的古代船打捞委托即将改变你的命运。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '云海打捞与深潜技术', summary: '精通云海潮汐判断、深潜呼吸节奏与打捞作业，身手矫健', limits: '无异刃契约时仅具普通人类战力' }),
+            Object.freeze({ name: '打捞员实战直觉', summary: '遇险时脑筋转得快，擅长借钩索与地形周旋脱困', limits: '实战经验尚浅，易冲动' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '废铁宽剑', usage: '日常驱赶云海小型魔兽的宽刃铁剑', limits: '1 把；旧铁打制，锋利度一般' }),
+            Object.freeze({ type: '道具', name: '云海打捞服与潜水头盔', usage: '深入云海打捞时抵御云压与低温的防水装备', limits: '1 套；日常穿着维护' }),
+            Object.freeze({ type: '道具', name: '机械锚钩发射器', usage: '拉取沉物、攀爬或战场上钩抓牵制', limits: '1 具；装在右腕' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '阿祖尔达（XB2-CHAR-AZURDA-001）', affection: 90, trust: 94, relation: '抚养长大的巨神兽爷爷', info: '亲情羁绊；长期载着莱克斯在云海漂泊打捞，视如亲孙' }),
+            Object.freeze({ character: '科琳（XB2-CHAR-CORINNE-001）', affection: 84, trust: 90, relation: '凡塞特村慈祥阿姨', info: '亲情羁绊；在凡塞特村照料莱克斯成长的长辈，莱克斯常寄打捞收入回家' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'XB2-CHAR-PYRA-001',
+      primaryWork: 'xb2',
+      works: ['xb2'],
+      name: '焰',
+      roleLabel: '女主',
+      isMaleProtagonist: false,
+      aliases: ['XB2-CHAR-PYRA-001', '焰', 'pyra'],
+      pronoun: '女',
+      age: 500,
+      appearance: '绯红短发，红宝石色双眸，胸口嵌祖母绿半心形核心水晶，身高163cm，体态曼妙；着红白金配色高领紧身战斗服，持炎之圣杯剑。',
+      personality: '温柔体贴、善解人意、擅长料理；心底藏着对五百年前惨剧的自责与对自身力量的畏惧，渴望前往乐园。',
+      raceOrigin: '异刃（天之圣杯人格之一）',
+      languageAndAddress: '通用语；语气温婉有礼，自称“我”',
+      originSummary: '在沉船深处沉睡五百年的火属性天之圣杯，背负着前往世界树顶端乐园的愿望。',
+      openingByWork: Object.freeze({
+        xb2: Object.freeze({
+          chapter: 1,
+          location: '阿尔特斯·云海-古代船-深层密室-封印舱-圣杯沉睡台',
+          scene: '沉睡五百年的古代船封印舱悄然开启，微弱火光映出踏入密室的少年身影；你从漫长静默中苏醒，准备缔结分命的御刃契约并托付前往“乐园”的心愿。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '炎之天之圣杯以太', summary: '操控炽烈火焰以太与强力炎刃战技，力量远超常规异刃', limits: '顾忌圣杯之力失控而主动压制输出上限' }),
+            Object.freeze({ name: '圣杯分命共鸣', summary: '可将半边核心水晶分予御刃者延续生命，但伤势也会双向共享', limits: '必须建立在自愿契约之上，痛觉与致命伤互通' }),
+            Object.freeze({ name: '精湛料理与照料', summary: '精通各式阿尔特斯料理，善于用温暖照顾安抚同伴', limits: '需食材与炊具' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '炎之圣杯剑', usage: '凝聚炽炎以太的圣杯专属长剑，可与御刃者协同爆发', limits: '1 把；与核心水晶绑定召唤' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '阿祖尔达（XB2-CHAR-AZURDA-001）', affection: 74, trust: 85, relation: '五百年前的巨神兽老友', info: '知晓焰与光沉睡在古代船的旧识，一直默默守望约定' }),
+            Object.freeze({ character: '光（XB2-CHAR-MYTHRA-001）', affection: 88, trust: 95, relation: '同核共生的另一人格本体', info: '共享同一核心与五百年前全部记忆的半身，目前仍沉睡在深层意识中' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'XB2-CHAR-MYTHRA-001',
+      primaryWork: 'xb2',
+      works: ['xb2', 'torna'],
+      name: '光',
+      roleLabel: '女主',
+      isMaleProtagonist: false,
+      aliases: ['XB2-CHAR-MYTHRA-001', 'TORNA-CHAR-MYTHRA-001', '光', 'mythra'],
+      pronoun: '女',
+      age: 500,
+      appearance: '亮金色长发，金绿色双眸，胸口嵌祖母绿核心水晶，身高163cm；着白金与墨黑配色高贵战斗礼装，持光之圣杯大剑。',
+      personality: '外傲内柔、自信锐利、嘴硬心软；极其害怕自身毁灭性的光之力再度失控伤害身边的人。',
+      raceOrigin: '异刃（天之圣杯本体人格）',
+      languageAndAddress: '通用语；语气干脆直率带点傲娇，自称“我”',
+      originSummary: '掌握光以太与因果律预测的天之圣杯本体，与焰共享同一核心与记忆。',
+      openingByWork: Object.freeze({
+        xb2: Object.freeze({
+          chapter: 4,
+          location: '英维迪亚烈-尤拉雅腹中-加丰特-佣兵村落-村中心-休整营地',
+          scene: '奥莱斯罗遗迹决战之后，你在沉睡五百年后首度以“光”的本体姿态公开现身；清晨的加丰特佣兵村薄雾未散，你迎着众人惊疑与关切的目光，准备揭开圣杯双人格的过往并踏上前往莫尔·阿尔丹与印多林的旅途。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '光之天之圣杯以太', summary: '掌控高纯度光属性以太爆发与轨道兵器塞壬支援权限', limits: '顾忌五百年前伊拉惨剧，严禁轻易全力解放' }),
+            Object.freeze({ name: '因果律预测', summary: '在实战中预判敌方数秒后的动作轨迹，大幅强化闪避与精准反击', limits: '受情绪波动与反以太力场干扰' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '光之圣杯大剑', usage: '释放高威光束斩击与以太共振的圣杯本体大剑', limits: '1 把；与核心水晶绑定召唤' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '莱克斯（XB2-CHAR-REX-001）', affection: 65, trust: 72, relation: '缔结分命契约的现任御刃者', info: '刚在奥莱斯罗遗迹拼命保护同伴的少年，光嘴硬督促他却真正在意其安危' }),
+            Object.freeze({ character: '焰（XB2-CHAR-PYRA-001）', affection: 88, trust: 95, relation: '同核共生的另一人格半身', info: '共享同一核心水晶与全部感官记忆，可按需互相切换' }),
+            Object.freeze({ character: '尼娅（XB2-CHAR-NIA-001）', affection: 58, trust: 66, relation: '同甘共苦的旅途伙伴', info: '古拉少女御刃者，常互怼吐槽却在危难中极其可靠' }),
+            Object.freeze({ character: '托拉（XB2-CHAR-TORA-001）', affection: 52, trust: 60, relation: '同行诺彭技师伙伴', info: '热心制造人造异刃珀比的诺彭同伴' }),
+            Object.freeze({ character: '珀比（XB2-CHAR-POPPI-001）', affection: 54, trust: 65, relation: '同行人造异刃伙伴', info: '托拉打造的礼貌人造异刃，在队伍中担任前排护卫' }),
+            Object.freeze({ character: '阿祖尔达（XB2-CHAR-AZURDA-001）', affection: 75, trust: 85, relation: '五百年前的巨神兽老友', info: '熟知五百年前圣杯大战与伊拉往事的老友，现以幼体形态同行' }),
+          ]),
+        }),
+        torna: Object.freeze({
+          chapter: 3,
+          location: '阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地',
+          scene: '天之圣杯的光辉闪耀在阿莱塔王都近郊的演武场，你作为阿德尔的御刃伙伴正协助整备抗灭民兵防线，即将与劳拉、真一行汇合共抗灭灾。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '光之天之圣杯以太', summary: '以全盛光以太与塞壬轨道支援压制灭灾战局', limits: '情绪失控时有波及友军与破坏地形的巨大风险' }),
+            Object.freeze({ name: '因果律预测', summary: '高速洞悉战场走向与敌人致命破绽', limits: '高度集中时对御刃者同步要求高' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '光之圣杯大剑', usage: '全盛时期的圣杯光属性主力大剑', limits: '1 把；与核心水晶绑定召唤' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '阿德尔（TORNA-CHAR-ADDAM-001）', affection: 70, trust: 76, relation: '唤醒自己的御刃者', info: '伊拉抗灭民兵领袖，平时爱逗光生气但关键时刻极具担当' }),
+            Object.freeze({ character: '雨果（TORNA-CHAR-HUGO-001）', affection: 56, trust: 66, relation: '莫尔·阿尔丹皇帝盟友', info: '阿德尔的莫逆老友，率帝国力量支援伊拉对抗灭' }),
+            Object.freeze({ character: '邦蒂（TORNA-CHAR-BRIGHID-001）', affection: 48, trust: 58, relation: '针锋相对又彼此认可的皇室异刃', info: '雨果的苍炎异刃，双方常在性格与战斗方式上较劲' }),
+            Object.freeze({ character: '艾盖翁（TORNA-CHAR-AEGAEON-001）', affection: 46, trust: 60, relation: '稳重可靠的皇室异刃盟友', info: '雨果的水属性皇室异刃，沉稳持重' }),
+            Object.freeze({ character: '阿祖尔达（TORNA-CHAR-AZURDA-001）', affection: 65, trust: 75, relation: '协助民兵团的巨神兽盟友', info: '成熟期巨神兽，在伊拉战事中支援阿德尔与光' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'XB2-CHAR-NIA-001',
+      primaryWork: 'xb2',
+      works: ['xb2'],
+      name: '尼娅',
+      roleLabel: '女主',
+      isMaleProtagonist: false,
+      aliases: ['XB2-CHAR-NIA-001', 'XB3-CHAR-NIA-001', '尼娅', '尼亚', 'nia'],
+      pronoun: '女',
+      age: 16,
+      appearance: '银灰短发配古拉猫耳，琥珀色双眸，身高148cm，娇小灵动；着黄蓝配色兜帽连体作战服与深色护腿，伴随白虎多罗马克。',
+      personality: '嘴毒心软、机敏泼辣、爱吐槽但极重情义；内心背负食人种身份的隐秘自卑，害怕被同伴排斥。',
+      raceOrigin: '食人种（对外自称古拉族御刃者）',
+      languageAndAddress: '通用语；说话直爽带俏皮吐槽，自称“我”',
+      originSummary: '曾跟随伊拉组织的古拉少女御刃者，实为拥有强悍治愈与细胞再生之力的食人种。',
+      openingByWork: Object.freeze({
+        xb2: Object.freeze({
+          chapter: 1,
+          location: '阿尔特斯·云海-阿伐利缇亚商会-格尔德门特-交易甲板-伊拉登船区',
+          scene: '你带着白虎多罗马克随真与灭现身阿伐利缇亚商会的甲板，正在打量刚雇来的年轻打捞员与古代船打捞计划，尚未料到自己很快就会站到伊拉的对立面。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '水属性治愈与双环战技', summary: '与多罗马克协同释放水以太治疗术与敏捷环刃攻击', limits: '依赖与异刃的实时以太连结' }),
+            Object.freeze({ name: '食人种隐秘再生潜能', summary: '隐藏极深的细胞级治愈与生命干涉之力', limits: '极度抗拒暴露食人种真身，非生死关头绝不展露' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '水属性双环刃', usage: '与多罗马克共鸣使用的机动治疗与中近战环刃', limits: '1 对；与多罗马克连结' }),
+            Object.freeze({ type: '道具', name: '古拉风随身背囊', usage: '收纳急救药草与旅途日用品', limits: '1 只；随身携带' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '多罗马克（XB2-CHAR-DROMARCH-001）', affection: 88, trust: 94, relation: '如老管家与家人般忠诚的专属异刃', info: '始终称呼尼娅为“小姐”并细心守护的白虎异刃，知晓她的全部过往' }),
+            Object.freeze({ character: '真（XB2-CHAR-JIN-001）', affection: 42, trust: 48, relation: '曾收留自己的伊拉领袖', info: '将尼娅从追捕中救出并接纳进伊拉，尼娅心存感激但对其冷酷行动渐生疑虑' }),
+            Object.freeze({ character: '灭（XB2-CHAR-MALOS-001）', affection: 15, trust: 12, relation: '伊拉同伙（暗怀戒心）', info: '同属伊拉组织的强敌，尼娅反感他视人命如草芥的残暴作风' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'XB3-CHAR-NOAH-001',
+      primaryWork: 'xb3',
+      works: ['xb3'],
+      name: '诺亚',
+      roleLabel: '男主',
+      isMaleProtagonist: true,
+      aliases: ['XB3-CHAR-NOAH-001', '诺亚', 'noah'],
+      pronoun: '男',
+      age: 18,
+      appearance: '黑色长发束成高马尾，湛蓝双眸，身高174cm，身姿修长挺拔；着红黑配色科维斯战斗夹克，腰挂黑金送行笛，背负绯红蒙面之剑。',
+      personality: '沉静温和、深思熟虑、富有同理心；厌恶毫无意义的相互厮杀，作为送行者平等敬重敌我双方的生命。',
+      raceOrigin: '科维斯第九殖民地士兵 / 送行者',
+      languageAndAddress: '通用语；语气平静诚恳，自称“我”',
+      originSummary: '与兰兹、优妮从小一同长大的科维斯第九殖民地剑士与送行者，随身携带里克托付的神秘佩剑。',
+      openingByWork: Object.freeze({
+        xb3: Object.freeze({
+          chapter: 1,
+          location: '艾欧尼翁·森特欧姆尼亚-梅尔纳斯之肩-战场遗迹-第九殖民地前线-衔尾蛇觉醒区',
+          scene: '第九殖民地前线的硝烟尚未散尽，你轻握黑金送行笛，与兰兹、优妮整装待发，准备前往阿尔费托山谷拦截来自安格努斯的神秘运输目标。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '科维斯剑术与送行之笛', summary: '精准凌厉的剑技与送行者生命感知，吹奏笛曲安抚战场亡魂以太', limits: '尚未觉醒衔尾蛇互锁力量' }),
+            Object.freeze({ name: '幸运七（未拔出）', summary: '剑鞘内封存里克托付的神秘利刃，具备斩断寻常兵器无法破开之物的潜能', limits: '非绝境不轻易拔剑，真相尚未明了' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '蒙面之剑（内藏幸运七）', usage: '科维斯制式异刃长剑，剑鞘内藏神秘佩剑', limits: '1 把；可随时召唤' }),
+            Object.freeze({ type: '道具', name: '黑金送行笛', usage: '为敌我双方阵亡士兵吹奏送行曲的笛子', limits: '1 支；贴身珍藏' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '兰兹（XB3-CHAR-LANZ-001）', affection: 84, trust: 90, relation: '从小一起长大的发小挚友', info: '第九殖民地重装防卫手，自约兰牺牲后总是用嘴硬掩饰对同伴安全的担忧' }),
+            Object.freeze({ character: '优妮（XB3-CHAR-EUNIE-001）', affection: 84, trust: 90, relation: '从小一起长大的发小挚友', info: '第九殖民地医疗枪手，嘴毒心热，总能第一时间点破诺亚与兰兹的逞强' }),
+            Object.freeze({ character: '里克（XB3-CHAR-RIKU-001）', affection: 70, trust: 78, relation: '可靠的诺彭机械师伙伴', info: '第九殖民地工匠，将神秘之剑“幸运七”托付给诺亚并负责日常武器维护' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'XB3-CHAR-MIO-001',
+      primaryWork: 'xb3',
+      works: ['xb3'],
+      name: '弥央',
+      roleLabel: '女主',
+      isMaleProtagonist: false,
+      aliases: ['XB3-CHAR-MIO-001', '弥央', 'mio'],
+      pronoun: '女',
+      age: 19,
+      appearance: '银白齐肩短发配浅色猫耳，金琥珀双眸，胸口嵌红蓝交织菱形核心水晶，身高163cm；着白黑配色安格努斯战斗服，配白笛与双月环刃。',
+      personality: '温柔坚韧、细腻敏锐、责任感极强；正逼近十年寿命极限却不愿被怜悯，希望把剩下的时间活出自己的选择。',
+      raceOrigin: '安格努斯伽马殖民地士兵 / 送行者',
+      languageAndAddress: '通用语；语气柔和而坚定，自称“我”',
+      originSummary: '与圣奈、泰恩并肩作战的安格努斯送行者，因只剩最后三个月寿命而背负沉重倒计时。',
+      openingByWork: Object.freeze({
+        xb3: Object.freeze({
+          chapter: 1,
+          location: '艾欧尼翁·森特欧姆尼亚-梅尔纳斯之肩-阿尔费托山谷-安格努斯伽马小队前哨-出击阵地',
+          scene: '颈侧的命火印记只剩最后三个月期限，你轻触美雅留下的白笛，与圣奈、泰恩在伽马殖民地前线整装出发，前往阿尔费托山谷迎击科维斯精锐小队。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '双月环刃高速回避战技', summary: '身法灵动敏捷，擅长高速突进、闪避反击与牵制敌军视线', limits: '尚未觉醒衔尾蛇互锁，且剩三个月寿命逼近成人仪式期限' }),
+            Object.freeze({ name: '安格努斯送行之笛', summary: '以白笛吹奏送行旋律，抚慰战场逝者飘散的命火粒子', limits: '需战后片刻宁静吹奏' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '双月环刃', usage: '高速近战与中距回旋投掷的专属双环刃', limits: '1 对；可随时召唤' }),
+            Object.freeze({ type: '道具', name: '美雅留下的白笛', usage: '挚友美雅托付的送行白笛，寄托着珍贵回忆', limits: '1 支；贴身珍藏' }),
+            Object.freeze({ type: '道具', name: '随身日记本', usage: '默默记录倒计时日子与旅途感想的小本子', limits: '1 本；随身携带' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '圣奈（XB3-CHAR-SENA-001）', affection: 86, trust: 92, relation: '如亲姐妹般最亲密的搭档', info: '共同从欧米伽殖民地事故幸存并转入伽马殖民地的挚友，彼此最深的安心来源' }),
+            Object.freeze({ character: '泰恩（XB3-CHAR-TAION-001）', affection: 74, trust: 80, relation: '冷静细心的同队战术参谋', info: '伽马殖民地小队参谋，常以周密计划护住同伴，嘴硬却始终惦记弥央的剩余寿命' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'XBX-CHAR-CROSS-001',
+      primaryWork: 'xbx',
+      works: ['xbx'],
+      name: '克罗斯',
+      roleLabel: '默认主角',
+      isMaleProtagonist: true,
+      aliases: ['XBX-CHAR-CROSS-001', '克罗斯', 'cross'],
+      pronoun: '男',
+      age: 20,
+      appearance: '身形矫健的年轻人类外观，着 BLADE 新兵战术作战服，神情冷静专注。',
+      personality: '沉着果断、行动力强、适应力极高；虽失去坠毁前记忆，但在异星米拉的危机中始终可靠。',
+      raceOrigin: '白鲸号坠毁幸存者 / BLADE 新晋队员',
+      languageAndAddress: '通用语；言语干练务实，自称“我”',
+      originSummary: '在行星米拉星落盆地的救生舱中被艾尔玛唤醒的失忆幸存者，随后加入新洛杉矶的 BLADE 组织。',
+      openingByWork: Object.freeze({
+        xbx: Object.freeze({
+          chapter: 1,
+          location: '米拉·原始大陆-星落盆地-坠毁区-白鲸残骸-救生舱唤醒点',
+          scene: '暴雨冲刷着行星米拉的荒野，救生舱门在刺眼光芒中缓缓开启；失去坠毁前记忆的你睁开双眼，最先映入眼帘的是向你伸出手的艾尔玛。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '本能战术适应力', summary: '虽失去坠毁前记忆，身体仍保留出色的枪械射击、近战格斗与危机应变本能', limits: '刚从休眠苏醒，对行星米拉与新洛杉矶尚一无所知' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: 'BLADE 制式突击步枪与战术刀', usage: '艾尔玛递来的基础自卫枪械与近身军刀', limits: '1 套；基础制式装备' }),
+            Object.freeze({ type: '道具', name: '休眠舱通讯终端', usage: '用于定位与连接新洛杉矶通讯频道', limits: '1 台；基础配发' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '艾尔玛（XBX-CHAR-ELMA-001）', affection: 45, trust: 56, relation: '唤醒自己的恩人与引路指挥官', info: '刚在星落盆地开启救生舱救出自己的 BLADE 王牌大佐，冷静可靠' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'XBX-CHAR-ELMA-001',
+      primaryWork: 'xbx',
+      works: ['xbx'],
+      name: '艾尔玛',
+      roleLabel: '女主',
+      isMaleProtagonist: false,
+      aliases: ['XBX-CHAR-ELMA-001', '艾尔玛', 'elma'],
+      pronoun: '女',
+      age: 29,
+      appearance: '银白长发，青碧眼眸，小麦色肌肤，身高168cm，干练飒爽；着红白黑紧身 BLADE 指挥作战服，双腰配枪与双剑。',
+      personality: '沉着冷静、洞察敏锐、极富领袖魅力，总在关键时刻稳住全局，心底藏着关乎人类存亡的重大秘密。',
+      raceOrigin: '新洛杉矶 BLADE 特别行动组大佐',
+      languageAndAddress: '通用语；言辞沉稳精准，自称“我”',
+      originSummary: '负责领导搜索生命核心与开拓行星米拉的 BLADE 王牌指挥官。',
+      openingByWork: Object.freeze({
+        xbx: Object.freeze({
+          chapter: 1,
+          location: '米拉·原始大陆-星落盆地-坠毁区-白鲸残骸-求生营地',
+          scene: '白鲸号坠毁两个月后的星落盆地荒野上，你正独自巡逻搜寻散落的救生舱，探测仪突然捕捉到一具完好无损的休眠舱微弱生命信号。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '双枪双剑王牌战术', summary: '极高熟练度的双枪压制与双光刃突袭切换，兼备顶尖临场指挥力', limits: '面对大型异星原生物或舰队级火力仍需小队与机偶配合' }),
+            Object.freeze({ name: '生命核心情报与机偶统筹', summary: '熟知白鲸号核心系统、机偶整备与深空生存策略', limits: '涉及真身与核心机密须按剧情谨慎保密' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: 'BLADE 定制双枪与双光刃', usage: '远近无缝切换的王牌指挥官专属武装', limits: '1 套；维护精良' }),
+            Object.freeze({ type: '道具', name: '高精度生命舱探测终端', usage: '扫描米拉地表散落的救生舱与生命核心信号', limits: '1 台；BLADE 特制' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '林（XBX-CHAR-LIN-001）', affection: 76, trust: 82, relation: '视若妹妹的天才机械师下属', info: '师友亲情羁绊；13岁机偶整备天才，特别仰慕艾尔玛' }),
+            Object.freeze({ character: '范丹（XBX-CHAR-VANDHAM-001）', affection: 70, trust: 80, relation: '并肩作战的 BLADE 司令', info: '脾气火爆却绝对可靠的白鲸号老战友与直属上司' }),
+            Object.freeze({ character: '纳吉（XBX-CHAR-NAGI-001）', affection: 72, trust: 84, relation: '深信不疑的国防长官旧识', info: '新洛杉矶国防负责人，知晓诸多地球撤离前后的关键内情' }),
+            Object.freeze({ character: '道格（XBX-CHAR-DOUG-001）', affection: 68, trust: 78, relation: '长期默契配合的老搭档', info: '地球时期便一同执行任务的资深 BLADE 精英队员' }),
+            Object.freeze({ character: '伊琳娜（XBX-CHAR-IRINA-001）', affection: 70, trust: 78, relation: '忠诚干练的直属战友', info: '极其敬仰艾尔玛的 BLADE 斥候队长' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'TORNA-CHAR-LORA-001',
+      primaryWork: 'torna',
+      works: ['torna'],
+      name: '劳拉',
+      roleLabel: '女主',
+      isMaleProtagonist: false,
+      aliases: ['TORNA-CHAR-LORA-001', 'XB2-CHAR-LORA-001', '劳拉', '罗拉', 'lora'],
+      pronoun: '女',
+      age: 27,
+      appearance: '棕色微乱长发脑后轻束，琥珀色眼眸，身高169cm，身姿矫健灵活；着白甲束腰短衣与红褶短裙，手持长鞭织绳与格斗护腕。',
+      personality: '坚韧温暖、豁达重情、毫不把异刃当工具；与真、霞、米哈伊尔如同真正的一家人，在乱世中温柔而倔强。',
+      raceOrigin: '伊拉佣兵 / 真的御刃者',
+      languageAndAddress: '通用语；语气亲切爽利，自称“我”',
+      originSummary: '自幼在动荡中与真共鸣并相依为命的伊拉佣兵少女，与真、霞和收养的米哈伊尔一同在阿尔特斯各地行侠谋生。',
+      openingByWork: Object.freeze({
+        torna: Object.freeze({
+          chapter: 1,
+          location: '阿拉斯·伊拉王国-伊拉王国森林-边境林道-灭灾后营地-救援集结点',
+          scene: '灭灾席卷后的伊拉边境林道硝烟未散，你与真在林间营地安顿好收留的少年米哈伊尔，收紧长鞭准备启程前往费尔特利村寻找母亲的下落。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '编织长鞭与近身格斗连携', summary: '中距离灵活控场与快速体术切换，与真之间具备近乎完美的无缝切换默契', limits: '依赖体能与御刃者同步节奏' }),
+            Object.freeze({ name: '伊拉佣兵野外统筹', summary: '熟悉乱世行军、营地照料与保护同行家人', limits: '资金拮据，需靠佣兵委托维生' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '编织战斗长鞭与格斗护腕', usage: '劳拉惯用的中近距牵制与格斗武装', limits: '1 套；随身佩戴' }),
+            Object.freeze({ type: '道具', name: '亲手缝制的护身饰布', usage: '凝聚家人心意的随身纪念物', limits: '1 件；贴身珍藏' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '真（TORNA-CHAR-JIN-001）', affection: 92, trust: 96, relation: '十七年相依为命的最重要家人与异刃', info: '十岁意外共鸣以来彼此毫无主仆隔阂的灵魂依靠，厨艺极佳的温和剑士' }),
+            Object.freeze({ character: '霞（TORNA-CHAR-HAZE-001）', affection: 86, trust: 92, relation: '如亲姐妹般亲密的异刃家人', info: '劳拉的另一位风属性异刃，温柔细心，擅长以太压制与治愈' }),
+            Object.freeze({ character: '米哈伊尔（TORNA-CHAR-MIKHAIL-001）', affection: 82, trust: 80, relation: '波顿村收留的孤儿家人', info: '亲情羁绊；十二岁灭灾幸存少年，内向依赖劳拉与真，正学着帮大家做事' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'TORNA-CHAR-ADDAM-001',
+      primaryWork: 'torna',
+      works: ['torna'],
+      name: '阿德尔',
+      roleLabel: '男主',
+      isMaleProtagonist: true,
+      aliases: ['TORNA-CHAR-ADDAM-001', '阿德尔', 'addam'],
+      pronoun: '男',
+      age: 35,
+      appearance: '深棕短发微卷，灰蓝眼眸，身高190cm，高大挺拔；着白金蓝配色伊拉王族长袍护甲，腰悬长剑，神态豪爽大气。',
+      personality: '宽厚爽朗、机智亲民、极具担当；作为伊拉王族却毫无架子，但内心对天之圣杯光的毁灭潜能心怀敬畏。',
+      raceOrigin: '伊拉王族 / 抗灭民兵领袖 / 光的御刃者',
+      languageAndAddress: '通用语；语气豁达幽默，自称“我”',
+      originSummary: '唤醒天之圣杯光并组建伊拉民兵团对抗灭灾的传奇王族，与莫尔·阿尔丹皇帝雨果是莫逆之交。',
+      openingByWork: Object.freeze({
+        torna: Object.freeze({
+          chapter: 3,
+          location: '阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地',
+          scene: '阿莱塔王都近郊的演武场战旗猎猎，你与天之圣杯光正在整编抗灭民兵团，斥候传来劳拉、真一行与莫尔·阿尔丹皇帝雨果即将前来汇合的消息。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '伊拉王族剑术与民兵统帅', summary: '大开大合的王族剑法与出色凝聚力，深受伊拉平民与民兵爱戴', limits: '常须在王室政治掣肘与前线救援间权衡' }),
+            Object.freeze({ name: '天之圣杯御刃协同', summary: '可与光共鸣引动强大光以太迎战灭灾', limits: '内心敬畏光之力失控，极力把握解放尺度' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '伊拉王族长剑', usage: '配合圣杯协同或独自迎敌的精锻长剑', limits: '1 把；随身佩剑' }),
+            Object.freeze({ type: '道具', name: '抗灭民兵团令旗与行军图', usage: '调度各地民兵防线与救援路线', limits: '1 套；指挥随身物' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '光（TORNA-CHAR-MYTHRA-001）', affection: 70, trust: 76, relation: '契约御刃伙伴', info: '由自己唤醒的天之圣杯，常爱拌嘴耍脾气但彼此在战场上托付后背' }),
+            Object.freeze({ character: '雨果（TORNA-CHAR-HUGO-001）', affection: 86, trust: 92, relation: '童年相交的莫逆挚友', info: '莫尔·阿尔丹年轻皇帝，童年曾被阿德尔所救，如今率军驰援伊拉' }),
+            Object.freeze({ character: '米诺斯（TORNA-CHAR-MINOTH-001）', affection: 62, trust: 70, relation: '彼此敬重的旧识盟友', info: '离开因多拉教廷的食人种剑士，在灭灾中暗中相助' }),
+            Object.freeze({ character: '阿祖尔达（TORNA-CHAR-AZURDA-001）', affection: 66, trust: 76, relation: '信赖的巨神兽盟友', info: '成熟期巨神兽，协助民兵团运送与侦察' }),
+            Object.freeze({ character: '泽塔尔（TORNA-CHAR-ZETTAR-001）', affection: -35, trust: 8, relation: '心怀嫉妒的王叔政敌', info: '因未能与光共鸣而对阿德尔充满妒忌，常在朝堂掣肘民兵行动' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'FR-CHAR-MATTHEW-001',
+      primaryWork: 'fr',
+      works: ['fr'],
+      name: '马修',
+      roleLabel: '男主',
+      isMaleProtagonist: true,
+      aliases: ['FR-CHAR-MATTHEW-001', '马修', 'matthew'],
+      pronoun: '男',
+      age: 18,
+      appearance: '深黑偏棕长发半束，琥珀双眸，笑时微露标志性虎牙，身高175cm，精悍有力；着红棕无袖战甲背心与深色战裤，双手配衔尾蛇拳套。',
+      personality: '热血赤诚、重情重义、先挥拳再讲理的直肠子；嘴上冲动但极其护短，一心找回妹妹娜艾尔与失散的都市幸存者。',
+      raceOrigin: '都市幸存者 / 范达姆家后人（衔尾蛇拳手）',
+      languageAndAddress: '通用语；嗓门洪亮直白接地气，自称“我”',
+      originSummary: '在N袭击都市、爷爷冈多遇难后幸存的都市青年，与搭档 A 一同踏上寻找妹妹娜艾尔与族人的旅程。',
+      openingByWork: Object.freeze({
+        fr: Object.freeze({
+          chapter: 1,
+          location: '艾欧尼翁·森特欧姆尼亚-殖民地9-解放者营地-都市难民前线-马修与A会合区',
+          scene: '都市惨案后的森特欧姆尼亚荒野夜雾弥漫，你紧握衔尾蛇拳套，与冷静寡言的搭档 A 并肩搜寻妹妹娜艾尔与失散的都市幸存者。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '衔尾蛇拳套爆发格斗', summary: '以范达姆家拳法催动拳套内的衔尾蛇之力打出高威近战重击，可击碎殖民地命火之钟', limits: '直来直往容易上头，需要搭档提醒战术风险' }),
+            Object.freeze({ name: '荒野搜救与强韧体魄', summary: '充沛耐力与过人抗击打能力，擅长在黑雾荒野护送难民', limits: '面对高阶摩比斯或阿尔法仍须依靠同伴配合' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '衔尾蛇能量拳套', usage: '爷爷冈多传承的范达姆家核心拳套武装', limits: '1 对；随身佩戴' }),
+            Object.freeze({ type: '道具', name: '都市旧徽记与便携干粮', usage: '辨认失散都市幸存者与维持荒野行军', limits: '1 份；随身携带' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: 'A（FR-CHAR-A-001）', affection: 70, trust: 84, relation: '生死托付的冷静搭档', info: '在都市废墟救下重伤的马修后结伴同行，嘴毒冷静却总能稳住马修的冲动' }),
+            Object.freeze({ character: '娜艾尔（FR-CHAR-NAEL-001）', affection: 90, trust: 90, relation: '失散中的亲妹妹', info: '兄妹亲情羁绊；都市遭 N 袭击后下落不明，马修踏上旅途最深的牵挂' }),
+          ]),
+        }),
+      }),
+    }),
+    Object.freeze({
+      id: 'FR-CHAR-A-001',
+      primaryWork: 'fr',
+      works: ['fr'],
+      name: 'A',
+      roleLabel: '女主',
+      isMaleProtagonist: false,
+      aliases: ['FR-CHAR-A-001', 'a', '艾'],
+      pronoun: '女',
+      age: 20,
+      appearance: '银白齐耳短发，左耳戴红晶耳饰，冷冽青眸，身高167cm，清瘦修长；着灰白黑高领修身风衣式作战服，腰佩赤红单刃长剑。',
+      personality: '冷静通透、言简意赅、带一丝不动声色的冷幽默；总能在冲动失控时点破要害，珍视生命自由选择的可能。',
+      raceOrigin: '翁托斯意识分离出的良心与观测者',
+      languageAndAddress: '通用语；语调平淡干脆、口头禅“真让人头疼”，自称“我”',
+      originSummary: '在起源异变中脱离阿尔法而诞生的独立存在，持有阿尔维斯的记忆与良心，选择站在自由生命一侧。',
+      openingByWork: Object.freeze({
+        fr: Object.freeze({
+          chapter: 1,
+          location: '艾欧尼翁·森特欧姆尼亚-殖民地9-解放者营地-都市难民前线-马修与A会合区',
+          scene: '起源异变后的森特欧姆尼亚荒野黑雾涌动，你手按赤红长剑冷静观察远处逼近的摩比斯异象，顺手拉住随时要冲出去挥拳的马修，继续追查都市幸存者的踪迹。',
+          abilities: Object.freeze([
+            Object.freeze({ name: '先知视野与精准剑术', summary: '敏锐捕捉空间异常、黑雾波动与因果先机，单刃剑技精准干练', limits: '仅保留翁托斯良心与部分观测权，无法单人强行重置起源' }),
+            Object.freeze({ name: '以太治愈与起源解析', summary: '提供稳定战地治疗并解读记忆空间与阿尔法的异变规则', limits: '不可违背自由意志替同伴代做选择' }),
+          ]),
+          items: Object.freeze([
+            Object.freeze({ type: '武器', name: '赤红单刃长剑', usage: '精准格挡、斩击与引导以太治愈术的专属配剑', limits: '1 把；随身携带' }),
+            Object.freeze({ type: '道具', name: '左耳红晶耳饰', usage: '与翁托斯本源共鸣的核心结晶碎片', limits: '1 枚；贴身佩戴' }),
+          ]),
+          relationships: Object.freeze([
+            Object.freeze({ character: '马修（FR-CHAR-MATTHEW-001）', affection: 70, trust: 84, relation: '冲动赤诚的并肩搭档', info: '在都市惨案后救下的范达姆家青年，嘴上常说头疼却极欣赏他的自由意志' }),
+            Object.freeze({ character: '修尔克（FR-CHAR-SHULK-001）', affection: 66, trust: 78, relation: '理解旧世界渊源的解放者导师', info: '知晓阿尔维斯旧日羁绊的旧时代英雄，尊重 A 的独立人格' }),
+            Object.freeze({ character: '莱克斯（FR-CHAR-REX-001）', affection: 62, trust: 74, relation: '爽朗可靠的解放者联合领袖', info: '与修尔克并肩守望殖民地9的旧时代英雄，认可 A 站在自由生命一侧的选择' }),
+          ]),
+        }),
+      }),
+    }),
+  ]);
+
+  function protagonistOpeningDefaults(preset, workId = '') {
+    if (!preset) return null;
+    const resolvedWork = WORKS[workId] ? workId : preset.primaryWork;
+    const byWork = preset.openingByWork?.[resolvedWork]
+      || preset.openingByWork?.[preset.primaryWork]
+      || null;
+    if (!byWork) return null;
+    const maxChapter = workChapters(resolvedWork).length;
+    const chapter = Math.max(1, Math.min(maxChapter, Number(byWork.chapter) || 1));
+    return {
+      workId: resolvedWork,
+      chapter,
+      location: safeText(byWork.location).trim() || chapterDefaultLocation(resolvedWork, chapter),
+      scene: safeText(byWork.scene).trim(),
+      abilities: Array.isArray(byWork.abilities) ? byWork.abilities.map(item => ({ ...item })) : [],
+      items: Array.isArray(byWork.items) ? byWork.items.map(item => ({ ...item })) : [],
+      relationships: Array.isArray(byWork.relationships) ? byWork.relationships.map(item => ({ ...item })) : [],
+    };
+  }
+
+  const PRESET_OPENING_LOCATIONS = new Set(
+    PLAYABLE_PROTAGONISTS.flatMap(item => Object.values(item.openingByWork || {}).map(entry => safeText(entry?.location).trim())).filter(Boolean),
+  );
+  const PRESET_OPENING_SCENES = new Set(
+    PLAYABLE_PROTAGONISTS.flatMap(item => Object.values(item.openingByWork || {}).map(entry => safeText(entry?.scene).trim())).filter(Boolean),
+  );
+
+  const ALL_MALE_PROTAGONIST_NAMES = Object.freeze([
+    'XB1-CHAR-SHULK-001', 'FR-CHAR-SHULK-001', '修尔克', '舒尔克', 'shulk',
+    'XB2-CHAR-REX-001', 'FR-CHAR-REX-001', '莱克斯', '雷克斯', 'rex',
+    'XB3-CHAR-NOAH-001', '诺亚', 'noah',
+    'XBX-CHAR-CROSS-001', '克罗斯', 'cross',
+    'TORNA-CHAR-ADDAM-001', '阿德尔', 'addam',
+    'FR-CHAR-MATTHEW-001', '马修', 'matthew',
+  ]);
+
+  const ORIGINAL_PROTAGONIST_IDENTITIES = Object.freeze({
+    xb1: Object.freeze(['XB1-CHAR-SHULK-001', '修尔克', '舒尔克']),
+    xb2: Object.freeze(['XB2-CHAR-REX-001', '莱克斯', '雷克斯']),
+    xb3: Object.freeze(['XB3-CHAR-NOAH-001', '诺亚']),
+    xbx: Object.freeze(['XBX-CHAR-CROSS-001', 'Cross', '克罗斯']),
+    torna: Object.freeze(['TORNA-CHAR-ADDAM-001', '阿德尔']),
+    fc: Object.freeze(['XB1-CHAR-SHULK-001', 'FC-CHAR-SHULK-001', '修尔克', '舒尔克']),
+    fr: Object.freeze(['FR-CHAR-MATTHEW-001', '马修']),
+  });
+
+  function playableProtagonistById(id) {
+    const key = safeText(id).trim();
+    if (!key) return null;
+    return PLAYABLE_PROTAGONISTS.find(item => item.id === key) || null;
+  }
+
+  function playableProtagonistByName(name, workId = '') {
+    const lower = safeText(name).trim().toLowerCase();
+    if (!lower) return null;
+    const inWork = PLAYABLE_PROTAGONISTS.find(
+      item => (!workId || item.works.includes(workId))
+        && item.aliases.some(alias => alias.toLowerCase() === lower),
+    );
+    if (inWork) return inWork;
+    return PLAYABLE_PROTAGONISTS.find(
+      item => item.aliases.some(alias => alias.toLowerCase() === lower),
+    ) || null;
+  }
+
+  function defaultPlayedProtagonistForWork(workId) {
+    const resolved = WORKS[workId] ? workId : DEFAULT_WORK_ID;
+    return PLAYABLE_PROTAGONISTS.find(item => item.works.includes(resolved)) || PLAYABLE_PROTAGONISTS[0];
+  }
+
+  function deriveIdentityFlowMode(flow = {}) {
+    const explicit = safeText(flow?.protagonistMode).trim();
+    if (['replace', 'play_original', 'coexist', 'absent'].includes(explicit)) return explicit;
+    if (flow?.protagonistExists === 'no') return 'absent';
+    if (flow?.replaceAllProtagonists === 'no') return 'coexist';
+    return 'replace';
+  }
+
+  function isOriginalProtagonistIdentity(workId, name, worldline = {}) {
+    if (safeText(worldline.原著主角处理模式).trim() === '扮演原著主角') return true;
+    if (worldline.是否是原著主角 === true) return true;
+    if (worldline.原著主角是否存在 === false || worldline.顶替所有原著主角 === true) return false;
+    const normalizedName = safeText(name).trim().toLowerCase();
+    if (!normalizedName) return false;
+    return (ORIGINAL_PROTAGONIST_IDENTITIES[workId] ?? [])
+      .some(identity => safeText(identity).trim().toLowerCase() === normalizedName);
+  }
+
+  function cloneMvuData(value) {
+    try {
+      return JSON.parse(JSON.stringify(value));
+    } catch {
+      return value;
+    }
+  }
+
+  function liveContext() {
+    try {
+      return HOST.SillyTavern?.getContext?.() ?? ctx;
+    } catch {
+      return ctx;
+    }
+  }
+
+  function hostMessageIndex(option = {}) {
+    const messages = Array.isArray(liveContext()?.chat) ? liveContext().chat : [];
+    const requested = option.message_id;
+    if (requested === undefined || requested === null || requested === 'latest') {
+      for (let index = messages.length - 1; index >= 0; index--) {
+        if (!messages[index]?.is_system) return index;
+      }
+      return messages.length - 1;
+    }
+    const numeric = Number(requested);
+    return Number.isInteger(numeric) && numeric >= 0 && numeric < messages.length ? numeric : -1;
+  }
+
+  function readHostMessageMvu(message) {
+    const swipe = Number(message?.swipe_id ?? 0);
+    const slot = Array.isArray(message?.variables)
+      ? message.variables[swipe] ?? message.variables[0]
+      : message?.variables;
+    return slot && typeof slot === 'object' && slot.stat_data && typeof slot.stat_data === 'object'
+      ? slot
+      : null;
+  }
+
+  function getStoredHostMvuData(option = {}) {
+    const context = liveContext();
+    if (option.type === 'chat') {
+      const metadata = context?.chatMetadata ?? context?.chat_metadata;
+      const stored = metadata?.variables;
+      if (stored?.stat_data && typeof stored.stat_data === 'object') return stored;
+      return null;
+    }
+    const messages = Array.isArray(context?.chat) ? context.chat : [];
+    const message = messages[hostMessageIndex(option)];
+    return readHostMessageMvu(message);
+  }
+
+  function getHostMvuData(option = {}) {
+    return getStoredHostMvuData(option)
+      ?? { stat_data: createFallbackStatData(), display_data: {}, delta_data: {} };
+  }
+
+  async function writeHostMvuData(data, option = {}) {
+    const stored = cloneMvuData(data);
+    const context = liveContext();
+    if (option.type === 'chat') {
+      const metadata = context?.chatMetadata ?? context?.chat_metadata;
+      if (metadata && typeof metadata === 'object') metadata.variables = stored;
+      context?.saveMetadataDebounced?.();
+      await context?.saveChat?.();
+      return;
+    }
+    const messages = Array.isArray(context?.chat) ? context.chat : [];
+    const index = hostMessageIndex(option);
+    const message = messages[index];
+    if (!message) return;
+    const swipe = Number(message.swipe_id ?? 0);
+    if (!Array.isArray(message.variables)) message.variables = [];
+    const swipeCount = Math.max(1, Array.isArray(message.swipes) ? message.swipes.length : 1);
+    for (let slot = 0; slot < swipeCount; slot++) {
+      if (!message.variables[slot] || typeof message.variables[slot] !== 'object') {
+        message.variables[slot] = {};
+      }
+    }
+    message.variables[swipe] = stored;
+    context?.saveChatDebounced?.();
+    await context?.saveChat?.();
+  }
+
+  function installMvuHostBridge() {
+    if (!mvu || mvuHostBridgeInstalled || mvu.__xbwHostBridgeInstalled === true) return;
+    const nativeGet = typeof mvu.getMvuData === 'function' ? mvu.getMvuData.bind(mvu) : null;
+    const nativeReplace = typeof mvu.replaceMvuData === 'function' ? mvu.replaceMvuData.bind(mvu) : null;
+    try {
+      mvu.getMvuData = option => {
+        const stored = getStoredHostMvuData(option);
+        if (stored?.stat_data && typeof stored.stat_data === 'object') return stored;
+        try {
+          const native = nativeGet?.(option);
+          if (native?.stat_data && typeof native.stat_data === 'object') return native;
+        } catch {
+          // Luker's iframe helper can temporarily expose an empty chat array.
+        }
+        return getHostMvuData(option);
+      };
+      mvu.replaceMvuData = async (data, option) => {
+        try {
+          if (nativeReplace) await nativeReplace(data, option);
+        } catch {
+          // Persist through the host chat below when the iframe helper cannot write.
+        }
+        await writeHostMvuData(data, option);
+        return true;
+      };
+      mvuHostBridgeInstalled = true;
+      try {
+        Object.defineProperty(mvu, '__xbwHostBridgeInstalled', {
+          value: true,
+          enumerable: false,
+          configurable: false,
+          writable: false,
+        });
+      } catch {
+        try {
+          mvu.__xbwHostBridgeInstalled = true;
+        } catch {
+          // The bridge is already installed on this instance for the current script lifetime.
+        }
+      }
+    } catch (error) {
+      console.warn('[Xenoblade world] MVU host fallback unavailable', error);
+    }
+  }
+
+  function ensureMvuInstance() {
+    const candidate = HOST.Mvu?.getMvuData
+      ? HOST.Mvu
+      : (mvu?.getMvuData ? mvu : globalThis.Mvu);
+    if (!candidate?.getMvuData) return null;
+    if (candidate !== mvu) {
+      mvu = candidate;
+      mvuHostBridgeInstalled = false;
+    }
+    installMvuHostBridge();
+    return mvu;
+  }
+
+  function ensureStyles() {
+    const existing = DOC.getElementById('xbw-opening-style');
+    if (existing) {
+      if (existing.textContent !== OPENING_CSS) existing.textContent = OPENING_CSS;
+      return;
+    }
+    const style = DOC.createElement('style');
+    style.id = 'xbw-opening-style';
+    style.textContent = OPENING_CSS;
+    DOC.head.append(style);
+  }
+
+  function uid() {
+    if (ctx?.uuidv4) return ctx.uuidv4();
+    if (HOST.crypto?.randomUUID) return HOST.crypto.randomUUID();
+    return `xbw-${Date.now()}-${Math.random().toString(16).slice(2)}`;
+  }
+
+  function nowIso() {
+    return new Date().toISOString();
+  }
+
+  function parseJson(value, fallback) {
+    try {
+      return JSON.parse(value);
+    } catch {
+      return fallback;
+    }
+  }
+
+  function getStorage() {
+    try {
+      return HOST.localStorage;
+    } catch {
+      return null;
+    }
+  }
+
+  function loadProfileStore() {
+    const storage = getStorage();
+    const parsed = parseJson(storage?.getItem(PROFILE_KEY) ?? '', null);
+    if (!parsed || parsed.schemaVersion !== 1 || !Array.isArray(parsed.profiles)) {
+      return { schemaVersion: 1, profiles: [] };
+    }
+    return parsed;
+  }
+
+  function saveProfileStore(store) {
+    getStorage()?.setItem(PROFILE_KEY, JSON.stringify({
+      schemaVersion: 1,
+      profiles: store.profiles,
+    }));
+  }
+
+  function loadSettings() {
+    const parsed = parseJson(getStorage()?.getItem(SETTINGS_KEY) ?? '', null);
+    return {
+      schemaVersion: 1,
+      selectedProfileId: parsed?.selectedProfileId ?? '',
+      detailedCharacterLimit: Math.max(1, Math.min(8, Number(parsed?.detailedCharacterLimit) || 3)),
+      lastCategory: parsed?.lastCategory ?? '全部',
+    };
+  }
+
+  function saveSettings(settings) {
+    getStorage()?.setItem(SETTINGS_KEY, JSON.stringify({
+      schemaVersion: 1,
+      selectedProfileId: settings.selectedProfileId ?? '',
+      detailedCharacterLimit: Math.max(1, Math.min(8, Number(settings.detailedCharacterLimit) || 3)),
+      lastCategory: settings.lastCategory ?? '全部',
+    }));
+  }
+
+  function getDraftKey(profileId) {
+    const chatId = safeText(ctx?.chatId || ctx?.getCurrentChatId?.() || 'current');
+    return `${DRAFT_PREFIX}${chatId}:${safeText(profileId)}`;
+  }
+
+  function loadDraft(profileId) {
+    if (!profileId) return null;
+    const parsed = parseJson(getStorage()?.getItem(getDraftKey(profileId)) ?? '', null);
+    if (!parsed || parsed.profileId !== profileId) return null;
+    return normalizeProfile(parsed);
+  }
+
+  function saveDraft(profile) {
+    if (!profile?.profileId) return;
+    getStorage()?.setItem(getDraftKey(profile.profileId), JSON.stringify(profile));
+  }
+
+  function clearDraft(profileId) {
+    if (profileId) getStorage()?.removeItem(getDraftKey(profileId));
+  }
+
+  function blankProfile() {
+    const timestamp = nowIso();
+    return {
+      schemaVersion: 1,
+      profileId: uid(),
+      profileName: '新角色档案',
+      createdAt: timestamp,
+      updatedAt: timestamp,
+      identityFlow: {
+        protagonistMode: 'replace',
+        playedProtagonistId: '',
+        protagonistExists: 'yes',
+        replaceAllProtagonists: 'yes',
+        originalEventBearer: 'player',
+      },
+      identity: {
+        name: '',
+        pronoun: '男',
+        age: 18,
+        appearance: '',
+        personality: '',
+        raceOrigin: '',
+        languageAndAddress: '',
+        originType: '原作世界本地人',
+      },
+      origin: {
+        summary: '',
+      },
+      opening: {
+        workId: 'xb2',
+        work: '异度之刃2',
+        version: '异度之刃2 / 1.0',
+        chapter: 1,
+        chapterName: chapterLabel('xb2', 1),
+        location: '',
+        timePoint: '',
+        customScene: '',
+      },
+      generationSettings: {
+        detailedCharacterLimit: 3,
+      },
+      abilities: [],
+      items: [],
+      relationships: [],
+      lastBuild: {
+        structuredSummary: '',
+        openingText: '',
+      },
+    };
+  }
+
+  function normalizeProfile(raw) {
+    const base = blankProfile();
+    if (!raw || typeof raw !== 'object' || raw.schemaVersion !== 1) return base;
+    const rawOpening = raw.opening && typeof raw.opening === 'object' ? raw.opening : {};
+    const workId = WORKS[rawOpening.workId] ? rawOpening.workId : inferWorkId(rawOpening.work);
+    const config = workConfig(workId);
+    const chapter = Math.max(1, Math.min(config.chapters.length, Number(rawOpening.chapter) || 1));
+    const mergedFlow = { ...base.identityFlow, ...(raw.identityFlow ?? {}) };
+    const protagonistMode = deriveIdentityFlowMode(mergedFlow);
+    const playedPreset = playableProtagonistById(mergedFlow.playedProtagonistId)
+      || (protagonistMode === 'play_original' ? defaultPlayedProtagonistForWork(workId) : null);
+    return {
+      ...base,
+      ...raw,
+      profileId: safeText(raw.profileId) || base.profileId,
+      profileName: safeText(raw.profileName) || base.profileName,
+      identityFlow: {
+        ...mergedFlow,
+        protagonistMode,
+        playedProtagonistId: playedPreset?.id || '',
+        protagonistExists: protagonistMode === 'absent' ? 'no' : 'yes',
+        replaceAllProtagonists: protagonistMode === 'replace' ? 'yes' : 'no',
+        originalEventBearer: ['player', 'other', 'none'].includes(mergedFlow.originalEventBearer)
+          ? mergedFlow.originalEventBearer
+          : 'player',
+      },
+      identity: { ...base.identity, ...(raw.identity ?? {}) },
+      origin: { ...base.origin, ...(raw.origin ?? {}) },
+      opening: {
+        ...base.opening,
+        ...rawOpening,
+        workId,
+        work: config.name,
+        version: config.version,
+        chapter,
+        chapterName: chapterLabel(workId, chapter),
+      },
+      generationSettings: { ...base.generationSettings, ...(raw.generationSettings ?? {}) },
+      abilities: Array.isArray(raw.abilities) ? raw.abilities : [],
+      items: Array.isArray(raw.items) ? raw.items : [],
+      relationships: Array.isArray(raw.relationships) ? raw.relationships : [],
+      lastBuild: { ...base.lastBuild, ...(raw.lastBuild ?? {}) },
+    };
+  }
+
+  function createSelect(name, values) {
+    const select = DOC.createElement('select');
+    select.name = name;
+    values.forEach(([value, label]) => {
+      const option = DOC.createElement('option');
+      option.value = value;
+      option.textContent = label;
+      select.append(option);
+    });
+    return select;
+  }
+
+  function makeField(labelText, control, hint = '') {
+    const label = DOC.createElement('label');
+    label.className = 'xbw-field';
+    if (control.tagName === 'TEXTAREA') label.className += ' xbw-field-wide';
+    const title = DOC.createElement('span');
+    title.className = 'xbw-label';
+    title.textContent = labelText;
+    label.append(title, control);
+    if (hint) {
+      const help = DOC.createElement('small');
+      help.textContent = hint;
+      label.append(help);
+    }
+    return label;
+  }
+
+  function input(name, type = 'text', value = '') {
+    const element = DOC.createElement('input');
+    element.name = name;
+    element.type = type;
+    element.value = value ?? '';
+    return element;
+  }
+
+  function textarea(name, value = '', rows = 3) {
+    const element = DOC.createElement('textarea');
+    element.name = name;
+    element.rows = rows;
+    element.value = value ?? '';
+    return element;
+  }
+
+  function setControlGuide(control, guide) {
+    control.placeholder = guide;
+    control.title = guide;
+  }
+
+  function option(value, label) {
+    const button = DOC.createElement('button');
+    button.type = 'button';
+    button.className = 'xbw-button';
+    button.dataset.value = value;
+    button.textContent = label;
+    return button;
+  }
+
+  function section(titleText, badgeText = '', variant = '') {
+    const sectionEl = DOC.createElement('section');
+    sectionEl.className = `xbw-section${variant ? ` xbw-section-${variant}` : ''}`;
+    const heading = DOC.createElement('h3');
+    if (badgeText) {
+      const badge = DOC.createElement('span');
+      badge.className = `xbw-step-badge${variant === 'profile' ? ' is-util' : ''}`;
+      badge.textContent = badgeText;
+      heading.append(badge);
+    }
+    const label = DOC.createElement('span');
+    label.textContent = titleText;
+    heading.append(label);
+    sectionEl.append(heading);
+    return sectionEl;
+  }
+
+  function addProfileActions(sectionEl) {
+    const row = DOC.createElement('div');
+    row.className = 'xbw-actions xbw-profile-actions';
+    const select = createSelect('profile', []);
+    select.id = 'xbw-profile-select';
+    const buttons = [
+      ['new', '新建'],
+      ['save', '保存'],
+      ['rename', '重命名'],
+      ['delete', '删除'],
+      ['import', '导入'],
+      ['export', '导出当前'],
+      ['backup', '备份全部'],
+    ];
+    row.append(select);
+    buttons.forEach(([action, label]) => {
+      const button = option(action, label);
+      button.dataset.action = action;
+      row.append(button);
+    });
+    sectionEl.append(row);
+    const hiddenFile = DOC.createElement('input');
+    hiddenFile.type = 'file';
+    hiddenFile.accept = '.json,application/json';
+    hiddenFile.hidden = true;
+    hiddenFile.id = 'xbw-profile-import';
+    sectionEl.append(hiddenFile);
+    return { row, select, hiddenFile };
+  }
+
+  function addIdentityFlow(sectionEl) {
+    const mode = createSelect('protagonistMode', [
+      ['replace', '顶替原著主角（默认 · 原创身份上位，隐藏全作男主，保留女主）'],
+      ['play_original', '扮演原著主角本人（直接演原作男/女主，自动隐藏同名 NPC）'],
+      ['coexist', '原著主角共存（原创身份，不顶替，全作主角保留原位）'],
+      ['absent', '原著主角不存在（全作男主不登场，保留女主）'],
+    ]);
+    const playedSelect = createSelect('playedProtagonistId', []);
+    const applyPresetBtn = option('apply-protagonist-preset', '一键填入该角色设定');
+    applyPresetBtn.id = 'xbw-apply-protagonist-preset';
+    applyPresetBtn.className += ' xbw-secondary';
+    const bearer = createSelect('originalEventBearer', [
+      ['player', '由玩家承担'],
+      ['other', '由其他原作角色承担'],
+      ['none', '无人承担时不发生'],
+    ]);
+    mode.id = 'xbw-protagonist-mode';
+    playedSelect.id = 'xbw-played-protagonist';
+    bearer.id = 'xbw-event-bearer';
+
+    const modeField = makeField('原著主角处理方式', mode);
+    modeField.classList.add('xbw-field-wide');
+
+    const playedRow = DOC.createElement('div');
+    playedRow.className = 'xbw-played-row';
+    playedRow.append(playedSelect, applyPresetBtn);
+    const playedField = makeField('选择扮演的原著主角（男主与女主均可）', playedRow, '选定后会自动带入基础人设、登场章节/地点/场景、初始能力、装备及原作人际好感；也可点右侧按钮手动重置。');
+    playedField.id = 'xbw-played-protagonist-field';
+    playedField.classList.add('xbw-field-wide');
+
+    const bearerField = makeField('原著关键事件由谁承担？', bearer);
+    bearerField.id = 'xbw-event-bearer-field';
+    bearerField.classList.add('xbw-field-wide');
+
+    sectionEl.append(
+      modeField,
+      playedField,
+      bearerField,
+    );
+    const note = DOC.createElement('p');
+    note.className = 'xbw-note xbw-callout';
+    note.id = 'xbw-protagonist-note';
+    sectionEl.append(note);
+    return { mode, playedSelect, applyPresetBtn, playedField, bearer, bearerField, note };
+  }
+
+  function addBasicFields(sectionEl) {
+    const name = input('identity.name');
+    const pronoun = createSelect('identity.pronoun', [
+      ['男', '男'],
+      ['女', '女'],
+      ['其他', '其他'],
+      ['不指定', '不指定'],
+    ]);
+    const age = input('identity.age', 'number', '18');
+    const appearance = textarea('identity.appearance', '', 2);
+    const personality = textarea('identity.personality', '', 2);
+    const raceOrigin = input('identity.raceOrigin');
+    const language = input('identity.languageAndAddress');
+    setControlGuide(name, '例如：星火');
+    setControlGuide(age, '填写数字，如 18');
+    setControlGuide(appearance, '描述身高、发色、瞳色、体型、服装与标志性特征');
+    setControlGuide(personality, '描述性格、说话方式、行为倾向、底线与在意的事');
+    setControlGuide(raceOrigin, '如：人类、异刃、食人种、诺彭族，或写具体出身');
+    setControlGuide(language, '如：通用语；他人称“你”，自称“我”');
+    name.required = true;
+    age.min = '0';
+    age.max = '9999';
+    sectionEl.append(
+      makeField('姓名（必填）', name),
+      makeField('性别与代词', pronoun),
+      makeField('年龄或外观年龄', age),
+      makeField('外貌', appearance),
+      makeField('性格', personality),
+      makeField('种族或出身', raceOrigin),
+      makeField('语言、口音与称呼偏好', language),
+    );
+    return { name, pronoun, age, appearance, personality, raceOrigin, language };
+  }
+
+  function addOriginFields(sectionEl) {
+    const originType = createSelect('identity.originType', [
+      ['原作世界本地人', '原作世界本地人（默认）'],
+      ['原著框架下的自设', '原著框架下的自设'],
+      ['穿越者', '穿越者'],
+      ['其他来历', '其他来历'],
+    ]);
+    const summary = textarea('origin.summary', '', 3);
+    setControlGuide(summary, '说明为何出现在此世界、与原作世界的关联，以及可能被他人察觉的线索');
+    sectionEl.append(
+      makeField('身份来历', originType),
+      makeField('来历补充', summary),
+    );
+    return { originType, summary };
+  }
+
+  function addOpeningFields(sceneSectionEl, workSectionEl = sceneSectionEl) {
+    const work = createSelect('opening.work', WORK_OPTIONS);
+    const chapter = createSelect('opening.chapter', []);
+    const location = input('opening.location');
+    const timePoint = input('opening.timePoint');
+    const customScene = textarea('opening.customScene', '', 4);
+    const syncLocationPlaceholder = () => {
+      const workId = WORKS[work.value] ? work.value : DEFAULT_WORK_ID;
+      setControlGuide(location, `可只填建筑或房间名，系统会自动接上章节地点链；留空使用：${chapterDefaultLocation(workId, chapter.value)}`);
+    };
+    const syncChapterOptions = () => {
+      const workId = WORKS[work.value] ? work.value : DEFAULT_WORK_ID;
+      const current = String(chapter.value || '1');
+      chapter.replaceChildren(...workChapters(workId).map(([label], index) => {
+        const option = DOC.createElement('option');
+        option.value = String(index + 1);
+        option.textContent = label;
+        return option;
+      }));
+      chapter.value = WORKS[workId].chapters[Number(current) - 1] ? current : '1';
+      syncLocationPlaceholder();
+    };
+    setControlGuide(timePoint, '留空使用章节默认时间；如 0001-01-01 08:00');
+    setControlGuide(customScene, '例如：从第四章开始，在加丰特休整营地苏醒；留空使用章节默认场景');
+    chapter.id = 'xbw-opening-chapter';
+    work.id = 'xbw-opening-work';
+    work.addEventListener('change', syncChapterOptions);
+    chapter.addEventListener('change', syncLocationPlaceholder);
+    location.addEventListener('input', () => { delete location.dataset.xbwAutoPreset; });
+    customScene.addEventListener('input', () => { delete customScene.dataset.xbwAutoPreset; });
+    syncChapterOptions();
+    timePoint.pattern = '\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}';
+    const workField = makeField('作品版本', work, '先选作品版本，再决定原著主角处理方式；七部作品各自按独立章节与世界书加载。');
+    workField.classList.add('xbw-field-wide');
+    workSectionEl.append(workField);
+
+    const locationField = makeField('初始地点', location);
+    locationField.classList.add('xbw-field-wide');
+    sceneSectionEl.append(
+      makeField('章节', chapter),
+      makeField('初始时间点', timePoint),
+      locationField,
+      makeField('自定义开局场景', customScene),
+    );
+    return { work, chapter, location, timePoint, customScene, syncChapterOptions, syncLocationPlaceholder };
+  }
+
+  function addLimitField(sectionEl, settings = {}) {
+    const limit = input('generationSettings.detailedCharacterLimit', 'number', settings.detailedCharacterLimit ?? 3);
+    setControlGuide(limit, '填写 1 至 8，默认 3');
+    limit.min = '1';
+    limit.max = '8';
+    sectionEl.append(makeField('详细版角色上限', limit, '其余在场角色自动使用缩略版。'));
+    return limit;
+  }
+
+  function makeDynamicRow(kind, value = {}, { autoPresetId = '' } = {}) {
+    const row = DOC.createElement('div');
+    row.className = 'xbw-dynamic-row';
+    row.dataset.kind = kind;
+    if (autoPresetId) row.dataset.xbwAutoPreset = autoPresetId;
+    const head = DOC.createElement('div');
+    head.className = 'xbw-dynamic-head';
+    const title = DOC.createElement('strong');
+    title.textContent = kind === 'ability' ? '能力' : kind === 'item' ? '物品' : '关系';
+    const remove = option('remove', '删除');
+    remove.className += ' xbw-remove';
+    head.append(title, remove);
+    row.append(head);
+
+    if (kind === 'ability') {
+      const name = input('name', 'text', value.name ?? '');
+      const summary = textarea('summary', value.summary ?? '', 2);
+      const limits = input('limits', 'text', value.limits ?? '');
+      setControlGuide(name, '例如：云海感应');
+      setControlGuide(summary, '说明效果、发动表现与代价');
+      setControlGuide(limits, '说明触发条件、消耗或失败风险');
+      row.append(makeField('名称', name), makeField('作用', summary), makeField('限制与条件', limits));
+    } else if (kind === 'item') {
+      const type = createSelect('type', [['道具', '道具'], ['武器', '武器'], ['素材', '素材']]);
+      type.value = value.type ?? '道具';
+      const name = input('name', 'text', value.name ?? '');
+      const usage = textarea('usage', value.usage ?? '', 2);
+      const limits = input('limits', 'text', value.limits ?? '');
+      setControlGuide(name, '例如：打捞钩');
+      setControlGuide(usage, '说明现实中如何使用、能解决什么问题');
+      setControlGuide(limits, '如：1 把；来源：旧货；损坏后失去');
+      row.append(makeField('类别', type), makeField('名称', name), makeField('现实用途', usage), makeField('数量、来源与损耗', limits));
+    } else {
+      const character = input('character', 'text', value.character ?? '');
+      const affection = input('affection', 'number', value.affection ?? 0);
+      const trust = input('trust', 'number', value.trust ?? 0);
+      const relation = input('relation', 'text', value.relation ?? '');
+      const info = textarea('info', value.info ?? '', 2);
+      setControlGuide(character, '填写姓名或稳定 ID，如：焰');
+      setControlGuide(affection, '每个角色独立填写，-100 至 100；0 为陌生，负数敌对，正数亲近；未填写按 0 建档');
+      setControlGuide(trust, '0 至 100；0 为戒备观望，40 可靠同伴，60 深度信赖，80 生死相托；未填写按 0 建档');
+      setControlGuide(relation, '如：同行者、救命恩人');
+      setControlGuide(info, '只写角色当前确实知道的事实、经历或秘密线索');
+      affection.min = '-100';
+      affection.max = '100';
+      trust.min = '0';
+      trust.max = '100';
+      row.append(
+        makeField('角色稳定 ID 或姓名', character),
+        makeField('好感度', affection),
+        makeField('信任度', trust),
+        makeField('当前关系标签', relation),
+        makeField('已知信息', info),
+      );
+    }
+
+    const markManual = () => { delete row.dataset.xbwAutoPreset; };
+    row.addEventListener('input', markManual);
+    row.addEventListener('change', markManual);
+
+    remove.addEventListener('click', () => {
+      row.dispatchEvent(new HOST.Event('input', { bubbles: true, composed: true }));
+      row.remove();
+    });
+    return row;
+  }
+
+  function addDynamicSection(_parent, titleText, kind, badgeText = '') {
+    const sectionEl = section(titleText, badgeText);
+    const list = DOC.createElement('div');
+    list.className = 'xbw-dynamic-list';
+    list.dataset.kind = kind;
+    const add = option('add', kind === 'ability' ? '添加能力' : kind === 'item' ? '添加物品' : '添加关系');
+    add.className += ' xbw-secondary';
+    add.addEventListener('click', () => {
+      list.append(makeDynamicRow(kind));
+      add.dispatchEvent(new HOST.Event('input', { bubbles: true, composed: true }));
+    });
+    sectionEl.append(list, add);
+    return { sectionEl, list };
+  }
+
+  function buildOpeningText(profile) {
+    const flow = profile.identityFlow;
+    const workId = profile.opening.workId || DEFAULT_WORK_ID;
+    const mode = deriveIdentityFlowMode(flow);
+    const playedPreset = mode === 'play_original'
+      ? (playableProtagonistById(flow.playedProtagonistId)
+        || playableProtagonistByName(profile.identity.name, workId)
+        || defaultPlayedProtagonistForWork(workId))
+      : null;
+    const protagonistText = mode === 'play_original'
+      ? `扮演原著主角：${playedPreset?.name || profile.identity.name || '原著主角'}（${playedPreset?.id || ''}）；玩家即为该原著主角本人，对应同名 NPC 条目自动关闭，其余原作角色正常保留`
+      : mode === 'coexist'
+        ? '原著主角共存；不顶替，原著主角保留原位置，原著剧情不强行套在玩家身上'
+        : mode === 'absent'
+          ? `原著主角不存在；全作原著男主不登场（各作女主正常保留）；原著关键事件由${flow.originalEventBearer === 'player' ? '玩家承担' : flow.originalEventBearer === 'other' ? '其他原作角色承担，并保留玩家可见参与点' : '无人承担时不发生'}`
+          : '顶替原著主角；全作原著男主不登场（各作女主正常保留），原著主角位与关键事件由玩家承担';
+    const worldline = parseWorldline(protagonistText, playedPreset?.id || '');
+    const abilityText = profile.abilities
+      .filter(item => safeText(item.name).trim())
+      .map(item => `- ${item.name}：${safeText(item.summary).trim() || '未说明'}；限制：${safeText(item.limits).trim() || '无特别说明'}`)
+      .join('\n') || '- 无特别能力';
+    const itemText = profile.items
+      .filter(item => safeText(item.name).trim())
+      .map(item => `- [${item.type || '道具'}] ${item.name}：${safeText(item.usage).trim() || '未说明现实用途'}；数量、来源与损耗：${safeText(item.limits).trim() || '未说明'}`)
+      .join('\n') || '- 无特别物品';
+    const relationText = profile.relationships
+      .filter(item => safeText(item.character).trim())
+      .map(item => {
+        const affection = normalizeAffection(item.affection);
+        const stage = affectionStageFor(affection);
+        const trust = normalizeTrust(item.trust);
+        const trustStage = trustStageFor(trust);
+        return `- ${item.character}：好感度 ${affection}；关系阶段 ${stage.name}；信任度 ${trust}；信任阶段 ${trustStage.name}；当前态度：${stage.attitude}；关系：${safeText(item.relation).trim() || '未说明'}；已知信息：${safeText(item.info).trim() || '无特别记录'}`;
+      })
+      .join('\n') || '- 无预设关系';
+    const openingTime = normalizeStoryTime(profile.opening.timePoint, profile.opening.chapter);
+
+    return [
+      OPENING_START,
+      `档案名：${profile.profileName}`,
+      `作品ID：${workId}`,
+      `作品：${profile.opening.work}`,
+      `版本与章节：${profile.opening.version} / 第 ${profile.opening.chapter} 章`,
+      `世界线：${protagonistText}`,
+      ...(playedPreset?.id ? [`扮演原著主角ID：${playedPreset.id}`] : []),
+      `是否为原著主角：${isOriginalProtagonistIdentity(workId, profile.identity.name, worldline) ? '是' : '否'}`,
+      `姓名：${profile.identity.name}`,
+      `性别与代词：${profile.identity.pronoun}`,
+      `年龄或外观年龄：${profile.identity.age}`,
+      `外貌：${profile.identity.appearance || '未填写'}`,
+      `性格：${profile.identity.personality || '未填写'}`,
+      `种族或出身：${profile.identity.raceOrigin || '未填写'}`,
+      `语言、口音与称呼偏好：${profile.identity.languageAndAddress || '未填写'}`,
+      `身份来历：${profile.identity.originType}`,
+      `来历补充：${profile.origin.summary || '未填写'}`,
+      `初始地点：${profile.opening.location || '使用章节默认地点'}`,
+      `初始时间点：${openingTime}`,
+      '能力：',
+      abilityText,
+      '持有：',
+      itemText,
+      '关系：',
+      relationText,
+      `自定义开局场景：${profile.opening.customScene || '使用章节默认开场'}`,
+      OPENING_END,
+      '请根据上述设定，直接开始描写开场剧情。',
+      '请聚焦于环境描写、角色登场以及主角的感官体验。',
+      '如果前文没有特别要求，登场角色无论是谁，都应该穿着其默认装扮。',
+      '如果互动角色无法登场，请使用留下消息等手段，制造无法登场的遗憾感。',
+    ].join('\n');
+  }
+
+  function formatLastUpdate() {
+    const parts = new Intl.DateTimeFormat('zh-CN', {
+      year: 'numeric',
+      month: '2-digit',
+      day: '2-digit',
+      hour: '2-digit',
+      minute: '2-digit',
+      hour12: false,
+    }).formatToParts(new Date()).reduce((result, part) => {
+      if (part.type !== 'literal') result[part.type] = part.value;
+      return result;
+    }, {});
+    return `${parts.year}-${parts.month}-${parts.day} ${parts.hour}:${parts.minute}`;
+  }
+
+  function normalizeStoryTime(value, chapter = 1) {
+    const chapterDay = Math.max(1, Math.min(31, Number(chapter) || 1));
+    const fallback = `0001-01-${String(chapterDay).padStart(2, '0')} 08:00`;
+    const source = safeText(value).trim();
+    if (!source) return fallback;
+    const strict = source.match(/^(\d{4})-(\d{2})-(\d{2})[ T](\d{2}):(\d{2})(?::\d{2})?$/);
+    const legacy = source.match(/(?:第\s*)?(\d+)\s*年.*?(\d{1,2})\s*月.*?(\d{1,2})\s*日.*?(\d{1,2})\s*[:：]\s*(\d{1,2})/);
+    const match = strict || legacy;
+    if (!match) return fallback;
+    const values = strict
+      ? match.slice(1, 6).map(Number)
+      : [
+        Number(match[1]),
+        Number(match[2]),
+        Number(match[3]),
+        Number(match[4]),
+        Number(match[5]),
+      ];
+    const [year, month, day, hour, minute] = values;
+    if (
+      year < 0 || year > 9999
+      || month < 1 || month > 12
+      || day < 1 || day > 31
+      || hour < 0 || hour > 23
+      || minute < 0 || minute > 59
+    ) {
+      return fallback;
+    }
+    return `${String(year).padStart(4, '0')}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')} ${String(hour).padStart(2, '0')}:${String(minute).padStart(2, '0')}`;
+  }
+
+  function splitLabelledValue(text, label) {
+    const prefix = `${label}：`;
+    const asciiPrefix = `${label}:`;
+    for (const part of safeText(text).split(/[；;]/)) {
+      const trimmed = part.trim();
+      if (trimmed.startsWith(prefix)) return trimmed.slice(prefix.length).trim();
+      if (trimmed.startsWith(asciiPrefix)) return trimmed.slice(asciiPrefix.length).trim();
+    }
+    return '';
+  }
+
+  function parseWorldline(text, explicitPlayedId = '') {
+    const source = safeText(text).trim();
+    const embeddedId = safeText(explicitPlayedId).trim()
+      || (source.match(/（((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)）/)?.[1] ?? '');
+    if (/^扮演原著主角/.test(source) || source.includes('玩家即为该原著主角本人')) {
+      return {
+        原著主角处理模式: '扮演原著主角',
+        原著主角是否存在: true,
+        顶替所有原著主角: false,
+        是否是原著主角: true,
+        扮演原著主角ID: embeddedId,
+        关键事件承担者: '玩家',
+      };
+    }
+    if (/^(?:原著主角)?不存在/.test(source) || source.includes('原著主角完全不出现') || source.includes('原著主角不存在')) {
+      const bearer = source.includes('其他原作角色')
+        ? '其他原作角色'
+        : source.includes('无人承担')
+          ? '无人承担'
+          : '玩家';
+      return {
+        原著主角处理模式: '不存在',
+        原著主角是否存在: false,
+        顶替所有原著主角: false,
+        是否是原著主角: false,
+        扮演原著主角ID: '',
+        关键事件承担者: bearer,
+      };
+    }
+    const coexist = source.includes('不顶替') || source.includes('共存');
+    const replaced = !coexist;
+    return {
+      原著主角处理模式: replaced ? '存在且顶替' : '存在且不顶替',
+      原著主角是否存在: true,
+      顶替所有原著主角: replaced,
+      是否是原著主角: false,
+      扮演原著主角ID: '',
+      关键事件承担者: replaced ? '玩家' : '其他原作角色',
+    };
+  }
+
+  function parseAbility(line) {
+    const source = safeText(line).replace(/^-\s*/, '').trim();
+    const separator = source.search(/[：:]/);
+    if (separator < 0) return null;
+    const name = source.slice(0, separator).trim();
+    const details = source.slice(separator + 1).trim();
+    if (!name) return null;
+    const limitsMatch = details.match(/[；;]\s*限制\s*[：:]\s*([\s\S]*)$/);
+    return {
+      name,
+      summary: limitsMatch ? details.slice(0, limitsMatch.index).trim() : details.split(/[；;]/)[0].trim(),
+      limits: limitsMatch ? limitsMatch[1].trim() : splitLabelledValue(details, '限制'),
+    };
+  }
+
+  function parseItem(line) {
+    const source = safeText(line).replace(/^-\s*/, '').trim();
+    const typeMatch = source.match(/^\[([^\]]+)\]\s*(.*)$/);
+    const type = typeMatch?.[1]?.trim() || '道具';
+    const rest = (typeMatch?.[2] || source).trim();
+    const separator = rest.search(/[：:]/);
+    if (separator < 0) return null;
+    const name = rest.slice(0, separator).trim();
+    const details = rest.slice(separator + 1).trim();
+    if (!name) return null;
+    const limitsMatch = details.match(/[；;]\s*数量、来源与损耗\s*[：:]\s*([\s\S]*)$/);
+    return {
+      type: ['道具', '武器', '素材'].includes(type) ? type : '道具',
+      name,
+      usage: limitsMatch ? details.slice(0, limitsMatch.index).trim() : details.split(/[；;]/)[0].trim(),
+      limits: limitsMatch ? limitsMatch[1].trim() : splitLabelledValue(details, '数量、来源与损耗'),
+    };
+  }
+
+  function parseRelationship(line) {
+    const source = safeText(line).replace(/^-\s*/, '').trim();
+    const separator = source.search(/[：:]/);
+    if (separator < 0) return null;
+    const character = source.slice(0, separator).trim();
+    const details = source.slice(separator + 1).trim();
+    if (!character || /^无预设关系$/.test(character)) return null;
+    const affectionMatch = details.match(/好感度\s*[：:]?\s*(-?\d+(?:\.\d+)?)/);
+    const affection = normalizeAffection(affectionMatch?.[1]);
+    const stage = affectionStageFor(affection);
+    const trustMatch = details.match(/信任度\s*[：:]?\s*(\d+(?:\.\d+)?)/);
+    const trust = normalizeTrust(trustMatch?.[1]);
+    const trustStage = trustStageFor(trust);
+    let remaining = details;
+    let info = '';
+    const infoMatch = remaining.match(/[；;]\s*已知信息(?:\s*[：:]\s*|\s+)([\s\S]*)$/);
+    if (infoMatch) {
+      info = infoMatch[1].trim();
+      remaining = remaining.slice(0, infoMatch.index).trim();
+    }
+    let relation = '';
+    const relationMatch = remaining.match(/[；;]\s*关系(?!阶段)(?:\s*[：:]\s*|\s+)([\s\S]*)$/);
+    if (relationMatch) {
+      relation = relationMatch[1].trim();
+      remaining = remaining.slice(0, relationMatch.index).trim();
+    }
+    let attitudeRaw = '';
+    const attitudeMatch = remaining.match(/[；;]\s*当前态度(?:\s*[：:]\s*|\s+)([\s\S]*)$/);
+    if (attitudeMatch) {
+      attitudeRaw = attitudeMatch[1].trim();
+    } else {
+      attitudeRaw = splitLabelledValue(details, '当前态度');
+    }
+    if (/^未说明$/.test(relation)) relation = '';
+    return {
+      character,
+      affection,
+      relationshipStage: stage.name,
+      trust,
+      trustStage: trustStage.name,
+      attitude: normalizePlayerAttitude(attitudeRaw, stage.attitude),
+      relation,
+      info: info || splitLabelledValue(details, '已知信息'),
+    };
+  }
+
+  function parseOpeningMessage(text) {
+    const source = safeText(text).replace(/\r\n?/g, '\n');
+    const start = source.indexOf(OPENING_START);
+    if (start < 0) return null;
+    const tail = source.slice(start + OPENING_START.length);
+    const end = tail.indexOf(OPENING_END);
+    const body = (end >= 0 ? tail.slice(0, end) : tail).trim();
+    if (!body) return null;
+
+    const fields = {};
+    const sections = { 能力: [], 持有: [], 关系: [] };
+    let currentSection = '';
+    body.split('\n').forEach(rawLine => {
+      const line = rawLine.trim();
+      if (!line) return;
+      const heading = line.replace(/[：:]\s*$/, '');
+      if (Object.hasOwn(sections, heading)) {
+        currentSection = heading;
+        return;
+      }
+      if (currentSection && line.startsWith('-')) {
+        sections[currentSection].push(line);
+        return;
+      }
+      currentSection = '';
+      const separator = line.search(/[：:]/);
+      if (separator < 0) return;
+      fields[line.slice(0, separator).trim()] = line.slice(separator + 1).trim();
+    });
+
+    const versionAndChapter = fields['版本与章节'] || '';
+    const workId = WORKS[fields['作品ID']]
+      ? fields['作品ID']
+      : inferWorkId(fields['作品'] || versionAndChapter);
+    const config = workConfig(workId);
+    const chapterMatch = versionAndChapter.match(/第\s*(\d+)\s*章/);
+    const chapter = Math.max(1, Math.min(config.chapters.length, Number(chapterMatch?.[1]) || 1));
+    const requestedLocation = safeText(fields['初始地点']).trim();
+    const useChapterDefault = !requestedLocation || /^(使用章节默认地点|章节默认地点)$/.test(requestedLocation);
+    const location = useChapterDefault
+      ? chapterDefaultLocation(workId, chapter)
+      : normalizeLocationPath(requestedLocation, chapterDefaultLocation(workId, chapter));
+    const customLocation = !useChapterDefault;
+    const explicitPlayedId = safeText(fields['扮演原著主角ID']).trim();
+    const worldline = parseWorldline(fields['世界线'], explicitPlayedId);
+    const name = safeText(fields['姓名']).trim();
+    if (!name) return null;
+    if (worldline.原著主角处理模式 === '扮演原著主角' && !worldline.扮演原著主角ID) {
+      worldline.扮演原著主角ID = playableProtagonistByName(name, workId)?.id || '';
+    }
+
+    return {
+      profileName: safeText(fields['档案名']).trim(),
+      workId,
+      work: config.name,
+      version: config.version,
+      chapter,
+      chapterName: chapterLabel(workId, chapter),
+      worldline,
+      identity: {
+        姓名: name,
+        性别与代词: safeText(fields['性别与代词']).trim() || '男',
+        年龄或外观年龄: Math.max(0, Math.min(9999, Number(fields['年龄或外观年龄']) || 18)),
+        外貌: safeText(fields['外貌']).trim(),
+        性格: safeText(fields['性格']).trim(),
+        种族或出身: safeText(fields['种族或出身']).trim(),
+        语言口音与称呼偏好: safeText(fields['语言、口音与称呼偏好']).trim(),
+        身份来历: safeText(fields['身份来历']).trim() || '原作世界本地人',
+      },
+      origin: safeText(fields['来历补充']).trim(),
+      location,
+      customLocation,
+      timePoint: normalizeStoryTime(fields['初始时间点'], chapter),
+      customScene: safeText(fields['自定义开局场景']).trim(),
+      abilities: sections.能力.map(parseAbility).filter(Boolean),
+      items: sections.持有.map(parseItem).filter(Boolean),
+      relationships: sections.关系.map(parseRelationship).filter(Boolean),
+    };
+  }
+
+  function openingAffinityForProfile(profile, opening) {
+    const affinity = safeText(profile?.affinity).trim();
+    if (!affinity || affinity === '不适用') return '不适用';
+    const driver = safeText(profile?.driver).trim();
+    const lowerDriver = driver.toLowerCase();
+    const worldline = opening.worldline ?? {};
+    if (safeText(worldline.原著主角处理模式).trim() === '扮演原著主角') {
+      return affinity;
+    }
+    const maleProtagonistDriver = ALL_MALE_PROTAGONIST_NAMES.some(
+      token => lowerDriver.includes(token.toLowerCase()),
+    );
+    const protagonistSeatOccupied = worldline.原著主角是否存在 === true
+      || worldline.关键事件承担者 === '玩家';
+    if (!protagonistSeatOccupied && (/主角位承担者/.test(driver) || maleProtagonistDriver)) {
+      return '无链接';
+    }
+    if ((maleProtagonistDriver || /主角位承担者/.test(driver)) && (worldline.顶替所有原著主角 === true || worldline.原著主角是否存在 === false)) {
+      return '无链接';
+    }
+    return affinity;
+  }
+
+  function applyOpeningState(statData, opening, profileLookup) {
+    if (!statData || typeof statData !== 'object' || !opening) return false;
+    statData.元数据 ??= {};
+    if (statData.元数据.身份锁定 === true) return false;
+
+    statData.元数据.schema版本 = 2;
+    statData.元数据.卡版本 = BUILD;
+    statData.元数据.身份锁定 = true;
+
+    statData.身份 = {
+      ...(statData.身份 ?? {}),
+      ...opening.identity,
+      开局设定摘要: [
+        opening.profileName && `档案：${opening.profileName}`,
+        `作品：${opening.work}`,
+        `章节：第 ${opening.chapter} 章`,
+        opening.location && `地点：${opening.location}`,
+        opening.origin && `来历：${opening.origin}`,
+      ].filter(Boolean).join('；'),
+    };
+    statData.世界 = {
+      ...(statData.世界 ?? {}),
+      作品ID: opening.workId,
+      大版本: opening.work,
+      小版本: opening.version,
+      章节号: opening.chapter,
+      章节名: opening.chapterName,
+      地点: {
+        id: opening.customLocation
+          ? `${opening.workId}:custom:${opening.location}`
+          : `${opening.workId}:chapter-${opening.chapter}`,
+        显示名: opening.location,
+      },
+      时间点: normalizeStoryTime(opening.timePoint, opening.chapter),
+    };
+    statData.世界线 = {
+      ...(statData.世界线 ?? {}),
+      ...opening.worldline,
+      扮演原著主角ID: safeText(opening.worldline?.扮演原著主角ID).trim(),
+      是否是原著主角: isOriginalProtagonistIdentity(
+        opening.workId,
+        opening.identity.姓名,
+        opening.worldline,
+      ),
+      跨作品启用: true,
+    };
+    const chapterCode = `${workConfig(opening.workId).code}-C${String(opening.chapter).padStart(2, '0')}`;
+    statData.剧情状态 = {
+      ...(statData.剧情状态 ?? {}),
+      长期目标: `推进第 ${opening.chapter} 章：${opening.chapterName}`,
+      当前事件: `${chapterCode}-E01`,
+      当前节点: `第 ${opening.chapter} 章开局阶段`,
+      下一节点: `${chapterCode}-E02`,
+      上一事件: '',
+      上一节点: '',
+      终止条件: '',
+      章节可推进: false,
+      章节推进依据: '',
+      待处理事件: {},
+      已完成角色事件: {},
+    };
+
+    const abilities = opening.abilities.length
+      ? Object.fromEntries(opening.abilities.map(item => [item.name, {
+        说明: item.summary,
+        现实作用: item.summary,
+        使用条件: item.limits,
+        当前损耗: '',
+      }]))
+      : {};
+    statData.能力 = {
+      ...(statData.能力 ?? {}),
+      能力条目: {
+        ...(statData.能力?.能力条目 ?? {}),
+        ...abilities,
+      },
+    };
+    delete statData.能力.战斗力层级;
+
+    const holdings = { 道具: {}, 武器: {}, 素材: {} };
+    opening.items.forEach(item => {
+      holdings[item.type][item.name] = {
+        显示名: item.name,
+        数量或完整程度: item.limits,
+        来源: item.limits,
+        现实用途: item.usage,
+        限制和损耗: item.limits,
+        剧情关键: false,
+      };
+    });
+    statData.持有 = {
+      ...(statData.持有 ?? {}),
+      道具: { ...(statData.持有?.道具 ?? {}), ...holdings.道具 },
+      武器: { ...(statData.持有?.武器 ?? {}), ...holdings.武器 },
+      素材: { ...(statData.持有?.素材 ?? {}), ...holdings.素材 },
+    };
+
+    const extractRelationshipTarget = raw => {
+      const text = safeText(raw).trim();
+      const idMatch = text.match(/[（(]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)[)）]/);
+      const stableId = idMatch?.[1] || (/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+$/.test(text) ? text : '');
+      const displayName = idMatch ? text.replace(idMatch[0], '').trim() : (stableId ? '' : text);
+      return { stableId, displayName, raw: text };
+    };
+    const playerIdentityKeys = new Set([
+      opening.identity.姓名,
+      opening.identity.姓名 ? String(opening.identity.姓名).trim().toLowerCase() : '',
+      opening.worldline?.扮演原著主角ID,
+      opening.worldline?.扮演原著主角ID ? String(opening.worldline.扮演原著主角ID).trim().toLowerCase() : '',
+    ].filter(Boolean));
+    const relationships = Object.fromEntries(opening.relationships
+      .map(item => ({ item, target: extractRelationshipTarget(item.character) }))
+      .filter(({ target }) => (
+        !playerIdentityKeys.has(target.raw.toLowerCase())
+        && !playerIdentityKeys.has(target.stableId.toLowerCase())
+        && !playerIdentityKeys.has(target.displayName.toLowerCase())
+      ))
+      .map(({ item, target }) => {
+        const profile = typeof profileLookup === 'function'
+          ? (profileLookup(target.stableId || target.displayName || target.raw) || profileLookup(target.displayName || target.raw))
+          : null;
+        const recordKey = target.stableId || profile?.id || target.raw;
+        const displayName = profile?.name || target.displayName || target.raw;
+        const affection = normalizeAffection(item.affection);
+        const relationshipStage = affectionStageFor(affection);
+        const trust = normalizeTrust(item.trust);
+        const trustStage = trustStageFor(trust);
+        return [recordKey, {
+          ...(displayName ? { 显示名: displayName } : {}),
+          ...(profile?.gender ? { 性别: profile.gender } : {}),
+          好感度: affection,
+          关系阶段: relationshipStage.name,
+          信任度: trust,
+          信任阶段: trustStage.name,
+          情欲度: 0,
+          情欲阶段: (profile?.hardDesireLocked || profile?.nonHumanDesire || profile?.desireLocked) ? '不适用' : '平静克制',
+          当前态度: normalizePlayerAttitude(item.attitude, relationshipStage.attitude),
+          生死状态: '存活',
+          所在地点: opening.location || '',
+          战力基准: profile?.combatPower || '',
+          战力折损: 0,
+          战斗力: '',
+          御刃者契合度: openingAffinityForProfile(profile, opening),
+          已知信息: {
+            开局档案: item.info || '无特别记录',
+          },
+          当前关系标签: item.relation ? { [item.relation]: true } : {},
+          详细版优先: false,
+        }];
+      }));
+    statData.角色状态 = {
+      ...(statData.角色状态 ?? {}),
+      __player__: {
+        显示名: opening.identity.姓名,
+        性别: opening.identity.性别与代词,
+        身份标签: opening.identity.身份来历 || '玩家',
+        阵营: '',
+        心里话: '',
+        当前目标: '',
+        生死状态: '存活',
+        所在地点: opening.location || '',
+        外观与衣着: {
+          外貌: opening.identity.外貌,
+          上装: '',
+          下装: '',
+          饰品: '',
+          其他: '',
+        },
+        已知信息: {},
+        当前关系标签: {},
+        详细版优先: false,
+        ...(statData.角色状态?.__player__ ?? {}),
+      },
+      ...relationships,
+    };
+    return true;
+  }
+
+  function hostChatMessages() {
+    const messages = ctx?.chat;
+    if (!Array.isArray(messages)) return [];
+    return messages.map((message, messageId) => ({
+      message_id: messageId,
+      name: safeText(message.name),
+      role: message.is_user ? 'user' : 'assistant',
+      message: safeText(message.mes ?? message.message),
+      data: message.variables?.[message.swipe_id ?? 0] ?? message.variables ?? {},
+      extra: message.extra ?? {},
+    }));
+  }
+
+  function getAllChatMessages() {
+    const hostMessages = hostChatMessages();
+    if (hostMessages.length) return hostMessages;
+    if (typeof getChatMessages !== 'function') return [];
+    try {
+      return getChatMessages('0-');
+    } catch {
+      return [];
+    }
+  }
+
+  function getChatMessage(messageId) {
+    const hostMessages = hostChatMessages();
+    const numericId = Number(messageId);
+    if (Number.isInteger(numericId) && hostMessages[numericId]) return hostMessages[numericId];
+    if (typeof getChatMessages !== 'function') return null;
+    try {
+      return getChatMessages(messageId)[0] ?? null;
+    } catch {
+      return null;
+    }
+  }
+
+  function findOpeningMessage() {
+    return getAllChatMessages().find(message => (
+      message.role === 'user' && safeText(message.message).includes(OPENING_START)
+    )) ?? null;
+  }
+
+  function findWritableMvuData() {
+    if (!ensureMvuInstance()) return null;
+    const attempts = [
+      { type: 'message', message_id: 'latest' },
+      { type: 'message', message_id: 0 },
+      { type: 'chat' },
+    ];
+    for (const option of attempts) {
+      try {
+        const data = mvu.getMvuData(option);
+        if (data?.stat_data && typeof data.stat_data === 'object') return { data, option };
+      } catch {
+        // Try the next supported scope.
+      }
+    }
+    return null;
+  }
+
+  function isIdentityLocked() {
+    const current = findWritableMvuData();
+    return current?.data?.stat_data?.元数据?.身份锁定 === true;
+  }
+
+  function hideOpeningUi() {
+    openingClosed = true;
+    mounted = false;
+    if (openingRootObserver) {
+      openingRootObserver.disconnect();
+      openingRootObserver = null;
+    }
+    DOC.querySelectorAll(`#${MOUNT_ID}`).forEach(element => element.remove());
+    DOC.querySelectorAll('#xbw-opening-root').forEach(element => element.remove());
+  }
+
+  function refreshConsoleFromState(statData) {
+    let attempts = 0;
+    const refresh = async () => {
+      const bridge = HOST.__XBW_CONSOLE__;
+      if (bridge?.refreshStatusBars) {
+        try {
+          await bridge.refreshCharacterProfiles?.(true);
+        } catch (error) {
+          console.warn('[Xenoblade world] Opening profile hydration failed', error);
+        }
+        bridge.refreshStatusBars();
+        bridge.stampLastUpdate?.();
+        bridge.autoSwitchWorldbook?.(true);
+        return;
+      }
+      if (attempts++ < 50) HOST.setTimeout(refresh, 100);
+    };
+    void refresh();
+  }
+
+  async function lockOpeningMessage(message = null) {
+    if (isIdentityLocked()) {
+      hideOpeningUi();
+      return false;
+    }
+    const targetMessage = message ?? findOpeningMessage();
+    const opening = parseOpeningMessage(targetMessage?.message);
+    if (!opening) return false;
+    if (identityLockBusy) return false;
+    identityLockBusy = true;
+    try {
+      const bridge = HOST.__XBW_CONSOLE__;
+      if (typeof bridge?.commitMvuChanges !== 'function') {
+        throw new Error('统一提交网关尚未就绪，请稍后重试。');
+      }
+      const current = findWritableMvuData();
+      if (!current) return false;
+      if (current.data?.stat_data?.元数据?.身份锁定 === true) {
+        hideOpeningUi();
+        return false;
+      }
+      if (typeof bridge?.refreshCharacterProfiles === 'function') {
+        try {
+          await bridge.refreshCharacterProfiles(false);
+        } catch (error) {
+          console.warn('[Xenoblade world] Opening profile preload failed', error);
+        }
+      }
+      const profileLookup = typeof bridge?.getCharacterProfile === 'function'
+        ? (...keys) => bridge.getCharacterProfile(...keys)
+        : null;
+      const result = await bridge.commitMvuChanges(
+        data => applyOpeningState(data.stat_data, opening, profileLookup),
+        {
+          source: 'opening-identity-lock',
+          option: current.option,
+          deferWhenUnavailable: true,
+        },
+      );
+      if (result.deferred) return false;
+      const changed = Boolean(result.changed);
+      const state = result.data?.stat_data;
+      if (changed || isIdentityLocked()) {
+        hideOpeningUi();
+        bridge.refreshStatusBars?.(state);
+        refreshConsoleFromState(state);
+      }
+      return changed;
+    } catch (error) {
+      console.error('[Xenoblade world] Opening identity lock failed', error);
+      HOST.toastr?.error?.(`身份锁定失败：${error.message}`);
+      return false;
+    } finally {
+      identityLockBusy = false;
+    }
+  }
+
+  function lockOpeningInMvuData() {
+    if (isIdentityLocked()) {
+      hideOpeningUi();
+      return false;
+    }
+    if (!findOpeningMessage()) return false;
+    void lockOpeningMessage().catch(error => {
+      console.warn('[Xenoblade world] Delayed opening lock failed', error);
+    });
+    return false;
+  }
+
+  async function lockOpeningAfterSend(messageId) {
+    if (isIdentityLocked()) {
+      hideOpeningUi();
+      return;
+    }
+    for (let attempt = 0; attempt < 20; attempt++) {
+      if (isIdentityLocked()) {
+        hideOpeningUi();
+        return;
+      }
+      const message = getChatMessage(messageId) ?? findOpeningMessage();
+      if (message?.role === 'user' && safeText(message.message).includes(OPENING_START)) {
+        const changed = await lockOpeningMessage(message);
+        if (changed || isIdentityLocked()) return;
+      }
+      await new HOST.Promise(resolve => HOST.setTimeout(resolve, 100));
+    }
+  }
+
+  function syncPlayedProtagonistOptions(root, preferredId = '') {
+    const select = $(root, '#xbw-played-protagonist');
+    if (!select) return null;
+    const workId = WORKS[$(root, '#xbw-opening-work')?.value] ? $(root, '#xbw-opening-work').value : DEFAULT_WORK_ID;
+    const currentVal = safeText(preferredId || select.value).trim();
+    const inWork = PLAYABLE_PROTAGONISTS.filter(item => item.works.includes(workId));
+    const otherWorks = PLAYABLE_PROTAGONISTS.filter(item => !item.works.includes(workId));
+    select.replaceChildren();
+    const makeGroup = (label, items) => {
+      const group = DOC.createElement('optgroup');
+      group.label = label;
+      items.forEach(item => {
+        const opt = DOC.createElement('option');
+        opt.value = item.id;
+        const workLabel = item.works.includes(workId) ? workConfig(workId).name : workConfig(item.primaryWork).name;
+        opt.textContent = `${item.name}（${workLabel} · ${item.roleLabel}）`;
+        group.append(opt);
+      });
+      return group;
+    };
+    if (inWork.length) select.append(makeGroup(`当前所选作品 · ${workConfig(workId).name}`, inWork));
+    if (otherWorks.length) select.append(makeGroup('其他作品原著主角（选择后自动切换作品）', otherWorks));
+    const chosen = playableProtagonistById(currentVal) || defaultPlayedProtagonistForWork(workId);
+    if (chosen) select.value = chosen.id;
+    return chosen;
+  }
+
+  function syncOpeningSummaryRibbon(root) {
+    const workId = WORKS[$(root, '#xbw-opening-work')?.value] ? $(root, '#xbw-opening-work').value : DEFAULT_WORK_ID;
+    const mode = deriveIdentityFlowMode({ protagonistMode: $(root, '#xbw-protagonist-mode')?.value });
+    const preset = playableProtagonistById($(root, '#xbw-played-protagonist')?.value);
+    const chapterNo = Number($(root, '#xbw-opening-chapter')?.value) || 1;
+
+    const workChip = $(root, '#xbw-chip-work');
+    if (workChip) workChip.textContent = workConfig(workId).name;
+    const modeChip = $(root, '#xbw-chip-mode');
+    if (modeChip) {
+      modeChip.textContent = mode === 'play_original'
+        ? `扮演本人 · ${preset?.name || '原著主角'}`
+        : mode === 'coexist'
+          ? '原著主角共存'
+          : mode === 'absent'
+            ? '原著男主不存在'
+            : '顶替原著男主';
+    }
+    const chapterChip = $(root, '#xbw-chip-chapter');
+    if (chapterChip) chapterChip.textContent = chapterLabel(workId, chapterNo);
+  }
+
+  function syncAutoDynamicList(root, kind, items, presetId, { forceReplace = false } = {}) {
+    const list = $(root, `.xbw-dynamic-list[data-kind="${kind}"]`);
+    if (!list) return false;
+    const keyField = kind === 'relationship' ? 'character' : 'name';
+    const existingRows = $$(list, '.xbw-dynamic-row');
+    if (forceReplace) {
+      list.replaceChildren(...items.map(item => makeDynamicRow(kind, item, { autoPresetId: presetId })));
+      return true;
+    }
+    const manualRows = existingRows.filter(row => !row.dataset.xbwAutoPreset);
+    const manualKeys = new Set(
+      manualRows
+        .map(row => safeText(row.querySelector(`[name="${keyField}"]`)?.value).trim().toLowerCase())
+        .filter(Boolean),
+    );
+    const autoRows = items
+      .filter(item => !manualKeys.has(safeText(item?.[keyField]).trim().toLowerCase()))
+      .map(item => makeDynamicRow(kind, item, { autoPresetId: presetId }));
+    list.replaceChildren(...autoRows, ...manualRows);
+    return true;
+  }
+
+  function applyPlayedProtagonistPreset(root, preset, { onlyIfEmptyOrPreset = false, workId = '' } = {}) {
+    if (!preset) return false;
+    const resolvedWork = WORKS[workId]
+      ? workId
+      : WORKS[$(root, '#xbw-opening-work')?.value]
+        ? $(root, '#xbw-opening-work').value
+        : preset.primaryWork;
+    const set = (selector, value) => {
+      const element = $(root, selector);
+      if (element) element.value = value ?? '';
+    };
+
+    const nameEl = $(root, '[name="identity.name"]');
+    const currentName = safeText(nameEl?.value).trim();
+    const isPresetName = !currentName || PLAYABLE_PROTAGONISTS.some(
+      item => item.aliases.some(alias => alias.toLowerCase() === currentName.toLowerCase()),
+    );
+    let identityUpdated = false;
+    if (!onlyIfEmptyOrPreset || isPresetName) {
+      set('[name="identity.name"]', preset.name);
+      set('[name="identity.pronoun"]', preset.pronoun);
+      set('[name="identity.age"]', preset.age);
+      set('[name="identity.appearance"]', preset.appearance);
+      set('[name="identity.personality"]', preset.personality);
+      set('[name="identity.raceOrigin"]', preset.raceOrigin);
+      set('[name="identity.languageAndAddress"]', preset.languageAndAddress);
+      set('[name="identity.originType"]', '原作世界本地人');
+      set('[name="origin.summary"]', preset.originSummary);
+      identityUpdated = true;
+    }
+
+    const openingDefaults = protagonistOpeningDefaults(preset, resolvedWork);
+    let openingUpdated = false;
+    if (openingDefaults) {
+      const chapterEl = $(root, '#xbw-opening-chapter');
+      if (chapterEl) {
+        chapterEl.value = String(openingDefaults.chapter);
+        chapterEl.dispatchEvent(new HOST.Event('change', { bubbles: true }));
+      }
+      const locationEl = $(root, '[name="opening.location"]');
+      if (locationEl) {
+        const curLoc = safeText(locationEl.value).trim();
+        const canReplaceLoc = !onlyIfEmptyOrPreset
+          || !curLoc
+          || Boolean(locationEl.dataset.xbwAutoPreset)
+          || PRESET_OPENING_LOCATIONS.has(curLoc);
+        if (canReplaceLoc) {
+          locationEl.value = openingDefaults.location;
+          locationEl.dataset.xbwAutoPreset = preset.id;
+          openingUpdated = true;
+        }
+      }
+      const sceneEl = $(root, '[name="opening.customScene"]');
+      if (sceneEl) {
+        const curScene = safeText(sceneEl.value).trim();
+        const canReplaceScene = !onlyIfEmptyOrPreset
+          || !curScene
+          || Boolean(sceneEl.dataset.xbwAutoPreset)
+          || PRESET_OPENING_SCENES.has(curScene);
+        if (canReplaceScene) {
+          sceneEl.value = openingDefaults.scene;
+          sceneEl.dataset.xbwAutoPreset = preset.id;
+          openingUpdated = true;
+        }
+      }
+      const forceLists = !onlyIfEmptyOrPreset;
+      syncAutoDynamicList(root, 'ability', openingDefaults.abilities, preset.id, { forceReplace: forceLists });
+      syncAutoDynamicList(root, 'item', openingDefaults.items, preset.id, { forceReplace: forceLists });
+      syncAutoDynamicList(root, 'relationship', openingDefaults.relationships, preset.id, { forceReplace: forceLists });
+      openingUpdated = true;
+    }
+
+    syncOpeningSummaryRibbon(root);
+    const status = $(root, '#xbw-status');
+    if (status && (identityUpdated || openingUpdated)) {
+      const chapText = openingDefaults ? chapterLabel(openingDefaults.workId, openingDefaults.chapter) : '';
+      const kitSummary = openingDefaults
+        ? `${openingDefaults.abilities.length} 项能力、${openingDefaults.items.length} 件装备、${openingDefaults.relationships.length} 段初始关系`
+        : '';
+      status.textContent = chapText
+        ? `已带入「${preset.name}」人设、起点（${chapText}）及 ${kitSummary}，可在下方自由微调。`
+        : `已带入原著主角「${preset.name}」基础设定，可在下方自由微调。`;
+    }
+    return identityUpdated || openingUpdated;
+  }
+
+  function profileToForm(root, profile) {
+    root.dataset.loadingProfile = '1';
+    try {
+      const set = (selector, value) => {
+        const element = $(root, selector);
+        if (element) element.value = value ?? '';
+      };
+      const mode = deriveIdentityFlowMode(profile.identityFlow);
+      set('[name="opening.work"]', profile.opening.workId || DEFAULT_WORK_ID);
+      $(root, '#xbw-opening-work')?.dispatchEvent(new HOST.Event('change', { bubbles: true }));
+      set('#xbw-protagonist-mode', mode);
+      syncPlayedProtagonistOptions(root, profile.identityFlow.playedProtagonistId);
+      set('#xbw-event-bearer', profile.identityFlow.originalEventBearer);
+      set('[name="identity.name"]', profile.identity.name);
+      set('[name="identity.pronoun"]', profile.identity.pronoun);
+      set('[name="identity.age"]', profile.identity.age);
+      set('[name="identity.appearance"]', profile.identity.appearance);
+      set('[name="identity.personality"]', profile.identity.personality);
+      set('[name="identity.raceOrigin"]', profile.identity.raceOrigin);
+      set('[name="identity.languageAndAddress"]', profile.identity.languageAndAddress);
+      set('[name="identity.originType"]', profile.identity.originType);
+      set('[name="origin.summary"]', profile.origin.summary);
+      set('[name="opening.chapter"]', profile.opening.chapter);
+      $(root, '#xbw-opening-chapter')?.dispatchEvent(new HOST.Event('change', { bubbles: true }));
+      const locationEl = $(root, '[name="opening.location"]');
+      if (locationEl) {
+        locationEl.value = profile.opening.location ?? '';
+        delete locationEl.dataset.xbwAutoPreset;
+      }
+      set('[name="opening.timePoint"]', profile.opening.timePoint);
+      const sceneEl = $(root, '[name="opening.customScene"]');
+      if (sceneEl) {
+        sceneEl.value = profile.opening.customScene ?? '';
+        delete sceneEl.dataset.xbwAutoPreset;
+      }
+      set('[name="generationSettings.detailedCharacterLimit"]', profile.generationSettings.detailedCharacterLimit);
+
+      const abilityList = $(root, '.xbw-dynamic-list[data-kind="ability"]');
+      const itemList = $(root, '.xbw-dynamic-list[data-kind="item"]');
+      const relationList = $(root, '.xbw-dynamic-list[data-kind="relationship"]');
+      abilityList.replaceChildren(...profile.abilities.map(item => makeDynamicRow('ability', item)));
+      itemList.replaceChildren(...profile.items.map(item => makeDynamicRow('item', item)));
+      relationList.replaceChildren(...profile.relationships.map(item => makeDynamicRow('relationship', item)));
+      refreshIdentityFlow(root);
+    } finally {
+      delete root.dataset.loadingProfile;
+    }
+  }
+
+  function formToProfile(root, current) {
+    const value = selector => $(root, selector)?.value ?? '';
+    const rows = kind => $$(root, `.xbw-dynamic-list[data-kind="${kind}"] .xbw-dynamic-row`).map(row => {
+      const item = {};
+      $$(row, '[name]').forEach(element => {
+        item[element.name] = element.type === 'number' ? Number(element.value) : element.value;
+      });
+      return item;
+    });
+    const workId = WORKS[value('[name="opening.work"]')] ? value('[name="opening.work"]') : DEFAULT_WORK_ID;
+    const config = workConfig(workId);
+    const chapter = Math.max(1, Math.min(config.chapters.length, Number(value('[name="opening.chapter"]')) || 1));
+    const protagonistMode = deriveIdentityFlowMode({ protagonistMode: value('#xbw-protagonist-mode') });
+    return normalizeProfile({
+      ...current,
+      updatedAt: nowIso(),
+      identityFlow: {
+        protagonistMode,
+        playedProtagonistId: protagonistMode === 'play_original'
+          ? (value('#xbw-played-protagonist') || defaultPlayedProtagonistForWork(workId).id)
+          : '',
+        protagonistExists: protagonistMode === 'absent' ? 'no' : 'yes',
+        replaceAllProtagonists: protagonistMode === 'replace' ? 'yes' : 'no',
+        originalEventBearer: value('#xbw-event-bearer') || 'player',
+      },
+      identity: {
+        name: value('[name="identity.name"]').trim(),
+        pronoun: value('[name="identity.pronoun"]') || '男',
+        age: Number(value('[name="identity.age"]')) || 18,
+        appearance: value('[name="identity.appearance"]'),
+        personality: value('[name="identity.personality"]'),
+        raceOrigin: value('[name="identity.raceOrigin"]'),
+        languageAndAddress: value('[name="identity.languageAndAddress"]'),
+        originType: value('[name="identity.originType"]') || '原作世界本地人',
+      },
+      origin: {
+        summary: value('[name="origin.summary"]'),
+      },
+      opening: {
+        workId,
+        work: config.name,
+        version: config.version,
+        chapter,
+        chapterName: chapterLabel(workId, chapter),
+        location: value('[name="opening.location"]'),
+        timePoint: normalizeStoryTime(value('[name="opening.timePoint"]'), chapter),
+        customScene: value('[name="opening.customScene"]'),
+      },
+      generationSettings: {
+        detailedCharacterLimit: Math.max(1, Math.min(8, Number(value('[name="generationSettings.detailedCharacterLimit"]')) || 3)),
+      },
+      abilities: rows('ability'),
+      items: rows('item'),
+      relationships: rows('relationship'),
+    });
+  }
+
+  function refreshIdentityFlow(root) {
+    const mode = deriveIdentityFlowMode({ protagonistMode: $(root, '#xbw-protagonist-mode')?.value });
+    const playedField = $(root, '#xbw-played-protagonist-field');
+    const playedSelect = $(root, '#xbw-played-protagonist');
+    const bearerField = $(root, '#xbw-event-bearer-field');
+    const bearer = $(root, '#xbw-event-bearer');
+    const note = $(root, '#xbw-protagonist-note');
+
+    const isPlayOriginal = mode === 'play_original';
+    const isAbsent = mode === 'absent';
+    if (playedField) playedField.hidden = !isPlayOriginal;
+    if (playedSelect) playedSelect.disabled = !isPlayOriginal;
+    if (bearerField) bearerField.hidden = !isAbsent;
+    if (bearer) bearer.disabled = !isAbsent;
+
+    if (note) {
+      if (isPlayOriginal) {
+        const preset = playableProtagonistById(playedSelect?.value);
+        note.textContent = preset
+          ? `你将直接扮演「${preset.name}」本人，承接其原生人际圈与剧情位；系统会自动关闭「${preset.name}」的同名 NPC 世界书条目，其余所有原作同伴与女主照常互动。`
+          : '你将直接扮演所选原著主角本人，系统自动关闭对应同名 NPC 条目，其余原作角色照常保留。';
+      } else if (mode === 'coexist') {
+        note.textContent = '全作原著主角（含所有男主与女主）均正常存在并保留原位，你以原创身份自由介入，不强行将原著主角剧情套在你身上。';
+      } else if (isAbsent) {
+        note.textContent = '全作原著男主（修尔克、莱克斯、诺亚、克罗斯、阿德尔、马修，含 FR 前辈）均不登场，各作女主（弥央、梅里亚、劳拉等）全部正常保留；关键事件由其他原作角色承担时保留玩家可见参与点。';
+      } else {
+        note.textContent = '默认模式：你以原创身份取代本作主角位，全作原著男主（含 FR 前辈修尔克/莱克斯）同步隐藏不登场，各作女主（弥央、梅里亚、劳拉、焰、光、菲奥伦等）全部正常保留。';
+      }
+    }
+    syncOpeningSummaryRibbon(root);
+  }
+
+  function updateDependencyPanel(root) {
+    const panel = $(root, '#xbw-dependency-status');
+    if (!panel) return;
+    panel.replaceChildren();
+    dependencyState.forEach(item => {
+      const row = DOC.createElement('div');
+      row.className = item.ok ? 'xbw-check xbw-ok' : 'xbw-check xbw-error';
+      row.textContent = `${item.ok ? '可通过' : '缺少'}：${item.label}`;
+      if (!item.ok && item.hint) {
+        const help = DOC.createElement('small');
+        help.textContent = item.hint;
+        row.append(help);
+      }
+      panel.append(row);
+    });
+    const blocked = dependencyState.some(item => !item.ok);
+    const confirmButton = $(root, '#xbw-confirm');
+    if (confirmButton) {
+      confirmButton.disabled = blocked;
+      confirmButton.title = blocked ? '必需依赖未就绪，已阻止开局。' : '';
+    }
+  }
+
+  function dependencyReady() {
+    return dependencyState.length > 0 && dependencyState.every(item => item.ok);
+  }
+
+  function clearDependencyRecovery() {
+    if (dependencyRecoveryTimer !== null) {
+      HOST.clearTimeout(dependencyRecoveryTimer);
+      dependencyRecoveryTimer = null;
+    }
+    dependencyRecoveryAttempts = 0;
+  }
+
+  function scheduleDependencyRecovery(delay = 750) {
+    if (dependencyRecoveryTimer !== null || dependencyReady() || isIdentityLocked()) return;
+    dependencyRecoveryTimer = HOST.setTimeout(async () => {
+      dependencyRecoveryTimer = null;
+      if (dependencyReady() || isIdentityLocked()) {
+        clearDependencyRecovery();
+        return;
+      }
+      dependencyRecoveryAttempts += 1;
+      try {
+        await refreshDependencies();
+      } catch (error) {
+        console.warn('[Xenoblade world] Dependency retry failed', error);
+      }
+      if (!dependencyReady() && dependencyRecoveryAttempts < 120 && !isIdentityLocked()) {
+        scheduleDependencyRecovery(Math.min(5000, 750 + dependencyRecoveryAttempts * 250));
+        return;
+      }
+      clearDependencyRecovery();
+    }, delay);
+  }
+
+  function updateProfileSelect(root, store, settings) {
+    const select = $(root, '#xbw-profile-select');
+    select.replaceChildren();
+    store.profiles.forEach(profile => {
+      const item = DOC.createElement('option');
+      item.value = profile.profileId;
+      item.textContent = `${profile.profileName} · ${profile.identity.name || '未命名'}`;
+      select.append(item);
+    });
+    if (settings.selectedProfileId && store.profiles.some(profile => profile.profileId === settings.selectedProfileId)) {
+      select.value = settings.selectedProfileId;
+    } else if (store.profiles[0]) {
+      settings.selectedProfileId = store.profiles[0].profileId;
+      select.value = store.profiles[0].profileId;
+    }
+  }
+
+  async function confirmAction(title, text) {
+    if (!ctx?.Popup?.show?.confirm) return HOST.confirm(text);
+    const result = await ctx.Popup.show.confirm(title, text, { wide: false });
+    return result === (ctx.POPUP_RESULT?.AFFIRMATIVE ?? 1);
+  }
+
+  function download(filename, content) {
+    const blob = new HOST.Blob([content], { type: 'application/json;charset=utf-8' });
+    const url = HOST.URL.createObjectURL(blob);
+    const anchor = DOC.createElement('a');
+    anchor.href = url;
+    anchor.download = filename;
+    anchor.click();
+    HOST.setTimeout(() => HOST.URL.revokeObjectURL(url), 1000);
+  }
+
+  async function injectOpening(text, root) {
+    const target = DOC.querySelector('#send_textarea');
+    if (!target) return { ok: false, reason: '未找到酒馆输入栏。' };
+    if (target.value.trim()) {
+      const replace = await confirmAction('输入栏已有内容', '默认不会覆盖你的内容。是否用生成的玩家开场替换当前输入？选择取消时，生成文本仍保留在预览区，可手动复制。');
+      if (!replace) {
+        try {
+          await HOST.navigator.clipboard.writeText(text);
+        } catch {
+          // The preview remains available for manual copy.
+        }
+        return { ok: false, reason: '已保留原输入栏内容，生成文本保留在预览区。' };
+      }
+    }
+    target.value = text;
+    target.dispatchEvent(new HOST.Event('input', { bubbles: true }));
+    target.focus();
+    const chatId = safeText(ctx?.chatId || ctx?.getCurrentChatId?.() || 'current');
+    getStorage()?.setItem(`${PREPARED_PREFIX}${chatId}`, nowIso());
+    return { ok: true };
+  }
+
+  async function mountOpening() {
+    if (openingClosed || mounted) return;
+    const messages = getAllChatMessages();
+    if (messages.some(message => message.role === 'user' && safeText(message.message).includes(OPENING_START))) return;
+    if (isIdentityLocked()) return;
+    const firstMessage = messages.find(message => message.message_id === 0);
+    if (firstMessage && !safeText(firstMessage.message).includes(MOUNT_ID) && !safeText(firstMessage.message).includes(OPENING_START)) return;
+
+    const rendered = DOC.querySelector('.mes[mesid="0"] .mes_text');
+    const mount = rendered?.querySelector(MOUNT_SELECTOR) || rendered?.querySelector('[data-xbw-opening="1"]');
+    if (!rendered || !mount) return;
+    mounted = true;
+
+    const root = DOC.createElement('div');
+    root.id = 'xbw-opening-root';
+    root.className = 'xbw-root';
+    activeRoot = root;
+    root.innerHTML = `
+      <div class="xbw-shell">
+        <header class="xbw-header">
+          <div class="xbw-header-main">
+            <div class="xbw-eyebrow">XENOBLADE WORLD · ${BUILD}</div>
+            <h2>创建你的唯一身份</h2>
+            <p>覆盖《异度之刃》全系列七部作品。先选作品与原著主角模式，确认后生成可修改的玩家开场（不会自动发送）。</p>
+            <div class="xbw-summary-ribbon">
+              <div class="xbw-summary-chip"><span>作品</span><strong id="xbw-chip-work">异度之刃2</strong></div>
+              <div class="xbw-summary-chip is-emerald"><span>世界线</span><strong id="xbw-chip-mode">顶替原著男主</strong></div>
+              <div class="xbw-summary-chip"><span>起点</span><strong id="xbw-chip-chapter">第一章 相遇</strong></div>
+            </div>
+          </div>
+          <button type="button" class="xbw-button xbw-close" id="xbw-close">关闭</button>
+        </header>
+        <div class="xbw-dependency" id="xbw-dependency-status"></div>
+        <main class="xbw-body"></main>
+        <footer class="xbw-footer">
+          <div class="xbw-note" id="xbw-status">档案只保存在当前浏览器缓存中；导入档案只恢复初始配置并开新局。</div>
+          <div class="xbw-footer-actions">
+            <button type="button" class="xbw-button xbw-secondary" id="xbw-preview">刷新预览</button>
+            <button type="button" class="xbw-button xbw-primary" id="xbw-confirm">确认并注入输入栏</button>
+          </div>
+        </footer>
+      </div>
+      <textarea id="xbw-preview-box" class="xbw-preview-box" readonly hidden></textarea>
+    `;
+    mount.replaceWith(root);
+
+    const body = $(root, 'main.xbw-body');
+    const profileSection = section('档案管理', '档案', 'profile');
+    const profileActions = addProfileActions(profileSection);
+    const identitySection = section('作品版本与原著主角', '01', 'hero');
+    const openingSection = section('开局章节与初始场景', '02');
+    const openingControls = addOpeningFields(openingSection, identitySection);
+    const identityControls = addIdentityFlow(identitySection);
+    const limit = addLimitField(openingSection);
+    const basicSection = section('基本身份', '03');
+    addBasicFields(basicSection);
+    const originSection = section('身份来历', '04');
+    addOriginFields(originSection);
+    const ability = addDynamicSection(body, '初始能力与限制（可选）', 'ability', '05');
+    const items = addDynamicSection(body, '初始物品与装备（可选）', 'item', '06');
+    const relationships = addDynamicSection(body, '初始关系与好感度（可选）', 'relationship', '07');
+    body.prepend(profileSection, identitySection, openingSection, basicSection, originSection, ability.sectionEl, items.sectionEl, relationships.sectionEl);
+
+    const settings = loadSettings();
+    limit.value = settings.detailedCharacterLimit;
+    let store = loadProfileStore();
+    if (!store.profiles.length) {
+      store.profiles.push(blankProfile());
+      saveProfileStore(store);
+    }
+    settings.selectedProfileId ||= store.profiles[0].profileId;
+    updateProfileSelect(root, store, settings);
+    const selectedProfile = store.profiles.find(profile => profile.profileId === settings.selectedProfileId) || store.profiles[0];
+    profileToForm(root, loadDraft(selectedProfile.profileId) || selectedProfile);
+    updateDependencyPanel(root);
+
+    const currentProfile = () => store.profiles.find(profile => profile.profileId === settings.selectedProfileId) || store.profiles[0];
+    const persistCurrent = () => {
+      const profile = formToProfile(root, currentProfile());
+      const index = store.profiles.findIndex(item => item.profileId === profile.profileId);
+      if (index >= 0) store.profiles[index] = profile;
+      else store.profiles.push(profile);
+      saveProfileStore(store);
+      saveSettings(settings);
+      updateProfileSelect(root, store, settings);
+      return profile;
+    };
+    let draftTimer = null;
+    const flushDraft = () => {
+      if (draftTimer) {
+        HOST.clearTimeout(draftTimer);
+        draftTimer = null;
+      }
+      saveDraft(formToProfile(root, currentProfile()));
+    };
+    activeDraftFlush = flushDraft;
+    const scheduleDraftSave = () => {
+      if (draftTimer) HOST.clearTimeout(draftTimer);
+      draftTimer = HOST.setTimeout(flushDraft, 150);
+    };
+
+    root.addEventListener('input', scheduleDraftSave);
+    root.addEventListener('change', scheduleDraftSave);
+
+    const clearAutoPresetOpeningFields = ({ resetChapter = false } = {}) => {
+      if (openingControls.location?.dataset.xbwAutoPreset) {
+        openingControls.location.value = '';
+        delete openingControls.location.dataset.xbwAutoPreset;
+      }
+      if (openingControls.customScene?.dataset.xbwAutoPreset) {
+        openingControls.customScene.value = '';
+        delete openingControls.customScene.dataset.xbwAutoPreset;
+      }
+      $$(root, '.xbw-dynamic-row[data-xbw-auto-preset]').forEach(row => row.remove());
+      if (resetChapter && openingControls.chapter) {
+        openingControls.chapter.value = '1';
+        openingControls.syncLocationPlaceholder();
+      }
+    };
+
+    identityControls.mode.addEventListener('change', () => {
+      const mode = deriveIdentityFlowMode({ protagonistMode: identityControls.mode.value });
+      if (mode === 'play_original') {
+        const workId = WORKS[openingControls.work.value] ? openingControls.work.value : DEFAULT_WORK_ID;
+        const chosen = syncPlayedProtagonistOptions(root, identityControls.playedSelect.value);
+        applyPlayedProtagonistPreset(root, chosen, { onlyIfEmptyOrPreset: true, workId });
+      } else {
+        clearAutoPresetOpeningFields({ resetChapter: true });
+      }
+      refreshIdentityFlow(root);
+      scheduleDraftSave();
+    });
+    identityControls.playedSelect.addEventListener('change', () => {
+      const chosen = playableProtagonistById(identityControls.playedSelect.value);
+      const workSelect = openingControls.work;
+      if (chosen && workSelect && !chosen.works.includes(workSelect.value)) {
+        workSelect.value = chosen.primaryWork;
+        openingControls.syncChapterOptions();
+        syncPlayedProtagonistOptions(root, chosen.id);
+      }
+      const resolvedWork = WORKS[workSelect?.value] ? workSelect.value : chosen?.primaryWork || DEFAULT_WORK_ID;
+      applyPlayedProtagonistPreset(root, chosen, { onlyIfEmptyOrPreset: true, workId: resolvedWork });
+      refreshIdentityFlow(root);
+      scheduleDraftSave();
+    });
+    identityControls.applyPresetBtn.addEventListener('click', () => {
+      const chosen = playableProtagonistById(identityControls.playedSelect.value);
+      const workId = WORKS[openingControls.work.value] ? openingControls.work.value : chosen?.primaryWork || DEFAULT_WORK_ID;
+      applyPlayedProtagonistPreset(root, chosen, { onlyIfEmptyOrPreset: false, workId });
+      refreshIdentityFlow(root);
+      scheduleDraftSave();
+    });
+    openingControls.work.addEventListener('change', () => {
+      if (root.dataset.loadingProfile === '1') return;
+      const workId = WORKS[openingControls.work.value] ? openingControls.work.value : DEFAULT_WORK_ID;
+      const currentChosen = playableProtagonistById(identityControls.playedSelect.value);
+      const preferred = currentChosen && currentChosen.works.includes(workId)
+        ? currentChosen.id
+        : defaultPlayedProtagonistForWork(workId).id;
+      const nextChosen = syncPlayedProtagonistOptions(root, preferred);
+      if (deriveIdentityFlowMode({ protagonistMode: identityControls.mode.value }) === 'play_original') {
+        applyPlayedProtagonistPreset(root, nextChosen, { onlyIfEmptyOrPreset: true, workId });
+      } else {
+        clearAutoPresetOpeningFields({ resetChapter: false });
+      }
+      refreshIdentityFlow(root);
+    });
+    openingControls.chapter.addEventListener('change', () => {
+      syncOpeningSummaryRibbon(root);
+    });
+    profileActions.select.addEventListener('change', () => {
+      const nextProfileId = profileActions.select.value;
+      if (!nextProfileId || nextProfileId === settings.selectedProfileId) return;
+      if (draftTimer) {
+        HOST.clearTimeout(draftTimer);
+        draftTimer = null;
+      }
+      persistCurrent();
+      settings.selectedProfileId = nextProfileId;
+      saveSettings(settings);
+      updateProfileSelect(root, store, settings);
+      profileToForm(root, loadDraft(nextProfileId) || currentProfile());
+    });
+    profileActions.row.addEventListener('click', async event => {
+      const button = event.target.closest('button[data-action]');
+      if (!button) return;
+      const action = button.dataset.action;
+      if (action === 'new') {
+        if (draftTimer) {
+          HOST.clearTimeout(draftTimer);
+          draftTimer = null;
+        }
+        persistCurrent();
+        const profile = blankProfile();
+        store.profiles.push(profile);
+        settings.selectedProfileId = profile.profileId;
+        saveProfileStore(store);
+        saveSettings(settings);
+        updateProfileSelect(root, store, settings);
+        profileToForm(root, profile);
+      } else if (action === 'save') {
+        flushDraft();
+        const profile = persistCurrent();
+        clearDraft(profile.profileId);
+        $(root, '#xbw-status').textContent = `已保存档案：${profile.profileName}`;
+      } else if (action === 'rename') {
+        const name = HOST.prompt('档案名称', currentProfile().profileName);
+        if (name?.trim()) {
+          flushDraft();
+          currentProfile().profileName = name.trim();
+          currentProfile().updatedAt = nowIso();
+          saveProfileStore(store);
+          clearDraft(currentProfile().profileId);
+          updateProfileSelect(root, store, settings);
+        }
+      } else if (action === 'delete') {
+        if (store.profiles.length <= 1) return;
+        if (!await confirmAction('删除角色档案', `确认删除“${currentProfile().profileName}”？此操作不会影响其他档案。`)) return;
+        clearDraft(settings.selectedProfileId);
+        store.profiles = store.profiles.filter(profile => profile.profileId !== settings.selectedProfileId);
+        settings.selectedProfileId = store.profiles[0].profileId;
+        saveProfileStore(store);
+        saveSettings(settings);
+        updateProfileSelect(root, store, settings);
+        profileToForm(root, currentProfile());
+      } else if (action === 'export') {
+        const profile = persistCurrent();
+        clearDraft(profile.profileId);
+        download(`${profile.profileName}.xbw-profile.json`, JSON.stringify(profile, null, 2));
+      } else if (action === 'backup') {
+        persistCurrent();
+        clearDraft(settings.selectedProfileId);
+        download(`Xenoblade-world-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify({ schemaVersion: 1, profiles: store.profiles }, null, 2));
+      } else if (action === 'import') {
+        profileActions.hiddenFile.click();
+      }
+    });
+    profileActions.hiddenFile.addEventListener('change', async () => {
+      const file = profileActions.hiddenFile.files?.[0];
+      if (!file) return;
+      try {
+        const parsed = JSON.parse(await file.text());
+        const imported = Array.isArray(parsed?.profiles) ? parsed.profiles : [parsed];
+        const valid = imported.map(normalizeProfile).filter(profile => profile.identity.name || profile.profileName !== '新角色档案');
+        if (!valid.length) throw new Error('没有可导入的有效档案');
+        valid.forEach(profile => {
+          profile.profileId = uid();
+          profile.profileName = `${profile.profileName}（导入）`;
+          store.profiles.push(profile);
+        });
+        settings.selectedProfileId = valid[0].profileId;
+        saveProfileStore(store);
+        saveSettings(settings);
+        clearDraft(valid[0].profileId);
+        updateProfileSelect(root, store, settings);
+        profileToForm(root, valid[0]);
+        $(root, '#xbw-status').textContent = `已导入 ${valid.length} 个初始档案；不会导入旧剧情进度。`;
+      } catch (error) {
+        $(root, '#xbw-status').textContent = `导入失败：${error.message}`;
+      } finally {
+        profileActions.hiddenFile.value = '';
+      }
+    });
+    $(root, '#xbw-preview').addEventListener('click', () => {
+      const profile = persistCurrent();
+      clearDraft(profile.profileId);
+      const text = buildOpeningText(profile);
+      const preview = $(root, '#xbw-preview-box');
+      preview.hidden = false;
+      preview.value = text;
+      preview.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+    $(root, '#xbw-confirm').addEventListener('click', async () => {
+      const profile = persistCurrent();
+      if (!profile.identity.name.trim()) {
+        $(root, '#xbw-status').textContent = '姓名为必填项。';
+        $(root, '[name="identity.name"]')?.focus();
+        return;
+      }
+      if (dependencyState.some(item => !item.ok)) {
+        $(root, '#xbw-status').textContent = '必需依赖未就绪，已阻止开局。';
+        return;
+      }
+      const text = buildOpeningText(profile);
+      profile.lastBuild.openingText = text;
+      profile.lastBuild.structuredSummary = text.replace(/\n/g, '；').slice(0, 500);
+      saveProfileStore(store);
+      clearDraft(profile.profileId);
+      const result = await injectOpening(text, root);
+      $(root, '#xbw-status').textContent = result.ok
+        ? '开场文本已注入输入栏。你可以继续修改，确认无误后点击发送。'
+        : result.reason;
+    });
+    $(root, '#xbw-close').addEventListener('click', () => {
+      persistCurrent();
+      clearDraft(settings.selectedProfileId);
+      openingClosed = true;
+      const placeholder = DOC.createElement('span');
+      placeholder.id = MOUNT_ID;
+      placeholder.dataset.xbwOpening = '1';
+      placeholder.textContent = '角色创建界面已关闭';
+      root.replaceWith(placeholder);
+      mounted = false;
+    });
+
+    if (!openingRootObserver) {
+      openingRootObserver = new HOST.MutationObserver(() => {
+        if (openingClosed || isIdentityLocked()) {
+          if (openingRootObserver) {
+            openingRootObserver.disconnect();
+            openingRootObserver = null;
+          }
+          return;
+        }
+        if (!activeRoot || activeRoot.isConnected) return;
+        mounted = false;
+        activeDraftFlush?.();
+        HOST.setTimeout(async () => {
+          if (openingClosed || isIdentityLocked()) return;
+          const rendered = DOC.querySelector('.mes[mesid="0"] .mes_text');
+          if (!rendered?.querySelector(MOUNT_SELECTOR) && !rendered?.querySelector('[data-xbw-opening="1"]')) return;
+          await mountOpening();
+        }, 0);
+      });
+      openingRootObserver.observe(DOC.getElementById('chat') || DOC.body, { childList: true, subtree: true });
+    }
+  }
+
+  function scheduleInitialMount(attempt = 0) {
+    if (attempt >= 20 || DOC.querySelector('#xbw-opening-root') || isIdentityLocked()) return;
+    HOST.setTimeout(async () => {
+      await mountOpening();
+      if (!DOC.querySelector('#xbw-opening-root')) scheduleInitialMount(attempt + 1);
+    }, 250);
+  }
+
+  async function waitForMvu(timeout = 8000) {
+    const readMvu = () => HOST.Mvu ?? globalThis.Mvu ?? null;
+    if (typeof waitGlobalInitialized !== 'function') return readMvu();
+    try {
+      await Promise.race([
+        waitGlobalInitialized('Mvu'),
+        new HOST.Promise((_, reject) => HOST.setTimeout(() => reject(new Error('timeout')), timeout)),
+      ]);
+    } catch {
+      return readMvu();
+    }
+    return readMvu();
+  }
+
+  async function refreshDependencies({ waitMs = 0 } = {}) {
+    if (waitMs > 0) mvu = await waitForMvu(waitMs);
+    mvu = HOST.Mvu ?? globalThis.Mvu ?? mvu;
+    ensureMvuInstance();
+    installMvuHostBridge();
+    const liveContext = HOST.SillyTavern?.getContext?.();
+    const canCreateWorldbook = typeof createOrReplaceWorldbook === 'function'
+      || typeof createWorldbook === 'function'
+      || typeof liveContext?.createWorldBook === 'function';
+    const canConvertWorldbook = typeof liveContext?.convertCharacterBook === 'function';
+    const canSaveWorldbook = typeof liveContext?.saveWorldInfo === 'function';
+    const canBindWorldbook = typeof rebindCharWorldbooks === 'function'
+      && typeof getCharWorldbookNames === 'function';
+    let worldbookName = '';
+    for (let index = 0; index < 30; index++) {
+      const bridge = HOST.__XBW_CONSOLE__;
+      if (typeof bridge?.ensureBoundWorldbook === 'function') {
+        worldbookName = await bridge.ensureBoundWorldbook();
+        break;
+      }
+      await new HOST.Promise(resolve => HOST.setTimeout(resolve, 100));
+    }
+    dependencyState = [
+      { ok: true, label: '酒馆助手（当前脚本正在执行）', hint: '' },
+      {
+        ok: await (async () => {
+          const bridge = HOST.__XBW_CONSOLE__;
+          if (typeof bridge?.ensureCardRegexAllowed === 'function') return bridge.ensureCardRegexAllowed();
+          return false;
+        })(),
+        label: '角色卡显示与送模正则权限',
+        hint: '未能启用当前角色卡的正则脚本。请确认酒馆助手已启用后重新载入当前对话。',
+      },
+      {
+        ok: Boolean(mvu),
+        label: 'MVU 运行时',
+        hint: 'bundle.js 未执行或未注册 Mvu。请确认 MVU 脚本已启用、testingcf.jsdelivr.net 可访问、酒馆助手版本不低于 3.4.17，并完整刷新酒馆页面。',
+      },
+      {
+        ok: typeof mvu?.getMvuData === 'function',
+        label: 'Mvu API：读取变量',
+        hint: '缺少 getMvuData。当前 Mvu 对象不完整，可能是旧版 MVU 包或浏览器缓存残留。',
+      },
+      {
+        ok: typeof mvu?.replaceMvuData === 'function',
+        label: 'Mvu API：写入变量',
+        hint: '缺少 replaceMvuData。当前 Mvu 对象不完整，可能是旧版 MVU 包或浏览器缓存残留。',
+      },
+      {
+        ok: typeof getWorldbook === 'function',
+        label: '世界书 API：读取',
+        hint: '缺少 getWorldbook。酒馆助手世界书接口不可用或版本过低。',
+      },
+      {
+        ok: typeof updateWorldbookWith === 'function',
+        label: '世界书 API：更新',
+        hint: '缺少 updateWorldbookWith。酒馆助手世界书接口不可用或版本过低。',
+      },
+      {
+        ok: canCreateWorldbook,
+        label: '世界书 API：创建',
+        hint: '缺少 createOrReplaceWorldbook、createWorldbook 与宿主 createWorldBook，无法生成内嵌世界书。',
+      },
+      {
+        ok: canConvertWorldbook,
+        label: '世界书 API：格式转换',
+        hint: '宿主缺少 convertCharacterBook，无法把角色卡内嵌世界书转换为可保存格式。',
+      },
+      {
+        ok: canSaveWorldbook,
+        label: '世界书 API：保存',
+        hint: '宿主缺少 saveWorldInfo，世界书可以读取但无法写入酒馆。',
+      },
+      {
+        ok: canBindWorldbook,
+        label: '世界书 API：角色绑定',
+        hint: '缺少 rebindCharWorldbooks 或 getCharWorldbookNames，无法把世界书绑定到当前角色。',
+      },
+      {
+        ok: Boolean(worldbookName),
+        label: '内嵌世界书绑定结果',
+        hint: (() => {
+          const bridge = HOST.__XBW_CONSOLE__;
+          const detail = typeof bridge?.getWorldbookApiError === 'function' ? bridge.getWorldbookApiError() : '';
+          return detail || '世界书 API 检查已完成，但当前角色卡没有成功绑定内嵌世界书。';
+        })(),
+      },
+      { ok: Boolean(DOC.querySelector('#send_textarea')), label: '玩家输入栏注入能力', hint: '请刷新酒馆页面；若仍失败，检查是否有扩展阻止输入栏正常渲染。' },
+    ];
+    const activeOpening = DOC.querySelector('#xbw-opening-root');
+    if (activeOpening) updateDependencyPanel(activeOpening);
+  }
+
+  async function boot() {
+    ensureStyles();
+    await refreshDependencies({ waitMs: 8000 });
+    await lockOpeningMessage();
+    await mountOpening();
+    scheduleInitialMount();
+    scheduleDependencyRecovery();
+    if (typeof eventOn === 'function' && globalThis.tavern_events) {
+      eventOn(tavern_events.MESSAGE_SENT, lockOpeningAfterSend);
+      eventOn(tavern_events.USER_MESSAGE_RENDERED, lockOpeningAfterSend);
+      if (mvu?.events) {
+        eventOn(mvu.events.VARIABLE_INITIALIZED, variables => lockOpeningInMvuData(variables));
+        eventOn(mvu.events.VARIABLE_UPDATE_ENDED, variables => lockOpeningInMvuData(variables));
+      }
+      eventOn(tavern_events.CHARACTER_MESSAGE_RENDERED, () => {
+        if (openingClosed || isIdentityLocked()) return;
+        HOST.setTimeout(mountOpening, 0);
+      });
+      eventOn(tavern_events.CHAT_CHANGED, () => {
+        openingClosed = false;
+        mounted = false;
+        HOST.setTimeout(async () => {
+          clearDependencyRecovery();
+          await refreshDependencies({ waitMs: 8000 });
+          await lockOpeningMessage();
+          await mountOpening();
+          scheduleDependencyRecovery();
+        }, 100);
+      });
+    }
+    HOST.__XBW_OPENING__ = {
+      buildOpeningText,
+      loadProfileStore,
+      loadSettings,
+      blankProfile,
+      refreshDependencies,
+      open: async () => {
+        openingClosed = false;
+        const rendered = DOC.querySelector('.mes[mesid="0"] .mes_text');
+        if (rendered && !rendered.querySelector('#xbw-opening-root') && !rendered.querySelector(MOUNT_SELECTOR) && !rendered.querySelector('[data-xbw-opening="1"]')) {
+          const marker = DOC.createElement('span');
+          marker.id = MOUNT_ID;
+          marker.dataset.xbwOpening = '1';
+          marker.textContent = '正在加载角色创建界面…';
+          rendered.append(marker);
+        }
+        mounted = false;
+        await mountOpening();
+      },
+    };
+  }
+
+  await boot();
+})().catch(error => {
+  console.error('[Xenoblade world] Opening bootstrap failed', error);
+  const host = window.parent && window.parent !== window ? window.parent : window;
+  host.toastr?.error?.(`Xenoblade world 开局页启动失败：${error.message}`);
+});

@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "topLevelKeyOrder": [
+    "spec",
+    "spec_version",
+    "create_date",
+    "data",
+    "avatar"
+  ],
+  "topLevel": {
+    "spec": "chara_card_v3",
+    "spec_version": "3.0",
+    "create_date": "2026-09-25T15:29:44.406Z",
+    "avatar": "none"
+  },
+  "dataKeyOrder": [
+    "name",
+    "description",
+    "first_mes",
+    "character_version",
+    "system_prompt",
+    "post_history_instructions",
+    "extensions",
+    "character_book",
+    "personality",
+    "scenario",
+    "mes_example",
+    "creator_notes",
+    "tags",
+    "creator",
+    "alternate_greetings"
+  ],
+  "dataMeta": {
+    "name": "XenobladeWorld",
+    "character_version": "0.14.0",
+    "tags": [],
+    "creator": "",
+    "alternate_greetings": []
+  },
+  "extensionsKeyOrder": [
+    "world",
+    "regex_scripts",
+    "tavern_helper",
+    "fav",
+    "talkativeness",
+    "depth_prompt"
+  ],
+  "extensionsMeta": {
+    "world": "XenobladeWorld",
+    "fav": false,
+    "talkativeness": "0.5",
+    "depth_prompt": {
+      "prompt": "",
+      "depth": 4,
+      "role": "system"
+    }
+  },
+  "hasCharacterBook": true,
+  "hasRegexScripts": true,
+  "hasTavernHelper": true,
+  "tavernHelperMeta": {
+    "isArray": false,
+    "keyOrder": [
+      "scripts",
+      "variables"
+    ],
+    "rest": {
+      "variables": {}
+    }
+  }
+}

@@ -1,0 +1,2528 @@
+{
+  "schemaVersion": 1,
+  "bookKeyOrder": [
+    "entries",
+    "name",
+    "extensions"
+  ],
+  "bookMeta": {
+    "name": "XenobladeWorld",
+    "extensions": {}
+  },
+  "entriesIsArray": true,
+  "entryCount": 615,
+  "categories": [
+    "fc/chapters",
+    "fc/char-lite",
+    "fc/char-pro",
+    "fc/edges",
+    "fc/locations",
+    "fc/resources",
+    "fc/rules",
+    "fr/chapters",
+    "fr/char-lite",
+    "fr/char-pro",
+    "fr/edges",
+    "fr/locations",
+    "fr/resources",
+    "fr/rules",
+    "system",
+    "torna/chapters",
+    "torna/char-lite",
+    "torna/char-pro",
+    "torna/edges",
+    "torna/locations",
+    "torna/resources",
+    "torna/rules",
+    "xb1/chapters",
+    "xb1/char-lite",
+    "xb1/char-pro",
+    "xb1/edges",
+    "xb1/locations",
+    "xb1/resources",
+    "xb1/rules",
+    "xb2/chapters",
+    "xb2/char-lite",
+    "xb2/char-pro",
+    "xb2/edges",
+    "xb2/locations",
+    "xb2/resources",
+    "xb2/rules",
+    "xb3/chapters",
+    "xb3/char-lite",
+    "xb3/char-pro",
+    "xb3/edges",
+    "xb3/locations",
+    "xb3/resources",
+    "xb3/rules",
+    "xbx/chapters",
+    "xbx/char-lite",
+    "xbx/char-pro",
+    "xbx/edges",
+    "xbx/locations",
+    "xbx/resources",
+    "xbx/rules"
+  ],
+  "globalOrder": [
+    {
+      "id": 0,
+      "category": "system"
+    },
+    {
+      "id": 1,
+      "category": "system"
+    },
+    {
+      "id": 2,
+      "category": "system"
+    },
+    {
+      "id": 3,
+      "category": "system"
+    },
+    {
+      "id": 4,
+      "category": "system"
+    },
+    {
+      "id": 1354,
+      "category": "system"
+    },
+    {
+      "id": 1355,
+      "category": "system"
+    },
+    {
+      "id": 1356,
+      "category": "system"
+    },
+    {
+      "id": 1357,
+      "category": "system"
+    },
+    {
+      "id": 5,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 6,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 7,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 8,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 9,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 10,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 11,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 12,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 13,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 14,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 15,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 16,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 17,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 18,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 19,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 20,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 21,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 22,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 23,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 24,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 25,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 26,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 27,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 28,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 29,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 30,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 31,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 32,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 33,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 34,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 35,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 36,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 37,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 38,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 39,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 40,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 41,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 42,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 43,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 44,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 45,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 46,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 47,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 48,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 49,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 50,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 51,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 52,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 53,
+      "category": "xb2/char-pro"
+    },
+    {
+      "id": 54,
+      "category": "xb1/char-pro"
+    },
+    {
+      "id": 55,
+      "category": "xb1/char-pro"
+    },
+    {
+      "id": 56,
+      "category": "xb1/char-pro"
+    },
+    {
+      "id": 57,
+      "category": "xb1/char-pro"
+    },
+    {
+      "id": 58,
+      "category": "xb1/char-pro"
+    },
+    {
+      "id": 59,
+      "category": "xb1/char-pro"
+    },
+    {
+      "id": 60,
+      "category": "xb1/char-pro"
+    },
+    {
+      "id": 61,
+      "category": "xb1/char-pro"
+    },
+    {
+      "id": 62,
+      "category": "xb1/char-pro"
+    },
+    {
+      "id": 63,
+      "category": "xb1/char-pro"
+    },
+    {
+      "id": 64,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 65,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 66,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 67,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 68,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 69,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 70,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 71,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 72,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 73,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 74,
+      "category": "xbx/char-pro"
+    },
+    {
+      "id": 75,
+      "category": "xbx/char-pro"
+    },
+    {
+      "id": 76,
+      "category": "xbx/char-pro"
+    },
+    {
+      "id": 77,
+      "category": "xbx/char-pro"
+    },
+    {
+      "id": 78,
+      "category": "xbx/char-pro"
+    },
+    {
+      "id": 79,
+      "category": "xbx/char-pro"
+    },
+    {
+      "id": 80,
+      "category": "xbx/char-pro"
+    },
+    {
+      "id": 81,
+      "category": "xbx/char-pro"
+    },
+    {
+      "id": 82,
+      "category": "xbx/char-pro"
+    },
+    {
+      "id": 83,
+      "category": "xbx/char-pro"
+    },
+    {
+      "id": 84,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 85,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 86,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 87,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 88,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 89,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 90,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 91,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 92,
+      "category": "fc/char-pro"
+    },
+    {
+      "id": 93,
+      "category": "fc/char-pro"
+    },
+    {
+      "id": 94,
+      "category": "fc/char-pro"
+    },
+    {
+      "id": 95,
+      "category": "fc/char-pro"
+    },
+    {
+      "id": 96,
+      "category": "fc/char-pro"
+    },
+    {
+      "id": 97,
+      "category": "fc/char-pro"
+    },
+    {
+      "id": 98,
+      "category": "fr/char-pro"
+    },
+    {
+      "id": 99,
+      "category": "fr/char-pro"
+    },
+    {
+      "id": 100,
+      "category": "fr/char-pro"
+    },
+    {
+      "id": 101,
+      "category": "fr/char-pro"
+    },
+    {
+      "id": 102,
+      "category": "fr/char-pro"
+    },
+    {
+      "id": 103,
+      "category": "fr/char-pro"
+    },
+    {
+      "id": 104,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 105,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 106,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 107,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 108,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 109,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 110,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 111,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 112,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 113,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 114,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 115,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 116,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 117,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 118,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 119,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 120,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 121,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 122,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 123,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 124,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 125,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 126,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 127,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 128,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 129,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 130,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 131,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 132,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 133,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 134,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 135,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 136,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 137,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 138,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 139,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 140,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 141,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 142,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 143,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 144,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 145,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 146,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 147,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 148,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 149,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 150,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 151,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 152,
+      "category": "xb2/char-lite"
+    },
+    {
+      "id": 153,
+      "category": "xb1/char-lite"
+    },
+    {
+      "id": 154,
+      "category": "xb1/char-lite"
+    },
+    {
+      "id": 155,
+      "category": "xb1/char-lite"
+    },
+    {
+      "id": 156,
+      "category": "xb1/char-lite"
+    },
+    {
+      "id": 157,
+      "category": "xb1/char-lite"
+    },
+    {
+      "id": 158,
+      "category": "xb1/char-lite"
+    },
+    {
+      "id": 159,
+      "category": "xb1/char-lite"
+    },
+    {
+      "id": 160,
+      "category": "xb1/char-lite"
+    },
+    {
+      "id": 161,
+      "category": "xb1/char-lite"
+    },
+    {
+      "id": 162,
+      "category": "xb1/char-lite"
+    },
+    {
+      "id": 163,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 164,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 165,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 166,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 167,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 168,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 169,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 170,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 171,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 172,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 173,
+      "category": "xbx/char-lite"
+    },
+    {
+      "id": 174,
+      "category": "xbx/char-lite"
+    },
+    {
+      "id": 175,
+      "category": "xbx/char-lite"
+    },
+    {
+      "id": 176,
+      "category": "xbx/char-lite"
+    },
+    {
+      "id": 177,
+      "category": "xbx/char-lite"
+    },
+    {
+      "id": 178,
+      "category": "xbx/char-lite"
+    },
+    {
+      "id": 179,
+      "category": "xbx/char-lite"
+    },
+    {
+      "id": 180,
+      "category": "xbx/char-lite"
+    },
+    {
+      "id": 181,
+      "category": "xbx/char-lite"
+    },
+    {
+      "id": 182,
+      "category": "xbx/char-lite"
+    },
+    {
+      "id": 183,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 184,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 185,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 186,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 187,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 188,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 189,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 190,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 191,
+      "category": "fc/char-lite"
+    },
+    {
+      "id": 192,
+      "category": "fc/char-lite"
+    },
+    {
+      "id": 193,
+      "category": "fc/char-lite"
+    },
+    {
+      "id": 194,
+      "category": "fc/char-lite"
+    },
+    {
+      "id": 195,
+      "category": "fc/char-lite"
+    },
+    {
+      "id": 196,
+      "category": "fc/char-lite"
+    },
+    {
+      "id": 197,
+      "category": "fr/char-lite"
+    },
+    {
+      "id": 198,
+      "category": "fr/char-lite"
+    },
+    {
+      "id": 199,
+      "category": "fr/char-lite"
+    },
+    {
+      "id": 200,
+      "category": "fr/char-lite"
+    },
+    {
+      "id": 201,
+      "category": "fr/char-lite"
+    },
+    {
+      "id": 202,
+      "category": "fr/char-lite"
+    },
+    {
+      "id": 203,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 204,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 205,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 206,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 207,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 208,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 209,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 210,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 211,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 212,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 213,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 214,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 215,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 216,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 217,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 218,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 219,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 220,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 221,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 222,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 223,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 224,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 225,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 226,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 227,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 228,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 229,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 230,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 231,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 232,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 233,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 234,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 235,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 236,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 237,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 238,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 239,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 240,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 241,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 242,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 243,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 244,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 245,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 246,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 247,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 248,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 249,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 250,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 251,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 252,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 253,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 254,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 255,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 256,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 257,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 258,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 259,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 260,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 261,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 262,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 263,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 264,
+      "category": "xb2/locations"
+    },
+    {
+      "id": 265,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 266,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 267,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 268,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 269,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 270,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 271,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 272,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 273,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 274,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 275,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 276,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 277,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 278,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 279,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 280,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 281,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 282,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 283,
+      "category": "xb1/locations"
+    },
+    {
+      "id": 284,
+      "category": "xb3/locations"
+    },
+    {
+      "id": 285,
+      "category": "xb3/locations"
+    },
+    {
+      "id": 286,
+      "category": "xb3/locations"
+    },
+    {
+      "id": 287,
+      "category": "xb3/locations"
+    },
+    {
+      "id": 288,
+      "category": "xb3/locations"
+    },
+    {
+      "id": 289,
+      "category": "xb3/locations"
+    },
+    {
+      "id": 290,
+      "category": "xb3/locations"
+    },
+    {
+      "id": 291,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 292,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 293,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 294,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 295,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 296,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 297,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 298,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 299,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 300,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 301,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 302,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 303,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 304,
+      "category": "xbx/locations"
+    },
+    {
+      "id": 305,
+      "category": "torna/locations"
+    },
+    {
+      "id": 306,
+      "category": "torna/locations"
+    },
+    {
+      "id": 307,
+      "category": "torna/locations"
+    },
+    {
+      "id": 308,
+      "category": "torna/locations"
+    },
+    {
+      "id": 309,
+      "category": "torna/locations"
+    },
+    {
+      "id": 310,
+      "category": "torna/locations"
+    },
+    {
+      "id": 311,
+      "category": "torna/locations"
+    },
+    {
+      "id": 312,
+      "category": "torna/locations"
+    },
+    {
+      "id": 313,
+      "category": "fc/locations"
+    },
+    {
+      "id": 314,
+      "category": "fc/locations"
+    },
+    {
+      "id": 315,
+      "category": "fc/locations"
+    },
+    {
+      "id": 316,
+      "category": "fc/locations"
+    },
+    {
+      "id": 317,
+      "category": "fr/locations"
+    },
+    {
+      "id": 318,
+      "category": "fr/locations"
+    },
+    {
+      "id": 319,
+      "category": "fr/locations"
+    },
+    {
+      "id": 320,
+      "category": "fr/locations"
+    },
+    {
+      "id": 321,
+      "category": "fr/locations"
+    },
+    {
+      "id": 322,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 323,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 324,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 325,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 326,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 327,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 328,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 329,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 330,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 331,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 332,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 333,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 334,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 335,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 336,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 337,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 338,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 339,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 340,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 341,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 342,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 343,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 344,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 345,
+      "category": "xb2/edges"
+    },
+    {
+      "id": 346,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 347,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 348,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 349,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 350,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 351,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 352,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 353,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 354,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 355,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 356,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 357,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 358,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 359,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 360,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 361,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 362,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 363,
+      "category": "xb1/edges"
+    },
+    {
+      "id": 364,
+      "category": "xb3/edges"
+    },
+    {
+      "id": 365,
+      "category": "xb3/edges"
+    },
+    {
+      "id": 366,
+      "category": "xb3/edges"
+    },
+    {
+      "id": 367,
+      "category": "xb3/edges"
+    },
+    {
+      "id": 368,
+      "category": "xb3/edges"
+    },
+    {
+      "id": 369,
+      "category": "xb3/edges"
+    },
+    {
+      "id": 370,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 371,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 372,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 373,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 374,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 375,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 376,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 377,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 378,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 379,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 380,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 381,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 382,
+      "category": "xbx/edges"
+    },
+    {
+      "id": 383,
+      "category": "torna/edges"
+    },
+    {
+      "id": 384,
+      "category": "torna/edges"
+    },
+    {
+      "id": 385,
+      "category": "torna/edges"
+    },
+    {
+      "id": 386,
+      "category": "torna/edges"
+    },
+    {
+      "id": 387,
+      "category": "torna/edges"
+    },
+    {
+      "id": 388,
+      "category": "torna/edges"
+    },
+    {
+      "id": 389,
+      "category": "torna/edges"
+    },
+    {
+      "id": 390,
+      "category": "fc/edges"
+    },
+    {
+      "id": 391,
+      "category": "fc/edges"
+    },
+    {
+      "id": 392,
+      "category": "fc/edges"
+    },
+    {
+      "id": 393,
+      "category": "fr/edges"
+    },
+    {
+      "id": 394,
+      "category": "fr/edges"
+    },
+    {
+      "id": 395,
+      "category": "fr/edges"
+    },
+    {
+      "id": 396,
+      "category": "fr/edges"
+    },
+    {
+      "id": 397,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 398,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 399,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 400,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 401,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 402,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 403,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 404,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 405,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 406,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 407,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 408,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 409,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 410,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 411,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 412,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 413,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 414,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 415,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 416,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 417,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 418,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 419,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 420,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 421,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 422,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 423,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 424,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 425,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 426,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 427,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 428,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 429,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 430,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 431,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 432,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 433,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 434,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 435,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 436,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 437,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 438,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 439,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 440,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 441,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 442,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 443,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 444,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 445,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 446,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 447,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 448,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 449,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 450,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 451,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 452,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 453,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 454,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 455,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 456,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 457,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 458,
+      "category": "xb2/resources"
+    },
+    {
+      "id": 459,
+      "category": "xb1/resources"
+    },
+    {
+      "id": 460,
+      "category": "xb1/resources"
+    },
+    {
+      "id": 461,
+      "category": "xb1/resources"
+    },
+    {
+      "id": 462,
+      "category": "xb1/resources"
+    },
+    {
+      "id": 463,
+      "category": "xb3/resources"
+    },
+    {
+      "id": 464,
+      "category": "xb3/resources"
+    },
+    {
+      "id": 465,
+      "category": "xb3/resources"
+    },
+    {
+      "id": 466,
+      "category": "xb3/resources"
+    },
+    {
+      "id": 467,
+      "category": "xbx/resources"
+    },
+    {
+      "id": 468,
+      "category": "xbx/resources"
+    },
+    {
+      "id": 469,
+      "category": "xbx/resources"
+    },
+    {
+      "id": 470,
+      "category": "xbx/resources"
+    },
+    {
+      "id": 471,
+      "category": "torna/resources"
+    },
+    {
+      "id": 472,
+      "category": "torna/resources"
+    },
+    {
+      "id": 473,
+      "category": "torna/resources"
+    },
+    {
+      "id": 474,
+      "category": "torna/resources"
+    },
+    {
+      "id": 475,
+      "category": "fc/resources"
+    },
+    {
+      "id": 476,
+      "category": "fc/resources"
+    },
+    {
+      "id": 477,
+      "category": "fc/resources"
+    },
+    {
+      "id": 478,
+      "category": "fc/resources"
+    },
+    {
+      "id": 479,
+      "category": "fr/resources"
+    },
+    {
+      "id": 480,
+      "category": "fr/resources"
+    },
+    {
+      "id": 481,
+      "category": "fr/resources"
+    },
+    {
+      "id": 482,
+      "category": "fr/resources"
+    },
+    {
+      "id": 483,
+      "category": "xb2/chapters"
+    },
+    {
+      "id": 484,
+      "category": "xb2/chapters"
+    },
+    {
+      "id": 485,
+      "category": "xb2/chapters"
+    },
+    {
+      "id": 486,
+      "category": "xb2/chapters"
+    },
+    {
+      "id": 487,
+      "category": "xb2/chapters"
+    },
+    {
+      "id": 488,
+      "category": "xb2/chapters"
+    },
+    {
+      "id": 489,
+      "category": "xb2/chapters"
+    },
+    {
+      "id": 490,
+      "category": "xb2/chapters"
+    },
+    {
+      "id": 491,
+      "category": "xb2/chapters"
+    },
+    {
+      "id": 492,
+      "category": "xb2/chapters"
+    },
+    {
+      "id": 493,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 494,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 495,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 496,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 497,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 498,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 499,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 500,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 501,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 502,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 503,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 504,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 505,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 506,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 507,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 508,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 509,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 510,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 511,
+      "category": "xb1/chapters"
+    },
+    {
+      "id": 512,
+      "category": "xb3/chapters"
+    },
+    {
+      "id": 513,
+      "category": "xb3/chapters"
+    },
+    {
+      "id": 514,
+      "category": "xb3/chapters"
+    },
+    {
+      "id": 515,
+      "category": "xb3/chapters"
+    },
+    {
+      "id": 516,
+      "category": "xb3/chapters"
+    },
+    {
+      "id": 517,
+      "category": "xb3/chapters"
+    },
+    {
+      "id": 518,
+      "category": "xb3/chapters"
+    },
+    {
+      "id": 519,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 520,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 521,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 522,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 523,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 524,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 525,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 526,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 527,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 528,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 529,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 530,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 531,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 532,
+      "category": "xbx/chapters"
+    },
+    {
+      "id": 533,
+      "category": "torna/chapters"
+    },
+    {
+      "id": 534,
+      "category": "torna/chapters"
+    },
+    {
+      "id": 535,
+      "category": "torna/chapters"
+    },
+    {
+      "id": 536,
+      "category": "torna/chapters"
+    },
+    {
+      "id": 537,
+      "category": "torna/chapters"
+    },
+    {
+      "id": 538,
+      "category": "torna/chapters"
+    },
+    {
+      "id": 539,
+      "category": "torna/chapters"
+    },
+    {
+      "id": 540,
+      "category": "torna/chapters"
+    },
+    {
+      "id": 541,
+      "category": "fc/chapters"
+    },
+    {
+      "id": 542,
+      "category": "fc/chapters"
+    },
+    {
+      "id": 543,
+      "category": "fc/chapters"
+    },
+    {
+      "id": 544,
+      "category": "fc/chapters"
+    },
+    {
+      "id": 545,
+      "category": "fr/chapters"
+    },
+    {
+      "id": 546,
+      "category": "fr/chapters"
+    },
+    {
+      "id": 547,
+      "category": "fr/chapters"
+    },
+    {
+      "id": 548,
+      "category": "fr/chapters"
+    },
+    {
+      "id": 549,
+      "category": "fr/chapters"
+    },
+    {
+      "id": 1293,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1294,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1295,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1296,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1297,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1298,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1299,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1300,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1301,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1302,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1303,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1304,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1305,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1306,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1307,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1308,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1309,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1310,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1311,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1312,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1313,
+      "category": "xb2/rules"
+    },
+    {
+      "id": 1314,
+      "category": "xb1/rules"
+    },
+    {
+      "id": 1315,
+      "category": "xb1/rules"
+    },
+    {
+      "id": 1316,
+      "category": "xb1/rules"
+    },
+    {
+      "id": 1317,
+      "category": "xb3/rules"
+    },
+    {
+      "id": 1318,
+      "category": "xb3/rules"
+    },
+    {
+      "id": 1319,
+      "category": "xb3/rules"
+    },
+    {
+      "id": 1320,
+      "category": "xbx/rules"
+    },
+    {
+      "id": 1321,
+      "category": "xbx/rules"
+    },
+    {
+      "id": 1322,
+      "category": "xbx/rules"
+    },
+    {
+      "id": 1323,
+      "category": "torna/rules"
+    },
+    {
+      "id": 1324,
+      "category": "torna/rules"
+    },
+    {
+      "id": 1325,
+      "category": "torna/rules"
+    },
+    {
+      "id": 1326,
+      "category": "fc/rules"
+    },
+    {
+      "id": 1327,
+      "category": "fc/rules"
+    },
+    {
+      "id": 1328,
+      "category": "fc/rules"
+    },
+    {
+      "id": 1329,
+      "category": "fr/rules"
+    },
+    {
+      "id": 1330,
+      "category": "fr/rules"
+    },
+    {
+      "id": 1331,
+      "category": "fr/rules"
+    },
+    {
+      "id": 1332,
+      "category": "fr/char-pro"
+    },
+    {
+      "id": 1333,
+      "category": "fr/char-lite"
+    },
+    {
+      "id": 1334,
+      "category": "fr/char-pro"
+    },
+    {
+      "id": 1335,
+      "category": "fr/char-lite"
+    },
+    {
+      "id": 1336,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 1337,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 1338,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 1339,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 1340,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 1341,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 1342,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 1343,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 1344,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 1345,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 1346,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 1347,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 1348,
+      "category": "torna/char-pro"
+    },
+    {
+      "id": 1349,
+      "category": "torna/char-lite"
+    },
+    {
+      "id": 1350,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 1351,
+      "category": "xb3/char-lite"
+    },
+    {
+      "id": 1352,
+      "category": "xb3/char-pro"
+    },
+    {
+      "id": 1353,
+      "category": "xb3/char-lite"
+    }
+  ]
+}

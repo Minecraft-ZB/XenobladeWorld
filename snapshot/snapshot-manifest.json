@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "extractedAt": "2026-12-01T16:37:26.187Z",
+  "extractorScript": "tools/extract.mjs",
+  "extractorSha256": "f897793ef54a9b3be8440f2b930fcf2f6960f89554da24710e70d9342fea9ed8",
+  "source": {
+    "basename": "XenobladeWorld-v0.60.png",
+    "bytes": 15759131,
+    "mtime": "2026-09-25T15:34:10.336Z",
+    "sha256": "06d5da866b0256757dc7c8e802681f1f2858dac48904440dade2614b13b9d52e",
+    "primaryPayload": "ccv3",
+    "payloadKeywords": [
+      "chara",
+      "ccv3"
+    ],
+    "textChunks": [
+      {
+        "type": "tEXt",
+        "keyword": "chara",
+        "length": 7503472
+      },
+      {
+        "type": "tEXt",
+        "keyword": "ccv3",
+        "length": 7503472
+      }
+    ]
+  },
+  "artifacts": {
+    "snapshotPng": "snapshot/XenobladeWorld-v0.60.png",
+    "decodedCardJson": "snapshot/decoded-card.json",
+    "avatarShellPng": "snapshot/avatar-shell.png",
+    "avatarShellSha256": "7e36f72b53b37bbe0ec4892a58ed00598fee20a056bf0c4daceb14d62995d603"
+  },
+  "counts": {
+    "textFields": 8,
+    "regexScripts": 6,
+    "tavernHelperScripts": 4,
+    "worldbookEntries": 1332,
+    "worldbookCategories": 64
+  }
+}

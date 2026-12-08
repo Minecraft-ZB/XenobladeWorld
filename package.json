@@ -1,0 +1,17 @@
+{
+  "name": "xenoblade-world-card",
+  "version": "0.14.0",
+  "private": true,
+  "type": "module",
+  "description": "Maintainable source workspace and lossless PNG/JSON toolchain for the XenobladeWorld SillyTavern character card.",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "extract": "node tools/extract.mjs --input ../XenobladeWorld-v0.60.png --out .",
+    "build": "node tools/build.mjs --root .",
+    "validate": "node tools/validate.mjs --root .",
+    "roundtrip": "node tools/roundtrip.mjs --root .",
+    "roundtrip:baseline": "node tools/roundtrip.mjs --root . --against-snapshot"
+  }
+}

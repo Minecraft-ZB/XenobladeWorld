@@ -1,0 +1,114 @@
+{
+  "schemaVersion": 1,
+  "projectId": "xenoblade-world",
+  "cardName": "XenobladeWorld",
+  "cardVersion": "0.14.0",
+  "schemaVersionTarget": 2,
+  "primaryCardType": "mvu_zod",
+  "capabilities": [
+    "regex",
+    "tavern_helper",
+    "ejs_prompt_template",
+    "remote_loader",
+    "embedded_ui",
+    "extra_update_model"
+  ],
+  "paths": {
+    "originalReceivedPng": "../XenobladeWorld-v0.60.png",
+    "snapshotDir": "snapshot",
+    "srcDir": "src",
+    "distDir": "dist",
+    "sandboxDir": ".sandbox"
+  },
+  "packaging": {
+    "includeChara": true,
+    "includeCcv3": true,
+    "artifactBasename": "XenobladeWorld-v0.14.0"
+  },
+  "worldbook": {
+    "boundName": "XenobladeWorld",
+    "systemEnabledIds": [0, 1, 2, 3, 1354, 1355, 1356, 1357],
+    "initVarId": 4
+  },
+  "guardrails": {
+    "originalPngSha256": "06d5da866b0256757dc7c8e802681f1f2858dac48904440dade2614b13b9d52e",
+    "mvuSingleSourceScript": {
+      "file": "src/scripts/00-MVU.js",
+      "sha256": "16e4dc809f2c904aae4ab2e5251a1942e2b33b842ffa9171fb54fc6fa25bf87b",
+      "reason": "Driver confirmed red line: MVU must remain single-source (multi-source causes bugs)."
+    },
+    "statusBarRegexHtml": {
+      "file": "src/regex/01-status-ui.html",
+      "sha256": "c94f795c82a4c0ea04b1f0fe8157098d90ffadf4c163023ecdb6fca5e6919a81",
+      "reason": "Driver confirmed red line: MVU status bar layout is final and locked."
+    },
+    "consoleStatusPaneMarkup": {
+      "file": "src/scripts/02-XBW_Console.js",
+      "startMarker": "  function playerStatusPaneMarkup() {",
+      "endMarker": "  function characterVisualFor(",
+      "sha256": "91351627b14aff2f547a2d761eb995e96dbe996567906df5ce279b6f3260a486",
+      "reason": "Driver confirmed red line: MVU status bar layout markup in XBW_Console is locked."
+    }
+  },
+  "runtimeDependencies": [
+    {
+      "id": "tavern-helper",
+      "role": "host_extension",
+      "class": "host_required",
+      "delivery": "host_installation",
+      "required": true,
+      "notice": "需要在宿主中安装或启用"
+    },
+    {
+      "id": "st-prompt-template",
+      "role": "host_extension",
+      "class": "host_required",
+      "delivery": "host_installation",
+      "required": true,
+      "notice": "需要在宿主中安装并启用 ST-Prompt-Template（提示词模板），并开启世界书 EJS 解析"
+    },
+    {
+      "id": "mvu-bundle-loader",
+      "role": "mvu_runtime",
+      "class": "remote_runtime",
+      "delivery": "https://testingcf.jsdelivr.net/gh/MagicalAstrogy/MagVarUpdate/artifact/bundle.js",
+      "embeddedCarrier": "src/scripts/00-MVU.js",
+      "required": true,
+      "policy": "single-source-locked",
+      "notice": "脚本已随卡封装，无需另行安装；运行时从远程地址加载（按驾驶员要求锁定单源）"
+    },
+    {
+      "id": "mvu-zod-helper",
+      "role": "schema_registration_helper",
+      "class": "remote_runtime",
+      "delivery": "https://cdn.jsdelivr.net/gh/StageDog/tavern_resource@0.3.451/dist/util/mvu_zod.js (with 5-mirror fallback)",
+      "embeddedCarrier": "src/scripts/03-Zod.js",
+      "required": true,
+      "notice": "Zod Schema 与加载脚本已随卡封装，无需另行安装；运行时从远程地址加载"
+    },
+    {
+      "id": "xbw-opening-console-regex",
+      "role": "embedded_ui_and_controllers",
+      "class": "embedded_required",
+      "delivery": "src/scripts/01-XBW_Opening.js, src/scripts/02-XBW_Console.js, src/scripts/04-XBW_Phone.js, src/regex/*",
+      "required": true,
+      "notice": "已随卡封装，无需另行安装"
+    },
+    {
+      "id": "wikia-portraits",
+      "role": "portrait_media",
+      "class": "optional",
+      "delivery": "https://images.weserv.nl/?url=https://static.wikia.nocookie.net/xenoblade/...",
+      "required": false,
+      "notice": "运行时从远程地址加载（可选，10 名角色内置立绘，缺网降级为无图/单字徽标）"
+    },
+    {
+      "id": "node-build-toolchain",
+      "role": "local_packaging",
+      "class": "development_only",
+      "delivery": "Node.js >= 20 built-ins only",
+      "required": false,
+      "notice": "仅开发环境需要"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+# Local verification sandbox
+.sandbox/
+
+# Built card artifacts (distribute latest PNG/JSON via GitHub Releases)
+dist/
+
+# Legacy baseline binary/JSON snapshots (keep snapshot-manifest.json only)
+snapshot/*.png
+snapshot/decoded-card.json
+
+# Node / package artifacts
+node_modules/
+npm-debug.log*
+
+# OS / IDE / temp files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
+*.log
+*.tmp
+*.bak
+.env
+.env.*

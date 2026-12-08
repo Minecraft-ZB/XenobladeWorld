@@ -1,0 +1,234 @@
+{
+  "schemaVersion": 1,
+  "count": 6,
+  "scripts": [
+    {
+      "slug": "00-hide-status",
+      "keyOrder": [
+        "id",
+        "scriptName",
+        "findRegex",
+        "replaceString",
+        "trimStrings",
+        "placement",
+        "disabled",
+        "markdownOnly",
+        "promptOnly",
+        "runOnEdit",
+        "substituteRegex",
+        "minDepth",
+        "maxDepth"
+      ],
+      "replaceStringFile": null,
+      "replaceStringEol": null,
+      "replaceStringSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "entry": {
+        "id": "b5f2606f-69cc-4a6a-8ebb-bd8a3b7f671f",
+        "scriptName": "对AI隐藏状态栏",
+        "findRegex": "<StatusPlaceHolderImpl/>",
+        "replaceString": "",
+        "trimStrings": [],
+        "placement": [
+          2
+        ],
+        "disabled": false,
+        "markdownOnly": false,
+        "promptOnly": true,
+        "runOnEdit": true,
+        "substituteRegex": 0,
+        "minDepth": null,
+        "maxDepth": null
+      }
+    },
+    {
+      "slug": "01-status-ui",
+      "keyOrder": [
+        "id",
+        "scriptName",
+        "findRegex",
+        "replaceString",
+        "trimStrings",
+        "placement",
+        "disabled",
+        "markdownOnly",
+        "promptOnly",
+        "runOnEdit",
+        "substituteRegex",
+        "minDepth",
+        "maxDepth"
+      ],
+      "replaceStringFile": "01-status-ui.html",
+      "replaceStringEol": "lf",
+      "replaceStringSha256": "c94f795c82a4c0ea04b1f0fe8157098d90ffadf4c163023ecdb6fca5e6919a81",
+      "entry": {
+        "id": "ce6da13c-4e35-4057-8964-3192b7903acc",
+        "scriptName": "状态栏界面",
+        "findRegex": "<StatusPlaceHolderImpl/>",
+        "trimStrings": [],
+        "placement": [
+          2
+        ],
+        "disabled": false,
+        "markdownOnly": true,
+        "promptOnly": false,
+        "runOnEdit": true,
+        "substituteRegex": 0,
+        "minDepth": null,
+        "maxDepth": null
+      }
+    },
+    {
+      "slug": "02-hide-update",
+      "keyOrder": [
+        "id",
+        "scriptName",
+        "findRegex",
+        "replaceString",
+        "trimStrings",
+        "placement",
+        "disabled",
+        "markdownOnly",
+        "promptOnly",
+        "runOnEdit",
+        "substituteRegex",
+        "minDepth",
+        "maxDepth"
+      ],
+      "replaceStringFile": null,
+      "replaceStringEol": null,
+      "replaceStringSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "entry": {
+        "id": "aa12731a-97c4-4450-ac2f-0bfe1d6a4f64",
+        "scriptName": "对AI隐藏变量更新",
+        "findRegex": "/<(update(?:variable)?)>(?:(?!.*<\\/\\1>)(?:(?!<\\1>).)*$|(?:(?!<\\1>).)*<\\/\\1?>)/gsi",
+        "replaceString": "",
+        "trimStrings": [],
+        "placement": [
+          1,
+          2
+        ],
+        "disabled": false,
+        "markdownOnly": false,
+        "promptOnly": true,
+        "runOnEdit": false,
+        "substituteRegex": 0,
+        "minDepth": null,
+        "maxDepth": null
+      }
+    },
+    {
+      "slug": "03-update-loading",
+      "keyOrder": [
+        "id",
+        "scriptName",
+        "findRegex",
+        "replaceString",
+        "trimStrings",
+        "placement",
+        "disabled",
+        "markdownOnly",
+        "promptOnly",
+        "runOnEdit",
+        "substituteRegex",
+        "minDepth",
+        "maxDepth"
+      ],
+      "replaceStringFile": "03-update-loading.html",
+      "replaceStringEol": "lf",
+      "replaceStringSha256": "db1df4415e499e0b105517d75d3613ec80b13d0b5d93740bf5d7d8f44acbcea2",
+      "entry": {
+        "id": "b9d5f25b-a9d0-41bf-8a69-602d64bbde22",
+        "scriptName": "变量更新中美化",
+        "findRegex": "/<(update(?:variable)?)>(?!.*<\\/\\1>)\\s*((?:(?!<\\1>).)*)\\s*$/gsi",
+        "trimStrings": [],
+        "placement": [
+          1,
+          2
+        ],
+        "disabled": false,
+        "markdownOnly": true,
+        "promptOnly": false,
+        "runOnEdit": false,
+        "substituteRegex": 0,
+        "minDepth": null,
+        "maxDepth": null
+      }
+    },
+    {
+      "slug": "04-update-done",
+      "keyOrder": [
+        "id",
+        "scriptName",
+        "findRegex",
+        "replaceString",
+        "trimStrings",
+        "placement",
+        "disabled",
+        "markdownOnly",
+        "promptOnly",
+        "runOnEdit",
+        "substituteRegex",
+        "minDepth",
+        "maxDepth"
+      ],
+      "replaceStringFile": "04-update-done.html",
+      "replaceStringEol": "lf",
+      "replaceStringSha256": "dcf1c2e28d670f7ce299b585b675ea4abf3fca08f14544996b33f96c26eb670e",
+      "entry": {
+        "id": "92d49340-fe5e-4929-871f-43d110e5ec76",
+        "scriptName": "变量更新美化",
+        "findRegex": "/<(update(?:variable)?)>\\s*((?:(?!<\\1>).)*)\\s*<\\/\\1>/gsi",
+        "trimStrings": [],
+        "placement": [
+          1,
+          2
+        ],
+        "disabled": false,
+        "markdownOnly": true,
+        "promptOnly": false,
+        "runOnEdit": false,
+        "substituteRegex": 0,
+        "minDepth": null,
+        "maxDepth": null
+      }
+    },
+    {
+      "slug": "05-hide-opening",
+      "keyOrder": [
+        "id",
+        "scriptName",
+        "findRegex",
+        "replaceString",
+        "trimStrings",
+        "placement",
+        "disabled",
+        "markdownOnly",
+        "promptOnly",
+        "runOnEdit",
+        "substituteRegex",
+        "minDepth",
+        "maxDepth"
+      ],
+      "replaceStringFile": null,
+      "replaceStringEol": null,
+      "replaceStringSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "entry": {
+        "id": "6c19dca4-9d83-4a03-bf7d-24a350c71001",
+        "scriptName": "对AI隐藏开局界面",
+        "findRegex": "<div id=\"xbw-opening-shell\">[\\s\\S]*?<\\/div>",
+        "replaceString": "",
+        "trimStrings": [],
+        "placement": [
+          2
+        ],
+        "disabled": false,
+        "markdownOnly": false,
+        "promptOnly": true,
+        "runOnEdit": true,
+        "substituteRegex": 0,
+        "minDepth": null,
+        "maxDepth": null
+      }
+    }
+  ]
+}
