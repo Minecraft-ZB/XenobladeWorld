@@ -1,6 +1,7 @@
 import { registerMvuSchema } from 'data:text/javascript,const%20sources%3D%5B%22https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2FStageDog%2Ftavern_resource%400.3.451%2Fdist%2Futil%2Fmvu_zod.js%22%2C%22https%3A%2F%2Ffastly.jsdelivr.net%2Fgh%2FStageDog%2Ftavern_resource%400.3.451%2Fdist%2Futil%2Fmvu_zod.js%22%2C%22https%3A%2F%2Fgcore.jsdelivr.net%2Fgh%2FStageDog%2Ftavern_resource%400.3.451%2Fdist%2Futil%2Fmvu_zod.js%22%2C%22https%3A%2F%2Ftestingcf.jsdelivr.net%2Fgh%2FStageDog%2Ftavern_resource%400.3.451%2Fdist%2Futil%2Fmvu_zod.js%22%2C%22https%3A%2F%2Fjsdelivr.b-cdn.net%2Fgh%2FStageDog%2Ftavern_resource%400.3.451%2Fdist%2Futil%2Fmvu_zod.js%22%5D%3Basync%20function%20waitForMvu(timeout%3D60000)%7Bconst%20started%3DDate.now()%3Bwhile(Date.now()-started%3Ctimeout)%7Bconst%20host%3Dwindow.parent%26%26window.parent!%3D%3Dwindow%3Fwindow.parent%3Awindow%3Bif(host.Mvu%26%26typeof%20registerVariableSchema%3D%3D%3D%22function%22)return%20host.Mvu%3Bawait%20new%20Promise(resolve%3D%3EsetTimeout(resolve%2C100))%7Dthrow%20new%20Error(%22MVU%20initialization%20timeout%22)%7Dasync%20function%20load()%7Bconst%20errors%3D%5B%5D%3Bfor(const%20source%20of%20sources)%7Btry%7Bconst%20response%3Dawait%20fetch(source%2C%7Bcache%3A%22force-cache%22%7D)%3Bif(!response.ok)throw%20new%20Error(%22HTTP%20%22%2Bresponse.status)%3Bconst%20host%3Dnew%20URL(source).origin%3Bconst%20text%3D(await%20response.text()).replaceAll(%22https%3A%2F%2Ftestingcf.jsdelivr.net%22%2Chost)%3Bconst%20url%3DURL.createObjectURL(new%20Blob(%5Btext%5D%2C%7Btype%3A%22text%2Fjavascript%22%7D))%3Btry%7Bconst%20mod%3Dawait%20import(url)%3Bif(mod.registerMvuSchema)return%20mod%3Bthrow%20new%20Error(%22registerMvuSchema%20missing%22)%7Dfinally%7BURL.revokeObjectURL(url)%7D%7Dcatch(error)%7Berrors.push(source%2B%22%3A%20%22%2BString(error))%7D%7Dthrow%20new%20Error(%22MVU%20Zod%20load%20failed%3A%20%22%2Berrors.join(%22%20%7C%20%22))%7Dawait%20waitForMvu()%3Bconst%20mod%3Dawait%20load()%3Bexport%20const%20registerMvuSchema%3Dmod.registerMvuSchema%3B';
 const 关系值 = z.coerce.number().transform(value => _.clamp(Number.isFinite(Number(value)) ? Number(value) : 0, -100, 100));
 const 百分值 = z.coerce.number().transform(value => _.clamp(Number.isFinite(Number(value)) ? Math.round(Number(value)) : 0, 0, 100));
+const 资金值 = z.coerce.number().transform(value => _.clamp(Number.isFinite(Number(value)) ? Math.round(Number(value)) : 0, 0, 999999999));
 const 布尔值 = z.preprocess(value => {
   if (typeof value === 'boolean') return value;
   if (typeof value === 'number') return Number.isFinite(value) ? value > 0 : false;
@@ -198,10 +199,55 @@ const attitudeForAffection = value => normalizePlayerAttitude(affectionStageFor(
 const 持有条目 = z.object({
   显示名: z.string().prefault(''),
   数量或完整程度: z.string().prefault('1'),
+  数量: z.coerce.number().transform(value => _.clamp(Math.trunc(value || 1), 0, 999999)).prefault(1),
+  品质: z.string().prefault(''),
+  类型: z.string().prefault(''),
+  位置: z.string().prefault(''),
+  标签: z.array(z.string()).prefault([]),
+  估值: 资金值.prefault(0),
+  效果: z.record(z.string(), z.string()).prefault({}),
+  描述: z.string().prefault(''),
+  已装备: z.boolean().prefault(false),
+  标星: z.boolean().prefault(false),
   来源: z.string().prefault(''),
   现实用途: z.string().prefault(''),
   限制和损耗: z.string().prefault(''),
   剧情关键: z.boolean().prefault(false),
+}).prefault({});
+
+const 硬通货Schema = z.object({
+  诺彭金币: 资金值.prefault(0),
+  以太结晶: 资金值.prefault(0),
+  起源碎片: 资金值.prefault(0),
+}).prefault({});
+
+const 玩家硬通货Schema = z.object({
+  诺彭金币: 资金值.prefault(0),
+  以太结晶: 资金值.prefault(0),
+  起源碎片: 资金值.prefault(10),
+}).prefault({});
+
+const 不动产资产条目 = z.object({
+  显示名: z.string().prefault(''),
+  品质: z.string().prefault(''),
+  类型: z.string().prefault('住房'),
+  位置: z.string().prefault(''),
+  位置或归属: z.string().prefault(''),
+  状态: z.string().prefault('正常'),
+  描述: z.string().prefault(''),
+  说明: z.string().prefault(''),
+  估值: 资金值.prefault(0),
+  标签: z.array(z.string()).prefault([]),
+}).prefault({});
+
+const 资产条目联合 = z.union([z.string(), 不动产资产条目]);
+
+const 角色背包条目 = z.union([z.string(), 持有条目]);
+
+const 角色背包 = z.object({
+  装备: z.record(z.string(), 角色背包条目).prefault({}),
+  背包: z.record(z.string(), 角色背包条目).prefault({}),
+  素材: z.record(z.string(), 角色背包条目).prefault({}),
 }).prefault({});
 
 const 能力条目 = z.object({
@@ -279,6 +325,11 @@ const 角色状态Schema = z.object({
   所在地点: z.string().prefault(''),
   身体资料,
   外观与衣着,
+  金钱: 资金值.prefault(0),
+  硬通货: 硬通货Schema,
+  资产: z.record(z.string(), 资产条目联合).prefault({}),
+  背包: 角色背包,
+  初始装备已载入: 布尔值.prefault(false),
   携带物品: z.record(z.string(), z.string()).prefault({}),
   私密档案,
   性爱日志: z.record(z.string(), 性爱日志条目).prefault({}),
@@ -545,7 +596,7 @@ const migrateCoreCrystalProfile = (body, outfit) => {
 const BaseSchema = z.object({
   元数据: z.object({
     schema版本: z.coerce.number().prefault(2),
-    卡版本: z.string().prefault('0.14.0'),
+    卡版本: z.string().prefault('0.17.1'),
     身份锁定: z.boolean().prefault(false),
     最后更新: z.string().prefault(''),
   }).prefault({}),
@@ -590,9 +641,14 @@ const BaseSchema = z.object({
   }).prefault({}),
   角色状态: z.record(z.string(), 角色状态).prefault({}),
   持有: z.object({
+    金钱: 资金值.prefault(1500),
+    硬通货: 玩家硬通货Schema,
+    资产: z.record(z.string(), 资产条目联合).prefault({}),
+    装备: z.record(z.string(), 持有条目).prefault({}),
     道具: z.record(z.string(), 持有条目).prefault({}),
     武器: z.record(z.string(), 持有条目).prefault({}),
     素材: z.record(z.string(), 持有条目).prefault({}),
+    收支账本: z.array(z.string()).transform(list => list.slice(-10)).prefault([]),
   }).prefault({}),
   能力: z.object({
     能力条目: z.record(z.string(), 能力条目).prefault({}),
@@ -641,6 +697,21 @@ const removePlayerExclusiveFields = state => {
       delete player.私密档案;
       delete player.性爱日志;
       delete player.携带物品;
+      delete player.背包;
+      delete player.资产;
+      if (state?.持有 && typeof state.持有 === 'object') {
+        const holdingMoney = Number.isFinite(Number(state.持有.金钱)) ? Math.max(0, Math.round(Number(state.持有.金钱))) : 1500;
+        state.持有.金钱 = holdingMoney;
+        player.金钱 = holdingMoney;
+        const hc = state.持有.硬通货 && typeof state.持有.硬通货 === 'object' ? state.持有.硬通货 : {};
+        const syncedHc = {
+          诺彭金币: Number.isFinite(Number(hc.诺彭金币)) ? Math.max(0, Math.round(Number(hc.诺彭金币))) : 0,
+          以太结晶: Number.isFinite(Number(hc.以太结晶)) ? Math.max(0, Math.round(Number(hc.以太结晶))) : 0,
+          起源碎片: Number.isFinite(Number(hc.起源碎片)) ? Math.max(0, Math.round(Number(hc.起源碎片))) : 10,
+        };
+        state.持有.硬通货 = syncedHc;
+        player.硬通货 = { ...syncedHc };
+      }
     }
     const allowNonHumanDesire = state?.控制?.兽形情欲启用 === true;
     const pendingEvents = state?.剧情状态?.待处理事件;

@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.14.0';
+  const BUILD = '0.17.1';
   const MOUNT_ID = 'xbw-opening-mount';
   const MOUNT_SELECTOR = `#${MOUNT_ID}`;
   const OPENING_START = '[XBW_OPENING]';
@@ -380,7 +380,7 @@
         终止条件: '',
       },
       角色状态: {},
-      持有: { 道具: {}, 武器: {}, 素材: {} },
+      持有: { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 道具: {}, 武器: {}, 素材: {}, 收支账本: [] },
       能力: { 能力条目: {}, 当前限制: {} },
       世界线: {
         原著主角处理模式: '存在且顶替',
@@ -1702,7 +1702,7 @@
       setControlGuide(limits, '说明触发条件、消耗或失败风险');
       row.append(makeField('名称', name), makeField('作用', summary), makeField('限制与条件', limits));
     } else if (kind === 'item') {
-      const type = createSelect('type', [['道具', '道具'], ['武器', '武器'], ['素材', '素材']]);
+      const type = createSelect('type', [['道具', '道具'], ['装备', '装备'], ['武器', '武器'], ['素材', '素材']]);
       type.value = value.type ?? '道具';
       const name = input('name', 'text', value.name ?? '');
       const usage = textarea('usage', value.usage ?? '', 2);
@@ -1958,7 +1958,7 @@
     if (!name) return null;
     const limitsMatch = details.match(/[；;]\s*数量、来源与损耗\s*[：:]\s*([\s\S]*)$/);
     return {
-      type: ['道具', '武器', '素材'].includes(type) ? type : '道具',
+      type: ['道具', '装备', '武器', '素材'].includes(type) ? type : '道具',
       name,
       usage: limitsMatch ? details.slice(0, limitsMatch.index).trim() : details.split(/[；;]/)[0].trim(),
       limits: limitsMatch ? limitsMatch[1].trim() : splitLabelledValue(details, '数量、来源与损耗'),
@@ -2193,9 +2193,10 @@
     };
     delete statData.能力.战斗力层级;
 
-    const holdings = { 道具: {}, 武器: {}, 素材: {} };
+    const holdings = { 装备: {}, 道具: {}, 武器: {}, 素材: {} };
     opening.items.forEach(item => {
-      holdings[item.type][item.name] = {
+      const bucket = holdings[item.type] ? item.type : '道具';
+      holdings[bucket][item.name] = {
         显示名: item.name,
         数量或完整程度: item.limits,
         来源: item.limits,
@@ -2204,11 +2205,24 @@
         剧情关键: false,
       };
     });
+    const baseMoney = Number.isFinite(Number(statData.持有?.金钱))
+      ? Math.max(0, Math.round(Number(statData.持有.金钱)))
+      : 1500;
+    const prevHc = statData.持有?.硬通货 && typeof statData.持有.硬通货 === 'object' ? statData.持有.硬通货 : {};
     statData.持有 = {
       ...(statData.持有 ?? {}),
+      金钱: baseMoney,
+      硬通货: {
+        诺彭金币: Number.isFinite(Number(prevHc.诺彭金币)) ? Math.max(0, Math.round(Number(prevHc.诺彭金币))) : 0,
+        以太结晶: Number.isFinite(Number(prevHc.以太结晶)) ? Math.max(0, Math.round(Number(prevHc.以太结晶))) : 0,
+        起源碎片: Number.isFinite(Number(prevHc.起源碎片)) ? Math.max(0, Math.round(Number(prevHc.起源碎片))) : 10,
+      },
+      资产: { ...(statData.持有?.资产 ?? {}) },
+      装备: { ...(statData.持有?.装备 ?? {}), ...holdings.装备 },
       道具: { ...(statData.持有?.道具 ?? {}), ...holdings.道具 },
       武器: { ...(statData.持有?.武器 ?? {}), ...holdings.武器 },
       素材: { ...(statData.持有?.素材 ?? {}), ...holdings.素材 },
+      收支账本: Array.isArray(statData.持有?.收支账本) ? statData.持有.收支账本.slice(-10) : [],
     };
 
     const extractRelationshipTarget = raw => {
@@ -2241,6 +2255,9 @@
         const relationshipStage = affectionStageFor(affection);
         const trust = normalizeTrust(item.trust);
         const trustStage = trustStageFor(trust);
+        const starter = profile?.starterLoadout && typeof profile.starterLoadout === 'object'
+          ? JSON.parse(JSON.stringify(profile.starterLoadout))
+          : null;
         return [recordKey, {
           ...(displayName ? { 显示名: displayName } : {}),
           ...(profile?.gender ? { 性别: profile.gender } : {}),
@@ -2257,6 +2274,21 @@
           战力折损: 0,
           战斗力: '',
           御刃者契合度: openingAffinityForProfile(profile, opening),
+          ...(starter ? {
+            金钱: Number(starter.金钱 || 0),
+            硬通货: {
+              诺彭金币: Number(starter.硬通货?.诺彭金币 || 0),
+              以太结晶: Number(starter.硬通货?.以太结晶 || 0),
+              起源碎片: Number(starter.硬通货?.起源碎片 || 0),
+            },
+            背包: {
+              装备: starter.装备 || {},
+              背包: starter.背包 || {},
+              素材: starter.素材 || {},
+            },
+            资产: starter.资产 || {},
+            初始装备已载入: true,
+          } : {}),
           已知信息: {
             开局档案: item.info || '无特别记录',
           },

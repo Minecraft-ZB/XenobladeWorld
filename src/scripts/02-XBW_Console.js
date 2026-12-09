@@ -40,13 +40,21 @@
     portraits: Object.freeze([
       'https://static.wikia.nocookie.net/xenoblade/images/0/09/Nia_artwork.png/revision/latest?cb=20231007081006',
       'https://static.wikia.nocookie.net/xenoblade/images/a/a8/XC2_Nia_Blade_Artwork.png/revision/latest?cb=20190203040042',
+    ]),
+    avatars: Object.freeze([
+      'https://static.wikia.nocookie.net/xenoblade/images/7/7a/Nia-portrait.png/revision/latest?cb=20171222174412',
+      'https://static.wikia.nocookie.net/xenoblade/images/4/4b/Nia_Blade_Portrait.png/revision/latest?cb=20200727205545',
+    ]),
+  });
+  const NIA_XB3_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/d9CydmQeSs9l.png',
       'https://static.wikia.nocookie.net/xenoblade/images/5/59/Nia_Queen_of_Agnus_Artwork.png/revision/latest?cb=20240901180455',
       'https://static.wikia.nocookie.net/xenoblade/images/d/df/XC3_Nia_Artwork.png/revision/latest?cb=20230720042723',
     ]),
     avatars: Object.freeze([
-      'https://static.wikia.nocookie.net/xenoblade/images/7/7a/Nia-portrait.png/revision/latest?cb=20171222174412',
+      'https://img.ghuaoi.cc.cd/i/ZJ7gK1PyHrk0.png',
       'https://static.wikia.nocookie.net/xenoblade/images/b/b2/Hero_Nia.png/revision/latest?cb=20240901175903',
-      'https://static.wikia.nocookie.net/xenoblade/images/4/4b/Nia_Blade_Portrait.png/revision/latest?cb=20200727205545',
     ]),
   });
   const MIO_VISUAL_ASSETS = Object.freeze({
@@ -74,8 +82,16 @@
       'https://static.wikia.nocookie.net/xenoblade/images/8/8b/XCDE_Melia_Future_Connected.png/revision/latest?cb=20241026191258',
     ]),
     avatars: Object.freeze([
-      'https://static.wikia.nocookie.net/xenoblade/images/b/bd/Hero_Melia.png/revision/latest?cb=20220804153008',
       'https://static.wikia.nocookie.net/xenoblade/images/5/50/XCDE-Melia_Portrait.png/revision/latest?cb=20210328152714',
+    ]),
+  });
+  const MELIA_XB3_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/PFoIA63f6685.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/01e0nQ3rNpZa.png',
+      'https://static.wikia.nocookie.net/xenoblade/images/b/bd/Hero_Melia.png/revision/latest?cb=20220804153008',
     ]),
   });
   const GLIMMER_VISUAL_ASSETS = Object.freeze({
@@ -103,30 +119,501 @@
       'https://static.wikia.nocookie.net/xenoblade/images/3/39/Eunie_portrait.png/revision/latest?cb=20231121204154',
     ]),
   });
+  const SHULK_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/aMm9mH3qAeTV.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/vdlQuu00U1Ok.png',
+    ]),
+  });
+  const SHULK_FR_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/EhktfAe2XaaI.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/3jPdG4qwFdnK.png',
+    ]),
+  });
+  const FIORA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/89ptXH2eGt2h.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/4pB7kcJzGC1D.png',
+    ]),
+  });
+  const REYN_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/e1gkAUpplVKT.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/Sqz7dIYVKtQL.png',
+    ]),
+  });
+  const DUNBAN_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/lKJo1XaeK3XD.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/qobVjhUWI4OI.png',
+    ]),
+  });
+  const SHARLA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/hmw7e00GuHZD.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/zIK0KQvludvi.png',
+    ]),
+  });
+  const RIKI_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/BiQUnmb3v1Q4.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/JcF4pD5HJp8B.png',
+    ]),
+  });
+  const ALVIS_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/JUnIVpfJMcFp.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/pVGHLP2e54pd.png',
+    ]),
+  });
+  const REX_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/glSRlZbnL5WO.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/Wu03bZPDRQ5L.png',
+    ]),
+  });
+  const REX_FR_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/YBrLoYHM8Z1W.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/DqIx3OJ49e6S.png',
+    ]),
+  });
+  const TORA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/MExKkZR5IY10.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/Hjg2DTc37G9h.png',
+    ]),
+  });
+  const POPPI_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/FwwxWnJnktbT.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/SGNg7lGnEaoJ.png',
+    ]),
+  });
+  const DROMARCH_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/wro7T2vUEoik.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/MFaDXGosaxlw.png',
+    ]),
+  });
+  const MORAG_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/nCvoIuIxoTL2.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/Sm1qEsmQodJQ.png',
+    ]),
+  });
+  const BRIGHID_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/3a4PqYl6F3EX.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/9h10Rt08h77i.png',
+    ]),
+  });
+  const ZEKE_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/sRbspio2IUDE.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/uvy54GCvi4vt.png',
+    ]),
+  });
+  const PANDORIA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/rO6B71zeNpnu.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/F7LYuBDiPw6A.png',
+    ]),
+  });
+  const JIN_XB2_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/MXd5sxFdLxOV.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/eu9p6Wg8Oy26.png',
+    ]),
+  });
+  const JIN_TORNA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/pHrnEj8tFn7A.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/0mXvJpfbOdsf.png',
+    ]),
+  });
+  const MALOS_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/XEUc9RfOPqBu.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/NarLHWva7HQf.png',
+    ]),
+  });
+  const AZURDA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/rFw4QCc8bBoI.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/gePmhxzqmdGh.png',
+    ]),
+  });
+  const AEGAEON_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/4tF8eDapBd2p.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/LAmEWh0ES6Jw.png',
+    ]),
+  });
+  const NOAH_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/FpDq3SggLbkT.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/QcRAx15NKka1.png',
+    ]),
+  });
+  const TAION_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/ZlGDINBExtmm.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/STRPa375feVy.png',
+    ]),
+  });
+  const LANZ_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/24HuaQTROJHY.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/EVeS409ATaQ6.png',
+    ]),
+  });
+  const RIKU_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/Wlrp4WN1jQFb.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/txleLQE5wVZN.png',
+    ]),
+  });
+  const MANANA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/Sdhqh7UyeNwa.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/vtVBFojVzHRO.png',
+    ]),
+  });
+  const ELMA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/aE9AO0ZVAWRY.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/M8fBUpMwJ2IC.png',
+    ]),
+  });
+  const LIN_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/3Pekwz7CPvhx.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/5DLEkJ5gTFZm.png',
+    ]),
+  });
+  const IRINA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/y00cxPZVjPkR.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/aArkypkl4FN4.png',
+    ]),
+  });
+  const DOUG_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/GBP5F5mMnDG4.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/ETyYvqgYR56s.png',
+    ]),
+  });
+  const CROSS_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/GhLPYjWWTfQy.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/OEde4M7is8z9.png',
+    ]),
+  });
+  const LORA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/449O0irlBA35.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/FlCNt9CGoBKY.png',
+    ]),
+  });
+  const ADDAM_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/e15qCWjw74SE.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/lZ6375GbLQft.png',
+    ]),
+  });
+  const HAZE_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/NlF05k3Rd7cp.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/H8MqDWC33X6m.png',
+    ]),
+  });
+  const HUGO_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/uhKplURTBPI0.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/YhAT59wlgHYI.png',
+    ]),
+  });
+  const MIKHAIL_TORNA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/LROYIYoGLPww.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/Yj7iptt02Y0O.png',
+    ]),
+  });
+  const KINO_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/6YL1UGvSnEDH.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/evVmzxs0160X.png',
+    ]),
+  });
+  const NENE_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/S65L507fBL0x.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/UUl2hsym2le6.png',
+    ]),
+  });
+  const TYREA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/tLC4ja2C0Ymq.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/uPjjC71T1Jlo.png',
+    ]),
+  });
+  const MATTHEW_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/qsjLwc6lyqUM.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/pN78Lo0sC3cT.png',
+    ]),
+  });
+  const NIKOL_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/NaRQnqvo0JyD.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/phu0qwEtOmcH.png',
+    ]),
+  });
+  const NAEL_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/7twwXpeiujtH.png',
+    ]),
+    avatars: Object.freeze([
+      'https://img.ghuaoi.cc.cd/i/wXoDcHTsyfYo.png',
+    ]),
+  });
   const CHARACTER_VISUAL_ASSETS = Object.freeze({
+    // Exact canonical & shared IDs
+    'XB1-CHAR-SHULK-001': SHULK_VISUAL_ASSETS,
+    'FC-CHAR-SHULK-001': SHULK_VISUAL_ASSETS,
+    'FR-CHAR-SHULK-001': SHULK_FR_VISUAL_ASSETS,
+    'XB1-CHAR-FIORA-001': FIORA_VISUAL_ASSETS,
+    'XB1-CHAR-REYN-001': REYN_VISUAL_ASSETS,
+    'XB1-CHAR-DUNBAN-001': DUNBAN_VISUAL_ASSETS,
+    'XB1-CHAR-SHARLA-001': SHARLA_VISUAL_ASSETS,
+    'XB1-CHAR-MELIA-001': MELIA_VISUAL_ASSETS,
+    'XB3-CHAR-MELIA-001': MELIA_XB3_VISUAL_ASSETS,
+    'XB1-CHAR-RIKI-001': RIKI_VISUAL_ASSETS,
+    'XB1-CHAR-ALVIS-001': ALVIS_VISUAL_ASSETS,
+    'XB2-CHAR-REX-001': REX_VISUAL_ASSETS,
+    'FR-CHAR-REX-001': REX_FR_VISUAL_ASSETS,
     'XB2-CHAR-PYRA-001': PYRA_VISUAL_ASSETS,
     'XB2-CHAR-MYTHRA-001': MYTHRA_VISUAL_ASSETS,
     'TORNA-CHAR-MYTHRA-001': MYTHRA_VISUAL_ASSETS,
     'XB2-CHAR-PNEUMA-001': PNEUMA_VISUAL_ASSETS,
     'XB2-CHAR-NIA-001': NIA_VISUAL_ASSETS,
-    'XB3-CHAR-NIA-001': NIA_VISUAL_ASSETS,
+    'XB3-CHAR-NIA-001': NIA_XB3_VISUAL_ASSETS,
+    'XB2-CHAR-TORA-001': TORA_VISUAL_ASSETS,
+    'XB2-CHAR-POPPI-001': POPPI_VISUAL_ASSETS,
+    'XB2-CHAR-DROMARCH-001': DROMARCH_VISUAL_ASSETS,
+    'XB2-CHAR-MORAG-001': MORAG_VISUAL_ASSETS,
+    'XB2-CHAR-BRIGHID-001': BRIGHID_VISUAL_ASSETS,
+    'TORNA-CHAR-BRIGHID-001': BRIGHID_VISUAL_ASSETS,
+    'XB2-CHAR-ZEKE-001': ZEKE_VISUAL_ASSETS,
+    'XB2-CHAR-PANDORIA-001': PANDORIA_VISUAL_ASSETS,
+    'XB2-CHAR-JIN-001': JIN_XB2_VISUAL_ASSETS,
+    'TORNA-CHAR-JIN-001': JIN_TORNA_VISUAL_ASSETS,
+    'XB2-CHAR-MALOS-001': MALOS_VISUAL_ASSETS,
+    'TORNA-CHAR-MALOS-001': MALOS_VISUAL_ASSETS,
+    'XB2-CHAR-AZURDA-001': AZURDA_VISUAL_ASSETS,
+    'XB2-CHAR-AEGAEON-001': AEGAEON_VISUAL_ASSETS,
+    'TORNA-CHAR-AEGAEON-001': AEGAEON_VISUAL_ASSETS,
+    'XB3-CHAR-NOAH-001': NOAH_VISUAL_ASSETS,
     'XB3-CHAR-MIO-001': MIO_VISUAL_ASSETS,
-    'XB3-CHAR-SENA-001': SENA_VISUAL_ASSETS,
-    'XB1-CHAR-MELIA-001': MELIA_VISUAL_ASSETS,
-    'XB3-CHAR-MELIA-001': MELIA_VISUAL_ASSETS,
     'XB3-CHAR-EUNIE-001': EUNIE_VISUAL_ASSETS,
+    'XB3-CHAR-TAION-001': TAION_VISUAL_ASSETS,
+    'XB3-CHAR-LANZ-001': LANZ_VISUAL_ASSETS,
+    'XB3-CHAR-SENA-001': SENA_VISUAL_ASSETS,
+    'XB3-CHAR-RIKU-001': RIKU_VISUAL_ASSETS,
+    'XB3-CHAR-MANANA-001': MANANA_VISUAL_ASSETS,
+    'XBX-CHAR-ELMA-001': ELMA_VISUAL_ASSETS,
+    'XBX-CHAR-LIN-001': LIN_VISUAL_ASSETS,
+    'XBX-CHAR-DOUG-001': DOUG_VISUAL_ASSETS,
+    'XBX-CHAR-IRINA-001': IRINA_VISUAL_ASSETS,
+    'XBX-CHAR-CROSS-001': CROSS_VISUAL_ASSETS,
+    'TORNA-CHAR-LORA-001': LORA_VISUAL_ASSETS,
+    'XB2-CHAR-LORA-001': LORA_VISUAL_ASSETS,
+    'TORNA-CHAR-ADDAM-001': ADDAM_VISUAL_ASSETS,
+    'XB2-CHAR-ADDAM-001': ADDAM_VISUAL_ASSETS,
+    'TORNA-CHAR-HAZE-001': HAZE_VISUAL_ASSETS,
+    'TORNA-CHAR-HUGO-001': HUGO_VISUAL_ASSETS,
+    'XB2-CHAR-HUGO-001': HUGO_VISUAL_ASSETS,
+    'TORNA-CHAR-MIKHAIL-001': MIKHAIL_TORNA_VISUAL_ASSETS,
+    'FC-CHAR-KINO-001': KINO_VISUAL_ASSETS,
+    'FC-CHAR-NENE-001': NENE_VISUAL_ASSETS,
+    'FC-CHAR-TYREA-001': TYREA_VISUAL_ASSETS,
+    'FR-CHAR-MATTHEW-001': MATTHEW_VISUAL_ASSETS,
+    'FR-CHAR-NIKOL-001': NIKOL_VISUAL_ASSETS,
     'FR-CHAR-GLIMMER-001': GLIMMER_VISUAL_ASSETS,
     'FR-CHAR-A-001': A_VISUAL_ASSETS,
+    'FR-CHAR-NAEL-001': NAEL_VISUAL_ASSETS,
+    // Bare display-name & alias fallbacks (cross-era names stay pinned to primary/earlier era)
+    修尔克: SHULK_VISUAL_ASSETS,
+    舒尔克: SHULK_VISUAL_ASSETS,
+    菲奥伦: FIORA_VISUAL_ASSETS,
+    莱茵: REYN_VISUAL_ASSETS,
+    丹邦: DUNBAN_VISUAL_ASSETS,
+    丹巴: DUNBAN_VISUAL_ASSETS,
+    卡尔娜: SHARLA_VISUAL_ASSETS,
+    夏尔拉: SHARLA_VISUAL_ASSETS,
+    梅里亚: MELIA_VISUAL_ASSETS,
+    梅莉亚: MELIA_VISUAL_ASSETS,
+    科维斯女王: MELIA_XB3_VISUAL_ASSETS,
+    科维斯真女王: MELIA_XB3_VISUAL_ASSETS,
+    力奇: RIKI_VISUAL_ASSETS,
+    里奇: RIKI_VISUAL_ASSETS,
+    阿尔维斯: ALVIS_VISUAL_ASSETS,
+    艾尔维斯: ALVIS_VISUAL_ASSETS,
+    莱克斯: REX_VISUAL_ASSETS,
+    雷克斯: REX_VISUAL_ASSETS,
+    Rex: REX_VISUAL_ASSETS,
     焰: PYRA_VISUAL_ASSETS,
     光: MYTHRA_VISUAL_ASSETS,
     佩涅玛: PNEUMA_VISUAL_ASSETS,
     尼娅: NIA_VISUAL_ASSETS,
+    尼亚: NIA_VISUAL_ASSETS,
+    安格努斯女王: NIA_XB3_VISUAL_ASSETS,
+    安格努斯真女王: NIA_XB3_VISUAL_ASSETS,
+    托拉: TORA_VISUAL_ASSETS,
+    珀比: POPPI_VISUAL_ASSETS,
+    波比: POPPI_VISUAL_ASSETS,
+    多罗马克: DROMARCH_VISUAL_ASSETS,
+    白虎: DROMARCH_VISUAL_ASSETS,
+    莫拉格: MORAG_VISUAL_ASSETS,
+    梅勒芙: MORAG_VISUAL_ASSETS,
+    邦蒂: BRIGHID_VISUAL_ASSETS,
+    布利希德: BRIGHID_VISUAL_ASSETS,
+    布里吉德: BRIGHID_VISUAL_ASSETS,
+    齐格: ZEKE_VISUAL_ASSETS,
+    齐克: ZEKE_VISUAL_ASSETS,
+    泽克: ZEKE_VISUAL_ASSETS,
+    潘多莉亚: PANDORIA_VISUAL_ASSETS,
+    真: JIN_XB2_VISUAL_ASSETS,
+    伊拉之刃真: JIN_TORNA_VISUAL_ASSETS,
+    灭: MALOS_VISUAL_ASSETS,
+    阿祖尔达: AZURDA_VISUAL_ASSETS,
+    爷爷: AZURDA_VISUAL_ASSETS,
+    艾盖翁: AEGAEON_VISUAL_ASSETS,
+    诺亚: NOAH_VISUAL_ASSETS,
     弥央: MIO_VISUAL_ASSETS,
-    圣奈: SENA_VISUAL_ASSETS,
-    梅里亚: MELIA_VISUAL_ASSETS,
     优妮: EUNIE_VISUAL_ASSETS,
+    尤妮: EUNIE_VISUAL_ASSETS,
+    泰恩: TAION_VISUAL_ASSETS,
+    兰兹: LANZ_VISUAL_ASSETS,
+    圣奈: SENA_VISUAL_ASSETS,
+    塞娜: SENA_VISUAL_ASSETS,
+    里克: RIKU_VISUAL_ASSETS,
+    里库: RIKU_VISUAL_ASSETS,
+    玛娜娜: MANANA_VISUAL_ASSETS,
+    艾尔玛: ELMA_VISUAL_ASSETS,
+    Elma: ELMA_VISUAL_ASSETS,
+    林: LIN_VISUAL_ASSETS,
+    '林·李·库': LIN_VISUAL_ASSETS,
+    道格: DOUG_VISUAL_ASSETS,
+    伊琳娜: IRINA_VISUAL_ASSETS,
+    伊莉娜: IRINA_VISUAL_ASSETS,
+    克罗斯: CROSS_VISUAL_ASSETS,
+    Cross: CROSS_VISUAL_ASSETS,
+    劳拉: LORA_VISUAL_ASSETS,
+    罗拉: LORA_VISUAL_ASSETS,
+    阿德尔: ADDAM_VISUAL_ASSETS,
+    雨果: HUGO_VISUAL_ASSETS,
+    胡戈: HUGO_VISUAL_ASSETS,
+    霞: HAZE_VISUAL_ASSETS,
+    海兹: HAZE_VISUAL_ASSETS,
+    奇诺: KINO_VISUAL_ASSETS,
+    基诺: KINO_VISUAL_ASSETS,
+    妮妮: NENE_VISUAL_ASSETS,
+    泰蕾娅: TYREA_VISUAL_ASSETS,
+    马修: MATTHEW_VISUAL_ASSETS,
+    尼科尔: NIKOL_VISUAL_ASSETS,
+    尼克尔: NIKOL_VISUAL_ASSETS,
     火光: GLIMMER_VISUAL_ASSETS,
+    格琳玛: GLIMMER_VISUAL_ASSETS,
     A: A_VISUAL_ASSETS,
+    娜艾尔: NAEL_VISUAL_ASSETS,
+    奈尔: NAEL_VISUAL_ASSETS,
   });
   const AFFECTION_STAGES = Object.freeze([
     { min: -100, max: -91, name: '仇恨憎恶', attitude: '称呼：只以“敌人”指代；语气：压低声量、短句打断，句尾带明确拒绝；行为：当面阻止玩家同行，并在玩家靠近时举起武器；边界：玩家解释、示好或靠近时立即攻击或驱逐；变化原因：正文已经发生该角色认定玩家不可共存的敌对事件。' },
@@ -744,8 +1231,8 @@
     .xbw-status-ui-toggle[hidden],.custom-xbw-status-ui-toggle[hidden]{display:none!important}
     .xbw-status-root>.xbw-status-ui-restore,.custom-xbw-status-root>.custom-xbw-status-ui-restore{position:absolute;top:10px;right:10px;z-index:7;display:none}
     .xbw-status-root.has-portrait[data-ui-visible="false"]>.xbw-status-ui-restore,.xbw-status-root.has-portrait[data-ui-visible="false"]>.custom-xbw-status-ui-restore,.custom-xbw-status-root.has-portrait[data-ui-visible="false"]>.xbw-status-ui-restore,.custom-xbw-status-root.has-portrait[data-ui-visible="false"]>.custom-xbw-status-ui-restore,.custom-xbw-status-root.custom-has-portrait[data-ui-visible="false"]>.xbw-status-ui-restore,.custom-xbw-status-root.custom-has-portrait[data-ui-visible="false"]>.custom-xbw-status-ui-restore{display:inline-flex}
-    .xbw-status-avatar-frame,.custom-xbw-status-avatar-frame{position:relative;overflow:hidden;isolation:isolate}
-    .xbw-status-avatar-image,.custom-xbw-status-avatar-image{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+    .xbw-status-avatar-frame,.custom-xbw-status-avatar-frame{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(145deg,rgba(30,41,59,.92),rgba(15,23,42,.95))}
+    .xbw-status-avatar-image,.custom-xbw-status-avatar-image{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;object-fit:cover;object-position:center top;image-rendering:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0)}
     .xbw-status-avatar-frame:not(.has-image)>.xbw-status-avatar-image,.custom-xbw-status-avatar-frame:not(.custom-has-image):not(.has-image)>.custom-xbw-status-avatar-image{display:none}
     .xbw-status-avatar-frame>.xbw-status-monogram,.custom-xbw-status-avatar-frame>.custom-xbw-status-monogram{position:relative;z-index:1}
     .xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-topbar,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-topbar,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-player-rail,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-player-rail,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-relation-rail,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-relation-rail,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-footer,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-footer{background:rgba(10,9,14,.54);backdrop-filter:blur(8px)}
@@ -799,8 +1286,8 @@
     .xbw-status-chip.is-active,.custom-xbw-status-chip.is-active{border-color:#c084fc;background:#2a1e36;color:#fff;box-shadow:inset 0 -2px 0 #d8b4fe}
     .xbw-status-chip-affection,.custom-xbw-status-chip-affection{color:#ff9aac;font-weight:800}
     .xbw-status-chip.is-present::before,.custom-xbw-status-chip.is-present::before{content:'';width:7px;height:7px;flex:0 0 auto;border-radius:50%;background:var(--xbw-good);box-shadow:0 0 0 3px rgba(61,220,151,.12)}
-    .xbw-status-pane,.custom-xbw-status-pane{display:grid;gap:10px;padding:12px;background:linear-gradient(180deg,#11131a,#141720)}
-    .xbw-status-panes,.custom-xbw-status-panes{touch-action:pan-y}
+    .xbw-status-pane,.custom-xbw-status-pane{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%;box-sizing:border-box;gap:10px;padding:12px;background:linear-gradient(180deg,#11131a,#141720)}
+    .xbw-status-panes,.custom-xbw-status-panes{touch-action:pan-y;min-width:0;max-width:100%}
     .xbw-status-pane[hidden],.custom-xbw-status-pane[hidden]{display:none}
     .xbw-status-current,.custom-xbw-status-current{display:grid;grid-template-columns:54px minmax(0,1fr) auto;gap:11px;align-items:center;padding:10px;border-bottom:1px solid var(--xbw-line)}
     .xbw-status-monogram,.custom-xbw-status-monogram{display:grid;place-items:center;width:54px;height:64px;border:1px solid #4b3c5e;border-radius:8px;background:linear-gradient(145deg,#30213b,#191b26);color:#f3e8ff;font:800 22px/1 inherit}
@@ -833,7 +1320,7 @@
     .xbw-status-combat-detail,.custom-xbw-status-combat-detail{grid-column:1/-1;border-right:0}
     .xbw-status-detail span,.custom-xbw-status-detail span{color:var(--xbw-muted);font-size:11px}
     .xbw-status-detail strong,.custom-xbw-status-detail strong{font-size:12px;font-weight:600;overflow-wrap:anywhere}
-    .xbw-status-list,.custom-xbw-status-list{display:grid;gap:7px;padding:9px 10px}
+    .xbw-status-list,.custom-xbw-status-list{display:grid;grid-template-columns:minmax(0,1fr);min-width:0;max-width:100%;box-sizing:border-box;gap:7px;padding:9px 10px}
     .xbw-status-list-row,.custom-xbw-status-list-row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;padding:7px 8px;border:1px solid #2d303b;border-radius:6px;background:#101219}
     .xbw-status-list-row strong,.custom-xbw-status-list-row strong{font-size:12px;overflow-wrap:anywhere}
     .xbw-status-list-row small,.custom-xbw-status-list-row small{color:var(--xbw-muted);font-size:10px}
@@ -1098,6 +1585,100 @@
 .xbw-status-td-value[hidden],.custom-xbw-status-td-value[hidden]{display:none!important}
 @media(max-width:720px){.xbw-status-td-strip,.custom-xbw-status-td-strip{gap:6px}.xbw-status-td-item,.custom-xbw-status-td-item{padding:6px 8px;gap:4px}.xbw-status-td-value,.custom-xbw-status-td-value{font-size:13px}.xbw-status-td-stage,.custom-xbw-status-td-stage{padding:1px 6px;font-size:10px}.xbw-status-td-toggle-btn,.custom-xbw-status-td-toggle-btn{padding:2px 7px;font-size:10px}}
 @media(max-width:720px){.xbw-status-root.has-portrait .xbw-status-status-content>*,.custom-xbw-status-root.has-portrait .custom-xbw-status-status-content>*,.xbw-status-root.has-custom-bg .xbw-status-current,.custom-xbw-status-root.has-custom-bg .custom-xbw-status-current,.custom-xbw-status-root.custom-has-custom-bg .custom-xbw-status-current,.xbw-status-root.has-custom-bg .xbw-status-metric,.custom-xbw-status-root.has-custom-bg .custom-xbw-status-metric,.custom-xbw-status-root.custom-has-custom-bg .custom-xbw-status-metric,.xbw-status-root.has-custom-bg .xbw-status-section,.custom-xbw-status-root.has-custom-bg .custom-xbw-status-section,.custom-xbw-status-root.custom-has-custom-bg .custom-xbw-status-section,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-topbar,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-topbar,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-relation-rail,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-relation-rail,.xbw-status-root.has-custom-bg .xbw-status-topbar,.custom-xbw-status-root.has-custom-bg .custom-xbw-status-topbar,.custom-xbw-status-root.custom-has-custom-bg .custom-xbw-status-topbar,.xbw-status-root.has-custom-bg .xbw-status-relation-rail,.custom-xbw-status-root.has-custom-bg .custom-xbw-status-relation-rail,.custom-xbw-status-root.custom-has-custom-bg .custom-xbw-status-relation-rail,.xbw-status-root.has-custom-bg .xbw-status-footer,.custom-xbw-status-root.has-custom-bg .custom-xbw-status-footer,.custom-xbw-status-root.custom-has-custom-bg .custom-xbw-status-footer{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.xbw-status-root.has-portrait .xbw-status-status-content>*,.custom-xbw-status-root.has-portrait .custom-xbw-status-status-content>*,.xbw-status-root.has-custom-bg .xbw-status-section,.custom-xbw-status-root.has-custom-bg .custom-xbw-status-section,.custom-xbw-status-root.custom-has-custom-bg .custom-xbw-status-section{background:rgba(16,14,23,.76)}.xbw-status-root.has-portrait .xbw-status-topbar,.custom-xbw-status-root.has-portrait .custom-xbw-status-topbar,.xbw-status-root.has-custom-bg .xbw-status-topbar,.custom-xbw-status-root.has-custom-bg .custom-xbw-status-topbar,.custom-xbw-status-root.custom-has-custom-bg .custom-xbw-status-topbar,.xbw-status-root.has-portrait .xbw-status-footer,.custom-xbw-status-root.has-portrait .custom-xbw-status-footer,.xbw-status-root.has-custom-bg .xbw-status-footer,.custom-xbw-status-root.has-custom-bg .custom-xbw-status-footer,.custom-xbw-status-root.custom-has-custom-bg .custom-xbw-status-footer{background:rgba(11,10,16,.84)}}
+.xbw-status-bag-wrap,.custom-xbw-status-bag-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:7px;min-width:0;max-width:100%;box-sizing:border-box}
+.xbw-status-wallet-bar,.custom-xbw-status-wallet-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%;box-sizing:border-box;padding:5px 2px 2px}
+.xbw-status-wallet-main,.custom-xbw-status-wallet-main{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%;flex-wrap:wrap}
+.xbw-inv-coin,.custom-xbw-inv-coin{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:2px 8px;border-radius:999px;border:1px solid rgba(139,130,170,.26);background:rgba(18,16,26,.82);font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e7e5f2}
+.xbw-inv-coin.is-cash,.custom-xbw-inv-coin.is-cash{border-color:rgba(251,191,36,.42);background:rgba(46,33,14,.62);color:#fde68a}
+.xbw-inv-coin.is-nopon,.custom-xbw-inv-coin.is-nopon{border-color:rgba(245,158,11,.36);background:rgba(48,30,10,.55);color:#fcd34d}
+.xbw-inv-coin.is-ether,.custom-xbw-inv-coin.is-ether{border-color:rgba(56,189,248,.36);background:rgba(12,38,58,.58);color:#bae6fd}
+.xbw-inv-coin.is-origin,.custom-xbw-inv-coin.is-origin{border-color:rgba(192,132,252,.42);background:rgba(42,20,62,.58);color:#e9d5ff}
+.xbw-status-wallet-actions,.custom-xbw-status-wallet-actions{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;max-width:100%;flex:0 0 auto}
+.xbw-status-wallet-transfer-btn,.custom-xbw-status-wallet-transfer-btn{appearance:none;display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:24px;padding:2px 9px;border:1px solid rgba(251,146,60,.52);border-radius:999px;background:rgba(234,88,12,.22);color:#ffedd5;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
+.xbw-status-wallet-transfer-btn:hover,.custom-xbw-status-wallet-transfer-btn:hover{border-color:#fdba74;background:rgba(234,88,12,.42);color:#fff}
+.xbw-status-wallet-more-btn,.custom-xbw-status-wallet-more-btn{appearance:none;display:inline-flex;align-items:center;gap:3px;max-width:100%;min-height:24px;padding:2px 8px;border:1px solid rgba(192,132,252,.38);border-radius:999px;background:rgba(36,24,52,.72);color:#e9d5ff;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
+.xbw-status-wallet-more-btn:hover,.custom-xbw-status-wallet-more-btn:hover{border-color:#d8b4fe;background:rgba(66,38,98,.85);color:#fff}
+.xbw-status-bag-tabs,.custom-xbw-status-bag-tabs{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-width:0;max-width:100%;box-sizing:border-box}
+.xbw-status-bag-tab,.custom-xbw-status-bag-tab{appearance:none;display:inline-flex;align-items:center;gap:4px;max-width:100%;min-height:26px;padding:3px 9px;border:1px solid rgba(139,130,170,.26);border-radius:999px;background:rgba(17,16,24,.78);color:#c2c7dc;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
+.xbw-status-bag-tab:hover,.custom-xbw-status-bag-tab:hover{border-color:rgba(216,180,254,.55);color:#f8f5ff}
+.xbw-status-bag-tab.is-active,.custom-xbw-status-bag-tab.is-active{border-color:#d8b4fe;background:linear-gradient(135deg,rgba(147,51,234,.36),rgba(61,220,151,.16));color:#fff}
+.xbw-status-bag-count,.custom-xbw-status-bag-count{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:rgba(255,255,255,.1);font-size:10px;font-weight:800;font-variant-numeric:tabular-nums}
+.xbw-status-bag-list,.custom-xbw-status-bag-list{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0;max-width:100%;box-sizing:border-box}
+.xbw-status-bag-name-line,.custom-xbw-status-bag-name-line{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;max-width:100%}
+.xbw-status-bag-tag,.custom-xbw-status-bag-tag{display:inline-flex;align-items:center;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:800;white-space:nowrap;flex:0 0 auto;border:1px solid rgba(148,163,184,.34);background:rgba(30,41,59,.68);color:#e2e8f0}
+.xbw-status-bag-tag.is-equip,.custom-xbw-status-bag-tag.is-equip{border-color:rgba(251,191,36,.42);background:rgba(66,38,14,.74);color:#fde68a}
+.xbw-status-bag-tag.is-bag,.custom-xbw-status-bag-tag.is-bag{border-color:rgba(61,220,151,.42);background:rgba(14,52,38,.74);color:#a7f3d0}
+.xbw-status-bag-tag.is-mat,.custom-xbw-status-bag-tag.is-mat{border-color:rgba(56,189,248,.42);background:rgba(14,44,68,.74);color:#bae6fd}
+.xbw-status-inv-owners,.custom-xbw-status-inv-owners{display:flex;gap:6px;flex-wrap:wrap;min-width:0;max-width:100%;box-sizing:border-box;padding:7px 10px;border:1px solid #3b3744;border-radius:6px;background:rgba(18,16,26,.82)}
+.xbw-status-inv-owner-chip,.custom-xbw-status-inv-owner-chip{appearance:none;display:inline-flex;align-items:center;gap:6px;min-width:0;max-width:100%;box-sizing:border-box;min-height:29px;padding:3px 9px;border:1px solid #4a4656;border-radius:6px;background:#17151e;color:#e7e5f2;font:700 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap}
+.xbw-status-inv-owner-chip:hover,.custom-xbw-status-inv-owner-chip:hover{border-color:#d8b4fe;background:#241c31}
+.xbw-status-inv-owner-chip.is-active,.custom-xbw-status-inv-owner-chip.is-active{border-color:#f0c8ff;background:#2d2037;box-shadow:inset 0 -2px 0 #f0c8ff;color:#fff}
+.xbw-status-inv-owner-money,.custom-xbw-status-inv-owner-money{font-size:10.5px;font-weight:800;color:#fcd34d;font-variant-numeric:tabular-nums}
+.xbw-status-inv-owner-cnt,.custom-xbw-status-inv-owner-cnt{font-size:10px;color:#a5b4fc;padding:1px 5px;border-radius:999px;background:rgba(99,102,241,.18)}
+.xbw-inv-shell,.custom-xbw-inv-shell{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;min-width:0;max-width:100%;box-sizing:border-box;padding:10px;border:1px solid #3b3744;border-radius:6px;background:rgba(19,17,27,.86)}
+.xbw-inv-topbar,.custom-xbw-inv-topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%;box-sizing:border-box}
+.xbw-inv-subtabs,.custom-xbw-inv-subtabs{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;min-width:0;max-width:100%;box-sizing:border-box}
+.xbw-inv-subtab,.custom-xbw-inv-subtab{appearance:none;display:inline-flex;align-items:center;gap:5px;max-width:100%;min-height:30px;padding:4px 11px;border:1px solid rgba(139,130,170,.26);border-radius:6px;background:rgba(14,13,20,.74);color:#b7b2c8;font:700 12px/1.2 inherit;cursor:pointer;white-space:nowrap}
+.xbw-inv-subtab:hover,.custom-xbw-inv-subtab:hover{border-color:rgba(216,180,254,.5);color:#f8f5ff}
+.xbw-inv-subtab.is-active,.custom-xbw-inv-subtab.is-active{border-color:#d8b4fe;background:rgba(56,36,78,.72);color:#fff}
+.xbw-inv-wallet-inline,.custom-xbw-inv-wallet-inline{display:inline-flex;align-items:center;gap:5px;flex-wrap:wrap;justify-content:flex-end;min-width:0;max-width:100%;box-sizing:border-box}
+.xbw-inv-search-wrap,.custom-xbw-inv-search-wrap{position:relative;display:flex;align-items:center;width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.xbw-inv-search,.custom-xbw-inv-search{width:100%;max-width:100%;min-width:0;box-sizing:border-box;margin:0;min-height:32px;padding:5px 12px;border:1px solid rgba(139,130,170,.3);border-radius:999px;background:rgba(11,10,16,.84);color:#f5f1f8;font:12px/1.3 inherit;outline:none}
+.xbw-inv-search:focus,.custom-xbw-inv-search:focus{border-color:#d8b4fe;box-shadow:0 0 0 2px rgba(192,132,252,.18)}
+.xbw-inv-body-host,.custom-xbw-inv-body-host{display:grid;grid-template-columns:minmax(0,1fr);width:100%;min-width:0;max-width:100%;box-sizing:border-box}
+.xbw-inv-subfilters,.custom-xbw-inv-subfilters{display:flex;align-items:center;gap:12px;width:100%;min-width:0;max-width:100%;box-sizing:border-box;overflow-x:auto;padding:2px 2px 5px;border-bottom:1px solid rgba(139,130,170,.18);scrollbar-width:thin}
+.xbw-inv-subfilter,.custom-xbw-inv-subfilter{appearance:none;display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 2px 5px;border:0;border-bottom:2px solid transparent;background:transparent;color:#9ea3b8;font:700 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.xbw-inv-subfilter:hover,.custom-xbw-inv-subfilter:hover{color:#f5f1f8}
+.xbw-inv-subfilter.is-active,.custom-xbw-inv-subfilter.is-active{border-bottom-color:#f0c8ff;color:#fff}
+.xbw-inv-subfilter small,.custom-xbw-inv-subfilter small{font-size:10.5px;opacity:.75;font-variant-numeric:tabular-nums}
+.xbw-inv-split,.custom-xbw-inv-split{display:grid;grid-template-columns:minmax(0,44%) minmax(0,56%);width:100%;min-width:0;max-width:100%;box-sizing:border-box;min-height:260px;max-height:420px;border:1px solid rgba(139,130,170,.22);border-radius:6px;background:rgba(12,11,18,.78);overflow:hidden}
+.xbw-inv-list,.custom-xbw-inv-list{min-width:0;max-width:100%;box-sizing:border-box;overflow-y:auto;overflow-x:hidden;border-right:1px solid rgba(139,130,170,.2);scrollbar-width:thin;scrollbar-color:#7c568d transparent}
+.xbw-inv-row,.custom-xbw-inv-row{appearance:none;width:100%;min-width:0;max-width:100%;box-sizing:border-box;display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:start;padding:9px 10px;border:0;border-left:3px solid transparent;border-bottom:1px solid rgba(139,130,170,.12);background:transparent;color:#f5f1f8;text-align:left;cursor:pointer;font-family:inherit}
+.xbw-inv-row:hover,.custom-xbw-inv-row:hover{background:rgba(192,132,252,.08)}
+.xbw-inv-row.is-active,.custom-xbw-inv-row.is-active{border-left-color:#f0c8ff;background:rgba(147,51,234,.18)}
+.xbw-inv-dot,.custom-xbw-inv-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex:0 0 auto;background:#94a3b8}
+.xbw-inv-dot.q-common,.custom-xbw-inv-dot.q-common{background:#94a3b8}
+.xbw-inv-dot.q-fine,.custom-xbw-inv-dot.q-fine{background:#34d399}
+.xbw-inv-dot.q-rare,.custom-xbw-inv-dot.q-rare{background:#38bdf8}
+.xbw-inv-dot.q-epic,.custom-xbw-inv-dot.q-epic{background:#c084fc}
+.xbw-inv-dot.q-legend,.custom-xbw-inv-dot.q-legend{background:#fbbf24}
+.xbw-inv-dot.q-mythic,.custom-xbw-inv-dot.q-mythic{background:#fb7185;box-shadow:0 0 6px rgba(251,113,133,.7)}
+.xbw-inv-row-main,.custom-xbw-inv-row-main{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;max-width:100%}
+.xbw-inv-row-head,.custom-xbw-inv-row-head{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;min-width:0;max-width:100%}
+.xbw-inv-row-name,.custom-xbw-inv-row-name{font-size:12.5px;font-weight:800;line-height:1.3;overflow-wrap:anywhere}
+.xbw-inv-row-name.q-common,.custom-xbw-inv-row-name.q-common{color:#e2e8f0}
+.xbw-inv-row-name.q-fine,.custom-xbw-inv-row-name.q-fine{color:#6ee7b7}
+.xbw-inv-row-name.q-rare,.custom-xbw-inv-row-name.q-rare{color:#7dd3fc}
+.xbw-inv-row-name.q-epic,.custom-xbw-inv-row-name.q-epic{color:#d8b4fe}
+.xbw-inv-row-name.q-legend,.custom-xbw-inv-row-name.q-legend{color:#fde047}
+.xbw-inv-row-name.q-mythic,.custom-xbw-inv-row-name.q-mythic{color:#fda4af}
+.xbw-inv-row-type,.custom-xbw-inv-row-type{font-size:10.5px;color:#9893aa;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.xbw-inv-row-qty,.custom-xbw-inv-row-qty{font-size:11.5px;font-weight:700;color:#b8b3c9;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.xbw-inv-tags,.custom-xbw-inv-tags{display:flex;gap:4px;flex-wrap:wrap;min-width:0;max-width:100%}
+.xbw-inv-tag-chip,.custom-xbw-inv-tag-chip{display:inline-flex;align-items:center;max-width:100%;padding:1px 6px;border-radius:4px;border:1px solid rgba(139,130,170,.26);background:rgba(28,25,40,.8);color:#c7c2d6;font-size:10px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.xbw-inv-tag-chip.is-equipped,.custom-xbw-inv-tag-chip.is-equipped{border-color:rgba(61,220,151,.44);background:rgba(14,52,38,.72);color:#a7f3d0}
+.xbw-inv-detail,.custom-xbw-inv-detail{overflow-y:auto;overflow-x:hidden;padding:12px 14px;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px;min-width:0;max-width:100%;box-sizing:border-box;scrollbar-width:thin}
+.xbw-inv-detail-head,.custom-xbw-inv-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;flex-wrap:wrap;min-width:0;max-width:100%;padding-bottom:8px;border-bottom:1px solid rgba(139,130,170,.2)}
+.xbw-inv-detail-title,.custom-xbw-inv-detail-title{flex:1 1 auto;min-width:0;font-size:15px;font-weight:900;line-height:1.3;overflow-wrap:anywhere}
+.xbw-inv-detail-acts,.custom-xbw-inv-detail-acts{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;flex-wrap:wrap;max-width:100%;margin-left:auto}
+.xbw-inv-act-btn,.custom-xbw-inv-act-btn{appearance:none;min-height:26px;padding:3px 8px;border:1px solid rgba(139,130,170,.34);border-radius:5px;background:rgba(24,22,35,.85);color:#e2dff0;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
+.xbw-inv-act-btn:hover,.custom-xbw-inv-act-btn:hover{border-color:#d8b4fe;color:#fff}
+.xbw-inv-act-btn.is-on,.custom-xbw-inv-act-btn.is-on{border-color:#fbbf24;background:rgba(66,42,12,.72);color:#fde68a}
+.xbw-inv-act-btn.is-readonly,.custom-xbw-inv-act-btn.is-readonly,.xbw-status-td-toggle-btn.is-readonly,.custom-xbw-status-td-toggle-btn.is-readonly,.xbw-status-chapter-cta.is-readonly,.custom-xbw-status-chapter-cta.is-readonly{opacity:.52;cursor:not-allowed}
+.xbw-inv-kv-grid,.custom-xbw-inv-kv-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0;max-width:100%;font-size:12px}
+.xbw-inv-kv,.custom-xbw-inv-kv{display:grid;grid-template-columns:64px minmax(0,1fr);gap:8px;align-items:baseline;min-width:0;max-width:100%}
+.xbw-inv-kv span,.custom-xbw-inv-kv span{color:#9a94ac;font-size:11.5px;overflow-wrap:anywhere}
+.xbw-inv-kv strong,.custom-xbw-inv-kv strong{color:#f5f1f8;font-weight:700;overflow-wrap:anywhere}
+.xbw-inv-sec,.custom-xbw-inv-sec{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0;max-width:100%;padding-top:8px;border-top:1px solid rgba(139,130,170,.16)}
+.xbw-inv-sec-title,.custom-xbw-inv-sec-title{font-size:11.5px;font-weight:800;color:#efc7ff}
+.xbw-inv-desc,.custom-xbw-inv-desc{font-size:12px;line-height:1.6;color:#dedae8;overflow-wrap:anywhere}
+.xbw-inv-fx-row,.custom-xbw-inv-fx-row{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;font-size:12px;line-height:1.5;align-items:baseline;min-width:0;max-width:100%}
+.xbw-inv-fx-row span,.custom-xbw-inv-fx-row span{color:#b5aec8;font-weight:700;overflow-wrap:anywhere}
+.xbw-inv-fx-row div,.custom-xbw-inv-fx-row div{color:#eef2ff;overflow-wrap:anywhere}
+.xbw-status-ledger-box,.custom-xbw-status-ledger-box{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;min-width:0;max-width:100%;margin-top:2px;padding-top:8px;border-top:1px dashed rgba(139,130,170,.24)}
+.xbw-status-ledger-title,.custom-xbw-status-ledger-title{font-size:11.5px;font-weight:800;color:#d8b4fe}
+.xbw-status-ledger-item,.custom-xbw-status-ledger-item{padding:5px 8px;border-radius:4px;border:1px solid rgba(139,130,170,.16);background:rgba(13,13,20,.64);color:#cbd5e1;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
+@media(max-width:720px){.xbw-inv-wallet-inline,.custom-xbw-inv-wallet-inline{justify-content:flex-start}.xbw-inv-subfilters,.custom-xbw-inv-subfilters{flex-wrap:wrap;gap:4px 10px;overflow-x:hidden}.xbw-inv-subfilter,.custom-xbw-inv-subfilter{max-width:100%;white-space:normal;text-align:left}.xbw-inv-split,.custom-xbw-inv-split{grid-template-columns:minmax(0,1fr);max-height:none}.xbw-inv-list,.custom-xbw-inv-list{max-height:210px;border-right:0;border-bottom:1px solid rgba(139,130,170,.2)}.xbw-inv-detail,.custom-xbw-inv-detail{padding:10px}.xbw-status-inv-owners,.custom-xbw-status-inv-owners{padding:6px 8px;gap:5px}.xbw-status-inv-owner-chip,.custom-xbw-status-inv-owner-chip{padding:3px 7px;font-size:11px;flex-wrap:wrap}}
 `;
 
   const safeText = value => String(value ?? '');
@@ -1108,7 +1689,7 @@
 
   function createFallbackStatData() {
     const data = {
-      元数据: { schema版本: 2, 卡版本: '0.14.0', 身份锁定: false, 最后更新: '' },
+      元数据: { schema版本: 2, 卡版本: '0.17.1', 身份锁定: false, 最后更新: '' },
       身份: {
         姓名: '',
         性别与代词: '男',
@@ -1146,7 +1727,7 @@
         剧情触发器: {},
       },
       角色状态: {},
-      持有: { 道具: {}, 武器: {}, 素材: {} },
+      持有: { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 道具: {}, 武器: {}, 素材: {}, 收支账本: [] },
       能力: { 能力条目: {}, 当前限制: {} },
       世界线: {
         原著主角处理模式: '存在且顶替',
@@ -2053,10 +2634,100 @@
   const STATUS_TABS = Object.freeze([
     ['player', '◈', '主角'],
     ['status', '◉', '状态'],
+    ['inventory', '🎒', '背包'],
     ['story', '▤', '剧情'],
     ['bonds', '♥', '牵绊'],
     ['actions', '⚡', '资料'],
   ]);
+  const INVENTORY_CATEGORIES = Object.freeze(['all', '装备', '背包', '素材']);
+  const CURRENCY_CATALOG = Object.freeze([
+    Object.freeze({ id: '信用点', label: '信用点', short: '信用点', icon: '🪙', tone: 'is-cash', isCash: true }),
+    Object.freeze({ id: '诺彭金币', label: '诺彭金币', short: '诺彭金', icon: '🟡', tone: 'is-nopon', isCash: false }),
+    Object.freeze({ id: '以太结晶', label: '以太结晶', short: '以太晶', icon: '⚡', tone: 'is-ether', isCash: false }),
+    Object.freeze({ id: '起源碎片', label: '起源碎片', short: '起源片', icon: '💠', tone: 'is-origin', isCash: false }),
+  ]);
+  const HARD_CURRENCY_KEYS = Object.freeze(['诺彭金币', '以太结晶', '起源碎片']);
+  const ASSET_CATEGORIES = Object.freeze(['住房', '店铺', '载具']);
+  const QUALITY_META = Object.freeze({
+    普通: Object.freeze({ cls: 'q-common', rank: 1 }),
+    精良: Object.freeze({ cls: 'q-fine', rank: 2 }),
+    优良: Object.freeze({ cls: 'q-fine', rank: 2 }),
+    稀有: Object.freeze({ cls: 'q-rare', rank: 3 }),
+    史诗: Object.freeze({ cls: 'q-epic', rank: 4 }),
+    传说: Object.freeze({ cls: 'q-legend', rank: 5 }),
+    神话: Object.freeze({ cls: 'q-mythic', rank: 6 }),
+    唯一: Object.freeze({ cls: 'q-mythic', rank: 6 }),
+  });
+  let statusBagFilter = 'all';
+  let statusInventoryOwnerId = PLAYER_CHARACTER_ID;
+  let statusInvSubtab = 'bag'; // 'bag' | 'equip' | 'assets'
+  let statusInvTypeFilter = 'all';
+  let statusInvSearch = '';
+  let statusInvSelectedKey = '';
+  const statusStarredItems = new Set();
+  let historicalRootUiState = new WeakMap();
+
+  const latestRootUiStateAdapter = {
+    get activeTab() { return statusActiveTab; },
+    set activeTab(value) { statusActiveTab = value; },
+    get characterId() { return statusSelectedCharacterId; },
+    set characterId(value) { statusSelectedCharacterId = value; },
+    get bagFilter() { return statusBagFilter; },
+    set bagFilter(value) { statusBagFilter = value; },
+    get inventoryOwnerId() { return statusInventoryOwnerId; },
+    set inventoryOwnerId(value) { statusInventoryOwnerId = value; },
+    get invSubtab() { return statusInvSubtab; },
+    set invSubtab(value) { statusInvSubtab = value; },
+    get invTypeFilter() { return statusInvTypeFilter; },
+    set invTypeFilter(value) { statusInvTypeFilter = value; },
+    get invSearch() { return statusInvSearch; },
+    set invSearch(value) { statusInvSearch = value; },
+    get invSelectedKey() { return statusInvSelectedKey; },
+    set invSelectedKey(value) { statusInvSelectedKey = value; },
+    get starredItems() { return statusStarredItems; },
+    get uiVisible() { return statusUiVisible; },
+    set uiVisible(value) { statusUiVisible = Boolean(value); },
+    get collapsed() { return statusBarCollapsed; },
+    set collapsed(value) { statusBarCollapsed = Boolean(value); },
+    get visualIndexMap() { return statusVisualIndex; },
+    get visualRevision() { return statusVisualRevision; },
+    set visualRevision(value) { statusVisualRevision = Number(value) || 0; },
+  };
+
+  function isHistoricalStatusRoot(root) {
+    return root?.dataset?.xbwHistorical === 'true';
+  }
+
+  function notifyHistoricalStatusReadonly() {
+    HOST.toastr?.info?.('历史楼层状态栏为只读快照，请在最新楼层操作', '只读快照');
+  }
+
+  function getRootViewState(root, isHistorical = isHistoricalStatusRoot(root)) {
+    if (!isHistorical || !root) return latestRootUiStateAdapter;
+    let entry = historicalRootUiState.get(root);
+    if (!entry) {
+      const domTab = STATUS_TABS.some(([id]) => id === root.dataset?.activeTab)
+        ? root.dataset.activeTab
+        : 'status';
+      entry = {
+        activeTab: domTab,
+        characterId: statusText(root.dataset?.characterId, ''),
+        bagFilter: 'all',
+        inventoryOwnerId: PLAYER_CHARACTER_ID,
+        invSubtab: 'bag',
+        invTypeFilter: 'all',
+        invSearch: '',
+        invSelectedKey: '',
+        starredItems: new Set(),
+        uiVisible: root.dataset?.uiVisible !== 'false',
+        collapsed: root.dataset?.xbwCollapsed === 'true',
+        visualIndexMap: new Map(),
+        visualRevision: 0,
+      };
+      historicalRootUiState.set(root, entry);
+    }
+    return entry;
+  }
 
   function displayStatusValue(value, fallback = '未记录') {
     if (value === undefined || value === null || value === '') return fallback;
@@ -2457,38 +3128,789 @@
       : [];
   }
 
-  function holdingRows(holdings) {
-    const groups = [
-      ['武器', holdings?.武器],
-      ['道具', holdings?.道具],
-      ['素材', holdings?.素材],
-    ];
-    return groups.flatMap(([category, items]) => {
-      if (!items || typeof items !== 'object') return [];
-      return Object.entries(items).map(([id, item]) => {
-        if (item && typeof item === 'object' && !Array.isArray(item)) {
-          const qty = statusText(item.数量或完整程度, '');
-          const usage = statusText(item.现实用途, '');
-          const limits = statusText(item.限制和损耗, '');
-          const detailParts = [
-            usage,
-            limits && limits !== qty && limits !== usage ? `限制：${limits}` : '',
-          ].filter(Boolean);
-          return {
-            id,
-            name: statusText(item.显示名 || id, '未命名物品'),
-            meta: [category, qty].filter(Boolean).join(' · '),
-            detail: detailParts.join('；'),
+  function getCurrencyUnit() {
+    return '信用点';
+  }
+
+  function normalizeCurrencyId(raw) {
+    const text = safeText(raw).trim().toLowerCase();
+    if (!text || text === '信用点' || text === 'g' || text === 'gold' || text === '金币' || text === '金钱' || text === 'credits' || text === 'cr') {
+      return '信用点';
+    }
+    if (/诺彭|nopon/.test(text)) return '诺彭金币';
+    if (/以太|ether|米拉铀|miranium/.test(text)) return '以太结晶';
+    if (/起源|origin|核心水晶|同调/.test(text)) return '起源碎片';
+    return '信用点';
+  }
+
+  function normalizeMoneyAmount(value, fallback = 0) {
+    if (value === undefined || value === null || value === '') return Math.max(0, Math.round(Number(fallback) || 0));
+    const parsed = typeof value === 'string'
+      ? Number(value.replace(/[,，\sG信用点诺彭金币以太结晶起源碎片颗枚个]+/gi, ''))
+      : Number(value);
+    if (!Number.isFinite(parsed)) return Math.max(0, Math.round(Number(fallback) || 0));
+    return Math.max(0, Math.min(999999999, Math.round(parsed)));
+  }
+
+  function formatCompactNumber(amount) {
+    const val = normalizeMoneyAmount(amount, 0);
+    if (val >= 100000) return `${(val / 10000).toFixed(val >= 1000000 ? 1 : 2).replace(/\.0+$/, '')}万`;
+    return val.toLocaleString('en-US');
+  }
+
+  function formatCurrencyAmount(amount, currencyOrState = '信用点') {
+    const val = normalizeMoneyAmount(amount, 0);
+    const unit = typeof currencyOrState === 'string' && currencyOrState.trim()
+      ? normalizeCurrencyId(currencyOrState)
+      : '信用点';
+    return `${val.toLocaleString('en-US')} ${unit}`;
+  }
+
+  function getCharacterWallet(roleId, state = null) {
+    const s = state || findMvuData()?.data?.stat_data || lastKnownStatusState() || {};
+    const resolved = resolveStatRoleKey(s, roleId);
+    if (resolved === PLAYER_CHARACTER_ID) {
+      const h = s?.持有 && typeof s.持有 === 'object' ? s.持有 : {};
+      const hc = h.硬通货 && typeof h.硬通货 === 'object' ? h.硬通货 : {};
+      return {
+        信用点: h.金钱 !== undefined && h.金钱 !== null
+          ? normalizeMoneyAmount(h.金钱, 1500)
+          : normalizeMoneyAmount(s?.角色状态?.[PLAYER_CHARACTER_ID]?.金钱, 1500),
+        诺彭金币: normalizeMoneyAmount(hc.诺彭金币, 0),
+        以太结晶: normalizeMoneyAmount(hc.以太结晶, 0),
+        起源碎片: hc.起源碎片 !== undefined && hc.起源碎片 !== null ? normalizeMoneyAmount(hc.起源碎片, 10) : 10,
+      };
+    }
+    const rec = s?.角色状态?.[resolved];
+    const hc = rec?.硬通货 && typeof rec.硬通货 === 'object' ? rec.硬通货 : {};
+    return {
+      信用点: normalizeMoneyAmount(rec?.金钱, 0),
+      诺彭金币: normalizeMoneyAmount(hc.诺彭金币, 0),
+      以太结晶: normalizeMoneyAmount(hc.以太结晶, 0),
+      起源碎片: normalizeMoneyAmount(hc.起源碎片, 0),
+    };
+  }
+
+  function getCharacterCurrency(roleId, currencyId = '信用点', state = null) {
+    const curId = normalizeCurrencyId(currencyId);
+    const wallet = getCharacterWallet(roleId, state);
+    return normalizeMoneyAmount(wallet[curId], 0);
+  }
+
+  function inferItemQuality(rawQuality = '', name = '', detail = '') {
+    const q = safeText(rawQuality).trim();
+    if (QUALITY_META[q]) return q;
+    const text = `${safeText(name)} ${safeText(detail)}`;
+    if (/蒙纳多|天之圣杯|终末之剑|原型阿瑞斯|神话|唯一武装/.test(text)) return '神话';
+    if (/传说|起源(?:之|碎片|金属)|圣杯|太古|月物质晶片/.test(text)) return '传说';
+    if (/史诗|黄金|高阶|帝国秘宝|Ⅴ|V级|VI级/.test(text)) return '史诗';
+    if (/稀有|白银|核心晶片|辅助核心|精锐|宝珠/.test(text)) return '稀有';
+    if (/精良|军用|改良|制式/.test(text)) return '精良';
+    return '普通';
+  }
+
+  function inferItemSubType(rawType = '', bucket = '背包', name = '', detail = '') {
+    const t = safeText(rawType).trim();
+    if (t) return t;
+    const text = `${safeText(name)} ${safeText(detail)}`;
+    if (/晶片|宝珠|宝石|辅助核心|插件|装置/.test(text)) return '晶片/宝珠';
+    if (/耳环|项链|戒指|手镯|挂饰|护符|饰品|纹章|徽记/.test(text)) return '饰品';
+    if (/甲|盔|头盔|护腕|护臂|护腿|靴|鞋|打捞服|披风|斗篷|防具|护具|战斗服/.test(text)) return '防具';
+    if (/剑|刃|枪|杖|盾|环刃|锤|弓|斧|矛|拳套|锚钩|长鞭|大剑|武器|短刃/.test(text)) return '武器';
+    if (/药|便当|烤鱼|茶|点心|气瓶|增幅器|食物|补给|绷带|饮料/.test(text)) return '消耗品';
+    if (/图纸|设计图|蓝图|通行令|通行证|钥匙|信物|契约|执照|关键/.test(text)) return '关键品';
+    if (bucket === '素材' || /素材|矿|零件|齿轮|残骸|皮|羽|骨|花|草|果|木材|布料|碎片|结晶/.test(text)) return '素材';
+    if (bucket === '装备') return '装备';
+    return '道具';
+  }
+
+  function parseQuantityBadge(rawQty = '') {
+    const text = safeText(rawQty).trim();
+    if (!text) return '×1';
+    const m = text.match(/(\d+)/);
+    return m ? `×${Math.max(1, Number(m[1]))}` : '×1';
+  }
+
+  function classifyInventoryCategory(rawCat = '', name = '', detail = '') {
+    const cat = safeText(rawCat).trim();
+    if (cat === '装备' || cat === '武器') return '装备';
+    if (cat === '素材') return '素材';
+    if (cat === '背包' || cat === '道具') return '背包';
+    const text = `${safeText(name)} ${safeText(detail)}`;
+    if (/剑|刃|枪|杖|盾|甲|护腕|护臂|护腿|头盔|鞋|靴|袍|披风|斗篷|饰品|耳环|项链|戒指|芯片|晶片|宝珠|辅助核心|环刃|锤|弓|斧|矛|拳套|锚钩|打捞服|盔甲|装备|武器|手套|腰带|长鞭|护符/.test(text)) {
+      return '装备';
+    }
+    if (/素材|矿|矿石|水晶碎片|零件|齿轮|残骸|皮|羽|骨|花|草|果|肉|鱼|木材|布料|核心碎片|结晶/.test(text)) {
+      return '素材';
+    }
+    return '背包';
+  }
+
+  function normalizeInventoryEntryRow(id, item, bucket, subLabel = '', sourceGroup = '') {
+    let isObj = false;
+    if (item && typeof item === 'object' && !Array.isArray(item)) {
+      isObj = true;
+    }
+    const name = isObj ? statusText(item.显示名 || id, '未命名物品') : statusText(id, '未命名物品');
+    const numQty = isObj && item.数量 !== undefined && item.数量 !== null && Number.isFinite(Number(item.数量))
+      ? Math.max(0, Math.trunc(Number(item.数量)))
+      : null;
+    const rawQtyStr = isObj ? statusText(item.数量或完整程度, '') : '';
+    const qtyRaw = rawQtyStr && (rawQtyStr !== '1' || numQty === null)
+      ? rawQtyStr
+      : (numQty !== null ? String(numQty) : '1');
+    const slot = isObj ? statusText(item.位置, '') : '';
+    const source = isObj ? statusText(item.来源, '') : '';
+    const usage = isObj ? statusText(item.描述 || item.现实用途, '') : statusText(item, '');
+    const limits = isObj ? statusText(item.限制和损耗, '') : '';
+    const quality = inferItemQuality(isObj ? item.品质 : '', name, `${usage} ${limits}`);
+    const subType = inferItemSubType(isObj ? item.类型 : (subLabel === '武器' ? '武器' : ''), bucket, name, `${usage} ${limits}`);
+    const equipped = bucket === '装备' || (isObj && item.已装备 === true);
+    const valuation = isObj ? normalizeMoneyAmount(item.估值, 0) : 0;
+    const valuationText = isObj && valuation <= 0 && typeof item.估值 === 'string' && item.估值.trim() ? item.估值.trim() : '';
+    const rawTags = isObj && Array.isArray(item.标签) ? item.标签.map(t => safeText(t).trim()).filter(Boolean) : [];
+    const tags = [...new Set([
+      ...(equipped ? ['已装备'] : []),
+      ...(isObj && item.剧情关键 ? ['剧情关键'] : []),
+      ...rawTags,
+      ...(source && source !== qtyRaw && source.length <= 16 ? [source] : []),
+    ])].slice(0, 4);
+    const effects = {};
+    if (isObj && item.效果 && typeof item.效果 === 'object' && !Array.isArray(item.效果)) {
+      Object.entries(item.效果).forEach(([k, v]) => {
+        const cleanV = safeText(v).trim();
+        if (k && cleanV) effects[k] = cleanV;
+      });
+    }
+    if (!Object.keys(effects).length && usage) effects['现实用途'] = usage;
+    if (limits && limits !== qtyRaw && limits !== usage) effects['限制与损耗'] = limits;
+    const detailParts = [
+      usage,
+      limits && limits !== qtyRaw && limits !== usage ? `限制：${limits}` : '',
+    ].filter(Boolean);
+    return {
+      id,
+      itemKey: `${bucket}:${id}`,
+      sourceGroup: sourceGroup || bucket,
+      category: bucket,
+      subType,
+      slot,
+      quality,
+      qualityCls: QUALITY_META[quality]?.cls || 'q-common',
+      name,
+      qtyRaw,
+      qtyBadge: parseQuantityBadge(qtyRaw),
+      source,
+      usage,
+      limits,
+      valuation,
+      valuationText,
+      tags,
+      effects,
+      equipped,
+      starred: Boolean((isObj && item.标星) || statusStarredItems.has(`${bucket}:${id}`)),
+      meta: [subType, slot, qtyRaw && qtyRaw !== '1' ? qtyRaw : ''].filter(Boolean).join(' · '),
+      detail: detailParts.join('；'),
+    };
+  }
+
+  function unquoteYamlScalar(raw) {
+    const s = safeText(raw).trim();
+    if (!s) return '';
+    if ((s.startsWith("'") && s.endsWith("'")) || (s.startsWith('"') && s.endsWith('"'))) {
+      return s.slice(1, -1).replace(/''/g, "'").replace(/\\"/g, '"').trim();
+    }
+    return s;
+  }
+
+  function parseWorldbookStarterLoadout(source) {
+    const text = safeText(source);
+    const secMatch = text.match(/###\s*初始装备与背包[\s\S]*?```(?:ya?ml)?\s*\r?\n([\s\S]*?)```/i);
+    if (!secMatch) return null;
+    const yaml = secMatch[1];
+    const out = {
+      金钱: 0,
+      硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 0 },
+      装备: {},
+      背包: {},
+      素材: {},
+      资产: {},
+    };
+    let topSection = '';
+    let currentItem = null;
+    let inEffects = false;
+    const lines = yaml.split(/\r?\n/);
+    for (const rawLine of lines) {
+      if (!rawLine.trim() || rawLine.trim().startsWith('#')) continue;
+      const indent = (rawLine.match(/^(\s*)/)?.[1] || '').length;
+      const trimmed = rawLine.trim();
+      const colonIdx = trimmed.indexOf(':');
+      if (colonIdx <= 0) continue;
+      const key = unquoteYamlScalar(trimmed.slice(0, colonIdx));
+      const valRaw = trimmed.slice(colonIdx + 1).trim();
+      if (indent === 0) {
+        inEffects = false;
+        currentItem = null;
+        if (key === '金钱') {
+          out.金钱 = normalizeMoneyAmount(unquoteYamlScalar(valRaw), 0);
+          topSection = '';
+        } else if (key === '硬通货' || key === '装备' || key === '背包' || key === '素材' || key === '资产') {
+          topSection = valRaw === '{}' ? '' : key;
+        } else {
+          topSection = '';
+        }
+        continue;
+      }
+      if (indent === 2 && topSection === '硬通货') {
+        if (key === '诺彭金币' || key === '以太结晶' || key === '起源碎片') {
+          out.硬通货[key] = normalizeMoneyAmount(unquoteYamlScalar(valRaw), 0);
+        }
+        continue;
+      }
+      if (indent === 2 && (topSection === '装备' || topSection === '背包' || topSection === '素材' || topSection === '资产')) {
+        inEffects = false;
+        if (topSection === '资产') {
+          currentItem = { 显示名: key, 品质: '', 类型: '住房', 位置: '', 位置或归属: '', 估值: 0, 标签: [], 描述: '', 说明: '', 状态: '正常' };
+        } else {
+          currentItem = {
+            显示名: key,
+            品质: '',
+            类型: '',
+            位置: '',
+            数量: 1,
+            数量或完整程度: '1',
+            标签: [],
+            效果: {},
+            描述: '',
+            现实用途: '',
+            已装备: topSection === '装备',
           };
         }
-        return {
-          id,
-          name: statusText(id, '未命名物品'),
-          meta: category,
-          detail: statusText(item, ''),
-        };
+        out[topSection][key] = currentItem;
+        continue;
+      }
+      if (indent === 4 && currentItem) {
+        if (key === '效果') {
+          inEffects = valRaw !== '{}';
+          continue;
+        }
+        inEffects = false;
+        if (key === '标签') {
+          const inner = valRaw.replace(/^\[/, '').replace(/\]$/, '').trim();
+          currentItem.标签 = inner
+            ? inner.split(/[,，]/).map(s => unquoteYamlScalar(s)).filter(Boolean)
+            : [];
+        } else if (key === '数量') {
+          const qty = Math.max(1, Math.trunc(Number(unquoteYamlScalar(valRaw)) || 1));
+          currentItem.数量 = qty;
+          currentItem.数量或完整程度 = String(qty);
+        } else if (key === '估值') {
+          currentItem.估值 = normalizeMoneyAmount(unquoteYamlScalar(valRaw), 0);
+        } else if (key === '描述') {
+          const d = unquoteYamlScalar(valRaw);
+          currentItem.描述 = d;
+          if (topSection === '资产') currentItem.说明 = d;
+          else currentItem.现实用途 = d;
+        } else if (key === '位置') {
+          const p = unquoteYamlScalar(valRaw);
+          currentItem.位置 = p;
+          if (topSection === '资产') currentItem.位置或归属 = p;
+        } else {
+          currentItem[key] = unquoteYamlScalar(valRaw);
+        }
+        continue;
+      }
+      if (indent >= 6 && currentItem && inEffects && currentItem.效果) {
+        currentItem.效果[key] = unquoteYamlScalar(valRaw);
+      }
+    }
+    const hasData = out.金钱 > 0
+      || out.硬通货.诺彭金币 > 0 || out.硬通货.以太结晶 > 0 || out.硬通货.起源碎片 > 0
+      || Object.keys(out.装备).length > 0
+      || Object.keys(out.背包).length > 0
+      || Object.keys(out.素材).length > 0
+      || Object.keys(out.资产).length > 0;
+    return hasData ? out : null;
+  }
+
+  function hasAnyItemContent(record) {
+    if (!record || typeof record !== 'object') return false;
+    const hasKeys = obj => Boolean(obj && typeof obj === 'object' && Object.keys(obj).some(k => k && !k.startsWith('$')));
+    if (hasKeys(record.携带物品)) return true;
+    const bag = record.背包;
+    if (bag && typeof bag === 'object' && (hasKeys(bag.装备) || hasKeys(bag.背包) || hasKeys(bag.素材))) return true;
+    return false;
+  }
+
+  function hasAnyInventoryContent(record) {
+    if (!record || typeof record !== 'object') return false;
+    if (hasAnyItemContent(record)) return true;
+    if (normalizeMoneyAmount(record.金钱, 0) > 0) return true;
+    const hc = record.硬通货;
+    if (hc && typeof hc === 'object' && (
+      normalizeMoneyAmount(hc.诺彭金币, 0) > 0
+      || normalizeMoneyAmount(hc.以太结晶, 0) > 0
+      || normalizeMoneyAmount(hc.起源碎片, 0) > 0
+    )) return true;
+    const hasKeys = obj => Boolean(obj && typeof obj === 'object' && Object.keys(obj).some(k => k && !k.startsWith('$')));
+    if (hasKeys(record.资产)) return true;
+    return false;
+  }
+
+  function shouldHydrateStarterLoadout(record, profile) {
+    if (!profile?.starterLoadout || !record || typeof record !== 'object') return false;
+    if (record.初始装备已载入 === true) return false;
+    // Hydrate starter gear/bag even when the LLM already populated non-zero 金钱/硬通货 on first appearance!
+    return !hasAnyItemContent(record);
+  }
+
+  function applyStarterLoadoutToRecord(record, loadout) {
+    if (!record || !loadout) return false;
+    const cloned = JSON.parse(JSON.stringify(loadout));
+    const existingMoney = normalizeMoneyAmount(record.金钱, 0);
+    record.金钱 = existingMoney > 0 ? existingMoney : normalizeMoneyAmount(cloned.金钱, 0);
+    const curHc = record.硬通货 && typeof record.硬通货 === 'object' ? record.硬通货 : {};
+    const curNopon = normalizeMoneyAmount(curHc.诺彭金币, 0);
+    const curEther = normalizeMoneyAmount(curHc.以太结晶, 0);
+    const curShard = normalizeMoneyAmount(curHc.起源碎片, 0);
+    const hasExistingHc = curNopon > 0 || curEther > 0 || curShard > 0;
+    record.硬通货 = hasExistingHc
+      ? { 诺彭金币: curNopon, 以太结晶: curEther, 起源碎片: curShard }
+      : {
+        诺彭金币: normalizeMoneyAmount(cloned.硬通货?.诺彭金币, 0),
+        以太结晶: normalizeMoneyAmount(cloned.硬通货?.以太结晶, 0),
+        起源碎片: normalizeMoneyAmount(cloned.硬通货?.起源碎片, 0),
+      };
+    record.背包 = {
+      装备: cloned.装备 && typeof cloned.装备 === 'object' ? cloned.装备 : {},
+      背包: cloned.背包 && typeof cloned.背包 === 'object' ? cloned.背包 : {},
+      素材: cloned.素材 && typeof cloned.素材 === 'object' ? cloned.素材 : {},
+    };
+    const hasExistingAssets = Boolean(
+      record.资产 && typeof record.资产 === 'object' && Object.keys(record.资产).some(k => k && !k.startsWith('$')),
+    );
+    if (!hasExistingAssets) {
+      record.资产 = cloned.资产 && typeof cloned.资产 === 'object' ? cloned.资产 : {};
+    }
+    record.初始装备已载入 = true;
+    return true;
+  }
+
+  function classifyAssetType(rawType = '', name = '', detail = '') {
+    const t = safeText(rawType).trim();
+    if (ASSET_CATEGORIES.includes(t)) return t;
+    const text = `${t} ${safeText(name)} ${safeText(detail)}`;
+    if (/船|艇|飞空艇|机偶|车|载具|战舰|潜艇|doll|skell/i.test(text)) return '载具';
+    if (/店|铺|商行|工坊|权利书|旅店|酒馆|茶室|商铺|摊位/.test(text)) return '店铺';
+    return '住房';
+  }
+
+  function buildRealEstateAssets(rawAssets) {
+    if (!rawAssets || typeof rawAssets !== 'object' || Array.isArray(rawAssets)) return [];
+    const list = [];
+    Object.entries(rawAssets).forEach(([id, item]) => {
+      if (!id || id.startsWith('$')) return;
+      const isObj = Boolean(item && typeof item === 'object' && !Array.isArray(item));
+      const name = isObj ? statusText(item.显示名 || id, '未命名资产') : statusText(id, '未命名资产');
+      const detail = isObj ? statusText(item.描述 || item.说明, '') : statusText(item, '');
+      const assetType = classifyAssetType(isObj ? item.类型 : '', name, detail);
+      const location = isObj ? statusText(item.位置 || item.位置或归属, '') : '';
+      const status = isObj ? statusText(item.状态, '正常') : '正常';
+      const valuation = isObj ? normalizeMoneyAmount(item.估值, 0) : 0;
+      const rawTags = isObj && Array.isArray(item.标签) ? item.标签.map(t => safeText(t).trim()).filter(Boolean) : [];
+      const tags = [...new Set([assetType, status !== '正常' ? status : '', ...rawTags].filter(Boolean))].slice(0, 4);
+      const effects = {};
+      if (location) effects['所在地'] = location;
+      if (status) effects['当前状态'] = status;
+      if (detail) effects['产权与说明'] = detail;
+      const explicitQuality = isObj && QUALITY_META[safeText(item.品质).trim()] ? safeText(item.品质).trim() : '';
+      const quality = explicitQuality || (valuation >= 50000 ? '传说' : (valuation >= 12000 ? '史诗' : '稀有'));
+      list.push({
+        id,
+        itemKey: `asset:${id}`,
+        isAsset: true,
+        category: '资产',
+        subType: assetType,
+        quality,
+        qualityCls: QUALITY_META[quality]?.cls || 'q-rare',
+        name,
+        qtyRaw: '1处',
+        qtyBadge: '×1',
+        source: location,
+        usage: detail,
+        limits: '',
+        valuation,
+        tags,
+        effects,
+        equipped: false,
+        starred: statusStarredItems.has(`asset:${id}`),
+        meta: [assetType, location].filter(Boolean).join(' · '),
+        detail,
       });
     });
+    return list;
+  }
+
+  function buildPlayerInventoryBuckets(holdings) {
+    const buckets = { 装备: [], 背包: [], 素材: [] };
+    const seen = new Set();
+    const pushFrom = (obj, bucket, subLabel, sourceGroup) => {
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
+      Object.entries(obj).forEach(([id, item]) => {
+        if (!id || id.startsWith('$')) return;
+        const row = normalizeInventoryEntryRow(id, item, bucket, subLabel, sourceGroup);
+        const key = `${bucket}:${row.name.toLowerCase()}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        buckets[bucket].push(row);
+      });
+    };
+    pushFrom(holdings?.装备, '装备', '装备', '装备');
+    pushFrom(holdings?.武器, '装备', '武器', '武器');
+    pushFrom(holdings?.道具, '背包', '道具', '道具');
+    pushFrom(holdings?.素材, '素材', '素材', '素材');
+    const assets = buildRealEstateAssets(holdings?.资产);
+    return {
+      ...buckets,
+      assets,
+      all: [...buckets.装备, ...buckets.背包, ...buckets.素材],
+    };
+  }
+
+  function buildNpcInventoryBuckets(source) {
+    const buckets = { 装备: [], 背包: [], 素材: [] };
+    const seen = new Set();
+    const pushStructured = (obj, bucket) => {
+      if (!obj || typeof obj !== 'object' || Array.isArray(obj)) return;
+      Object.entries(obj).forEach(([id, item]) => {
+        if (!id || id.startsWith('$')) return;
+        const row = normalizeInventoryEntryRow(id, item, bucket, bucket, bucket);
+        const key = `${row.name.toLowerCase()}`;
+        if (seen.has(key)) return;
+        seen.add(key);
+        buckets[bucket].push(row);
+      });
+    };
+    const bag = source?.背包 && typeof source.背包 === 'object' ? source.背包 : null;
+    if (bag) {
+      pushStructured(bag.装备, '装备');
+      pushStructured(bag.背包, '背包');
+      pushStructured(bag.素材, '素材');
+    }
+    // Backward-compatible fallback: classify legacy 携带物品 entries cleanly without duplicating structured items
+    const legacy = source?.携带物品 && typeof source.携带物品 === 'object' ? source.携带物品 : null;
+    if (legacy) {
+      Object.entries(legacy).forEach(([id, detail]) => {
+        if (!id || id.startsWith('$')) return;
+        const key = safeText(id).trim().toLowerCase();
+        if (seen.has(key)) return;
+        seen.add(key);
+        const bucket = classifyInventoryCategory('', id, detail);
+        buckets[bucket].push(normalizeInventoryEntryRow(id, detail, bucket, bucket, '携带物品'));
+      });
+    }
+    const assets = buildRealEstateAssets(source?.资产);
+    return {
+      ...buckets,
+      assets,
+      all: [...buckets.装备, ...buckets.背包, ...buckets.素材],
+    };
+  }
+
+  function resolveStatRoleKey(statData, roleId, fallbackName = '') {
+    const rawId = safeText(roleId).trim();
+    if (!rawId || rawId === PLAYER_CHARACTER_ID || rawId === 'user' || rawId === 'player') return PLAYER_CHARACTER_ID;
+    const roles = statData?.角色状态;
+    if (roles && typeof roles === 'object' && !Array.isArray(roles)) {
+      if (roles[rawId] && typeof roles[rawId] === 'object') return rawId;
+      const cleanName = safeText(fallbackName).trim();
+      const targetKey = normalizeCharacterProfileKey(rawId);
+      const nameKey = normalizeCharacterProfileKey(cleanName);
+      for (const [k, rec] of Object.entries(roles)) {
+        if (k === PLAYER_CHARACTER_ID || !rec || typeof rec !== 'object') continue;
+        const kNorm = normalizeCharacterProfileKey(k);
+        const dNorm = normalizeCharacterProfileKey(rec.显示名 || rec.名称);
+        if ((targetKey && (kNorm === targetKey || dNorm === targetKey)) || (nameKey && (kNorm === nameKey || dNorm === nameKey))) {
+          return k;
+        }
+      }
+    }
+    return rawId;
+  }
+
+  function getCharacterMoney(roleId, state = null) {
+    return getCharacterCurrency(roleId, '信用点', state);
+  }
+
+  function ensurePlayerHoldingsObj(st) {
+    st.持有 ??= {};
+    if (st.持有.金钱 === undefined || st.持有.金钱 === null) st.持有.金钱 = 1500;
+    st.持有.硬通货 ??= {};
+    if (st.持有.硬通货.诺彭金币 === undefined) st.持有.硬通货.诺彭金币 = 0;
+    if (st.持有.硬通货.以太结晶 === undefined) st.持有.硬通货.以太结晶 = 0;
+    if (st.持有.硬通货.起源碎片 === undefined) st.持有.硬通货.起源碎片 = 10;
+    st.持有.资产 ??= {};
+    st.持有.装备 ??= {};
+    st.持有.道具 ??= {};
+    st.持有.武器 ??= {};
+    st.持有.素材 ??= {};
+    if (!Array.isArray(st.持有.收支账本)) st.持有.收支账本 = [];
+    return st.持有;
+  }
+
+  async function adjustCharacterCurrency({
+    roleId = PLAYER_CHARACTER_ID,
+    currencyId = '信用点',
+    delta = 0,
+    summary = '',
+    gameTime = '',
+    allowClamp = false,
+    roleName = '',
+  } = {}) {
+    const curId = normalizeCurrencyId(currencyId);
+    const amt = Math.round(Number(delta) || 0);
+    if (!amt) return { ok: false, reason: '数量无效', currencyId: curId, balance: getCharacterCurrency(roleId, curId) };
+    let outcome = { ok: false, reason: '未读取到 MVU 存档状态', currencyId: curId, balance: 0, prevBalance: 0, unit: curId };
+    const result = await commitMvuChanges(data => {
+      if (!data?.stat_data || typeof data.stat_data !== 'object') return false;
+      const st = data.stat_data;
+      const holdings = ensurePlayerHoldingsObj(st);
+      const resolved = resolveStatRoleKey(st, roleId, roleName);
+      if (resolved === PLAYER_CHARACTER_ID) {
+        const cur = getCharacterCurrency(PLAYER_CHARACTER_ID, curId, st);
+        let next = cur + amt;
+        let applied = amt;
+        if (next < 0) {
+          if (!allowClamp) {
+            outcome = { ok: false, reason: `${curId}不足（当前仅剩 ${cur.toLocaleString('en-US')} ${curId}）`, currencyId: curId, balance: cur, prevBalance: cur, unit: curId };
+            return false;
+          }
+          applied = -cur;
+          next = 0;
+        }
+        const safeNext = normalizeMoneyAmount(next, 0);
+        if (curId === '信用点') {
+          holdings.金钱 = safeNext;
+          if (st.角色状态?.[PLAYER_CHARACTER_ID] && typeof st.角色状态[PLAYER_CHARACTER_ID] === 'object') {
+            st.角色状态[PLAYER_CHARACTER_ID].金钱 = safeNext;
+          }
+        } else {
+          holdings.硬通货[curId] = safeNext;
+          if (st.角色状态?.[PLAYER_CHARACTER_ID] && typeof st.角色状态[PLAYER_CHARACTER_ID] === 'object') {
+            st.角色状态[PLAYER_CHARACTER_ID].硬通货 ??= { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 };
+            st.角色状态[PLAYER_CHARACTER_ID].硬通货[curId] = safeNext;
+          }
+        }
+        if (summary) {
+          const tLabel = safeText(gameTime || st.世界?.时间点 || '近期').trim();
+          const sign = applied > 0 ? `+${applied}` : `${applied}`;
+          const prev = Array.isArray(holdings.收支账本) ? holdings.收支账本.slice() : [];
+          prev.push(`[${tLabel}] ${safeText(summary).trim()} (${sign} ${curId})｜终端已结算`);
+          holdings.收支账本 = prev.slice(-10);
+        }
+        outcome = { ok: true, currencyId: curId, balance: safeNext, prevBalance: cur, applied, unit: curId };
+        return true;
+      }
+      st.角色状态 ??= {};
+      const rec = st.角色状态[resolved];
+      if (!rec || typeof rec !== 'object') {
+        outcome = { ok: true, currencyId: curId, balance: Math.max(0, amt), prevBalance: 0, applied: amt, unit: curId, unrecordedNpc: true };
+        return false;
+      }
+      const cur = getCharacterCurrency(resolved, curId, st);
+      let next = cur + amt;
+      let applied = amt;
+      if (next < 0) {
+        if (!allowClamp) {
+          outcome = { ok: false, reason: `对方${curId}不足（当前 ${cur.toLocaleString('en-US')} ${curId}）`, currencyId: curId, balance: cur, prevBalance: cur, unit: curId };
+          return false;
+        }
+        applied = -cur;
+        next = 0;
+      }
+      const safeNext = normalizeMoneyAmount(next, 0);
+      if (curId === '信用点') {
+        rec.金钱 = safeNext;
+      } else {
+        rec.硬通货 ??= { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 0 };
+        rec.硬通货[curId] = safeNext;
+      }
+      if (summary) {
+        const tLabel = safeText(gameTime || st.世界?.时间点 || '近期').trim();
+        const prev = Array.isArray(holdings.收支账本) ? holdings.收支账本.slice() : [];
+        prev.push(`[${tLabel}] ${safeText(summary).trim()}｜终端已结算`);
+        holdings.收支账本 = prev.slice(-10);
+      }
+      outcome = { ok: true, currencyId: curId, balance: safeNext, prevBalance: cur, applied, unit: curId };
+      return true;
+    }, { source: 'phone-currency-adjust' });
+
+    if (outcome.ok && result?.data?.stat_data) {
+      lastStatusState = null;
+      statusStateByChat.delete(currentChatKey());
+      clearCharacterModelsCache();
+      renderStatusBars(result.data.stat_data, { replaceCache: true, forceRender: true });
+    }
+    return outcome;
+  }
+
+  async function adjustCharacterMoney(opts = {}) {
+    return adjustCharacterCurrency({ ...opts, currencyId: opts.currencyId || '信用点' });
+  }
+
+  async function transferCurrencyBetweenCharacters({
+    fromId = PLAYER_CHARACTER_ID,
+    toId = '',
+    currencyId = '信用点',
+    amount = 0,
+    note = '',
+    gameTime = '',
+    fromName = '',
+    toName = '',
+    allowFromClamp = false,
+  } = {}) {
+    const curId = normalizeCurrencyId(currencyId);
+    const cleanAmt = Math.round(Number(amount) || 0);
+    if (cleanAmt <= 0) return { ok: false, reason: '转账数量必须大于 0' };
+    let outcome = { ok: false, reason: '未读取到 MVU 存档状态', currencyId: curId };
+    const result = await commitMvuChanges(data => {
+      if (!data?.stat_data || typeof data.stat_data !== 'object') return false;
+      const st = data.stat_data;
+      const holdings = ensurePlayerHoldingsObj(st);
+      st.角色状态 ??= {};
+      const srcKey = resolveStatRoleKey(st, fromId, fromName);
+      const dstKey = resolveStatRoleKey(st, toId, toName);
+      if (!dstKey || srcKey === dstKey) {
+        outcome = { ok: false, reason: '收款方无效', currencyId: curId };
+        return false;
+      }
+      const srcIsPlayer = srcKey === PLAYER_CHARACTER_ID;
+      const dstIsPlayer = dstKey === PLAYER_CHARACTER_ID;
+      const srcCur = getCharacterCurrency(srcKey, curId, st);
+      if (srcCur < cleanAmt && !allowFromClamp) {
+        outcome = { ok: false, reason: `${curId}不足（当前可用 ${srcCur.toLocaleString('en-US')} ${curId}）`, currencyId: curId, fromBalance: srcCur, unit: curId };
+        return false;
+      }
+      const nextSrc = Math.max(0, srcCur - cleanAmt);
+      const writeVal = (key, isP, val) => {
+        if (isP) {
+          if (curId === '信用点') {
+            holdings.金钱 = val;
+            if (st.角色状态[PLAYER_CHARACTER_ID] && typeof st.角色状态[PLAYER_CHARACTER_ID] === 'object') {
+              st.角色状态[PLAYER_CHARACTER_ID].金钱 = val;
+            }
+          } else {
+            holdings.硬通货[curId] = val;
+            if (st.角色状态[PLAYER_CHARACTER_ID] && typeof st.角色状态[PLAYER_CHARACTER_ID] === 'object') {
+              st.角色状态[PLAYER_CHARACTER_ID].硬通货 ??= { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 };
+              st.角色状态[PLAYER_CHARACTER_ID].硬通货[curId] = val;
+            }
+          }
+        } else if (st.角色状态[key] && typeof st.角色状态[key] === 'object') {
+          if (curId === '信用点') st.角色状态[key].金钱 = val;
+          else {
+            st.角色状态[key].硬通货 ??= { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 0 };
+            st.角色状态[key].硬通货[curId] = val;
+          }
+        }
+      };
+      writeVal(srcKey, srcIsPlayer, nextSrc);
+      const dstCur = getCharacterCurrency(dstKey, curId, st);
+      const nextDst = normalizeMoneyAmount(dstCur + cleanAmt, cleanAmt);
+      writeVal(dstKey, dstIsPlayer, nextDst);
+
+      const tLabel = safeText(gameTime || st.世界?.时间点 || '近期').trim();
+      const notePart = safeText(note).trim() ? `（备注：${safeText(note).trim()}）` : '';
+      const line = srcIsPlayer
+        ? `[${tLabel}] 向 ${toName || dstKey} 转账 -${cleanAmt} ${curId}${notePart}｜终端已结算`
+        : `[${tLabel}] 收到 ${fromName || srcKey} 转账 +${cleanAmt} ${curId}${notePart}｜终端已结算`;
+      const prev = Array.isArray(holdings.收支账本) ? holdings.收支账本.slice() : [];
+      prev.push(line);
+      holdings.收支账本 = prev.slice(-10);
+
+      outcome = {
+        ok: true,
+        currencyId: curId,
+        amount: cleanAmt,
+        unit: curId,
+        fromBalance: nextSrc,
+        toBalance: nextDst,
+        ledgerLine: line,
+      };
+      return true;
+    }, { source: 'phone-transfer' });
+
+    if (outcome.ok && result?.data?.stat_data) {
+      lastStatusState = null;
+      statusStateByChat.delete(currentChatKey());
+      clearCharacterModelsCache();
+      renderStatusBars(result.data.stat_data, { replaceCache: true, forceRender: true });
+    }
+    return outcome;
+  }
+
+  async function transferMoneyBetweenCharacters(opts = {}) {
+    return transferCurrencyBetweenCharacters({ ...opts, currencyId: opts.currencyId || '信用点' });
+  }
+
+  async function toggleInventoryItemEquipped(ownerId, itemId, sourceGroup = '') {
+    const result = await commitMvuChanges(data => {
+      if (!data?.stat_data || typeof data.stat_data !== 'object') return false;
+      const st = data.stat_data;
+      const resolved = resolveStatRoleKey(st, ownerId);
+      if (resolved === PLAYER_CHARACTER_ID) {
+        const h = ensurePlayerHoldingsObj(st);
+        if (sourceGroup === '装备' && h.装备?.[itemId] !== undefined) {
+          const val = h.装备[itemId];
+          delete h.装备[itemId];
+          h.道具[itemId] = typeof val === 'object' && val ? { ...val, 已装备: false } : val;
+          return true;
+        }
+        if (sourceGroup === '武器' && h.武器?.[itemId] !== undefined) {
+          const val = h.武器[itemId];
+          delete h.武器[itemId];
+          h.道具[itemId] = typeof val === 'object' && val ? { ...val, 已装备: false } : val;
+          return true;
+        }
+        if (h.道具?.[itemId] !== undefined) {
+          const val = h.道具[itemId];
+          delete h.道具[itemId];
+          h.装备[itemId] = typeof val === 'object' && val ? { ...val, 已装备: true } : val;
+          return true;
+        }
+        return false;
+      }
+      const rec = st.角色状态?.[resolved];
+      if (!rec || typeof rec !== 'object') return false;
+      rec.背包 ??= { 装备: {}, 背包: {}, 素材: {} };
+      rec.背包.装备 ??= {};
+      rec.背包.背包 ??= {};
+      if (rec.背包.装备[itemId] !== undefined) {
+        const val = rec.背包.装备[itemId];
+        delete rec.背包.装备[itemId];
+        rec.背包.背包[itemId] = typeof val === 'object' && val ? { ...val, 已装备: false } : val;
+        return true;
+      }
+      if (rec.背包.背包[itemId] !== undefined) {
+        const val = rec.背包.背包[itemId];
+        delete rec.背包.背包[itemId];
+        rec.背包.装备[itemId] = typeof val === 'object' && val ? { ...val, 已装备: true } : val;
+        return true;
+      }
+      return false;
+    }, { source: 'status-equip-toggle' });
+    if (result?.data?.stat_data) {
+      lastStatusState = null;
+      statusStateByChat.delete(currentChatKey());
+      clearCharacterModelsCache();
+      renderStatusBars(result.data.stat_data, { replaceCache: true, forceRender: true });
+      return true;
+    }
+    return false;
+  }
+
+  function holdingRows(holdings) {
+    return buildPlayerInventoryBuckets(holdings).all;
   }
 
   function playerStatusPaneMarkup() {
@@ -3056,6 +4478,8 @@
       canvas.height = dstH;
       const context2d = canvas.getContext('2d');
       if (!context2d) return { blob: file, mime: file.type, bytes: file.size };
+      context2d.imageSmoothingEnabled = true;
+      context2d.imageSmoothingQuality = 'high';
       context2d.drawImage(img, 0, 0, dstW, dstH);
       const preferredMime = 'image/webp';
       const encoded = await new Promise(resolve => {
@@ -3330,23 +4754,29 @@
     return visible;
   }
 
-  function visualIndexFor(characterId, kind, length) {
+  function visualIndexFor(characterId, kind, length, indexMap = statusVisualIndex) {
     if (length <= 1) return 0;
     const key = `${characterId}:${kind}`;
-    const current = Number(statusVisualIndex.get(key)) || 0;
+    const map = indexMap instanceof Map ? indexMap : statusVisualIndex;
+    const current = Number(map.get(key)) || 0;
     return ((current % length) + length) % length;
   }
 
   let statusVisualRevision = 0;
 
-  function cycleStatusVisual(characterId, kind) {
+  function cycleStatusVisual(characterId, kind, viewState = latestRootUiStateAdapter) {
     if (!['avatar', 'portrait'].includes(kind)) return;
     const visual = characterVisualFor(characterId);
     const assets = kind === 'avatar' ? visual?.avatars : visual?.portraits;
     if (!Array.isArray(assets) || assets.length <= 1) return;
     const key = `${characterId}:${kind}`;
-    statusVisualIndex.set(key, (visualIndexFor(characterId, kind, assets.length) + 1) % assets.length);
-    statusVisualRevision += 1;
+    const map = viewState?.visualIndexMap instanceof Map ? viewState.visualIndexMap : statusVisualIndex;
+    map.set(key, (visualIndexFor(characterId, kind, assets.length, map) + 1) % assets.length);
+    if (viewState && viewState !== latestRootUiStateAdapter) {
+      viewState.visualRevision = (Number(viewState.visualRevision) || 0) + 1;
+    } else {
+      statusVisualRevision += 1;
+    }
   }
 
   function renderStatusVisualControls(root, character, avatarIndex, portraitIndex) {
@@ -3627,7 +5057,10 @@
 
   function activateStatusTab(root, tabId) {
     if (!STATUS_TABS.some(([id]) => id === tabId)) return;
-    rememberStatusView({ activeTab: tabId });
+    const isHistorical = isHistoricalStatusRoot(root);
+    const viewState = getRootViewState(root, isHistorical);
+    viewState.activeTab = tabId;
+    if (!isHistorical) rememberStatusView({ activeTab: tabId });
     root.dataset.activeTab = tabId;
     renderStatusBars(null, { targetRoot: root });
   }
@@ -3635,10 +5068,18 @@
   function setStatusImage(node, source, alt) {
     if (!node) return false;
     const url = safeStatusAssetUrl(source);
+    const isAvatar = node.dataset?.field === 'avatar'
+      || node.classList?.contains('xbw-status-avatar-image')
+      || Boolean(node.closest?.('.xbw-vis-hero-avatar'));
     const candidates = [];
     if (url) {
       if (/^https:\/\/static\.wikia\.nocookie\.net\//.test(url)) {
-        candidates.push(`${WIKIA_IMAGE_PROXY_BASE}${encodeURIComponent(url.replace(/^https?:\/\//, ''))}`);
+        const stripped = encodeURIComponent(url.replace(/^https?:\/\//, ''));
+        if (isAvatar) {
+          // Server-side Lanczos3 downsampling to 256x256 Retina WebP eliminates thin-line aliasing on small avatar frames
+          candidates.push(`${WIKIA_IMAGE_PROXY_BASE}${stripped}&w=256&h=256&fit=cover&a=top&we&output=webp&q=92`);
+        }
+        candidates.push(`${WIKIA_IMAGE_PROXY_BASE}${stripped}`);
       }
       candidates.push(url);
     }
@@ -3671,11 +5112,17 @@
 
   function ensureCustomVisualStatusNodes(root) {
     if (!root) return;
-    if (!root.querySelector('[data-field="bgStage"]')) {
-      const bgStage = DOC.createElement('div');
-      bgStage.className = 'xbw-status-bg-stage';
-      bgStage.dataset.field = 'bgStage';
-      bgStage.setAttribute('aria-hidden', 'true');
+    let bgStage = root.querySelector('[data-field="bgStage"]');
+    if (!bgStage || !bgStage.querySelector('[data-field="bgImage"]') || !bgStage.querySelector('[data-field="bgScrim"]')) {
+      if (!bgStage) {
+        bgStage = DOC.createElement('div');
+        bgStage.className = 'xbw-status-bg-stage';
+        bgStage.dataset.field = 'bgStage';
+        bgStage.setAttribute('aria-hidden', 'true');
+        root.insertBefore(bgStage, root.firstChild);
+      } else {
+        bgStage.replaceChildren();
+      }
       const bgImg = DOC.createElement('img');
       bgImg.className = 'xbw-status-bg-image';
       bgImg.dataset.field = 'bgImage';
@@ -3686,7 +5133,6 @@
       bgScrim.className = 'xbw-status-bg-scrim';
       bgScrim.dataset.field = 'bgScrim';
       bgStage.append(bgImg, bgScrim);
-      root.insertBefore(bgStage, root.firstChild);
     }
     const quickActions = root.querySelector('.xbw-status-quick-actions, .custom-xbw-status-quick-actions');
     if (quickActions && !quickActions.querySelector('[data-xbw-status-action="open-visuals"]')) {
@@ -3701,16 +5147,155 @@
       if (collapseBtn) quickActions.insertBefore(btn, collapseBtn);
       else quickActions.append(btn);
     }
+    const panes = root.querySelector('.xbw-status-panes, .custom-xbw-status-panes');
+    if (panes && !panes.querySelector('[data-xbw-pane="inventory"]')) {
+      const invPane = DOC.createElement('section');
+      invPane.className = 'xbw-status-pane custom-xbw-status-pane';
+      invPane.dataset.xbwPane = 'inventory';
+      invPane.hidden = true;
+      const statusPane = panes.querySelector('[data-xbw-pane="status"]');
+      if (statusPane && statusPane.nextSibling) panes.insertBefore(invPane, statusPane.nextSibling);
+      else panes.append(invPane);
+    }
+    const footer = root.querySelector('.xbw-status-footer, .custom-xbw-status-footer');
+    if (footer) {
+      if (!footer.querySelector('[data-xbw-tab="inventory"]')) {
+        const invTab = DOC.createElement('button');
+        invTab.type = 'button';
+        invTab.className = 'xbw-status-tab custom-xbw-status-tab';
+        invTab.dataset.xbwTab = 'inventory';
+        invTab.setAttribute('aria-selected', 'false');
+        const iconSpan = DOC.createElement('span');
+        iconSpan.className = 'xbw-status-tab-icon custom-xbw-status-tab-icon';
+        iconSpan.textContent = '🎒';
+        const labelSpan = DOC.createElement('span');
+        labelSpan.textContent = '背包';
+        invTab.append(iconSpan, labelSpan);
+        const statusTab = footer.querySelector('[data-xbw-tab="status"]');
+        if (statusTab && statusTab.nextSibling) footer.insertBefore(invTab, statusTab.nextSibling);
+        else footer.append(invTab);
+      }
+      const tabCount = footer.querySelectorAll('[data-xbw-tab]').length;
+      if (tabCount > 0) footer.style?.setProperty?.('--xbw-status-tab-count', String(tabCount));
+    }
   }
 
   function bindStatusInteractions(root) {
     if (STATUS_BOUND_ROOTS.has(root)) return;
     STATUS_BOUND_ROOTS.add(root);
     root.addEventListener('click', event => {
+      const isHistorical = isHistoricalStatusRoot(root);
+      const viewState = getRootViewState(root, isHistorical);
+      const bagFilterBtn = event.target.closest?.('[data-xbw-bag-filter]');
+      if (bagFilterBtn && root.contains(bagFilterBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const nextCat = bagFilterBtn.dataset.xbwBagFilter || 'all';
+        viewState.bagFilter = INVENTORY_CATEGORIES.includes(nextCat) ? nextCat : 'all';
+        renderStatusBars(null, { targetRoot: root });
+        return;
+      }
+      const invOwnerBtn = event.target.closest?.('[data-xbw-inv-owner]');
+      if (invOwnerBtn && root.contains(invOwnerBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        viewState.inventoryOwnerId = invOwnerBtn.dataset.xbwInvOwner || PLAYER_CHARACTER_ID;
+        viewState.invTypeFilter = 'all';
+        viewState.invSelectedKey = '';
+        renderStatusBars(null, { targetRoot: root });
+        return;
+      }
+      const invSubtabBtn = event.target.closest?.('[data-xbw-inv-subtab]');
+      if (invSubtabBtn && root.contains(invSubtabBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const nextSub = invSubtabBtn.dataset.xbwInvSubtab || 'bag';
+        viewState.invSubtab = ['bag', 'equip', 'assets'].includes(nextSub) ? nextSub : 'bag';
+        viewState.invTypeFilter = 'all';
+        viewState.invSelectedKey = '';
+        renderStatusBars(null, { targetRoot: root });
+        return;
+      }
+      const invTypeBtn = event.target.closest?.('[data-xbw-inv-type]');
+      if (invTypeBtn && root.contains(invTypeBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        viewState.invTypeFilter = invTypeBtn.dataset.xbwInvType || 'all';
+        viewState.invSelectedKey = '';
+        renderStatusBars(null, { targetRoot: root });
+        return;
+      }
+      const invSelectBtn = event.target.closest?.('[data-xbw-inv-select]');
+      if (invSelectBtn && root.contains(invSelectBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        viewState.invSelectedKey = invSelectBtn.dataset.xbwInvSelect || '';
+        renderStatusBars(null, { targetRoot: root });
+        return;
+      }
+      const invStarBtn = event.target.closest?.('[data-xbw-inv-star]');
+      if (invStarBtn && root.contains(invStarBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (isHistorical) {
+          notifyHistoricalStatusReadonly();
+          return;
+        }
+        const key = invStarBtn.dataset.xbwInvStar || '';
+        if (key) {
+          if (viewState.starredItems.has(key)) viewState.starredItems.delete(key);
+          else viewState.starredItems.add(key);
+          renderStatusBars(null, { targetRoot: root, forceRender: true });
+        }
+        return;
+      }
+      const invEquipBtn = event.target.closest?.('[data-xbw-inv-equip-toggle]');
+      if (invEquipBtn && root.contains(invEquipBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (isHistorical) {
+          notifyHistoricalStatusReadonly();
+          return;
+        }
+        const ownerId = invEquipBtn.dataset.ownerId || viewState.inventoryOwnerId;
+        const itemId = invEquipBtn.dataset.itemId || '';
+        const srcGrp = invEquipBtn.dataset.sourceGroup || '';
+        if (itemId) toggleInventoryItemEquipped(ownerId, itemId, srcGrp);
+        return;
+      }
+      const openInvForBtn = event.target.closest?.('[data-xbw-status-action="open-inventory-for"]');
+      if (openInvForBtn && root.contains(openInvForBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const targetOwner = openInvForBtn.dataset.roleId || PLAYER_CHARACTER_ID;
+        viewState.inventoryOwnerId = targetOwner;
+        viewState.invSubtab = 'bag';
+        viewState.invTypeFilter = 'all';
+        viewState.invSelectedKey = '';
+        activateStatusTab(root, 'inventory');
+        return;
+      }
+      const phoneTransferBtn = event.target.closest?.('[data-xbw-status-action="open-phone-transfer"]');
+      if (phoneTransferBtn && root.contains(phoneTransferBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const roleId = phoneTransferBtn.dataset.roleId || '';
+        const roleName = phoneTransferBtn.dataset.roleName || '';
+        if (typeof HOST.__XBW_PHONE__?.openPhoneTransferTo === 'function') {
+          HOST.__XBW_PHONE__.openPhoneTransferTo(roleId, roleName);
+        } else {
+          HOST.toastr?.info?.('请先打开以太通讯终端（小手机），在对话栏点击「+ → 转账」进行转账。');
+        }
+        return;
+      }
       const plotAdvanceTrigger = event.target.closest?.('[data-xbw-status-action="open-plot-advance"]');
       if (plotAdvanceTrigger && root.contains(plotAdvanceTrigger)) {
         event.preventDefault();
         event.stopPropagation();
+        if (isHistorical) {
+          notifyHistoricalStatusReadonly();
+          return;
+        }
         openPlotConsole();
         return;
       }
@@ -3718,6 +5303,10 @@
       if (nonHumanDesireToggle && root.contains(nonHumanDesireToggle)) {
         event.preventDefault();
         event.stopPropagation();
+        if (isHistorical) {
+          notifyHistoricalStatusReadonly();
+          return;
+        }
         toggleNonHumanDesireSetting();
         return;
       }
@@ -3725,7 +5314,7 @@
       if (visualsTrigger && root.contains(visualsTrigger)) {
         event.preventDefault();
         event.stopPropagation();
-        const activeTab = root.dataset.activeTab || currentStatusView().activeTab || 'status';
+        const activeTab = root.dataset.activeTab || viewState.activeTab || 'status';
         const targetId = activeTab === 'player'
           ? PLAYER_CHARACTER_ID
           : (root.dataset.characterId || PLAYER_CHARACTER_ID);
@@ -3736,16 +5325,18 @@
       if (uiToggle && root.contains(uiToggle)) {
         event.preventDefault();
         event.stopPropagation();
-        statusUiVisible = root.dataset.uiVisible === 'false';
-        setStatusUiVisible(root, statusUiVisible);
+        const nextUiVisible = root.dataset.uiVisible === 'false';
+        viewState.uiVisible = nextUiVisible;
+        setStatusUiVisible(root, nextUiVisible);
         return;
       }
       const collapseToggle = event.target.closest?.('[data-xbw-status-action="toggle-collapse"]');
       if (collapseToggle && root.contains(collapseToggle)) {
         event.preventDefault();
         event.stopPropagation();
-        statusBarCollapsed = root.dataset.xbwCollapsed !== 'true';
-        setStatusCollapsed(root, statusBarCollapsed);
+        const nextCollapsed = root.dataset.xbwCollapsed !== 'true';
+        viewState.collapsed = nextCollapsed;
+        setStatusCollapsed(root, nextCollapsed);
         return;
       }
       const visualSwitch = event.target.closest?.('[data-xbw-status-action="cycle-avatar"], [data-xbw-status-action="cycle-portrait"]');
@@ -3757,7 +5348,7 @@
         const visualCharacterId = pane?.dataset.xbwPane === 'player'
           ? PLAYER_CHARACTER_ID
           : (root.dataset.characterId || PLAYER_CHARACTER_ID);
-        cycleStatusVisual(visualCharacterId, action.replace('cycle-', ''));
+        cycleStatusVisual(visualCharacterId, action.replace('cycle-', ''), viewState);
         renderStatusBars(null, { targetRoot: root });
         return;
       }
@@ -3765,7 +5356,7 @@
       if (avatarFrameClick && root.contains(avatarFrameClick) && avatarFrameClick.classList.contains('has-image')) {
         event.preventDefault();
         event.stopPropagation();
-        const state = lastKnownStatusState();
+        const { state } = resolveStatusStateForRoot(root);
         const pane = avatarFrameClick.closest('[data-xbw-pane]');
         const targetId = pane?.dataset.xbwPane === 'player'
           ? PLAYER_CHARACTER_ID
@@ -3775,7 +5366,7 @@
           ? character.visual.avatars
           : [avatarFrameClick.querySelector('[data-field="avatar"]')?.dataset.xbwSource].filter(Boolean);
         if (avatars.length) {
-          const idx = visualIndexFor(targetId, 'avatar', avatars.length);
+          const idx = visualIndexFor(targetId, 'avatar', avatars.length, viewState.visualIndexMap);
           openImageLightbox({
             title: `${character?.name || '角色'} · 头像`,
             items: avatars,
@@ -3789,8 +5380,8 @@
         event.preventDefault();
         event.stopPropagation();
         if (root.classList.contains('has-portrait')) {
-          const state = lastKnownStatusState();
-          const activeTab = root.dataset.activeTab || currentStatusView().activeTab || 'status';
+          const { state } = resolveStatusStateForRoot(root);
+          const activeTab = root.dataset.activeTab || viewState.activeTab || 'status';
           const models = state ? buildCharacterModels(state) : [];
           const playerChar = models.find(item => item.isPlayer) ?? models[0] ?? null;
           const teamChars = models.filter(item => !item.isPlayer);
@@ -3800,7 +5391,7 @@
             ? activeChar.visual.portraits
             : [root.querySelector('[data-field="portrait"]')?.dataset.xbwSource].filter(Boolean);
           if (portraits.length) {
-            const idx = visualIndexFor(activeChar?.id || PLAYER_CHARACTER_ID, 'portrait', portraits.length);
+            const idx = visualIndexFor(activeChar?.id || PLAYER_CHARACTER_ID, 'portrait', portraits.length, viewState.visualIndexMap);
             openImageLightbox({
               title: `${activeChar?.name || '角色'} · 立绘`,
               items: portraits,
@@ -3829,9 +5420,31 @@
         event.preventDefault();
         event.stopPropagation();
         const characterId = chip.dataset.characterId || '';
-        rememberStatusView({ characterId });
+        viewState.characterId = characterId;
+        if (!isHistorical) rememberStatusView({ characterId });
         root.dataset.characterId = characterId;
+        if (root.dataset.activeTab === 'inventory' && characterId) {
+          viewState.inventoryOwnerId = characterId;
+        }
         renderStatusBars(null, { targetRoot: root });
+      }
+    });
+    root.addEventListener('input', event => {
+      const searchIn = event.target.closest?.('[data-xbw-inv-search]');
+      if (searchIn && root.contains(searchIn)) {
+        const isHistorical = isHistoricalStatusRoot(root);
+        const viewState = getRootViewState(root, isHistorical);
+        viewState.invSearch = safeText(searchIn.value);
+        viewState.invSelectedKey = '';
+        const { state } = resolveStatusStateForRoot(root);
+        if (state) {
+          const chars = buildCharacterModels(state);
+          renderStatusInventoryPane(root, state, chars, {
+            preserveSearchFocus: true,
+            viewState,
+            isHistorical,
+          });
+        }
       }
     });
     root.addEventListener('load', event => {
@@ -3874,7 +5487,107 @@
     }, true);
   }
 
-  function ensureStatusLayout(root) {
+  const STATUS_STRUCTURAL_CONTAINER_FIELDS = new Set([
+    'portraitStage',
+    'bgStage',
+    'bgScrim',
+    'avatarFrame',
+    'playerContent',
+    'statusContent',
+    'visualSwitches',
+    'thoughtSection',
+    'combatSection',
+  ]);
+
+  const STATUS_DYNAMIC_CONTAINER_FIELDS = new Set([
+    'relationRail',
+    'playerAbilityList',
+    'playerHoldings',
+    'bodyStats',
+    'carriedItems',
+    'sexLogs',
+    'storyTriggers',
+    'worldlineChanges',
+    'relationshipList',
+    'presentThoughts',
+    'knownInformation',
+    'abilityList',
+    'actionItems',
+    'inventoryMasterDetailBody',
+  ]);
+
+  function clearStatusFieldCollection(scope, { leafDefaults = {}, skipFields = null } = {}) {
+    if (!scope) return;
+    $$(scope, '[data-field]').forEach(field => {
+      const name = field.dataset.field || '';
+      if (skipFields?.has(name)) return;
+      if (field.tagName === 'IMG') {
+        field.hidden = true;
+        field.removeAttribute('src');
+        field.removeAttribute('data-xbw-source');
+        field.alt = '';
+        return;
+      }
+      if (STATUS_DYNAMIC_CONTAINER_FIELDS.has(name)) {
+        field.replaceChildren();
+        delete field.dataset.xbwRailItemsSig;
+        delete field.dataset.xbwListSig;
+        return;
+      }
+      const hasNestedStructure = STATUS_STRUCTURAL_CONTAINER_FIELDS.has(name)
+        || (field.children && field.children.length > 0)
+        || Boolean(field.querySelector?.('[data-field], img, button, section, h4, blockquote'));
+      if (hasNestedStructure) {
+        if (name === 'avatarFrame') {
+          field.classList.remove('has-image');
+          field.removeAttribute('title');
+        } else if (name === 'thoughtSection' || name === 'combatSection') {
+          field.hidden = true;
+        }
+        return;
+      }
+      field.textContent = Object.prototype.hasOwnProperty.call(leafDefaults, name)
+        ? leafDefaults[name]
+        : '';
+      if (name === 'characterGender') field.hidden = true;
+    });
+    $$(scope, '[data-xbw-status-action="cycle-avatar"], [data-xbw-status-action="cycle-portrait"]').forEach(btn => {
+      btn.hidden = true;
+    });
+    $$(scope, '.xbw-status-td-strip, .custom-xbw-status-td-strip').forEach(strip => {
+      strip.hidden = true;
+    });
+  }
+
+  function hasCorruptedStatusStructure(root) {
+    if (!root) return true;
+    return (
+      root.dataset.xbwLayout !== 'v3'
+      || !root.querySelector('[data-xbw-pane="player"]')
+      || !root.querySelector('[data-xbw-pane="status"]')
+      || !root.querySelector('[data-field="playerContent"]')
+      || !root.querySelector('[data-field="statusContent"]')
+      || !root.querySelector('[data-field="portraitStage"] [data-field="portrait"]')
+      || !root.querySelector('[data-xbw-pane="player"] [data-field="avatarFrame"] [data-field="avatar"]')
+      || !root.querySelector('[data-xbw-pane="status"] [data-field="avatarFrame"] [data-field="avatar"]')
+      || !root.querySelector('[data-xbw-pane="player"] [data-field="name"]')
+      || !root.querySelector('[data-xbw-pane="status"] [data-field="name"]')
+      || !root.querySelector('[data-field="thoughtSection"] [data-field="innerThought"]')
+      || !root.querySelector('[data-field="combatSection"] [data-field="combatPower"]')
+      || !root.querySelector('[data-field="relationRail"]')
+      || !root.querySelector('[data-field="presentThoughts"]')
+      || Boolean(root.querySelector('[data-xbw-console-action="plot"], [data-xbw-console-action="worldbook"]'))
+      || !root.querySelector('[data-xbw-status-action="toggle-ui"]')
+      || !root.querySelector('.xbw-status-ui-restore, .custom-xbw-status-ui-restore')
+      || !root.querySelector('[data-xbw-pane="player"] [data-field="visualSwitches"] [data-xbw-status-action="cycle-avatar"]')
+      || !root.querySelector('[data-xbw-pane="status"] [data-field="visualSwitches"] [data-xbw-status-action="cycle-avatar"]')
+      || !root.querySelector('[data-xbw-pane="status"] [data-field="visualSwitches"] [data-xbw-status-action="cycle-portrait"]')
+      || !root.querySelector('[data-xbw-status-action="toggle-collapse"]')
+      || !root.querySelector('.xbw-status-scroll, .custom-xbw-status-scroll')
+    );
+  }
+
+  function ensureStatusLayout(root, viewState = null) {
     const parent = root.parentElement;
     if (parent && !parent.classList.contains('xbw-status-shell')) {
       const shell = DOC.createElement('div');
@@ -3882,25 +5595,14 @@
       parent.insertBefore(shell, root);
       shell.append(root);
     }
+    const desiredUiVisible = viewState ? viewState.uiVisible : statusUiVisible;
+    const desiredCollapsed = viewState ? viewState.collapsed : statusBarCollapsed;
     const alreadyHydrated = root.dataset.xbwHydrated === 'v3'
       && root.dataset.xbwLayout === 'v3'
       && STATUS_BOUND_ROOTS.has(root);
-    if (!alreadyHydrated) {
-      if (
-        root.dataset.xbwLayout !== 'v3'
-        || !root.querySelector('[data-xbw-pane="player"]')
-        || !root.querySelector('[data-field="relationRail"]')
-        || !root.querySelector('[data-field="presentThoughts"]')
-        || root.querySelector('[data-xbw-console-action="plot"], [data-xbw-console-action="worldbook"]')
-        || !root.querySelector('[data-field="portrait"]')
-        || !root.querySelector('[data-field="avatar"]')
-        || !root.querySelector('[data-xbw-status-action="toggle-ui"]')
-        || !root.querySelector('.xbw-status-ui-restore, .custom-xbw-status-ui-restore')
-        || !root.querySelector('[data-xbw-status-action="cycle-avatar"]')
-        || !root.querySelector('[data-xbw-status-action="cycle-portrait"]')
-        || !root.querySelector('[data-xbw-status-action="toggle-collapse"]')
-        || !root.querySelector('.xbw-status-scroll, .custom-xbw-status-scroll')
-      ) {
+    const needsRebuild = hasCorruptedStatusStructure(root);
+    if (!alreadyHydrated || needsRebuild) {
+      if (needsRebuild) {
         root.innerHTML = statusBarMarkup();
         root.dataset.xbwLayout = 'v3';
         delete root.dataset.xbwRenderSig;
@@ -3909,14 +5611,22 @@
       mirrorStatusClassVariants(root);
       bindStatusInteractions(root);
       root.dataset.xbwHydrated = 'v3';
-      setStatusUiVisible(root, statusUiVisible);
-      setStatusCollapsed(root, statusBarCollapsed);
+      setStatusUiVisible(root, desiredUiVisible);
+      setStatusCollapsed(root, desiredCollapsed);
       return;
     }
-    const wantUi = statusUiVisible ? 'true' : 'false';
-    const wantCollapsed = statusBarCollapsed ? 'true' : 'false';
-    if (root.dataset.uiVisible !== wantUi) setStatusUiVisible(root, statusUiVisible);
-    if (root.dataset.xbwCollapsed !== wantCollapsed) setStatusCollapsed(root, statusBarCollapsed);
+    const wantUi = desiredUiVisible ? 'true' : 'false';
+    const wantCollapsed = desiredCollapsed ? 'true' : 'false';
+    if (
+      !root.querySelector('[data-field="bgStage"] [data-field="bgImage"]')
+      || !root.querySelector('[data-xbw-pane="inventory"]')
+      || !root.querySelector('[data-xbw-tab="inventory"]')
+    ) {
+      ensureCustomVisualStatusNodes(root);
+      mirrorStatusClassVariants(root);
+    }
+    if (root.dataset.uiVisible !== wantUi) setStatusUiVisible(root, desiredUiVisible);
+    if (root.dataset.xbwCollapsed !== wantCollapsed) setStatusCollapsed(root, desiredCollapsed);
   }
 
   function createStatusBar() {
@@ -4077,7 +5787,12 @@
     const playerIdentityKeys = playerRoleIdentityKeys(state);
     const playerRecord = resolvePlayerRoleRecord(roles, state);
     const playerName = statusText(playerRecord.显示名 || identity.姓名, '尚未创建身份');
-    const playerItems = holdingRows(state.持有);
+    const currencyUnit = getCurrencyUnit(state);
+    const playerInventory = buildPlayerInventoryBuckets(state.持有);
+    const playerItems = playerInventory.all;
+    const playerWallet = getCharacterWallet(PLAYER_CHARACTER_ID, state);
+    const playerMoney = playerWallet.信用点;
+    const playerLedger = Array.isArray(state.持有?.收支账本) ? state.持有.收支账本.slice(-10) : [];
     const playerLocation = isChapterDefaultLocation(playerRecord.所在地点)
       ? resolveWorldLocation(world, '未记录')
       : normalizeLocationPath(playerRecord.所在地点, currentWorldLocation, '未记录');
@@ -4113,6 +5828,12 @@
         其他: playerRecord.外观与衣着?.其他 || identity.外观与衣着?.其他 || '',
       },
       carriedItems: playerItems,
+      inventory: playerInventory,
+      assets: playerInventory.assets,
+      wallet: playerWallet,
+      money: playerMoney,
+      currencyUnit,
+      ledger: playerLedger,
       knownInformation: playerRecord.已知信息 ?? {},
       relationshipTags: trueKeys(playerRecord.当前关系标签),
       alive: statusText(playerRecord.生死状态, '未知'),
@@ -4243,6 +5964,21 @@
         const gender = hasUsefulGenderValue(source.性别)
           ? safeText(source.性别).trim()
           : (hasUsefulGenderValue(profile?.gender) ? safeText(profile.gender).trim() : '未记录');
+        const effectiveSource = shouldHydrateStarterLoadout(source, profile)
+          ? (() => {
+            const copy = { ...source };
+            applyStarterLoadoutToRecord(copy, profile.starterLoadout);
+            return copy;
+          })()
+          : source;
+        const npcInventory = buildNpcInventoryBuckets(effectiveSource);
+        const npcWallet = {
+          信用点: normalizeMoneyAmount(effectiveSource.金钱, 0),
+          诺彭金币: normalizeMoneyAmount(effectiveSource.硬通货?.诺彭金币, 0),
+          以太结晶: normalizeMoneyAmount(effectiveSource.硬通货?.以太结晶, 0),
+          起源碎片: normalizeMoneyAmount(effectiveSource.硬通货?.起源碎片, 0),
+        };
+        const npcMoney = npcWallet.信用点;
         return {
           id,
           aliases,
@@ -4278,12 +6014,12 @@
           intimacy: !desireLocked && source.即时状态?.['性爱进行中'] === true,
           body,
           outfit,
-          carriedItems: Object.entries(source.携带物品 ?? {}).map(([itemId, detail]) => ({
-            id: itemId,
-            name: statusText(itemId, '未命名物品'),
-            meta: '',
-            detail: statusText(detail, ''),
-          })),
+          carriedItems: npcInventory.all,
+          inventory: npcInventory,
+          assets: npcInventory.assets,
+          wallet: npcWallet,
+          money: npcMoney,
+          currencyUnit,
           privateProfile: completePrivateProfile(source.私密档案, profile?.privateProfile),
           sexLogs: readSexLogs(source),
           knownInformation: mergeStatusValues(source.已知信息, profile?.knownInformation),
@@ -4472,14 +6208,12 @@
     const pane = root.querySelector('[data-xbw-pane="player"]');
     if (!pane) return;
     if (!character) {
-      pane.querySelectorAll('[data-field]').forEach(field => {
-        const name = field.dataset.field || '';
-        if (field.tagName === 'IMG') {
-          field.removeAttribute('src');
-          field.alt = '';
-          return;
-        }
-        field.textContent = name === 'name' ? '尚未创建身份' : '';
+      clearStatusFieldCollection(pane, {
+        leafDefaults: {
+          name: '尚未创建身份',
+          monogram: '?',
+          characterRoles: '玩家',
+        },
       });
       return;
     }
@@ -4491,9 +6225,11 @@
       if (node) node.textContent = statusText(value, fallback);
     };
     const renderGlobalVisual = modelOptions.globalVisual !== false;
+    const isHistorical = modelOptions.isHistorical === true;
+    const visualIndexMap = modelOptions.visualIndexMap instanceof Map ? modelOptions.visualIndexMap : statusVisualIndex;
     set('name', character.name);
-    const portraitIndex = visualIndexFor(character.id, 'portrait', character.visual?.portraits?.length ?? 0);
-    const avatarIndex = visualIndexFor(character.id, 'avatar', character.visual?.avatars?.length ?? 0);
+    const portraitIndex = visualIndexFor(character.id, 'portrait', character.visual?.portraits?.length ?? 0, visualIndexMap);
+    const avatarIndex = visualIndexFor(character.id, 'avatar', character.visual?.avatars?.length ?? 0, visualIndexMap);
     const avatar = pane.querySelector('[data-field="avatar"]');
     const avatarFrame = pane.querySelector('[data-field="avatarFrame"]');
     const avatarVisible = setStatusImage(avatar, character.visual?.avatars?.[avatarIndex], `${character.name}头像`);
@@ -4558,7 +6294,522 @@
       abilityRows.push({ name: '当前限制', detail: activeLimits.join('、'), meta: '' });
     }
     renderStatusList(pane, 'playerAbilityList', abilityRows, '暂无技能记录');
-    renderStatusList(pane, 'playerHoldings', character.carriedItems, '暂无财产记录');
+    const playerHoldingsEl = pane.querySelector('[data-field="playerHoldings"]');
+    if (playerHoldingsEl) {
+      const holdingsHeading = playerHoldingsEl.closest('.xbw-status-section, .custom-xbw-status-section')?.querySelector('h4');
+      if (holdingsHeading && holdingsHeading.textContent !== '资金与背包') holdingsHeading.textContent = '资金与背包';
+      renderWalletAndBackpackWidget(playerHoldingsEl, character, state, {
+        showLedger: false,
+        bagFilter: modelOptions.bagFilter,
+      });
+    }
+  }
+
+  function buildCompactWalletStrip(character, { showTransfer = true, showOpenFull = false } = {}) {
+    const wallet = character?.wallet || { 信用点: normalizeMoneyAmount(character?.money, 0), 诺彭金币: 0, 以太结晶: 0, 起源碎片: character?.isPlayer ? 10 : 0 };
+    const strip = DOC.createElement('div');
+    strip.className = 'xbw-inv-wallet-inline custom-xbw-inv-wallet-inline';
+    CURRENCY_CATALOG.forEach(cur => {
+      const val = normalizeMoneyAmount(wallet[cur.id], 0);
+      if (!cur.isCash && !character?.isPlayer && val <= 0) return;
+      const chip = DOC.createElement('span');
+      chip.className = `xbw-inv-coin custom-xbw-inv-coin ${cur.tone}`;
+      chip.dataset.xbwWalletCurrency = cur.id;
+      if (cur.isCash) chip.dataset.xbwWalletAmount = character.id;
+      chip.title = `${cur.label}：${val.toLocaleString('en-US')}`;
+      chip.textContent = cur.isCash
+        ? `${cur.icon} ${formatCompactNumber(val)} ${cur.label}`
+        : `${cur.icon} ${cur.short} ${formatCompactNumber(val)}`;
+      strip.append(chip);
+    });
+    if (showTransfer && !character?.isPlayer) {
+      const txBtn = DOC.createElement('button');
+      txBtn.type = 'button';
+      txBtn.className = 'xbw-status-wallet-transfer-btn custom-xbw-status-wallet-transfer-btn';
+      txBtn.dataset.xbwStatusAction = 'open-phone-transfer';
+      txBtn.dataset.roleId = character.id;
+      txBtn.dataset.roleName = character.name;
+      txBtn.textContent = '💸 转账';
+      strip.append(txBtn);
+    }
+    if (showOpenFull) {
+      const moreBtn = DOC.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'xbw-status-wallet-more-btn custom-xbw-status-wallet-more-btn';
+      moreBtn.dataset.xbwStatusAction = 'open-inventory-for';
+      moreBtn.dataset.roleId = character.id;
+      moreBtn.textContent = '详细背包 ▸';
+      strip.append(moreBtn);
+    }
+    return strip;
+  }
+
+  function renderWalletAndBackpackWidget(container, character, state, options = null) {
+    if (!container) return;
+    if (!character) {
+      container.replaceChildren();
+      const empty = DOC.createElement('div');
+      empty.className = 'xbw-status-empty custom-xbw-status-empty';
+      empty.textContent = '暂无角色背包数据';
+      container.append(empty);
+      return;
+    }
+    const inv = character.inventory || { 装备: [], 背包: [], 素材: [], assets: [], all: character.carriedItems || [] };
+    const wallet = character.wallet || getCharacterWallet(character.id, state);
+    const rawFilter = options?.bagFilter ?? statusBagFilter;
+    const filter = INVENTORY_CATEGORIES.includes(rawFilter) ? rawFilter : 'all';
+    const sig = `${character.id}|w:${wallet.信用点},${wallet.诺彭金币},${wallet.以太结晶},${wallet.起源碎片}|f:${filter}|a:${(inv.assets || []).length}|${inv.all.map(r => `${r.category}:${r.name}:${r.quality}:${r.qtyBadge}:${r.detail}`).join('\u001e')}`;
+    if (container.dataset.xbwBagSig === sig) return;
+    container.dataset.xbwBagSig = sig;
+    delete container.dataset.xbwListSig;
+    container.replaceChildren();
+
+    const wrap = DOC.createElement('div');
+    wrap.className = 'xbw-status-bag-wrap custom-xbw-status-bag-wrap';
+
+    // Single compact top bar: category filters on left, compact 1+3 currencies + actions on right!
+    const topBar = DOC.createElement('div');
+    topBar.className = 'xbw-status-wallet-bar custom-xbw-status-wallet-bar';
+
+    const tabsRow = DOC.createElement('div');
+    tabsRow.className = 'xbw-status-bag-tabs custom-xbw-status-bag-tabs';
+    [
+      ['all', '全部', inv.all.length],
+      ['装备', '装备', inv.装备.length],
+      ['背包', '背包', inv.背包.length],
+      ['素材', '素材', inv.素材.length],
+    ].forEach(([key, label, count]) => {
+      const btn = DOC.createElement('button');
+      btn.type = 'button';
+      btn.className = 'xbw-status-bag-tab custom-xbw-status-bag-tab';
+      if (filter === key) btn.classList.add('is-active');
+      btn.dataset.xbwBagFilter = key;
+      btn.setAttribute('aria-pressed', filter === key ? 'true' : 'false');
+      const txt = DOC.createElement('span');
+      txt.textContent = label;
+      const cnt = DOC.createElement('span');
+      cnt.className = 'xbw-status-bag-count custom-xbw-status-bag-count';
+      cnt.textContent = String(count);
+      btn.append(txt, cnt);
+      tabsRow.append(btn);
+    });
+    topBar.append(tabsRow, buildCompactWalletStrip(character, { showTransfer: true, showOpenFull: true }));
+    wrap.append(topBar);
+
+    const visibleRows = filter === 'all' ? inv.all : (inv[filter] || []);
+    const list = DOC.createElement('div');
+    list.className = 'xbw-status-bag-list custom-xbw-status-bag-list';
+    if (!visibleRows.length) {
+      const empty = DOC.createElement('div');
+      empty.className = 'xbw-status-empty custom-xbw-status-empty';
+      empty.textContent = filter === 'all' ? '暂无装备或背包物品记录' : `「${filter}」分类暂无物品`;
+      list.append(empty);
+    } else {
+      visibleRows.forEach(row => {
+        const item = DOC.createElement('div');
+        item.className = 'xbw-status-list-row custom-xbw-status-list-row';
+        const content = DOC.createElement('div');
+        content.className = 'xbw-status-list-main custom-xbw-status-list-main';
+        const nameLine = DOC.createElement('div');
+        nameLine.className = 'xbw-status-bag-name-line custom-xbw-status-bag-name-line';
+        const dot = DOC.createElement('span');
+        dot.className = `xbw-inv-dot custom-xbw-inv-dot ${row.qualityCls || 'q-common'}`;
+        dot.style.marginTop = '0';
+        const name = DOC.createElement('strong');
+        name.className = `xbw-inv-row-name custom-xbw-inv-row-name ${row.qualityCls || 'q-common'}`;
+        name.textContent = row.name;
+        const typeEl = DOC.createElement('span');
+        typeEl.className = 'xbw-inv-row-type custom-xbw-inv-row-type';
+        typeEl.textContent = row.subType || row.category;
+        nameLine.append(dot, name, typeEl);
+        content.append(nameLine);
+        if (row.detail) {
+          const detail = DOC.createElement('div');
+          detail.className = 'xbw-status-empty custom-xbw-status-empty';
+          detail.textContent = row.detail;
+          content.append(detail);
+        }
+        item.append(content);
+        const qtyEl = DOC.createElement('small');
+        qtyEl.textContent = row.qtyBadge || '×1';
+        item.append(qtyEl);
+        list.append(item);
+      });
+    }
+    wrap.append(list);
+    container.append(wrap);
+  }
+
+  function renderInventoryMasterDetailBody(bodyHost, owner, options = null) {
+    if (!bodyHost || !owner) return;
+    const view = options?.viewState || latestRootUiStateAdapter;
+    const isHistorical = options?.isHistorical === true;
+    const starredSet = view.starredItems instanceof Set ? view.starredItems : statusStarredItems;
+    const inv = owner.inventory || { 装备: [], 背包: [], 素材: [], assets: [], all: [] };
+    const subtab = ['bag', 'equip', 'assets'].includes(view.invSubtab) ? view.invSubtab : 'bag';
+    const rawPool = subtab === 'equip'
+      ? (inv.装备 || [])
+      : (subtab === 'assets' ? (inv.assets || []) : (inv.all || []));
+
+    // Search filter
+    const q = safeText(view.invSearch).trim().toLowerCase();
+    const searched = q
+      ? rawPool.filter(item => {
+        const hay = `${item.name} ${item.subType} ${item.category} ${item.quality} ${(item.tags || []).join(' ')} ${item.detail || ''} ${item.source || ''}`.toLowerCase();
+        return hay.includes(q);
+      })
+      : rawPool;
+
+    // Fine-grained sub-type counts (reference screenshot style)
+    const typeCounts = new Map();
+    searched.forEach(item => {
+      const t = item.subType || item.category || '其他';
+      typeCounts.set(t, (typeCounts.get(t) || 0) + 1);
+    });
+    const typeList = subtab === 'assets'
+      ? ASSET_CATEGORIES.filter(t => (typeCounts.get(t) || 0) > 0)
+      : [...typeCounts.keys()];
+    if (view.invTypeFilter !== 'all' && !typeCounts.has(view.invTypeFilter)) {
+      view.invTypeFilter = 'all';
+    }
+
+    const filtered = (view.invTypeFilter === 'all'
+      ? searched
+      : searched.filter(item => (item.subType || item.category || '其他') === view.invTypeFilter)
+    ).slice().sort((a, b) => {
+      const sa = Number(starredSet.has(a.itemKey) || a.starred);
+      const sb = Number(starredSet.has(b.itemKey) || b.starred);
+      if (sb !== sa) return sb - sa;
+      return (QUALITY_META[b.quality]?.rank || 1) - (QUALITY_META[a.quality]?.rank || 1);
+    });
+
+    const selected = filtered.find(item => item.itemKey === view.invSelectedKey) || filtered[0] || null;
+    if (selected) view.invSelectedKey = selected.itemKey;
+
+    bodyHost.replaceChildren();
+
+    // Fine-grained horizontal underline filter bar
+    const subFilterBar = DOC.createElement('div');
+    subFilterBar.className = 'xbw-inv-subfilters custom-xbw-inv-subfilters';
+    const addFilterBtn = (key, label, count) => {
+      const btn = DOC.createElement('button');
+      btn.type = 'button';
+      btn.className = 'xbw-inv-subfilter custom-xbw-inv-subfilter';
+      if (view.invTypeFilter === key) btn.classList.add('is-active');
+      btn.dataset.xbwInvType = key;
+      const lbl = DOC.createElement('span');
+      lbl.textContent = label;
+      const cnt = DOC.createElement('small');
+      cnt.textContent = String(count);
+      btn.append(lbl, cnt);
+      subFilterBar.append(btn);
+    };
+    addFilterBtn('all', '全部', searched.length);
+    typeList.forEach(t => addFilterBtn(t, t, typeCounts.get(t) || 0));
+    bodyHost.append(subFilterBar);
+
+    // Master-Detail two-column split pane
+    const split = DOC.createElement('div');
+    split.className = 'xbw-inv-split custom-xbw-inv-split';
+
+    const listPane = DOC.createElement('div');
+    listPane.className = 'xbw-inv-list custom-xbw-inv-list';
+    if (!filtered.length) {
+      const empty = DOC.createElement('div');
+      empty.className = 'xbw-status-empty custom-xbw-status-empty';
+      empty.style.padding = '16px 12px';
+      empty.textContent = subtab === 'assets'
+        ? '暂无长期不动产资产（住房 / 店铺 / 载具）'
+        : (q ? `未搜到与「${q}」匹配的物品` : '该分类下暂无物品记录');
+      listPane.append(empty);
+    } else {
+      filtered.forEach(item => {
+        const isSel = selected && item.itemKey === selected.itemKey;
+        const isStarred = starredSet.has(item.itemKey) || item.starred;
+        const rowBtn = DOC.createElement('button');
+        rowBtn.type = 'button';
+        rowBtn.className = 'xbw-inv-row custom-xbw-inv-row';
+        if (isSel) rowBtn.classList.add('is-active');
+        rowBtn.dataset.xbwInvSelect = item.itemKey;
+        rowBtn.setAttribute('aria-selected', isSel ? 'true' : 'false');
+
+        const dot = DOC.createElement('span');
+        dot.className = `xbw-inv-dot custom-xbw-inv-dot ${item.qualityCls || 'q-common'}`;
+
+        const main = DOC.createElement('div');
+        main.className = 'xbw-inv-row-main custom-xbw-inv-row-main';
+        const head = DOC.createElement('div');
+        head.className = 'xbw-inv-row-head custom-xbw-inv-row-head';
+        const nameEl = DOC.createElement('span');
+        nameEl.className = `xbw-inv-row-name custom-xbw-inv-row-name ${item.qualityCls || 'q-common'}`;
+        nameEl.textContent = `${isStarred ? '★ ' : ''}${item.name}`;
+        const typeEl = DOC.createElement('span');
+        typeEl.className = 'xbw-inv-row-type custom-xbw-inv-row-type';
+        typeEl.textContent = item.subType || item.category;
+        head.append(nameEl, typeEl);
+        main.append(head);
+
+        if (item.tags?.length) {
+          const tagsRow = DOC.createElement('div');
+          tagsRow.className = 'xbw-inv-tags custom-xbw-inv-tags';
+          item.tags.slice(0, 3).forEach(tg => {
+            const chip = DOC.createElement('span');
+            chip.className = `xbw-inv-tag-chip custom-xbw-inv-tag-chip${tg === '已装备' ? ' is-equipped' : ''}`;
+            chip.textContent = tg;
+            tagsRow.append(chip);
+          });
+          main.append(tagsRow);
+        }
+
+        const qty = DOC.createElement('span');
+        qty.className = 'xbw-inv-row-qty custom-xbw-inv-row-qty';
+        qty.textContent = item.qtyBadge || '×1';
+
+        rowBtn.append(dot, main, qty);
+        listPane.append(rowBtn);
+      });
+    }
+
+    const detailPane = DOC.createElement('div');
+    detailPane.className = 'xbw-inv-detail custom-xbw-inv-detail';
+    if (!selected) {
+      const empty = DOC.createElement('div');
+      empty.className = 'xbw-status-empty custom-xbw-status-empty';
+      empty.textContent = subtab === 'assets'
+        ? '仅存放长期不动产：住房、店铺（权利书）与载具（船只 / 飞空艇 / 机偶）。'
+        : '点击左侧任意物品查看完整品质、来源、描述与效果词条。';
+      detailPane.append(empty);
+    } else {
+      const isStarred = starredSet.has(selected.itemKey) || selected.starred;
+      const dHead = DOC.createElement('div');
+      dHead.className = 'xbw-inv-detail-head custom-xbw-inv-detail-head';
+      const titleEl = DOC.createElement('div');
+      titleEl.className = `xbw-inv-detail-title custom-xbw-inv-detail-title ${selected.qualityCls || 'q-common'}`;
+      titleEl.textContent = selected.name;
+      const acts = DOC.createElement('div');
+      acts.className = 'xbw-inv-detail-acts custom-xbw-inv-detail-acts';
+      const starBtn = DOC.createElement('button');
+      starBtn.type = 'button';
+      starBtn.className = `xbw-inv-act-btn custom-xbw-inv-act-btn${isStarred ? ' is-on' : ''}${isHistorical ? ' is-readonly' : ''}`;
+      starBtn.dataset.xbwInvStar = selected.itemKey;
+      starBtn.title = isHistorical
+        ? '历史楼层状态栏为只读快照，请在最新楼层操作'
+        : (isStarred ? '取消标星置顶' : '标星置顶该条目');
+      if (isHistorical) starBtn.setAttribute('aria-disabled', 'true');
+      starBtn.textContent = isStarred ? '★ 已标星' : '☆ 标星';
+      acts.append(starBtn);
+      if (!selected.isAsset && selected.category !== '素材') {
+        const eqBtn = DOC.createElement('button');
+        eqBtn.type = 'button';
+        eqBtn.className = `xbw-inv-act-btn custom-xbw-inv-act-btn${selected.equipped ? ' is-on' : ''}${isHistorical ? ' is-readonly' : ''}`;
+        eqBtn.dataset.xbwInvEquipToggle = '1';
+        eqBtn.dataset.ownerId = owner.id;
+        eqBtn.dataset.itemId = selected.id;
+        eqBtn.dataset.sourceGroup = selected.sourceGroup || selected.category;
+        if (isHistorical) {
+          eqBtn.setAttribute('aria-disabled', 'true');
+          eqBtn.title = '历史楼层状态栏为只读快照，请在最新楼层操作';
+        }
+        eqBtn.textContent = selected.equipped ? '卸下' : '穿戴';
+        acts.append(eqBtn);
+      }
+      dHead.append(titleEl, acts);
+      detailPane.append(dHead);
+
+      const kvGrid = DOC.createElement('div');
+      kvGrid.className = 'xbw-inv-kv-grid custom-xbw-inv-kv-grid';
+      const addKv = (label, value, cls = '') => {
+        if (!value) return;
+        const row = DOC.createElement('div');
+        row.className = 'xbw-inv-kv custom-xbw-inv-kv';
+        const k = DOC.createElement('span');
+        k.textContent = label;
+        const v = DOC.createElement('strong');
+        if (cls) v.className = cls;
+        v.textContent = value;
+        row.append(k, v);
+        kvGrid.append(row);
+      };
+      addKv('品质', selected.quality, `xbw-inv-row-name ${selected.qualityCls || 'q-common'}`);
+      addKv('类型', selected.subType || selected.category);
+      if (selected.slot) addKv('穿戴位置', selected.slot);
+      addKv('数量', selected.qtyRaw || '1');
+      if (selected.valuation > 0) addKv('参考估值', `${selected.valuation.toLocaleString('en-US')} 信用点`);
+      else if (selected.valuationText) addKv('参考估值', selected.valuationText);
+      if (selected.source) addKv(selected.isAsset ? '所在地' : '来源', selected.source);
+      detailPane.append(kvGrid);
+
+      if (selected.tags?.length) {
+        const tagsRow = DOC.createElement('div');
+        tagsRow.className = 'xbw-inv-tags custom-xbw-inv-tags';
+        selected.tags.forEach(tg => {
+          const chip = DOC.createElement('span');
+          chip.className = `xbw-inv-tag-chip custom-xbw-inv-tag-chip${tg === '已装备' ? ' is-equipped' : ''}`;
+          chip.textContent = tg;
+          tagsRow.append(chip);
+        });
+        detailPane.append(tagsRow);
+      }
+
+      if (selected.usage || selected.detail) {
+        const descSec = DOC.createElement('div');
+        descSec.className = 'xbw-inv-sec custom-xbw-inv-sec';
+        const secT = DOC.createElement('div');
+        secT.className = 'xbw-inv-sec-title custom-xbw-inv-sec-title';
+        secT.textContent = '描述';
+        const descP = DOC.createElement('div');
+        descP.className = 'xbw-inv-desc custom-xbw-inv-desc';
+        descP.textContent = selected.usage || selected.detail;
+        descSec.append(secT, descP);
+        detailPane.append(descSec);
+      }
+
+      const fxEntries = Object.entries(selected.effects || {});
+      if (fxEntries.length) {
+        const fxSec = DOC.createElement('div');
+        fxSec.className = 'xbw-inv-sec custom-xbw-inv-sec';
+        const secT = DOC.createElement('div');
+        secT.className = 'xbw-inv-sec-title custom-xbw-inv-sec-title';
+        secT.textContent = '效果与说明';
+        fxSec.append(secT);
+        fxEntries.forEach(([k, v]) => {
+          const r = DOC.createElement('div');
+          r.className = 'xbw-inv-fx-row custom-xbw-inv-fx-row';
+          const rk = DOC.createElement('span');
+          rk.textContent = k;
+          const rv = DOC.createElement('div');
+          rv.textContent = v;
+          r.append(rk, rv);
+          fxSec.append(r);
+        });
+        detailPane.append(fxSec);
+      }
+    }
+
+    split.append(listPane, detailPane);
+    bodyHost.append(split);
+
+    // Recent ledger shown cleanly at bottom of Player's 资产 view
+    if (subtab === 'assets' && owner.isPlayer && Array.isArray(owner.ledger) && owner.ledger.length) {
+      const ledgerBox = DOC.createElement('div');
+      ledgerBox.className = 'xbw-status-ledger-box custom-xbw-status-ledger-box';
+      const title = DOC.createElement('div');
+      title.className = 'xbw-status-ledger-title custom-xbw-status-ledger-title';
+      title.textContent = `最近收支账本（共 ${owner.ledger.length} 条）`;
+      ledgerBox.append(title);
+      owner.ledger.slice().reverse().forEach(entry => {
+        const row = DOC.createElement('div');
+        row.className = 'xbw-status-ledger-item custom-xbw-status-ledger-item';
+        row.textContent = safeText(entry);
+        ledgerBox.append(row);
+      });
+      bodyHost.append(ledgerBox);
+    }
+  }
+
+  function renderStatusInventoryPane(root, state, characters, { preserveSearchFocus = false, viewState = null, isHistorical = false } = {}) {
+    const pane = root.querySelector('[data-xbw-pane="inventory"]');
+    if (!pane) return;
+    const view = viewState || getRootViewState(root, isHistorical);
+    const list = Array.isArray(characters) ? characters : [];
+    if (!list.length) {
+      pane.replaceChildren();
+      const empty = DOC.createElement('div');
+      empty.className = 'xbw-status-empty custom-xbw-status-empty';
+      empty.textContent = '暂无角色背包记录';
+      pane.append(empty);
+      return;
+    }
+    const owner = list.find(c => c.id === view.inventoryOwnerId)
+      || list.find(c => c.aliases?.includes(view.inventoryOwnerId))
+      || list[0];
+    view.inventoryOwnerId = owner.id;
+    const inv = owner.inventory || { 装备: [], 背包: [], 素材: [], assets: [], all: [] };
+    const wallet = owner.wallet || getCharacterWallet(owner.id, state);
+
+    if (preserveSearchFocus) {
+      const existingHost = pane.querySelector('[data-field="inventoryMasterDetailBody"]');
+      if (existingHost) {
+        renderInventoryMasterDetailBody(existingHost, owner, { viewState: view, isHistorical });
+        return;
+      }
+    }
+
+    const shellSig = `${owner.id}|hist:${isHistorical ? 1 : 0}|sub:${view.invSubtab}|w:${wallet.信用点},${wallet.诺彭金币},${wallet.以太结晶},${wallet.起源碎片}|cnt:${inv.all.length},${inv.装备.length},${(inv.assets || []).length}|o:${list.map(c => `${c.id}:${c.name}:${c.money}:${c.inventory?.all?.length || 0}`).join('\u001e')}`;
+    if (pane.dataset.xbwInvShellSig !== shellSig) {
+      pane.dataset.xbwInvShellSig = shellSig;
+      pane.replaceChildren();
+
+      // 1. Compact Owner Switcher Strip
+      const ownersBar = DOC.createElement('div');
+      ownersBar.className = 'xbw-status-inv-owners custom-xbw-status-inv-owners';
+      list.forEach(c => {
+        const chip = DOC.createElement('button');
+        chip.type = 'button';
+        chip.className = 'xbw-status-inv-owner-chip custom-xbw-status-inv-owner-chip';
+        if (c.id === owner.id) chip.classList.add('is-active');
+        chip.dataset.xbwInvOwner = c.id;
+        chip.setAttribute('aria-pressed', c.id === owner.id ? 'true' : 'false');
+        const nameEl = DOC.createElement('span');
+        nameEl.textContent = c.isPlayer ? `我 · ${c.name}` : c.name;
+        const moneyEl = DOC.createElement('span');
+        moneyEl.className = 'xbw-status-inv-owner-money custom-xbw-status-inv-owner-money';
+        moneyEl.textContent = `${formatCompactNumber(c.money)} 信用点`;
+        const cntEl = DOC.createElement('span');
+        cntEl.className = 'xbw-status-inv-owner-cnt custom-xbw-status-inv-owner-cnt';
+        cntEl.textContent = `${c.inventory?.all?.length || 0}`;
+        chip.append(nameEl, moneyEl, cntEl);
+        ownersBar.append(chip);
+      });
+
+      // 2. Reference-Screenshot Shell: Single-line Sub-Tabs + Right Compact 1+3 Currencies + Search Bar + Split Host
+      const shell = DOC.createElement('div');
+      shell.className = 'xbw-inv-shell custom-xbw-inv-shell';
+
+      const topBar = DOC.createElement('div');
+      topBar.className = 'xbw-inv-topbar custom-xbw-inv-topbar';
+      const subTabs = DOC.createElement('div');
+      subTabs.className = 'xbw-inv-subtabs custom-xbw-inv-subtabs';
+      [
+        ['bag', '🎒', '背包', inv.all.length],
+        ['equip', '🛡️', '装备', inv.装备.length],
+        ['assets', '🏛️', '资产', (inv.assets || []).length],
+      ].forEach(([key, ico, lbl, cnt]) => {
+        const btn = DOC.createElement('button');
+        btn.type = 'button';
+        btn.className = 'xbw-inv-subtab custom-xbw-inv-subtab';
+        if (view.invSubtab === key) btn.classList.add('is-active');
+        btn.dataset.xbwInvSubtab = key;
+        btn.setAttribute('aria-pressed', view.invSubtab === key ? 'true' : 'false');
+        btn.textContent = `${ico} ${lbl} ${cnt}`;
+        subTabs.append(btn);
+      });
+      topBar.append(subTabs, buildCompactWalletStrip(owner, { showTransfer: true, showOpenFull: false }));
+
+      const searchWrap = DOC.createElement('div');
+      searchWrap.className = 'xbw-inv-search-wrap custom-xbw-inv-search-wrap';
+      const searchIn = DOC.createElement('input');
+      searchIn.type = 'search';
+      searchIn.className = 'xbw-inv-search custom-xbw-inv-search';
+      searchIn.dataset.xbwInvSearch = '1';
+      searchIn.value = view.invSearch;
+      searchIn.placeholder = view.invSubtab === 'assets'
+        ? '🔍 搜索住房 / 店铺 / 载具名称或所在地…'
+        : '🔍 搜索物品名称 / 类型 / 标签…';
+      searchWrap.append(searchIn);
+
+      const bodyHost = DOC.createElement('div');
+      bodyHost.className = 'xbw-inv-body-host custom-xbw-inv-body-host';
+      bodyHost.dataset.field = 'inventoryMasterDetailBody';
+
+      shell.append(topBar, searchWrap, bodyHost);
+      pane.append(ownersBar, shell);
+    }
+
+    const bodyHost = pane.querySelector('[data-field="inventoryMasterDetailBody"]');
+    if (bodyHost) {
+      renderInventoryMasterDetailBody(bodyHost, owner, { viewState: view, isHistorical });
+    }
   }
 
   async function toggleNonHumanDesireSetting() {
@@ -4570,8 +6821,7 @@
       const enabled = result?.data?.stat_data?.控制?.兽形情欲启用 === true;
       lastStatusState = null;
       statusStateByChat.delete(currentChatKey());
-      cachedCharacterModels = null;
-      cachedStateSignature = '';
+      clearCharacterModelsCache();
       renderStatusBars(result?.data?.stat_data ?? null, { replaceCache: true, forceRender: true });
       HOST.toastr?.info?.(
         enabled
@@ -4586,8 +6836,9 @@
     }
   }
 
-  function renderCharacterTrustDesireBar(pane, character, state = null) {
+  function renderCharacterTrustDesireBar(pane, character, state = null, options = null) {
     if (!pane) return;
+    const isHistorical = options?.isHistorical === true;
     let strip = pane.querySelector('.xbw-status-td-strip, .custom-xbw-status-td-strip');
     if (!character || character.isPlayer) {
       if (strip) strip.hidden = true;
@@ -4697,7 +6948,14 @@
         toggleBtn.hidden = false;
         toggleBtn.textContent = '开启';
         toggleBtn.setAttribute('aria-pressed', 'false');
-        toggleBtn.title = '开启兽形/非人角色情欲度（可随时关闭）';
+        toggleBtn.classList.toggle('is-readonly', isHistorical);
+        if (isHistorical) {
+          toggleBtn.setAttribute('aria-disabled', 'true');
+          toggleBtn.title = '历史楼层状态栏为只读快照，请在最新楼层操作';
+        } else {
+          toggleBtn.removeAttribute('aria-disabled');
+          toggleBtn.title = '开启兽形/非人角色情欲度（可随时关闭）';
+        }
       }
       return;
     }
@@ -4715,7 +6973,14 @@
       if (isNonHumanTarget) {
         toggleBtn.textContent = '关闭';
         toggleBtn.setAttribute('aria-pressed', 'true');
-        toggleBtn.title = '关闭兽形/非人角色情欲度并归零';
+        toggleBtn.classList.toggle('is-readonly', isHistorical);
+        if (isHistorical) {
+          toggleBtn.setAttribute('aria-disabled', 'true');
+          toggleBtn.title = '历史楼层状态栏为只读快照，请在最新楼层操作';
+        } else {
+          toggleBtn.removeAttribute('aria-disabled');
+          toggleBtn.title = '关闭兽形/非人角色情欲度并归零';
+        }
       }
     }
   }
@@ -4725,14 +6990,11 @@
     if (!pane) return;
     if (!character) {
       const emptyName = paneId === 'player' ? '尚未创建身份' : '暂无其他角色';
-      pane.querySelectorAll('[data-field]').forEach(field => {
-        const name = field.dataset.field || '';
-        if (field.tagName === 'IMG') {
-          field.removeAttribute('src');
-          field.alt = '';
-          return;
-        }
-        field.textContent = name === 'name' ? emptyName : '';
+      clearStatusFieldCollection(pane, {
+        leafDefaults: {
+          name: emptyName,
+          monogram: '?',
+        },
       });
       renderCharacterTrustDesireBar(pane, null);
       return;
@@ -4741,6 +7003,7 @@
     const plot = state.剧情状态 ?? {};
     const ability = character.isPlayer ? (state.能力 ?? {}) : (character.ability ?? {});
     const renderGlobalVisual = modelOptions.globalVisual !== false;
+    const isHistorical = modelOptions.isHistorical === true;
     const set = (field, value, fallback = '未记录') => {
       const node = pane.querySelector(`[data-field="${field}"]`);
       if (node) node.textContent = statusText(value, fallback);
@@ -4749,9 +7012,10 @@
       const node = root.querySelector(`[data-field="${field}"]`);
       if (node) node.textContent = statusText(value, fallback);
     };
+    const visualIndexMap = modelOptions.visualIndexMap instanceof Map ? modelOptions.visualIndexMap : statusVisualIndex;
     set('name', character.name);
-    const portraitIndex = visualIndexFor(character.id, 'portrait', character.visual?.portraits?.length ?? 0);
-    const avatarIndex = visualIndexFor(character.id, 'avatar', character.visual?.avatars?.length ?? 0);
+    const portraitIndex = visualIndexFor(character.id, 'portrait', character.visual?.portraits?.length ?? 0, visualIndexMap);
+    const avatarIndex = visualIndexFor(character.id, 'avatar', character.visual?.avatars?.length ?? 0, visualIndexMap);
     const avatar = pane.querySelector('[data-field="avatar"]');
     const avatarFrame = pane.querySelector('[data-field="avatarFrame"]');
     const avatarVisible = setStatusImage(avatar, character.visual?.avatars?.[avatarIndex], `${character.name}头像`);
@@ -4822,14 +7086,22 @@
       intimacy.textContent = character.intimacy ? '性爱进行中' : '非性爱状态';
       intimacy.classList.toggle('is-hot', character.intimacy);
     }
-    renderCharacterTrustDesireBar(pane, character, state);
+    renderCharacterTrustDesireBar(pane, character, state, { isHistorical });
     renderStatusMetrics(pane, character);
     set('outfitAppearance', character.outfit?.外貌);
     set('outfitTop', character.outfit?.上装);
     set('outfitBottom', character.outfit?.下装);
     set('outfitAccessory', character.outfit?.饰品);
     set('outfitOther', character.outfit?.其他);
-    renderStatusList(pane, 'carriedItems', character.carriedItems, '暂无携带物品记录');
+    const carriedEl = pane.querySelector('[data-field="carriedItems"]');
+    if (carriedEl) {
+      const carriedHeading = carriedEl.closest('.xbw-status-section, .custom-xbw-status-section')?.querySelector('h4');
+      if (carriedHeading && carriedHeading.textContent !== '资金与背包') carriedHeading.textContent = '资金与背包';
+      renderWalletAndBackpackWidget(carriedEl, character, state, {
+        showLedger: false,
+        bagFilter: modelOptions.bagFilter,
+      });
+    }
     set('sexExperience', character.privateProfile?.性爱经验);
     set('persistentMarks', normalizePersistentMarks(character.privateProfile?.持久痕迹), '');
     renderStatusLogs(pane, character.sexLogs);
@@ -4871,7 +7143,7 @@
         ? `【已达标 · 可推进至第 ${currentChapNo + 1} 章】${readyReason ? `${readyReason}｜` : ''}${baseExitCondition}`
         : baseExitCondition,
     );
-    renderChapterReadyBanner(root, state);
+    renderChapterReadyBanner(root, state, { isHistorical });
     const triggerRows = Object.entries(plot.剧情触发器 ?? {})
       .map(([id, rawEntry]) => ({ id, ...(rawEntry ?? {}) }))
       .sort((left, right) => {
@@ -5107,33 +7379,33 @@
     statusStateByChat.set(chatKey, snapshot);
   }
 
-  function resetStatusRoot(root) {
-    const view = currentStatusView();
+  function resetStatusRoot(root, options = null) {
+    const isHistorical = options?.isHistorical === true || isHistoricalStatusRoot(root);
+    const view = isHistorical ? getRootViewState(root, true) : currentStatusView();
+    root.dataset.xbwHistorical = isHistorical ? 'true' : 'false';
     root.dataset.characterId = view.characterId;
     root.dataset.activeTab = view.activeTab;
-    const fields = $$(root, '[data-field]');
-    fields.forEach(field => {
-      const name = field.dataset.field || '';
-      if (field.tagName === 'IMG') {
-        field.removeAttribute('src');
-        field.alt = '';
-        return;
-      }
-      if (name === 'name') {
-        field.textContent = '状态尚未初始化';
-      } else if (name === 'location') {
-        field.textContent = '未记录地点';
-      } else if (name === 'time') {
-        field.textContent = '时间未知';
-      } else {
-        field.textContent = '';
-      }
+    delete root.dataset.xbwFloorSwipe;
+    clearStatusFieldCollection(root, {
+      leafDefaults: {
+        name: '状态尚未初始化',
+        location: '未记录地点',
+        time: '时间未知',
+        monogram: '?',
+      },
+      skipFields: new Set(['uiToggleLabel']),
     });
-    $$(root, '.xbw-status-td-strip, .custom-xbw-status-td-strip').forEach(strip => {
-      strip.hidden = true;
-    });
+    const invPane = root.querySelector('[data-xbw-pane="inventory"]');
+    if (invPane) {
+      invPane.replaceChildren();
+      delete invPane.dataset.xbwInvShellSig;
+    }
     root.classList.remove('has-portrait', 'custom-has-portrait', 'has-custom-bg', 'custom-has-custom-bg');
     setStatusUiToggleVisibility(root, false);
+    if (root.dataset.uiVisible === 'false') {
+      if (isHistorical) view.uiVisible = true;
+      setStatusUiVisible(root, true);
+    }
   }
 
   function needsCharacterProfileHealing(state) {
@@ -5153,6 +7425,10 @@
       if (!hasUsefulGenderValue(record.性别)) {
         const profile = characterProfileFor(id, record.显示名, record.名称);
         if (hasUsefulGenderValue(profile?.gender)) return true;
+      }
+      if (record.初始装备已载入 !== true && !hasAnyItemContent(record)) {
+        const profile = characterProfileFor(id, record.显示名, record.名称);
+        if (profile?.starterLoadout) return true;
       }
       return false;
     });
@@ -5196,16 +7472,136 @@
   let statusRafId = null;
   let domObserverDebounceTimer = null;
   let autoSwitchDebounceTimer = null;
-  let cachedStateSignature = '';
-  let cachedCharacterModels = null;
+  const characterModelsCache = new Map();
 
-  function computeStatusStateSignature(state) {
+  function clearCharacterModelsCache() {
+    characterModelsCache.clear();
+  }
+
+  function cachedModelsForState(state, stateSig, forceRender = false) {
+    if (!state) return null;
+    if (!forceRender && characterModelsCache.has(stateSig)) {
+      return characterModelsCache.get(stateSig);
+    }
+    const models = buildCharacterModels(state);
+    if (characterModelsCache.size >= 24) {
+      const oldestKey = characterModelsCache.keys().next().value;
+      if (oldestKey !== undefined) characterModelsCache.delete(oldestKey);
+    }
+    characterModelsCache.set(stateSig, models);
+    return models;
+  }
+
+  function computeStatusStateSignature(state, visualRev = statusVisualRevision) {
     if (!state || typeof state !== 'object') return 'empty';
     try {
-      return `${JSON.stringify(state)}|v:${statusVisualRevision}|p:${characterProfileFingerprint}`;
+      return `${JSON.stringify(state)}|v:${visualRev}|p:${characterProfileFingerprint}`;
     } catch {
-      return `fallback:${Date.now()}:${statusVisualRevision}`;
+      return `fallback:${Date.now()}:${visualRev}`;
     }
+  }
+
+  function statusRootFloorIndex(root) {
+    const mesEl = root?.closest?.('.mes[mesid]') || root?.closest?.('.mes');
+    const raw = mesEl?.getAttribute?.('mesid') ?? mesEl?.dataset?.mesid ?? '';
+    if (raw === null || raw === undefined || String(raw).trim() === '') return null;
+    const num = Number(raw);
+    return Number.isInteger(num) && num >= 0 ? num : null;
+  }
+
+  function isMeaningfulHostMvuSlot(slot) {
+    return Boolean(
+      slot?.stat_data
+      && typeof slot.stat_data === 'object'
+      && slot.__xbwFallback !== true
+      && hasMeaningfulStatusState(slot.stat_data),
+    );
+  }
+
+  function findLatestMvuFloorIndex(messages) {
+    if (!Array.isArray(messages)) return -1;
+    for (let i = messages.length - 1; i >= 0; i -= 1) {
+      if (!messages[i] || messages[i].is_system) continue;
+      const direct = readHostMessageMvu(messages[i]);
+      if (isMeaningfulHostMvuSlot(direct)) return i;
+    }
+    return -1;
+  }
+
+  function resolveStatusFloorSnapshot(messages, floorIdx) {
+    if (!Array.isArray(messages) || !Number.isInteger(floorIdx) || floorIdx < 0) {
+      return { state: null, sourceFloorIdx: null, swipeId: null };
+    }
+    const maxIdx = Math.min(floorIdx, messages.length - 1);
+    for (let i = maxIdx; i >= 0; i -= 1) {
+      const msg = messages[i];
+      if (!msg || msg.is_system) continue;
+      const direct = readHostMessageMvu(msg);
+      if (isMeaningfulHostMvuSlot(direct)) {
+        return {
+          state: sanitizePlayerMirrorRoleRecords(cloneStatusState(direct.stat_data)),
+          sourceFloorIdx: i,
+          swipeId: Number(msg.swipe_id ?? 0),
+        };
+      }
+    }
+    return { state: null, sourceFloorIdx: null, swipeId: null };
+  }
+
+  function buildLatestStatusContext(overrideState = null, { replaceCache = false } = {}) {
+    const context = liveContext();
+    const messages = Array.isArray(context?.chat) ? context.chat : [];
+    const foundMvu = findMvuData();
+    let latestMvuFloorIdx = findLatestMvuFloorIndex(messages);
+    if (latestMvuFloorIdx < 0 && foundMvu?.option?.type === 'message' && Number.isInteger(foundMvu.option.message_id)) {
+      latestMvuFloorIdx = foundMvu.option.message_id;
+    }
+    const liveState = sanitizePlayerMirrorRoleRecords(overrideState || foundMvu?.data?.stat_data);
+    const cachedState = replaceCache && hasMeaningfulStatusState(liveState)
+      ? null
+      : sanitizePlayerMirrorRoleRecords(lastKnownStatusState());
+    const mergedState = hasMeaningfulStatusState(liveState)
+      ? (cachedState ? mergeStatusState(cachedState, liveState) : liveState)
+      : cachedState;
+    const latestState = sanitizePlayerMirrorRoleRecords(mergedState);
+    return {
+      messages,
+      latestMvuFloorIdx,
+      liveState,
+      latestState,
+    };
+  }
+
+  function resolveStatusStateForRoot(root, latestCtx = null) {
+    const ctxInfo = latestCtx || buildLatestStatusContext();
+    const floorIdx = statusRootFloorIndex(root);
+    const isHistorical = Boolean(
+      Number.isInteger(floorIdx)
+      && ctxInfo.latestMvuFloorIdx >= 0
+      && floorIdx < ctxInfo.latestMvuFloorIdx,
+    );
+    if (isHistorical) {
+      const snap = resolveStatusFloorSnapshot(ctxInfo.messages, floorIdx);
+      const msg = ctxInfo.messages[floorIdx];
+      const swipeId = msg ? Number(msg.swipe_id ?? 0) : snap.swipeId;
+      return {
+        isHistorical: true,
+        floorIdx,
+        sourceFloorIdx: snap.sourceFloorIdx,
+        swipeId,
+        state: snap.state,
+        liveState: null,
+      };
+    }
+    const msg = Number.isInteger(floorIdx) ? ctxInfo.messages[floorIdx] : null;
+    return {
+      isHistorical: false,
+      floorIdx,
+      sourceFloorIdx: ctxInfo.latestMvuFloorIdx >= 0 ? ctxInfo.latestMvuFloorIdx : null,
+      swipeId: msg ? Number(msg.swipe_id ?? 0) : null,
+      state: ctxInfo.latestState,
+      liveState: ctxInfo.liveState,
+    };
   }
 
   function ensureStatusLazyObserver() {
@@ -5232,77 +7628,85 @@
       if (!targetRoot) ensureStatusBarInLatestReply();
       const allRoots = targetRoot ? [targetRoot] : $$(DOC, STATUS_ROOT_SELECTOR);
       if (!allRoots.length) return;
-      const liveState = sanitizePlayerMirrorRoleRecords(overrideState || findMvuData()?.data?.stat_data);
-      if (!overrideState && !targetRoot && hasMeaningfulStatusState(liveState)) {
-        maybeScheduleProfileAutoHeal(liveState);
-      }
-      const cachedState = replaceCache && hasMeaningfulStatusState(liveState)
-        ? null
-        : sanitizePlayerMirrorRoleRecords(lastKnownStatusState());
-      const mergedState = hasMeaningfulStatusState(liveState)
-        ? (cachedState ? mergeStatusState(cachedState, liveState) : liveState)
-        : cachedState;
-      const state = sanitizePlayerMirrorRoleRecords(mergedState);
-      if (hasMeaningfulStatusState(state)) {
-        rememberStatusState(state);
-        maybeNotifyChapterExitReady(state);
-      }
-
-      const stateSig = computeStatusStateSignature(state);
-      let characters = null;
-      if (state) {
-        if (cachedCharacterModels && cachedStateSignature === stateSig && !forceRender) {
-          characters = cachedCharacterModels;
-        } else {
-          characters = buildCharacterModels(state);
-          cachedCharacterModels = characters;
-          cachedStateSignature = stateSig;
-        }
-      }
-      const playerCharacter = characters ? (characters.find(c => c.isPlayer) ?? characters[0]) : null;
-      const teamCharacters = characters ? characters.filter(c => !c.isPlayer) : [];
-      const storedView = currentStatusView();
-      const world = state?.世界 ?? {};
-      const locationText = resolveWorldLocation(world, '未记录地点');
-      const timeText = normalizeStoryTime(world.时间点, '时间未知');
-      const modeText = statusText(world.模式, '主线');
+      const latestCtx = buildLatestStatusContext(overrideState, { replaceCache });
+      const storedLatestView = currentStatusView();
       const lazyObserver = !targetRoot && allRoots.length > 2 ? ensureStatusLazyObserver() : null;
+      let latestSideEffectsDone = false;
 
       allRoots.forEach((root, index) => {
-        const isHistorical = !targetRoot && index < allRoots.length - 2;
-        if (isHistorical) {
-          if (root.dataset.xbwRenderSig && !forceRender) {
-            root.dataset.xbwStale = '1';
-            lazyObserver?.observe(root);
-            return;
-          }
-        }
-        ensureStatusLayout(root);
-        if (!state) {
-          delete root.dataset.xbwRenderSig;
-          resetStatusRoot(root);
+        const resolution = resolveStatusStateForRoot(root, latestCtx);
+        const isHistorical = resolution.isHistorical;
+        const expectedHistoricalAttr = isHistorical ? 'true' : 'false';
+        const floorSwipeKey = `${resolution.floorIdx ?? ''}:${resolution.swipeId ?? ''}:${resolution.sourceFloorIdx ?? ''}`;
+        const isLazySkipped = !targetRoot
+          && index < allRoots.length - 2
+          && !forceRender
+          && Boolean(root.dataset.xbwRenderSig)
+          && root.dataset.xbwHistorical === expectedHistoricalAttr
+          && root.dataset.xbwFloorSwipe === floorSwipeKey;
+        if (isLazySkipped) {
+          root.dataset.xbwStale = '1';
+          lazyObserver?.observe(root);
           return;
         }
-        const requestedCharacterId = root.dataset.characterId || storedView.characterId;
+        root.dataset.xbwHistorical = expectedHistoricalAttr;
+        root.dataset.xbwFloorSwipe = floorSwipeKey;
+        const viewState = getRootViewState(root, isHistorical);
+        ensureStatusLayout(root, viewState);
+
+        if (!isHistorical && !latestSideEffectsDone) {
+          latestSideEffectsDone = true;
+          if (!overrideState && !targetRoot && hasMeaningfulStatusState(latestCtx.liveState)) {
+            maybeScheduleProfileAutoHeal(latestCtx.liveState);
+          }
+          if (hasMeaningfulStatusState(resolution.state)) {
+            rememberStatusState(resolution.state);
+            maybeNotifyChapterExitReady(resolution.state);
+          }
+        }
+
+        const state = resolution.state;
+        if (!state) {
+          delete root.dataset.xbwRenderSig;
+          resetStatusRoot(root, { isHistorical });
+          return;
+        }
+
+        const stateSig = computeStatusStateSignature(state, viewState.visualRevision);
+        const characters = cachedModelsForState(state, stateSig, forceRender);
+        const playerCharacter = characters ? (characters.find(c => c.isPlayer) ?? characters[0]) : null;
+        const teamCharacters = characters ? characters.filter(c => !c.isPlayer) : [];
+        const requestedCharacterId = root.dataset.characterId
+          || (isHistorical ? viewState.characterId : storedLatestView.characterId);
         const selected = teamCharacters.find(character => character.id === requestedCharacterId)
           ?? teamCharacters.find(character => character.aliases?.includes(requestedCharacterId))
           ?? teamCharacters[0]
           ?? null;
         const selectedId = selected?.id || '';
         root.dataset.characterId = selectedId;
+        viewState.characterId = selectedId;
+        const fallbackTab = isHistorical ? viewState.activeTab : storedLatestView.activeTab;
         const activeTab = STATUS_TABS.some(([id]) => id === root.dataset.activeTab)
           ? root.dataset.activeTab
-          : storedView.activeTab;
+          : (STATUS_TABS.some(([id]) => id === fallbackTab) ? fallbackTab : 'status');
         root.dataset.activeTab = activeTab;
-        rememberStatusView({ activeTab, characterId: selectedId });
+        viewState.activeTab = activeTab;
+        if (!isHistorical) {
+          rememberStatusView({ activeTab, characterId: selectedId });
+        }
 
-        const renderSig = `${stateSig}|t:${activeTab}|c:${selectedId}|u:${statusUiVisible ? 1 : 0}|k:${statusBarCollapsed ? 1 : 0}`;
+        const renderSig = `h:${expectedHistoricalAttr}|f:${floorSwipeKey}|${stateSig}|t:${activeTab}|c:${selectedId}|b:${viewState.bagFilter}|o:${viewState.inventoryOwnerId}|st:${viewState.invSubtab}|tf:${viewState.invTypeFilter}|sk:${viewState.invSelectedKey}|sq:${viewState.invSearch}|sr:${viewState.starredItems.size}|u:${viewState.uiVisible ? 1 : 0}|k:${viewState.collapsed ? 1 : 0}`;
         if (!forceRender && root.dataset.xbwRenderSig === renderSig) {
           delete root.dataset.xbwStale;
           return;
         }
         root.dataset.xbwRenderSig = renderSig;
         delete root.dataset.xbwStale;
+
+        const world = state.世界 ?? {};
+        const locationText = resolveWorldLocation(world, '未记录地点');
+        const timeText = normalizeStoryTime(world.时间点, '时间未知');
+        const modeText = statusText(world.模式, '主线');
 
         renderStatusRail(root, teamCharacters, selectedId);
         const location = root.querySelector('[data-field="location"]');
@@ -5326,9 +7730,19 @@
         const globalCharacter = activeTab === 'player' || !selected ? playerCharacter : selected;
         renderStatusPlayer(root, state, playerCharacter, {
           globalVisual: globalCharacter === playerCharacter,
+          bagFilter: viewState.bagFilter,
+          isHistorical,
+          visualIndexMap: viewState.visualIndexMap,
         });
         renderStatusCharacter(root, state, selected, 'status', {
           globalVisual: globalCharacter === selected,
+          bagFilter: viewState.bagFilter,
+          isHistorical,
+          visualIndexMap: viewState.visualIndexMap,
+        });
+        renderStatusInventoryPane(root, state, characters, {
+          viewState,
+          isHistorical,
         });
         syncStatusUiHiddenHeight(root);
       });
@@ -6234,7 +8648,8 @@
     return true;
   }
 
-  function renderChapterReadyBanner(root, state) {
+  function renderChapterReadyBanner(root, state, options = null) {
+    const isHistorical = options?.isHistorical === true;
     const ready = isChapterReadyToAdvance(state);
     const storyTab = root.querySelector('[data-xbw-tab="story"]');
     if (storyTab) storyTab.classList.toggle('is-chapter-ready', ready);
@@ -6265,6 +8680,17 @@
       storyPane.insertBefore(banner, storyPane.firstChild);
     }
     banner.hidden = false;
+    const btn = banner.querySelector('[data-xbw-status-action="open-plot-advance"]');
+    if (btn) {
+      btn.classList.toggle('is-readonly', isHistorical);
+      if (isHistorical) {
+        btn.setAttribute('aria-disabled', 'true');
+        btn.title = '历史楼层状态栏为只读快照，请在最新楼层操作';
+      } else {
+        btn.removeAttribute('aria-disabled');
+        btn.removeAttribute('title');
+      }
+    }
     const titleEl = banner.querySelector('strong');
     const descEl = banner.querySelector('small');
     if (titleEl) titleEl.textContent = `✓ 第 ${chapterNo} 章终止条件已达成 · 可进入第 ${chapterNo + 1} 章（${nextTitle}）`;
@@ -6553,6 +8979,8 @@
       const profile = {
         id,
         name,
+        work: profileWork,
+        workId: profileWork,
         aliases: [...new Set([id, name, ...aliases].map(value => safeText(value).trim()).filter(Boolean))],
         gender: worldbookField(source, '性别'),
         hardDesireLocked,
@@ -6592,6 +9020,7 @@
         ability: {
           能力条目: abilityEntries,
         },
+        starterLoadout: parseWorldbookStarterLoadout(source),
       };
       register(id, profile);
       register(group.pairId, profile);
@@ -7041,6 +9470,10 @@
               record.性别 = safeText(profile.gender).trim();
               changed = true;
             }
+            if (shouldHydrateStarterLoadout(record, profile)) {
+              applyStarterLoadoutToRecord(record, profile.starterLoadout);
+              changed = true;
+            }
             const profileCombatPower = safeText(profile.combatPower).trim();
             const baseCombatPower = hasUsefulStatusValue(record.战力基准)
               ? normalizeCombatTier(record.战力基准)
@@ -7297,6 +9730,10 @@
           if (!profile) return;
           if (!hasUsefulGenderValue(record.性别) && hasUsefulGenderValue(profile.gender)) {
             record.性别 = safeText(profile.gender).trim();
+            changed = true;
+          }
+          if (shouldHydrateStarterLoadout(record, profile)) {
+            applyStarterLoadoutToRecord(record, profile.starterLoadout);
             changed = true;
           }
           const profileCombatPower = safeText(profile.combatPower).trim();
@@ -9344,14 +11781,14 @@
         if (profileRefreshTimer) HOST.clearTimeout(profileRefreshTimer);
         profileRefreshTimer = null;
         lastStatusState = null;
-        cachedCharacterModels = null;
-        cachedStateSignature = '';
+        clearCharacterModelsCache();
+        historicalRootUiState = new WeakMap();
         invalidateWorldbookCache();
         statusStateByChat.delete(nextChatKey);
         if (chatIdentityChanged) {
           fallbackChatKey = '';
           statusVisualIndex.clear();
-          $$(DOC, STATUS_ROOT_SELECTOR).forEach(resetStatusRoot);
+          $$(DOC, STATUS_ROOT_SELECTOR).forEach(root => resetStatusRoot(root, { isHistorical: false }));
         }
         syncCustomVisualConfigFromHost({ mirrorIfNewer: true }).finally(() => refreshStatusBars());
         scheduleProfileRefresh([0, 400], true);
@@ -9366,13 +11803,49 @@
           console.warn('[Xenoblade world] Pre-generation reconcile skipped', error);
         }
       };
+      const refreshFloorOrLatest = (mesId, { forceRender = false, reconcile = false } = {}) => {
+        const mesNum = (mesId !== undefined && mesId !== null && mesId !== '') ? Number(mesId) : null;
+        const hasValidMesNum = mesNum !== null && Number.isInteger(mesNum) && mesNum >= 0;
+        const ctxInfo = buildLatestStatusContext();
+        const isHistFloor = hasValidMesNum
+          && ctxInfo.latestMvuFloorIdx >= 0
+          && mesNum < ctxInfo.latestMvuFloorIdx;
+        if (isHistFloor) {
+          const floorRoot = DOC.querySelector(`.mes[mesid="${mesNum}"]`)?.querySelector?.(STATUS_ROOT_SELECTOR) ?? null;
+          if (floorRoot) {
+            renderStatusBars(null, { targetRoot: floorRoot, forceRender });
+            HOST.setTimeout(() => renderStatusBars(null, { targetRoot: floorRoot }), 120);
+          } else {
+            scheduleStatusRefresh([0, 120], null, { forceRender });
+          }
+          return;
+        }
+        if (reconcile) onPreGenReconcile();
+        if (forceRender) {
+          lastStatusState = null;
+          statusStateByChat.delete(currentChatKey());
+          clearCharacterModelsCache();
+        }
+        scheduleStatusRefresh([0, 150], null, { replaceCache: true, forceRender });
+      };
       if (tavernEvents.GENERATION_AFTER_COMMANDS) eventOn(tavernEvents.GENERATION_AFTER_COMMANDS, onPreGenReconcile);
       if (tavernEvents.GENERATION_STARTED) eventOn(tavernEvents.GENERATION_STARTED, onPreGenReconcile);
       eventOn(tavernEvents.CHARACTER_MESSAGE_RENDERED, () => scheduleStatusRefresh([0, 150]));
-      eventOn(tavernEvents.MESSAGE_UPDATED, () => {
-        onPreGenReconcile();
-        scheduleStatusRefresh([0, 150], null, { replaceCache: true });
-      });
+      eventOn(tavernEvents.MESSAGE_UPDATED, mesId => refreshFloorOrLatest(mesId, { reconcile: true }));
+      if (tavernEvents.MESSAGE_SWIPED) {
+        eventOn(tavernEvents.MESSAGE_SWIPED, mesId => refreshFloorOrLatest(mesId, { forceRender: true }));
+      }
+      if (tavernEvents.MESSAGE_EDITED) {
+        eventOn(tavernEvents.MESSAGE_EDITED, mesId => refreshFloorOrLatest(mesId, { reconcile: true }));
+      }
+      if (tavernEvents.MESSAGE_DELETED) {
+        eventOn(tavernEvents.MESSAGE_DELETED, () => {
+          lastStatusState = null;
+          statusStateByChat.delete(currentChatKey());
+          clearCharacterModelsCache();
+          scheduleStatusRefresh([0, 120], null, { replaceCache: true, forceRender: true });
+        });
+      }
       eventOn(tavernEvents.MESSAGE_SENT, () => {
         onPreGenReconcile();
         scheduleStatusRefresh([120]);
@@ -9381,10 +11854,26 @@
       eventOn(tavernEvents.GENERATION_ENDED, () => scheduleAutoSwitchWorldbook(false, 500));
     }
     HOST.__XBW_CONSOLE__ = {
-      revision: 'v0.14.0-feixun-phone-upgrade-20261208',
+      revision: 'v0.17.1-r2-live-verified-20261208',
       openPlotConsole,
       openWorldbookConsole,
       openVisualsConsole,
+      CURRENCY_CATALOG,
+      parseWorldbookStarterLoadout,
+      getCurrencyUnit,
+      normalizeCurrencyId,
+      formatCurrencyAmount,
+      getCharacterWallet,
+      getCharacterCurrency,
+      getCharacterMoney,
+      adjustCharacterCurrency,
+      adjustCharacterMoney,
+      transferCurrencyBetweenCharacters,
+      transferMoneyBetweenCharacters,
+      toggleInventoryItemEquipped,
+      buildPlayerInventoryBuckets,
+      buildNpcInventoryBuckets,
+      buildRealEstateAssets,
       getCustomVisualConfig: () => cloneStatusState(customVisualConfig),
       syncCustomVisualConfigFromHost,
       autoSwitchWorldbook,

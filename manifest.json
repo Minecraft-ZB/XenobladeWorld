@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "xenoblade-world",
   "cardName": "XenobladeWorld",
-  "cardVersion": "0.14.0",
+  "cardVersion": "0.17.1",
   "schemaVersionTarget": 2,
   "primaryCardType": "mvu_zod",
   "capabilities": [
@@ -23,7 +23,7 @@
   "packaging": {
     "includeChara": true,
     "includeCcv3": true,
-    "artifactBasename": "XenobladeWorld-v0.14.0"
+    "artifactBasename": "XenobladeWorld-v0.17.1"
   },
   "worldbook": {
     "boundName": "XenobladeWorld",

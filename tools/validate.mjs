@@ -1177,7 +1177,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       : `${JSON.stringify(v0120Guards)}${directorClicheHit || charEventClicheHit ? ` cliche=${directorClicheHit || charEventClicheHit}` : ''}`,
   );
 
-  // 7o. v0.14.0 Aether Phone Terminal, Feixun Chat Protocol & Core Crystal Resonance Gacha guards
+  // 7o. v0.15.0 Aether Phone Terminal, Cross-Device Sync, Modular Prompt Presets & Core Crystal Gacha guards
   const phoneSyncEntry = byId.get(1357);
   const phoneSyncText = String(phoneSyncEntry?.content || '');
   const phoneScriptMeta = scriptIndex.scripts.find(s => s.contentFile === '04-XBW_Phone.js')?.entry;
@@ -1275,7 +1275,22 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && phoneText.includes('function batchDeleteThreadMessages(')
       && phoneText.includes('function sendOrQueueUserMessages(')
       && phoneText.includes('async function triggerPoke(')
-      && phoneText.includes('function updateFloatingBallUi('),
+      && phoneText.includes('function updateFloatingBallUi(')
+      && phoneText.includes('async function fetchCustomModelList(')
+      && phoneText.includes('function saveCustomApiProfile(')
+      && phoneText.includes('function getViewportMetrics(')
+      && phoneText.includes('function syncOverlayViewport(')
+      && phoneText.includes('function syncFloatingBallPosition(')
+      && phoneText.includes('function inferWorkIdFromProfile(')
+      && phoneText.includes('function compilePresetMessages(')
+      && phoneText.includes('function stripThinkingAndMeta(')
+      && phoneText.includes('function extractOpenAiResponseText(')
+      && phoneText.includes('function importPromptPresetJson(')
+      && phoneText.includes('async function syncGlobalConfigFromHost(')
+      && phoneText.includes('async function pushGlobalConfigToHost(')
+      && phoneText.includes('function readHostSillyTavernPreset(')
+      && phoneText.includes('function looksLikeThirdPersonPlan(')
+      && phoneText.includes('function buildAvatarImageCandidates('),
     phoneUsesXbwCalendarOnly: !phoneText.includes('鸣潮') && !phoneSyncText.includes('鸣潮') && !phoneSyncText.includes('瑝珑'),
     gachaBladeLocksSyncedAcrossAll5: ['XB2-BLADE-ELECTRA-001', 'XB2-BLADE-URSULA-001', 'XB2-BLADE-BOREAS-001'].every(id => (
       consoleText.includes(`'${id}'`)
