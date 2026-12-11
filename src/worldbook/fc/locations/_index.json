@@ -8,7 +8,7 @@
       "arrayIdx": 313,
       "contentFile": "0313_FC-LOC-C01-001_巨神界·肩部-巨神之肩-坠落地-雾兽调查前线-幸存者营地.md",
       "contentEol": "lf",
-      "contentSha256": "4b0ab9a1143eceb5434ac3f46aa827b02e9fff1e43e64d78e46bc53b6e20e2a1",
+      "contentSha256": "f7b3f2cc55e73c4b9b0b8ae5eb51624b3463e08f3cf709aa4b9357cbc0766879",
       "keyOrder": [
         "id",
         "keys",
@@ -30,8 +30,14 @@
           "巨神界·肩部-巨神之肩-坠落地-雾兽调查前线-幸存者营地",
           "第一章 巨神之肩"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-LOC-C01-001·C01·地点] 巨神界·肩部-巨神之肩-坠落地-雾兽调查前线-幸存者营地",
+        "secondary_keys": [
+          "巨神界",
+          "巨神之肩",
+          "坠落地",
+          "阿尔卡莫斯",
+          "梅里亚"
+        ],
+        "comment": "[本体][FC][地点]FC-LOC-C01-001·C01_巨神界·肩部-巨神之肩-坠落地-雾兽调查前线-幸存者营地",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -78,7 +84,7 @@
       "arrayIdx": 314,
       "contentFile": "0314_FC-LOC-C02-001_巨神界·肩部-格兰戴尔-雾兽森林-林地腹地-腹地祭坛.md",
       "contentEol": "lf",
-      "contentSha256": "32bbcd124ff90239537841155179a4e6828804b1a1195a3175494a265e117a11",
+      "contentSha256": "4be205b65ced7213ec28ec0bb44faaeaea25946102eafaa1a4e4e2ea9a523efe",
       "keyOrder": [
         "id",
         "keys",
@@ -100,8 +106,14 @@
           "巨神界·肩部-格兰戴尔-雾兽森林-林地腹地-腹地祭坛",
           "第二章 格兰戴尔与雾兽"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-LOC-C02-001·C02·地点] 巨神界·肩部-格兰戴尔-雾兽森林-林地腹地-腹地祭坛",
+        "secondary_keys": [
+          "巨神界",
+          "格兰戴尔",
+          "雾兽森林",
+          "巨神之肩",
+          "阿尔卡莫斯"
+        ],
+        "comment": "[本体][FC][地点]FC-LOC-C02-001·C02_巨神界·肩部-格兰戴尔-雾兽森林-林地腹地-腹地祭坛",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -148,7 +160,7 @@
       "arrayIdx": 315,
       "contentFile": "0315_FC-LOC-C03-001_巨神界·头部-阿尔卡莫斯-皇家庭园-庭园深处-雾之王真相区.md",
       "contentEol": "lf",
-      "contentSha256": "4ec51dda0f5bd2567996e7db00edf04799fb47cb9a9ebb8c07aaad3892be1845",
+      "contentSha256": "7122b4ac4e7fbe97a5bb5af5918085deed88e2c4cb6b1934f695a7c7668e53b7",
       "keyOrder": [
         "id",
         "keys",
@@ -170,8 +182,14 @@
           "巨神界·头部-阿尔卡莫斯-皇家庭园-庭园深处-雾之王真相区",
           "第三章 雾之王的真相"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-LOC-C03-001·C03·地点] 巨神界·头部-阿尔卡莫斯-皇家庭园-庭园深处-雾之王真相区",
+        "secondary_keys": [
+          "巨神界",
+          "阿尔卡莫斯",
+          "皇家庭园",
+          "巨神之肩",
+          "梅里亚"
+        ],
+        "comment": "[本体][FC][地点]FC-LOC-C03-001·C03_巨神界·头部-阿尔卡莫斯-皇家庭园-庭园深处-雾之王真相区",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -218,7 +236,7 @@
       "arrayIdx": 316,
       "contentFile": "0316_FC-LOC-C04-001_巨神界·头部-阿尔卡莫斯-皇都中枢-王宫区-加冕仪式厅.md",
       "contentEol": "lf",
-      "contentSha256": "8eddbf1a64f504c6a0cae23443dae3ba9b882e21411975088aaed746e618de42",
+      "contentSha256": "dfdd3d2127009332066773e9ad3cc817bf370e3d71583971300e41d94cfc3589",
       "keyOrder": [
         "id",
         "keys",
@@ -240,8 +258,14 @@
           "巨神界·头部-阿尔卡莫斯-皇都中枢-王宫区-加冕仪式厅",
           "第四章 梅里亚的加冕"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-LOC-C04-001·C04·地点] 巨神界·头部-阿尔卡莫斯-皇都中枢-王宫区-加冕仪式厅",
+        "secondary_keys": [
+          "巨神界",
+          "阿尔卡莫斯",
+          "皇都中枢",
+          "巨神之肩",
+          "梅里亚"
+        ],
+        "comment": "[本体][FC][地点]FC-LOC-C04-001·C04_巨神界·头部-阿尔卡莫斯-皇都中枢-王宫区-加冕仪式厅",
         "constant": false,
         "selective": true,
         "insertion_order": 124,

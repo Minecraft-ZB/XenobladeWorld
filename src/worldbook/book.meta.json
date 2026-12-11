@@ -10,7 +10,7 @@
     "extensions": {}
   },
   "entriesIsArray": true,
-  "entryCount": 615,
+  "entryCount": 621,
   "categories": [
     "fc/chapters",
     "fc/char-lite",
@@ -2523,6 +2523,30 @@
     {
       "id": 1353,
       "category": "xb3/char-lite"
+    },
+    {
+      "id": 1358,
+      "category": "system"
+    },
+    {
+      "id": 1359,
+      "category": "system"
+    },
+    {
+      "id": 1360,
+      "category": "system"
+    },
+    {
+      "id": 1361,
+      "category": "system"
+    },
+    {
+      "id": 1362,
+      "category": "system"
+    },
+    {
+      "id": 1363,
+      "category": "system"
     }
   ]
 }

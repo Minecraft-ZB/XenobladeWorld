@@ -8,7 +8,7 @@
       "arrayIdx": 1326,
       "contentFile": "1326_FC-RULE-001_雾之王与雾兽.md",
       "contentEol": "lf",
-      "contentSha256": "85c2dff39349731032451496cd737b9b67c2f25474459d72eeaade34c8b8bc4f",
+      "contentSha256": "edb061a7e4cf8beb3648ff8f8cf582b4fd1cb6f103422f5ef9a79cb18908cae2",
       "keyOrder": [
         "id",
         "keys",
@@ -32,8 +32,15 @@
           "雾兽",
           "空间裂隙"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-RULE-001·C01·规则] 雾之王与雾兽",
+        "secondary_keys": [
+          "相连的未来",
+          "巨神之肩",
+          "阿尔卡莫斯",
+          "梅里亚",
+          "修尔克",
+          "巨神界"
+        ],
+        "comment": "[本体][FC][规则]FC-RULE-001·C01_雾之王与雾兽",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -80,7 +87,7 @@
       "arrayIdx": 1327,
       "contentFile": "1327_FC-RULE-002_特雷西亚与高阶层未来.md",
       "contentEol": "lf",
-      "contentSha256": "53be079ad4050d0a63b17b81ac096c057a78e6b723f2130b43b3999685993a80",
+      "contentSha256": "4edcd8db7aa05a714b1172f2475e5d295d0140592075b42cbdb69ac28c632d90",
       "keyOrder": [
         "id",
         "keys",
@@ -104,8 +111,15 @@
           "特雷西亚",
           "高阶层"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-RULE-002·C01·规则] 特雷西亚与高阶层未来",
+        "secondary_keys": [
+          "巨神之肩",
+          "阿尔卡莫斯",
+          "雾之王",
+          "雾兽",
+          "梅里亚",
+          "修尔克"
+        ],
+        "comment": "[本体][FC][规则]FC-RULE-002·C01_特雷西亚与高阶层未来",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -152,7 +166,7 @@
       "arrayIdx": 1328,
       "contentFile": "1328_FC-RULE-003_混血与继承.md",
       "contentEol": "lf",
-      "contentSha256": "3b3bc64989fee4768bce1f6ef288806f912a5eae39837975a576215cebd8921b",
+      "contentSha256": "8e747741210b6997a10ebd930ec0ab34be114fb926f8fbb6496c10cf7ff08d68",
       "keyOrder": [
         "id",
         "keys",
@@ -176,8 +190,15 @@
           "梅里亚",
           "继承"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-RULE-003·C01·规则] 混血与继承",
+        "secondary_keys": [
+          "高阶层",
+          "荷姆斯",
+          "阿尔卡莫斯",
+          "相连的未来",
+          "巨神之肩",
+          "梅里亚"
+        ],
+        "comment": "[本体][FC][规则]FC-RULE-003·C01_混血与继承",
         "constant": false,
         "selective": true,
         "insertion_order": 42,

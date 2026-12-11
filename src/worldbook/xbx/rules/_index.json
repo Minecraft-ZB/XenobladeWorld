@@ -8,7 +8,7 @@
       "arrayIdx": 1320,
       "contentFile": "1320_XBX-RULE-001_米拉与米拉现象.md",
       "contentEol": "lf",
-      "contentSha256": "5618f19284cb4abb3b9f29c1ad5924e699c9058aafebc0a56bb39bcd11c46a2c",
+      "contentSha256": "8574ace9d30f4d174d19edb50524aa642e0c0c2567d79d48d2ba0df13efd34ed",
       "keyOrder": [
         "id",
         "keys",
@@ -32,8 +32,15 @@
           "米拉现象",
           "格罗斯"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-RULE-001·C01·规则] 米拉与米拉现象",
+        "secondary_keys": [
+          "白鲸",
+          "新洛杉矶",
+          "布莱德",
+          "拟形体",
+          "机偶",
+          "格罗斯"
+        ],
+        "comment": "[本体][XBX][规则]XBX-RULE-001·C01_米拉与米拉现象",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -80,7 +87,7 @@
       "arrayIdx": 1321,
       "contentFile": "1321_XBX-RULE-002_拟形体与生命保存舱.md",
       "contentEol": "lf",
-      "contentSha256": "3116e4b0650c0146be96b698552c25133a413b65874a9c9729f43e7541982c26",
+      "contentSha256": "39d0a28c33e0858fe51d20d10ea6c2365a041ab80cd63fffedd24f791304fba0",
       "keyOrder": [
         "id",
         "keys",
@@ -104,8 +111,15 @@
           "生命保存舱",
           "真实躯体"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-RULE-002·C01·规则] 拟形体与生命保存舱",
+        "secondary_keys": [
+          "米拉",
+          "白鲸",
+          "新洛杉矶",
+          "布莱德",
+          "艾尔玛",
+          "生命保存舱"
+        ],
+        "comment": "[本体][XBX][规则]XBX-RULE-002·C01_拟形体与生命保存舱",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -152,7 +166,7 @@
       "arrayIdx": 1322,
       "contentFile": "1322_XBX-RULE-003_前沿导航与布莱德.md",
       "contentEol": "lf",
-      "contentSha256": "9c3bbd4bb55418c9206e4b6fdf8a1e91018c2c0a6b2de77d8e096304ba858496",
+      "contentSha256": "4d457dc39371faa78bd2a5684f0d57d50cc990dcb4ed83ffc73ca5fe69f355fc",
       "keyOrder": [
         "id",
         "keys",
@@ -176,8 +190,15 @@
           "布莱德",
           "数据探针"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-RULE-003·C01·规则] 前沿导航与布莱德",
+        "secondary_keys": [
+          "米拉",
+          "新洛杉矶",
+          "白鲸",
+          "拟形体",
+          "机偶",
+          "艾尔玛"
+        ],
+        "comment": "[本体][XBX][规则]XBX-RULE-003·C01_前沿导航与布莱德",
         "constant": false,
         "selective": true,
         "insertion_order": 42,

@@ -8,8 +8,19 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 
-function renderLocalEjs(template, statData = {}, contextObj = null) {
-  const tokens = template.split(/(<%_[\s\S]*?%>|<%[\s\S]*?%>)/g);
+let cachedEjsDefines = null;
+const ejsRuntimeBox = {
+  ctx: { chat: [], chatMetadata: {} },
+  getvar: () => undefined,
+  getMessageVar: () => undefined,
+};
+const ejsStShim = {
+  getContext: () => ejsRuntimeBox.ctx,
+};
+
+function compileEjsBody(template) {
+  const cleaned = String(template || '').replace(/^(?:@@[^\r\n]*\r?\n)+/, '');
+  const tokens = cleaned.split(/(<%_[\s\S]*?%>|<%[\s\S]*?%>)/g);
   let code = 'let __out = "";\nconst __append = v => { if (v !== undefined && v !== null) __out += String(v); };\n';
   for (let i = 0; i < tokens.length; i += 1) {
     const tok = tokens[i];
@@ -38,13 +49,66 @@ function renderLocalEjs(template, statData = {}, contextObj = null) {
     code += `__append(${JSON.stringify(text)});\n`;
   }
   code += 'return __out;\n';
-  const getvar = name => (name === 'stat_data' ? statData : undefined);
-  const fn = new Function('stat_data', 'getvar', 'SillyTavern', code);
-  const stShim = { getContext: () => contextObj || { chat: [], chatMetadata: {} } };
+  return code;
+}
+
+function renderLocalEjs(template, statData = {}, contextObj = null) {
+  const hasStat = Boolean(statData && typeof statData === 'object' && Object.keys(statData).length > 0);
+  ejsRuntimeBox.ctx = contextObj || { chat: [], chatMetadata: {} };
+  ejsRuntimeBox.getvar = name => (name === 'stat_data' && hasStat ? statData : undefined);
+  ejsRuntimeBox.getMessageVar = (name, opt = {}) => {
+    if (name !== 'stat_data') return undefined;
+    const id = opt?.withMsg?.id;
+    const chat = ejsRuntimeBox.ctx?.chat;
+    if (typeof id === 'number' && Array.isArray(chat) && chat[id]) {
+      const msg = chat[id];
+      const sw = Number(msg.swipe_id ?? 0);
+      const slot = Array.isArray(msg.variables) ? msg.variables[sw] : msg.variables;
+      if (slot?.stat_data) return slot.stat_data;
+    }
+    return hasStat ? statData : (opt?.defaults ?? undefined);
+  };
+  if (!cachedEjsDefines) {
+    const defines = {};
+    const commonPath = path.join(ROOT, 'src', 'worldbook', 'system', '0009_公共函数.md');
+    if (fs.existsSync(commonPath)) {
+      const commonSrc = fs.readFileSync(commonPath, 'utf8');
+      const commonCode = compileEjsBody(commonSrc);
+      const defineFn = (name, fn) => { defines[name] = fn; };
+      const initFn = new Function('stat_data', 'getvar', 'getMessageVar', 'SillyTavern', 'define', commonCode);
+      const prevST = globalThis.SillyTavern;
+      try {
+        globalThis.SillyTavern = ejsStShim;
+        initFn(
+          {},
+          (...a) => ejsRuntimeBox.getvar(...a),
+          (...a) => ejsRuntimeBox.getMessageVar(...a),
+          ejsStShim,
+          defineFn,
+        );
+      } finally {
+        if (prevST === undefined) delete globalThis.SillyTavern;
+        else globalThis.SillyTavern = prevST;
+      }
+    }
+    cachedEjsDefines = defines;
+  }
+  const helperEntries = Object.entries(cachedEjsDefines);
+  const argNames = ['stat_data', 'getvar', 'getMessageVar', 'SillyTavern', 'define', ...helperEntries.map(([k]) => k)];
+  const argVals = [
+    statData,
+    (...a) => ejsRuntimeBox.getvar(...a),
+    (...a) => ejsRuntimeBox.getMessageVar(...a),
+    ejsStShim,
+    (name, fn) => { cachedEjsDefines[name] = fn; },
+    ...helperEntries.map(([, v]) => v),
+  ];
+  const code = compileEjsBody(template);
+  const fn = new Function(...argNames, code);
   const prevST = globalThis.SillyTavern;
   try {
-    globalThis.SillyTavern = stShim;
-    return fn(statData, getvar, stShim);
+    globalThis.SillyTavern = ejsStShim;
+    return fn(...argVals);
   } finally {
     if (prevST === undefined) delete globalThis.SillyTavern;
     else globalThis.SillyTavern = prevST;
@@ -210,6 +274,11 @@ function createMockDom() {
     set id(v) { this.attributes.id = String(v); }
     get className() { return this.attributes.class || ''; }
     set className(v) { this.attributes.class = String(v ?? ''); }
+    get src() { return this.attributes.src || ''; }
+    set src(v) {
+      if (v === '' || v === null || v === undefined) delete this.attributes.src;
+      else this.attributes.src = String(v);
+    }
     get hidden() { return this._hidden; }
     set hidden(v) {
       this._hidden = Boolean(v);
@@ -451,11 +520,10 @@ function createPhoneSandbox({
       金钱: 1500,
       硬通货: { 诺彭金币: 5, 以太结晶: 12, 起源碎片: 10 },
       装备: {},
-      道具: {},
-      武器: {},
+      背包: {},
       素材: {},
       资产: {},
-      收支账本: [],
+      _收支账本: [],
       ...(initialStatData.持有 || {}),
     },
     角色状态: {
@@ -472,7 +540,7 @@ function createPhoneSandbox({
         },
         ...(initialStatData.角色状态?.主角 || {}),
       },
-      尼娅: { 显示名: '尼娅', 所属作品: 'XB2', 身份: '同盟剑士', 当前在场: false, 生死状态: '存活', 关系阶段: '战友', 金钱: 420, 硬通货: { 诺彭金币: 3, 以太结晶: 4, 起源碎片: 2 } },
+      尼娅: { 显示名: '尼娅', 所属作品: 'XB2', 身份: '同盟剑士', 当前在场: false, 生死状态: '存活', _关系阶段: '友好', 金钱: 420, 硬通货: { 诺彭金币: 3, 以太结晶: 4, 起源碎片: 2 } },
       梅勒芙: { 显示名: '梅勒芙', 所属作品: 'XB2', 身份: '斯佩比亚特别执政官', 当前在场: true, 生死状态: '存活', 金钱: 880, 硬通货: { 诺彭金币: 6, 以太结晶: 2, 起源碎片: 1 } },
       修尔克: { 显示名: '修尔克', 所属作品: 'XB1', 身份: '蒙纳多持有者', 当前在场: true, 生死状态: '存活', 金钱: 600, 硬通货: { 诺彭金币: 1, 以太结晶: 8, 起源碎片: 0 } },
       诺亚: { 显示名: '诺亚', 所属作品: 'XB3', 身份: '送行者', 当前在场: true, 生死状态: '存活', 金钱: 350, 硬通货: { 诺彭金币: 2, 以太结晶: 5, 起源碎片: 1 } },
@@ -601,7 +669,7 @@ function createPhoneSandbox({
       adjustCharacterCurrency: async ({ roleId = '__player__', currencyId = '信用点', delta = 0, summary = '', gameTime = '', allowClamp = false } = {}) => {
         const curId = /诺彭/.test(String(currencyId)) ? '诺彭金币' : (/以太/.test(String(currencyId)) ? '以太结晶' : (/起源|碎片/.test(String(currencyId)) ? '起源碎片' : '信用点'));
         const amt = Math.round(Number(delta) || 0);
-        statData.持有 ??= { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 装备: {}, 道具: {}, 武器: {}, 素材: {}, 资产: {}, 收支账本: [] };
+        statData.持有 ??= { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 装备: {}, 背包: {}, 素材: {}, 资产: {}, _收支账本: [] };
         statData.持有.硬通货 ??= { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 };
         if (roleId === '__player__') {
           const cur = windowObj.__XBW_CONSOLE__.getCharacterCurrency('__player__', curId, statData);
@@ -610,7 +678,7 @@ function createPhoneSandbox({
           if (curId === '信用点') statData.持有.金钱 = next;
           else statData.持有.硬通货[curId] = next;
           if (summary) {
-            statData.持有.收支账本 = [...(statData.持有.收支账本 || []), `[${gameTime || '近期'}] ${summary} (${amt > 0 ? `+${amt}` : amt} ${curId})｜终端已结算`].slice(-10);
+            statData.持有._收支账本 = [...(statData.持有._收支账本 || []), `[${gameTime || '近期'}] ${summary} (${amt > 0 ? `+${amt}` : amt} ${curId})｜终端已结算`].slice(-10);
           }
           return { ok: true, balance: next, unit: curId, currencyId: curId };
         }
@@ -623,7 +691,7 @@ function createPhoneSandbox({
         if (curId === '信用点') rec.金钱 = next;
         else rec.硬通货[curId] = next;
         if (summary) {
-          statData.持有.收支账本 = [...(statData.持有.收支账本 || []), `[${gameTime || '近期'}] ${summary}｜终端已结算`].slice(-10);
+          statData.持有._收支账本 = [...(statData.持有._收支账本 || []), `[${gameTime || '近期'}] ${summary}｜终端已结算`].slice(-10);
         }
         return { ok: true, balance: next, unit: curId, currencyId: curId };
       },
@@ -632,7 +700,7 @@ function createPhoneSandbox({
         const curId = /诺彭/.test(String(currencyId)) ? '诺彭金币' : (/以太/.test(String(currencyId)) ? '以太结晶' : (/起源|碎片/.test(String(currencyId)) ? '起源碎片' : '信用点'));
         const cleanAmt = Math.round(Number(amount) || 0);
         if (cleanAmt <= 0) return { ok: false, reason: '转账金额必须大于 0' };
-        statData.持有 ??= { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 装备: {}, 道具: {}, 武器: {}, 素材: {}, 资产: {}, 收支账本: [] };
+        statData.持有 ??= { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 装备: {}, 背包: {}, 素材: {}, 资产: {}, _收支账本: [] };
         statData.持有.硬通货 ??= { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 };
         const srcCur = windowObj.__XBW_CONSOLE__.getCharacterCurrency(fromId, curId, statData);
         if (srcCur < cleanAmt && !allowFromClamp) return { ok: false, reason: `${curId}余额不足（当前 ${srcCur} ${curId}）` };
@@ -652,7 +720,7 @@ function createPhoneSandbox({
         const nextDst = dstCur + cleanAmt;
         setBal(toId, nextDst);
         const line = `[${gameTime || '近期'}] ${fromId === '__player__' ? `向 ${toName || toId} 转账 -${cleanAmt}` : `收到 ${fromName || fromId} 转账 +${cleanAmt}`} ${curId}${note ? `（备注：${note}）` : ''}｜终端已结算`;
-        statData.持有.收支账本 = [...(statData.持有.收支账本 || []), line].slice(-10);
+        statData.持有._收支账本 = [...(statData.持有._收支账本 || []), line].slice(-10);
         return { ok: true, amount: cleanAmt, unit: curId, currencyId: curId, fromBalance: nextSrc, toBalance: nextDst, ledgerLine: line };
       },
       transferMoneyBetweenCharacters: async opts => windowObj.__XBW_CONSOLE__.transferCurrencyBetweenCharacters({ ...(opts || {}), currencyId: '信用点' }),
@@ -764,13 +832,13 @@ async function runTests() {
   };
 
   const phoneSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '04-XBW_Phone.js'), 'utf8');
-  const sync0008Src = fs.readFileSync(path.join(ROOT, 'src', 'worldbook', 'system', '0008_mvu_plot小手机与抽卡同步.md'), 'utf8');
+  const sync0008Src = fs.readFileSync(path.join(ROOT, 'src', 'worldbook', 'system', '0008_小手机与抽卡同步.md'), 'utf8');
 
   // 1. Security & build guardrails
-  await check('security.zeroInnerHtmlAndBuild0171', () => {
+  await check('security.zeroInnerHtmlAndBuild0180', () => {
     assert.equal(/\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\(|\beval\s*\(|new\s+Function\s*\(/.test(phoneSrc), false);
     const sb = createPhoneSandbox();
-    assert.equal(sb.phone.build, '0.17.1');
+    assert.equal(sb.phone.build, '0.18.0');
     assert.equal(sb.registeredButtons.some(b => b.name === '以太终端'), true);
     assert.equal(sb.registeredCommands.some(c => c.name === 'xbw-phone' && c.aliases.includes('xbw-gacha')), true);
     assert.equal(sb.phone.sanitizeAssetUrl('javascript:alert(1)'), '');
@@ -786,6 +854,7 @@ async function runTests() {
   // 2. Core Gacha & Forum Partition (v0.13.0 compatibility)
   await check('core.gachaResonanceAndForumPartition', async () => {
     const sb = createPhoneSandbox();
+    sb.phone.setGachaEnabled(true);
     assert.ok(sb.phone.getRareBladePool().length >= 22);
     assert.ok(sb.phone.getBuiltinStickers().length >= 24);
     const pull = sb.phone.rollSingleResonance({ crystalType: 'legendary' });
@@ -1757,10 +1826,11 @@ async function runTests() {
   await check('regression.wuwaChatPresetAndThirdPersonPlanAutoRetry', async () => {
     const sb = createPhoneSandbox();
     const defPreset = sb.phone.getActivePromptPreset();
-    assert.equal(defPreset.schemaRev, 4);
+    assert.equal(defPreset.schemaRev, 5);
     const joinedBlocks = defPreset.prompts.map(b => b.content).join('\n');
     assert.ok(joinedBlocks.includes('<RULE_XBW_Chat_Logic>'));
     assert.ok(joinedBlocks.includes('<perspective_limited>'));
+    assert.ok(joinedBlocks.includes('空间与在场铁律'));
     assert.ok(joinedBlocks.includes('五档节奏结构'));
     // Must NOT include old parroted Ch1 spoiler/few-shot phrases
     assert.equal(joinedBlocks.includes('……不过晚上倒是有空'), false);
@@ -1939,17 +2009,17 @@ async function runTests() {
     sb.phone.destroy();
   });
 
-  // 25. v0.17.0: Streamlined 1+3 Economy (信用点 + 诺彭金币/以太结晶/起源碎片) & Real-Estate-Only Assets Schema
-  await check('v0170.streamlined1Plus3EconomyAndRealEstateAssetsSchema', () => {
+  // 25. v0.18.0: Streamlined 1+3 Economy (信用点 + 诺彭金币/以太结晶/起源碎片) & Real-Estate-Only Assets Schema
+  await check('v0180.streamlined1Plus3EconomyAndRealEstateAssetsSchema', () => {
     const zodSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '03-Zod.js'), 'utf8');
-    const initVarSrc = fs.readFileSync(path.join(ROOT, 'src', 'worldbook', 'system', '0004_InitVar请勿打开.md'), 'utf8');
+    const initVarSrc = fs.readFileSync(path.join(ROOT, 'src', 'worldbook', 'system', '0004_InitVar.md'), 'utf8');
     const openingSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '01-XBW_Opening.js'), 'utf8');
     const consoleSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '02-XBW_Console.js'), 'utf8');
 
-    // Schema & InitVar & Opening alignment for v0.17.1 1+3 currencies, Babel loadouts & real-estate-only 资产
+    // Schema & InitVar & Opening alignment for v0.18.0 1+3 currencies, Babel loadouts & real-estate-only 资产
     assert.ok(zodSrc.includes('资金值') && zodSrc.includes('硬通货Schema') && zodSrc.includes('不动产资产条目') && zodSrc.includes('起源碎片') && zodSrc.includes('初始装备已载入'));
-    assert.ok(initVarSrc.includes('卡版本: 0.17.1') && initVarSrc.includes('诺彭金币: 0') && initVarSrc.includes('以太结晶: 0') && initVarSrc.includes('起源碎片: 10') && initVarSrc.includes('资产: {}'));
-    assert.ok(openingSrc.includes("const BUILD = '0.17.1'") && openingSrc.includes('起源碎片: 10') && openingSrc.includes('资产: {}'));
+    assert.ok(initVarSrc.includes("卡版本: '0.18.0'") && initVarSrc.includes('诺彭金币: 0') && initVarSrc.includes('以太结晶: 0') && initVarSrc.includes('起源碎片: 10') && initVarSrc.includes('资产: {}'));
+    assert.ok(openingSrc.includes("const BUILD = '0.18.0'") && openingSrc.includes('起源碎片: 10') && openingSrc.includes('资产: {}'));
     assert.ok(consoleSrc.includes("['inventory', '🎒', '背包']") && consoleSrc.includes('CURRENCY_CATALOG') && consoleSrc.includes('buildRealEstateAssets'));
     assert.ok(consoleSrc.includes('transferCurrencyBetweenCharacters') && consoleSrc.includes('toggleInventoryItemEquipped'));
 
@@ -1969,61 +2039,70 @@ async function runTests() {
     sbXbx.phone.destroy();
   });
 
-  // 26. v0.17.0: Status Bar Master-Detail Split Inventory UI, Compact 1+3 Coins, Search, Inspector & Real-Estate-Only Assets
-  await check('v0170.statusBarMasterDetailInventoryAndRealEstateUi', async () => {
+  // 26. v0.18.0: Status Bar Master-Detail Split Inventory UI, Compact 1+3 Coins, Search, Inspector & Real-Estate-Only Assets
+  await check('v0180.statusBarMasterDetailInventoryAndRealEstateUi', async () => {
     const { doc } = createMockDom();
     const consoleCode = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '02-XBW_Console.js'), 'utf8');
     const statState = {
-      元数据: { schema版本: 2, 卡版本: '0.17.0', 身份锁定: true, 最后更新: '0001-01-02 18:30' },
-      身份: { 姓名: '雷克斯', 性别与代词: '男', 年龄或外观年龄: 15, 种族或出身: '云海打捞员', 身份来历: '原著主角' },
-      世界: { 作品ID: 'xb2', 大版本: '异度之刃2', 小版本: 'v0.17.0', 章节号: 1, 章节名: '第一章', 地点: { id: 'loc-1', 显示名: '阿尔斯特·阿伐利缇亚商会' }, 时间点: '0001-01-02 18:30', 模式: '主线' },
+      元数据: { schema版本: 3, 卡版本: '0.18.0', 身份锁定: true, 最后更新: '0001-01-02 18:30' },
+      身份: {
+        姓名: '雷克斯',
+        性别与代词: '男',
+        年龄或外观年龄: 15,
+        种族或出身: '云海打捞员',
+        身份来历: '原著主角',
+        阵营: '阿伐利缇亚',
+        生死状态: '存活',
+        所在地点: '阿尔斯特·阿伐利缇亚商会',
+        当前目标: '前往乐园',
+        外观与衣着: { 外貌: '', 上装: '', 下装: '', 饰品: '', 其他: '' },
+        已知信息: {},
+        当前关系标签: {},
+      },
+      世界: { 作品ID: 'xb2', 大版本: '异度之刃2', 小版本: 'v0.18.0', 章节号: 1, 章节名: '第一章', 地点: { id: 'loc-1', 显示名: '阿尔斯特·阿伐利缇亚商会' }, 时间点: '0001-01-02 18:30', 模式: '主线' },
       剧情状态: { 当前事件: 'EVT-1', 当前节点: 'N1', 下一节点: 'N2', 上一事件: '', 长期目标: '前往乐园', 剧情触发器: {} },
       持有: {
         金钱: 2400,
         硬通货: { 诺彭金币: 4, 以太结晶: 18, 起源碎片: 12 },
         装备: {
-          打捞员护目镜: { 显示名: '打捞员护目镜', 品质: '精良', 类型: '饰品', 数量或完整程度: '1件', 现实用途: '云海潜航护目', 估值: '450 信用点', 标签: ['打捞装备', '护目'] },
+          打捞员护目镜: { 显示名: '打捞员护目镜', 品质: '精良', 类型: '饰品', 位置: '头部', 数量: 1, 描述: '云海潜航护目', 估值: 450, 标签: ['打捞装备', '护目'], 已装备: true },
+          天之圣杯大剑: { 显示名: '天之圣杯大剑', 品质: '神话', 类型: '大剑', 位置: '主武器', 数量: 1, 描述: '焰之圣杯共鸣巨剑', 估值: 0, 标签: ['天之圣杯', '火属性'], 效果: { 火焰斩击: '附带高热以太爆裂伤害' }, 已装备: true },
         },
-        武器: {
-          天之圣杯大剑: { 显示名: '天之圣杯大剑', 品质: '神话', 类型: '大剑', 数量或完整程度: '1把', 现实用途: '焰之圣杯共鸣巨剑', 估值: '无价', 标签: ['天之圣杯', '火属性'], 效果: { 火焰斩击: '附带高热以太爆裂伤害' }, 已装备: true },
-        },
-        道具: {
-          恢复药瓶: { 显示名: '恢复药瓶', 品质: '普通', 类型: '消耗品', 数量或完整程度: '3瓶', 现实用途: '回复体力', 标签: ['回复'] },
+        背包: {
+          恢复药瓶: { 显示名: '恢复药瓶', 品质: '普通', 类型: '消耗品', 位置: '', 数量: 3, 描述: '回复体力', 标签: ['回复'], 已装备: false },
         },
         素材: {
-          黄金齿轮: { 显示名: '黄金齿轮', 品质: '稀有', 类型: '材料', 数量或完整程度: '5个', 现实用途: '打捞换钱', 标签: ['古物'] },
+          黄金齿轮: { 显示名: '黄金齿轮', 品质: '稀有', 类型: '材料', 位置: '', 数量: 5, 描述: '打捞换钱', 标签: ['古物'], 已装备: false },
         },
         资产: {
-          托里格镇木屋: { 显示名: '托里格镇二层木屋', 类型: '住房', 位置或归属: '古拉·托里格镇', 状态: '自住/完好', 说明: '附带小厨房与工作台的长租屋', 估值: '12,000 信用点', 标签: ['安全屋'] },
-          云海打捞小艇: { 显示名: '轻型云海打捞艇', 类型: '载具', 位置或归属: '阿伐利缇亚港3号泊位', 状态: '可出航', 说明: '装备简易卷扬机与声呐', 估值: '28,000 信用点', 标签: ['载具', '打捞'] },
+          托里格镇木屋: { 显示名: '托里格镇二层木屋', 类型: '住房', 位置: '古拉·托里格镇', 状态: '自住/完好', 描述: '附带小厨房与工作台的长租屋', 估值: 12000, 标签: ['安全屋'] },
+          云海打捞小艇: { 显示名: '轻型云海打捞艇', 类型: '载具', 位置: '阿伐利缇亚港3号泊位', 状态: '可出航', 描述: '装备简易卷扬机与声呐', 估值: 28000, 标签: ['载具', '打捞'] },
         },
-        收支账本: ['[0001-01-02 18:10] 打捞分红 (+900 信用点)｜终端已结算'],
+        _收支账本: ['[0001-01-02 18:10] 打捞分红 (+900 信用点)｜终端已结算'],
       },
       角色状态: {
-        __player__: { 显示名: '雷克斯', 金钱: 2400, 硬通货: { 诺彭金币: 4, 以太结晶: 18, 起源碎片: 12 }, 生死状态: '存活', 当前在场: true },
         'XB2-CHAR-NIA-001': {
           显示名: '尼娅',
           性别: '女',
           身份标签: '古拉御刃者',
           阵营: '伊拉打捞队',
           好感度: 62,
+          _关系阶段: '友善',
           信任度: 70,
+          _信任阶段: '深度信赖',
           情欲度: 12,
+          _情欲阶段: '平静克制',
           当前在场: true,
           生死状态: '存活',
           金钱: 680,
           硬通货: { 诺彭金币: 2, 以太结晶: 6, 起源碎片: 1 },
           背包: {
-            装备: { 双环刃: { 显示名: '双环刃', 品质: '稀有', 类型: '武器', 数量或完整程度: '1对', 现实用途: '水属性环刃武器', 已装备: true } },
-            背包: { 古拉烤鱼便当: { 显示名: '古拉烤鱼便当', 品质: '精良', 类型: '消耗品', 数量或完整程度: '1份', 现实用途: '回复体力' } },
+            装备: { 双环刃: { 显示名: '双环刃', 品质: '稀有', 类型: '武器', 位置: '主武器', 数量: 1, 描述: '水属性环刃武器', 已装备: true } },
+            背包: { 古拉烤鱼便当: { 显示名: '古拉烤鱼便当', 品质: '精良', 类型: '消耗品', 位置: '', 数量: 1, 描述: '回复体力', 已装备: false } },
             素材: { 以太矿石: '用于调合恢复药' },
           },
           资产: {
-            托里格药草铺股份: { 显示名: '托里格药草小铺', 类型: '店铺', 位置或归属: '托里格镇市集', 状态: '营业中', 说明: '与镇民合营的草药摊位', 估值: '6,500 信用点' },
-          },
-          携带物品: {
-            双环刃: '重复的旧字段应被去重',
-            毛皮斗篷: '防风保暖斗篷',
+            托里格药草铺股份: { 显示名: '托里格药草小铺', 类型: '店铺', 位置: '托里格镇市集', 状态: '营业中', 描述: '与镇民合营的草药摊位', 估值: 6500 },
           },
         },
       },
@@ -2159,7 +2238,7 @@ async function runTests() {
     assert.equal(playerMod.assets.length, 2, 'player should have 2 real-estate assets (住房 + 载具)');
     assert.ok(playerMod.assets.every(a => ['住房', '店铺', '载具'].includes(a.subType)));
     assert.equal(niaMod.assets.length, 1, 'Nia should have 1 real-estate asset (店铺)');
-    assert.equal(niaMod.inventory.装备.length, 2, 'Nia 装备 should include 双环刃 + legacy 毛皮斗篷 (deduped)');
+    assert.equal(niaMod.inventory.装备.length, 1, 'Nia 装备 should include 双环刃');
 
     // Render onto statusRoot and verify compact 1+3 coins & Master-Detail inventory pane
     con.refreshStatusBars(statState, { forceRender: true, targetRoot: statusRoot });
@@ -2196,7 +2275,7 @@ async function runTests() {
     assert.equal(rowsAfterSearch.length, 1);
     assert.ok(rowsAfterSearch[0].textContent.includes('天之圣杯大剑'));
     const detailText = invPane.querySelector('.xbw-inv-detail').textContent;
-    assert.ok(detailText.includes('神话') && detailText.includes('火焰斩击') && detailText.includes('无价'));
+    assert.ok(detailText.includes('神话') && detailText.includes('火焰斩击'));
 
     // Toggle Star ★ and Equip/Unequip directly from detail inspector!
     const starBtn = invPane.querySelector('[data-xbw-inv-star]');
@@ -2208,8 +2287,8 @@ async function runTests() {
     assert.equal(equipBtn.textContent, '卸下');
     equipBtn.click();
     await new Promise(r => setTimeout(r, 15));
-    assert.equal(mvuBox.stat_data.持有.武器.天之圣杯大剑, undefined, 'unequipped weapon should move out of 武器');
-    assert.equal(mvuBox.stat_data.持有.道具.天之圣杯大剑?.已装备, false, 'unequipped weapon should land in 道具 with 已装备:false');
+    assert.equal(mvuBox.stat_data.持有.装备.天之圣杯大剑, undefined, 'unequipped weapon should move out of 装备');
+    assert.equal(mvuBox.stat_data.持有.背包.天之圣杯大剑?.已装备, false, 'unequipped weapon should land in 背包 with 已装备:false');
 
     // Clear search and switch to 🏛️ 资产 subtab -> ONLY real estate (住房/载具) + Player ledger!
     const searchIn2 = invPane.querySelector('[data-xbw-inv-search]');
@@ -2261,7 +2340,7 @@ async function runTests() {
     assert.equal(txMsg1.transfer.status, 'accepted');
     assert.equal(txMsg1.transfer.currencyId, '信用点');
     assert.ok(txMsg1.text.includes('信用点') && txMsg1.text.includes('已收款'));
-    assert.ok(sb.statData.持有.收支账本.some(l => l.includes('终端已结算')));
+    assert.ok(sb.statData.持有._收支账本.some(l => l.includes('终端已结算')));
     // Double-settle guard must reject cleanly
     const dupSettle = await sb.phone.settleChatTransfer('dm:尼娅', txMsg1.id, 'refund');
     assert.equal(dupSettle.ok, false);
@@ -2315,6 +2394,7 @@ async function runTests() {
   // 28. v0.17.0: 4-Currency Phone Transfers (诺彭金币/以太结晶/起源碎片) & Origin Shard Gacha MVU Sync
   await check('v0170.phoneFourCurrencyTransferAndOriginShardGacha', async () => {
     const sb = createPhoneSandbox();
+    sb.phone.setGachaEnabled(true);
     sb.setLlmResponder(async opts => {
       const u = String(opts.user_input || '');
       if (u.includes('TRIGGER_NPC_ETHER_GIFT')) {
@@ -2369,7 +2449,11 @@ async function runTests() {
     const failPull = sb.phone.rollSingleResonance({ crystalType: 'legendary' });
     assert.equal(failPull.ok, false);
     assert.ok(failPull.error.includes('起源碎片不足'));
-    // Click + 测试补给 -> +15 shards synced into MVU (2 -> 17)
+    // Click + 测试补给 in Settings -> 开发者调试 -> +15 shards synced into MVU (2 -> 17)
+    sb.phone.openPhone('settings');
+    const devToggleBtn = overlay.querySelectorAll('button').find(b => b.textContent.includes('展开调试'));
+    assert.ok(devToggleBtn, 'Settings must contain collapsible 开发者调试 toggle');
+    devToggleBtn.click();
     const supplyBtn = overlay.querySelectorAll('button').find(b => b.textContent.includes('测试补给'));
     assert.ok(supplyBtn);
     supplyBtn.click();
@@ -2379,46 +2463,60 @@ async function runTests() {
     sb.phone.destroy();
   });
 
-  // 29. v0.17.1: All 110 Canon Characters Babel-Tower Starter Loadouts & One-Time Auto-Hydration (No Empty Opening Nia / No Respawn)
-  await check('v0171.all110CanonStarterLoadoutsAndAutoHydration', async () => {
+  // 29. v0.18.0: All 110 Canon Characters Babel-Tower Starter Loadouts (<XML>+YAML) & One-Time Auto-Hydration (No Empty Opening Nia / No Respawn)
+  await check('v0180.all110CanonStarterLoadoutsAndAutoHydration', async () => {
     const { doc } = createMockDom();
     const consoleCode = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '02-XBW_Console.js'), 'utf8');
     const niaWorldbookPath = path.join(ROOT, 'src', 'worldbook', 'xb2', 'char-pro', '0006_XB2-CHAR-NIA-001_尼娅.md');
     const niaWorldbookContent = fs.readFileSync(niaWorldbookPath, 'utf8');
     const niaLitePath = path.join(ROOT, 'src', 'worldbook', 'xb2', 'char-lite', '0105_XB2-CHAR-NIA-001_尼娅.md');
-    const niaLiteContent = fs.existsSync(niaLitePath) ? fs.readFileSync(niaLitePath, 'utf8') : '人物ID：XB2-CHAR-NIA-001\n显示名：尼娅\n';
+    const niaLiteContent = fs.existsSync(niaLitePath) ? fs.readFileSync(niaLitePath, 'utf8') : '人物ID: XB2-CHAR-NIA-001\n显示名: 尼娅\n';
 
     const statState = {
-      元数据: { schema版本: 2, 卡版本: '0.17.1', 身份锁定: true, 最后更新: '0001-01-01 08:20' },
-      身份: { 姓名: '徐空', 性别与代词: '男', 年龄或外观年龄: 17, 种族或出身: '云海打捞员', 身份来历: '原创旅人' },
-      世界: { 作品ID: 'xb2', 大版本: '异度之刃2', 小版本: 'v0.17.1', 章节号: 1, 章节名: '第一章', 地点: { id: 'loc-1', 显示名: '阿伐利缇亚商会' }, 时间点: '0001-01-01 08:20', 模式: '主线' },
+      元数据: { schema版本: 3, 卡版本: '0.18.0', 身份锁定: true, 最后更新: '0001-01-01 08:20' },
+      身份: {
+        姓名: '徐空',
+        性别与代词: '男',
+        年龄或外观年龄: 17,
+        种族或出身: '云海打捞员',
+        身份来历: '原创旅人',
+        阵营: '',
+        生死状态: '存活',
+        所在地点: '阿伐利缇亚商会',
+        当前目标: '探索云海',
+        外观与衣着: { 外貌: '', 上装: '', 下装: '', 饰品: '', 其他: '' },
+        已知信息: {},
+        当前关系标签: {},
+      },
+      世界: { 作品ID: 'xb2', 大版本: '异度之刃2', 小版本: 'v0.18.0', 章节号: 1, 章节名: '第一章', 地点: { id: 'loc-1', 显示名: '阿伐利缇亚商会' }, 时间点: '0001-01-01 08:20', 模式: '主线' },
       剧情状态: { 当前事件: 'EVT-1', 当前节点: 'N1', 下一节点: 'N2', 上一事件: '', 长期目标: '探索云海', 剧情触发器: {} },
-      持有: { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 装备: {}, 武器: {}, 道具: {}, 素材: {}, 资产: {}, 收支账本: [] },
+      持有: { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 装备: {}, 背包: {}, 素材: {}, 资产: {}, _收支账本: [] },
       角色状态: {
-        __player__: { 显示名: '徐空', 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 生死状态: '存活', 当前在场: true },
         'XB2-CHAR-NIA-001': {
           显示名: '尼娅',
           性别: '女',
           身份标签: '古拉御刃者',
           阵营: '伊拉打捞队',
           好感度: 55,
+          _关系阶段: '友善',
           信任度: 60,
+          _信任阶段: '深度信赖',
           情欲度: 5,
+          _情欲阶段: '平静克制',
           当前在场: true,
           生死状态: '存活',
           金钱: 0,
           硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 0 },
           背包: { 装备: {}, 背包: {}, 素材: {} },
           资产: {},
-          携带物品: {},
           初始装备已载入: false,
         },
       },
     };
     const mvuBox = { stat_data: statState };
     const wbEntries = [
-      { id: 6, uid: 6, name: '尼娅 [Pro]', comment: '尼娅 [Pro]', keys: ['XB2-CHAR-NIA-001', '尼娅'], content: niaWorldbookContent, enabled: true },
-      { id: 105, uid: 105, name: '尼娅 [Lite] [C01·P95]', comment: '尼娅 [Lite] [C01·P95]', keys: ['XB2-CHAR-NIA-001', '尼娅'], content: niaLiteContent, enabled: true },
+      { id: 6, uid: 6, name: '[本体][XB2][角色·详]XB2-CHAR-NIA-001_尼娅', comment: '[本体][XB2][角色·详]XB2-CHAR-NIA-001_尼娅', keys: ['XB2-CHAR-NIA-001', '尼娅'], content: niaWorldbookContent, enabled: true },
+      { id: 105, uid: 105, name: '[本体][XB2][角色·略]XB2-CHAR-NIA-001_尼娅', comment: '[本体][XB2][角色·略]XB2-CHAR-NIA-001_尼娅', keys: ['XB2-CHAR-NIA-001', '尼娅'], content: niaLiteContent, enabled: true },
     ];
     const winObj = {
       document: doc,
@@ -2495,7 +2593,7 @@ async function runTests() {
       for (const f of files) {
         totalProFiles += 1;
         const txt = fs.readFileSync(path.join(dir, f), 'utf8');
-        assert.ok(txt.includes('### 初始装备与背包'), `${w}/${f} missing ### 初始装备与背包`);
+        assert.ok(txt.includes('<角色档案_详') && txt.includes('初始装备与背包:'), `${w}/${f} missing <角色档案_详> 初始装备与背包`);
         const parsed = con.parseWorldbookStarterLoadout(txt);
         assert.ok(parsed, `${w}/${f} starter loadout failed to parse`);
         const equipCount = Object.keys(parsed.装备).length;
@@ -3173,7 +3271,1196 @@ async function runTests() {
     sbFallback.phone.destroy();
   });
 
-  console.log(`\nALL ${results.length} PHONE & GACHA V0.17.1 TESTS PASSED.`);
+  // 33. v0.18.0 Breaking Overhaul Guardrails: Clean Schema v3 Opening/Console/Phone, System Filter & XML/YAML Parsing
+  await check('v0180.schemaV3SystemFilterAndCleanSettlement', async () => {
+    const openingCode = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '01-XBW_Opening.js'), 'utf8');
+    const consoleCode = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '02-XBW_Console.js'), 'utf8');
+    const zodCode = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '03-Zod.js'), 'utf8');
+
+    // Opening must emit clean schema v3 without __player__, 武器/道具, 战斗力结算版本, 原著主角是否存在, 顶替所有原著主角
+    assert.ok(openingCode.includes("const BUILD = '0.18.0';"));
+    assert.ok(openingCode.includes('schema版本: 3'));
+    assert.equal(openingCode.includes('statData.角色状态 = {\n      ...(statData.角色状态 ?? {}),\n      __player__:'), false);
+    assert.equal(openingCode.includes('原著主角是否存在: true'), false);
+    assert.equal(openingCode.includes('战斗力结算版本:'), false);
+
+    // Console uses _战斗力/_关系阶段/_信任阶段/_情欲阶段/_总高潮次数/_收支账本 and 核心水晶 cleanly
+    assert.ok(consoleCode.includes("revision: 'v0.18.0-babel-r1-20261210'"));
+    assert.ok(consoleCode.includes('record.私密档案._总高潮次数'));
+    assert.ok(consoleCode.includes('record._战斗力'));
+    assert.ok(consoleCode.includes('body.核心水晶'));
+    assert.equal(consoleCode.includes('function combatPowerRuleVersion('), false);
+
+    // Zod schema uses clean v0.18.0 derived fields & strips __player__
+    assert.ok(zodCode.includes('schema版本: z.coerce.number().prefault(3)'));
+    assert.ok(zodCode.includes('delete roles.__player__;'));
+    assert.ok(zodCode.includes('_总高潮次数:'));
+
+    // Phone getActiveWorldbookDigest MUST ignore all [本体][变量]/[本体][剧情] system entries while keeping 7-work chapters/locations/rules
+    const sbFilter = createPhoneSandbox();
+    sbFilter.win.__XBW_CONSOLE__.getActiveWorldbookEntries = async () => [
+      { comment: '[本体][变量]公共函数', content: '<%_ define("xbwReadStatData", () => {}); _%>', enabled: true },
+      { comment: '[本体][剧情][mvu_plot]核心主持规则', content: '核心主持规则内部说明', enabled: true },
+      { comment: '[本体][变量]变量输出格式', content: '<UpdateVariable>内部规则</UpdateVariable>', enabled: true },
+      { comment: '[本体][XB2][章节]XB2-C01_第 1 章 相遇', content: '<章节 id="XB2-C01" work="xb2" chapter="1">\n章节核心目标:\n  - 与焰相遇\n</章节>', enabled: true },
+      { comment: '[本体][XB2][地点]XB2-LOC-GORMOTT-001_托里格镇', content: '<地点 id="XB2-LOC-GORMOTT-001" work="xb2" name="托里格镇">\n地理与风貌: 古拉中心城镇\n</地点>', enabled: true },
+    ];
+    const digest = await sbFilter.phone.getActiveWorldbookDigest();
+    assert.equal(digest.includes('公共函数'), false, '[本体][变量] must be excluded from phone digest');
+    assert.equal(digest.includes('核心主持规则'), false, '[本体][剧情] must be excluded from phone digest');
+    assert.equal(digest.includes('变量输出格式'), false, 'system format rule must be excluded from phone digest');
+    assert.ok(digest.includes('XB2-C01'), 'active 7-work chapter should appear in phone digest');
+    assert.ok(digest.includes('托里格镇'), 'active 7-work location should appear in phone digest');
+    sbFilter.phone.destroy();
+
+    // Console normalizeCommittedMvuState derives _-prefixed stages & deletes hallucinated __player__
+    const { doc } = createMockDom();
+    const statRef = {
+      元数据: { schema版本: 3, 卡版本: '0.18.0', 身份锁定: true, 最后更新: '' },
+      身份: { 姓名: '莱克斯', 性别与代词: '男', 年龄或外观年龄: 15, 阵营: '', 生死状态: '存活', 所在地点: '古拉', 当前目标: '', 外观与衣着: { 外貌: '', 上装: '', 下装: '', 饰品: '', 其他: '' }, 已知信息: {}, 当前关系标签: {} },
+      世界: { 作品ID: 'xb2', 大版本: '异度之刃2', 小版本: '异度之刃2 / 1.0', 章节号: 2, 章节名: '第二章', 地点: { id: 'xb2:c02', 显示名: '古拉' }, 时间点: '0001-01-02 10:00', 模式: '主线' },
+      剧情状态: { 待处理事件: {}, 已完成角色事件: {}, 剧情触发器: {} },
+      持有: { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 背包: {}, 素材: {}, _收支账本: [] },
+      角色状态: {
+        __player__: { 显示名: '莱克斯' },
+        'XB2-CHAR-PYRA-001': {
+          显示名: '焰',
+          好感度: 55,
+          信任度: 65,
+          情欲度: 100,
+          战力基准: 'T1 灭世天灾级·中阶',
+          战力折损: 0,
+          御刃者契合度: 'A 级（75）',
+          当前在场: true,
+          所在地点: '古拉',
+        },
+        'XB2-CHAR-MYTHRA-001': {
+          显示名: '光',
+          好感度: 60,
+          信任度: 65,
+          情欲度: 0,
+          战力基准: 'T1 灭世天灾级·高阶',
+          战力折损: 0,
+          御刃者契合度: 'A 级（75）',
+          当前在场: false,
+          所在地点: '古拉',
+          即时状态: { 同行中: true },
+        },
+      },
+      能力: { 能力条目: {}, 当前限制: {} },
+      世界线: { 原著主角处理模式: '扮演原著主角', 是否是原著主角: true, 扮演原著主角ID: 'XB2-CHAR-REX-001', 关键事件承担者: '玩家', 已发生世界线变化: {} },
+      控制: { 详细角色上限: 3, 自由探索模式: false, 后日谈模式: false, 世界书条目覆盖: {}, 手动固定详细角色: {}, 跨作品启用: true, 兽形情欲启用: false },
+    };
+    const mvuBox = { stat_data: statRef };
+    const winObj = {
+      document: doc,
+      innerWidth: 1280,
+      innerHeight: 800,
+      localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+      SillyTavern: { getContext: () => ({ chatId: 'test-v0180-console', chat: [], chatMetadata: {} }) },
+      Mvu: { getMvuData: () => mvuBox, replaceMvuData: async next => { mvuBox.stat_data = next.stat_data; return true; } },
+      toastr: { info: () => {}, warning: () => {}, error: () => {} },
+      setTimeout: fn => { fn(); return 1; },
+      clearTimeout: () => {},
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      HTMLImageElement: class {},
+    };
+    winObj.window = winObj; winObj.parent = winObj; winObj.top = winObj;
+    const cSandbox = {
+      window: winObj, document: doc, globalThis: winObj, console,
+      Math, Date, Set, Map, JSON, Number, String, Array, Object, RegExp, Error, Promise, URL, WeakSet,
+      setTimeout: winObj.setTimeout, clearTimeout: () => {},
+      Mvu: winObj.Mvu, SillyTavern: winObj.SillyTavern,
+      getCharData: () => ({ name: 'XenobladeWorld', data: { character_book: { entries: [] } } }),
+      getWorldbookNames: () => ['XenobladeWorld'],
+      getCharWorldbookNames: () => ({ primary: 'XenobladeWorld', additional: [] }),
+      getWorldbook: async () => [],
+      getLastMessageId: () => 0,
+      eventOn: () => {},
+      appendInexistentScriptButtons: () => {},
+      getButtonEvent: n => n,
+    };
+    vm.runInNewContext(consoleCode, cSandbox, { filename: '02-XBW_Console.js' });
+    await new Promise(r => setTimeout(r, 30));
+    const consoleModels = winObj.__XBW_CONSOLE__.getCharacterModels(mvuBox.stat_data);
+    const pyraModel = consoleModels.find(m => m.id === 'XB2-CHAR-PYRA-001');
+    const mythraModel = consoleModels.find(m => m.id === 'XB2-CHAR-MYTHRA-001');
+    assert.equal(pyraModel.presence, true);
+    assert.equal(mythraModel.presence, false, 'explicit 当前在场: false must not be overridden by same 所在地点 or 即时状态');
+    assert.equal(pyraModel.relationshipStage, '友善');
+    assert.equal(pyraModel.trustStage, '深度信赖');
+    assert.ok(pyraModel.combatPower && pyraModel.combatPower.startsWith('T'));
+    const ledgerCheck = await winObj.__XBW_CONSOLE__.adjustCharacterCurrency({ roleId: '__player__', currencyId: '信用点', delta: 100, summary: 'v0.18.0入账校验' });
+    assert.equal(ledgerCheck.ok, true);
+    assert.ok(Array.isArray(mvuBox.stat_data.持有._收支账本) && mvuBox.stat_data.持有._收支账本.some(l => l.includes('v0.18.0入账校验')));
+
+    // Opening runtime roundtrip emits explicit 当前在场 booleans for awake vs sleeping/absent characters
+    const oDoc = createMockDom().doc;
+    const sendTextarea = oDoc.createElement('textarea');
+    sendTextarea.id = 'send_textarea';
+    oDoc.body.append(sendTextarea);
+    const oTimers = new Set();
+    const oSetTimeout = (fn, ms) => {
+      const id = setTimeout(() => {
+        oTimers.delete(id);
+        fn();
+      }, ms);
+      oTimers.add(id);
+      return id;
+    };
+    const oClearTimeout = id => {
+      oTimers.delete(id);
+      clearTimeout(id);
+    };
+    const oWin = {
+      document: oDoc,
+      innerWidth: 1280,
+      innerHeight: 800,
+      localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+      SillyTavern: { getContext: () => ({ chatId: 'test-v0180-opening', chat: [{ is_user: false, mes: '', variables: [{}] }], chatMetadata: {} }) },
+      Mvu: { getMvuData: () => ({ stat_data: {} }), replaceMvuData: async () => true },
+      toastr: { info: () => {}, warning: () => {}, error: () => {} },
+      Event: class { constructor(t) { this.type = t; } },
+      Promise,
+      setTimeout: oSetTimeout,
+      clearTimeout: oClearTimeout,
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      __XBW_CONSOLE__: {
+        ensureBoundWorldbook: async () => 'XenobladeWorld',
+        ensureCardRegexAllowed: async () => true,
+      },
+    };
+    oWin.window = oWin; oWin.parent = oWin; oWin.top = oWin;
+    try {
+      vm.runInNewContext(openingCode, {
+        window: oWin,
+        document: oDoc,
+        globalThis: oWin,
+        console,
+        Math, Date, Set, Map, JSON, Number, String, Array, Object, RegExp, Error, Promise, URL, WeakSet,
+        setTimeout: oSetTimeout, clearTimeout: oClearTimeout,
+        Mvu: oWin.Mvu,
+        SillyTavern: oWin.SillyTavern,
+        getChatMessages: () => [],
+        eventOn: () => {},
+        getButtonEvent: n => n,
+      }, { filename: '01-XBW_Opening.js' });
+      await new Promise(r => setTimeout(r, 40));
+      const openingApi = oWin.__XBW_OPENING__;
+      assert.ok(openingApi?.buildOpeningText && openingApi?.parseOpeningMessage && openingApi?.applyOpeningState);
+      const pyraDefaults = openingApi.protagonistOpeningDefaults(openingApi.playableProtagonistById('XB2-CHAR-PYRA-001'), 'xb2');
+      assert.ok(pyraDefaults && pyraDefaults.relationships.find(r => r.character.includes('XB2-CHAR-MYTHRA-001'))?.present === false);
+      const rexDefaults = openingApi.protagonistOpeningDefaults(openingApi.playableProtagonistById('XB2-CHAR-REX-001'), 'xb2');
+      assert.ok(rexDefaults && rexDefaults.relationships.find(r => r.character.includes('XB2-CHAR-AZURDA-001'))?.present === true);
+      assert.ok(rexDefaults && rexDefaults.relationships.find(r => r.character.includes('XB2-CHAR-CORINNE-001'))?.present === false);
+      const testProfile = openingApi.blankProfile();
+      testProfile.identity.name = '焰';
+      testProfile.identityFlow = { protagonistMode: 'play_original', playedProtagonistId: 'XB2-CHAR-PYRA-001' };
+      testProfile.opening = { workId: 'xb2', work: '异度之刃2', version: '异度之刃2 / 1.0', chapter: 1, location: '阿尔特斯·云海-古代船-封印舱' };
+      testProfile.relationships = [
+        { character: '莱克斯（XB2-CHAR-REX-001）', affection: 68, trust: 75, present: true, relation: '御刃者', info: '正在身旁同行' },
+        { character: '光（XB2-CHAR-MYTHRA-001）', affection: 88, trust: 95, present: false, relation: '半身', info: '目前仍沉睡在深层意识中' },
+      ];
+      const generatedOpening = openingApi.buildOpeningText(testProfile);
+      assert.ok(generatedOpening.includes('当前在场：是') && generatedOpening.includes('当前在场：否'));
+      const parsedOpening = openingApi.parseOpeningMessage(generatedOpening);
+      assert.equal(parsedOpening.relationships.length, 2);
+      assert.equal(parsedOpening.relationships[0].present, true);
+      assert.equal(parsedOpening.relationships[1].present, false);
+      const openingStat = { 元数据: {}, 角色状态: {} };
+      openingApi.applyOpeningState(openingStat, parsedOpening);
+      assert.equal(openingStat.角色状态['XB2-CHAR-REX-001'].当前在场, true);
+      assert.equal(openingStat.角色状态['XB2-CHAR-MYTHRA-001'].当前在场, false);
+      assert.equal(openingStat.角色状态['XB2-CHAR-MYTHRA-001'].所在地点, '');
+    } finally {
+      for (const id of [...oTimers]) oClearTimeout(id);
+    }
+  });
+
+  // 34. v0.18.0 Hotfix: Spatial Reality vs Story Tail Context, Proactive Off-Scene Gating & Preset v5 Migration
+  await check('v0180.phoneSpatialRealityTailContextAndPresenceGating', async () => {
+    const capturedCalls = [];
+    const sb = createPhoneSandbox({
+      initialStatData: {
+        身份: { 姓名: '徐空', 所在地点: '古拉-营地篝火旁', 当前目标: '烤火休整' },
+        世界: { 作品ID: 'xb2', 大版本: '异度之刃2', 章节号: 2, 章节名: '第二章', 地点: { id: 'xb2:c02', 显示名: '古拉-营地篝火旁' }, 时间点: '0001-01-01 08:30', 模式: '主线' },
+        剧情状态: { 当前事件: 'XB2-C02-CAMP', 当前节点: '夜间烤火谈心' },
+        角色状态: {
+          'XB2-CHAR-NIA-001': {
+            显示名: '尼娅',
+            当前在场: true,
+            生死状态: '存活',
+            所在地点: '古拉-营地篝火旁',
+            当前目标: '靠在徐空怀里取暖',
+            好感度: 76,
+            _关系阶段: '亲密',
+            信任度: 72,
+            _信任阶段: '深度信赖',
+            情欲度: 25,
+            _情欲阶段: '微动情潮',
+            当前态度: '依恋放松',
+            当前关系标签: { 恋人同行: true },
+            即时状态: { 依偎烤火: true, 疲惫: false },
+            心里话: '赖在徐空怀里喝热茶好暖和，才不想松开',
+          },
+          'XB2-CHAR-MYTHRA-001': {
+            显示名: '光',
+            当前在场: false,
+            生死状态: '存活',
+            所在地点: '',
+            已知信息: { 开局档案: '仍在深层意识中沉睡' },
+          },
+        },
+      },
+    });
+    sb.ctx.chatMetadata.variables = { stat_data: sb.statData };
+    sb.setLlmResponder(async opts => {
+      capturedCalls.push(opts);
+      return '<sms>喂 小声点 茶都要晃洒了</sms>';
+    });
+
+    // 1. Auto-trigger MUST silently skip when all added contacts are on-scene (当前在场 === true) or sleeping/sealed
+    sb.phone.addContact('XB2-CHAR-NIA-001', { name: '尼娅' });
+    sb.phone.addContact('XB2-CHAR-MYTHRA-001', { name: '光' });
+    assert.equal(sb.phone.canCharacterSendProactiveSms('XB2-CHAR-NIA-001'), true);
+    assert.equal(sb.phone.canCharacterSendProactiveSms('XB2-CHAR-MYTHRA-001'), false, 'sleeping/locked Mythra in ch2 must be excluded');
+    const autoAllPresent = await sb.phone.triggerIncomingStoryMessage({ manual: false });
+    assert.equal(autoAllPresent, null, 'must NOT fall back to present Nia when no off-scene contact exists');
+    assert.equal(capturedCalls.length, 0, 'zero LLM calls when skipped');
+    const manualAllPresent = await sb.phone.triggerIncomingStoryMessage({ manual: true });
+    assert.equal(manualAllPresent.targetId, '');
+    assert.ok(manualAllPresent.skippedReason.includes('都在你身边'), 'manual check shows friendly hint');
+    assert.equal(capturedCalls.length, 0);
+
+    // 2. Sex-scene mode suppresses auto-trigger even when an eligible off-scene contact exists; main mode picks ONLY off-scene
+    sb.phone.addContact('XB2-CHAR-CORINNE-001', { name: '科琳' });
+    sb.statData.世界.模式 = '性爱场景';
+    sb.statData.角色状态['XB2-CHAR-CORINNE-001'] = {
+      显示名: '科琳',
+      当前在场: false,
+      生死状态: '存活',
+      所在地点: '凡塞特村',
+      好感度: 84,
+      _关系阶段: '至亲信赖',
+      信任度: 90,
+      _信任阶段: '生死相托',
+      情欲度: 0,
+      _情欲阶段: '不适用',
+      心里话: '不知道莱克斯和大家在外面吃得暖不暖和',
+    };
+    const sexSkipped = await sb.phone.triggerIncomingStoryMessage({ manual: false });
+    assert.equal(sexSkipped, null, 'sex-scene mode must suppress auto incoming SMS');
+    sb.statData.世界.模式 = '主线';
+
+    // 3. Purify dirty long floors (<think>/<lore_search>/<details>/<options>/<style>/<img>/<UpdateVariable>/[XBW_OPENING]) + tail-first truncation
+    const padEarly = '早期铺垫动作描写。'.repeat(60);
+    const padMid = '中段环境与对话推进段落。'.repeat(160);
+    sb.ctx.chat = [
+      { is_user: false, is_system: false, name: '旁白', mes: '[XBW_OPENING]\n姓名：徐空\n[/XBW_OPENING]' },
+      { is_user: false, is_system: false, name: '叙述者', mes: `${padEarly}更早楼层结尾标记_EARLIER_TAIL` },
+      { is_user: true, is_system: false, name: '徐空', mes: '把热茶递给她，顺手拢了拢她肩上的毯子。' },
+      {
+        is_user: false,
+        is_system: false,
+        name: '叙述者',
+        variables: [{ stat_data: sb.statData }],
+        mes: [
+          '<think>大段推理草稿不应该出现在小手机摘录开头_THINK_LEAK</think>',
+          '<lore_search>世界书检索结果_LORE_LEAK</lore_search>',
+          '<story_driver>剧情导演内部指令_DRIVER_LEAK</story_driver>',
+          '<details><summary>状态详情</summary>折叠样式杂项_DETAILS_LEAK</details>',
+          '<options>1. 继续烤火\n2. 回帐篷</options>',
+          '<style>.xbw-status{color:red}</style>',
+          '<!-- HTML_COMMENT_LEAK -->',
+          '<img src="https://pic.91qubaobao.com/i/test.png" alt="立绘"/>',
+          '<UpdateVariable><JSONPatch>[{"op":"replace","path":"/a","value":1}]</JSONPatch></UpdateVariable>',
+          '<StatusPlaceHolderImpl/>',
+          `正文开篇第一句_HEAD_ANCHOR。${padMid}此刻夜风轻拂，尼娅正靠在徐空怀里、双手捧着热茶杯贴在徐空腿边取暖并轻声笑话他别乱动。`,
+          '<npc_log>【幕后小剧场】角色不可知的幕后吐槽_NPCLOG_LEAK</npc_log>',
+          '<affinity>尼娅好感数值波动_AFFINITY_LEAK</affinity>',
+          '<ooc>作者说明_OOC_LEAK</ooc>',
+          '<action_options>1. 顺着毛摸</action_options>',
+          '<next_options>2. 添柴火</next_options>',
+          '<status_panel>内置面板杂项_PANEL_LEAK</status_panel>',
+          '<small_theater>幕后小剧场_THEATER_LEAK</small_theater>',
+        ].join('\n'),
+      },
+    ];
+    const transcript = sb.phone.getRecentStoryTranscript(4);
+    assert.equal(transcript.includes('THINK_LEAK'), false);
+    assert.equal(transcript.includes('LORE_LEAK'), false);
+    assert.equal(transcript.includes('DRIVER_LEAK'), false);
+    assert.equal(transcript.includes('DETAILS_LEAK'), false);
+    assert.equal(transcript.includes('继续烤火'), false);
+    assert.equal(transcript.includes('xbw-status'), false);
+    assert.equal(transcript.includes('HTML_COMMENT_LEAK'), false);
+    assert.equal(transcript.includes('[XBW_OPENING]'), false);
+    assert.equal(transcript.includes('NPCLOG_LEAK'), false, 'must strip trailing <npc_log>');
+    assert.equal(transcript.includes('AFFINITY_LEAK'), false, 'must strip trailing <affinity>');
+    assert.equal(transcript.includes('OOC_LEAK'), false, 'must strip <ooc>');
+    assert.equal(transcript.includes('顺着毛摸'), false, 'must strip <action_options>');
+    assert.equal(transcript.includes('添柴火'), false, 'must strip <next_options>');
+    assert.equal(transcript.includes('PANEL_LEAK'), false, 'must strip <status_panel>');
+    assert.equal(transcript.includes('THEATER_LEAK'), false, 'must strip <small_theater>');
+    assert.ok(transcript.includes('EARLIER_TAIL'), 'earlier floor must keep tail');
+    assert.ok(transcript.includes('HEAD_ANCHOR'), 'latest floor preserves head anchor');
+    assert.ok(transcript.includes('…（中略）…'), 'overlong latest floor uses middle elision');
+    assert.ok(transcript.includes('尼娅正靠在徐空怀里'), 'latest floor tail scene must reach prompt');
+
+    // Off-scene auto-trigger picks ONLY off-scene Corinne, NEVER on-scene Nia
+    const autoOff = await sb.phone.triggerIncomingStoryMessage({ manual: false });
+    assert.equal(autoOff?.targetId, 'XB2-CHAR-CORINNE-001');
+
+    // 4. Both manual DM (proactive=false) and proactive DM for in-scene Nia MUST inject full schema v3 anchors + anti-remote spatial rule
+    for (const isProactive of [false, true]) {
+      capturedCalls.length = 0;
+      await sb.phone.requestPrivateReply('XB2-CHAR-NIA-001', { proactive: isProactive });
+      assert.equal(capturedCalls.length, 1);
+      const fullPrompt = `${capturedCalls[0].system_prompt}\n${capturedCalls[0].user_input}`;
+      assert.ok(fullPrompt.includes('亲密'), 'must include _关系阶段');
+      assert.ok(fullPrompt.includes('依偎烤火'), 'must include active 即时状态');
+      assert.ok(fullPrompt.includes('赖在徐空怀里喝热茶好暖和'), 'must include 心里话');
+      assert.ok(fullPrompt.includes('当前空间现实（最高优先级铁律）'), 'must inject spatial reality block');
+      assert.ok(fullPrompt.includes('严禁装作异地'), `proactive=${isProactive} must forbid pretending remote`);
+      assert.ok(fullPrompt.includes('尼娅正靠在徐空怀里'), 'must include latest tail narrative');
+    }
+
+    // Off-scene Corinne gets remote communication reality
+    capturedCalls.length = 0;
+    await sb.phone.requestPrivateReply('XB2-CHAR-CORINNE-001', { proactive: false });
+    const corinnePrompt = `${capturedCalls[0].system_prompt}\n${capturedCalls[0].user_input}`;
+    assert.ok(corinnePrompt.includes('不在同一现场') && corinnePrompt.includes('隔空通讯'));
+
+    // 5. DM retry & Group retry preserve spatial reality + tail worldCtx (no 320-char cutoff / no missing worldCtx)
+    let dmRetryTurn = 0;
+    sb.setLlmResponder(async opts => {
+      capturedCalls.push(opts);
+      dmRetryTurn += 1;
+      if (dmRetryTurn === 1) return '尼娅性格嘴硬心软，决定用终端发消息吐槽徐空烤火的事情。';
+      return '<sms>干嘛又看我 喝茶</sms>';
+    });
+    capturedCalls.length = 0;
+    await sb.phone.requestPrivateReply('XB2-CHAR-NIA-001', { proactive: false });
+    assert.equal(capturedCalls.length, 2);
+    const dmRetryPrompt = `${capturedCalls[1].system_prompt}\n${capturedCalls[1].user_input}`;
+    assert.ok(dmRetryPrompt.includes('严禁装作异地') && dmRetryPrompt.includes('尼娅正靠在徐空怀里'), 'DM retry must retain spatial reality & tail narrative');
+
+    const grpId = 'g_camp_trio';
+    sb.ctx.chatMetadata.xbw_phone_state.groups[grpId] = {
+      id: grpId,
+      name: '营火三人组',
+      memberIds: ['XB2-CHAR-NIA-001', 'XB2-CHAR-CORINNE-001'],
+      unread: 0,
+      messages: [],
+    };
+    sb.emitEvent('chat_changed');
+    let grpRetryTurn = 0;
+    sb.setLlmResponder(async opts => {
+      capturedCalls.push(opts);
+      grpRetryTurn += 1;
+      if (grpRetryTurn === 1) return '尼娅和科琳正在群里互相询问近况，性格各异。';
+      return '<sms from="尼娅">火快熄了 递根柴</sms>';
+    });
+    capturedCalls.length = 0;
+    await sb.phone.requestGroupReplies(grpId, { promptHint: '聊聊现状' });
+    assert.equal(capturedCalls.length, 2);
+    const grpInitialPrompt = `${capturedCalls[0].system_prompt}\n${capturedCalls[0].user_input}`;
+    const grpRetryPrompt = `${capturedCalls[1].system_prompt}\n${capturedCalls[1].user_input}`;
+    assert.ok(grpInitialPrompt.includes('依偎烤火') && grpInitialPrompt.includes('赖在徐空怀里喝热茶好暖和'));
+    assert.ok(grpRetryPrompt.includes('当前情境：') && grpRetryPrompt.includes('尼娅正靠在徐空怀里'), 'group retry must include worldCtx');
+
+    // 6. Preset schemaRev 4 -> 5 auto-migration keeps user params while custom presets stay untouched
+    const migratedBuiltIn = sb.phone.normalizePhonePromptPreset({
+      id: 'default_xbw_sms',
+      builtIn: true,
+      schemaRev: 4,
+      temperature: 0.77,
+      prompts: [{ id: 'old', role: 'system', content: 'old text' }],
+    });
+    assert.equal(migratedBuiltIn.schemaRev, 5);
+    assert.equal(migratedBuiltIn.temperature, 0.77);
+    assert.ok(migratedBuiltIn.prompts.some(b => b.content.includes('空间与在场铁律')));
+    const customUntouched = sb.phone.normalizePhonePromptPreset({
+      id: 'user_custom_1',
+      name: '我的自定义',
+      builtIn: false,
+      schemaRev: 3,
+      prompts: [{ id: 'c1', role: 'system', content: '绝对保留用户内容' }],
+    });
+    assert.equal(customUntouched.schemaRev, 3);
+    assert.equal(customUntouched.prompts[0].content, '绝对保留用户内容');
+
+    // 7. Realistic Mie-preset floor with <story_scene>...</story_scene> + 1200+ chars trailing <memory_log>/<wlog>/<status>/<char_state>
+    const scenePad = '码头海风轻吹，货栈灯火通明。'.repeat(55);
+    const trailingLogPad = '【平行线事件】阿伐利缇亚商人正在清点货物与潜在事件概率85%记录。'.repeat(28);
+    sb.ctx.chat = [
+      { is_user: true, is_system: false, name: '徐空', mes: '走吧，焰。' },
+      {
+        is_user: false,
+        is_system: false,
+        name: '叙述者',
+        variables: [{ stat_data: sb.statData }],
+        mes: [
+          '<think>内部思考不应该进入正文</think>',
+          `<story_scene>${scenePad}焰落后半步站在徐空身侧，随时准备跟着徐空的脚步行动_STORY_SCENE_TAIL。<xbw_msg from="焰" to="徐空">别走太快呀</xbw_msg></story_scene>`,
+          `<memory_log>${trailingLogPad}MEMORY_LOG_LEAK</memory_log>`,
+          `<wlog>【下回合NPC潜在行动】WLOG_LEAK${'补充日志。'.repeat(50)}</wlog>`,
+          `<status>【当前状态】正常 STATUS_TAG_LEAK</status>`,
+          '<char_state>CHAR_STATE_LEAK</char_state>',
+          '<world_log>WORLD_LOG_LEAK</world_log>',
+          '<event_log>EVENT_LOG_LEAK</event_log>',
+          '<parallel_events>PARALLEL_EVENTS_LEAK</parallel_events>',
+        ].join('\n'),
+      },
+    ];
+    const mieWorldCtx = await sb.phone.buildWorldAndStoryContext();
+    assert.ok(mieWorldCtx.includes('STORY_SCENE_TAIL'), 'buildWorldAndStoryContext must preserve <story_scene> tail');
+    assert.ok(mieWorldCtx.includes('别走太快呀'), 'must keep <xbw_msg> transcription inside <story_scene>');
+    for (const leaked of ['MEMORY_LOG_LEAK', 'WLOG_LEAK', 'STATUS_TAG_LEAK', 'CHAR_STATE_LEAK', 'WORLD_LOG_LEAK', 'EVENT_LOG_LEAK', 'PARALLEL_EVENTS_LEAK', '平行线事件', '下回合NPC潜在行动']) {
+      assert.equal(mieWorldCtx.includes(leaked), false, `must NOT leak ${leaked} into worldCtx`);
+    }
+    sb.phone.destroy();
+  });
+
+  // 36. Smartphone OS Home Screen, 6 App Icons, Desktop & Per-Chat Custom Wallpapers
+  await check('ui.homeScreenDesktopAndPerChatWallpapers', () => {
+    const sb = createPhoneSandbox();
+    sb.phone.addContact('尼娅', { name: '尼娅', customAvatarUrl: 'https://pic.91qubaobao.com/i/m2Dk4wOfNg51.webp' });
+    sb.phone.addContact('梅勒芙', { name: '梅勒芙' });
+    const rawSt = sb.ctx.chatMetadata.xbw_phone_state;
+    rawSt.chats['尼娅'] = { unread: 2, lastActive: Date.now(), messages: [{ id: 'm1', sender: '尼娅', senderName: '尼娅', text: '在吗', time: '09:00', seqId: 1 }] };
+
+    // 1. Default openPhone() lands on Desktop Home Screen with widget + 5 core app icons (gacha off by default), then 6 once enabled
+    sb.phone.openPhone();
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    assert.ok(overlay.querySelector('.xbw-p-shell.is-home-screen'), 'openPhone() must start on Desktop Home Screen');
+    assert.ok(overlay.querySelector('.xbw-p-home-widget'), 'Home Screen must show world status widget');
+    assert.equal(overlay.querySelector('.xbw-p-nav'), null, 'Home Screen must not render bottom nav');
+    const defaultTiles = overlay.querySelectorAll('.xbw-p-app-tile');
+    assert.equal(defaultTiles.length, 5, 'Default Home Screen must show 5 core app icons while gacha is off');
+    assert.deepEqual(defaultTiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '壁纸', '连接']);
+    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-five-apps'), '5-icon Home Screen must apply .is-five-apps symmetrical grid class');
+
+    sb.phone.setGachaEnabled(true);
+    const tiles = overlay.querySelectorAll('.xbw-p-app-tile');
+    assert.equal(tiles.length, 6, 'Home Screen must show 6 app icons once gacha is enabled');
+    assert.deepEqual(tiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '同调', '壁纸', '连接']);
+    assert.equal(overlay.querySelector('.xbw-p-app-badge')?.textContent, '2', 'Messages app icon must show unread badge');
+
+    // 2. Launch 壁纸 app -> lightweight Home gesture bar (.xbw-p-nav.is-home-bar) & top ⌂ 桌面 button -> click returns Home
+    tiles.find(t => t.dataset.appId === 'wallpaper').click();
+    assert.ok(overlay.querySelector('.xbw-p-wall-editor'), 'clicking 壁纸 tile must open wallpaper editor');
+    assert.ok(overlay.querySelector('.xbw-p-nav.is-home-bar'), 'inside app must show lightweight Home gesture bar');
+    assert.ok(overlay.querySelector('.xbw-p-icon-btn.is-home-btn'), 'inside app statusbar must show ⌂ 桌面 button');
+    overlay.querySelector('.xbw-p-home-pill').click();
+    assert.ok(overlay.querySelector('.xbw-p-shell.is-home-screen'), 'Home gesture pill must return to Home Screen');
+
+    // 3. Desktop Wallpaper presets, unsafe URL rejection, dim/blur sliders & localStorage persistence
+    const badRes = sb.phone.saveDesktopWallpaper({ mode: 'url', url: 'javascript:alert(1)' });
+    assert.equal(badRes.wallpaper.mode, 'default', 'unsafe javascript: wallpaper URL must be rejected');
+    const htmlDataRes = sb.phone.saveDesktopWallpaper({ mode: 'upload', dataUrl: 'data:text/html,<script>1</script>' });
+    assert.equal(htmlDataRes.wallpaper.mode, 'default', 'non-raster data:text/html upload must be rejected');
+
+    sb.phone.openPhone('wallpaper');
+    const xb2Preset = overlay.querySelectorAll('.xbw-p-wall-preset').find(b => b.textContent.includes('XB2'));
+    assert.ok(xb2Preset, 'must show XB2 preset tile');
+    xb2Preset.click();
+    assert.equal(sb.phone.getDesktopWallpaper().mode, 'preset');
+    assert.equal(sb.phone.getDesktopWallpaper().presetId, 'xb2');
+    const rangeInputs = overlay.querySelectorAll('input.xbw-p-wall-range');
+    assert.equal(rangeInputs.length, 2, 'must render dim and blur range sliders');
+    rangeInputs[0].value = '60';
+    rangeInputs[0].dispatchEvent({ type: 'change', target: rangeInputs[0] });
+    rangeInputs[1].value = '6';
+    rangeInputs[1].dispatchEvent({ type: 'change', target: rangeInputs[1] });
+    assert.equal(sb.phone.getDesktopWallpaper().dim, 60);
+    assert.equal(sb.phone.getDesktopWallpaper().blur, 6);
+
+    sb.phone.goHome();
+    const homeWallImg = overlay.querySelector('.xbw-p-shell.has-home-wall .xbw-p-wall-layer.is-desktop img.xbw-p-wall-img');
+    assert.ok(homeWallImg, 'Home Screen must render desktop wallpaper image');
+    assert.equal(homeWallImg.src, 'https://pic.91qubaobao.com/i/W1YiTa4f0bUM.webp');
+    assert.equal(homeWallImg.referrerPolicy, 'no-referrer');
+    assert.equal(homeWallImg.loading, 'lazy');
+    assert.ok(sb.win.localStorage.getItem('xenoblade-world:phone-wallpapers:v1')?.includes('W1YiTa4f0bUM.webp'), 'desktop wallpaper must persist in localStorage');
+
+    // Settings shortcut must also expose desktop wallpaper customization
+    sb.phone.openPhone('settings');
+    assert.ok(overlay.textContent.includes('桌面壁纸：XB2'), 'Settings must display current desktop wallpaper label');
+    const toggleWallInSet = overlay.querySelectorAll('button').find(b => b.textContent === '快捷设置');
+    assert.ok(toggleWallInSet);
+    toggleWallInSet.click();
+    assert.ok(overlay.querySelector('.xbw-p-wall-editor'), 'Settings quick toggle must open shared wallpaper editor');
+
+    // 4. QuotaExceededError protection must keep previous saved wallpaper intact
+    const origSetItem = sb.win.localStorage.setItem;
+    sb.win.localStorage.setItem = (k, v) => {
+      if (k === 'xenoblade-world:phone-wallpapers:v1') {
+        const err = new Error('QuotaExceededError');
+        err.name = 'QuotaExceededError';
+        throw err;
+      }
+      return origSetItem.call(sb.win.localStorage, k, v);
+    };
+    const qRes = sb.phone.saveDesktopWallpaper({ mode: 'url', url: 'https://example.com/big.webp' });
+    assert.equal(qRes.ok, false);
+    assert.equal(qRes.quotaExceeded, true);
+    assert.equal(sb.phone.getDesktopWallpaper().presetId, 'xb2', 'failed quota write must keep prior wallpaper intact');
+    sb.win.localStorage.setItem = origSetItem;
+
+    // 5. Per-Contact Chat Wallpaper isolation, portrait/avatar one-tap, error fallback & cross-reload persistence
+    sb.phone.openPhoneToChat('dm:尼娅');
+    const wallBtn = overlay.querySelectorAll('.xbw-p-chat-head button').find(b => b.textContent === '背景');
+    assert.ok(wallBtn, 'conversation header must include 背景 button');
+    wallBtn.click();
+    const useAvatarBtn = overlay.querySelectorAll('button').find(b => b.textContent.includes('使用该角色立绘/头像'));
+    assert.ok(useAvatarBtn && !useAvatarBtn.disabled, '尼娅 with customAvatarUrl must enable one-tap portrait/avatar chat wallpaper');
+    useAvatarBtn.click();
+    assert.equal(sb.phone.getChatWallpaper('dm:尼娅').mode, 'avatar');
+    const chatWallImg = overlay.querySelector('.xbw-p-chat-stage.has-chat-wall .xbw-p-wall-layer.is-chat img.xbw-p-wall-img');
+    assert.ok(chatWallImg, '尼娅 chat stage must render per-contact background image');
+    assert.equal(chatWallImg.src, 'https://pic.91qubaobao.com/i/m2Dk4wOfNg51.webp');
+    assert.equal(overlay.querySelector('.xbw-p-chat-head .is-accent')?.textContent, '同步', 'first .is-accent in chat head must remain 同步 button');
+
+    // Switching to 梅勒芙 must stay isolated on default until set independently
+    sb.phone.openPhoneToChat('dm:梅勒芙');
+    assert.equal(sb.phone.getChatWallpaper('dm:梅勒芙').mode, 'default');
+    assert.equal(overlay.querySelector('.xbw-p-chat-stage.has-chat-wall'), null, '梅勒芙 must NOT inherit 尼娅 wallpaper');
+    sb.phone.saveChatWallpaper('dm:梅勒芙', { mode: 'preset', presetId: 'torna', dim: 50, blur: 4 });
+    sb.phone.openPhoneToChat('dm:尼娅');
+    assert.equal(sb.phone.getChatWallpaper('dm:尼娅').mode, 'avatar', '尼娅 wallpaper must stay intact');
+
+    // Broken image fallback cleans up cleanly
+    const liveChatImg = overlay.querySelector('.xbw-p-chat-stage.has-chat-wall img.xbw-p-wall-img');
+    liveChatImg.dispatchEvent({ type: 'error', target: liveChatImg });
+    assert.equal(overlay.querySelector('.xbw-p-wall-layer.is-chat img.xbw-p-wall-img'), null, 'failed wallpaper image must remove broken img cleanly');
+
+    // Reload persistence check across fresh sandbox
+    const savedEntries = Object.fromEntries(sb.storageMap);
+    sb.phone.destroy();
+    const sb2 = createPhoneSandbox({ initialStorage: savedEntries });
+    assert.equal(sb2.phone.getDesktopWallpaper().presetId, 'xb2');
+    assert.equal(sb2.phone.getDesktopWallpaper().dim, 60);
+    assert.equal(sb2.phone.getChatWallpaper('dm:尼娅').mode, 'avatar');
+    assert.equal(sb2.phone.getChatWallpaper('dm:梅勒芙').presetId, 'torna');
+    sb2.phone.clearChatWallpaper('dm:尼娅');
+    sb2.phone.resetDesktopWallpaper();
+    assert.equal(sb2.phone.getChatWallpaper('dm:尼娅').mode, 'default');
+    assert.equal(sb2.phone.getDesktopWallpaper().mode, 'default');
+    sb2.phone.destroy();
+  });
+
+  // 37. Core Resonance v2.0: 36 WebP Assets, Idempotent Play Bounties, 4-Track Drops, 10-Pull, Batch Release & Starlight Shop
+  await check('gacha.v2RewardsMilestonesTenPullStarlightShopAndAssets', async () => {
+    const sb = createPhoneSandbox();
+
+    // 1. Verify all 36 unique verified WebP URLs across GACHA_UI_ASSETS (14) + RARE_BLADE_POOL (22)
+    const assets = sb.phone.GACHA_UI_ASSETS;
+    const bladeAvatars = sb.phone.getRareBladePool().map(b => b.avatar);
+    assert.equal(bladeAvatars.length, 22);
+    const all36 = [
+      assets.altarBg,
+      ...Object.values(assets.crystals),
+      ...Object.values(assets.rewards),
+      ...bladeAvatars,
+    ];
+    assert.equal(all36.length, 36, 'must register all 36 Gacha & Rare Blade WebP assets');
+    assert.equal(all36.every(u => /^https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp$/.test(u)), true);
+    assert.equal(new Set(all36).size, 36, 'all 36 Gacha WebP URLs must be unique');
+
+    // 2. Verify Home badge, Gacha Altar UI (no +测试补给 button on main screen), 4 subtabs & 22 blade WebP avatars
+    sb.statData.世界.章节号 = 2;
+    sb.statData.角色状态['XB2-CHAR-NIA-001'] = { 显示名: '尼娅', 好感度: 55, 已知信息: { 属性: '水' } };
+    sb.ctx.chat = [
+      { is_user: false, is_system: false, name: '叙述者', mes: '开场白' },
+      { is_user: true, is_system: false, name: '雷克斯', mes: '出发！' },
+      { is_user: false, is_system: false, name: '叙述者', mes: '来到广场' },
+      { is_user: true, is_system: false, name: '雷克斯', mes: '看看四周' },
+      { is_user: false, is_system: false, name: '叙述者', mes: '遇见尼娅' },
+      { is_user: true, is_system: false, name: '雷克斯', mes: '打招呼', variables: [{ stat_data: sb.statData }] },
+    ]; // 5 effective exploration floors
+    sb.phone.setGachaEnabled(true);
+    sb.phone.openPhone('home');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const gachaBadge = overlay.querySelector('.xbw-p-app-tile.is-app-gacha .xbw-p-app-badge.is-milestone');
+    assert.ok(gachaBadge && Number(gachaBadge.textContent) >= 5, 'Home 同调 icon must show unclaimed bounty badge');
+
+    sb.phone.openPhone('gacha');
+    assert.equal(overlay.querySelectorAll('button').some(b => b.textContent.includes('测试补给')), false, '+测试补给 must NOT appear on Gacha main screen');
+    assert.equal(overlay.querySelectorAll('.xbw-p-gacha-subtab').length, 4, 'Gacha must expose 4 compact subtabs');
+    const altarBg = overlay.querySelector('img.xbw-p-gacha-altar-bg');
+    assert.ok(altarBg && altarBg.src === assets.altarBg && altarBg.referrerPolicy === 'no-referrer');
+    const crystalImg = overlay.querySelector('img.xbw-p-crystal-img');
+    assert.ok(crystalImg && crystalImg.src === assets.crystals.rare);
+
+    // 3. Idempotent Play-to-Earn Milestone Bounties (immune to Swipe / affection fluctuation)
+    const msBefore = sb.phone.getUnclaimedMilestoneSummary();
+    // welcome(15) + 5 floors(10) + chapter xb2:2(10) + 4 existing NPCs meet(12) + meet Nia(3) + aff 30(4) + aff 50(6) = 60
+    assert.equal(msBefore.totalShards, 60);
+    // Simulate Swipe / drop affection -> re-scan -> must NOT create extra floors or duplicate milestones
+    sb.emitEvent('message_swiped');
+    sb.statData.角色状态['XB2-CHAR-NIA-001'].好感度 = 25;
+    sb.emitEvent('message_received');
+    sb.statData.角色状态['XB2-CHAR-NIA-001'].好感度 = 60;
+    sb.emitEvent('message_received');
+    assert.equal(sb.phone.getUnclaimedMilestoneSummary().totalShards, 60, 'Swipe & affection dip/re-cross must stay idempotent');
+
+    const claimed = sb.phone.claimAllGachaMilestones();
+    assert.equal(claimed.ok, true);
+    assert.equal(claimed.totalShards, 60);
+    await new Promise(r => setTimeout(r, 15));
+    assert.equal(sb.phone.getLiveOriginShards(), 70); // 10 starter + 60 claimed
+    assert.equal(sb.statData.持有.硬通货.起源碎片, 70);
+    assert.equal(sb.phone.getUnclaimedMilestoneSummary().count, 0, 'all milestones claimed -> 0 remaining');
+    assert.ok(sb.statData.持有.背包['勇气增幅器']?.数量 >= 3, 'claimed milestone boosters must sync into MVU 背包');
+
+    // 4. Ten-Pull (90% Discount: common 9 / rare 27 / legendary 45 shards, >=1 High-Grade Guarantee & +5 Starlight Bonus)
+    assert.equal(sb.phone.computeBatchShardCost('rare', 10), 27);
+    assert.equal(sb.phone.computeBatchShardCost('common', 10), 9);
+    const batch10 = sb.phone.rollResonanceBatch({
+      count: 10,
+      crystalType: 'common',
+      boosterId: 'justice',
+      boosterPerPull: 1,
+      rng: () => 0.99, // misses rare & 10*5 pity < 100 -> first 9 are Common Blades, 10th MUST trigger ten-pull High-Grade Guarantee!
+    });
+    assert.equal(batch10.ok, true);
+    assert.equal(batch10.count, 10);
+    assert.equal(batch10.shardCost, 9);
+    assert.equal(batch10.tenPullStarlightBonus, 5);
+    assert.equal(sb.phone.getLiveOriginShards(), 61); // 70 - 9
+    assert.equal(batch10.results[9].result.isTenPullGuarantee, true);
+    assert.equal(batch10.results[9].result.isHighGradeItem, true);
+    // 10 * 1 starlight + 5 bonus = 15
+    assert.equal(sb.phone.getState().gacha.starlightCores, 15);
+
+    // 5. Batch Common Blade Dismantle (+1 booster, +4 starlight, +6 pity per blade) & MVU Bag Sync
+    const commonBefore = sb.phone.getState().gacha.commonBlades.length;
+    assert.equal(commonBefore, 9);
+    const batchRel = sb.phone.releaseAllCommonBlades();
+    assert.equal(batchRel.ok, true);
+    assert.equal(batchRel.releasedCount, 9);
+    assert.equal(batchRel.starlightGained, 36); // 9 * 4 -> total starlight = 15 + 36 = 51
+    assert.equal(sb.phone.getState().gacha.commonBlades.length, 0);
+    assert.equal(sb.phone.getState().gacha.pityPoints, 99, 'pityPoints caps at 99 after dismantling');
+
+    // Next pull from 99 pity MUST trigger 100-pity Rare Blade and reset pityPoints to 0
+    const pityHit = sb.phone.rollSingleResonance({ crystalType: 'common', rng: () => 0.99 });
+    assert.equal(pityHit.pityTriggered, true);
+    assert.equal(pityHit.result.isRare, true);
+    assert.equal(sb.phone.getState().gacha.pityPoints, 0);
+
+    // 6. All 4 Non-Rare Tracks (Core Chip 35%, Dessert 25%, Booster 20%, Common Blade 20%) + MVU Bag Sync
+    const makeSeqRng = arr => { let i = 0; return () => arr[i++ % arr.length]; };
+    const chipRoll = sb.phone.rollSingleResonance({ crystalType: 'common', rng: makeSeqRng([0.95, 0.10, 0.50]) });
+    assert.equal(chipRoll.result.rewardKind, 'core_chip');
+    await new Promise(r => setTimeout(r, 10));
+    assert.ok(sb.statData.持有.背包[chipRoll.result.itemKey], 'Core Chip drop must write into MVU 持有.背包');
+
+    const giftRoll = sb.phone.rollSingleResonance({ crystalType: 'common', rng: makeSeqRng([0.95, 0.45, 0.50]) });
+    assert.equal(giftRoll.result.rewardKind, 'pouch_gift');
+    await new Promise(r => setTimeout(r, 10));
+    assert.ok(sb.statData.持有.背包[giftRoll.result.itemKey], 'Dessert gift drop must write into MVU 持有.背包');
+
+    const boosterRoll = sb.phone.rollSingleResonance({ crystalType: 'common', rng: makeSeqRng([0.95, 0.70, 0.10]) });
+    assert.equal(boosterRoll.result.rewardKind, 'booster_pack');
+
+    const commonRoll = sb.phone.rollSingleResonance({ crystalType: 'common', rng: () => 0.99 });
+    assert.equal(commonRoll.result.rewardKind, 'common_blade');
+
+    // 7. Starlight Shop Redemption & All-22 Graduation Conversion (+25 Starlight)
+    // Gift enough starlight by pre-filling 21 blades, redeeming KOS-MOS (120), then rolling post-22 graduation echo
+    const st = sb.ctx.chatMetadata.xbw_phone_state;
+    const other21 = sb.phone.getRareBladePool().filter(b => b.id !== 'XB2-BLADE-KOSMOS-001').map(b => b.id);
+    st.gacha.ownedRareIds = [...other21];
+    st.gacha.starlightCores = 140;
+    sb.phone.openPhone('gacha'); // reload updated metadata into phoneState
+    overlay.querySelector('[data-subtab="shop"]').click();
+    assert.ok(overlay.textContent.includes('当前余额 140 星辉晶核'));
+    const shopKosmos = sb.phone.redeemStarlightItem('ssr_kosmos');
+    assert.equal(shopKosmos.ok, true);
+    assert.equal(shopKosmos.blade.id, 'XB2-BLADE-KOSMOS-001');
+    assert.equal(sb.phone.getState().gacha.ownedRareIds.length, 22);
+    assert.equal(sb.phone.getState().gacha.starlightCores, 20);
+
+    // Redeem Epic Core Chip from shop (cost 15) -> 5 left, item added to MVU bag
+    const shopChip = sb.phone.redeemStarlightItem('epic_core_chip');
+    assert.equal(shopChip.ok, true);
+    await new Promise(r => setTimeout(r, 10));
+    assert.ok(sb.statData.持有.背包[shopChip.item.itemKey]);
+
+    // Roll when 22/22 owned -> triggers Graduation Conversion (+25 Starlight + 1 Booster)
+    const gradRoll = sb.phone.rollSingleResonance({ crystalType: 'legendary', rng: () => 0.10 });
+    assert.equal(gradRoll.ok, true);
+    assert.equal(gradRoll.result.isDuplicateConversion, true);
+    assert.equal(gradRoll.result.starlightConverted, 25);
+    assert.ok(sb.phone.getState().gacha.starlightCores >= 30);
+
+    // Verify Codex view renders KOS-MOS WebP avatar cleanly
+    sb.phone.openPhone('gacha');
+    overlay.querySelector('[data-subtab="codex"]').click();
+    const kosmosImg = overlay.querySelectorAll('img').find(img => img.src === 'https://pic.91qubaobao.com/i/vbc3kxLo0pBd.webp');
+    assert.ok(kosmosImg, 'Codex must render KOS-MOS WebP avatar');
+
+    sb.phone.destroy();
+  });
+
+  // 38. v0.18.0: pic.91qubaobao.com migration, 90 WebP character assets, 0ms zero-ghost switch, L1 LRU + fallback + 60s failure TTL
+  await check('media.domainMigrationZeroGhostSwitchAndCache', async () => {
+    const openingSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '01-XBW_Opening.js'), 'utf8');
+    const consoleSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '02-XBW_Console.js'), 'utf8');
+    const phoneSrc = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '04-XBW_Phone.js'), 'utf8');
+
+    const oldAssetUrlRe = /https?:\/\/img\.ghuaoi\.cc\.cd\b/;
+    assert.equal(oldAssetUrlRe.test(openingSrc), false, '01-XBW_Opening.js must have zero primary URLs on old domain');
+    assert.equal(oldAssetUrlRe.test(consoleSrc), false, '02-XBW_Console.js must have zero primary URLs on old domain');
+    assert.equal(oldAssetUrlRe.test(phoneSrc), false, '04-XBW_Phone.js must have zero primary URLs on old domain');
+    assert.ok((openingSrc.match(/https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp/g) || []).length >= 16);
+    assert.ok((phoneSrc.match(/https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp/g) || []).length >= 68);
+    assert.equal(/https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.png\b/.test(consoleSrc), false, 'All 90 console character PNGs must be migrated to .webp');
+    assert.ok((consoleSrc.match(/https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp/g) || []).length >= 120);
+    assert.ok(consoleSrc.includes('static.wikia.nocookie.net'), 'Legacy Wikia compatibility preserved');
+    assert.ok(consoleSrc.includes('.xbw-img-pending{opacity:0!important;transition:none!important}'));
+
+    // Build real 02-XBW_Console sandbox under simulated LAN HTTP (caches === undefined)
+    const { doc } = createMockDom();
+    let fakeNow = 100000;
+    class MockDate extends Date { static now() { return fakeNow; } }
+    let blobSeq = 0;
+    const createdBlobs = [];
+    const revokedBlobs = [];
+    const mockUrlApi = {
+      createObjectURL: () => {
+        const u = `blob:http://192.168.1.10:8123/${++blobSeq}`;
+        createdBlobs.push(u);
+        return u;
+      },
+      revokeObjectURL: u => { revokedBlobs.push(u); },
+    };
+
+    const fetchDeferreds = new Map();
+    const fetchCounts = new Map();
+    let failAllHosts = new Set();
+    let failPrimaryOnly = new Set();
+    let immediateFetch = false;
+
+    const mockFetch = async url => {
+      const clean = String(url);
+      fetchCounts.set(clean, (fetchCounts.get(clean) || 0) + 1);
+      if (clean.startsWith('https://pic.91qubaobao.com/') && failPrimaryOnly.has(clean)) {
+        return { ok: false, status: 502, type: 'cors', headers: { get: () => '' } };
+      }
+      if (failAllHosts.has(clean) || (clean.startsWith('https://img.ghuaoi.cc.cd/') && failAllHosts.has(clean.replace('https://img.ghuaoi.cc.cd/', 'https://pic.91qubaobao.com/')))) {
+        return { ok: false, status: 404, type: 'cors', headers: { get: () => '' } };
+      }
+      if (immediateFetch) {
+        return {
+          ok: true,
+          status: 200,
+          type: 'cors',
+          headers: { get: () => 'image/webp' },
+          clone() { return this; },
+          blob: async () => ({ size: 1234, type: 'image/webp' }),
+        };
+      }
+      return new Promise(resolve => {
+        if (!fetchDeferreds.has(clean)) fetchDeferreds.set(clean, []);
+        fetchDeferreds.get(clean).push(() => resolve({
+          ok: true,
+          status: 200,
+          type: 'cors',
+          headers: { get: () => 'image/webp' },
+          clone() { return this; },
+          blob: async () => ({ size: 2048, type: 'image/webp' }),
+        }));
+      });
+    };
+
+    const resolveUrl = u => {
+      const list = fetchDeferreds.get(u) || [];
+      while (list.length) list.shift()();
+    };
+
+    const statState = {
+      元数据: { schema版本: 3, 卡版本: '0.18.0', 身份锁定: true, 最后更新: '0001-01-02 18:30' },
+      身份: { 姓名: '雷克斯', 性别与代词: '男', 年龄或外观年龄: 15, 种族或出身: '打捞员', 身份来历: '原著主角', 阵营: '阿伐利缇亚', 生死状态: '存活', 所在地点: '古拉', 当前目标: '前往乐园', 外观与衣着: {}, 已知信息: {}, 当前关系标签: {} },
+      世界: { 作品ID: 'xb2', 大版本: '异度之刃2', 小版本: 'v0.18.0', 章节号: 1, 章节名: '第一章', 地点: { id: 'loc-1', 显示名: '古拉·托里格镇' }, 时间点: '0001-01-02 18:30', 模式: '主线' },
+      剧情状态: { 当前事件: 'E1', 当前节点: 'N1', 下一节点: 'N2', 上一事件: '', 长期目标: '前往乐园', 剧情触发器: {} },
+      持有: { 金钱: 1000, 硬通货: { 诺彭金币: 2, 以太结晶: 5, 起源碎片: 10 }, 装备: {}, 背包: {}, 素材: {}, 资产: {}, _收支账本: [] },
+      角色状态: {
+        'XB2-CHAR-TORA-001': { 显示名: '托拉', 性别: '男', 好感度: 55, 信任度: 60, 当前在场: true, 生死状态: '存活' },
+        'XB2-CHAR-POPPI-001': { 显示名: '花', 性别: '女', 好感度: 60, 信任度: 70, 当前在场: true, 生死状态: '存活' },
+        'XB2-CHAR-ZEKE-001': { 显示名: '齐格', 性别: '男', 好感度: 50, 信任度: 55, 当前在场: true, 生死状态: '存活' },
+        'XB2-CHAR-MORAG-001': { 显示名: '梅勒芙', 性别: '女', 好感度: 52, 信任度: 58, 当前在场: true, 生死状态: '存活' },
+      },
+    };
+    const mvuBox = { stat_data: statState };
+    const idleQueue = [];
+    const winObj = {
+      document: doc,
+      innerWidth: 390,
+      innerHeight: 844,
+      URL: mockUrlApi,
+      fetch: mockFetch,
+      caches: undefined, // Simulate non-secure LAN HTTP where Cache API is absent
+      Date: MockDate,
+      navigator: {},
+      localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
+      SillyTavern: { getContext: () => ({ chatId: 'test-media-38', chat: [], chatMetadata: {} }) },
+      Mvu: { getMvuData: () => mvuBox, replaceMvuData: async next => { mvuBox.stat_data = next.stat_data; return true; } },
+      toastr: { info: () => {}, warning: () => {}, error: () => {} },
+      setTimeout,
+      clearTimeout,
+      requestIdleCallback: fn => { idleQueue.push(fn); return idleQueue.length; },
+      addEventListener: () => {},
+      removeEventListener: () => {},
+      HTMLImageElement: doc._createEl('img').constructor,
+    };
+    winObj.window = winObj;
+    winObj.parent = winObj;
+    winObj.top = winObj;
+
+    const statusRoot = doc._createEl('div');
+    statusRoot.className = 'xbw-status-root';
+    statusRoot.dataset.xbwLayout = 'v3';
+    const scrollWrap = doc._createEl('div');
+    scrollWrap.className = 'xbw-status-scroll';
+    const mk = (tag, cls, attrs = {}) => {
+      const n = doc._createEl(tag);
+      if (cls) n.className = cls;
+      Object.entries(attrs).forEach(([k, v]) => n.setAttribute(k, v));
+      return n;
+    };
+    const avatarEl = mk('img', 'xbw-status-avatar-image', { 'data-field': 'avatar' });
+    const portraitEl = mk('img', 'xbw-status-portrait-image', { 'data-field': 'portrait' });
+    let decodeRejectNext = false;
+    avatarEl.decode = () => (decodeRejectNext ? Promise.reject(new Error('decode err')) : Promise.resolve());
+    portraitEl.decode = () => (decodeRejectNext ? Promise.reject(new Error('decode err')) : Promise.resolve());
+
+    const statusPane = mk('section', 'xbw-status-pane', { 'data-xbw-pane': 'status' });
+    const avatarFrame = mk('div', 'xbw-status-avatar-frame', { 'data-field': 'avatarFrame' });
+    avatarFrame.append(avatarEl);
+    statusPane.append(mk('div', 'xbw-status-relation-rail', { 'data-field': 'relationRail' }), avatarFrame);
+    const panes = mk('div', 'xbw-status-panes');
+    panes.append(mk('section', 'xbw-status-pane', { 'data-xbw-pane': 'player' }), statusPane);
+    scrollWrap.append(portraitEl, panes);
+    const footer = mk('div', 'xbw-status-footer');
+    statusRoot.append(scrollWrap, footer);
+    doc.body.appendChild(statusRoot);
+
+    const cSandbox = {
+      window: winObj,
+      document: doc,
+      globalThis: winObj,
+      console,
+      Math, Date: MockDate, Set, Map, JSON, Number, String, Array, Object, RegExp, Error, Promise, URL, WeakMap, WeakSet,
+      fetch: mockFetch,
+      setTimeout, clearTimeout,
+      Mvu: winObj.Mvu,
+      SillyTavern: winObj.SillyTavern,
+      getCharData: () => ({ name: 'XenobladeWorld', data: { character_book: { entries: [] } } }),
+      getWorldbookNames: () => ['XenobladeWorld'],
+      getCharWorldbookNames: () => ({ primary: 'XenobladeWorld', additional: [] }),
+      getWorldbook: async () => [],
+      getLastMessageId: () => 0,
+      eventOn: () => {},
+      appendInexistentScriptButtons: () => {},
+      getButtonEvent: n => n,
+    };
+    vm.runInNewContext(consoleSrc, cSandbox, { filename: '02-XBW_Console.js' });
+    await new Promise(r => setTimeout(r, 30));
+
+    const con = winObj.__XBW_CONSOLE__;
+    const cache = winObj.__XBW_MEDIA_CACHE__;
+    assert.ok(cache && typeof cache.getSyncUrl === 'function' && typeof cache.resolve === 'function');
+    assert.equal(cache.maxEntries, 96);
+    assert.equal(cache.stats().l2Available, false, 'LAN HTTP gracefully reports l2Available=false');
+
+    const visTora = con.getCharacterVisual('XB2-CHAR-TORA-001', '托拉');
+    const visA = con.getCharacterVisual('XB2-CHAR-POPPI-001', '花');
+    const visB = con.getCharacterVisual('XB2-CHAR-MORAG-001', '梅勒芙');
+    const visC = con.getCharacterVisual('XB2-CHAR-ZEKE-001', '齐格');
+    const urlTora = visTora.avatars[0];
+    const urlA = visA.avatars[0];
+    const urlB = visB.avatars[0];
+    const urlC = visC.avatars[0];
+    assert.ok([urlTora, urlA, urlB, urlC].every(u => u.startsWith('https://pic.91qubaobao.com/i/') && u.endsWith('.webp')));
+
+    const liveAvatar = () => statusRoot.querySelector('[data-xbw-pane="status"] [data-field="avatar"]');
+    assert.ok(liveAvatar(), 'Hydrated status pane must contain live avatar img');
+
+    // Rapid switch A (花) -> B (梅勒芙) -> C (齐格) while A & B remain stalled
+    const clickChip = id => {
+      const chip = statusRoot.querySelector(`[data-character-id="${id}"]`);
+      assert.ok(chip, `Missing chip for ${id}`);
+      chip.click();
+    };
+    clickChip('XB2-CHAR-POPPI-001');
+    assert.equal(liveAvatar().classList.contains('xbw-img-pending'), true, 'Cold switch to A immediately hides old bitmap');
+    assert.equal(liveAvatar().getAttribute('src'), null, 'Cold switch clears src immediately');
+
+    clickChip('XB2-CHAR-MORAG-001');
+    assert.equal(liveAvatar().classList.contains('xbw-img-pending'), true);
+    assert.equal(liveAvatar().getAttribute('src'), null);
+
+    clickChip('XB2-CHAR-ZEKE-001');
+    assert.equal(liveAvatar().classList.contains('xbw-img-pending'), true);
+    assert.equal(liveAvatar().getAttribute('src'), null);
+
+    // Resolve C first (including portrait) -> C renders cleanly
+    await Promise.resolve();
+    resolveUrl(urlC);
+    resolveUrl(visC.portraits[0]);
+    await new Promise(r => setTimeout(r, 15));
+    const zekeBlobUrl = liveAvatar().src;
+    assert.ok(zekeBlobUrl.startsWith('blob:http://192.168.1.10:8123/'), `Expected C blob URL, got ${zekeBlobUrl}`);
+    assert.equal(liveAvatar().classList.contains('xbw-img-pending'), false, 'Pending cleared once C decoded');
+    assert.equal(cache.getSyncUrl(urlC), zekeBlobUrl);
+
+    // Now resolve stale slow Tora, A & B -> C MUST NOT be overwritten!
+    resolveUrl(urlTora);
+    resolveUrl(visTora.portraits[0]);
+    resolveUrl(urlA);
+    resolveUrl(visA.portraits[0]);
+    resolveUrl(urlB);
+    resolveUrl(visB.portraits[0]);
+    await new Promise(r => setTimeout(r, 15));
+    assert.equal(liveAvatar().src, zekeBlobUrl, 'Stale slow A/B fetches must never overwrite C');
+    assert.equal(liveAvatar().dataset.xbwSource, urlC);
+    assert.equal(liveAvatar().classList.contains('xbw-img-pending'), false);
+
+    // Switch to B (now warm in L1) then immediately back to hot C -> 0ms sync swap without extra fetch or pending class
+    clickChip('XB2-CHAR-MORAG-001');
+    assert.equal(liveAvatar().classList.contains('xbw-img-pending'), false, 'Hot cache hit on B skips pending state');
+    const fetchCountBeforeHotSwitch = fetchCounts.get(urlC) || 0;
+    clickChip('XB2-CHAR-ZEKE-001');
+    assert.equal(liveAvatar().classList.contains('xbw-img-pending'), false, 'Hot cache hit skips pending state (0ms)');
+    assert.equal(liveAvatar().src, zekeBlobUrl, 'Hot cache hit synchronously restores blob URL');
+    assert.equal(fetchCounts.get(urlC) || 0, fetchCountBeforeHotSwitch, 'Hot hit makes zero network calls');
+
+    // Verify 04-XBW_Phone.js reuses HOST.__XBW_MEDIA_CACHE__.getSyncUrl
+    const sbPhone = createPhoneSandbox({ initialStatData: statState });
+    sbPhone.win.__XBW_MEDIA_CACHE__ = cache;
+    sbPhone.win.__XBW_CONSOLE__.getCharacterVisual = (id, nm) => con.getCharacterVisual(id, nm);
+    sbPhone.phone.addContact('XB2-CHAR-ZEKE-001', { name: '齐格' });
+    sbPhone.phone.openPhone('contacts');
+    const phoneOverlay = sbPhone.doc.querySelector('#xbw-phone-overlay');
+    const zekePhoneImg = phoneOverlay.querySelectorAll('img').find(im => im.alt === '齐格');
+    assert.ok(zekePhoneImg && zekePhoneImg.src === zekeBlobUrl, '04-XBW_Phone must reuse shared blob cache URL synchronously');
+    sbPhone.phone.destroy();
+
+    // Verify 1-hop overseas fallback (pic.91qubaobao.com 502 -> img.ghuaoi.cc.cd 200)
+    immediateFetch = true;
+    const mirrorTarget = 'https://pic.91qubaobao.com/i/MIRROROK99.webp';
+    failPrimaryOnly.add(mirrorTarget);
+    const mirroredBlob = await cache.resolve(mirrorTarget);
+    assert.ok(mirroredBlob.startsWith('blob:'));
+    assert.equal(fetchCounts.get(mirrorTarget), 1);
+    assert.equal(fetchCounts.get('https://img.ghuaoi.cc.cd/i/MIRROROK99.webp'), 1);
+
+    // Verify 60s failure cooldown + automatic retry after 60s
+    const retryTarget = 'https://pic.91qubaobao.com/i/RETRY60SEC.webp';
+    const retryImg = doc._createEl('img');
+    retryImg.decode = () => Promise.resolve();
+    failAllHosts.add(retryTarget);
+    con.setStatusImage(retryImg, retryTarget, '重试测试');
+    await new Promise(r => setTimeout(r, 15));
+    assert.equal(retryImg.hidden, true, 'Failed image hides after failure');
+    assert.ok(retryImg.dataset.xbwFailedUrls?.includes(retryTarget));
+    // Within 60s (< 60000ms) -> remains blocked even if network recovers
+    failAllHosts.delete(retryTarget);
+    fakeNow += 30000;
+    const callsBeforeCooldown = fetchCounts.get(retryTarget) || 0;
+    const shownDuringCooldown = con.setStatusImage(retryImg, retryTarget, '重试测试');
+    assert.equal(shownDuringCooldown, false, 'Within 60s TTL cooldown stays blocked');
+    assert.equal(fetchCounts.get(retryTarget) || 0, callsBeforeCooldown);
+    // Past 60s -> cooldown expires & retries cleanly
+    fakeNow += 31000;
+    const shownAfterCooldown = con.setStatusImage(retryImg, retryTarget, '重试测试');
+    assert.equal(shownAfterCooldown, true, 'After 60s TTL cooldown resets for retry');
+    await new Promise(r => setTimeout(r, 15));
+    assert.ok(retryImg.src.startsWith('blob:'));
+
+    // Verify idle prewarm scheduled + never fires bare static.wikia.nocookie.net CORS fetch
+    assert.ok(idleQueue.length >= 1, 'Idle prewarm callback scheduled on status bar render');
+    immediateFetch = true;
+    const wikiaAvatar = 'https://static.wikia.nocookie.net/xenoblade/images/e/ee/Pyra_pic.png/revision/latest?cb=20240607232908';
+    const wikiaPortrait = 'https://static.wikia.nocookie.net/xenoblade/images/6/64/XC2_Pyra_artwork.png/revision/latest?cb=20231007073154';
+    statState.角色状态['XB2-CHAR-PYRA-001'] = { 显示名: '焰', 性别: '女', 好感度: 75, 信任度: 75, 当前在场: true, 生死状态: '存活' };
+    con.refreshStatusBars?.(statState, { forceRender: true });
+    while (idleQueue.length) {
+      await idleQueue.shift()();
+    }
+    await new Promise(r => setTimeout(r, 20));
+    assert.equal(
+      [...fetchCounts.keys()].some(u => u.startsWith('https://static.wikia.nocookie.net/')),
+      false,
+      'Prewarm must proxy Wikia via images.weserv.nl and never fire bare Wikia CORS fetch',
+    );
+    assert.equal(fetchCounts.has(wikiaAvatar) || fetchCounts.has(wikiaPortrait), false);
+
+    // Verify loading="eager" is enforced & offscreen decode() rejection does NOT revoke shared blob URL in DOM
+    const emblemUrl = 'https://pic.91qubaobao.com/i/EMBLEM999.webp';
+    const emblemFg = doc._createEl('img');
+    emblemFg.setAttribute('loading', 'lazy');
+    emblemFg.decode = () => Promise.resolve();
+    const emblemBg = doc._createEl('img');
+    emblemBg.setAttribute('loading', 'lazy');
+    emblemBg.decode = () => Promise.reject(new Error('offscreen decode aborted'));
+    doc.body.append(emblemFg, emblemBg);
+    con.setStatusImage(emblemFg, emblemUrl, '前景徽章');
+    con.setStatusImage(emblemBg, emblemUrl, '离屏徽章');
+    await new Promise(r => setTimeout(r, 25));
+    assert.equal(emblemFg.loading, 'eager');
+    assert.equal(emblemBg.loading, 'eager');
+    const sharedEmblemBlob = emblemFg.src;
+    assert.ok(sharedEmblemBlob.startsWith('blob:'));
+    assert.equal(revokedBlobs.includes(sharedEmblemBlob), false, 'Offscreen decode rejection must not revoke shared DOM blob URL');
+    assert.equal(emblemFg.src, sharedEmblemBlob, 'Foreground emblem keeps valid blob URL');
+    assert.ok(cache.getSyncUrl(emblemUrl) === sharedEmblemBlob, 'Shared cache entry survives offscreen decode rejection');
+    emblemFg.remove();
+    emblemBg.remove();
+
+    // Verify L1 LRU cap (96) + URL.revokeObjectURL on eviction
+    const revokedBeforeLru = revokedBlobs.length;
+    for (let i = 0; i < 98; i += 1) {
+      await cache.resolve(`https://pic.91qubaobao.com/i/LRU${String(i).padStart(4, '0')}.webp`);
+    }
+    assert.equal(cache.stats().memSize, 96, 'L1 LRU caps at 96 entries');
+    assert.ok(revokedBlobs.length >= revokedBeforeLru + 2, 'Evicted entries revoke blob URLs');
+    cache.dispose();
+  });
+
+  // 39. Default-off Core Resonance toggle (gachaEnabled = false), non-destructive opt-in/off, UI hiding, fallback & persistence
+  await check('ui.gachaFeatureToggleDefaultOffAndOptIn', () => {
+    // Legacy save lacking gachaEnabled field + pre-existing gacha data must default to OFF without losing saved data
+    const legacyStorage = {
+      'xenoblade-world:phone-api:v1': JSON.stringify({ mode: 'preset_main', inlineStoryCards: true }),
+    };
+    const legacyMeta = {
+      contacts: {},
+      chats: {},
+      groups: {},
+      gacha: {
+        ownedRareIds: ['XB2-BLADE-KOSMOS-001'],
+        starlightCores: 35,
+        history: [{ id: 'hist-keep-1', name: 'KOS-MOS', isRare: true }],
+        boosters: { bravery: 2, truth: 1, compassion: 0, justice: 1 },
+        milestones: { maxFloorSeen: 0, floorClaimedUpTo: 0, unlockedKeys: {}, claimedKeys: {} },
+      },
+    };
+    const sb = createPhoneSandbox({
+      initialStorage: legacyStorage,
+      initialPhoneMeta: legacyMeta,
+      initialChat: [
+        { is_user: false, is_system: false, name: '叙述者', mes: '开场白' },
+        { is_user: true, is_system: false, name: '雷克斯', mes: '出发！' },
+        { is_user: false, is_system: false, name: '叙述者', mes: '抵达托里格镇' },
+      ],
+    });
+    assert.equal(sb.phone.isGachaEnabled(), false, 'gachaEnabled must default to false including legacy configs');
+    assert.equal(sb.phone.getApiSettings().gachaEnabled, false);
+
+    // Home screen hides 同调 icon & 起源碎片 / 待领赏金 chips, laying out 5 remaining apps cleanly
+    sb.phone.openPhone('home');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const homeTilesOff = overlay.querySelectorAll('.xbw-p-app-tile');
+    assert.equal(homeTilesOff.length, 5);
+    assert.deepEqual(homeTilesOff.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '壁纸', '连接']);
+    assert.equal(overlay.querySelector('.xbw-p-app-tile.is-app-gacha'), null);
+    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-five-apps'));
+    const homeWidgetText = overlay.querySelector('.xbw-p-home-widget')?.textContent || '';
+    assert.equal(homeWidgetText.includes('起源碎片'), false, 'Home widget must hide 起源碎片 when gacha is off');
+    assert.equal(homeWidgetText.includes('待领赏金'), false, 'Home widget must hide 待领赏金 when gacha is off');
+
+    // Empty Messages view hides 前往核心同调抽卡 button while keeping 前往通讯录添加联系人
+    sb.phone.openPhone('messages');
+    const msgBtns = overlay.querySelectorAll('button').map(b => b.textContent);
+    assert.equal(msgBtns.includes('前往通讯录添加联系人'), true);
+    assert.equal(msgBtns.includes('前往核心同调抽卡'), false, 'Empty messages must hide 前往核心同调抽卡 when gacha is off');
+
+    // scanGachaMilestones & floating ball badge exclude gacha bounties while off
+    sb.emitEvent('message_received');
+    const msOff = sb.phone.scanGachaMilestones();
+    assert.equal(Object.keys(msOff.unlockedKeys || {}).length, 0, 'scanGachaMilestones must skip while gacha is off');
+    assert.equal(sb.phone.getUnclaimedMilestoneSummary().count, 0);
+    sb.phone.closePhone();
+    const ball = sb.doc.getElementById('xbw-phone-ball');
+    const ballBadge = ball.querySelector('.xbw-p-ball-badge');
+    assert.equal(ballBadge.hidden, true, 'Floating ball badge must stay hidden when only milestones exist and gacha is off');
+    sb.ctx.chatMetadata.xbw_phone_state.chats['尼娅'] = {
+      unread: 2,
+      lastActive: Date.now(),
+      messages: [{ id: 'u1', sender: '尼娅', senderName: '尼娅', text: '嗨', time: '09:00', seqId: 1 }],
+    };
+    sb.phone.openPhone('home');
+    sb.phone.closePhone();
+    assert.equal(ballBadge.hidden, false);
+    assert.equal(ballBadge.textContent, '2', 'Floating ball badge counts unread chats only while gacha is off');
+
+    // Forcing openPhone('gacha') or slash command /xbw-phone gacha safely falls back to Home and preserves gacha save
+    sb.phone.openPhone('gacha');
+    assert.ok(overlay.querySelector('.xbw-p-shell.is-home-screen'), 'openPhone("gacha") must safely fall back to Home when disabled');
+    assert.equal(overlay.querySelector('.xbw-p-gacha-stage'), null);
+    const cmd = sb.registeredCommands.find(c => c.name === 'xbw-phone');
+    assert.ok(cmd);
+    cmd.callback({}, 'gacha');
+    assert.ok(overlay.querySelector('.xbw-p-shell.is-home-screen'), '/xbw-phone gacha must also fall back to Home when disabled');
+    assert.deepEqual(sb.phone.getState().gacha.ownedRareIds, ['XB2-BLADE-KOSMOS-001']);
+    assert.equal(sb.phone.getState().gacha.starlightCores, 35);
+    assert.equal(sb.phone.getState().gacha.history.length, 1);
+
+    // Toggle ON in 连接 settings -> immediately enables 同调, milestone scanning & Core Resonance v2.0
+    sb.phone.openPhone('settings');
+    const setText = overlay.textContent;
+    assert.ok(setText.includes('核心同调（抽卡功能）'));
+    assert.ok(setText.includes('默认关闭；开启后在桌面显示「同调」应用并启用游玩赏金与星辉兑换'));
+    const toggleBtn = overlay.querySelector('[data-setting-key="gachaEnabled"]');
+    assert.ok(toggleBtn && toggleBtn.textContent === '已关闭');
+    toggleBtn.click();
+    assert.equal(sb.phone.isGachaEnabled(), true);
+    assert.equal(overlay.querySelector('[data-setting-key="gachaEnabled"]')?.textContent, '已开启');
+
+    sb.phone.openPhone('home');
+    const tilesOn = overlay.querySelectorAll('.xbw-p-app-tile');
+    assert.equal(tilesOn.length, 6);
+    assert.deepEqual(tilesOn.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '同调', '壁纸', '连接']);
+    assert.equal(overlay.querySelector('.xbw-p-app-grid.is-five-apps'), null);
+    assert.ok(overlay.querySelector('.xbw-p-home-widget')?.textContent.includes('起源碎片'));
+    assert.ok(sb.phone.getUnclaimedMilestoneSummary().count >= 3, 'Turning on gacha must immediately scan & unlock bounties');
+
+    sb.phone.openPhone('gacha');
+    assert.ok(overlay.querySelector('.xbw-p-gacha-stage'), 'Gacha altar opens immediately once enabled');
+    assert.equal(overlay.querySelectorAll('.xbw-p-gacha-subtab').length, 4);
+
+    // Persist gachaEnabled=true across reload, then turn OFF & back ON confirming zero data loss
+    const savedStorage = Object.fromEntries(sb.storageMap);
+    const savedMeta = JSON.parse(JSON.stringify(sb.ctx.chatMetadata.xbw_phone_state));
+    sb.phone.destroy();
+
+    const sb2 = createPhoneSandbox({ initialStorage: savedStorage, initialPhoneMeta: savedMeta });
+    assert.equal(sb2.phone.isGachaEnabled(), true, 'gachaEnabled=true must persist across reload');
+    sb2.phone.openPhone('settings');
+    const toggleBtn2 = sb2.doc.getElementById('xbw-phone-overlay').querySelector('[data-setting-key="gachaEnabled"]');
+    toggleBtn2.click();
+    assert.equal(sb2.phone.isGachaEnabled(), false);
+    // Turning OFF leaves all previously saved gacha data untouched
+    assert.deepEqual(sb2.phone.getState().gacha.ownedRareIds, ['XB2-BLADE-KOSMOS-001']);
+    assert.equal(sb2.phone.getState().gacha.starlightCores, 35);
+    assert.equal(sb2.phone.getState().gacha.history.length, 1);
+    // Re-enabling recovers full gacha with preserved data
+    sb2.doc.getElementById('xbw-phone-overlay').querySelector('[data-setting-key="gachaEnabled"]').click();
+    assert.equal(sb2.phone.isGachaEnabled(), true);
+    sb2.phone.openPhone('gacha');
+    assert.ok(sb2.doc.getElementById('xbw-phone-overlay').querySelector('.xbw-p-gacha-stage'));
+    assert.deepEqual(sb2.phone.getState().gacha.ownedRareIds, ['XB2-BLADE-KOSMOS-001']);
+    assert.equal(sb2.phone.getState().gacha.starlightCores, 35);
+    sb2.phone.destroy();
+  });
+
+  console.log(`\nALL ${results.length} PHONE & GACHA V0.18.0 TESTS PASSED.`);
 }
 
 runTests().catch(err => {

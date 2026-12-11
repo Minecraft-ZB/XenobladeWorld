@@ -27,12 +27,16 @@
           "enabled": true,
           "buttons": [
             {
-              "name": "重新处理变量",
+              "name": "重新读取初始变量",
               "visible": true
             },
             {
-              "name": "重新读取初始变量",
+              "name": "清除旧楼层变量",
               "visible": false
+            },
+            {
+              "name": "重新处理变量",
+              "visible": true
             },
             {
               "name": "快照楼层",
@@ -47,12 +51,14 @@
               "visible": false
             },
             {
-              "name": "清除旧楼层变量",
+              "name": "增量校正额外模型解析",
               "visible": false
             }
           ]
         },
-        "data": {},
+        "data": {
+          "是否显示变量更新错误": "是"
+        },
         "export_with": {
           "data": true,
           "button": true
@@ -62,7 +68,7 @@
     {
       "contentFile": "01-XBW_Opening.js",
       "contentEol": "lf",
-      "contentSha256": "f736eeb13adefc1b7c00fad4f671d1089bfd8e9ea87ae1a1c85e4436e7561f7b",
+      "contentSha256": "ca6e46dd868dbc17893db7383a382bf05327150c3e12e81ab48a1ecc0ecc8d8b",
       "keyOrder": [
         "type",
         "enabled",
@@ -94,7 +100,7 @@
     {
       "contentFile": "02-XBW_Console.js",
       "contentEol": "lf",
-      "contentSha256": "b01db03db89ba24929c24148d0d7ab84795be0109be97c066bf858124a62a772",
+      "contentSha256": "b18e5f16b5b265f4d8a095b74fc974263499ec3aa923edd0189df93ea98b295b",
       "keyOrder": [
         "type",
         "enabled",
@@ -135,7 +141,7 @@
     {
       "contentFile": "03-Zod.js",
       "contentEol": "lf",
-      "contentSha256": "8fe4d58cbc4cb7cde63a7c6e84c5e0e524f47e769afb04b530f149da12ada31f",
+      "contentSha256": "4516be9f8150eea755a9c6b02ad716b30a80984101d8929fed2415979f420805",
       "keyOrder": [
         "type",
         "enabled",
@@ -167,7 +173,7 @@
     {
       "contentFile": "04-XBW_Phone.js",
       "contentEol": "lf",
-      "contentSha256": "aed429230e1d0c1076e681869082b6638d69231f4ca863bf6f0438b47cbb81c8",
+      "contentSha256": "f37239de82ee7f6b1014e79332d18fc49882cafe65324baae2f2692e77d6aa67",
       "keyOrder": [
         "type",
         "enabled",

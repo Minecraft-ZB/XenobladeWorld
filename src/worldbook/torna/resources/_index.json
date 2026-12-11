@@ -8,7 +8,7 @@
       "arrayIdx": 471,
       "contentFile": "0471_TORNA-RES-AEGIS-001_天之圣杯核心.md",
       "contentEol": "lf",
-      "contentSha256": "74881eeba9a3a165d5e43bb92ce45ab447855c24541a2ca89bace972ed34fef2",
+      "contentSha256": "d6921f768da6b126a8fb15961b6ef8a199534ccb6da08149330a84743d3ea52e",
       "keyOrder": [
         "id",
         "keys",
@@ -30,8 +30,15 @@
           "天之圣杯核心",
           "圣杯装置"
         ],
-        "secondary_keys": [],
-        "comment": "[TORNA-RES-AEGIS-001·C01·资源] 天之圣杯核心",
+        "secondary_keys": [
+          "伊拉",
+          "天之圣杯",
+          "光",
+          "灭",
+          "阿德尔",
+          "克劳斯"
+        ],
+        "comment": "[本体][TORNA][资源]TORNA-RES-AEGIS-001_天之圣杯核心",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -78,7 +85,7 @@
       "arrayIdx": 472,
       "contentFile": "0472_TORNA-RES-PARAGON-001_伊拉至宝.md",
       "contentEol": "lf",
-      "contentSha256": "e2234948c2f0cefdf617fe32a5bc886c7eac5c874bc72760ef3b7739a260b910",
+      "contentSha256": "486e34ce5abb43feabf4968473a6032c933fadf571f94ebe2d9c02e333e76d74",
       "keyOrder": [
         "id",
         "keys",
@@ -98,10 +105,17 @@
         "keys": [
           "TORNA-RES-PARAGON-001",
           "伊拉至宝",
-          "兵器"
+          "伊拉至宝兵器"
         ],
-        "secondary_keys": [],
-        "comment": "[TORNA-RES-PARAGON-001·C01·资源] 伊拉至宝",
+        "secondary_keys": [
+          "伊拉",
+          "真",
+          "劳拉",
+          "戈尔特",
+          "异刃",
+          "黄金之国伊拉"
+        ],
+        "comment": "[本体][TORNA][资源]TORNA-RES-PARAGON-001_伊拉至宝",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -148,7 +162,7 @@
       "arrayIdx": 473,
       "contentFile": "0473_TORNA-RES-FLESH-001_食人种研究记录.md",
       "contentEol": "lf",
-      "contentSha256": "8ea705ecb37cd32bcae30a001ccdd60e13b91a386dc955560bc0d279755e90a9",
+      "contentSha256": "10c5907a93dcc7d05dfcbc93e856ce9db6a4acce6495cc4e4c550ab5a743458c",
       "keyOrder": [
         "id",
         "keys",
@@ -170,8 +184,15 @@
           "食人种研究记录",
           "禁忌技术"
         ],
-        "secondary_keys": [],
-        "comment": "[TORNA-RES-FLESH-001·C01·资源] 食人种研究记录",
+        "secondary_keys": [
+          "伊拉",
+          "食人种",
+          "因多拉",
+          "阿玛尔萨斯",
+          "斯坦尼夫",
+          "戈尔特"
+        ],
+        "comment": "[本体][TORNA][资源]TORNA-RES-FLESH-001_食人种研究记录",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -218,7 +239,7 @@
       "arrayIdx": 474,
       "contentFile": "0474_TORNA-RES-TORNA-001_伊拉巨神兽封印球.md",
       "contentEol": "lf",
-      "contentSha256": "fe7870b0a25e46992c858c1d54cc2237f3640bd887c7a30c0b44a24ebad1fae1",
+      "contentSha256": "6c18d1ff56361ec70e03dcd3d40e1f3b2ebd4d05a0b50b45d9dfff45f64c7672",
       "keyOrder": [
         "id",
         "keys",
@@ -240,8 +261,15 @@
           "伊拉巨神兽封印球",
           "神兽控制"
         ],
-        "secondary_keys": [],
-        "comment": "[TORNA-RES-TORNA-001·C01·资源] 伊拉巨神兽封印球",
+        "secondary_keys": [
+          "伊拉",
+          "巨神兽",
+          "伊拉巨神兽",
+          "灭",
+          "阿德尔",
+          "奥雷斯科"
+        ],
+        "comment": "[本体][TORNA][资源]TORNA-RES-TORNA-001_伊拉巨神兽封印球",
         "constant": false,
         "selective": true,
         "insertion_order": 180,

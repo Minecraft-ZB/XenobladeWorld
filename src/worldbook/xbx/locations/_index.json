@@ -8,7 +8,7 @@
       "arrayIdx": 291,
       "contentFile": "0291_XBX-LOC-C01-001_米拉·原始大陆-星落盆地-坠毁区-白鲸残骸-求生营地.md",
       "contentEol": "lf",
-      "contentSha256": "0378bb2f637f9e7b6a523f33f9545ac7c5d74d71fa2df0e027c255b9c4da8e63",
+      "contentSha256": "04c3cececce6fed2f785227df80cbc69116976ba37c1c5e0b236c82a3212d936",
       "keyOrder": [
         "id",
         "keys",
@@ -30,8 +30,14 @@
           "米拉·原始大陆-星落盆地-坠毁区-白鲸残骸-求生营地",
           "序章 觉醒"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C01-001·C01·地点] 米拉·原始大陆-星落盆地-坠毁区-白鲸残骸-求生营地",
+        "secondary_keys": [
+          "米拉",
+          "星落盆地",
+          "坠毁区",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C01-001·C01_米拉·原始大陆-星落盆地-坠毁区-白鲸残骸-求生营地",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -78,7 +84,7 @@
       "arrayIdx": 292,
       "contentFile": "0292_XBX-LOC-C02-001_米拉·原始大陆-新洛杉矶-行政中枢-中央城区-居住区.md",
       "contentEol": "lf",
-      "contentSha256": "8dd488ab0b68e093af4af45bd4c096b2edd2cedf8c2bca1400f9a7ff5889fda3",
+      "contentSha256": "b9de69acb35ecdfe937d563bfe1cbb4a183724da0f17e2a546ee840f5fde36fa",
       "keyOrder": [
         "id",
         "keys",
@@ -100,8 +106,14 @@
           "米拉·原始大陆-新洛杉矶-行政中枢-中央城区-居住区",
           "第一章 新洛杉矶"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C02-001·C02·地点] 米拉·原始大陆-新洛杉矶-行政中枢-中央城区-居住区",
+        "secondary_keys": [
+          "米拉",
+          "新洛杉矶",
+          "行政中枢",
+          "白鲸",
+          "布莱德"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C02-001·C02_米拉·原始大陆-新洛杉矶-行政中枢-中央城区-居住区",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -148,7 +160,7 @@
       "arrayIdx": 293,
       "contentFile": "0293_XBX-LOC-C03-001_米拉·原始大陆-普里莫迪亚-中央平原-新边疆营地-探索前哨.md",
       "contentEol": "lf",
-      "contentSha256": "030619ac12189d7c23582ab482611807654224dde809c28df16c67a0903f0f76",
+      "contentSha256": "a5bdf525c5fe316e3aeeb9db69773bdd3716b8960dbfffc8a86757470f04676d",
       "keyOrder": [
         "id",
         "keys",
@@ -170,8 +182,14 @@
           "米拉·原始大陆-普里莫迪亚-中央平原-新边疆营地-探索前哨",
           "第二章 新边疆"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C03-001·C03·地点] 米拉·原始大陆-普里莫迪亚-中央平原-新边疆营地-探索前哨",
+        "secondary_keys": [
+          "米拉",
+          "普里莫迪亚",
+          "中央平原",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C03-001·C03_米拉·原始大陆-普里莫迪亚-中央平原-新边疆营地-探索前哨",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -218,7 +236,7 @@
       "arrayIdx": 294,
       "contentFile": "0294_XBX-LOC-C04-001_米拉·原始大陆-普里莫迪亚-海风基地-港区-指挥中心.md",
       "contentEol": "lf",
-      "contentSha256": "021d16323f1f99eb172e97d329505b98db1930d034956b1134bf5540d5d8eead",
+      "contentSha256": "03babddd1475716c82ba6e6bab16ec17cdd1e59d1361bc7bb820b57c82bdc6b6",
       "keyOrder": [
         "id",
         "keys",
@@ -240,8 +258,14 @@
           "米拉·原始大陆-普里莫迪亚-海风基地-港区-指挥中心",
           "第三章 传承缔造者"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C04-001·C04·地点] 米拉·原始大陆-普里莫迪亚-海风基地-港区-指挥中心",
+        "secondary_keys": [
+          "米拉",
+          "普里莫迪亚",
+          "海风基地",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C04-001·C04_米拉·原始大陆-普里莫迪亚-海风基地-港区-指挥中心",
         "constant": false,
         "selective": true,
         "insertion_order": 124,
@@ -288,7 +312,7 @@
       "arrayIdx": 295,
       "contentFile": "0295_XBX-LOC-C05-001_米拉·诺克蒂卢姆-荧光森林-深层林地-加恩格隆前线-侦察路线.md",
       "contentEol": "lf",
-      "contentSha256": "1d7d1b1cb86249ac2b803990f3e1c5dce71fbec072be2378985e1d0d64f8e425",
+      "contentSha256": "0d8fb2d700870c3b04d8b28164d4f83a85898498547879e1451abef3e71735db",
       "keyOrder": [
         "id",
         "keys",
@@ -310,8 +334,14 @@
           "米拉·诺克蒂卢姆-荧光森林-深层林地-加恩格隆前线-侦察路线",
           "第四章 加恩格隆的威胁"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C05-001·C05·地点] 米拉·诺克蒂卢姆-荧光森林-深层林地-加恩格隆前线-侦察路线",
+        "secondary_keys": [
+          "米拉",
+          "荧光森林",
+          "深层林地",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C05-001·C05_米拉·诺克蒂卢姆-荧光森林-深层林地-加恩格隆前线-侦察路线",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -358,7 +388,7 @@
       "arrayIdx": 296,
       "contentFile": "0296_XBX-LOC-C06-001_米拉·奥布拉-桑迪·巴姆峡谷-峡谷驿道-马农行动区-补给据点.md",
       "contentEol": "lf",
-      "contentSha256": "9ebc18e196916abb18be2b402e3a8b049b9ab86bf13bc8597445277392a12a63",
+      "contentSha256": "34983e9cb30352131ad9fb230c82e11eb811d8e08984645d3298f9455a7f7bd5",
       "keyOrder": [
         "id",
         "keys",
@@ -380,8 +410,14 @@
           "米拉·奥布拉-桑迪·巴姆峡谷-峡谷驿道-马农行动区-补给据点",
           "第五章 马农行动"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C06-001·C06·地点] 米拉·奥布拉-桑迪·巴姆峡谷-峡谷驿道-马农行动区-补给据点",
+        "secondary_keys": [
+          "米拉",
+          "桑迪·巴姆峡谷",
+          "峡谷驿道",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C06-001·C06_米拉·奥布拉-桑迪·巴姆峡谷-峡谷驿道-马农行动区-补给据点",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -428,7 +464,7 @@
       "arrayIdx": 297,
       "contentFile": "0297_XBX-LOC-C07-001_米拉·奥布拉-死人峡谷-荒原裂谷-暗物质调查区-地下通路.md",
       "contentEol": "lf",
-      "contentSha256": "2f6913675b2ac3b322e4cfbbdd610d4e38891084b4cf0e2f5608063f801262c0",
+      "contentSha256": "fc16ac9db1cd82e3c109c920cad8d90d66fe9ee68ee1f5ba91f9beaf68e22f9d",
       "keyOrder": [
         "id",
         "keys",
@@ -450,8 +486,14 @@
           "米拉·奥布拉-死人峡谷-荒原裂谷-暗物质调查区-地下通路",
           "第六章 暗物质"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C07-001·C07·地点] 米拉·奥布拉-死人峡谷-荒原裂谷-暗物质调查区-地下通路",
+        "secondary_keys": [
+          "米拉",
+          "死人峡谷",
+          "荒原裂谷",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C07-001·C07_米拉·奥布拉-死人峡谷-荒原裂谷-暗物质调查区-地下通路",
         "constant": false,
         "selective": true,
         "insertion_order": 127,
@@ -498,7 +540,7 @@
       "arrayIdx": 298,
       "contentFile": "0298_XBX-LOC-C08-001_米拉·原始大陆-生命保存舱遗迹-地下设施-核心调查区-数据中枢.md",
       "contentEol": "lf",
-      "contentSha256": "a8d9aaa593f194a9326d0ccaadd2a0c6338ecdf5f04c2ac689268d8d9b716f37",
+      "contentSha256": "1b745f3ccf50beeed6a0abcaa2a02a636780d65383293eb60f59fa7d23c1626c",
       "keyOrder": [
         "id",
         "keys",
@@ -520,8 +562,14 @@
           "米拉·原始大陆-生命保存舱遗迹-地下设施-核心调查区-数据中枢",
           "第七章 背叛"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C08-001·C08·地点] 米拉·原始大陆-生命保存舱遗迹-地下设施-核心调查区-数据中枢",
+        "secondary_keys": [
+          "米拉",
+          "生命保存舱遗迹",
+          "新洛杉矶",
+          "白鲸",
+          "布莱德"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C08-001·C08_米拉·原始大陆-生命保存舱遗迹-地下设施-核心调查区-数据中枢",
         "constant": false,
         "selective": true,
         "insertion_order": 128,
@@ -568,7 +616,7 @@
       "arrayIdx": 299,
       "contentFile": "0299_XBX-LOC-C09-001_米拉·原始大陆-新洛杉矶-行政区-政府中枢-议政大厅.md",
       "contentEol": "lf",
-      "contentSha256": "4b9f6aa26827982bced14d954c0800cc80df1770b7c78b115dffd71b67245b20",
+      "contentSha256": "c218d45a0d3e10f04c194353e85085a6317a43b0a5013a4f00ce33514bd3a8cb",
       "keyOrder": [
         "id",
         "keys",
@@ -590,8 +638,14 @@
           "米拉·原始大陆-新洛杉矶-行政区-政府中枢-议政大厅",
           "第八章 风雨欲来"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C09-001·C09·地点] 米拉·原始大陆-新洛杉矶-行政区-政府中枢-议政大厅",
+        "secondary_keys": [
+          "米拉",
+          "新洛杉矶",
+          "行政区",
+          "白鲸",
+          "布莱德"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C09-001·C09_米拉·原始大陆-新洛杉矶-行政区-政府中枢-议政大厅",
         "constant": false,
         "selective": true,
         "insertion_order": 129,
@@ -638,7 +692,7 @@
       "arrayIdx": 300,
       "contentFile": "0300_XBX-LOC-C10-001_米拉·西尔瓦卢姆-白雾荒原-深部盆地-罗斯前哨-战士营地.md",
       "contentEol": "lf",
-      "contentSha256": "4bc2c092926dc2a4ca2f089fcc23a45da485e3336fd11bb5f827d3ede17151f9",
+      "contentSha256": "31a0be1b3619f92956e6c43659d04948ddb5b899c7769a606e7e3ba89f4170a0",
       "keyOrder": [
         "id",
         "keys",
@@ -660,8 +714,14 @@
           "米拉·西尔瓦卢姆-白雾荒原-深部盆地-罗斯前哨-战士营地",
           "第九章 罗斯的战士"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C10-001·C10·地点] 米拉·西尔瓦卢姆-白雾荒原-深部盆地-罗斯前哨-战士营地",
+        "secondary_keys": [
+          "米拉",
+          "白雾荒原",
+          "深部盆地",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C10-001·C10_米拉·西尔瓦卢姆-白雾荒原-深部盆地-罗斯前哨-战士营地",
         "constant": false,
         "selective": true,
         "insertion_order": 130,
@@ -708,7 +768,7 @@
       "arrayIdx": 301,
       "contentFile": "0301_XBX-LOC-C11-001_米拉·西尔瓦卢姆-北西尔瓦卢姆-寒雾高地-祖法格据点-要塞外围.md",
       "contentEol": "lf",
-      "contentSha256": "75682f808e32c3f30e5d6da04192f8ff5e046e4d434e547757c06fec609a0133",
+      "contentSha256": "0ab08e42f2b39312b7f3c0b81ba832505e022e85c7270915ce14d9a58df1b8f4",
       "keyOrder": [
         "id",
         "keys",
@@ -730,8 +790,14 @@
           "米拉·西尔瓦卢姆-北西尔瓦卢姆-寒雾高地-祖法格据点-要塞外围",
           "第十章 祖法格的威胁"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C11-001·C11·地点] 米拉·西尔瓦卢姆-北西尔瓦卢姆-寒雾高地-祖法格据点-要塞外围",
+        "secondary_keys": [
+          "米拉",
+          "北西尔瓦卢姆",
+          "寒雾高地",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C11-001·C11_米拉·西尔瓦卢姆-北西尔瓦卢姆-寒雾高地-祖法格据点-要塞外围",
         "constant": false,
         "selective": true,
         "insertion_order": 131,
@@ -778,7 +844,7 @@
       "arrayIdx": 302,
       "contentFile": "0302_XBX-LOC-C12-001_米拉·考尔德罗斯-火山荒原-熔岩峡谷-后果调查区-临时营地.md",
       "contentEol": "lf",
-      "contentSha256": "abf48d550cdd6dcc1611ba2e4a35d4801d79644f46ae2fcce8a95e917bbdb578",
+      "contentSha256": "693dce8a8983b4d4900ac39ebcad7265fd771ba63e47c281e52374fcf79096e9",
       "keyOrder": [
         "id",
         "keys",
@@ -800,8 +866,14 @@
           "米拉·考尔德罗斯-火山荒原-熔岩峡谷-后果调查区-临时营地",
           "第十一章 后果"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C12-001·C12·地点] 米拉·考尔德罗斯-火山荒原-熔岩峡谷-后果调查区-临时营地",
+        "secondary_keys": [
+          "米拉",
+          "火山荒原",
+          "熔岩峡谷",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C12-001·C12_米拉·考尔德罗斯-火山荒原-熔岩峡谷-后果调查区-临时营地",
         "constant": false,
         "selective": true,
         "insertion_order": 132,
@@ -848,7 +920,7 @@
       "arrayIdx": 303,
       "contentFile": "0303_XBX-LOC-C13-001_米拉·考尔德罗斯-加恩格隆据点-要塞核心-主控塔-最终调查区.md",
       "contentEol": "lf",
-      "contentSha256": "086e75d3e424b14f09ebc8bbab7f7dcd95821f71bd9bab545a29aaf843282253",
+      "contentSha256": "83ec979a7853d7ff55962d81038d19fd2f1c293ef06a6643f2015c6a782cf0ed",
       "keyOrder": [
         "id",
         "keys",
@@ -870,8 +942,14 @@
           "米拉·考尔德罗斯-加恩格隆据点-要塞核心-主控塔-最终调查区",
           "第十二章 深入核心"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C13-001·C13·地点] 米拉·考尔德罗斯-加恩格隆据点-要塞核心-主控塔-最终调查区",
+        "secondary_keys": [
+          "米拉",
+          "加恩格隆据点",
+          "要塞核心",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C13-001·C13_米拉·考尔德罗斯-加恩格隆据点-要塞核心-主控塔-最终调查区",
         "constant": false,
         "selective": true,
         "insertion_order": 133,
@@ -918,7 +996,7 @@
       "arrayIdx": 304,
       "contentFile": "0304_XBX-LOC-C14-001_米拉·高空轨道-漂浮大陆群-未竟航线-观测坐标-远航终点.md",
       "contentEol": "lf",
-      "contentSha256": "c03d3132b3f05d84a3b12b407e16e61271632c4fe3a74a9c17ef580b32e6e355",
+      "contentSha256": "98fe7cab1b305a71f0e409d9bc82136c5f0023a558c775b9b62e6e4408e3a1a6",
       "keyOrder": [
         "id",
         "keys",
@@ -940,8 +1018,14 @@
           "米拉·高空轨道-漂浮大陆群-未竟航线-观测坐标-远航终点",
           "尾声 未竟的米拉"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-LOC-C14-001·C14·地点] 米拉·高空轨道-漂浮大陆群-未竟航线-观测坐标-远航终点",
+        "secondary_keys": [
+          "米拉",
+          "漂浮大陆群",
+          "未竟航线",
+          "新洛杉矶",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][地点]XBX-LOC-C14-001·C14_米拉·高空轨道-漂浮大陆群-未竟航线-观测坐标-远航终点",
         "constant": false,
         "selective": true,
         "insertion_order": 134,

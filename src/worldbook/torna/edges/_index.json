@@ -8,7 +8,7 @@
       "arrayIdx": 383,
       "contentFile": "0383_TORNA-EDGE-C02-001_阿拉斯·伊拉王国-伊拉王国森林-边境林道-灭灾后营地-救援集结点_→_阿拉斯·伊拉王国-费尔特利村-村中心.md",
       "contentEol": "lf",
-      "contentSha256": "776cc8679a087a84e0b942aef333ff2e21f8ad8f39cca17487ef188ce1eb55c5",
+      "contentSha256": "fd04c4c99f4e4dfcd7001bf8465b58dd5205ad0d06b2af3cf7e023dabce36945",
       "keyOrder": [
         "id",
         "keys",
@@ -31,7 +31,7 @@
           "阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-EDGE-C02-001·C02·地图] 阿拉斯·伊拉王国-伊拉王国森林-边境林道-灭灾后营地-救援集结点 → 阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所",
+        "comment": "[本体][TORNA][连线]TORNA-EDGE-C02-001_阿拉斯·伊拉王国-伊拉王国森林-边境林道-灭灾后营地-救援集结点 → 阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所",
         "constant": false,
         "selective": true,
         "insertion_order": 142,
@@ -78,7 +78,7 @@
       "arrayIdx": 384,
       "contentFile": "0384_TORNA-EDGE-C03-001_阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所_→_阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场.md",
       "contentEol": "lf",
-      "contentSha256": "f70b227c48898d5b3581d091076335505ae2ffbc35a28ea4a43b2628c378cf52",
+      "contentSha256": "cd23e49bc6dfac6eb05ced1f0d1116bcb83adb21f5393bf3c7e7b06b8e7aa4fd",
       "keyOrder": [
         "id",
         "keys",
@@ -101,7 +101,7 @@
           "阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-EDGE-C03-001·C03·地图] 阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所 → 阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地",
+        "comment": "[本体][TORNA][连线]TORNA-EDGE-C03-001_阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所 → 阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地",
         "constant": false,
         "selective": true,
         "insertion_order": 143,
@@ -148,7 +148,7 @@
       "arrayIdx": 385,
       "contentFile": "0385_TORNA-EDGE-C04-001_阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地_→_古尔莫特-古拉领-托里戈斯-城镇中心-追.md",
       "contentEol": "lf",
-      "contentSha256": "ccfed20ffddc6b156d8fc55595f2d8d70a01b6215a6bd800887887924e0a40cc",
+      "contentSha256": "f5adf3b65dc090e87678346d8aa8853fa553b89a6c0dacbe8dbcfbcdf4b93c08",
       "keyOrder": [
         "id",
         "keys",
@@ -171,7 +171,7 @@
           "古尔莫特-古拉领-托里戈斯-城镇中心-追查路线"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-EDGE-C04-001·C04·地图] 阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地 → 古尔莫特-古拉领-托里戈斯-城镇中心-追查路线",
+        "comment": "[本体][TORNA][连线]TORNA-EDGE-C04-001_阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地 → 古尔莫特-古拉领-托里戈斯-城镇中心-追查路线",
         "constant": false,
         "selective": true,
         "insertion_order": 144,
@@ -218,7 +218,7 @@
       "arrayIdx": 386,
       "contentFile": "0386_TORNA-EDGE-C05-001_古尔莫特-古拉领-托里戈斯-城镇中心-追查路线_→_阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢.md",
       "contentEol": "lf",
-      "contentSha256": "f04b907f07cfc67413d5c6eb257f30f8283954ba8a59b56e213a0925210dbafa",
+      "contentSha256": "82b7db5f86b1bc395acfc08dc4521042e398b34ae12ef9408da6edb13101855c",
       "keyOrder": [
         "id",
         "keys",
@@ -241,7 +241,7 @@
           "阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-EDGE-C05-001·C05·地图] 古尔莫特-古拉领-托里戈斯-城镇中心-追查路线 → 阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢",
+        "comment": "[本体][TORNA][连线]TORNA-EDGE-C05-001_古尔莫特-古拉领-托里戈斯-城镇中心-追查路线 → 阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢",
         "constant": false,
         "selective": true,
         "insertion_order": 145,
@@ -288,7 +288,7 @@
       "arrayIdx": 387,
       "contentFile": "0387_TORNA-EDGE-C06-001_阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢_→_伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-.md",
       "contentEol": "lf",
-      "contentSha256": "16ddf4d152f0fd59bcb37817d4ffc1ffef9663afee0e25b07865e9f5f4f72156",
+      "contentSha256": "1e610db2318421a8a181d5e2bf09c1eae01923b206025c0363e04c0331de7118",
       "keyOrder": [
         "id",
         "keys",
@@ -311,7 +311,7 @@
           "伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-EDGE-C06-001·C06·地图] 阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢 → 伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢",
+        "comment": "[本体][TORNA][连线]TORNA-EDGE-C06-001_阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢 → 伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢",
         "constant": false,
         "selective": true,
         "insertion_order": 146,
@@ -358,7 +358,7 @@
       "arrayIdx": 388,
       "contentFile": "0388_TORNA-EDGE-C07-001_伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢_→_阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科.md",
       "contentEol": "lf",
-      "contentSha256": "9cee2572255b38a47e3c7526dabd4bcfe245e0d7a2d7ca2f7582eb4c22c06f82",
+      "contentSha256": "a957247eff7cf3237866645e1d5282ceab433306f7a58dcbaf2e962e3dce0387",
       "keyOrder": [
         "id",
         "keys",
@@ -381,7 +381,7 @@
           "阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-EDGE-C07-001·C07·地图] 伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢 → 阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所",
+        "comment": "[本体][TORNA][连线]TORNA-EDGE-C07-001_伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢 → 阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所",
         "constant": false,
         "selective": true,
         "insertion_order": 147,
@@ -428,7 +428,7 @@
       "arrayIdx": 389,
       "contentFile": "0389_TORNA-EDGE-C08-001_阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所_→_阿拉斯·伊拉王国-海伯村-村落边缘-.md",
       "contentEol": "lf",
-      "contentSha256": "c327b75c1e52ed1bf80c19fd294e64cd2ae9ef3df3672b31400ea7a0a7c509ea",
+      "contentSha256": "dcbb599405058d6aa53ec96773e2b0ded7751c7ad428254b6b0fb679bc34ff77",
       "keyOrder": [
         "id",
         "keys",
@@ -451,7 +451,7 @@
           "阿拉斯·伊拉王国-海伯村-村落边缘-真隐居处-食人种觉醒地"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-EDGE-C08-001·C08·地图] 阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所 → 阿拉斯·伊拉王国-海伯村-村落边缘-真隐居处-食人种觉醒地",
+        "comment": "[本体][TORNA][连线]TORNA-EDGE-C08-001_阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所 → 阿拉斯·伊拉王国-海伯村-村落边缘-真隐居处-食人种觉醒地",
         "constant": false,
         "selective": true,
         "insertion_order": 148,

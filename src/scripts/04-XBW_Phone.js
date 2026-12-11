@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.17.1';
+  const BUILD = '0.18.0';
   const FLOATING_BALL_ID = 'xbw-phone-ball';
   const TOOL_UNWRAP_STATE_KEY = '__XBW_PHONE_TOOLCALL_UNWRAP_STATE__';
   const PHONE_REQ_MARKER = '[XBW_PHONE_REQ]';
@@ -30,6 +30,7 @@
   const API_STORAGE_KEY = 'xenoblade-world:phone-api:v1';
   const STICKER_STORAGE_KEY = 'xenoblade-world:phone-stickers:v1';
   const PREFS_STORAGE_KEY = 'xenoblade-world:phone-prefs:v1';
+  const WALLPAPER_STORAGE_KEY = 'xenoblade-world:phone-wallpapers:v1';
   const PROMPT_PRESETS_STORAGE_KEY = 'xenoblade-world:phone-prompt-presets:v1';
   const HOST_SYNC_EXT_KEY = 'xenoblade_world_phone_sync_v1';
   const HOST_SYNC_GLOBAL_VAR_KEY = 'xbw_phone_global_sync_v1';
@@ -65,6 +66,27 @@
     return '信用点';
   }
 
+  const GACHA_UI_ASSETS = Object.freeze({
+    altarBg: 'https://pic.91qubaobao.com/i/QKEsAd4cnCFE.webp',
+    crystals: Object.freeze({
+      common: 'https://pic.91qubaobao.com/i/d1idWPPPesLn.webp',
+      rare: 'https://pic.91qubaobao.com/i/0NDqSJ9Mnvsf.webp',
+      legendary: 'https://pic.91qubaobao.com/i/5hQyjK94z43q.webp',
+      origin: 'https://pic.91qubaobao.com/i/h56LMgSkhrJW.webp',
+    }),
+    rewards: Object.freeze({
+      booster_bravery: 'https://pic.91qubaobao.com/i/4AoNdKHV8X7E.webp',
+      booster_truth: 'https://pic.91qubaobao.com/i/XA807jd5kkFI.webp',
+      booster_compassion: 'https://pic.91qubaobao.com/i/3fgp8yq5p5jT.webp',
+      booster_justice: 'https://pic.91qubaobao.com/i/YwowGN2d6pES.webp',
+      core_chip: 'https://pic.91qubaobao.com/i/Bbye5utzG8gM.webp',
+      pouch_gift: 'https://pic.91qubaobao.com/i/5UYtZjX5M0dJ.webp',
+      starlight: 'https://pic.91qubaobao.com/i/Zbv06PT1ZLBx.webp',
+      common_crest: 'https://pic.91qubaobao.com/i/Pwv997RE3r6e.webp',
+      ssr_crest: 'https://pic.91qubaobao.com/i/yG8RhkncvODx.webp',
+    }),
+  });
+
   const CRYSTAL_TYPES = Object.freeze({
     common: Object.freeze({
       id: 'common',
@@ -72,11 +94,13 @@
       label: '标准同调（1 起源碎片）',
       shortLabel: '标准同调',
       shardCost: 1,
+      starlightPerPull: 1,
       multiplier: 1.0,
       pityPoints: 5,
       baseRareChance: 0.06,
       color: '#60a5fa',
-      desc: '消耗 1 枚起源碎片进行常规以太共鸣，保底 +5 点。',
+      iconUrl: GACHA_UI_ASSETS.crystals.common,
+      desc: '消耗 1 枚起源碎片进行常规以太共鸣，保底 +5 点，赠 +1 星辉。',
     }),
     rare: Object.freeze({
       id: 'rare',
@@ -84,11 +108,13 @@
       label: '精粹同调（3 起源碎片）',
       shortLabel: '精粹同调',
       shardCost: 3,
+      starlightPerPull: 3,
       multiplier: 1.5,
       pityPoints: 25,
       baseRareChance: 0.18,
       color: '#38bdf8',
-      desc: '消耗 3 枚起源碎片进行高纯度共鸣，保底 +25 点。',
+      iconUrl: GACHA_UI_ASSETS.crystals.rare,
+      desc: '消耗 3 枚起源碎片进行高纯度共鸣，保底 +25 点，赠 +3 星辉。',
     }),
     legendary: Object.freeze({
       id: 'legendary',
@@ -96,11 +122,13 @@
       label: '史诗同调（5 起源碎片）',
       shortLabel: '史诗同调',
       shardCost: 5,
+      starlightPerPull: 5,
       multiplier: 3.0,
       pityPoints: 50,
       baseRareChance: 0.36,
       color: '#fbbf24',
-      desc: '消耗 5 枚起源碎片进行辉金高阶共鸣，稀有出率最高，保底 +50 点。',
+      iconUrl: GACHA_UI_ASSETS.crystals.legendary,
+      desc: '消耗 5 枚起源碎片进行辉金高阶共鸣，稀有出率最高，保底 +50 点，赠 +5 星辉。',
     }),
   });
 
@@ -111,6 +139,7 @@
       label: '勇气',
       elements: ['火', '水'],
       color: '#f97316',
+      iconUrl: GACHA_UI_ASSETS.rewards.booster_bravery,
       desc: '倾向火 / 水属性异刃',
     }),
     truth: Object.freeze({
@@ -119,6 +148,7 @@
       label: '诚实',
       elements: ['风', '雷'],
       color: '#22c55e',
+      iconUrl: GACHA_UI_ASSETS.rewards.booster_truth,
       desc: '倾向风 / 雷属性异刃',
     }),
     compassion: Object.freeze({
@@ -127,6 +157,7 @@
       label: '慈悲',
       elements: ['地', '冰'],
       color: '#38bdf8',
+      iconUrl: GACHA_UI_ASSETS.rewards.booster_compassion,
       desc: '倾向地 / 冰属性异刃',
     }),
     justice: Object.freeze({
@@ -135,9 +166,32 @@
       label: '正义',
       elements: ['光', '暗'],
       color: '#a855f7',
+      iconUrl: GACHA_UI_ASSETS.rewards.booster_justice,
       desc: '倾向光 / 暗属性异刃（狙击 KOS-MOS / T-elos 推荐）',
     }),
   });
+
+  const CORE_CHIP_REWARD_CATALOG = Object.freeze([
+    Object.freeze({ id: 'chip_resonance', name: '以太共振晶片', quality: '史诗', type: '晶片', slot: '主武器', value: 1800, desc: '蕴含高纯度阿尔斯特以太波动的锻造晶片，可全面增强异刃武器输出。', effects: { 攻击增幅: '+28%', 暴击率: '+8%' }, epic: true }),
+    Object.freeze({ id: 'chip_starlight', name: '星海合金晶片', quality: '史诗', type: '晶片', slot: '主武器', value: 1650, desc: '以云海深层稀有星辰矿铸就的高阶核心晶片，稳定提高防御与招架。', effects: { 攻击增幅: '+22%', 格挡率: '+12%' }, epic: true }),
+    Object.freeze({ id: 'chip_moonlight', name: '月光结晶晶片', quality: '稀有', type: '晶片', slot: '主武器', value: 920, desc: '折射苍白月华的精良结晶晶片，提升以太武技流转速度。', effects: { 攻击增幅: '+15%', 武技充能: '+10%' }, epic: false }),
+    Object.freeze({ id: 'chip_ancient', name: '太古核心晶片', quality: '稀有', type: '晶片', slot: '主武器', value: 980, desc: '自沉没巨神兽残骸回收的古老核心晶片，兼顾稳定与耐久。', effects: { 攻击增幅: '+16%', 以太抗性: '+10%' }, epic: false }),
+  ]);
+
+  const POUCH_GIFT_REWARD_CATALOG = Object.freeze([
+    Object.freeze({ id: 'gift_cloud_puff', name: '蜜糖云海泡芙', quality: '史诗', type: '消耗品', slot: '随身', value: 780, desc: '诺彭名厨特制双层奶油泡芙，赠予队友或食用可大幅提升信赖度与心情。', effects: { 信赖回馈: '+18', 武技恢复: '+0.4/s' }, epic: true }),
+    Object.freeze({ id: 'gift_lava_fish', name: '熔岩香料烤鱼', quality: '稀有', type: '消耗品', slot: '随身', value: 520, desc: '莫尔斯火岩慢烤的香酥云海鱼，咸香提神，全队斗志昂扬。', effects: { 信赖回馈: '+12', 攻击士气: '+10%' }, epic: false }),
+    Object.freeze({ id: 'gift_star_tea', name: '星露花茶', quality: '稀有', type: '消耗品', slot: '随身', value: 560, desc: '以古拉高山晨露冲泡的清雅花茶，最适合与异刃和同伴共饮小憩。', effects: { 信赖回馈: '+14', 必杀充能: '+0.3/s' }, epic: false }),
+  ]);
+
+  const STARLIGHT_SHOP_CATALOG = Object.freeze([
+    Object.freeze({ id: 'ssr_kosmos', kind: 'blade', bladeId: 'XB2-BLADE-KOSMOS-001', title: 'KOS-MOS Re:（SSR·传说）', cost: 120, desc: '自选直兑光属性传说仿生异刃，立即入图鉴并支持写入状态栏' }),
+    Object.freeze({ id: 'ssr_telos', kind: 'blade', bladeId: 'XB2-BLADE-TELOS-001', title: 'T-elos Re:（SSR·传说）', cost: 120, desc: '自选直兑暗属性传说狂战御姐，立即入图鉴并支持写入状态栏' }),
+    Object.freeze({ id: 'sr_select', kind: 'sr_select', title: '自选未拥有 SR 稀有异刃', cost: 60, desc: '从尚未唤醒的 20 位阿尔斯特稀有异刃中任选 1 位直接同调' }),
+    Object.freeze({ id: 'booster_bundle', kind: 'booster_bundle', title: '四系增幅器全套礼包', cost: 12, desc: '勇气/诚实/慈悲/正义增幅器各 +2，同步写入 MVU 背包' }),
+    Object.freeze({ id: 'epic_core_chip', kind: 'epic_chip', title: '史诗以太核心晶片', cost: 15, desc: '兑换 1 枚史诗品质以太共振/星海合金晶片，直入 MVU 背包' }),
+    Object.freeze({ id: 'nopon_gift_box', kind: 'pouch_gift', title: '诺彭信赖甜点礼盒', cost: 10, desc: '兑换精选「蜜糖云海泡芙」甜点礼盒，直入 MVU 背包' }),
+  ]);
 
   const ELEMENT_COLORS = Object.freeze({
     火: '#f97316',
@@ -171,6 +225,7 @@
       persona: '极度理性、冷静克制、以逻辑与战术最优化行动，但在御刃者遇险时会毫不犹豫启动最高火力护卫。',
       voice: '平直礼貌的敬语与精准数据化措辞，偶尔对人类情感流露微妙的认真思考。',
       greeting: '同调程序确认完毕。我是 KOS-MOS。今后将由我负责排除御刃者前方的一切威胁，请下达指令。',
+      avatar: 'https://pic.91qubaobao.com/i/vbc3kxLo0pBd.webp',
       forumHandle: '观测终端_K', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -183,6 +238,7 @@
       persona: '自信张扬、好战毒舌、享受强者对决，对弱者毫不客气但极其认可敢直视自己的御刃者。',
       voice: '挑衅傲气、直爽利落，战斗兴奋时会轻笑，对 KOS-MOS 抱有强烈竞争意识。',
       greeting: '哼，唤醒我的人就是你？希望你别太快倒下——让我看看你配不配挥动我的力量吧。',
+      avatar: 'https://pic.91qubaobao.com/i/RW25Q6YPQtua.webp',
       forumHandle: '赤红战刃_T', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -195,6 +251,7 @@
       persona: '满脑子寻找世界最强珍稀种单挑的战斗狂，最讨厌欺负弱小和无聊琐事，重情重义极其直率。',
       voice: '大笑爽朗、嗓门明亮，开口闭口都是“哪里有强敌让我打一场”。',
       greeting: '哈！终于能活动筋骨了！我叫婆娑罗——别带我去打杂鱼，咱们直奔最凶的大家伙去！',
+      avatar: 'https://pic.91qubaobao.com/i/VFm2uqlPG3lM.webp',
       forumHandle: '珍稀种猎手婆娑罗', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -207,6 +264,7 @@
       persona: '痴迷古代遗迹、失落文献与世界真相的温柔书虫，遇到知识盲区会兴奋得停不下来。',
       voice: '条理清晰、温文尔雅，一旦聊到古代书卷语速会明显加快。',
       greeting: '初次见面，我叫式。你的旅途一定藏着不少未载入典籍的秘密吧？请务必让我同行记录。',
+      avatar: 'https://pic.91qubaobao.com/i/U8OLVeZNTSgD.webp',
       forumHandle: '失落文献考据', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -219,6 +277,7 @@
       persona: '酷爱各种矿石宝石、性格直率爱吐槽，极其害怕虫子，对朋友外冷内热非常护短。',
       voice: '干脆利落带点小暴躁，聊到稀有矿脉眼睛发光，见虫瞬间破功尖叫。',
       greeting: '我叫玛瑙！先说好，路上看到稀有矿石不准拦着我挖——至于虫子，离我十步远！',
+      avatar: 'https://pic.91qubaobao.com/i/FJMnSWdOnzVb.webp',
       forumHandle: '矿脉鉴赏家玛瑙', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -231,6 +290,7 @@
       persona: '对御刃者怀有极强独占欲与偏执爱意，连御刃者去哪里、见了谁都想全盘掌握，但本质是害怕被遗弃。',
       voice: '轻柔缓慢、语调甜腻却藏着令人脊背发凉的认真（“无论你去哪，我都会一直看着你哦”）。',
       greeting: '终于见到你了，我的御刃者……我是蓟。从今往后，你的视线只能留给我一个人，好吗？',
+      avatar: 'https://pic.91qubaobao.com/i/97WU0Rykrj86.webp',
       forumHandle: '盯着你看的蓟', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -243,6 +303,7 @@
       persona: '表面高傲冷艳爱捉弄人，私下其实很擅长精细织布与照顾弱小，刀子嘴豆腐心。',
       voice: '慵懒优雅、带一点居高临下的戏谑，被夸赞手艺时会罕见别过脸。',
       greeting: '叫我鸣就好。敢唤醒暗夜之刃的胆量我认可了——不过，别指望我会乖乖听话哦。',
+      avatar: 'https://pic.91qubaobao.com/i/AEta0fY5XGYq.webp',
       forumHandle: '夜织丝线', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -255,6 +316,7 @@
       persona: '极度看重侠义与正义感，热衷惩恶扬善、保护弱小，容不得卑鄙偷袭和贪婪行径。',
       voice: '堂堂正正、庄重干脆，遇到不义之事立刻拔枪相助。',
       greeting: '在下红莲，冰之长枪只为公义而挥。御刃者，愿与你同行扫除世间不平！',
+      avatar: 'https://pic.91qubaobao.com/i/P5aP2oQeicMa.webp',
       forumHandle: '冰枪义侠红莲', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -267,6 +329,7 @@
       persona: '温柔大气、通透体贴，坚信真正的美源于内心善意而非外貌，擅长安抚同伴焦虑。',
       voice: '语调轻柔婉转带温暖笑意，像知心大姐姐一样慢条斯理开解他人。',
       greeting: '初次见面，我是月。路途漫长辛苦了，有烦恼的话随时可以跟我说说看哦。',
+      avatar: 'https://pic.91qubaobao.com/i/B43BnujxmGYr.webp',
       forumHandle: '雪兔茶话会', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -279,6 +342,7 @@
       persona: '狂热的军事与兵器爱好者，擅长前线防御与战术分析，一看到新型泰坦战舰就两眼放光。',
       voice: '军人式爽朗干练，谈起武器口径与装甲厚度滔滔不绝。',
       greeting: '纽兹报到！防御阵线交给我和这双装甲臂就好——顺便一提，你对军用战舰有研究吗？',
+      avatar: 'https://pic.91qubaobao.com/i/NfLVwn1KlJtQ.webp',
       forumHandle: '重装兵工评论员', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -291,6 +355,7 @@
       persona: '亲近自然、能听懂部分魔物与小动物的语言，活泼热情、讨厌过度破坏生态的行为。',
       voice: '明快轻快、爱用拟声词，和同伴聊天时总关心路边小生物。',
       greeting: '嘿嘿，你就是新御刃者吗？我是宇迦！森林和云海里的声音我都能听懂一点点哦！',
+      avatar: 'https://pic.91qubaobao.com/i/RDGKdBFZFqp8.webp',
       forumHandle: '狐灵语翻译官', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -303,6 +368,7 @@
       persona: '总觉得自己会带来厄运却拼命努力帮大家干活，反而常触发阴差阳错的奇迹好运。',
       voice: '诚恳礼貌略带慌张，随后又元气满满给自己打气。',
       greeting: '那、那个，我是重音！我好像有点容易招来倒霉事，但我一定会拼尽全力保护你的！',
+      avatar: 'https://pic.91qubaobao.com/i/E4mdh4P5Cxw5.webp',
       forumHandle: '今天也没摔跤的重音', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -315,6 +381,7 @@
       persona: '极度爱聊八卦、爱漂亮、自认女孩魅力第一名，话匣子一开就关不上，其实非常热心肠。',
       voice: '语速超快、表情丰富，最爱追问恋爱绯闻和流行穿搭。',
       greeting: '呀吼！我叫结！以后不光战斗，队伍里的恋爱八卦和时尚顾问也全包在我身上吧！',
+      avatar: 'https://pic.91qubaobao.com/i/9DiyoRN2VCvi.webp',
       forumHandle: '阿尔斯特八卦女王', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -327,6 +394,7 @@
       persona: '性格天真乐天但记性极差，经常刚说完上一句就忘记自己要干嘛，却总能在关键时刻挡在同伴身前。',
       voice: '轻快跳脱、常在句尾反问“诶，刚才说到哪儿来着？”。',
       greeting: '你好呀！我叫……呃，伊吹！对，伊吹！虽然记性不太好，但挨打抗伤我超厉害的！',
+      avatar: 'https://pic.91qubaobao.com/i/QJ3WRM30exuQ.webp',
       forumHandle: '忘了叫啥的飞鸟', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -339,6 +407,7 @@
       persona: '酷爱植物与花草，深谙用可爱外表撒娇向路人套取情报和补给的诀窍，性格机灵调皮。',
       voice: '软糯俏皮带点小机灵，偶尔会笑嘻嘻强调“我可是男孩子哦”。',
       greeting: '你好呀，御刃者！我是萤——一路上要是遇到漂亮的花草和好心人，交给我来打交道准没错！',
+      avatar: 'https://pic.91qubaobao.com/i/7K3cKRCAbLkC.webp',
       forumHandle: '花语小信使', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -351,6 +420,7 @@
       persona: '坚信自己前世是一国之王，习惯使唤御刃者端茶倒水，虽然臭屁自大但在大是大非上极有担当。',
       voice: '威严浮夸的王者腔（“本王”“尔等”），被揭穿没领地时会立刻转移话题。',
       greeting: '抬起头吧，能够唤醒本王时叶，乃尔今生最大的荣幸。好了，先去替本王寻找像样的王座！',
+      avatar: 'https://pic.91qubaobao.com/i/E0l21MZh2tJE.webp',
       forumHandle: '真王时叶驾到', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -363,6 +433,7 @@
       persona: '沉默寡言、重信守诺，习惯在暗处斩除暴徒保护平民，对弱小和孩子有着出乎意料的柔和。',
       voice: '低沉克制、用词古雅简短，极少废话。',
       greeting: '吾名宫比罗。暗影之刃只为守护应护之人而出鞘。若你心怀正道，吾便为你斩开前路。',
+      avatar: 'https://pic.91qubaobao.com/i/rDFDlw0X9KwI.webp',
       forumHandle: '无名夜行刀', forumActive: false, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -375,6 +446,7 @@
       persona: '正义感爆棚到近乎一根筋，把任何小事都当成拯救世界的使命，嗓门大但心地无比纯良。',
       voice: '慷慨激昂、满嘴“正义的烈火”，永远第一个冲在队伍最前面。',
       greeting: '正义的灵魂正在燃烧！我乃雄黄！御刃者，让我们用滚烫的信念击碎世间一切邪恶吧！',
+      avatar: 'https://pic.91qubaobao.com/i/ieRD9eGiTc5y.webp',
       forumHandle: '正义之焰雄黄', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -387,6 +459,7 @@
       persona: '长着一张硬汉脸，最大梦想却是做出让所有人绽放笑容的顶级甜点，反差萌十足且极度体贴。',
       voice: '低沉温和、认真考究，谈起奶油打发和水果酸甜度比谈战斗还投入。',
       greeting: '我叫八重切。战斗和守卫交给我便是……对了，你平时喜欢偏甜还是微苦的点心？',
+      avatar: 'https://pic.91qubaobao.com/i/VOw66vLalh19.webp',
       forumHandle: '巨斧甜点铺', forumActive: true, safetyTier: 'adult',
     }),
     Object.freeze({
@@ -399,6 +472,7 @@
       persona: '开朗豪爽的超级吃货，能一边风驰电掣一边塞满整仓零食，极有经商和搬运天赋。',
       voice: '洪亮欢快、三句话不离美食与仓库存粮。',
       greeting: '哈哈哈！我是韦驮天！走得快、吃得多、奶得稳——对了，咱们船上厨房在哪边？',
+      avatar: 'https://pic.91qubaobao.com/i/OSeFWZ5qccpB.webp',
       forumHandle: '云海吃货速递', forumActive: true, safetyTier: 'nonhuman',
     }),
     Object.freeze({
@@ -411,6 +485,7 @@
       persona: '天真努力的小孩子性格，苦恼于自己总控制不住静电电到大家，渴望早日学会稳稳帮上忙。',
       voice: '软萌元气、一紧张就结巴道歉（“哇啊又漏电了！对不起！”）。',
       greeting: '呜哇、终于出来啦！我叫雷鼓！我、我会努力控制好电流不电到大家的！',
+      avatar: 'https://pic.91qubaobao.com/i/rwXU0IRZUghT.webp',
       forumHandle: '', forumActive: false, safetyTier: 'minor',
     }),
     Object.freeze({
@@ -423,6 +498,7 @@
       persona: '胆小怕生却心地温柔，为了克服害羞梦想用歌声带给大家笑容，非常依赖白熊伙伴与御刃者鼓励。',
       voice: '轻声细语、礼貌怯生生，唱起歌来格外清澈动人。',
       greeting: '你、你好……我是七冰，旁边这是白熊先生。虽然我还很怕生，但请让我为你唱歌加油……',
+      avatar: 'https://pic.91qubaobao.com/i/q2MYitzjd9R2.webp',
       forumHandle: '', forumActive: false, safetyTier: 'minor',
     }),
   ]);
@@ -435,33 +511,33 @@
   const COMMON_ELEMENTS = ['火', '水', '风', '雷', '地', '冰', '光', '暗'];
 
   // =========================================================================
-  // 2. BUILT-IN 24 XENOBLADE VECTOR STICKERS (Rendered via safe SVG DOM — ZERO innerHTML!)
+  // 2. BUILT-IN 24 XENOBLADE Q-STYLE STICKERS (Transparent WebP + SVG Fallback)
   // =========================================================================
   const BUILTIN_STICKERS = Object.freeze([
-    { tag: '开心', cat: '情绪', bg: '#064e3b', fg: '#34d399', face: 'happy', sub: '心情大好' },
-    { tag: '傲娇', cat: '情绪', bg: '#4c1d95', fg: '#f472b6', face: 'tsun', sub: '哼、才不是' },
-    { tag: '脸红', cat: '情绪', bg: '#701a3c', fg: '#fda4af', face: 'blush', sub: '别看这边' },
-    { tag: '震惊', cat: '情绪', bg: '#1e3a5f', fg: '#38bdf8', face: 'shock', sub: '什么情况?!' },
-    { tag: '无语', cat: '情绪', bg: '#1f2937', fg: '#94a3b8', face: 'deadpan', sub: '……行吧' },
-    { tag: '生气', cat: '情绪', bg: '#7f1d1d', fg: '#fb7185', face: 'angry', sub: '气鼓鼓' },
-    { tag: '哭哭', cat: '情绪', bg: '#1e3a8a', fg: '#93c5fd', face: 'cry', sub: '委屈巴巴' },
-    { tag: '点赞', cat: '情绪', bg: '#14532d', fg: '#4ade80', face: 'thumb', sub: '干得漂亮' },
-    { tag: '贴贴', cat: '情绪', bg: '#831843', fg: '#f9a8d4', face: 'hug', sub: '蹭蹭贴贴' },
-    { tag: '吃饭', cat: '情绪', bg: '#7c2d12', fg: '#fdba74', face: 'eat', sub: '开饭啦' },
-    { tag: '困了', cat: '情绪', bg: '#1e1b4b', fg: '#a5b4fc', face: 'sleep', sub: '先睡一步' },
-    { tag: '警觉', cat: '情绪', bg: '#713f12', fg: '#fde047', face: 'alert', sub: '有情况!' },
-    { tag: '偷笑', cat: '情绪', bg: '#3b0764', fg: '#d8b4fe', face: 'smug', sub: '计划通' },
-    { tag: '加油', cat: '情绪', bg: '#0f766e', fg: '#5eead4', face: 'cheer', sub: '冲呀!' },
-    { tag: '疑问', cat: '情绪', bg: '#164e63', fg: '#67e8f9', face: 'ask', sub: '啥意思?' },
-    { tag: '溜了', cat: '情绪', bg: '#334155', fg: '#cbd5e1', face: 'run', sub: '先撤为敬' },
-    { tag: '莫纳德预警', cat: '异度梗', bg: '#1d4ed8', fg: '#93c5fd', face: 'monado', sub: '未来视发动!' },
-    { tag: '核心闪光', cat: '异度梗', bg: '#065f46', fg: '#6ee7b7', face: 'core', sub: '以太满载' },
-    { tag: '诺彭欢呼', cat: '异度梗', bg: '#78350f', fg: '#fcd34d', face: 'nopon', sub: '莫~大成功!' },
-    { tag: '焰的料理', cat: '异度梗', bg: '#9a3412', fg: '#fb923c', face: 'cook', sub: '趁热吃哦' },
-    { tag: '猫耳炸毛', cat: '异度梗', bg: '#854d0e', fg: '#fde047', face: 'cat', sub: '别碰耳朵!' },
-    { tag: '抽卡出金', cat: '异度梗', bg: '#713f12', fg: '#fbbf24', face: 'gold', sub: '稀有同调!!' },
-    { tag: '海风摸鱼', cat: '异度梗', bg: '#0c4a6e', fg: '#38bdf8', face: 'chill', sub: '云海吹风' },
-    { tag: '全员集结', cat: '异度梗', bg: '#312e81', fg: '#c4b5fd', face: 'party', sub: '连锁攻击!' },
+    { tag: '开心', cat: '情绪', bg: '#064e3b', fg: '#34d399', face: 'happy', sub: '心情大好', url: 'https://pic.91qubaobao.com/i/toXl6GWTIbSV.webp' },
+    { tag: '傲娇', cat: '情绪', bg: '#4c1d95', fg: '#f472b6', face: 'tsun', sub: '哼、才不是', url: 'https://pic.91qubaobao.com/i/3MHGHDJdliA2.webp' },
+    { tag: '脸红', cat: '情绪', bg: '#701a3c', fg: '#fda4af', face: 'blush', sub: '别看这边', url: 'https://pic.91qubaobao.com/i/ykfiHt2klzCa.webp' },
+    { tag: '震惊', cat: '情绪', bg: '#1e3a5f', fg: '#38bdf8', face: 'shock', sub: '什么情况?!', url: 'https://pic.91qubaobao.com/i/zd1ABgaWo2K0.webp' },
+    { tag: '无语', cat: '情绪', bg: '#1f2937', fg: '#94a3b8', face: 'deadpan', sub: '……行吧', url: 'https://pic.91qubaobao.com/i/HpOYJfe6Z19z.webp' },
+    { tag: '生气', cat: '情绪', bg: '#7f1d1d', fg: '#fb7185', face: 'angry', sub: '气鼓鼓', url: 'https://pic.91qubaobao.com/i/NmoARl7GADAw.webp' },
+    { tag: '哭哭', cat: '情绪', bg: '#1e3a8a', fg: '#93c5fd', face: 'cry', sub: '委屈巴巴', url: 'https://pic.91qubaobao.com/i/Ov2YyELc6NYU.webp' },
+    { tag: '点赞', cat: '情绪', bg: '#14532d', fg: '#4ade80', face: 'thumb', sub: '干得漂亮', url: 'https://pic.91qubaobao.com/i/G4Qa3j4gk8Hq.webp' },
+    { tag: '贴贴', cat: '情绪', bg: '#831843', fg: '#f9a8d4', face: 'hug', sub: '蹭蹭贴贴', url: 'https://pic.91qubaobao.com/i/QR3OFr5bx3tQ.webp' },
+    { tag: '吃饭', cat: '情绪', bg: '#7c2d12', fg: '#fdba74', face: 'eat', sub: '开饭啦', url: 'https://pic.91qubaobao.com/i/z30vt4moQ3ov.webp' },
+    { tag: '困了', cat: '情绪', bg: '#1e1b4b', fg: '#a5b4fc', face: 'sleep', sub: '先睡一步', url: 'https://pic.91qubaobao.com/i/MgV6QVGNwyGL.webp' },
+    { tag: '警觉', cat: '情绪', bg: '#713f12', fg: '#fde047', face: 'alert', sub: '有情况!', url: 'https://pic.91qubaobao.com/i/F8sLeKkxAbYY.webp' },
+    { tag: '偷笑', cat: '情绪', bg: '#3b0764', fg: '#d8b4fe', face: 'smug', sub: '计划通', url: 'https://pic.91qubaobao.com/i/3b58EAr42If4.webp' },
+    { tag: '加油', cat: '情绪', bg: '#0f766e', fg: '#5eead4', face: 'cheer', sub: '冲呀!', url: 'https://pic.91qubaobao.com/i/2GUwPr7U3cL3.webp' },
+    { tag: '疑问', cat: '情绪', bg: '#164e63', fg: '#67e8f9', face: 'ask', sub: '啥意思?', url: 'https://pic.91qubaobao.com/i/oS0JA5WH96Ni.webp' },
+    { tag: '溜了', cat: '情绪', bg: '#334155', fg: '#cbd5e1', face: 'run', sub: '先撤为敬', url: 'https://pic.91qubaobao.com/i/3FB6T4cBdH4n.webp' },
+    { tag: '莫纳德预警', cat: '异度梗', bg: '#1d4ed8', fg: '#93c5fd', face: 'monado', sub: '未来视发动!', url: 'https://pic.91qubaobao.com/i/qB72Z3Xvlrsk.webp' },
+    { tag: '核心闪光', cat: '异度梗', bg: '#065f46', fg: '#6ee7b7', face: 'core', sub: '以太满载', url: 'https://pic.91qubaobao.com/i/DIYVoeuOXB45.webp' },
+    { tag: '诺彭欢呼', cat: '异度梗', bg: '#78350f', fg: '#fcd34d', face: 'nopon', sub: '莫~大成功!', url: 'https://pic.91qubaobao.com/i/lF8fw5UZaAYu.webp' },
+    { tag: '焰的料理', cat: '异度梗', bg: '#9a3412', fg: '#fb923c', face: 'cook', sub: '趁热吃哦', url: 'https://pic.91qubaobao.com/i/HqVfBr0fhcPy.webp' },
+    { tag: '猫耳炸毛', cat: '异度梗', bg: '#854d0e', fg: '#fde047', face: 'cat', sub: '别碰耳朵!', url: 'https://pic.91qubaobao.com/i/1c1A5tkguu1H.webp' },
+    { tag: '抽卡出金', cat: '异度梗', bg: '#713f12', fg: '#fbbf24', face: 'gold', sub: '稀有同调!!', url: 'https://pic.91qubaobao.com/i/irrrE3dsagmp.webp' },
+    { tag: '海风摸鱼', cat: '异度梗', bg: '#0c4a6e', fg: '#38bdf8', face: 'chill', sub: '云海吹风', url: 'https://pic.91qubaobao.com/i/E06IlhAib4Zd.webp' },
+    { tag: '全员集结', cat: '异度梗', bg: '#312e81', fg: '#c4b5fd', face: 'party', sub: '连锁攻击!', url: 'https://pic.91qubaobao.com/i/wX3tyi17bB2k.webp' },
   ]);
 
   // =========================================================================
@@ -630,6 +706,34 @@
     fr: ['#ea580c', '#10b981'],
   });
 
+  const PHONE_WALLPAPER_PRESETS = Object.freeze([
+    Object.freeze({ id: 'default', label: '黑曜石以太（默认）', short: '默认曜石', url: '' }),
+    Object.freeze({ id: 'hud_backdrop', label: '核心纹理 · 曜石暗纹', short: '曜石暗纹', url: 'https://pic.91qubaobao.com/i/LjNJzMRL9KCW.webp' }),
+    Object.freeze({ id: 'xb2', label: 'XB2 · 云海与世界树', short: 'XB2 云海', url: 'https://pic.91qubaobao.com/i/W1YiTa4f0bUM.webp' }),
+    Object.freeze({ id: 'xb1', label: 'XB1 · 巨神与机神', short: 'XB1 双神', url: 'https://pic.91qubaobao.com/i/8j9GFprn59mi.webp' }),
+    Object.freeze({ id: 'xb3', label: 'XB3 · 艾欧尼翁战火', short: 'XB3 战火', url: 'https://pic.91qubaobao.com/i/V6f6L7Edx7i2.webp' }),
+    Object.freeze({ id: 'xbx', label: 'XBX · 异星米拉秘境', short: 'XBX 米拉', url: 'https://pic.91qubaobao.com/i/yWyHottOdp2h.webp' }),
+    Object.freeze({ id: 'torna', label: 'Torna · 黄金国余晖', short: '黄金国', url: 'https://pic.91qubaobao.com/i/rIxElBxxo8mi.webp' }),
+    Object.freeze({ id: 'fc', label: 'FC · 巨神肩黎明', short: '相连未来', url: 'https://pic.91qubaobao.com/i/8zN8RDUJCAw2.webp' }),
+    Object.freeze({ id: 'fr', label: 'FR · 崭新未来', short: '崭新未来', url: 'https://pic.91qubaobao.com/i/Uir9v61efgiA.webp' }),
+  ]);
+
+  const PHONE_WALLPAPER_PRESET_MAP = Object.freeze(
+    PHONE_WALLPAPER_PRESETS.reduce((acc, item) => {
+      acc[item.id] = item;
+      return acc;
+    }, {}),
+  );
+
+  const PHONE_HOME_APPS = Object.freeze([
+    Object.freeze({ id: 'messages', label: '消息', sub: '私聊·群聊', accent: 'is-app-msg' }),
+    Object.freeze({ id: 'contacts', label: '通讯录', sub: '熟人·档案', accent: 'is-app-contact' }),
+    Object.freeze({ id: 'forum', label: '见闻坛', sub: '异度社区', accent: 'is-app-forum' }),
+    Object.freeze({ id: 'gacha', label: '同调', sub: '核心共鸣', accent: 'is-app-gacha' }),
+    Object.freeze({ id: 'wallpaper', label: '壁纸', sub: '个性装扮', accent: 'is-app-wall' }),
+    Object.freeze({ id: 'settings', label: '连接', sub: '外观·同步', accent: 'is-app-set' }),
+  ]);
+
   // =========================================================================
   // 4. SCOPED TERMINAL CSS (Dark Obsidian + Feixun Crisp Light + Media Cards)
   // =========================================================================
@@ -735,8 +839,17 @@
 #${OVERLAY_ID} .xbw-p-item-name{font-size:14.5px;font-weight:600;line-height:1.3;color:var(--xp-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #${OVERLAY_ID} .xbw-p-item-preview{font-size:12.5px;line-height:1.35;color:var(--xp-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #${OVERLAY_ID} .xbw-p-item-time{flex:none;flex-shrink:0;font-size:11px;color:var(--xp-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
-#${OVERLAY_ID} .xbw-p-chat-head{flex:none;display:flex;align-items:center;gap:7px;padding:8px 10px;background:var(--xp-head-solid);border-bottom:1px solid var(--xp-card-border)}
+#${OVERLAY_ID} .xbw-p-chat-head{flex:none;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;row-gap:6px;column-gap:7px;padding:8px 10px;background:var(--xp-head-solid);border-bottom:1px solid var(--xp-card-border)}
+#${OVERLAY_ID} .xbw-p-chat-head-main{display:flex;align-items:center;gap:7px;flex:1 1 160px;min-width:0}
+#${OVERLAY_ID} .xbw-p-chat-head-acts{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-left:auto;max-width:100%}
+#${OVERLAY_ID} .xbw-p-icon-btn.is-wall-active{border-color:rgba(244,114,182,.62);background:rgba(236,72,153,.18);color:#fbcfe8}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-icon-btn.is-wall-active{border-color:#db2777;background:rgba(236,72,153,.14);color:#9d174d}
+#${OVERLAY_ID} .xbw-p-chat-stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;overflow:hidden;background:var(--xp-bg)}
 #${OVERLAY_ID} .xbw-p-chat-msgs{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:11px;background:var(--xp-bg)}
+#${OVERLAY_ID} .xbw-p-chat-stage.has-chat-wall .xbw-p-chat-msgs{background:transparent;position:relative;z-index:1}
+#${OVERLAY_ID} .xbw-p-chat-stage.has-chat-wall .xbw-p-time-pill,#${OVERLAY_ID} .xbw-p-chat-stage.has-chat-wall .xbw-p-poke-pill span{background:rgba(15,23,42,.68);color:#e2e8f0;border:1px solid rgba(255,255,255,.12)}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-chat-stage.has-chat-wall .xbw-p-time-pill,#${OVERLAY_ID}[data-theme="light"] .xbw-p-chat-stage.has-chat-wall .xbw-p-poke-pill span{background:rgba(255,255,255,.86);color:#334155;border-color:rgba(15,23,42,.12)}
+#${OVERLAY_ID} .xbw-p-chat-stage.has-chat-wall .xbw-p-chat-msgs>.xbw-p-muted{background:rgba(15,23,42,.64);color:#e2e8f0;padding:8px 10px;border-radius:10px}
 #${OVERLAY_ID} .xbw-p-time-divider,.xbw-log-shell .xbw-p-time-divider{display:flex;justify-content:center;margin:2px 0;user-select:none}
 #${OVERLAY_ID} .xbw-p-time-pill,.xbw-log-shell .xbw-p-time-pill{font-size:11px;color:var(--xp-sub);background:var(--xp-divider-bg);padding:2px 10px;border-radius:999px;cursor:pointer;border:none;font-family:inherit;line-height:1.4}
 #${OVERLAY_ID} .xbw-p-time-pill:hover,.xbw-log-shell .xbw-p-time-pill:hover{background:rgba(74,158,255,.18);color:var(--xp-text)}
@@ -769,13 +882,16 @@
 #${OVERLAY_ID} .xbw-p-msg.is-user .xbw-p-quote,.xbw-log-row.is-user .xbw-p-quote{padding:1px 8px 1px 2px;border-right:2px solid var(--xp-quote-ln);text-align:right}
 #${OVERLAY_ID} .xbw-p-msg:not(.is-user) .xbw-p-quote,.xbw-log-row:not(.is-user) .xbw-p-quote{padding:1px 2px 1px 8px;border-left:2px solid var(--xp-quote-ln);text-align:left}
 #${OVERLAY_ID} .xbw-p-quote:hover{color:var(--xp-text)}
-#${OVERLAY_ID} .xbw-p-sticker-card{width:116px;padding:6px;border-radius:14px;border:1px solid rgba(148,163,184,.24);background:rgba(15,23,42,.92);display:flex;flex-direction:column;align-items:center;gap:4px}
-#${OVERLAY_ID} .xbw-p-sticker-card.is-large,.xbw-inline-sms-card .xbw-p-sticker-card.is-large,.xbw-log-shell .xbw-p-sticker-card.is-large{width:auto;padding:0;border:none;background:transparent}
-#${OVERLAY_ID} .xbw-p-sticker-card.is-large svg,#${OVERLAY_ID} .xbw-p-sticker-card.is-large img,.xbw-inline-sms-card .xbw-p-sticker-card.is-large svg,.xbw-inline-sms-card .xbw-p-sticker-card.is-large img,.xbw-log-shell .xbw-p-sticker-card.is-large svg,.xbw-log-shell .xbw-p-sticker-card.is-large img{width:104px;height:104px;border-radius:12px;object-fit:contain;display:block}
-#${OVERLAY_ID} .xbw-p-sticker-card svg,#${OVERLAY_ID} .xbw-p-sticker-card img{width:92px;height:92px;border-radius:10px;object-fit:cover;display:block}
-#${OVERLAY_ID} .xbw-p-sticker-inline{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
-#${OVERLAY_ID} .xbw-p-sticker-inline svg,#${OVERLAY_ID} .xbw-p-sticker-inline img{width:28px;height:28px;border-radius:6px;object-fit:contain;display:block}
-#${OVERLAY_ID} .xbw-p-sticker-label{font-size:11px;color:var(--xp-sub);font-weight:600;text-align:center}
+#${OVERLAY_ID} .xbw-p-sticker-card,.xbw-inline-sms-card .xbw-p-sticker-card,.xbw-log-shell .xbw-p-sticker-card{width:auto;max-width:100%;padding:2px;border:none;background:transparent;display:inline-flex;flex-direction:column;align-items:center;gap:4px}
+#${OVERLAY_ID} .xbw-p-sticker-card.is-large,.xbw-inline-sms-card .xbw-p-sticker-card.is-large,.xbw-log-shell .xbw-p-sticker-card.is-large{padding:0}
+#${OVERLAY_ID} .xbw-p-sticker-card svg,#${OVERLAY_ID} .xbw-p-sticker-card img,.xbw-inline-sms-card .xbw-p-sticker-card svg,.xbw-inline-sms-card .xbw-p-sticker-card img,.xbw-log-shell .xbw-p-sticker-card svg,.xbw-log-shell .xbw-p-sticker-card img{width:92px;height:92px;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.36));transition:transform .16s cubic-bezier(.22,1,.36,1),filter .16s ease}
+#${OVERLAY_ID} .xbw-p-sticker-card.is-large svg,#${OVERLAY_ID} .xbw-p-sticker-card.is-large img,.xbw-inline-sms-card .xbw-p-sticker-card.is-large svg,.xbw-inline-sms-card .xbw-p-sticker-card.is-large img,.xbw-log-shell .xbw-p-sticker-card.is-large svg,.xbw-log-shell .xbw-p-sticker-card.is-large img{width:108px;height:108px;max-width:100%}
+#${OVERLAY_ID} .xbw-p-sticker-card svg,.xbw-inline-sms-card .xbw-p-sticker-card svg,.xbw-log-shell .xbw-p-sticker-card svg{border-radius:12px}
+#${OVERLAY_ID} .xbw-p-sticker-card:hover svg,#${OVERLAY_ID} .xbw-p-sticker-card:hover img,.xbw-inline-sms-card .xbw-p-sticker-card:hover svg,.xbw-inline-sms-card .xbw-p-sticker-card:hover img,.xbw-log-shell .xbw-p-sticker-card:hover svg,.xbw-log-shell .xbw-p-sticker-card:hover img{transform:translateY(-2px) scale(1.05)}
+#${OVERLAY_ID} .xbw-p-sticker-inline,.xbw-inline-sms-card .xbw-p-sticker-inline,.xbw-log-shell .xbw-p-sticker-inline{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
+#${OVERLAY_ID} .xbw-p-sticker-inline svg,#${OVERLAY_ID} .xbw-p-sticker-inline img,.xbw-inline-sms-card .xbw-p-sticker-inline svg,.xbw-inline-sms-card .xbw-p-sticker-inline img,.xbw-log-shell .xbw-p-sticker-inline svg,.xbw-log-shell .xbw-p-sticker-inline img{width:28px;height:28px;object-fit:contain;display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.28))}
+#${OVERLAY_ID} .xbw-p-sticker-inline svg,.xbw-inline-sms-card .xbw-p-sticker-inline svg,.xbw-log-shell .xbw-p-sticker-inline svg{border-radius:6px}
+#${OVERLAY_ID} .xbw-p-sticker-label,.xbw-inline-sms-card .xbw-p-sticker-label,.xbw-log-shell .xbw-p-sticker-label{font-size:10.5px;line-height:1.25;color:var(--xp-sub,#8b95a5);font-weight:600;text-align:center}
 #${OVERLAY_ID} .xbw-p-queued-tag{font-size:10px;padding:1px 6px;border-radius:999px;background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(251,191,36,.38)}
 
 /* FNV-1a Scene Photo Card & Vector Location Card (shared across terminal, inline SMS, and log card) */
@@ -813,10 +929,15 @@
 #${OVERLAY_ID} .xbw-p-mini-sheet{padding:9px;border-radius:12px;background:var(--xp-card-bg);border:1px solid var(--xp-card-border);display:flex;flex-direction:column;gap:7px}
 #${OVERLAY_ID} .xbw-p-send-btn{position:relative}
 #${OVERLAY_ID} .xbw-p-send-badge{position:absolute;top:-5px;right:-5px;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#4a9eff;color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
-#${OVERLAY_ID} .xbw-p-sticker-tray{max-height:178px;overflow-y:auto;padding:8px;border-radius:12px;background:var(--xp-input-bg);border:1px solid var(--xp-card-border);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-#${OVERLAY_ID} .xbw-p-sticker-pick{border:1px solid var(--xp-card-border);background:var(--xp-card-bg);border-radius:10px;padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--xp-sub);font-size:10px}
-#${OVERLAY_ID} .xbw-p-sticker-pick:hover{border-color:#34d399;background:rgba(16,185,129,.16)}
-#${OVERLAY_ID} .xbw-p-sticker-pick svg,#${OVERLAY_ID} .xbw-p-sticker-pick img{width:46px;height:46px;border-radius:7px;object-fit:cover;display:block}
+#${OVERLAY_ID} .xbw-p-sticker-tray{max-height:196px;overflow-y:auto;padding:8px;border-radius:12px;background:var(--xp-input-bg);border:1px solid var(--xp-card-border);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+#${OVERLAY_ID} .xbw-p-sticker-pick{border:1px solid var(--xp-card-border);background:rgba(15,23,42,.36);border-radius:11px;padding:6px 4px 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--xp-sub);font-size:10px;min-width:0;transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .15s ease,background-color .15s ease,color .15s ease}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-sticker-pick{background:rgba(248,250,252,.85)}
+#${OVERLAY_ID} .xbw-p-sticker-pick:hover{border-color:#34d399;background:rgba(16,185,129,.14);color:var(--xp-text);transform:translateY(-1px)}
+#${OVERLAY_ID} .xbw-p-sticker-pick:active{transform:scale(.96)}
+#${OVERLAY_ID} .xbw-p-sticker-pick svg,#${OVERLAY_ID} .xbw-p-sticker-pick img{width:50px;height:50px;object-fit:contain;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3));transition:transform .16s cubic-bezier(.22,1,.36,1)}
+#${OVERLAY_ID} .xbw-p-sticker-pick:hover svg,#${OVERLAY_ID} .xbw-p-sticker-pick:hover img{transform:scale(1.1) translateY(-1px)}
+#${OVERLAY_ID} .xbw-p-sticker-pick svg{border-radius:8px}
+#${OVERLAY_ID} .xbw-p-sticker-pick span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #${OVERLAY_ID} .xbw-p-gacha-stage{border-radius:16px;padding:14px;border:1px solid rgba(56,189,248,.34);background:radial-gradient(circle at 50% 25%,rgba(56,189,248,.2),rgba(15,23,42,.95) 70%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:relative;overflow:hidden;color:#f1f5f9}
 #${OVERLAY_ID} .xbw-p-crystal-orb{width:76px;height:76px;border-radius:18px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.42);box-shadow:0 0 28px rgba(56,189,248,.55);transition:transform .28s ease}
 #${OVERLAY_ID} .xbw-p-crystal-orb.is-pulsing{animation:xbwPhonePulse .7s ease-in-out infinite alternate}
@@ -945,14 +1066,125 @@
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-gacha-shard-pill{background:rgba(14,165,233,.12);border-color:rgba(14,165,233,.36);color:#0369a1}
 #${OVERLAY_ID} .xbw-p-icon-btn.is-transfer{background:linear-gradient(135deg,#fa9d3b,#ea7c16);border-color:#f59e0b;color:#ffffff}
 #${OVERLAY_ID} .xbw-p-icon-btn.is-transfer:hover{filter:brightness(1.06)}
+/* Smartphone OS Home Screen, Light Home Gesture Nav & Custom Wallpapers */
+#${OVERLAY_ID} .xbw-p-wall-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+#${OVERLAY_ID} .xbw-p-wall-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+#${OVERLAY_ID} .xbw-p-wall-scrim{position:absolute;inset:0;background:#070b14;opacity:0;pointer-events:none}
+#${OVERLAY_ID} .xbw-p-wall-layer:not(.has-image) .xbw-p-wall-scrim{display:none}
+#${OVERLAY_ID} .xbw-p-shell.is-home-screen .xbw-p-statusbar,#${OVERLAY_ID} .xbw-p-shell.is-home-screen .xbw-p-body,#${OVERLAY_ID} .xbw-p-shell.is-home-screen .xbw-p-toast{position:relative;z-index:1}
+#${OVERLAY_ID} .xbw-p-shell.has-home-wall .xbw-p-statusbar{background:rgba(10,15,28,.62);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.14)}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-shell.has-home-wall .xbw-p-statusbar{background:rgba(255,255,255,.76);border-bottom-color:rgba(15,23,42,.12)}
+#${OVERLAY_ID} .xbw-p-icon-btn.is-home-btn{min-width:0;min-height:28px;padding:0 8px;border-radius:9px;font-size:11.5px}
+#${OVERLAY_ID} .xbw-p-nav.is-home-bar{display:flex;align-items:center;justify-content:center;padding:5px 12px calc(7px + env(safe-area-inset-bottom,0px));background:var(--xp-nav-bg);border-top:1px solid var(--xp-card-border)}
+#${OVERLAY_ID} .xbw-p-home-pill{display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:4px 24px;border:none;border-radius:999px;background:transparent;color:var(--xp-sub);cursor:pointer;font-family:inherit;transition:color .15s ease,background .15s ease}
+#${OVERLAY_ID} .xbw-p-home-pill:hover{color:var(--xp-text);background:rgba(148,163,184,.12)}
+#${OVERLAY_ID} .xbw-p-home-bar-line{width:68px;height:4px;border-radius:999px;background:currentColor;opacity:.58}
+#${OVERLAY_ID} .xbw-p-home-pill-label{font-size:10.5px;font-weight:600;line-height:1.1}
+#${OVERLAY_ID} .xbw-p-home-scroll{padding:14px 14px 16px;gap:16px}
+#${OVERLAY_ID} .xbw-p-home-widget{padding:13px 14px;border-radius:18px;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.22);box-shadow:0 12px 30px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(12px);display:flex;flex-direction:column;gap:10px}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-home-widget{background:rgba(255,255,255,.84);border-color:rgba(148,163,184,.34);box-shadow:0 8px 24px rgba(15,23,42,.12)}
+#${OVERLAY_ID} .xbw-p-home-w-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;min-width:0}
+#${OVERLAY_ID} .xbw-p-home-w-timecol{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+#${OVERLAY_ID} .xbw-p-home-clock{font-size:19px;font-weight:800;letter-spacing:.3px;color:var(--xp-text);line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#${OVERLAY_ID} .xbw-p-home-loc{font-size:11.5px;color:var(--xp-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#${OVERLAY_ID} .xbw-p-home-w-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#${OVERLAY_ID} .xbw-p-home-w-chips button.xbw-p-pill{cursor:pointer;font-family:inherit}
+#${OVERLAY_ID} .xbw-p-home-w-chips button.xbw-p-pill:hover{border-color:#34d399}
+#${OVERLAY_ID} .xbw-p-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;padding:6px 2px}
+#${OVERLAY_ID} .xbw-p-app-grid.is-five-apps{grid-template-columns:repeat(6,minmax(0,1fr))}
+#${OVERLAY_ID} .xbw-p-app-grid.is-five-apps .xbw-p-app-tile{grid-column:span 2}
+#${OVERLAY_ID} .xbw-p-app-grid.is-five-apps .xbw-p-app-tile:nth-child(4){grid-column:2/span 2}
+#${OVERLAY_ID} .xbw-p-app-grid.is-five-apps .xbw-p-app-tile:nth-child(5){grid-column:4/span 2}
+#${OVERLAY_ID} .xbw-p-toggle-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+#${OVERLAY_ID} .xbw-p-toggle-title{font-size:12.5px;font-weight:700;color:var(--xp-text);line-height:1.35}
+#${OVERLAY_ID} .xbw-p-app-tile{border:none;background:transparent;padding:4px 2px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;font-family:inherit;transition:transform .16s cubic-bezier(.22,1,.36,1)}
+#${OVERLAY_ID} .xbw-p-app-icon{position:relative;width:58px;height:58px;border-radius:17px;display:flex;align-items:center;justify-content:center;color:#f8fafc;border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.28);backdrop-filter:blur(10px);transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .16s ease}
+#${OVERLAY_ID} .xbw-p-app-tile:hover .xbw-p-app-icon{transform:translateY(-2px) scale(1.04);border-color:rgba(52,211,153,.58)}
+#${OVERLAY_ID} .xbw-p-app-tile:active{transform:scale(.95)}
+#${OVERLAY_ID} .xbw-p-app-tile.is-app-msg .xbw-p-app-icon{background:linear-gradient(145deg,rgba(16,185,129,.86),rgba(5,150,105,.92))}
+#${OVERLAY_ID} .xbw-p-app-tile.is-app-contact .xbw-p-app-icon{background:linear-gradient(145deg,rgba(56,189,248,.84),rgba(37,99,235,.9))}
+#${OVERLAY_ID} .xbw-p-app-tile.is-app-forum .xbw-p-app-icon{background:linear-gradient(145deg,rgba(139,92,246,.84),rgba(79,70,229,.92))}
+#${OVERLAY_ID} .xbw-p-app-tile.is-app-gacha .xbw-p-app-icon{background:linear-gradient(145deg,rgba(245,158,11,.86),rgba(217,119,6,.92))}
+#${OVERLAY_ID} .xbw-p-app-tile.is-app-wall .xbw-p-app-icon{background:linear-gradient(145deg,rgba(244,114,182,.84),rgba(219,39,119,.9))}
+#${OVERLAY_ID} .xbw-p-app-tile.is-app-set .xbw-p-app-icon{background:linear-gradient(145deg,rgba(71,85,105,.88),rgba(30,41,59,.94))}
+#${OVERLAY_ID} .xbw-p-app-badge{position:absolute;top:-5px;right:-5px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:#ef4444;color:#ffffff;font-size:10.5px;font-weight:800;line-height:17px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.45);border:1.5px solid rgba(15,23,42,.85)}
+#${OVERLAY_ID} .xbw-p-app-label{font-size:12px;font-weight:600;color:var(--xp-text);white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#${OVERLAY_ID} .xbw-p-shell.has-home-wall .xbw-p-app-label{padding:2px 8px;border-radius:999px;background:rgba(10,15,28,.64);color:#f8fafc;border:1px solid rgba(255,255,255,.12)}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-shell.has-home-wall .xbw-p-app-label{background:rgba(255,255,255,.88);color:#1e293b;border-color:rgba(15,23,42,.1)}
+#${OVERLAY_ID} .xbw-p-home-footer{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;border-radius:14px;background:rgba(15,23,42,.68);border:1px solid rgba(148,163,184,.2);backdrop-filter:blur(10px)}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-home-footer{background:rgba(255,255,255,.84);border-color:rgba(148,163,184,.34)}
+#${OVERLAY_ID} .xbw-p-home-wall-tag{font-size:11.5px;color:var(--xp-sub);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#${OVERLAY_ID} .xbw-p-wall-preview{position:relative;height:84px;border-radius:12px;overflow:hidden;border:1px solid var(--xp-card-border);background:linear-gradient(135deg,#0f172a,#1e293b);display:flex;align-items:flex-end;padding:9px 11px}
+#${OVERLAY_ID} .xbw-p-wall-preview-meta{position:relative;z-index:1;display:flex;flex-direction:column;gap:2px;min-width:0;max-width:100%}
+#${OVERLAY_ID} .xbw-p-wall-preview-name{font-size:12.5px;font-weight:700;color:#f8fafc;text-shadow:0 1px 4px rgba(0,0,0,.78);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#${OVERLAY_ID} .xbw-p-wall-preview-sub{font-size:10.5px;color:rgba(226,232,240,.92);text-shadow:0 1px 3px rgba(0,0,0,.78)}
+#${OVERLAY_ID} .xbw-p-wall-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#${OVERLAY_ID} .xbw-p-wall-preset{border:1px solid var(--xp-card-border);background:var(--xp-btn-bg);border-radius:10px;padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;color:var(--xp-sub);font-size:10.5px;font-family:inherit;transition:border-color .15s ease,background .15s ease}
+#${OVERLAY_ID} .xbw-p-wall-preset:hover{border-color:rgba(52,211,153,.55)}
+#${OVERLAY_ID} .xbw-p-wall-preset.is-active{border-color:#34d399;background:rgba(16,185,129,.14);color:var(--xp-text)}
+#${OVERLAY_ID} .xbw-p-wall-thumb{width:100%;height:42px;border-radius:7px;overflow:hidden;display:block;background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#064e3b 100%)}
+#${OVERLAY_ID} .xbw-p-wall-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+#${OVERLAY_ID} .xbw-p-wall-preset-name{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+#${OVERLAY_ID} .xbw-p-wall-slider-row{display:flex;align-items:center;gap:8px;min-width:0}
+#${OVERLAY_ID} .xbw-p-wall-range{flex:1;min-width:0;accent-color:#34d399;cursor:pointer}
+#${OVERLAY_ID} .xbw-p-wall-slider-val{width:40px;text-align:right;font-size:11px;font-weight:700;color:var(--xp-text);font-variant-numeric:tabular-nums;flex:none}
+/* Core Resonance v2.0 Altar, Crystal Hover, Starlight Shop & Bounties */
+#${OVERLAY_ID} .xbw-p-gacha-subtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
+#${OVERLAY_ID} .xbw-p-gacha-subtab{position:relative;min-height:34px;padding:4px 6px;border-radius:10px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-sub);font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;font-family:inherit}
+#${OVERLAY_ID} .xbw-p-gacha-subtab.is-active{border-color:#34d399;background:rgba(16,185,129,.16);color:#a7f3d0}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-gacha-subtab.is-active{border-color:#2b6cb0;background:#e6f2ff;color:#1e40af}
+#${OVERLAY_ID} .xbw-p-gacha-dot{min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center}
+#${OVERLAY_ID} .xbw-p-gacha-stage{border-radius:16px;padding:14px 12px;border:1px solid rgba(56,189,248,.38);background:radial-gradient(circle at 50% 25%,rgba(56,189,248,.18),rgba(10,15,28,.96) 72%);display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;position:relative;overflow:hidden;color:#f1f5f9}
+#${OVERLAY_ID} .xbw-p-gacha-altar-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48;pointer-events:none;z-index:0}
+#${OVERLAY_ID} .xbw-p-gacha-altar-scrim{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(8,14,28,.22),rgba(8,12,24,.84) 82%);pointer-events:none;z-index:0}
+#${OVERLAY_ID} .xbw-p-gacha-stage > *:not(.xbw-p-gacha-altar-bg):not(.xbw-p-gacha-altar-scrim){position:relative;z-index:1}
+#${OVERLAY_ID} .xbw-p-crystal-wrap{position:relative;width:108px;height:108px;display:flex;align-items:center;justify-content:center}
+#${OVERLAY_ID} .xbw-p-crystal-img{width:96px;height:96px;object-fit:contain;display:block;filter:drop-shadow(0 0 18px rgba(56,189,248,.58));transition:transform .24s ease,filter .24s ease;animation:xbwCrystalFloat 3.6s ease-in-out infinite}
+#${OVERLAY_ID} .xbw-p-crystal-wrap.is-pulsing .xbw-p-crystal-img{animation:xbwCrystalCharge .55s ease-in-out infinite alternate}
+@keyframes xbwCrystalFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes xbwCrystalCharge{from{transform:scale(.94);filter:drop-shadow(0 0 16px rgba(56,189,248,.6))}to{transform:scale(1.1);filter:drop-shadow(0 0 28px rgba(251,191,36,.92))}}
+#${OVERLAY_ID} .xbw-p-gacha-currencies{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;max-width:100%}
+#${OVERLAY_ID} .xbw-p-gacha-star-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(245,158,11,.18);border:1px solid rgba(251,191,36,.44);color:#fde68a;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+#${OVERLAY_ID} .xbw-p-gacha-star-pill img,#${OVERLAY_ID} .xbw-p-inline-ico{width:16px;height:16px;object-fit:contain;display:inline-block;vertical-align:middle}
+#${OVERLAY_ID} .xbw-p-crystal-mini{width:34px;height:34px;object-fit:contain;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
+#${OVERLAY_ID} .xbw-p-booster-card{border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);border-radius:12px;padding:7px 8px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;min-width:0}
+#${OVERLAY_ID} .xbw-p-booster-card.is-selected{border-color:#34d399;background:rgba(16,185,129,.14)}
+#${OVERLAY_ID} .xbw-p-booster-left,#${OVERLAY_ID} .xbw-p-booster-top{display:flex;align-items:center;gap:7px;min-width:0}
+#${OVERLAY_ID} .xbw-p-booster-ico{width:32px;height:32px;object-fit:contain;flex:none}
+#${OVERLAY_ID} .xbw-p-booster-name{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.3;color:var(--xp-text);white-space:normal;overflow-wrap:anywhere;text-align:left}
+#${OVERLAY_ID} .xbw-p-booster-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+#${OVERLAY_ID} .xbw-p-booster-stock{font-size:11px;color:var(--xp-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+#${OVERLAY_ID} .xbw-p-scroll.is-gacha > *{flex-shrink:0}
+#${OVERLAY_ID} .xbw-p-stepper{display:inline-flex;align-items:center;gap:4px;flex:none}
+#${OVERLAY_ID} .xbw-p-step-btn{width:24px;height:24px;border-radius:7px;border:1px solid var(--xp-input-border);background:var(--xp-card-bg);color:var(--xp-text);font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
+#${OVERLAY_ID} .xbw-p-step-btn:disabled{opacity:.4;cursor:not-allowed}
+#${OVERLAY_ID} .xbw-p-step-num{min-width:16px;text-align:center;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+#${OVERLAY_ID} .xbw-p-ssr-crest{width:22px;height:22px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 4px rgba(251,191,36,.6))}
+#${OVERLAY_ID} .xbw-p-reward-thumb{width:48px;height:48px;border-radius:12px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.28);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;padding:4px}
+#${OVERLAY_ID} .xbw-p-reward-thumb img{width:100%;height:100%;object-fit:contain;display:block}
+#${OVERLAY_ID} .xbw-p-gacha-pull-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#${OVERLAY_ID} .xbw-p-pull-btn{min-height:48px;padding:6px 5px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;line-height:1.2;text-align:center;white-space:normal}
+#${OVERLAY_ID} .xbw-p-pull-btn small{font-size:10px;opacity:.88;font-weight:600}
+#${OVERLAY_ID} .xbw-p-app-badge.is-milestone{background:linear-gradient(135deg,#f59e0b,#ef4444)}
 @media (prefers-reduced-motion:reduce){
-  #${OVERLAY_ID} .xbw-p-crystal-orb.is-pulsing,#${OVERLAY_ID} .xbw-p-shell.is-poke-shake,#${OVERLAY_ID} .xbw-p-msg.is-jump-highlight,#${FLOATING_BALL_ID}.is-busy .xbw-p-ball-core{animation:none!important}
+  #${OVERLAY_ID} .xbw-p-crystal-orb.is-pulsing,#${OVERLAY_ID} .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-crystal-wrap.is-pulsing .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-shell.is-poke-shake,#${OVERLAY_ID} .xbw-p-msg.is-jump-highlight,#${FLOATING_BALL_ID}.is-busy .xbw-p-ball-core{animation:none!important}
+  #${OVERLAY_ID} .xbw-p-sticker-pick,#${OVERLAY_ID} .xbw-p-sticker-pick svg,#${OVERLAY_ID} .xbw-p-sticker-pick img,#${OVERLAY_ID} .xbw-p-sticker-card svg,#${OVERLAY_ID} .xbw-p-sticker-card img,.xbw-inline-sms-card .xbw-p-sticker-card svg,.xbw-inline-sms-card .xbw-p-sticker-card img,.xbw-log-shell .xbw-p-sticker-card svg,.xbw-log-shell .xbw-p-sticker-card img,#${OVERLAY_ID} .xbw-p-app-tile,#${OVERLAY_ID} .xbw-p-app-icon{transition:none!important;transform:none!important}
 }
 `;
 
   // =========================================================================
   // 5. SECURITY, PREFS, GAME TIME (YYYY-MM-DD HH:mm), FNV-1a PALETTES & STATE
   // =========================================================================
+  function resolvePhoneMediaSrc(raw) {
+    const clean = sanitizeAssetUrl(raw);
+    if (!clean) return '';
+    try {
+      const cached = HOST.__XBW_MEDIA_CACHE__?.getSyncUrl?.(clean);
+      if (typeof cached === 'string' && cached.startsWith('blob:')) return cached;
+    } catch {}
+    return clean;
+  }
+
   function sanitizeAssetUrl(raw) {
     const text = safeText(raw).trim();
     if (!text || text.length > 2048 || /[\s\r\n\t<>]/.test(text)) return '';
@@ -1030,6 +1262,216 @@
       scheduleHostConfigSync();
     }
     return phonePrefs;
+  }
+
+  /** Validate Canvas-compressed raster image data URLs strictly (never SVG/HTML). */
+  function sanitizeLocalDataImageUrl(raw) {
+    const text = safeText(raw).trim();
+    if (!text || text.length > 750000 || /[\s\r\n\t<>'"]/.test(text)) return '';
+    return /^data:image\/(?:webp|jpeg|png);base64,[A-Za-z0-9+/=]+$/i.test(text) ? text : '';
+  }
+
+  function defaultWallpaperSpec(scope = 'desktop') {
+    return {
+      mode: 'default',
+      presetId: 'default',
+      url: '',
+      dataUrl: '',
+      dim: scope === 'chat' ? 56 : 42,
+      blur: scope === 'chat' ? 2 : 0,
+    };
+  }
+
+  function normalizeWallpaperSpec(raw, { scope = 'desktop' } = {}) {
+    const base = defaultWallpaperSpec(scope);
+    if (!raw || typeof raw !== 'object') return base;
+    const dim = clamp(Math.round(Number.isFinite(Number(raw.dim)) ? Number(raw.dim) : base.dim), 0, 88);
+    const blur = clamp(Math.round(Number.isFinite(Number(raw.blur)) ? Number(raw.blur) : base.blur), 0, 16);
+    const rawMode = safeText(raw.mode).trim().toLowerCase();
+    if (rawMode === 'avatar' && scope === 'chat') {
+      return { mode: 'avatar', presetId: '', url: '', dataUrl: '', dim, blur };
+    }
+    if (rawMode === 'preset') {
+      const presetId = safeText(raw.presetId).trim();
+      const preset = PHONE_WALLPAPER_PRESET_MAP[presetId];
+      if (preset && preset.url) {
+        return { mode: 'preset', presetId, url: preset.url, dataUrl: '', dim, blur };
+      }
+      return { ...base, dim, blur };
+    }
+    if (rawMode === 'url') {
+      const cleanUrl = sanitizeAssetUrl(raw.url);
+      if (cleanUrl) {
+        return { mode: 'url', presetId: '', url: cleanUrl, dataUrl: '', dim, blur };
+      }
+      return { ...base, dim, blur };
+    }
+    if (rawMode === 'upload') {
+      const cleanData = sanitizeLocalDataImageUrl(raw.dataUrl);
+      if (cleanData) {
+        return { mode: 'upload', presetId: '', url: '', dataUrl: cleanData, dim, blur };
+      }
+      return { ...base, dim, blur };
+    }
+    return { ...base, dim, blur };
+  }
+
+  function loadWallpaperStore() {
+    const fallback = { desktop: defaultWallpaperSpec('desktop'), chats: {} };
+    try {
+      const parsed = JSON.parse(HOST.localStorage.getItem(WALLPAPER_STORAGE_KEY) || '{}');
+      if (!parsed || typeof parsed !== 'object') return fallback;
+      const chats = {};
+      if (parsed.chats && typeof parsed.chats === 'object') {
+        Object.entries(parsed.chats).forEach(([rawKey, spec]) => {
+          const key = safeText(rawKey).trim();
+          if (!key) return;
+          const norm = normalizeWallpaperSpec(spec, { scope: 'chat' });
+          if (norm.mode !== 'default') chats[key] = norm;
+        });
+      }
+      return {
+        desktop: normalizeWallpaperSpec(parsed.desktop, { scope: 'desktop' }),
+        chats,
+      };
+    } catch {
+      return fallback;
+    }
+  }
+
+  let wallpaperStore = loadWallpaperStore();
+
+  function persistWallpaperStore(nextStore) {
+    try {
+      HOST.localStorage.setItem(WALLPAPER_STORAGE_KEY, JSON.stringify(nextStore));
+      wallpaperStore = nextStore;
+      return { ok: true };
+    } catch (err) {
+      const isQuota = Boolean(
+        err?.name === 'QuotaExceededError'
+        || err?.name === 'NS_ERROR_DOM_QUOTA_REACHED'
+        || Number(err?.code) === 22
+        || Number(err?.code) === 1014
+        || /quota/i.test(safeText(err?.message)),
+      );
+      return {
+        ok: false,
+        quotaExceeded: isQuota,
+        error: isQuota
+          ? '本地存储空间已满，请先清理部分自定义壁纸或改用图片外链 URL。'
+          : safeText(err?.message || '壁纸保存失败'),
+      };
+    }
+  }
+
+  function getDesktopWallpaper() {
+    return { ...normalizeWallpaperSpec(wallpaperStore?.desktop, { scope: 'desktop' }) };
+  }
+
+  function saveDesktopWallpaper(nextSpec) {
+    const normalized = normalizeWallpaperSpec(nextSpec, { scope: 'desktop' });
+    const nextStore = {
+      desktop: normalized,
+      chats: { ...(wallpaperStore?.chats || {}) },
+    };
+    const res = persistWallpaperStore(nextStore);
+    return { ...res, wallpaper: getDesktopWallpaper() };
+  }
+
+  function resetDesktopWallpaper() {
+    return saveDesktopWallpaper(defaultWallpaperSpec('desktop'));
+  }
+
+  function getChatWallpaper(chatKey) {
+    const key = safeText(chatKey).trim();
+    const stored = key ? wallpaperStore?.chats?.[key] : null;
+    return stored ? { ...normalizeWallpaperSpec(stored, { scope: 'chat' }) } : defaultWallpaperSpec('chat');
+  }
+
+  function saveChatWallpaper(chatKey, nextSpec) {
+    const key = safeText(chatKey).trim();
+    if (!key) return { ok: false, error: '无效会话标识', wallpaper: defaultWallpaperSpec('chat') };
+    const normalized = normalizeWallpaperSpec(nextSpec, { scope: 'chat' });
+    const nextChats = { ...(wallpaperStore?.chats || {}) };
+    if (normalized.mode === 'default') delete nextChats[key];
+    else nextChats[key] = normalized;
+    const nextStore = {
+      desktop: getDesktopWallpaper(),
+      chats: nextChats,
+    };
+    const res = persistWallpaperStore(nextStore);
+    return { ...res, wallpaper: getChatWallpaper(key) };
+  }
+
+  function clearChatWallpaper(chatKey) {
+    return saveChatWallpaper(chatKey, defaultWallpaperSpec('chat'));
+  }
+
+  /** Compress a local image file on an offscreen Canvas (<= 720px max edge) into WebP/JPEG data URL. */
+  function compressImageFileToDataUrl(file, maxEdge = 720) {
+    return new Promise((resolve, reject) => {
+      if (!file || (file.type && !/^image\//i.test(file.type))) {
+        reject(new Error('请选择 PNG / JPG / WebP 等图片文件。'));
+        return;
+      }
+      const Reader = HOST.FileReader || (typeof FileReader !== 'undefined' ? FileReader : null);
+      const ImgCtor = HOST.Image || (typeof Image !== 'undefined' ? Image : null);
+      if (!Reader || !ImgCtor) {
+        reject(new Error('当前运行环境不支持本地图片读取。'));
+        return;
+      }
+      const reader = new Reader();
+      reader.onerror = () => reject(new Error('读取本地图片失败。'));
+      reader.onload = () => {
+        const rawSrc = safeText(reader.result);
+        if (!rawSrc) {
+          reject(new Error('读取图片内容为空。'));
+          return;
+        }
+        const img = new ImgCtor();
+        img.onerror = () => reject(new Error('图片解码失败，请更换文件后重试。'));
+        img.onload = () => {
+          try {
+            const nw = Number(img.naturalWidth || img.width || 0);
+            const nh = Number(img.naturalHeight || img.height || 0);
+            if (!nw || !nh) {
+              reject(new Error('图片尺寸无效。'));
+              return;
+            }
+            const encodeAt = (edge, quality) => {
+              const scale = Math.min(1, edge / Math.max(nw, nh));
+              const tw = Math.max(1, Math.round(nw * scale));
+              const th = Math.max(1, Math.round(nh * scale));
+              const canvas = DOC.createElement('canvas');
+              canvas.width = tw;
+              canvas.height = th;
+              const ctx = canvas.getContext?.('2d');
+              if (!ctx) return '';
+              ctx.drawImage(img, 0, 0, tw, th);
+              let out = '';
+              try { out = canvas.toDataURL('image/webp', quality); } catch {}
+              if (!out || !out.startsWith('data:image/webp')) {
+                try { out = canvas.toDataURL('image/jpeg', quality); } catch {}
+              }
+              return out;
+            };
+            let encoded = encodeAt(maxEdge, 0.82);
+            if (encoded.length > 520000) encoded = encodeAt(Math.min(maxEdge, 540), 0.68);
+            if (encoded.length > 680000) encoded = encodeAt(420, 0.56);
+            const safeData = sanitizeLocalDataImageUrl(encoded);
+            if (!safeData) {
+              reject(new Error('图片压缩后仍超出体积上限，请换用更小的图片或外链 URL。'));
+              return;
+            }
+            resolve(safeData);
+          } catch (err) {
+            reject(err);
+          }
+        };
+        img.src = rawSrc;
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   function fnv1aHash(str) {
@@ -1371,6 +1813,7 @@
       autoTriggerFromStory: true,
       autoSyncChatToStory: true,
       inlineStoryCards: true,
+      gachaEnabled: false,
       skipGachaAnimation: false,
       maxContextMessages: 4,
       syncEnabled: true,
@@ -1390,6 +1833,7 @@
         merged.activeCustomProfileId = merged.customProfiles.some(p => p.id === merged.activeCustomProfileId)
           ? merged.activeCustomProfileId
           : '';
+        merged.gachaEnabled = merged.gachaEnabled === true;
         merged.syncEnabled = merged.syncEnabled !== false;
         merged.syncIncludeApiKeys = merged.syncIncludeApiKeys !== false;
         merged.updatedAt = Number(merged.updatedAt) || 0;
@@ -1406,8 +1850,12 @@
     apiSettings.activeCustomProfileId = apiSettings.customProfiles.some(p => p.id === apiSettings.activeCustomProfileId)
       ? apiSettings.activeCustomProfileId
       : '';
+    apiSettings.gachaEnabled = apiSettings.gachaEnabled === true;
     apiSettings.syncEnabled = apiSettings.syncEnabled !== false;
     apiSettings.syncIncludeApiKeys = apiSettings.syncIncludeApiKeys !== false;
+    if (!apiSettings.gachaEnabled && typeof uiState === 'object' && uiState && uiState.activeTab === 'gacha') {
+      uiState.activeTab = 'home';
+    }
     if (!silentSync) apiSettings.updatedAt = Date.now();
     try {
       HOST.localStorage.setItem(API_STORAGE_KEY, JSON.stringify(apiSettings));
@@ -1423,6 +1871,23 @@
       scheduleHostConfigSync();
     }
     return apiSettings;
+  }
+
+  function isGachaEnabled() {
+    return apiSettings?.gachaEnabled === true;
+  }
+
+  function setGachaEnabled(enabled) {
+    const nextEnabled = enabled === true;
+    saveApiSettings({ ...apiSettings, gachaEnabled: nextEnabled });
+    if (nextEnabled) {
+      scanGachaMilestones();
+    } else if (uiState.activeTab === 'gacha') {
+      uiState.activeTab = 'home';
+    }
+    updateFloatingBallUi();
+    if (uiState.open) renderPhone();
+    return nextEnabled;
   }
 
   function saveCustomApiProfile({ id = '', name, source, apiUrl, apiKey, model, modelList } = {}) {
@@ -1631,7 +2096,7 @@
     cot_tagged: '构思 + ### 正文 分隔（仿飞讯结构化内心戏）',
     deepseek: 'DeepSeek / 推理模型专用适配',
   });
-  const DEFAULT_PRESET_SCHEMA_REV = 4;
+  const DEFAULT_PRESET_SCHEMA_REV = 5;
 
   function buildThinkingProtocolHint(protocol, charName = '{{char}}', playerName = '{{user}}', { isGroup = false } = {}) {
     const mode = safeText(protocol || 'direct').trim();
@@ -1697,7 +2162,7 @@
             '<perspective_limited>',
             '你扮演的是真正活在当前剧情瞬间的《异度之刃》角色「{{char}}」，而非上帝视角的叙述者。',
             '- 只知晓当前时间点之前发生的事与当下可获取的信息，不知道未来章节真相、隐藏设定或别人未说出口的内心想法。',
-            '- 若当前是线上隔空聊天，你看不到「{{user}}」现场没告诉你的动作和环境，只能根据对话和已知近况自然反应。',
+            '- 【空间与在场铁律】：先核对「当前空间现实」与最新主线正文结尾。若你「当前在场」且与「{{user}}」同处同一现场、近在咫尺，必须严格承接眼前已发生的动作、姿态与场景细节（终端发消息仅限面对面近距离吐槽、打趣、接话或传小纸条），严禁装作异地、严禁问玩家在哪或催对方“回来”、严禁编造独自等待桥段；若你「不在场（异地）」，则属于真正隔空通讯，看不到「{{user}}」现场未告诉你的动作与环境。',
             '- 严禁输出 <UpdateVariable>、<JSONPatch>、<xbw_msg> 或任何第三人称旁白描写与性格剖析。',
             '</perspective_limited>',
           ].join('\n'),
@@ -1712,11 +2177,11 @@
             '【以太通讯终端角色扮演指南（设备叫“以太通讯终端”，对话内严禁提手机/微信/QQ）】',
             '',
             '1. 【对话延续性（熟络及以上适用）】：',
-            '   和熟人聊起来保持对话自然开放，除非真的要开战/集合/客观忙不过来，禁止动不动用“先忙了”“回头聊”“先这样吧”“快去办正事”强行收尾冷场；主动发消息或接话时尽量带一个眼前具体小事/物件作为话头，让对方好接话。',
+            '   和熟人聊起来保持对话自然开放，除非真的要开战/集合/客观忙不过来，禁止动不动用“先忙了”“回头聊”“先这样吧”“快去办正事”强行收尾冷场；异地主动发消息时可带一个自己手边具体小事当话头，若双方本就在同一现场面对面，则必须紧扣眼前刚发生的互动或近距离小吐槽，绝不编造异地等待。',
             '2. 【分寸与节奏（严格匹配当前章节与好感/信任度）】：',
             '   初识或仍在戒备期时保持克制有礼或保留距离，不提前暧昧或越界；熟络后按角色本性放松吐槽、嘴硬心软或自然关切。',
-            '3. 【线上反差与口语感】：',
-            '   终端私聊是点对点私密通讯，角色在线上比面对面更放松随性。用真人即时打字节奏：短句拆成 1~3 条气泡、口语化、可省句号或用空格换气、靠标点与拆条传递情绪起伏，绝不写书面小作文。',
+            '3. 【线上语感与场景承接】：',
+            '   终端私聊既可用于异地隔空联络，也可用于面对面时发悄悄话/打趣（同处现场时须严守当前空间现实，不装作不在场）。用真人即时打字节奏：短句拆成 1~3 条气泡、口语化、可省句号或用空格换气、靠标点与拆条传递情绪起伏，绝不写书面小作文。',
             '4. 【突发信息反应流】：',
             '   遇到真正冲击性的大事（严肃质问、重大秘密、突然认真告白）先短句缓冲试探（如 `？`、`……`、`你认真的？`）；日常玩笑、抽象玩梗或突然的亲昵称呼/撩拨不算大事，直接按当前关系与角色本性接招、炸毛反驳或顺势回怼！',
             '5. 【五档节奏结构（只学节奏与长度，严禁照抄例句）】：',
@@ -2344,12 +2809,20 @@
         pityClaims: 0,
         totalPulls: 0,
         originShards: 10,
+        starlightCores: 0,
         crystals: { common: 5, rare: 2, legendary: 1 },
         boosters: { bravery: 3, truth: 3, compassion: 3, justice: 3 },
         ownedRareIds: [],
+        ownedHeroIds: [],
         commonBlades: [],
         history: [],
         mvuSyncedStock: {},
+        milestones: {
+          maxFloorSeen: 0,
+          floorClaimedUpTo: 0,
+          unlockedKeys: {},
+          claimedKeys: {},
+        },
       },
       pendingAwakenings: [],
       deployedBladeProfiles: {},
@@ -2382,12 +2855,25 @@
         ...base.gacha,
         ...(raw.gacha && typeof raw.gacha === 'object' ? raw.gacha : {}),
         originShards: Number.isFinite(Number(raw.gacha?.originShards)) ? Math.max(0, Math.trunc(Number(raw.gacha.originShards))) : base.gacha.originShards,
+        starlightCores: Number.isFinite(Number(raw.gacha?.starlightCores)) ? Math.max(0, Math.trunc(Number(raw.gacha.starlightCores))) : 0,
         crystals: { ...base.gacha.crystals, ...(raw.gacha?.crystals || {}) },
         boosters: { ...base.gacha.boosters, ...(raw.gacha?.boosters || {}) },
         ownedRareIds: Array.isArray(raw.gacha?.ownedRareIds) ? [...new Set(raw.gacha.ownedRareIds)] : [],
+        ownedHeroIds: Array.isArray(raw.gacha?.ownedHeroIds) ? [...new Set(raw.gacha.ownedHeroIds)] : [],
         commonBlades: Array.isArray(raw.gacha?.commonBlades) ? raw.gacha.commonBlades : [],
         history: Array.isArray(raw.gacha?.history) ? raw.gacha.history.slice(0, 60) : [],
         mvuSyncedStock: raw.gacha?.mvuSyncedStock && typeof raw.gacha.mvuSyncedStock === 'object' ? { ...raw.gacha.mvuSyncedStock } : {},
+        milestones: (() => {
+          const rawMs = raw.gacha?.milestones && typeof raw.gacha.milestones === 'object' ? raw.gacha.milestones : {};
+          const maxFloorSeen = Math.max(0, Math.trunc(Number(rawMs.maxFloorSeen) || 0));
+          const floorClaimedUpTo = clamp(Math.trunc(Number(rawMs.floorClaimedUpTo) || 0), 0, maxFloorSeen);
+          return {
+            maxFloorSeen,
+            floorClaimedUpTo,
+            unlockedKeys: rawMs.unlockedKeys && typeof rawMs.unlockedKeys === 'object' ? { ...rawMs.unlockedKeys } : {},
+            claimedKeys: rawMs.claimedKeys && typeof rawMs.claimedKeys === 'object' ? { ...rawMs.claimedKeys } : {},
+          };
+        })(),
       },
       pendingAwakenings: Array.isArray(raw.pendingAwakenings) ? raw.pendingAwakenings : [],
       deployedBladeProfiles: raw.deployedBladeProfiles && typeof raw.deployedBladeProfiles === 'object' ? { ...raw.deployedBladeProfiles } : {},
@@ -2581,7 +3067,39 @@
       if (vis?.avatars?.length) return vis.avatars[0];
       if (vis?.portraits?.length) return vis.portraits[0];
     } catch {}
+    const cleanName = safeText(name || contact?.name || '').trim();
+    const rare = RARE_BLADE_BY_ID[roleId]
+      || (cleanName ? RARE_BLADE_POOL.find(b => b.name === cleanName || b.en === cleanName) : null);
+    if (rare?.avatar) return sanitizeAssetUrl(rare.avatar);
+    if (/^XB2-BLADE-COMMON-/i.test(safeText(roleId))) return sanitizeAssetUrl(GACHA_UI_ASSETS.rewards.common_crest);
     return '';
+  }
+
+  /** Collect ordered character portrait/avatar URL candidates (prefer standing portrait for wallpapers). */
+  function resolveCharacterPortraitCandidates(roleId, name = '') {
+    const contact = phoneState?.contacts?.[roleId];
+    const rawList = [];
+    try {
+      const vis = consoleBridge()?.getCharacterVisual?.(roleId, name || contact?.name || '');
+      if (Array.isArray(vis?.portraits)) rawList.push(...vis.portraits);
+      if (Array.isArray(vis?.avatars)) rawList.push(...vis.avatars);
+    } catch {}
+    if (contact?.customAvatarUrl) rawList.push(contact.customAvatarUrl);
+    const cleanName = safeText(name || contact?.name || '').trim();
+    const rare = RARE_BLADE_BY_ID[roleId]
+      || (cleanName ? RARE_BLADE_POOL.find(b => b.name === cleanName || b.en === cleanName) : null);
+    if (rare?.avatar) rawList.push(rare.avatar);
+    const out = [];
+    const seen = new Set();
+    rawList.forEach(u => {
+      buildAvatarImageCandidates(u).forEach(cand => {
+        if (cand && !seen.has(cand)) {
+          seen.add(cand);
+          out.push(cand);
+        }
+      });
+    });
+    return out;
   }
 
   function formatXbwPhotoTag(desc, place = '') {
@@ -2643,11 +3161,9 @@
     const id = safeText(roleId).trim();
     const isPlayer = !id || id === '__player__' || id === 'user' || id === 'player';
     if (isPlayer) {
-      const cashRaw = s?.持有?.金钱 ?? s?.角色状态?.__player__?.金钱;
+      const cashRaw = s?.持有?.金钱;
       const cash = Number.isFinite(Number(cashRaw)) ? Math.max(0, Math.round(Number(cashRaw))) : 1500;
-      const hc = (s?.持有?.硬通货 && typeof s.持有.硬通货 === 'object')
-        ? s.持有.硬通货
-        : (s?.角色状态?.__player__?.硬通货 || {});
+      const hc = (s?.持有?.硬通货 && typeof s.持有.硬通货 === 'object') ? s.持有.硬通货 : {};
       return {
         信用点: cash,
         诺彭金币: Number.isFinite(Number(hc.诺彭金币)) ? Math.max(0, Math.round(Number(hc.诺彭金币))) : 0,
@@ -2830,7 +3346,7 @@
       return m ? Math.trunc(Number(m[0])) : null;
     }
     if (!entry || typeof entry !== 'object') return null;
-    for (const raw of [entry.数量, entry.count, entry.数量或完整程度]) {
+    for (const raw of [entry.数量, entry.count]) {
       if (raw === undefined || raw === null || raw === '') continue;
       if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0) return Math.trunc(raw);
       const m = String(raw).match(/\d+/);
@@ -2888,7 +3404,7 @@
         changed = true;
       }
     }
-    const items = stat?.持有?.道具;
+    const items = stat?.持有?.背包;
     if (items && typeof items === 'object') {
       const syncOne = (bagObj, key, itemName) => {
         let foundQty = null;
@@ -2923,36 +3439,352 @@
     return changed;
   }
 
-  async function mirrorCrystalDeltaToMvu(itemName, nextCount) {
+  async function adjustPlayerInventoryInMvu(itemName, delta, meta = {}) {
+    const cleanName = safeText(itemName).trim();
+    const d = Math.trunc(Number(delta) || 0);
+    if (!cleanName || d === 0) return false;
     const bridge = consoleBridge();
-    if (!bridge?.commitMvuChanges) return false;
-    try {
-      await bridge.commitMvuChanges(stat => {
-        if (!stat.持有 || typeof stat.持有 !== 'object') stat.持有 = { 道具: {}, 武器: {}, 素材: {} };
-        if (!stat.持有.道具 || typeof stat.持有.道具 !== 'object') stat.持有.道具 = {};
-        const bag = stat.持有.道具;
-        const existingKey = Object.keys(bag).find(k => !k.startsWith('$') && (
-          k === itemName
-          || safeText(bag[k]?.显示名).includes(itemName)
-          || safeText(bag[k]?.名称).includes(itemName)
-        ));
-        if (existingKey && bag[existingKey] && typeof bag[existingKey] === 'object') {
-          const next = Math.max(0, Math.trunc(nextCount));
-          if ('数量或完整程度' in bag[existingKey]) {
-            bag[existingKey].数量或完整程度 = `${next}${itemName.includes('水晶') ? '颗' : '个'}`;
+    if (typeof bridge?.adjustPlayerInventoryItem === 'function') {
+      try {
+        const res = await bridge.adjustPlayerInventoryItem(cleanName, d, {
+          品质: meta.quality || '稀有',
+          类型: meta.type || '道具',
+          位置: meta.slot || '随身',
+          描述: meta.desc || '',
+          标签: Array.isArray(meta.tags) ? meta.tags : ['核心同调'],
+          效果: meta.effects && typeof meta.effects === 'object' ? meta.effects : {},
+          估值: Number.isFinite(Number(meta.value)) ? Math.max(0, Math.round(Number(meta.value))) : 0,
+          来源: meta.source || '核心同调',
+        });
+        if (res && res.ok !== false) {
+          if (phoneState?.gacha?.mvuSyncedStock && Number.isFinite(Number(res.quantity ?? res.count))) {
+            phoneState.gacha.mvuSyncedStock[cleanName] = Math.max(0, Math.trunc(Number(res.quantity ?? res.count)));
           }
-          if ('数量' in bag[existingKey] || !('数量或完整程度' in bag[existingKey])) {
-            bag[existingKey].数量 = next;
-          }
-          phoneState.gacha.mvuSyncedStock[itemName] = next;
           return true;
         }
-        return false;
-      }, { source: 'phone-gacha-stock', refreshStatus: false });
+      } catch {}
+    }
+    if (typeof bridge?.commitMvuChanges !== 'function') return false;
+    try {
+      let nextQtyResult = null;
+      await bridge.commitMvuChanges(stat => {
+        if (!stat.持有 || typeof stat.持有 !== 'object') {
+          stat.持有 = { 金钱: 0, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 背包: {}, 素材: {}, _收支账本: [] };
+        }
+        if (!stat.持有.背包 || typeof stat.持有.背包 !== 'object') stat.持有.背包 = {};
+        const bag = stat.持有.背包;
+        const existingKey = Object.keys(bag).find(k => !k.startsWith('$') && (
+          k === cleanName
+          || safeText(bag[k]?.显示名).trim() === cleanName
+          || safeText(bag[k]?.名称).trim() === cleanName
+        ));
+        if (existingKey && bag[existingKey] && typeof bag[existingKey] === 'object') {
+          const curQty = Math.max(0, Math.trunc(Number(bag[existingKey].数量 ?? 1) || 0));
+          const nextQty = Math.max(0, curQty + d);
+          if (nextQty <= 0) delete bag[existingKey];
+          else bag[existingKey].数量 = nextQty;
+          nextQtyResult = nextQty;
+          return true;
+        }
+        if (d < 0) return false;
+        bag[cleanName] = {
+          显示名: cleanName,
+          数量: d,
+          位置: meta.slot || '随身',
+          描述: meta.desc || '',
+          品质: meta.quality || '稀有',
+          类型: meta.type || '道具',
+          标签: Array.isArray(meta.tags) ? meta.tags : ['核心同调'],
+          效果: meta.effects && typeof meta.effects === 'object' ? meta.effects : {},
+          估值: Number.isFinite(Number(meta.value)) ? Math.max(0, Math.round(Number(meta.value))) : 0,
+          已装备: false,
+          标星: false,
+          来源: meta.source || '核心同调',
+          剧情关键: false,
+        };
+        nextQtyResult = d;
+        return true;
+      }, { source: 'phone-gacha-inventory', refreshStatus: true });
+      if (phoneState?.gacha?.mvuSyncedStock && nextQtyResult !== null) {
+        phoneState.gacha.mvuSyncedStock[cleanName] = nextQtyResult;
+      }
       return true;
     } catch {
       return false;
     }
+  }
+
+  function adjustOriginShardsInMvu(delta, summary = '') {
+    const d = Math.trunc(Number(delta) || 0);
+    if (!phoneState) loadPhoneState();
+    const g = phoneState.gacha;
+    const baseVal = getLiveOriginShards();
+    g.originShards = Math.max(0, baseVal + d);
+    if (!g.mvuSyncedStock || typeof g.mvuSyncedStock !== 'object') g.mvuSyncedStock = {};
+    g.mvuSyncedStock['起源碎片'] = g.originShards;
+    const bridge = consoleBridge();
+    if (d !== 0 && typeof bridge?.adjustCharacterCurrency === 'function') {
+      inFlightOriginShardOps += 1;
+      Promise.resolve(bridge.adjustCharacterCurrency({
+        roleId: '__player__',
+        currencyId: '起源碎片',
+        delta: d,
+        summary: summary || `以太终端起源碎片 ${d > 0 ? `+${d}` : d}`,
+        gameTime: currentGameTimeLabel(),
+      })).then(res => {
+        if (res?.ok && Number.isFinite(Number(res.balance))) {
+          g.mvuSyncedStock['起源碎片'] = Math.max(0, Math.trunc(Number(res.balance)));
+        }
+      }).catch(() => {}).finally(() => {
+        inFlightOriginShardOps = Math.max(0, inFlightOriginShardOps - 1);
+      });
+    }
+    return g.originShards;
+  }
+
+  function resolveBoosterIdByElementOrRole(roleId, rec = null) {
+    const rare = RARE_BLADE_BY_ID[roleId];
+    const hintText = [
+      rare?.element,
+      rec?.身份标签,
+      rec?.外观与衣着?.其他,
+      rec?.已知信息 ? JSON.stringify(rec.已知信息) : '',
+    ].map(x => safeText(x)).join(' ');
+    for (const b of Object.values(IDEA_BOOSTERS)) {
+      if (b.elements.some(elName => hintText.includes(elName))) return b.id;
+    }
+    const keys = Object.keys(IDEA_BOOSTERS);
+    return keys[fnv1aHash(roleId) % keys.length] || 'bravery';
+  }
+
+  function scanGachaMilestones(statOverride = null) {
+    if (!phoneState) loadPhoneState();
+    if (!isGachaEnabled()) {
+      return phoneState.gacha?.milestones || { maxFloorSeen: 0, floorClaimedUpTo: 0, unlockedKeys: {}, claimedKeys: {} };
+    }
+    const g = phoneState.gacha;
+    if (!g.milestones || typeof g.milestones !== 'object') {
+      g.milestones = { maxFloorSeen: 0, floorClaimedUpTo: 0, unlockedKeys: {}, claimedKeys: {} };
+    }
+    const ms = g.milestones;
+    if (!ms.unlockedKeys || typeof ms.unlockedKeys !== 'object') ms.unlockedKeys = {};
+    if (!ms.claimedKeys || typeof ms.claimedKeys !== 'object') ms.claimedKeys = {};
+    let changed = false;
+
+    const unlockOnce = (key, payload) => {
+      if (!key || ms.claimedKeys[key] || ms.unlockedKeys[key]) return;
+      ms.unlockedKeys[key] = { key, ...payload, unlockedAt: Date.now() };
+      changed = true;
+    };
+
+    // 1. Starter Welcome Gift (one-time formal bonus per save)
+    unlockOnce('welcome:starter', {
+      kind: 'starter',
+      title: '启程同调迎新礼',
+      desc: '新档案一次性正式同调补给（起源碎片 +15、四系增幅器各 ×2）',
+      shards: 15,
+      boosters: { bravery: 2, truth: 2, compassion: 2, justice: 2 },
+    });
+
+    // 2. Monotonic Effective Story Floor Steps (+2 shards/floor, +1 random booster every 5 floors)
+    const ctx = liveContext();
+    const chat = Array.isArray(ctx?.chat) ? ctx.chat : [];
+    const nonSys = chat.filter(m => m && !m.is_system);
+    const effectiveFloor = nonSys.filter((m, idx) => idx > 0 || Boolean(m.is_user)).length;
+    if (effectiveFloor > Number(ms.maxFloorSeen || 0)) {
+      ms.maxFloorSeen = effectiveFloor;
+      changed = true;
+    }
+
+    // 3. Chapter First-Clear Reward (idempotent per work:chapter)
+    const stat = statOverride || getLiveStatData();
+    const workId = activeWorkId(stat);
+    const chap = activeChapter(stat);
+    if (workId && chap >= 1) {
+      unlockOnce(`chapter:${workId}:${chap}`, {
+        kind: 'chapter',
+        title: `章节首通 · ${workId.toUpperCase()} 第 ${chap} 章`,
+        desc: `抵达 ${workId.toUpperCase()} 第 ${chap} 章解锁（起源碎片 +10、四系增幅器各 ×1）`,
+        shards: 10,
+        boosters: { bravery: 1, truth: 1, compassion: 1, justice: 1 },
+      });
+    }
+
+    // 4 & 5. Character First-Meet (+3 shards) & Affection Milestones (30/50/75/90)
+    const roles = stat?.角色状态 && typeof stat.角色状态 === 'object' ? stat.角色状态 : {};
+    const AFF_TIERS = [
+      [30, 4],
+      [50, 6],
+      [75, 10],
+      [90, 15],
+    ];
+    Object.entries(roles).forEach(([roleId, rec]) => {
+      if (!roleId || roleId === '__player__' || roleId === '主角' || roleId === 'user' || roleId.startsWith('$') || !rec || typeof rec !== 'object') return;
+      const charName = safeText(rec.显示名 || rec.名称 || '').trim();
+      if (!charName) return;
+      unlockOnce(`meet:${roleId}`, {
+        kind: 'meet',
+        roleId,
+        title: `初见建档 · ${charName}`,
+        desc: `「${charName}」加入状态栏人物志`,
+        shards: 3,
+        boosters: {},
+      });
+      const aff = Number(rec.好感度);
+      if (Number.isFinite(aff)) {
+        const boosterId = resolveBoosterIdByElementOrRole(roleId, rec);
+        const boosterLabel = IDEA_BOOSTERS[boosterId]?.itemName || '增幅器';
+        AFF_TIERS.forEach(([minAff, rewardShards]) => {
+          if (aff >= minAff) {
+            unlockOnce(`aff:${roleId}:${minAff}`, {
+              kind: 'affection',
+              roleId,
+              tier: minAff,
+              title: `好感突破 ${minAff} · ${charName}`,
+              desc: `「${charName}」好感度首次达 ${minAff}（+${rewardShards} 碎片、${boosterLabel} ×1）`,
+              shards: rewardShards,
+              boosters: { [boosterId]: 1 },
+            });
+          }
+        });
+      }
+    });
+
+    if (changed) savePhoneState();
+    return ms;
+  }
+
+  function computePendingFloorRewards(ms) {
+    const maxF = Math.max(0, Math.trunc(Number(ms?.maxFloorSeen) || 0));
+    const claimedF = clamp(Math.trunc(Number(ms?.floorClaimedUpTo) || 0), 0, maxF);
+    const pendingFloors = Math.max(0, maxF - claimedF);
+    if (!pendingFloors) return null;
+    const boosterKeys = Object.keys(IDEA_BOOSTERS);
+    const boosters = {};
+    const prevBuckets = Math.floor(claimedF / 5);
+    const nextBuckets = Math.floor(maxF / 5);
+    for (let bIdx = prevBuckets + 1; bIdx <= nextBuckets; bIdx += 1) {
+      const bKey = boosterKeys[bIdx % boosterKeys.length] || 'bravery';
+      boosters[bKey] = Number(boosters[bKey] || 0) + 1;
+    }
+    return {
+      key: 'floor_step',
+      kind: 'floor',
+      title: `剧情探索步进赏金（新进 ${pendingFloors} 层）`,
+      desc: `第 ${claimedF + 1}~${maxF} 层探索累计（每层 +2 碎片，每满 5 层 +1 增幅器）`,
+      shards: pendingFloors * 2,
+      boosters,
+      maxFloor: maxF,
+      claimedFloor: claimedF,
+    };
+  }
+
+  function getUnclaimedMilestoneSummary(statOverride = null) {
+    if (!isGachaEnabled()) {
+      if (!phoneState) loadPhoneState();
+      const msOff = phoneState?.gacha?.milestones || {};
+      return {
+        count: 0,
+        items: [],
+        totalShards: 0,
+        totalBoosters: { bravery: 0, truth: 0, compassion: 0, justice: 0 },
+        claimedCount: Object.keys(msOff.claimedKeys || {}).length,
+        maxFloorSeen: Number(msOff.maxFloorSeen || 0),
+        floorClaimedUpTo: Number(msOff.floorClaimedUpTo || 0),
+      };
+    }
+    const ms = scanGachaMilestones(statOverride);
+    const items = [];
+    const floorItem = computePendingFloorRewards(ms);
+    if (floorItem) items.push(floorItem);
+    Object.values(ms.unlockedKeys || {}).forEach(entry => {
+      if (entry && entry.key && !ms.claimedKeys?.[entry.key]) items.push(entry);
+    });
+    const order = { starter: 0, floor: 1, chapter: 2, affection: 3, meet: 4 };
+    items.sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
+    let totalShards = 0;
+    const totalBoosters = { bravery: 0, truth: 0, compassion: 0, justice: 0 };
+    items.forEach(item => {
+      totalShards += Math.max(0, Math.trunc(Number(item.shards) || 0));
+      Object.entries(item.boosters || {}).forEach(([bk, q]) => {
+        if (totalBoosters[bk] !== undefined) totalBoosters[bk] += Math.max(0, Math.trunc(Number(q) || 0));
+      });
+    });
+    return {
+      count: items.length,
+      items,
+      totalShards,
+      totalBoosters,
+      claimedCount: Object.keys(ms.claimedKeys || {}).length,
+      maxFloorSeen: ms.maxFloorSeen,
+      floorClaimedUpTo: ms.floorClaimedUpTo,
+    };
+  }
+
+  function applyMilestoneRewardsToAccount(items = [], summaryLabel = '') {
+    if (!items.length) return { ok: false, claimedCount: 0, totalShards: 0, totalBoosters: {} };
+    const g = phoneState.gacha;
+    const ms = g.milestones;
+    let totalShards = 0;
+    const totalBoosters = { bravery: 0, truth: 0, compassion: 0, justice: 0 };
+    items.forEach(item => {
+      if (item.key === 'floor_step') {
+        ms.floorClaimedUpTo = ms.maxFloorSeen;
+      } else {
+        ms.claimedKeys[item.key] = Date.now();
+        delete ms.unlockedKeys[item.key];
+      }
+      totalShards += Math.max(0, Math.trunc(Number(item.shards) || 0));
+      Object.entries(item.boosters || {}).forEach(([bk, q]) => {
+        const qty = Math.max(0, Math.trunc(Number(q) || 0));
+        if (qty > 0 && IDEA_BOOSTERS[bk]) {
+          totalBoosters[bk] = (totalBoosters[bk] || 0) + qty;
+          g.boosters[bk] = Number(g.boosters[bk] || 0) + qty;
+        }
+      });
+    });
+    if (totalShards > 0) {
+      adjustOriginShardsInMvu(totalShards, summaryLabel || `同调赏金领取 +${totalShards} 起源碎片`);
+    }
+    Object.entries(totalBoosters).forEach(([bk, qty]) => {
+      if (qty > 0 && IDEA_BOOSTERS[bk]) {
+        adjustPlayerInventoryInMvu(IDEA_BOOSTERS[bk].itemName, qty, {
+          quality: '稀有',
+          type: '消耗品',
+          slot: '随身',
+          desc: `${IDEA_BOOSTERS[bk].desc}（核心同调增幅道具）`,
+          source: '同调赏金',
+        });
+      }
+    });
+    savePhoneState();
+    return { ok: true, claimedCount: items.length, totalShards, totalBoosters };
+  }
+
+  function claimGachaMilestone(key) {
+    const summary = getUnclaimedMilestoneSummary();
+    const target = summary.items.find(x => x.key === key);
+    if (!target) return { ok: false, error: '该赏金已领取或尚未解锁。' };
+    return applyMilestoneRewardsToAccount([target], `领取同调赏金「${target.title}」+${target.shards} 起源碎片`);
+  }
+
+  function claimAllGachaMilestones() {
+    const summary = getUnclaimedMilestoneSummary();
+    if (!summary.items.length) return { ok: false, error: '暂无可领取的同调赏金。' };
+    return applyMilestoneRewardsToAccount(summary.items, `一键领取 ${summary.items.length} 项同调赏金 +${summary.totalShards} 起源碎片`);
+  }
+
+  async function mirrorCrystalDeltaToMvu(itemName, nextCount) {
+    if (!phoneState?.gacha?.mvuSyncedStock) return false;
+    const prev = Number(phoneState.gacha.mvuSyncedStock[itemName] ?? 0);
+    const delta = Math.trunc(Number(nextCount) || 0) - prev;
+    if (delta === 0) return true;
+    return adjustPlayerInventoryInMvu(itemName, delta, {
+      quality: '稀有',
+      type: '消耗品',
+      slot: '随身',
+      source: '核心同调',
+    });
   }
 
   function generateCommonBlade(preferredElements = [], rng = Math.random) {
@@ -2979,6 +3811,8 @@
       power,
       isRare: false,
       isCommonBlade: true,
+      rewardKind: 'common_blade',
+      iconUrl: GACHA_UI_ASSETS.rewards.common_crest,
       refundBooster: boosterId,
       accent: ELEMENT_COLORS[element] || '#60a5fa',
       identity: `${element}属性通用异刃 · ${weapon}`,
@@ -2991,6 +3825,151 @@
     };
   }
 
+  function buildCoreChipReward(crystal, rng = Math.random, { forceEpic = false } = {}) {
+    const epicPool = CORE_CHIP_REWARD_CATALOG.filter(c => c.epic);
+    const useEpic = forceEpic || (crystal?.id === 'legendary' && rng() < 0.55) || rng() < 0.25;
+    const pool = useEpic ? epicPool : CORE_CHIP_REWARD_CATALOG;
+    const picked = pool[Math.floor(rng() * pool.length)] || CORE_CHIP_REWARD_CATALOG[0];
+    return {
+      id: `REWARD-CHIP-${picked.id}-${Date.now().toString(36)}-${Math.floor(rng() * 900 + 100)}`,
+      itemKey: picked.name,
+      name: picked.name,
+      rarity: `${picked.quality}·以太核心晶片`,
+      quality: picked.quality,
+      rewardKind: 'core_chip',
+      element: '以太',
+      weapon: picked.slot,
+      power: picked.epic ? '高阶强化道具' : '常规强化道具',
+      isRare: false,
+      isItemReward: true,
+      isHighGradeItem: Boolean(picked.epic),
+      iconUrl: GACHA_UI_ASSETS.rewards.core_chip,
+      greeting: picked.desc,
+      itemMeta: {
+        quality: picked.quality,
+        type: picked.type,
+        slot: picked.slot,
+        desc: picked.desc,
+        effects: picked.effects,
+        value: picked.value,
+        tags: ['核心同调', '核心晶片'],
+        source: '核心同调奖池',
+      },
+    };
+  }
+
+  function buildPouchGiftReward(crystal, rng = Math.random, { forceEpic = false } = {}) {
+    const epicPool = POUCH_GIFT_REWARD_CATALOG.filter(g => g.epic);
+    const useEpic = forceEpic || (crystal?.id === 'legendary' && rng() < 0.45) || rng() < 0.25;
+    const pool = useEpic ? epicPool : POUCH_GIFT_REWARD_CATALOG;
+    const picked = pool[Math.floor(rng() * pool.length)] || POUCH_GIFT_REWARD_CATALOG[0];
+    return {
+      id: `REWARD-GIFT-${picked.id}-${Date.now().toString(36)}-${Math.floor(rng() * 900 + 100)}`,
+      itemKey: picked.name,
+      name: picked.name,
+      rarity: `${picked.quality}·诺彭信赖甜点`,
+      quality: picked.quality,
+      rewardKind: 'pouch_gift',
+      element: '信赖',
+      weapon: '礼盒',
+      power: picked.epic ? '精选信赖礼盒' : '常规信赖甜点',
+      isRare: false,
+      isItemReward: true,
+      isHighGradeItem: Boolean(picked.epic),
+      iconUrl: GACHA_UI_ASSETS.rewards.pouch_gift,
+      greeting: picked.desc,
+      itemMeta: {
+        quality: picked.quality,
+        type: picked.type,
+        slot: picked.slot,
+        desc: picked.desc,
+        effects: picked.effects,
+        value: picked.value,
+        tags: ['核心同调', '信赖甜点'],
+        source: '核心同调奖池',
+      },
+    };
+  }
+
+  function buildBoosterPackReward(crystal, preferredBoosterId = '', rng = Math.random) {
+    const keys = Object.keys(IDEA_BOOSTERS);
+    const bId = (preferredBoosterId && IDEA_BOOSTERS[preferredBoosterId] && rng() < 0.5)
+      ? preferredBoosterId
+      : (keys[Math.floor(rng() * keys.length)] || 'bravery');
+    const booster = IDEA_BOOSTERS[bId] || IDEA_BOOSTERS.bravery;
+    const qty = crystal?.id === 'legendary' ? 2 : 1;
+    return {
+      id: `REWARD-BOOSTER-${bId}-${Date.now().toString(36)}-${Math.floor(rng() * 900 + 100)}`,
+      boosterId: bId,
+      qty,
+      itemKey: booster.itemName,
+      name: `${booster.itemName} ×${qty}`,
+      rarity: '优良·理念增幅补给',
+      quality: '优良',
+      rewardKind: 'booster_pack',
+      element: booster.elements.join('/'),
+      weapon: '增幅瓶',
+      power: `定向提升 ${booster.elements.join('/')}`,
+      isRare: false,
+      isItemReward: true,
+      isHighGradeItem: false,
+      iconUrl: booster.iconUrl,
+      greeting: `${booster.desc}，已自动补充至增幅器库存与 MVU 背包。`,
+      itemMeta: {
+        quality: '优良',
+        type: '消耗品',
+        slot: '随身',
+        desc: booster.desc,
+        tags: ['核心同调', '理念增幅器'],
+        source: '核心同调奖池',
+      },
+    };
+  }
+
+  function generateNonRareReward(crystal, preferredElements = [], boosterId = '', rng = Math.random, { forceHighGrade = false } = {}) {
+    if (forceHighGrade) {
+      return rng() < 0.6
+        ? buildCoreChipReward(crystal, rng, { forceEpic: true })
+        : buildPouchGiftReward(crystal, rng, { forceEpic: true });
+    }
+    const r = rng();
+    if (r < 0.35) return buildCoreChipReward(crystal, rng);
+    if (r < 0.60) return buildPouchGiftReward(crystal, rng);
+    if (r < 0.80) return buildBoosterPackReward(crystal, boosterId, rng);
+    return generateCommonBlade(preferredElements, rng);
+  }
+
+  function buildDuplicateConversionResult(baseName, element, crystal, rng = Math.random) {
+    const bId = resolveBoosterIdByElementOrRole('', { 已知信息: element });
+    const booster = IDEA_BOOSTERS[bId] || IDEA_BOOSTERS.bravery;
+    const g = phoneState.gacha;
+    g.starlightCores = Number(g.starlightCores || 0) + 25;
+    g.boosters[bId] = Number(g.boosters[bId] || 0) + 1;
+    adjustPlayerInventoryInMvu(booster.itemName, 1, {
+      quality: '稀有',
+      type: '消耗品',
+      slot: '随身',
+      desc: booster.desc,
+      source: '同调毕业回馈',
+    });
+    return {
+      id: `REWARD-STARLIGHT-${Date.now().toString(36)}-${Math.floor(rng() * 900 + 100)}`,
+      name: `${baseName} · 星辉回响`,
+      rarity: 'SSR·毕业转化 (+25 星辉)',
+      element: element || '星辉',
+      weapon: '星辉晶核 ×25',
+      power: `契合回馈 · ${booster.itemName} ×1`,
+      isRare: false,
+      isHighGradeItem: true,
+      isDuplicateConversion: true,
+      starlightConverted: 25,
+      iconUrl: GACHA_UI_ASSETS.rewards.starlight,
+      greeting: `已觉醒共鸣转化为「星辉晶核 ×25」与「${booster.itemName} ×1」（可在兑换所自选奖励）。`,
+      crystalType: crystal.id,
+      pulledAt: nowLabel(),
+    };
+  }
+
   function rollSingleResonance({
     crystalType = 'common',
     boosterId = '',
@@ -2998,6 +3977,8 @@
     poolMode = 'alrest_blade',
     rng = Math.random,
     luck = 260,
+    skipShardCharge = false,
+    forceHighGrade = false,
   } = {}) {
     if (!phoneState) loadPhoneState();
     const g = phoneState.gacha;
@@ -3006,98 +3987,128 @@
     const booster = boosterId && IDEA_BOOSTERS[boosterId] ? IDEA_BOOSTERS[boosterId] : null;
     const usedBoosters = booster ? clamp(Math.trunc(boosterCount), 0, 5) : 0;
 
-    const liveShards = getLiveOriginShards();
-    if (liveShards < shardCost) {
-      return { ok: false, error: `起源碎片不足（${crystal.shortLabel}需要 ${shardCost} 枚，当前仅剩 ${liveShards} 枚），可在主线获取或点击右上角“+ 测试补给”。` };
+    if (!skipShardCharge) {
+      const liveShards = getLiveOriginShards();
+      if (liveShards < shardCost) {
+        return { ok: false, error: `起源碎片不足（${crystal.shortLabel}需要 ${shardCost} 枚，当前仅剩 ${liveShards} 枚），可在赏金里程碑领取。` };
+      }
     }
     if (usedBoosters > 0 && Number(g.boosters[booster.id] || 0) < usedBoosters) {
       return { ok: false, error: `${booster.itemName}数量不足。` };
     }
 
-    // Consume 起源碎片 stock & mirror delta into MVU /持有/硬通货/起源碎片
-    g.originShards = Math.max(0, liveShards - shardCost);
-    if (!g.mvuSyncedStock || typeof g.mvuSyncedStock !== 'object') g.mvuSyncedStock = {};
-    g.mvuSyncedStock['起源碎片'] = g.originShards;
-    const bridge = consoleBridge();
-    if (typeof bridge?.adjustCharacterCurrency === 'function') {
-      inFlightOriginShardOps += 1;
-      Promise.resolve(bridge.adjustCharacterCurrency({
-        roleId: '__player__',
-        currencyId: '起源碎片',
-        delta: -shardCost,
-        summary: `以太终端同调（${crystal.shortLabel}）消耗 ${shardCost} 起源碎片`,
-        gameTime: currentGameTimeLabel(),
-      })).then(res => {
-        if (res?.ok && Number.isFinite(Number(res.balance))) {
-          g.mvuSyncedStock['起源碎片'] = Math.max(0, Math.trunc(Number(res.balance)));
-        }
-      }).catch(() => {}).finally(() => {
-        inFlightOriginShardOps = Math.max(0, inFlightOriginShardOps - 1);
-      });
+    if (!skipShardCharge) {
+      adjustOriginShardsInMvu(-shardCost, `以太终端同调（${crystal.shortLabel}）消耗 ${shardCost} 起源碎片`);
     }
     if (usedBoosters > 0) {
       g.boosters[booster.id] = Math.max(0, Number(g.boosters[booster.id] || 0) - usedBoosters);
+      adjustPlayerInventoryInMvu(booster.itemName, -usedBoosters, {
+        quality: '稀有',
+        type: '消耗品',
+        slot: '随身',
+        source: '核心同调消耗',
+      });
     }
     g.totalPulls = Number(g.totalPulls || 0) + 1;
+    const starlightEarned = Math.max(1, Math.trunc(Number(crystal.starlightPerPull) || 1));
+    g.starlightCores = Number(g.starlightCores || 0) + starlightEarned;
 
     const preferredElements = booster && usedBoosters > 0 ? booster.elements : [];
     const seedGroup = SAVE_SEED_GROUPS[g.seedGroupIndex % SAVE_SEED_GROUPS.length] || SAVE_SEED_GROUPS[0];
 
-    // Cross-work Origin Hero Resonance Pool (summon canon characters from worldbook as cross-work echoes)
+    const recordHistory = item => {
+      g.history.unshift({
+        id: item.id,
+        name: item.name,
+        rarity: item.rarity,
+        element: item.element,
+        weapon: item.weapon,
+        time: item.pulledAt,
+        isRare: Boolean(item.isRare),
+        rewardKind: item.rewardKind || (item.isRare ? 'rare_blade' : 'reward'),
+      });
+      g.history = g.history.slice(0, 60);
+    };
+
+    const persistNonRareDrop = item => {
+      item.crystalType = crystal.id;
+      item.pulledAt = nowLabel();
+      item.starlightEarned = starlightEarned;
+      if (forceHighGrade) item.isTenPullGuarantee = true;
+      if (item.rewardKind === 'common_blade') {
+        g.commonBlades.unshift(item);
+        g.commonBlades = g.commonBlades.slice(0, 40);
+      } else if (item.rewardKind === 'booster_pack' && item.boosterId) {
+        g.boosters[item.boosterId] = Number(g.boosters[item.boosterId] || 0) + Number(item.qty || 1);
+        adjustPlayerInventoryInMvu(item.itemKey, Number(item.qty || 1), item.itemMeta);
+      } else if (item.isItemReward && item.itemKey) {
+        adjustPlayerInventoryInMvu(item.itemKey, 1, item.itemMeta);
+      }
+      recordHistory(item);
+      savePhoneState();
+      return item;
+    };
+
+    // Cross-work Origin Hero Resonance Pool
     if (poolMode === 'origin_hero') {
       const allProfiles = getAllWorldbookCharacters().filter(p => p?.id && p?.name && !p.hardDesireLocked);
       const statRoles = getLiveStatData()?.角色状态 || {};
-      const available = allProfiles.filter(p => !statRoles[p.id] && !g.ownedRareIds.includes(p.id));
-      const pool = available.length ? available : allProfiles;
-      const hitHero = (g.pityPoints + crystal.pityPoints >= 100) || (rng() < Math.min(0.85, crystal.baseRareChance * 1.45));
-      if (hitHero && pool.length) {
-        const picked = pool[Math.floor(rng() * pool.length)];
+      const ownedHeroSet = new Set(g.ownedHeroIds || []);
+      const available = allProfiles.filter(p => !statRoles[p.id] && !g.ownedRareIds.includes(p.id) && !ownedHeroSet.has(p.id));
+      const hitHero = (g.pityPoints + crystal.pityPoints >= 100)
+        || (forceHighGrade && available.length > 0 && rng() < 0.45)
+        || (rng() < Math.min(0.85, crystal.baseRareChance * 1.45));
+      if (hitHero && allProfiles.length) {
         g.pityPoints = 0;
-        const result = {
-          id: picked.id,
-          name: picked.name,
-          gender: picked.gender || '',
-          rarity: 'SSR·时空共鸣体',
-          element: COMMON_ELEMENTS[Math.floor(rng() * COMMON_ELEMENTS.length)],
-          weapon: '原著专属武装',
-          role: '时空同伴',
-          power: picked.basePower || 'T3 战场王牌级·高阶',
-          isRare: true,
-          isCrossWorkEcho: true,
-          poolMode: 'origin_hero',
-          accent: '#38bdf8',
-          identity: `起源时空共鸣体 · ${picked.identity || picked.raceIdentity || '异界旅人'}`,
-          faction: '时空共鸣同伴',
-          persona: picked.knownInformation?.行为与气质 || picked.knownInfo?.行为与气质 || picked.identity || '跨越世界线响应共鸣而来的异界同伴。',
-          voice: '严格保持该角色原著性格与口吻，知晓自己是通过起源时空共鸣前来支援。',
-          greeting: `时空共鸣稳定了……我是${picked.name}。既然回应了你的呼唤，接下来就一起走吧。`,
-          safetyTier: picked.hardDesireLocked ? 'minor' : (picked.nonHumanDesire ? 'nonhuman' : 'adult'),
-          crystalType: crystal.id,
-          pulledAt: nowLabel(),
-        };
-        g.history.unshift({ id: result.id, name: result.name, rarity: result.rarity, element: result.element, weapon: result.weapon, time: result.pulledAt, isRare: true });
-        g.history = g.history.slice(0, 60);
+        if (available.length) {
+          const picked = available[Math.floor(rng() * available.length)];
+          if (!Array.isArray(g.ownedHeroIds)) g.ownedHeroIds = [];
+          g.ownedHeroIds.push(picked.id);
+          const result = {
+            id: picked.id,
+            name: picked.name,
+            gender: picked.gender || '',
+            rarity: 'SSR·时空共鸣体',
+            element: COMMON_ELEMENTS[Math.floor(rng() * COMMON_ELEMENTS.length)],
+            weapon: '原著专属武装',
+            role: '时空同伴',
+            power: picked.basePower || 'T3 战场王牌级·高阶',
+            isRare: true,
+            isCrossWorkEcho: true,
+            poolMode: 'origin_hero',
+            accent: '#38bdf8',
+            identity: `起源时空共鸣体 · ${picked.identity || picked.raceIdentity || '异界旅人'}`,
+            faction: '时空共鸣同伴',
+            persona: picked.knownInformation?.行为与气质 || picked.knownInfo?.行为与气质 || picked.identity || '跨越世界线响应共鸣而来的异界同伴。',
+            voice: '严格保持该角色原著性格与口吻，知晓自己是通过起源时空共鸣前来支援。',
+            greeting: `时空共鸣稳定了……我是${picked.name}。既然回应了你的呼唤，接下来就一起走吧。`,
+            safetyTier: picked.hardDesireLocked ? 'minor' : (picked.nonHumanDesire ? 'nonhuman' : 'adult'),
+            crystalType: crystal.id,
+            pulledAt: nowLabel(),
+            starlightEarned,
+            isTenPullGuarantee: Boolean(forceHighGrade),
+          };
+          recordHistory(result);
+          savePhoneState();
+          return { ok: true, result, pityTriggered: false };
+        }
+        const dupSrc = allProfiles[Math.floor(rng() * allProfiles.length)];
+        const conv = buildDuplicateConversionResult(dupSrc.name, '时空', crystal, rng);
+        conv.starlightEarned = starlightEarned;
+        recordHistory(conv);
         savePhoneState();
-        return { ok: true, result, pityTriggered: false };
+        return { ok: true, result: conv, pityTriggered: false };
       }
       g.pityPoints = Math.min(100, Number(g.pityPoints || 0) + crystal.pityPoints);
-      const common = generateCommonBlade(preferredElements, rng);
-      common.crystalType = crystal.id;
-      common.pulledAt = nowLabel();
-      g.commonBlades.unshift(common);
-      g.commonBlades = g.commonBlades.slice(0, 40);
-      g.history.unshift({ id: common.id, name: common.name, rarity: common.rarity, element: common.element, weapon: common.weapon, time: common.pulledAt, isRare: false });
-      g.history = g.history.slice(0, 60);
-      savePhoneState();
-      return { ok: true, result: common, pityTriggered: false };
+      const reward = persistNonRareDrop(generateNonRareReward(crystal, preferredElements, booster?.id || '', rng, { forceHighGrade }));
+      return { ok: true, result: reward, pityTriggered: false };
     }
 
-    // Standard Authentic Alrest Core Crystal Resonance Pool (22 Rare Blades, 0 duplicates!)
+    // Standard Authentic Alrest Core Crystal Resonance Pool (22 Rare Blades + 25 Starlight graduation echo!)
     const unownedRares = RARE_BLADE_POOL.filter(b => !g.ownedRareIds.includes(b.id));
     const nextPity = Number(g.pityPoints || 0) + crystal.pityPoints;
     const pityTriggered = unownedRares.length > 0 && nextPity >= 100;
 
-    // Authentic XB2-inspired formula: Luck * Crystal Multiplier * Idea Booster Factor * Pool Remaining Factor
     const luckFactor = Math.max(1, Math.sqrt(Math.max(1, luck)) * 0.013 + 0.95);
     const ideaFactor = 1 + 0.05 * (5 + usedBoosters);
     const poolRatio = unownedRares.length / RARE_BLADE_POOL.length;
@@ -3107,7 +4118,6 @@
 
     let chosenRare = null;
     if (pityTriggered) {
-      // First 3 pity claims draw from this save's starter pity bucket (just like real XB2!)
       const bucketUnowned = g.pityClaims < 3
         ? seedGroup.pityBucket.map(id => RARE_BLADE_BY_ID[id]).filter(b => b && !g.ownedRareIds.includes(b.id))
         : [];
@@ -3115,9 +4125,17 @@
       chosenRare = pickWeightedRareBlade(pityPool, seedGroup, preferredElements, usedBoosters, rng);
       g.pityClaims = Number(g.pityClaims || 0) + 1;
       g.pityPoints = 0;
-    } else if (unownedRares.length > 0 && rng() < rareChance) {
+    } else if (unownedRares.length > 0 && (rng() < rareChance || (forceHighGrade && rng() < 0.45))) {
       chosenRare = pickWeightedRareBlade(unownedRares, seedGroup, preferredElements, usedBoosters, rng);
       g.pityPoints = 0;
+    } else if (unownedRares.length === 0 && (nextPity >= 100 || rng() < Math.min(0.42, crystal.baseRareChance * 1.15))) {
+      g.pityPoints = 0;
+      const echo = RARE_BLADE_POOL[Math.floor(rng() * RARE_BLADE_POOL.length)] || RARE_BLADE_POOL[0];
+      const conv = buildDuplicateConversionResult(echo.name, echo.element, crystal, rng);
+      conv.starlightEarned = starlightEarned;
+      recordHistory(conv);
+      savePhoneState();
+      return { ok: true, result: conv, pityTriggered: nextPity >= 100 };
     } else {
       g.pityPoints = Math.min(100, nextPity);
     }
@@ -3130,22 +4148,79 @@
         poolMode: 'alrest_blade',
         crystalType: crystal.id,
         pulledAt: nowLabel(),
+        starlightEarned,
+        isTenPullGuarantee: Boolean(forceHighGrade),
       };
-      g.history.unshift({ id: result.id, name: result.name, rarity: result.rarity, element: result.element, weapon: result.weapon, time: result.pulledAt, isRare: true });
-      g.history = g.history.slice(0, 60);
+      recordHistory(result);
       savePhoneState();
       return { ok: true, result, pityTriggered };
     }
 
-    const common = generateCommonBlade(preferredElements, rng);
-    common.crystalType = crystal.id;
-    common.pulledAt = nowLabel();
-    g.commonBlades.unshift(common);
-    g.commonBlades = g.commonBlades.slice(0, 40);
-    g.history.unshift({ id: common.id, name: common.name, rarity: common.rarity, element: common.element, weapon: common.weapon, time: common.pulledAt, isRare: false });
-    g.history = g.history.slice(0, 60);
+    const reward = persistNonRareDrop(generateNonRareReward(crystal, preferredElements, booster?.id || '', rng, { forceHighGrade }));
+    return { ok: true, result: reward, pityTriggered: false };
+  }
+
+  function computeBatchShardCost(crystalType, count = 1) {
+    const crystal = CRYSTAL_TYPES[crystalType] || CRYSTAL_TYPES.common;
+    const perCost = Math.max(1, Math.trunc(Number(crystal.shardCost) || 1));
+    const n = Math.max(1, Math.trunc(Number(count) || 1));
+    return n >= 10 ? Math.max(1, Math.ceil(perCost * n * 0.9)) : perCost * n;
+  }
+
+  function rollResonanceBatch({
+    count = 10,
+    crystalType = 'rare',
+    boosterId = '',
+    boosterPerPull = 0,
+    poolMode = 'alrest_blade',
+    rng = Math.random,
+    luck = 260,
+  } = {}) {
+    if (!phoneState) loadPhoneState();
+    const g = phoneState.gacha;
+    const crystal = CRYSTAL_TYPES[crystalType] || CRYSTAL_TYPES.rare;
+    const n = clamp(Math.trunc(Number(count) || 1), 1, 10);
+    const totalCost = computeBatchShardCost(crystal.id, n);
+    const liveShards = getLiveOriginShards();
+    if (liveShards < totalCost) {
+      return { ok: false, error: `起源碎片不足 ${totalCost} 枚（当前仅剩 ${liveShards} 枚），可在赏金页领取。` };
+    }
+    adjustOriginShardsInMvu(-totalCost, `以太终端 ${n} 连同调（${crystal.shortLabel}）消耗 ${totalCost} 起源碎片`);
+
+    const items = [];
+    let hasHighGrade = false;
+    const usePer = boosterId && IDEA_BOOSTERS[boosterId] ? clamp(Math.trunc(boosterPerPull), 0, 5) : 0;
+    for (let i = 0; i < n; i += 1) {
+      const availB = usePer > 0 ? Math.min(usePer, Math.max(0, Number(g.boosters[boosterId] || 0))) : 0;
+      const isLastOfTen = n === 10 && i === 9 && !hasHighGrade;
+      const r = rollSingleResonance({
+        crystalType: crystal.id,
+        boosterId: availB > 0 ? boosterId : '',
+        boosterCount: availB,
+        poolMode,
+        rng,
+        luck,
+        skipShardCharge: true,
+        forceHighGrade: isLastOfTen,
+      });
+      if (!r.ok) break;
+      const res = r.result;
+      if (res?.isRare || res?.isHighGradeItem || res?.isDuplicateConversion) hasHighGrade = true;
+      items.push(r);
+    }
+    const tenPullStarlightBonus = n === 10 ? 5 : 0;
+    if (tenPullStarlightBonus > 0) {
+      g.starlightCores = Number(g.starlightCores || 0) + tenPullStarlightBonus;
+    }
     savePhoneState();
-    return { ok: true, result: common, pityTriggered: false };
+    return {
+      ok: true,
+      count: items.length,
+      shardCost: totalCost,
+      tenPullStarlightBonus,
+      tenPullGuaranteed: n === 10,
+      results: items,
+    };
   }
 
   function pickWeightedRareBlade(pool, seedGroup, preferredElements, usedBoosters, rng) {
@@ -3176,10 +4251,107 @@
     const [removed] = list.splice(idx, 1);
     const boosterId = removed.refundBooster || 'bravery';
     phoneState.gacha.boosters[boosterId] = Number(phoneState.gacha.boosters[boosterId] || 0) + 1;
+    phoneState.gacha.starlightCores = Number(phoneState.gacha.starlightCores || 0) + 4;
     phoneState.gacha.pityPoints = Math.min(99, Number(phoneState.gacha.pityPoints || 0) + 8);
-    savePhoneState();
     const booster = IDEA_BOOSTERS[boosterId] || IDEA_BOOSTERS.bravery;
-    return { ok: true, removed, boosterName: booster.itemName, pityAdded: 8 };
+    adjustPlayerInventoryInMvu(booster.itemName, 1, {
+      quality: '稀有',
+      type: '消耗品',
+      slot: '随身',
+      desc: booster.desc,
+      source: '放生普通异刃返还',
+    });
+    savePhoneState();
+    return { ok: true, removed, boosterName: booster.itemName, starlightGained: 4, pityAdded: 8 };
+  }
+
+  function releaseAllCommonBlades() {
+    if (!phoneState) loadPhoneState();
+    const list = phoneState.gacha.commonBlades || [];
+    if (!list.length) return { ok: false, error: '当前仓库暂无可分解的普通异刃。' };
+    const count = list.length;
+    const boosterGains = { bravery: 0, truth: 0, compassion: 0, justice: 0 };
+    list.forEach(item => {
+      const bId = item?.refundBooster && IDEA_BOOSTERS[item.refundBooster] ? item.refundBooster : 'bravery';
+      boosterGains[bId] = (boosterGains[bId] || 0) + 1;
+      phoneState.gacha.boosters[bId] = Number(phoneState.gacha.boosters[bId] || 0) + 1;
+    });
+    phoneState.gacha.commonBlades = [];
+    const starlightGained = count * 4;
+    const pityAdded = count * 6;
+    phoneState.gacha.starlightCores = Number(phoneState.gacha.starlightCores || 0) + starlightGained;
+    phoneState.gacha.pityPoints = Math.min(99, Number(phoneState.gacha.pityPoints || 0) + pityAdded);
+    Object.entries(boosterGains).forEach(([bId, qty]) => {
+      if (qty > 0 && IDEA_BOOSTERS[bId]) {
+        adjustPlayerInventoryInMvu(IDEA_BOOSTERS[bId].itemName, qty, {
+          quality: '稀有',
+          type: '消耗品',
+          slot: '随身',
+          desc: IDEA_BOOSTERS[bId].desc,
+          source: '批量分解普通异刃',
+        });
+      }
+    });
+    savePhoneState();
+    return { ok: true, releasedCount: count, boostersGained: boosterGains, starlightGained, pityAdded };
+  }
+
+  function isSrOnlyRareBlade(blade) {
+    const rarity = safeText(blade?.rarity);
+    return rarity.includes('SR') && !rarity.includes('SSR');
+  }
+
+  function redeemStarlightItem(shopId, targetBladeId = '') {
+    if (!phoneState) loadPhoneState();
+    const item = STARLIGHT_SHOP_CATALOG.find(x => x.id === shopId);
+    if (!item) return { ok: false, error: '无效的星辉兑换项。' };
+    const g = phoneState.gacha;
+    const starBal = Number(g.starlightCores || 0);
+    if (starBal < item.cost) {
+      return { ok: false, error: `星辉晶核不足（需要 ${item.cost}，当前仅剩 ${starBal}）。` };
+    }
+    if (item.kind === 'blade' || item.kind === 'sr_select') {
+      const wantId = item.kind === 'blade' ? item.bladeId : safeText(targetBladeId).trim();
+      const blade = RARE_BLADE_BY_ID[wantId];
+      if (!blade) return { ok: false, error: '请选择要兑换的稀有异刃。' };
+      if (item.kind === 'sr_select' && !isSrOnlyRareBlade(blade)) {
+        return { ok: false, error: '该兑换档位仅限 SR 稀有异刃。' };
+      }
+      if (g.ownedRareIds.includes(blade.id)) {
+        return { ok: false, error: `「${blade.name}」已在图鉴中，无需重复兑换。` };
+      }
+      g.starlightCores = starBal - item.cost;
+      g.ownedRareIds.push(blade.id);
+      const pulled = { ...blade, isRare: true, poolMode: 'alrest_blade', crystalType: 'legendary', pulledAt: nowLabel(), fromStarlightShop: true };
+      g.history.unshift({ id: pulled.id, name: pulled.name, rarity: pulled.rarity, element: pulled.element, weapon: pulled.weapon, time: pulled.pulledAt, isRare: true, rewardKind: 'starlight_shop' });
+      g.history = g.history.slice(0, 60);
+      savePhoneState();
+      return { ok: true, kind: 'blade', blade: pulled, remainingStarlight: g.starlightCores };
+    }
+    if (item.kind === 'booster_bundle') {
+      g.starlightCores = starBal - item.cost;
+      Object.values(IDEA_BOOSTERS).forEach(b => {
+        g.boosters[b.id] = Number(g.boosters[b.id] || 0) + 2;
+        adjustPlayerInventoryInMvu(b.itemName, 2, { quality: '稀有', type: '消耗品', slot: '随身', desc: b.desc, source: '星辉兑换所' });
+      });
+      savePhoneState();
+      return { ok: true, kind: 'booster_bundle', label: item.title, remainingStarlight: g.starlightCores };
+    }
+    if (item.kind === 'epic_chip') {
+      g.starlightCores = starBal - item.cost;
+      const chip = buildCoreChipReward(CRYSTAL_TYPES.legendary, Math.random, { forceEpic: true });
+      adjustPlayerInventoryInMvu(chip.itemKey, 1, { ...chip.itemMeta, source: '星辉兑换所' });
+      savePhoneState();
+      return { ok: true, kind: 'item', item: chip, remainingStarlight: g.starlightCores };
+    }
+    if (item.kind === 'pouch_gift') {
+      g.starlightCores = starBal - item.cost;
+      const gift = buildPouchGiftReward(CRYSTAL_TYPES.legendary, Math.random, { forceEpic: true });
+      adjustPlayerInventoryInMvu(gift.itemKey, 1, { ...gift.itemMeta, source: '星辉兑换所' });
+      savePhoneState();
+      return { ok: true, kind: 'item', item: gift, remainingStarlight: g.starlightCores };
+    }
+    return { ok: false, error: '暂不支持的兑换项。' };
   }
 
   async function deployPullToStoryAndStatusBar(pull, { addAsFriend = true } = {}) {
@@ -3209,14 +4381,18 @@
               阵营: pull.faction || '玩家同调异刃',
               战力基准: pull.power || 'T3 战场王牌级·中阶',
               战力折损: 0,
+              _战斗力: pull.power || 'T3 战场王牌级·中阶',
               御刃者契合度: pull.isCrossWorkEcho ? '不适用' : 'C 级（50）',
               心里话: pull.greeting || '刚刚响应核心水晶同调苏醒，正在观察身旁的御刃者。',
               当前目标: '适应刚完成的同调并协助御刃者接下来的行动',
               当前在场: true,
               即时状态: { 刚完成同调: true, 随行同伴: true },
               好感度: 15,
+              _关系阶段: '留意',
               信任度: 25,
+              _信任阶段: '有限协作',
               情欲度: 0,
+              _情欲阶段: (isMinor || isNonHuman) ? '不适用' : '平静克制',
               当前态度: `称呼：御刃者；语气：贴合${pull.name}原著性格；行为：主动站到玩家身旁报到并展示武器；边界：初遇尊重彼此节奏；变化原因：刚刚由玩家亲手完成核心水晶同调唤醒。`,
               生死状态: '存活',
               所在地点: currentLoc,
@@ -3224,7 +4400,7 @@
                 身高: '',
                 体重: '',
                 躯体特征: isMinor ? '胸围：不记录；未成年外观' : (isNonHuman ? '非人兽形圆润体型' : ''),
-                核心特征: pull.coreCrystal || '',
+                核心水晶: pull.coreCrystal || '',
               },
               外观与衣着: {
                 外貌: pull.appearance || '',
@@ -3233,6 +4409,13 @@
                 饰品: '',
                 其他: `武器：${pull.weapon || '异刃武器'}（${pull.element || '无'}属性）`,
               },
+              金钱: 0,
+              硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 0 },
+              资产: {},
+              背包: { 装备: {}, 背包: {}, 素材: {} },
+              初始装备已载入: false,
+              私密档案: { 性爱经验: '', 持久痕迹: '', _总高潮次数: 0 },
+              性爱日志: {},
               已知信息: {
                 同调来源: pull.isCrossWorkEcho ? '通过起源时空共鸣响应召唤而来' : `由玩家以${CRYSTAL_TYPES[pull.crystalType]?.label || '核心水晶'}同调唤醒`,
                 核心性格: pull.persona || '',
@@ -4256,31 +5439,86 @@
     return attrs;
   }
 
+  function extractNarrativeFromStoryMessage(rawMes) {
+    const raw = safeText(rawMes ?? '');
+    if (!raw.trim()) return '';
+    if (/^\s*\[XBW_OPENING\][\s\S]*?\[\/XBW_OPENING\]\s*$/i.test(raw)) return '';
+    let text = raw.replace(/\[XBW_OPENING\][\s\S]*?\[\/XBW_OPENING\]/gi, '');
+    text = stripMainlineNonNarrativeBlocks(text);
+    text = text
+      .replace(/<(npc_log|affinity|ooc|action_options|next_options|status_panel|small_theater|memory_log|wlog|status|char_state|world_log|event_log|parallel_events)\b[^>]*>[\s\S]*?<\/\1>/gi, '\n')
+      .replace(/<(?:npc_log|affinity|ooc|action_options|next_options|status_panel|small_theater|memory_log|wlog|status|char_state|world_log|event_log|parallel_events)\b[^>]*>[\s\S]*$/gi, '\n');
+    const sceneMatches = [...text.matchAll(/<story_scene\b[^>]*>([\s\S]*?)<\/story_scene>/gi)]
+      .map(m => safeText(m[1]).trim())
+      .filter(Boolean);
+    if (sceneMatches.length) {
+      const outsideMsgs = [...text
+        .replace(/<story_scene\b[^>]*>[\s\S]*?<\/story_scene>/gi, '\n')
+        .matchAll(/<xbw_msg\b[^>]*>[\s\S]*?<\/xbw_msg>/gi)]
+        .map(m => m[0]);
+      text = [...sceneMatches, ...outsideMsgs].join('\n\n');
+    }
+    text = text
+      .replace(/<xbw_call\b[^>]*(?:\/>|>[\s\S]*?<\/xbw_call>)/gi, '')
+      .replace(/<xbw_log\b[^>]*>[\s\S]*?<\/xbw_log>/gi, '')
+      .replace(/<xbw_msg\b([^>]*)>([\s\S]*?)<\/xbw_msg>/gi, (_all, rawAttrs, body) => {
+        const attrs = parseXmlAttrs(rawAttrs);
+        const msgBody = decodeXmlEntities(body).trim();
+        if (!msgBody || isPlaceholderMainlineMsg(attrs.from, attrs.to, attrs.time, msgBody)) return '';
+        return `\n[终端短消息 ${attrs.from || '?'}→${attrs.to || '?'}: ${msgBody}]\n`;
+      })
+      .replace(/<img\b[^>]*>/gi, '')
+      .replace(/<\/?(?:br|p|div|li|blockquote|h[1-6])\b[^>]*>/gi, '\n')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\r\n?/g, '\n')
+      .replace(/[ \t]+\n/g, '\n')
+      .replace(/\n{3,}/g, '\n\n')
+      .replace(/[ \t]{2,}/g, ' ')
+      .trim();
+    if (!text || /^\[(?:开局设置已锁定|终端聊天记录卡片)\]$/.test(text)) return '';
+    return text;
+  }
+
+  function trimNarrativeTailFirst(text, budget = 1300, headKeep = 200) {
+    const clean = safeText(text).trim();
+    if (!clean || clean.length <= budget) return clean;
+    if (headKeep > 0 && budget > headKeep + 60) {
+      const tailLen = Math.min(1050, Math.max(200, budget - headKeep - 9));
+      return `${clean.slice(0, headKeep).trimEnd()}\n…（中略）…\n${clean.slice(-tailLen).trimStart()}`;
+    }
+    return `…${clean.slice(-Math.max(1, budget - 1)).trimStart()}`;
+  }
+
   function getRecentStoryTranscript(maxCount = 4) {
     const ctx = liveContext();
     const chat = Array.isArray(ctx?.chat) ? ctx.chat : [];
-    const lines = [];
-    for (let i = chat.length - 1; i >= 0 && lines.length < maxCount; i -= 1) {
+    const collected = [];
+    for (let i = chat.length - 1; i >= 0 && collected.length < maxCount; i -= 1) {
       const m = chat[i];
       if (!m || m.is_system) continue;
-      let text = safeText(m.mes || '')
-        .replace(/<UpdateVariable>[\s\S]*?<\/UpdateVariable>/gi, '')
-        .replace(/<StatusPlaceHolderImpl\s*\/>/gi, '')
-        .replace(/\[XBW_OPENING\][\s\S]*?\[\/XBW_OPENING\]/gi, '[开局设置已锁定]')
-        .replace(/<xbw_call\b[^>]*(?:\/>|>[\s\S]*?<\/xbw_call>)/gi, '')
-        .replace(/<xbw_log\b[^>]*>[\s\S]*?<\/xbw_log>/gi, '[终端聊天记录卡片]')
-        .replace(/<xbw_msg\b([^>]*)>([\s\S]*?)<\/xbw_msg>/gi, (_all, rawAttrs, body) => {
-          const attrs = parseXmlAttrs(rawAttrs);
-          return `[终端短消息 ${attrs.from || '?'}→${attrs.to || '?'}: ${decodeXmlEntities(body).trim()}]`;
-        })
-        .replace(/<[^>]+>/g, '')
-        .replace(/\s+/g, ' ')
-        .trim();
-      if (!text) continue;
-      if (text.length > 260) text = `${text.slice(0, 260)}…`;
-      lines.unshift(`${m.is_user ? '玩家' : (m.name || '剧情')}: ${text}`);
+      const narrative = extractNarrativeFromStoryMessage(m.mes || '');
+      if (!narrative) continue;
+      collected.unshift({
+        isUser: Boolean(m.is_user),
+        speaker: m.is_user ? '玩家' : (m.name || '剧情'),
+        text: narrative,
+      });
     }
-    return lines.join('\n');
+    let latestAssistantIdx = -1;
+    for (let i = collected.length - 1; i >= 0; i -= 1) {
+      if (!collected[i].isUser) {
+        latestAssistantIdx = i;
+        break;
+      }
+    }
+    if (latestAssistantIdx < 0 && collected.length) latestAssistantIdx = collected.length - 1;
+    return collected.map((entry, idx) => {
+      const isLatestMain = idx === latestAssistantIdx;
+      const sliced = isLatestMain
+        ? trimNarrativeTailFirst(entry.text, 1300, 200)
+        : trimNarrativeTailFirst(entry.text, 350, 0);
+      return `${entry.speaker}: ${sliced}`;
+    }).join('\n');
   }
 
   async function getActiveWorldbookDigest() {
@@ -4289,12 +5527,16 @@
       if (!Array.isArray(entries) || !entries.length) return '';
       const interesting = entries.filter(e => {
         const name = safeText(e?.comment || e?.name || '');
-        if (/^\[(?:mvu_update|mvu_plot|InitVar)\]|变量列表/.test(name)) return false;
-        return /章节|地点|世界观|规则|事件/.test(name);
+        if (/^\[本体\]\[(?:变量|剧情)\]|^\[(?:mvu_update|mvu_plot|InitVar)\]|变量列表|变量修改日志/.test(name)) return false;
+        return /\[(?:章节|地点|规则)\]|章节|地点|世界观|规则|事件/.test(name);
       }).slice(0, 5);
       return interesting.map(e => {
         const title = safeText(e.comment || e.name || '世界书');
-        const body = safeText(e.content || '').replace(/\s+/g, ' ').trim().slice(0, 180);
+        const body = safeText(e.content || '')
+          .replace(/<\/?(?:章节|地点|规则|资源|连线|角色档案_详|角色档案_略)[^>]*>/g, '')
+          .replace(/\s+/g, ' ')
+          .trim()
+          .slice(0, 180);
         return `【${title}】${body}`;
       }).join('\n');
     } catch {
@@ -4310,16 +5552,32 @@
     const chapName = safeText(stat?.世界?.章节名 || `第${chapter}章`);
     const loc = safeText(stat?.世界?.地点?.显示名 || '未记录地点');
     const time = safeText(stat?.世界?.时间点 || '当前时间');
+    const worldMode = safeText(stat?.世界?.模式 || '').trim();
     const playerName = getPlayerDisplayName(stat);
-    const plotNode = safeText(stat?.剧情状态?.当前节点 || '');
+    const playerLoc = safeText(stat?.身份?.所在地点 || '').trim();
+    const playerGoal = safeText(stat?.身份?.当前目标 || '').trim();
+    const plotEvent = safeText(stat?.剧情状态?.当前事件 || '').trim();
+    const plotNode = safeText(stat?.剧情状态?.当前节点 || '').trim();
+    const roles = stat?.角色状态 && typeof stat.角色状态 === 'object' ? stat.角色状态 : {};
+    const presentNames = [];
+    const absentNames = [];
+    Object.entries(roles).forEach(([id, rec]) => {
+      if (!id || id === '__player__' || id.startsWith('$') || !rec || typeof rec !== 'object') return;
+      if (/死亡|已故|阵亡|消亡|消逝/.test(safeText(rec.生死状态))) return;
+      const disp = safeText(rec.显示名 || phoneState?.contacts?.[id]?.name || id).trim();
+      if (!disp) return;
+      if (rec.当前在场 === true) presentNames.push(disp);
+      else absentNames.push(disp);
+    });
     const transcript = getRecentStoryTranscript(clamp(apiSettings.maxContextMessages || 4, 2, 8));
     const wbDigest = await getActiveWorldbookDigest();
     return [
-      `当前作品与进度：${workTitle}（作品ID: ${workId}）｜第 ${chapter} 章（${chapName}）｜地点：${loc}｜剧情时间：${time}`,
-      `玩家姓名：${playerName}${plotNode ? `｜当前剧情节点：${plotNode}` : ''}`,
+      `当前作品与进度：${workTitle}（作品ID: ${workId}）｜第 ${chapter} 章（${chapName}）${worldMode ? `｜模式：${worldMode}` : ''}｜地点：${loc}｜剧情时间：${time}`,
+      `玩家状态：${playerName}${playerLoc ? `｜玩家所在地点：${playerLoc}` : ''}${playerGoal ? `｜玩家目标：${playerGoal}` : ''}${plotEvent ? `｜当前事件：${plotEvent}` : ''}${plotNode ? `｜当前剧情节点：${plotNode}` : ''}`,
+      `当前同处现场（在场）角色：${presentNames.length ? presentNames.join('、') : '暂无记录'}｜当前不在场（异地）角色：${absentNames.length ? absentNames.join('、') : '暂无'}`,
       '防剧透红线：严禁提前泄露或暗示尚未到达的未来章节真相（如XB2前6章不泄尼娅食人种、XB3前5章不泄M换体、XBX前12章不泄艾尔玛异星真身、黄金国不提焰与五百年后人物）。',
       wbDigest ? `当前激活世界书参考：\n${wbDigest}` : '',
-      transcript ? `近期主线正文摘录：\n${transcript}` : '',
+      transcript ? `近期主线正文摘录（最新楼层尾部为当前现场瞬间）：\n${transcript}` : '',
     ].filter(Boolean).join('\n');
   }
 
@@ -5377,14 +6635,14 @@
         const sysBundle = basePrompts.filter(m => m.role === 'system').map(m => m.content).join('\n\n');
         const rawUsrBundle = basePrompts.filter(m => m.role === 'user').map(m => m.content).join('\n\n') || userPrompt;
         const smsFormatTail = isGroup
-          ? '【最终输出硬锁】暂停所有主线正文、0000_mvu_update（<UpdateVariable>/<Analysis>/<JSONPatch>/<StatusPlaceHolderImpl/>）和 <xbw_msg> 规则！直接以群成员本人第一人称口语输出 1~3 条 <sms from="成员名">短消息</sms>（如走 reply_output 工具请把 <sms> 直接放进 content 参数，严禁输出第三人称前导概述）。'
-          : '【最终输出硬锁】暂停所有主线正文、0000_mvu_update（<UpdateVariable>/<Analysis>/<JSONPatch>/<StatusPlaceHolderImpl/>）和 <xbw_msg> 规则！直接以角色本人第一人称口语输出 1~3 条 <sms>短消息</sms>（如走 reply_output 工具请把 <sms> 直接放进 content 参数，严禁输出第三人称前导概述）。';
+          ? '【最终输出硬锁】暂停所有主线正文、[本体][变量]变量更新规则（<UpdateVariable>/<Analysis>/<JSONPatch>/<StatusPlaceHolderImpl/>）和 <xbw_msg> 规则！直接以群成员本人第一人称口语输出 1~3 条 <sms from="成员名">短消息</sms>（如走 reply_output 工具请把 <sms> 直接放进 content 参数，严禁输出第三人称前导概述）。'
+          : '【最终输出硬锁】暂停所有主线正文、[本体][变量]变量更新规则（<UpdateVariable>/<Analysis>/<JSONPatch>/<StatusPlaceHolderImpl/>）和 <xbw_msg> 规则！直接以角色本人第一人称口语输出 1~3 条 <sms>短消息</sms>（如走 reply_output 工具请把 <sms> 直接放进 content 参数，严禁输出第三人称前导概述）。';
         // Pin marker + task + <sms> format lock at the very tail of user_input so BOTH SPreset setLastMessage AND our fetch bridge always match!
         const usrBundle = `${PHONE_REQ_MARKER}\n${rawUsrBundle}\n\n${smsFormatTail}`;
         const formatOverrideLock = [
           PHONE_REQ_MARKER,
           '【以太终端独立短消息模式 - 最高优先覆盖】',
-          '本次为以太终端单轮聊天生成：主线正文描写、0000_mvu_update（<UpdateVariable>/<Analysis>/<JSONPatch>/<StatusPlaceHolderImpl/>）与 0008_mvu_plot（<xbw_msg>/<xbw_call>）在此轮全部暂停。',
+          '本次为以太终端单轮聊天生成：主线正文描写、[本体][变量]变量更新规则（<UpdateVariable>/<Analysis>/<JSONPatch>/<StatusPlaceHolderImpl/>）与 [本体][剧情]小手机与抽卡同步（<xbw_msg>/<xbw_call>）在此轮全部暂停。',
           '若当前酒馆预设启用了工具输出（如 reply_output），请把完整 <sms> 短气泡正文直接写入工具参数 content 中，且不要在工具调用前输出第三人称计划概述。',
           sysBundle,
         ].filter(Boolean).join('\n\n');
@@ -5647,19 +6905,80 @@
     }).join('\n');
   }
 
+  function summarizeCharacterStateForPhone(statRec, playerLoc = '') {
+    if (!statRec || typeof statRec !== 'object') {
+      return {
+        hasStatRec: false,
+        isPresent: false,
+        charLoc: '',
+        charGoal: '',
+        immTags: [],
+        relTags: [],
+        innerThought: '',
+        relStage: '',
+        trustStage: '',
+        desireStage: '',
+      };
+    }
+    const isPresent = statRec.当前在场 === true;
+    const charLoc = safeText(statRec.所在地点 || '').trim();
+    const charGoal = safeText(statRec.当前目标 || '').trim();
+    const immTags = statRec.即时状态 && typeof statRec.即时状态 === 'object'
+      ? Object.entries(statRec.即时状态).filter(([, v]) => v === true).map(([k]) => safeText(k).trim()).filter(Boolean)
+      : [];
+    const relTags = statRec.当前关系标签 && typeof statRec.当前关系标签 === 'object'
+      ? Object.entries(statRec.当前关系标签).filter(([, v]) => Boolean(v)).map(([k]) => safeText(k).trim()).filter(Boolean)
+      : [];
+    const innerThought = safeText(statRec.心里话 || '').trim();
+    const relStage = safeText(statRec._关系阶段 || '').trim();
+    const trustStage = safeText(statRec._信任阶段 || '').trim();
+    const desireStage = safeText(statRec._情欲阶段 || '').trim();
+    return {
+      hasStatRec: true,
+      isPresent,
+      charLoc: charLoc || (isPresent ? playerLoc : ''),
+      charGoal,
+      immTags,
+      relTags,
+      innerThought,
+      relStage,
+      trustStage,
+      desireStage,
+    };
+  }
+
   async function requestPrivateReply(roleId, { proactive = false, storyTriggerReason = '', batchHint = '' } = {}) {
     if (!phoneState) loadPhoneState();
     const stat = getLiveStatData();
     const playerName = getPlayerDisplayName(stat);
+    const playerLoc = safeText(stat?.身份?.所在地点 || stat?.世界?.地点?.显示名 || '当前场景').trim() || '当前场景';
     const contact = phoneState.contacts[roleId] || addContactInternal(roleId);
     const prof = resolveCharacterProfile(roleId);
     const chat = phoneState.chats[roleId] || (phoneState.chats[roleId] = { messages: [], unread: 0, lastActive: Date.now() });
     ensureThreadSeqIds(chat);
     const worldCtx = await buildWorldAndStoryContext();
     const statRec = stat?.角色状态?.[roleId];
+    const stInfo = summarizeCharacterStateForPhone(statRec, playerLoc);
     const relLine = statRec
-      ? `当前关系数值：好感度 ${statRec.好感度 ?? 0}，信任度 ${statRec.信任度 ?? 0}，情欲度 ${statRec.情欲度 ?? 0}，当前在场：${statRec.当前在场 ? '在场' : '不在场'}，态度：${safeText(statRec.当前态度 || '按原作性格')}`
+      ? `当前关系数值：好感度 ${statRec.好感度 ?? 0}${stInfo.relStage ? `（${stInfo.relStage}）` : ''}，信任度 ${statRec.信任度 ?? 0}${stInfo.trustStage ? `（${stInfo.trustStage}）` : ''}，情欲度 ${statRec.情欲度 ?? 0}${stInfo.desireStage ? `（${stInfo.desireStage}）` : ''}，当前在场：${stInfo.isPresent ? '在场（与玩家同处现场）' : '不在场（异地）'}，态度：${safeText(statRec.当前态度 || '按原作性格')}${stInfo.relTags.length ? `，关系标签：${stInfo.relTags.join('、')}` : ''}`
       : '尚未在 MVU 建档，按原作前期初识关系互动。';
+    const stateAnchorLines = statRec
+      ? [
+        `角色实时状态：所在地点=${stInfo.charLoc || '未记录'}${stInfo.charGoal ? `｜当前目标=${stInfo.charGoal}` : ''}${stInfo.immTags.length ? `｜即时状态=${stInfo.immTags.join('、')}` : ''}`,
+        `此刻心里话（角色当下真实心境）：${stInfo.innerThought || '暂无'}`,
+      ]
+      : [];
+    const spatialRealityBlock = stInfo.isPresent
+      ? [
+        '【当前空间现实（最高优先级铁律）】',
+        `你此刻正与「${playerName}」同处同一现场（地点：${stInfo.charLoc || playerLoc}）、近在咫尺（以「近期主线正文摘录」最新结尾与你的「此刻心里话」为准）。严禁装作异地、严禁问玩家在哪/怎么还不回来、严禁编造与眼前正文矛盾的独自等待或烤火等桥段！此刻在终端发消息仅限面对面时的悄悄吐槽、打趣、传小纸条或紧接刚刚发生的眼前互动。`,
+      ].join('\n')
+      : (stInfo.hasStatRec
+        ? [
+          '【当前空间现实（最高优先级铁律）】',
+          `你此刻与「${playerName}」不在同一现场（你在：${stInfo.charLoc || '另一处'}，玩家在：${playerLoc}），属于真正的隔空通讯，看不到玩家现场未告诉你的动作与环境。`,
+        ].join('\n')
+        : '【当前空间现实】你尚未在当前近景现场建档，请结合「近期主线正文摘录」与原作前期定位自然隔空互动。');
     const visibleLogs = (chat.messages || []).slice(-12);
     const userTailMsgs = [];
     for (let i = visibleLogs.length - 1; i >= 0; i -= 1) {
@@ -5679,6 +6998,8 @@
       `当前扮演角色：「${contact.name}」（${prof?.identity || contact.identity}）`,
       `角色性格与口吻：${prof?.persona || contact.personaNote || '严格还原原作人设与口癖'}。${prof?.voice ? `说话方式：${prof.voice}` : ''}`,
       relLine,
+      ...stateAnchorLines,
+      spatialRealityBlock,
       walletLine,
     ].join('\n');
     const formatRulesBlock = [
@@ -5692,8 +7013,12 @@
       '- 严禁直接把第三人称心理分析、章节地点总结或“以xx口吻打招呼发短信”等旁白构思输出为正文。',
     ].join('\n');
     const taskPrompt = proactive
-      ? `你现在就是「${contact.name}」本人。请结合刚发生的最新主线近况${storyTriggerReason ? `（${storyTriggerReason}）` : ''}，直接用第一人称口语给「${playerName}」发 1~2 条简短终端消息（每条严格放进 <sms>...</sms>，顺手提一件眼前具体小事当话头；严禁写章节背景概括或“以xx口吻发短信”等第三人称说明）。`
-      : `你现在就是「${contact.name}」本人。请直接用第一人称口语回复「${playerName}」${batchHint ? `（${batchHint}）` : ''}，分 1~3 条短句放进 <sms>...</sms> 气泡里，禁止任何第三人称分析。`;
+      ? (stInfo.isPresent
+        ? `你现在就是「${contact.name}」本人，且此刻正就在「${playerName}」身旁面对面。请严格承接最新主线正文结尾的当下现场与你的心里话${storyTriggerReason ? `（${storyTriggerReason}）` : ''}，直接用第一人称口语给近在身旁的「${playerName}」发 1~2 条简短终端悄悄话或打趣（每条严格放进 <sms>...</sms>，严禁假装异地、严禁催对方回来或编造独自等待，严禁第三人称说明）。`
+        : `你现在就是「${contact.name}」本人，此刻与「${playerName}」不在同一现场。请结合刚发生的最新主线近况${storyTriggerReason ? `（${storyTriggerReason}）` : ''}，直接用第一人称口语给「${playerName}」发 1~2 条简短终端消息（每条严格放进 <sms>...</sms>，顺手提一件你手边正在发生的具体小事当话头；严禁写章节背景概括或“以xx口吻发短信”等第三人称说明）。`)
+      : (stInfo.isPresent
+        ? `你现在就是「${contact.name}」本人，且此刻正与「${playerName}」同处同一现场（${stInfo.charLoc || playerLoc}）。请严格结合「近期主线正文摘录」最新结尾与你的「此刻心里话」${batchHint ? `（${batchHint}）` : ''}，以面对面近距离传小纸条/吐槽/接话口吻分 1~3 条短句回复 <sms>...</sms>（严禁装作异地或问对方在哪/怎么还不回来，禁止任何第三人称分析）。`
+        : `你现在就是「${contact.name}」本人，此刻与「${playerName}」身处异地隔空通讯。请结合最新近况直接用第一人称口语回复「${playerName}」${batchHint ? `（${batchHint}）` : ''}，分 1~3 条短句放进 <sms>...</sms> 气泡里（看不到现场未告知的事，禁止任何第三人称分析）。`);
 
     const activePreset = getActivePromptPreset();
     const compiled = compilePresetMessages(activePreset, {
@@ -5747,7 +7072,7 @@
           },
           {
             role: 'user',
-            content: `当前情境：${worldCtx.slice(0, 320)}\n最近聊天：\n${recentMsgs || '（暂无历史）'}${batchHint ? `\n本轮触发：${batchHint}` : ''}${settleCue}\n请立刻作为「${contact.name}」本人开口发短消息（不要任何分析，直接输出 <sms>台词</sms>）：`,
+            content: `${spatialRealityBlock}\n${stateAnchorLines.join('\n')}\n当前情境：\n${trimNarrativeTailFirst(worldCtx, 2400, 400)}\n最近聊天：\n${recentMsgs || '（暂无历史）'}${batchHint ? `\n本轮触发：${batchHint}` : ''}${settleCue}\n请立刻作为「${contact.name}」本人开口发短消息（不要任何分析，直接输出 <sms>台词</sms>）：`,
           },
         ];
         const retryRaw = await callPhoneLlm({
@@ -5911,7 +7236,19 @@
     const pendingGroupTx = [...(group.messages || [])].reverse().find(
       m => m?.type === 'transfer' && m.transfer?.status === 'pending' && m.transfer?.fromId === '__player__',
     );
-    const memberDesc = members.map(m => `- ${m.name}（id: ${m.id}，资产 ${formatWalletBriefForPrompt(getLiveCharacterWallet(m.id, stat))}）：${m.persona.slice(0, 90)}`).join('\n');
+    const playerLoc = safeText(stat?.身份?.所在地点 || stat?.世界?.地点?.显示名 || '当前场景').trim() || '当前场景';
+    const memberDesc = members.map(m => {
+      const mRec = stat?.角色状态?.[m.id];
+      const mInfo = summarizeCharacterStateForPhone(mRec, playerLoc);
+      const stateParts = [
+        mInfo.hasStatRec ? (mInfo.isPresent ? '在场' : '不在场（异地）') : '未建档',
+        mInfo.charLoc ? `地点:${mInfo.charLoc}` : '',
+        mInfo.immTags.length ? `状态:${mInfo.immTags.join('、')}` : '',
+        mRec?.好感度 !== undefined ? `好感:${mRec.好感度}` : '',
+        mInfo.innerThought ? `心里话:${mInfo.innerThought.slice(0, 80)}` : '',
+      ].filter(Boolean).join('｜');
+      return `- ${m.name}（id: ${m.id}，${stateParts}，资产 ${formatWalletBriefForPrompt(getLiveCharacterWallet(m.id, stat))}）：${m.persona.slice(0, 80)}`;
+    }).join('\n');
     const priorityHint = priorityMembers.length
       ? `\n请优先让以下成员开口接话：${priorityMembers.map(m => m.name).join('、')}。`
       : '';
@@ -5922,6 +7259,7 @@
     const groupProfileBlock = [
       `当前群聊：「${group.name}」`,
       `群成员名单：\n${memberDesc}`,
+      '【空间现实铁律】：标明「在场」的成员此刻正与玩家同处当前主线现场（须承接最新正文结尾与心里话，严禁装作异地或催玩家回来）；标明「不在场（异地）」的成员则属于隔空群聊。',
       `规则：挑选 1~3 位最适合接话的群成员接力发言（可以互相吐槽或 @ 对方，每条简短口语化，禁止第三人称性格分析、AI八股和旁白，严禁替「${playerName}」发言，严禁输出变量补丁）。${priorityHint}${txHint}`,
     ].join('\n');
     const groupFormatBlock = [
@@ -5981,7 +7319,7 @@
             },
             {
               role: 'user',
-              content: `群内最近记录：\n${recentMsgs || '（刚建群）'}\n${groupTaskPrompt}\n立刻直接输出 <sms from="成员名">台词</sms>：`,
+              content: `当前情境：\n${trimNarrativeTailFirst(worldCtx, 1800, 350)}\n群内最近记录：\n${recentMsgs || '（刚建群）'}\n${groupTaskPrompt}\n立刻直接输出 <sms from="成员名">台词</sms>：`,
             },
           ],
           preset: compiled.preset,
@@ -6282,21 +7620,58 @@
     return added;
   }
 
+  function canCharacterSendProactiveSms(roleId, stat = getLiveStatData()) {
+    const id = safeText(roleId).trim();
+    if (!id || id === '__player__' || id === 'user') return false;
+    const rec = stat?.角色状态?.[id];
+    if (rec && /死亡|已故|阵亡|消亡|消逝/.test(safeText(rec.生死状态))) return false;
+    const immEntries = rec?.即时状态 && typeof rec.即时状态 === 'object'
+      ? Object.entries(rec.即时状态).filter(([, v]) => v === true).map(([k]) => safeText(k))
+      : [];
+    if (immEntries.some(k => /沉睡|封印|昏迷|囚禁|附身控制/.test(k))) return false;
+    if (rec && rec.当前在场 !== true) {
+      const infoText = [
+        safeText(rec.当前目标),
+        safeText(rec.身份标签),
+        ...Object.values(rec.已知信息 || {}).map(safeText),
+      ].join(' ');
+      if (/沉睡|深层意识|封印|囚禁|昏迷|失联|失踪|下落不明|附身控制/.test(infoText)) return false;
+    }
+    const work = activeWorkId(stat);
+    const chap = activeChapter(stat);
+    if (id === 'XB2-CHAR-MYTHRA-001' && work === 'xb2' && chap <= 3 && rec?.当前在场 !== true) return false;
+    if (id === 'XB3-CHAR-MELIA-001' && work === 'xb3' && chap <= 6 && rec?.当前在场 !== true) return false;
+    if (id === 'XB3-CHAR-NIA-001' && work === 'xb3' && chap <= 5 && rec?.当前在场 !== true) return false;
+    if (id === 'FR-CHAR-NAEL-001' && work === 'fr' && chap >= 3 && chap <= 4 && /阿尔法/.test(safeText(rec?.阵营))) return false;
+    return true;
+  }
+
   let storyIncomingLock = false;
   async function triggerIncomingStoryMessage({ manual = false, targetRoleId = '', reason = '' } = {}) {
     if (storyIncomingLock) return null;
     if (!phoneState) loadPhoneState();
     const stat = getLiveStatData();
     const roles = stat?.角色状态 || {};
+    const isSexScene = safeText(stat?.世界?.模式).trim() === '性爱场景';
     let targetId = safeText(targetRoleId).trim();
     if (!targetId) {
+      if (!manual && isSexScene) return null;
       const contactIds = Object.keys(phoneState.contacts || {});
       if (!contactIds.length) return null;
-      const aliveIds = contactIds.filter(id => !/死亡|已故|阵亡/.test(safeText(roles[id]?.生死状态)));
-      if (!aliveIds.length) return null;
-      const offScene = aliveIds.filter(id => roles[id]?.当前在场 === false);
-      const pool = offScene.length ? offScene : aliveIds;
-      targetId = pool[Math.floor(Math.random() * pool.length)];
+      const offScene = contactIds.filter(id => (
+        roles[id]?.当前在场 === false
+        && canCharacterSendProactiveSms(id, stat)
+      ));
+      if (!offScene.length) {
+        if (manual) {
+          return {
+            targetId: '',
+            skippedReason: '当前已添加的熟人都在你身边（或暂无法联络），暂无远方来信；如需互动请直接点开私聊',
+          };
+        }
+        return null;
+      }
+      targetId = offScene[Math.floor(Math.random() * offScene.length)];
     }
 
     storyIncomingLock = true;
@@ -6398,15 +7773,20 @@
     if (candidates.length) {
       let idx = 0;
       const img = el('img');
-      img.src = candidates[0];
+      img.src = resolvePhoneMediaSrc(candidates[0]);
       img.alt = safeText(name || roleId);
       img.loading = 'lazy';
       img.decoding = 'async';
       img.referrerPolicy = 'no-referrer';
       img.addEventListener('error', () => {
+        if (img.getAttribute('src')?.startsWith('blob:') && candidates[idx]) {
+          HOST.__XBW_MEDIA_CACHE__?.evict?.(candidates[idx]);
+          img.src = candidates[idx];
+          return;
+        }
         idx += 1;
         if (idx < candidates.length) {
-          img.src = candidates[idx];
+          img.src = resolvePhoneMediaSrc(candidates[idx]);
         } else {
           wrap.replaceChildren(buildMonogramAvatarSvg(roleId, name, workId));
         }
@@ -6506,6 +7886,35 @@
     return svgEl('svg', { viewBox: '0 0 96 96', role: 'img', 'aria-label': sticker.tag }, parts);
   }
 
+  /** Render lazy transparent WebP sticker image with graceful built-in vector fallback. */
+  function buildStickerMediaNode(sticker, fallbackTag = '') {
+    const label = safeText(sticker?.tag || fallbackTag).trim();
+    const fallbackSpec = sticker && sticker.face
+      ? sticker
+      : { tag: label, bg: '#1e293b', fg: sticker?.custom ? '#34d399' : '#38bdf8', face: 'happy', sub: label.slice(0, 6) };
+    const safeUrl = sanitizeAssetUrl(sticker?.url);
+    if (safeUrl) {
+      const img = el('img');
+      img.src = resolvePhoneMediaSrc(safeUrl);
+      img.alt = label;
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      let retriedDirect = false;
+      img.addEventListener('error', () => {
+        if (!retriedDirect && img.getAttribute('src')?.startsWith('blob:')) {
+          retriedDirect = true;
+          HOST.__XBW_MEDIA_CACHE__?.evict?.(safeUrl);
+          img.src = safeUrl;
+          return;
+        }
+        img.replaceWith(buildBuiltinStickerSvg(fallbackSpec));
+      });
+      return img;
+    }
+    return buildBuiltinStickerSvg(fallbackSpec);
+  }
+
   function buildStickerCardNode(tag, { large = false, inline = false } = {}) {
     const cleanTag = safeText(tag).trim();
     const all = getAllStickers();
@@ -6513,19 +7922,7 @@
     const cls = inline ? 'xbw-p-sticker-inline' : `xbw-p-sticker-card${large ? ' is-large' : ''}`;
     const card = el('span', cls);
     card.title = matched ? matched.tag : cleanTag;
-    if (matched?.custom && matched.url) {
-      const img = el('img');
-      img.src = matched.url;
-      img.alt = matched.tag;
-      img.loading = 'lazy';
-      img.referrerPolicy = 'no-referrer';
-      img.addEventListener('error', () => {
-        img.replaceWith(buildBuiltinStickerSvg({ tag: matched.tag, bg: '#1e293b', fg: '#34d399', face: 'happy', sub: matched.tag }));
-      }, { once: true });
-      card.appendChild(img);
-    } else {
-      card.appendChild(buildBuiltinStickerSvg(matched || { tag: cleanTag, bg: '#1e293b', fg: '#38bdf8', face: 'happy', sub: cleanTag.slice(0, 6) }));
-    }
+    card.appendChild(buildStickerMediaNode(matched, cleanTag));
     if (!large && !inline) {
       card.appendChild(el('div', 'xbw-p-sticker-label', matched ? matched.tag : cleanTag));
     }
@@ -6748,13 +8145,171 @@
   }
 
   // =========================================================================
-  // 11. TERMINAL UI STATE & RENDERERS
+  // 11. TERMINAL UI STATE, WALLPAPERS & RENDERERS
   // =========================================================================
+  function resolveWallpaperMedia(scope = 'desktop', chatKey = '') {
+    const spec = scope === 'chat' ? getChatWallpaper(chatKey) : getDesktopWallpaper();
+    const dim = clamp(Number(spec.dim ?? (scope === 'chat' ? 56 : 42)), 0, 88);
+    const blur = clamp(Number(spec.blur ?? (scope === 'chat' ? 2 : 0)), 0, 16);
+    if (spec.mode === 'avatar' && scope === 'chat') {
+      const { isGroup, targetId, contact } = resolveThreadByChatKey(chatKey);
+      const candidates = (!isGroup && targetId) ? resolveCharacterPortraitCandidates(targetId, contact?.name || '') : [];
+      return {
+        mode: 'avatar',
+        label: contact ? `${contact.name} · 角色立绘/头像` : '角色立绘/头像',
+        candidates,
+        dim,
+        blur,
+        isLocalData: false,
+      };
+    }
+    if (spec.mode === 'preset') {
+      const preset = PHONE_WALLPAPER_PRESET_MAP[spec.presetId];
+      return {
+        mode: preset?.url ? 'preset' : 'default',
+        presetId: preset?.url ? preset.id : 'default',
+        label: preset?.label || '黑曜石以太（默认）',
+        candidates: preset?.url ? [preset.url] : [],
+        dim,
+        blur,
+        isLocalData: false,
+      };
+    }
+    if (spec.mode === 'url' && spec.url) {
+      return {
+        mode: 'url',
+        label: '自定义图片外链',
+        candidates: [spec.url],
+        dim,
+        blur,
+        isLocalData: false,
+      };
+    }
+    if (spec.mode === 'upload' && spec.dataUrl) {
+      return {
+        mode: 'upload',
+        label: '本地上传图片',
+        candidates: [spec.dataUrl],
+        dim,
+        blur,
+        isLocalData: true,
+      };
+    }
+    return {
+      mode: 'default',
+      presetId: 'default',
+      label: '黑曜石以太（默认）',
+      candidates: [],
+      dim,
+      blur,
+      isLocalData: false,
+    };
+  }
+
+  function applyWallpaperNodeVisuals(layer, dim, blur) {
+    if (!layer) return;
+    const img = layer.querySelector?.('.xbw-p-wall-img');
+    const scrim = layer.querySelector?.('.xbw-p-wall-scrim');
+    const cleanDim = clamp(Number(dim ?? 42), 0, 88);
+    const cleanBlur = clamp(Number(blur ?? 0), 0, 16);
+    if (img?.style) {
+      img.style.filter = cleanBlur > 0 ? `blur(${cleanBlur}px)` : '';
+      img.style.transform = cleanBlur > 0 ? 'scale(1.06)' : '';
+    }
+    if (scrim?.style && layer.classList?.contains?.('has-image')) {
+      scrim.style.opacity = String(clamp(cleanDim / 100, 0, 0.9));
+    }
+  }
+
+  function buildWallpaperBackdropNode(media, extraClass = '') {
+    const hasImg = Boolean(media?.candidates?.length);
+    const layer = el('div', `xbw-p-wall-layer${extraClass ? ` ${extraClass}` : ''}${hasImg ? ' has-image' : ''}`);
+    if (hasImg) {
+      let idx = 0;
+      const img = el('img', 'xbw-p-wall-img');
+      img.alt = '';
+      img.setAttribute('aria-hidden', 'true');
+      if (!media.isLocalData) {
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+      }
+      const pickWallSrc = cand => (media.isLocalData ? cand : resolvePhoneMediaSrc(cand));
+      img.src = pickWallSrc(media.candidates[0]);
+      img.addEventListener('error', () => {
+        if (!media.isLocalData && img.getAttribute('src')?.startsWith('blob:') && media.candidates[idx]) {
+          HOST.__XBW_MEDIA_CACHE__?.evict?.(media.candidates[idx]);
+          img.src = media.candidates[idx];
+          return;
+        }
+        idx += 1;
+        if (idx < media.candidates.length) {
+          img.src = pickWallSrc(media.candidates[idx]);
+        } else {
+          img.remove();
+          layer.classList?.remove?.('has-image');
+        }
+      });
+      layer.appendChild(img);
+    }
+    const scrim = el('div', 'xbw-p-wall-scrim');
+    layer.appendChild(scrim);
+    applyWallpaperNodeVisuals(layer, media?.dim, media?.blur);
+    return layer;
+  }
+
+  function buildAppIconSvg(appId) {
+    const strokeAttr = {
+      fill: 'none', stroke: 'currentColor', 'stroke-width': '2',
+      'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+    };
+    let parts = [];
+    if (appId === 'messages') {
+      parts = [
+        svgEl('path', { ...strokeAttr, d: 'M5 7.5C5 5.8 6.4 4.5 8.2 4.5h11.6C21.6 4.5 23 5.8 23 7.5v8.2c0 1.7-1.4 3-3.2 3H11l-4.5 3.6V18.7C5.6 18.2 5 17 5 15.7z' }),
+        svgEl('circle', { cx: '10.8', cy: '11.6', r: '1.2', fill: 'currentColor' }),
+        svgEl('circle', { cx: '14.2', cy: '11.6', r: '1.2', fill: 'currentColor' }),
+        svgEl('circle', { cx: '17.6', cy: '11.6', r: '1.2', fill: 'currentColor' }),
+      ];
+    } else if (appId === 'contacts') {
+      parts = [
+        svgEl('circle', { ...strokeAttr, cx: '14', cy: '9.5', r: '4' }),
+        svgEl('path', { ...strokeAttr, d: 'M6.5 22.5c0-3.8 3.3-6.2 7.5-6.2s7.5 2.4 7.5 6.2' }),
+      ];
+    } else if (appId === 'forum') {
+      parts = [
+        svgEl('circle', { ...strokeAttr, cx: '14', cy: '14', r: '9.2' }),
+        svgEl('ellipse', { ...strokeAttr, cx: '14', cy: '14', rx: '4.2', ry: '9.2' }),
+        svgEl('path', { ...strokeAttr, d: 'M5 14h18' }),
+      ];
+    } else if (appId === 'gacha') {
+      parts = [
+        svgEl('polygon', { ...strokeAttr, points: '14,4 22.5,14 14,24 5.5,14' }),
+        svgEl('polygon', { points: '14,9.2 18,14 14,18.8 10,14', fill: 'currentColor', 'fill-opacity': '0.35' }),
+      ];
+    } else if (appId === 'wallpaper') {
+      parts = [
+        svgEl('rect', { ...strokeAttr, x: '4.5', y: '5.5', width: '19', height: '17', rx: '3.2' }),
+        svgEl('circle', { cx: '10', cy: '10.8', r: '1.7', fill: 'currentColor' }),
+        svgEl('path', { ...strokeAttr, d: 'M6.5 19.5l4.8-5.2 3.3 3.2 2.9-2.8 4 4.8' }),
+      ];
+    } else {
+      parts = [
+        svgEl('path', { ...strokeAttr, d: 'M6 9.5h16M6 18.5h16' }),
+        svgEl('circle', { ...strokeAttr, cx: '10.5', cy: '9.5', r: '2.3', fill: 'rgba(15,23,42,.85)' }),
+        svgEl('circle', { ...strokeAttr, cx: '17.5', cy: '18.5', r: '2.3', fill: 'rgba(15,23,42,.85)' }),
+      ];
+    }
+    return svgEl('svg', { viewBox: '0 0 28 28', width: '26', height: '26', 'aria-hidden': 'true' }, parts);
+  }
+
   const uiState = {
     open: false,
-    activeTab: 'messages', // messages | contacts | forum | gacha | settings
+    activeTab: 'home', // home | messages | contacts | forum | gacha | wallpaper | settings
     msgFilter: 'all', // all | dm | group
     openChatKey: '', // '' | 'dm:<id>' | 'group:<id>'
+    chatWallpaperOpenKey: '',
+    settingsWallpaperOpen: false,
     stickerTrayOpen: false,
     plusDrawerOpen: false,
     mediaComposerMode: '', // '' | 'photo' | 'location' | 'transfer'
@@ -6783,7 +8338,10 @@
     gachaAnimating: false,
     gachaSilhouetteStep: 0,
     gachaLatestResults: [],
-    gachaViewSubtab: 'pull', // pull | codex
+    gachaViewSubtab: 'pull', // pull | bounties | codex | shop
+    gachaCodexFilter: 'all', // all | owned | missing | common
+    gachaShopSelectedSrId: '',
+    devDebugOpen: false,
     exportLogModalText: '',
     apiKeyVisible: false,
     apiFetchingModels: false,
@@ -6903,12 +8461,39 @@
   function openPhone(initialTab = '') {
     loadPhoneState();
     syncInventoryFromMvu();
-    if (initialTab && ['messages', 'contacts', 'forum', 'gacha', 'settings'].includes(initialTab)) {
-      uiState.activeTab = initialTab;
+    let targetTab = initialTab;
+    if (targetTab === 'gacha' && !isGachaEnabled()) {
+      targetTab = 'home';
+    }
+    if (targetTab && ['home', 'messages', 'contacts', 'forum', 'gacha', 'wallpaper', 'settings'].includes(targetTab)) {
+      uiState.activeTab = targetTab;
+      if (targetTab === 'home') {
+        uiState.openChatKey = '';
+        uiState.creatingGroup = false;
+        uiState.chatWallpaperOpenKey = '';
+      }
+    }
+    if (uiState.activeTab === 'gacha' && !isGachaEnabled()) {
+      uiState.activeTab = 'home';
     }
     uiState.open = true;
     renderPhone();
     syncOverlayViewport();
+  }
+
+  function goHome() {
+    uiState.activeTab = 'home';
+    uiState.openChatKey = '';
+    uiState.creatingGroup = false;
+    uiState.managingGroup = false;
+    uiState.chatWallpaperOpenKey = '';
+    uiState.stickerTrayOpen = false;
+    uiState.plusDrawerOpen = false;
+    uiState.mediaComposerMode = '';
+    uiState.pendingReplyTo = null;
+    uiState.batchMode = false;
+    uiState.batchSelectedIds.clear();
+    renderPhone();
   }
 
   function closePhone() {
@@ -6928,6 +8513,7 @@
     syncInventoryFromMvu();
     uiState.activeTab = 'messages';
     uiState.creatingGroup = false;
+    uiState.chatWallpaperOpenKey = '';
     uiState.openChatKey = chatKey || '';
     if (chatKey) {
       const { isGroup, targetId } = resolveThreadByChatKey(chatKey);
@@ -6972,17 +8558,21 @@
   let lastRenderedViewKey = '';
 
   function currentPhoneViewKey() {
+    if (uiState.activeTab === 'home') return 'home';
     if (uiState.activeTab === 'messages') {
       if (uiState.openChatKey) return `chat:${uiState.openChatKey}`;
       if (uiState.creatingGroup) return 'messages:create';
       return 'messages:list';
     }
     if (uiState.activeTab === 'gacha') return `gacha:${uiState.gachaViewSubtab || 'pull'}`;
-    return safeText(uiState.activeTab || 'messages');
+    return safeText(uiState.activeTab || 'home');
   }
 
   function renderPhone() {
     if (!phoneState) loadPhoneState();
+    if (uiState.activeTab === 'gacha' && !isGachaEnabled()) {
+      uiState.activeTab = 'home';
+    }
     const root = ensureOverlayRoot();
     root.setAttribute('data-theme', phonePrefs.theme || 'dark');
     if (!uiState.open) {
@@ -7001,12 +8591,25 @@
     const workName = safeText(stat?.世界?.大版本 || workId.toUpperCase());
     const chap = activeChapter(stat);
     const storyTime = safeText(stat?.世界?.时间点 || currentGameTimeLabel(stat));
+    const isHome = uiState.activeTab === 'home';
+    const desktopMedia = isHome ? resolveWallpaperMedia('desktop') : null;
 
-    const shell = el('div', `xbw-p-shell${uiState.pokeShaking ? ' is-poke-shake' : ''}`);
+    const shell = el('div', `xbw-p-shell${uiState.pokeShaking ? ' is-poke-shake' : ''}${isHome ? ' is-home-screen' : ''}${desktopMedia?.candidates?.length ? ' has-home-wall' : ''}`);
+    if (isHome) {
+      shell.appendChild(buildWallpaperBackdropNode(desktopMedia, 'is-desktop'));
+    }
 
     // Top Status Bar (use div rather than header to isolate from host global header CSS)
     const sb = el('div', 'xbw-p-statusbar');
     const sbLeft = el('div', 'xbw-p-sb-left');
+    if (!isHome) {
+      const homeBtn = el('button', 'xbw-p-icon-btn is-home-btn', '⌂ 桌面');
+      homeBtn.type = 'button';
+      homeBtn.title = '返回小手机桌面';
+      homeBtn.setAttribute('aria-label', '返回桌面');
+      homeBtn.addEventListener('click', goHome);
+      sbLeft.appendChild(homeBtn);
+    }
     sbLeft.appendChild(el('span', 'xbw-p-core-dot'));
     const titleWrap = el('div', 'xbw-p-title-wrap');
     titleWrap.appendChild(el('div', 'xbw-p-title', `以太通讯终端 · ${workName}`));
@@ -7023,6 +8626,8 @@
       syncPill.addEventListener('click', () => {
         uiState.activeTab = 'settings';
         uiState.openChatKey = '';
+        uiState.creatingGroup = false;
+        uiState.chatWallpaperOpenKey = '';
         renderPhone();
       });
       sbActions.appendChild(syncPill);
@@ -7140,10 +8745,12 @@
     // Main Body
     const body = el('main', 'xbw-p-body');
     try {
-      if (uiState.activeTab === 'messages') renderMessagesTab(body);
+      if (uiState.activeTab === 'home') renderHomeTab(body);
+      else if (uiState.activeTab === 'messages') renderMessagesTab(body);
       else if (uiState.activeTab === 'contacts') renderContactsTab(body);
       else if (uiState.activeTab === 'forum') renderForumTab(body);
       else if (uiState.activeTab === 'gacha') renderGachaTab(body);
+      else if (uiState.activeTab === 'wallpaper') renderWallpaperTab(body);
       else renderSettingsTab(body);
     } catch (err) {
       const errCard = el('div', 'xbw-p-scroll');
@@ -7152,36 +8759,20 @@
     }
     shell.appendChild(body);
 
-    // Bottom 5-Tab Navigation (auto-hidden when inside a DM / Group conversation or Group creation view!)
+    // Lightweight Home Gesture / Back-to-Desktop Bar (omitted on Home Screen and DM/Group subviews)
     const inSubView = uiState.activeTab === 'messages' && Boolean(uiState.openChatKey || uiState.creatingGroup);
-    if (!inSubView) {
-      const nav = el('nav', 'xbw-p-nav');
-      nav.setAttribute('aria-label', '终端应用导航');
-      const unread = totalUnreadCount();
-      const tabs = [
-        ['messages', '💬', '消息', unread],
-        ['contacts', '👤', '通讯录', 0],
-        ['forum', '🌐', '见闻坛', 0],
-        ['gacha', '💎', '同调', 0],
-        ['settings', '⚙️', '连接', 0],
-      ];
-      tabs.forEach(([id, ico, label, badge]) => {
-        const btn = el('button', `xbw-p-tab${uiState.activeTab === id ? ' is-active' : ''}`);
-        btn.type = 'button';
-        btn.setAttribute('aria-selected', uiState.activeTab === id ? 'true' : 'false');
-        btn.appendChild(el('span', 'xbw-p-tab-ico', ico));
-        btn.appendChild(el('span', '', label));
-        if (badge > 0) btn.appendChild(el('span', 'xbw-p-badge', badge > 99 ? '99+' : String(badge)));
-        btn.addEventListener('click', () => {
-          uiState.activeTab = id;
-          if (id !== 'messages') {
-            uiState.openChatKey = '';
-            uiState.creatingGroup = false;
-          }
-          renderPhone();
-        });
-        nav.appendChild(btn);
-      });
+    if (!isHome && !inSubView) {
+      const nav = el('nav', 'xbw-p-nav is-home-bar');
+      nav.setAttribute('aria-label', '返回桌面导航');
+      const homePill = el('button', 'xbw-p-home-pill');
+      homePill.type = 'button';
+      homePill.setAttribute('aria-label', '返回桌面');
+      homePill.append(
+        el('span', 'xbw-p-home-bar-line'),
+        el('span', 'xbw-p-home-pill-label', '⌂ 返回桌面'),
+      );
+      homePill.addEventListener('click', goHome);
+      nav.appendChild(homePill);
       shell.appendChild(nav);
     }
 
@@ -7214,6 +8805,312 @@
     const firstSentence = s.split(/[。！？!?\n]/)[0].trim();
     if (!firstSentence) return fallback;
     return firstSentence.length > 28 ? `${firstSentence.slice(0, 28)}…` : firstSentence;
+  }
+
+  /** Shared Wallpaper Editor for Home Desktop, Settings Shortcut, and Per-Chat Streams. */
+  function buildWallpaperEditorCard({ scope = 'desktop', chatKey = '', contact = null, group = null, onClose = null } = {}) {
+    const isChat = scope === 'chat';
+    const cur = isChat ? getChatWallpaper(chatKey) : getDesktopWallpaper();
+    const media = resolveWallpaperMedia(scope, chatKey);
+    const card = el('div', 'xbw-p-card xbw-p-wall-editor');
+
+    const head = el('div', 'xbw-p-row');
+    const titleText = isChat
+      ? `会话专属壁纸 · ${group ? group.name : (contact?.name || chatKey)}`
+      : '桌面壁纸自定义';
+    head.appendChild(el('div', 'xbw-p-sec-head', titleText));
+    const headBtns = el('div', 'xbw-p-row-actions');
+    const resetBtn = el('button', 'xbw-p-icon-btn is-compact-act', isChat ? '清除/恢复默认' : '恢复默认');
+    resetBtn.type = 'button';
+    resetBtn.addEventListener('click', () => {
+      const res = isChat ? clearChatWallpaper(chatKey) : resetDesktopWallpaper();
+      if (!res.ok) {
+        showToast(res.error || '恢复默认壁纸失败', true);
+        return;
+      }
+      showToast(isChat ? '已恢复默认聊天背景。' : '已恢复默认黑曜石桌面壁纸。');
+      renderPhone();
+    });
+    headBtns.appendChild(resetBtn);
+    if (typeof onClose === 'function') {
+      const closeEditorBtn = el('button', 'xbw-p-icon-btn is-compact-act', '收起');
+      closeEditorBtn.type = 'button';
+      closeEditorBtn.addEventListener('click', onClose);
+      headBtns.appendChild(closeEditorBtn);
+    }
+    head.appendChild(headBtns);
+    card.appendChild(head);
+
+    const preview = el('div', 'xbw-p-wall-preview');
+    const previewBackdrop = buildWallpaperBackdropNode(media, 'is-preview');
+    const previewMeta = el('div', 'xbw-p-wall-preview-meta');
+    previewMeta.append(
+      el('div', 'xbw-p-wall-preview-name', `当前：${media.label}`),
+      el('div', 'xbw-p-wall-preview-sub', `暗度 ${cur.dim}% · 模糊 ${cur.blur}px`),
+    );
+    preview.append(previewBackdrop, previewMeta);
+    card.appendChild(preview);
+
+    const applySpec = (nextSpec, okMsg = '') => {
+      const res = isChat ? saveChatWallpaper(chatKey, nextSpec) : saveDesktopWallpaper(nextSpec);
+      if (!res.ok) {
+        showToast(res.error || '壁纸保存失败', true);
+        return res;
+      }
+      if (okMsg) showToast(okMsg);
+      renderPhone();
+      return res;
+    };
+
+    if (isChat && !group && contact) {
+      const portraitCandidates = resolveCharacterPortraitCandidates(contact.id, contact.name);
+      const charRow = el('div', 'xbw-p-row-wrap');
+      const useCharBtn = el(
+        'button',
+        `xbw-p-icon-btn${cur.mode === 'avatar' ? ' is-accent' : ''}`,
+        '🖼️ 使用该角色立绘/头像',
+      );
+      useCharBtn.type = 'button';
+      useCharBtn.disabled = portraitCandidates.length === 0;
+      useCharBtn.title = portraitCandidates.length
+        ? `将 ${contact.name} 的立绘或头像设为本会话专属背景`
+        : '当前联系人暂无可用的立绘或头像资源';
+      useCharBtn.addEventListener('click', () => {
+        applySpec({ ...cur, mode: 'avatar', presetId: '', url: '', dataUrl: '' }, `已设置「${contact.name}」立绘/头像为本会话背景！`);
+      });
+      charRow.appendChild(useCharBtn);
+      card.appendChild(charRow);
+    }
+
+    card.appendChild(el('div', 'xbw-p-muted', '内置精选预设（点击即生效）：'));
+    const presetGrid = el('div', 'xbw-p-wall-presets');
+    PHONE_WALLPAPER_PRESETS.forEach(p => {
+      const isSelected = (p.id === 'default' && cur.mode === 'default')
+        || (cur.mode === 'preset' && cur.presetId === p.id);
+      const tile = el('button', `xbw-p-wall-preset${isSelected ? ' is-active' : ''}`);
+      tile.type = 'button';
+      tile.title = p.label;
+      const thumb = el('span', `xbw-p-wall-thumb${p.url ? '' : ' is-obsidian'}`);
+      if (p.url) {
+        const img = el('img');
+        img.src = resolvePhoneMediaSrc(p.url);
+        img.alt = p.short;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.referrerPolicy = 'no-referrer';
+        img.addEventListener('error', () => {
+          img.remove();
+          thumb.classList?.add?.('is-obsidian');
+        }, { once: true });
+        thumb.appendChild(img);
+      }
+      tile.append(thumb, el('span', 'xbw-p-wall-preset-name', p.short));
+      tile.addEventListener('click', () => {
+        if (p.id === 'default') {
+          applySpec({ ...cur, mode: 'default', presetId: 'default', url: '', dataUrl: '' }, '已切回默认黑曜石以太背景。');
+        } else {
+          applySpec({ ...cur, mode: 'preset', presetId: p.id, url: p.url, dataUrl: '' }, `已切换壁纸：${p.short}`);
+        }
+      });
+      presetGrid.appendChild(tile);
+    });
+    card.appendChild(presetGrid);
+
+    const urlRow = el('div', 'xbw-p-inline-row');
+    const urlIn = el('input');
+    urlIn.type = 'text';
+    urlIn.placeholder = isChat ? '自定义聊天背景外链 URL（https://...）' : '自定义桌面壁纸外链 URL（https://...）';
+    urlIn.value = cur.mode === 'url' ? cur.url : '';
+    const applyUrlBtn = el('button', 'xbw-p-icon-btn is-accent', '应用外链');
+    applyUrlBtn.type = 'button';
+    applyUrlBtn.addEventListener('click', () => {
+      const cleanUrl = sanitizeAssetUrl(urlIn.value);
+      if (!cleanUrl) {
+        showToast('请输入合法的 http(s):// 或站内 / 图片链接。', true);
+        return;
+      }
+      applySpec({ ...cur, mode: 'url', presetId: '', url: cleanUrl, dataUrl: '' }, '已应用自定义外链壁纸！');
+    });
+    urlRow.append(urlIn, applyUrlBtn);
+    card.appendChild(urlRow);
+
+    const upRow = el('div', 'xbw-p-row-wrap');
+    const fileIn = el('input');
+    fileIn.type = 'file';
+    fileIn.accept = 'image/*';
+    fileIn.hidden = true;
+    const uploadBtn = el('button', 'xbw-p-icon-btn', '📁 上传本地图片（压缩 ≤720px）');
+    uploadBtn.type = 'button';
+    uploadBtn.addEventListener('click', () => fileIn.click());
+    fileIn.addEventListener('change', async () => {
+      const file = fileIn.files?.[0];
+      if (!file) return;
+      try {
+        const dataUrl = await compressImageFileToDataUrl(file, 720);
+        applySpec({ ...cur, mode: 'upload', presetId: '', url: '', dataUrl }, '本地图片已压缩并保存！');
+      } catch (err) {
+        showToast(err?.message || '本地图片读取失败', true);
+      } finally {
+        fileIn.value = '';
+      }
+    });
+    upRow.append(fileIn, uploadBtn);
+    card.appendChild(upRow);
+
+    const makeSliderRow = (label, min, max, step, value, unit, onSlide) => {
+      const wrap = el('div', 'xbw-p-wall-slider-row');
+      const lbl = el('span', 'xbw-p-muted', `${label}：`);
+      const valSpan = el('span', 'xbw-p-wall-slider-val', `${value}${unit}`);
+      const range = el('input', 'xbw-p-wall-range');
+      range.type = 'range';
+      range.min = String(min);
+      range.max = String(max);
+      range.step = String(step);
+      range.value = String(value);
+      range.setAttribute('aria-label', label);
+      const handle = () => {
+        const num = clamp(Math.round(Number(range.value)), min, max);
+        valSpan.textContent = `${num}${unit}`;
+        onSlide(num);
+      };
+      range.addEventListener('input', handle);
+      range.addEventListener('change', handle);
+      wrap.append(lbl, range, valSpan);
+      return wrap;
+    };
+
+    const syncLiveLayerAdjust = (nextDim, nextBlur) => {
+      const latest = isChat ? getChatWallpaper(chatKey) : getDesktopWallpaper();
+      const updated = { ...latest, dim: nextDim, blur: nextBlur };
+      const res = isChat ? saveChatWallpaper(chatKey, updated) : saveDesktopWallpaper(updated);
+      if (!res.ok) {
+        showToast(res.error || '壁纸参数保存失败', true);
+        return;
+      }
+      applyWallpaperNodeVisuals(previewBackdrop, nextDim, nextBlur);
+      const subEl = previewMeta.querySelector?.('.xbw-p-wall-preview-sub');
+      if (subEl) subEl.textContent = `暗度 ${nextDim}% · 模糊 ${nextBlur}px`;
+      const root = DOC.getElementById(OVERLAY_ID);
+      const liveLayer = isChat
+        ? root?.querySelector?.('.xbw-p-chat-stage .xbw-p-wall-layer.is-chat')
+        : root?.querySelector?.('.xbw-p-shell .xbw-p-wall-layer.is-desktop');
+      applyWallpaperNodeVisuals(liveLayer, nextDim, nextBlur);
+    };
+
+    card.append(
+      makeSliderRow('遮罩暗度', 0, 88, 4, cur.dim, '%', d => {
+        const latest = isChat ? getChatWallpaper(chatKey) : getDesktopWallpaper();
+        syncLiveLayerAdjust(d, latest.blur);
+      }),
+      makeSliderRow('背景模糊', 0, 16, 1, cur.blur, 'px', b => {
+        const latest = isChat ? getChatWallpaper(chatKey) : getDesktopWallpaper();
+        syncLiveLayerAdjust(latest.dim, b);
+      }),
+    );
+
+    return card;
+  }
+
+  // ---- HOME SCREEN (Real Smartphone OS Desktop + Widget + 6 App Icons) ----
+  function renderHomeTab(container) {
+    const scroll = el('div', 'xbw-p-scroll xbw-p-home-scroll');
+    const stat = getLiveStatData();
+    const workId = activeWorkId(stat);
+    const workName = safeText(stat?.世界?.大版本 || workId.toUpperCase());
+    const chap = activeChapter(stat);
+    const storyTime = safeText(stat?.世界?.时间点 || currentGameTimeLabel(stat));
+    const place = safeText(stat?.世界?.当前区域 || stat?.世界?.当前地点 || stat?.世界?.位置 || '').trim();
+    const gachaOn = isGachaEnabled();
+    const unread = totalUnreadCount();
+    const contactCount = Object.keys(phoneState.contacts || {}).length;
+    const shards = gachaOn ? getLiveOriginShards(stat) : 0;
+    const bountySummary = gachaOn ? getUnclaimedMilestoneSummary(stat) : { count: 0 };
+    const syncCount = (phoneState.pendingAwakenings || []).filter(a => a && typeof a.injectedAtFloor !== 'number').length
+      + (phoneState.pendingStorySync || []).filter(s => s && s.consumed !== true && typeof s.injectedAtFloor !== 'number').length;
+
+    const widget = el('section', 'xbw-p-home-widget');
+    widget.setAttribute('aria-label', '世界状态概览');
+    const wTop = el('div', 'xbw-p-home-w-top');
+    const timeCol = el('div', 'xbw-p-home-w-timecol');
+    timeCol.appendChild(el('div', 'xbw-p-home-clock', storyTime));
+    if (place) timeCol.appendChild(el('div', 'xbw-p-home-loc', `📍 ${place}`));
+    const workChip = el('span', 'xbw-p-pill is-ok', `${workName} · 第${chap}章`);
+    wTop.append(timeCol, workChip);
+
+    const wChips = el('div', 'xbw-p-home-w-chips');
+    const mkChip = (txt, cls, tabId, subtab = '') => {
+      const b = el('button', `xbw-p-pill${cls ? ` ${cls}` : ''}`, txt);
+      b.type = 'button';
+      b.addEventListener('click', () => {
+        uiState.activeTab = tabId;
+        if (tabId === 'gacha' && subtab) uiState.gachaViewSubtab = subtab;
+        if (tabId !== 'messages') {
+          uiState.openChatKey = '';
+          uiState.creatingGroup = false;
+        }
+        renderPhone();
+      });
+      return b;
+    };
+    wChips.appendChild(mkChip(`熟人 ${contactCount} 人`, '', 'contacts'));
+    if (unread > 0) wChips.appendChild(mkChip(`未读消息 ${unread}`, 'is-warn', 'messages'));
+    if (gachaOn) {
+      wChips.appendChild(mkChip(`起源碎片 ${shards}`, '', 'gacha', 'pull'));
+      if (bountySummary.count > 0) wChips.appendChild(mkChip(`待领赏金 ${bountySummary.count}`, 'is-warn', 'gacha', 'bounties'));
+    }
+    if (syncCount > 0) wChips.appendChild(mkChip(`待同步 ${syncCount} 项`, 'is-ok', 'settings'));
+    else wChips.appendChild(el('span', 'xbw-p-pill', '0008 同步就绪'));
+
+    widget.append(wTop, wChips);
+    scroll.appendChild(widget);
+
+    const homeApps = gachaOn ? PHONE_HOME_APPS : PHONE_HOME_APPS.filter(a => a.id !== 'gacha');
+    const grid = el('nav', `xbw-p-app-grid${homeApps.length === 5 ? ' is-five-apps' : ''}`);
+    grid.setAttribute('aria-label', '终端应用桌面');
+    homeApps.forEach(app => {
+      const tile = el('button', `xbw-p-app-tile ${app.accent}`);
+      tile.type = 'button';
+      tile.dataset.appId = app.id;
+      tile.title = `${app.label} · ${app.sub}`;
+      const icoBox = el('span', 'xbw-p-app-icon');
+      icoBox.appendChild(buildAppIconSvg(app.id));
+      if (app.id === 'messages' && unread > 0) {
+        icoBox.appendChild(el('span', 'xbw-p-app-badge', unread > 99 ? '99+' : String(unread)));
+      } else if (gachaOn && app.id === 'gacha' && bountySummary.count > 0) {
+        icoBox.appendChild(el('span', 'xbw-p-app-badge is-milestone', bountySummary.count > 99 ? '99+' : String(bountySummary.count)));
+      }
+      tile.append(icoBox, el('span', 'xbw-p-app-label', app.label));
+      tile.addEventListener('click', () => {
+        uiState.activeTab = app.id;
+        if (app.id !== 'messages') {
+          uiState.openChatKey = '';
+          uiState.creatingGroup = false;
+        }
+        renderPhone();
+      });
+      grid.appendChild(tile);
+    });
+    scroll.appendChild(grid);
+
+    const desktopMedia = resolveWallpaperMedia('desktop');
+    const wallBar = el('div', 'xbw-p-home-footer');
+    wallBar.appendChild(el('span', 'xbw-p-home-wall-tag', `🖼️ ${desktopMedia.label}`));
+    const wallGo = el('button', 'xbw-p-icon-btn is-compact-act', '换壁纸');
+    wallGo.type = 'button';
+    wallGo.addEventListener('click', () => {
+      uiState.activeTab = 'wallpaper';
+      renderPhone();
+    });
+    wallBar.appendChild(wallGo);
+    scroll.appendChild(wallBar);
+    container.appendChild(scroll);
+  }
+
+  // ---- TAB WALLPAPER: DESKTOP WALLPAPER STUDIO ----
+  function renderWallpaperTab(container) {
+    const scroll = el('div', 'xbw-p-scroll');
+    scroll.appendChild(buildWallpaperEditorCard({ scope: 'desktop' }));
+    container.appendChild(scroll);
   }
 
   // ---- TAB 1: MESSAGES (QQ/Feixun Flat Inbox, Create Group, 1-on-1 DM & Group Chat) ----
@@ -7249,7 +9146,14 @@
       renderPhone();
       try {
         const res = await triggerIncomingStoryMessage({ manual: true });
-        showToast(res ? '已收到最新剧情来信。' : '当前没有可发来信的联系人。', !res);
+        if (res?.targetId) {
+          showToast('已收到最新剧情来信。');
+        } else {
+          showToast(
+            res?.skippedReason || '当前已添加的熟人都在你身边（或暂无法联络），暂无远方来信；如需互动请直接点开私聊',
+            true,
+          );
+        }
       } catch (err) {
         showToast(`来信生成失败：${err.message}`, true);
       } finally {
@@ -7310,15 +9214,25 @@
       const pad = el('div', 'xbw-p-flush-pad');
       const empty = el('div', 'xbw-p-card is-highlight');
       empty.appendChild(el('div', 'xbw-p-item-name', '还没有聊天会话'));
-      empty.appendChild(el('div', 'xbw-p-muted', '去「通讯录」一键添加当前剧情中已经认识的同伴，或去「同调」抽一位稀有异刃，就能发消息、斗表情包和建群聊啦！'));
+      const gachaOn = isGachaEnabled();
+      empty.appendChild(el(
+        'div',
+        'xbw-p-muted',
+        gachaOn
+          ? '去「通讯录」一键添加当前剧情中已经认识的同伴，或去「同调」抽一位稀有异刃，就能发消息、斗表情包和建群聊啦！'
+          : '去「通讯录」一键添加当前剧情中已经认识的同伴，就能发消息、斗表情包和建群聊啦！',
+      ));
       const goRow = el('div', 'xbw-p-row-wrap');
       const goContacts = el('button', 'xbw-p-icon-btn is-accent', '前往通讯录添加联系人');
       goContacts.type = 'button';
       goContacts.addEventListener('click', () => { uiState.activeTab = 'contacts'; renderPhone(); });
-      const goGacha = el('button', 'xbw-p-icon-btn is-gold', '前往核心同调抽卡');
-      goGacha.type = 'button';
-      goGacha.addEventListener('click', () => { uiState.activeTab = 'gacha'; renderPhone(); });
-      goRow.append(goContacts, goGacha);
+      goRow.appendChild(goContacts);
+      if (gachaOn) {
+        const goGacha = el('button', 'xbw-p-icon-btn is-gold', '前往核心同调抽卡');
+        goGacha.type = 'button';
+        goGacha.addEventListener('click', () => { uiState.activeTab = 'gacha'; renderPhone(); });
+        goRow.appendChild(goGacha);
+      }
       empty.appendChild(goRow);
       pad.appendChild(empty);
       scroll.appendChild(pad);
@@ -7449,11 +9363,13 @@
 
     // Header
     const head = el('div', 'xbw-p-chat-head');
+    const headMain = el('div', 'xbw-p-chat-head-main');
     const backBtn = el('button', 'xbw-p-icon-btn', '←');
     backBtn.type = 'button';
     backBtn.setAttribute('aria-label', '返回消息列表');
     backBtn.addEventListener('click', () => {
       uiState.openChatKey = '';
+      uiState.chatWallpaperOpenKey = '';
       uiState.stickerTrayOpen = false;
       uiState.plusDrawerOpen = false;
       uiState.mediaComposerMode = '';
@@ -7462,20 +9378,22 @@
       uiState.batchSelectedIds.clear();
       renderPhone();
     });
-    head.appendChild(backBtn);
+    headMain.appendChild(backBtn);
     const headAvatar = buildAvatarNode(isGroup ? `GRP_${targetId}` : targetId, isGroup ? '群' : contact.name, 'is-head', contact?.workId);
     if (!isGroup) {
       headAvatar.title = `双击头像戳一戳 ${contact.name}`;
       headAvatar.addEventListener('dblclick', () => triggerPoke(chatKey, targetId, contact.name));
     }
-    head.appendChild(headAvatar);
+    headMain.appendChild(headAvatar);
     const titleBox = el('div', 'xbw-p-item-main');
     titleBox.appendChild(el('div', 'xbw-p-item-name', isGroup ? `${group.name} (${group.memberIds.length}人)` : contact.name));
     titleBox.appendChild(el('div', 'xbw-p-sub', isGroup
       ? group.memberIds.map(id => phoneState.contacts[id]?.name || id).join('、')
       : formatShortContactSubtitle(contact.identity, '以太通讯在线')));
-    head.appendChild(titleBox);
+    headMain.appendChild(titleBox);
+    head.appendChild(headMain);
 
+    const headActs = el('div', 'xbw-p-chat-head-acts');
     const exportBtn = el('button', 'xbw-p-icon-btn', '导出');
     exportBtn.type = 'button';
     exportBtn.title = '导出当前会话为标准 <xbw_log> 格式';
@@ -7518,14 +9436,37 @@
         renderPhone();
       }
     });
-    head.append(exportBtn, batchBtn, syncBtn, nudgeBtn);
+    const hasChatWall = getChatWallpaper(chatKey).mode !== 'default';
+    const isWallOpen = uiState.chatWallpaperOpenKey === chatKey;
+    const wallBtn = el('button', `xbw-p-icon-btn${(isWallOpen || hasChatWall) ? ' is-wall-active' : ''}`, '背景');
+    wallBtn.type = 'button';
+    wallBtn.title = '设置当前会话专属聊天背景';
+    wallBtn.setAttribute('aria-label', '设置聊天背景');
+    wallBtn.addEventListener('click', () => {
+      uiState.chatWallpaperOpenKey = isWallOpen ? '' : chatKey;
+      renderPhone();
+    });
+    headActs.append(exportBtn, batchBtn, syncBtn, nudgeBtn, wallBtn);
     if (isGroup) {
       const mgrBtn = el('button', `xbw-p-icon-btn${uiState.managingGroup ? ' is-accent' : ''}`, '管理');
       mgrBtn.type = 'button';
       mgrBtn.addEventListener('click', () => { uiState.managingGroup = !uiState.managingGroup; renderPhone(); });
-      head.appendChild(mgrBtn);
+      headActs.appendChild(mgrBtn);
     }
+    head.appendChild(headActs);
     container.appendChild(head);
+
+    if (isWallOpen) {
+      const chatWallCard = buildWallpaperEditorCard({
+        scope: 'chat',
+        chatKey,
+        contact: isGroup ? null : contact,
+        group: isGroup ? group : null,
+        onClose: () => { uiState.chatWallpaperOpenKey = ''; renderPhone(); },
+      });
+      chatWallCard.style.margin = '8px 10px 0';
+      container.appendChild(chatWallCard);
+    }
 
     if (isGroup && uiState.managingGroup) {
       const mgr = el('div', 'xbw-p-card');
@@ -7579,6 +9520,11 @@
     }
 
     // Message list with dynamic time dividers, quote jump, poke pills, batch select & rich cards
+    const chatWallMedia = resolveWallpaperMedia('chat', chatKey);
+    const chatStage = el('div', `xbw-p-chat-stage${chatWallMedia.candidates.length ? ' has-chat-wall' : ''}`);
+    if (chatWallMedia.candidates.length) {
+      chatStage.appendChild(buildWallpaperBackdropNode(chatWallMedia, 'is-chat'));
+    }
     const msgList = el('div', 'xbw-p-chat-msgs');
     const msgs = thread.messages || [];
     const nowParsed = parseXbwGameTime(currentGameTimeLabel(stat));
@@ -7718,7 +9664,8 @@
       row.appendChild(col);
       msgList.appendChild(row);
     });
-    container.appendChild(msgList);
+    chatStage.appendChild(msgList);
+    container.appendChild(chatStage);
     HOST.setTimeout(() => { msgList.scrollTop = msgList.scrollHeight; }, 0);
 
     // Batch Delete Bar
@@ -8036,15 +9983,8 @@
       getAllStickers().forEach(st => {
         const pick = el('button', 'xbw-p-sticker-pick');
         pick.type = 'button';
-        if (st.custom && st.url) {
-          const img = el('img');
-          img.src = st.url;
-          img.alt = st.tag;
-          img.referrerPolicy = 'no-referrer';
-          pick.appendChild(img);
-        } else {
-          pick.appendChild(buildBuiltinStickerSvg(st));
-        }
+        pick.title = st.tag;
+        pick.appendChild(buildStickerMediaNode(st, st.tag));
         pick.appendChild(el('span', '', st.tag));
         pick.addEventListener('click', () => {
           doSendParts(`[sticker:${st.tag}]`, { quiet: false });
@@ -8585,57 +10525,74 @@
     container.appendChild(scroll);
   }
 
-  // ---- TAB 4: ORIGIN SHARD RESONANCE GACHA (Authentic XB2 + Cross-Work Origin Pool) ----
+  // ---- TAB 4: ORIGIN SHARD RESONANCE ALTAR v2.0 (4 Subtabs, Bounties, Dual-Track Rewards, 10-Pull & Starlight Shop) ----
+  function makeGachaWebpIcon(url, alt, cls = '', fallbackGlyph = '◈') {
+    const clean = sanitizeAssetUrl(url);
+    if (clean) {
+      const img = el('img', cls);
+      img.src = resolvePhoneMediaSrc(clean);
+      img.alt = safeText(alt);
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      let retriedDirect = false;
+      img.addEventListener('error', () => {
+        if (!retriedDirect && img.getAttribute('src')?.startsWith('blob:')) {
+          retriedDirect = true;
+          HOST.__XBW_MEDIA_CACHE__?.evict?.(clean);
+          img.src = clean;
+          return;
+        }
+        img.replaceWith(el('span', cls ? `${cls} is-fallback` : '', fallbackGlyph));
+      });
+      return img;
+    }
+    return el('span', cls, fallbackGlyph);
+  }
+
   function renderGachaTab(container) {
-    const scroll = el('div', 'xbw-p-scroll');
+    if (!isGachaEnabled()) {
+      uiState.activeTab = 'home';
+      renderHomeTab(container);
+      return;
+    }
+    const scroll = el('div', 'xbw-p-scroll is-gacha');
     const g = phoneState.gacha;
     const seedGroup = SAVE_SEED_GROUPS[g.seedGroupIndex % SAVE_SEED_GROUPS.length] || SAVE_SEED_GROUPS[0];
     const liveShards = getLiveOriginShards();
+    const bountySummary = getUnclaimedMilestoneSummary();
 
-    // Subtab switcher + Pool Switcher
-    const topBar = el('div', 'xbw-p-row');
-    const subWrap = el('div', 'xbw-p-row-wrap');
-    [['pull', '起源同调'], ['codex', `异刃图鉴 (${g.ownedRareIds.length}/${RARE_BLADE_POOL.length})`]].forEach(([id, label]) => {
-      const b = el('button', `xbw-p-icon-btn${uiState.gachaViewSubtab === id ? ' is-accent' : ''}`, label);
+    // 4 Subtabs: 祭坛 | 赏金 | 图鉴 | 兑换·记录 (clean RPG UI, +测试补给 moved to Settings -> 开发者调试)
+    const subNav = el('div', 'xbw-p-gacha-subtabs');
+    const subTabs = [
+      ['pull', '祭坛', 0],
+      ['bounties', '赏金', bountySummary.count],
+      ['codex', `图鉴 ${g.ownedRareIds.length}/${RARE_BLADE_POOL.length}`, 0],
+      ['shop', '兑换·记录', 0],
+    ];
+    subTabs.forEach(([id, label, dotCount]) => {
+      const b = el('button', `xbw-p-gacha-subtab${uiState.gachaViewSubtab === id ? ' is-active' : ''}`);
       b.type = 'button';
+      b.dataset.subtab = id;
+      b.appendChild(el('span', '', label));
+      if (dotCount > 0) b.appendChild(el('span', 'xbw-p-gacha-dot', dotCount > 99 ? '99+' : String(dotCount)));
       b.addEventListener('click', () => { uiState.gachaViewSubtab = id; renderPhone(); });
-      subWrap.appendChild(b);
+      subNav.appendChild(b);
     });
-    const supplyBtn = el('button', 'xbw-p-icon-btn is-gold', '+ 测试补给');
-    supplyBtn.type = 'button';
-    supplyBtn.title = '补充测试用起源碎片与四系增幅器，方便立刻实测同调';
-    supplyBtn.addEventListener('click', () => {
-      const addShards = 15;
-      g.originShards = getLiveOriginShards() + addShards;
-      if (!g.mvuSyncedStock || typeof g.mvuSyncedStock !== 'object') g.mvuSyncedStock = {};
-      g.mvuSyncedStock['起源碎片'] = g.originShards;
-      const bridge = consoleBridge();
-      if (typeof bridge?.adjustCharacterCurrency === 'function') {
-        inFlightOriginShardOps += 1;
-        Promise.resolve(bridge.adjustCharacterCurrency({
-          roleId: '__player__',
-          currencyId: '起源碎片',
-          delta: addShards,
-          summary: `以太终端测试补给 +${addShards} 起源碎片`,
-          gameTime: currentGameTimeLabel(),
-        })).then(res => {
-          if (res?.ok && Number.isFinite(Number(res.balance))) {
-            g.mvuSyncedStock['起源碎片'] = Math.max(0, Math.trunc(Number(res.balance)));
-          }
-        }).catch(() => {}).finally(() => {
-          inFlightOriginShardOps = Math.max(0, inFlightOriginShardOps - 1);
-        });
-      }
-      Object.keys(IDEA_BOOSTERS).forEach(k => { g.boosters[k] = Number(g.boosters[k] || 0) + 3; });
-      savePhoneState();
-      showToast(`已发放测试补给：起源碎片 +${addShards}、四系增幅器各×3！`);
-      renderPhone();
-    });
-    topBar.append(subWrap, supplyBtn);
-    scroll.appendChild(topBar);
+    scroll.appendChild(subNav);
 
+    if (uiState.gachaViewSubtab === 'bounties') {
+      renderGachaBountiesView(scroll, bountySummary);
+      container.appendChild(scroll);
+      return;
+    }
     if (uiState.gachaViewSubtab === 'codex') {
       renderGachaCodexView(scroll);
+      container.appendChild(scroll);
+      return;
+    }
+    if (uiState.gachaViewSubtab === 'shop') {
+      renderGachaShopAndHistoryView(scroll);
       container.appendChild(scroll);
       return;
     }
@@ -8643,8 +10600,8 @@
     // Pool Switcher Card
     const poolRow = el('div', 'xbw-p-grid-2');
     [
-      ['alrest_blade', '阿尔斯特·稀有异刃池', '原版22位稀有异刃（不重复）'],
-      ['origin_hero', '起源·时空英雄共鸣', '跨7作世界书角色召唤体'],
+      ['alrest_blade', '阿尔斯特·稀有异刃池', '22位稀有异刃 + 晶片甜点双轨'],
+      ['origin_hero', '起源·时空英雄共鸣', '跨7作世界书角色共鸣召唤'],
     ].forEach(([mode, title, sub]) => {
       const btn = el('button', `xbw-p-choice${uiState.gachaPoolMode === mode ? ' is-selected' : ''}`);
       btn.type = 'button';
@@ -8654,24 +10611,46 @@
     });
     scroll.appendChild(poolRow);
 
-    // Resonance Stage + Pity Bar
+    // Core Resonance Altar Stage
     const crystal = CRYSTAL_TYPES[uiState.gachaCrystal] || CRYSTAL_TYPES.rare;
     const stage = el('div', 'xbw-p-gacha-stage');
-    const orb = el('div', `xbw-p-crystal-orb${uiState.gachaAnimating ? ' is-pulsing' : ''}`);
-    orb.style.background = `linear-gradient(135deg, ${crystal.color}, #0f172a)`;
-    const inner = el('span', 'xbw-p-crystal-inner', uiState.gachaAnimating ? `${uiState.gachaSilhouetteStep}/3` : '◈');
-    orb.appendChild(inner);
-    stage.appendChild(orb);
+    const altarUrl = sanitizeAssetUrl(GACHA_UI_ASSETS.altarBg);
+    if (altarUrl) {
+      const bgImg = el('img', 'xbw-p-gacha-altar-bg');
+      bgImg.src = resolvePhoneMediaSrc(altarUrl);
+      bgImg.alt = '';
+      bgImg.setAttribute('aria-hidden', 'true');
+      bgImg.loading = 'lazy';
+      bgImg.decoding = 'async';
+      bgImg.referrerPolicy = 'no-referrer';
+      bgImg.addEventListener('error', () => bgImg.remove(), { once: true });
+      stage.appendChild(bgImg);
+    }
+    stage.appendChild(el('div', 'xbw-p-gacha-altar-scrim'));
 
-    const shardPill = el('div', 'xbw-p-gacha-shard-pill', `💠 持有起源碎片：${liveShards.toLocaleString('en-US')} 枚（与状态栏互通）`);
-    stage.appendChild(shardPill);
+    const activeCrystalUrl = uiState.gachaPoolMode === 'origin_hero'
+      ? GACHA_UI_ASSETS.crystals.origin
+      : crystal.iconUrl;
+    const crystalWrap = el('div', `xbw-p-crystal-wrap${uiState.gachaAnimating ? ' is-pulsing' : ''}`);
+    crystalWrap.appendChild(makeGachaWebpIcon(activeCrystalUrl, crystal.itemName, 'xbw-p-crystal-img', '◈'));
+    stage.appendChild(crystalWrap);
+
+    const curRow = el('div', 'xbw-p-gacha-currencies');
+    curRow.appendChild(el('div', 'xbw-p-gacha-shard-pill', `💠 持有起源碎片：${liveShards} 枚（与状态栏互通）`));
+    const starPill = el('div', 'xbw-p-gacha-star-pill');
+    starPill.append(
+      makeGachaWebpIcon(GACHA_UI_ASSETS.rewards.starlight, '星辉晶核', 'xbw-p-inline-ico', '✨'),
+      el('span', '', `星辉晶核：${Number(g.starlightCores || 0)}`),
+    );
+    curRow.appendChild(starPill);
+    stage.appendChild(curRow);
 
     if (uiState.gachaAnimating) {
-      const hints = ['正在注入起源碎片共鸣…', '第一道剪影闪过…', '第二道剪影逼近…', '共鸣绽放——揭晓真身！'];
+      const hints = ['正在注入起源碎片共鸣…', '第一道星环共鸣中…', '以太光柱汇集完毕…', '同调显现——揭晓共鸣成果！'];
       stage.appendChild(el('div', 'xbw-p-item-name', hints[uiState.gachaSilhouetteStep] || '同调共鸣中…'));
     } else {
       stage.appendChild(el('div', 'xbw-p-item-name', `${crystal.label} · ${seedGroup.label}`));
-      stage.appendChild(el('div', 'xbw-p-muted', `已抽 ${g.totalPulls} 次 · 稀有图鉴 ${g.ownedRareIds.length}/${RARE_BLADE_POOL.length} · 保底进度 ${g.pityPoints}/100（满100必出未拥有稀有）`));
+      stage.appendChild(el('div', 'xbw-p-muted', `已抽 ${g.totalPulls} 次 · 稀有图鉴 ${g.ownedRareIds.length}/${RARE_BLADE_POOL.length} · 保底 ${g.pityPoints}/100`));
     }
     const pityBar = el('div', 'xbw-p-pity-bar');
     const pityFill = el('div', 'xbw-p-pity-fill');
@@ -8680,12 +10659,29 @@
     stage.appendChild(pityBar);
     scroll.appendChild(stage);
 
-    // Resonance Tier Selector (all powered by 起源碎片: 1 / 3 / 5)
+    if (bountySummary.count > 0) {
+      const bountyTip = el('div', 'xbw-p-card is-gold');
+      const bRow = el('div', 'xbw-p-row');
+      bRow.appendChild(el('span', 'xbw-p-muted', `🎁 有 ${bountySummary.count} 项游玩赏金待领（共 +${bountySummary.totalShards} 起源碎片）`));
+      const goBounty = el('button', 'xbw-p-icon-btn is-gold is-compact-act', '一键领取');
+      goBounty.type = 'button';
+      goBounty.addEventListener('click', () => {
+        const res = claimAllGachaMilestones();
+        if (res.ok) showToast(`已领取 ${res.claimedCount} 项赏金：起源碎片 +${res.totalShards}！`);
+        renderPhone();
+      });
+      bRow.appendChild(goBounty);
+      bountyTip.appendChild(bRow);
+      scroll.appendChild(bountyTip);
+    }
+
+    // Resonance Tier Selector (with Crystal WebP icons)
     const cGrid = el('div', 'xbw-p-grid-3');
     Object.values(CRYSTAL_TYPES).forEach(c => {
       const btn = el('button', `xbw-p-choice${uiState.gachaCrystal === c.id ? ' is-selected' : ''}`);
       btn.type = 'button';
       btn.append(
+        makeGachaWebpIcon(c.iconUrl, c.shortLabel, 'xbw-p-crystal-mini', '💎'),
         el('span', '', c.shortLabel),
         el('small', 'xbw-p-muted', `耗 ${c.shardCost} 碎片 · +${c.pityPoints}保底`),
       );
@@ -8694,12 +10690,12 @@
     });
     scroll.appendChild(cGrid);
 
-    // 4 Idea Boosters Selector
+    // 4 Idea Boosters with transparent WebP icons & explicit - / + steppers
     const bCard = el('div', 'xbw-p-card');
     const bHead = el('div', 'xbw-p-row');
-    bHead.appendChild(el('div', 'xbw-p-sec-head', '心相增幅器（定向属性，单次最多投 5 个）'));
+    bHead.appendChild(el('div', 'xbw-p-sec-head', '心相增幅器（单抽最多投 5 个，连抽按库存自动分配）'));
     if (uiState.gachaBooster) {
-      const clearB = el('button', 'xbw-p-icon-btn', '不投增幅器');
+      const clearB = el('button', 'xbw-p-icon-btn is-compact-act', '归零');
       clearB.type = 'button';
       clearB.addEventListener('click', () => { uiState.gachaBooster = ''; uiState.gachaBoosterCount = 0; renderPhone(); });
       bHead.appendChild(clearB);
@@ -8707,35 +10703,52 @@
     bCard.appendChild(bHead);
     const bGrid = el('div', 'xbw-p-grid-2');
     Object.values(IDEA_BOOSTERS).forEach(b => {
+      const stock = Math.max(0, Math.trunc(Number(g.boosters[b.id] || 0)));
       const active = uiState.gachaBooster === b.id;
-      const btn = el('button', `xbw-p-choice${active ? ' is-selected' : ''}`);
-      btn.type = 'button';
-      btn.append(
-        el('span', '', `${b.label}（${b.elements.join('/')}）`),
-        el('small', 'xbw-p-muted', `库存 ${g.boosters[b.id] || 0}${active ? ` · 投入 ${uiState.gachaBoosterCount}` : ''}`),
+      const curUse = active ? clamp(uiState.gachaBoosterCount, 0, Math.min(5, stock)) : 0;
+      const box = el('div', `xbw-p-booster-card${active && curUse > 0 ? ' is-selected' : ''}`);
+      const top = el('div', 'xbw-p-booster-top');
+      top.append(
+        makeGachaWebpIcon(b.iconUrl, b.itemName, 'xbw-p-booster-ico', '⚗️'),
+        el('div', 'xbw-p-booster-name', `${b.label} · ${b.elements.join('/')}`),
       );
-      btn.addEventListener('click', () => {
-        if (uiState.gachaBooster === b.id) {
-          const maxUse = Math.min(5, Number(g.boosters[b.id] || 0));
-          uiState.gachaBoosterCount = maxUse > 0 ? ((uiState.gachaBoosterCount % maxUse) + 1) : 0;
-        } else {
-          uiState.gachaBooster = b.id;
-          uiState.gachaBoosterCount = Math.min(1, Number(g.boosters[b.id] || 0));
-        }
+      const bottom = el('div', 'xbw-p-booster-bottom');
+      bottom.appendChild(el('span', 'xbw-p-booster-stock', `库存 ${stock}`));
+
+      const stepper = el('div', 'xbw-p-stepper');
+      const minusBtn = el('button', 'xbw-p-step-btn', '-');
+      minusBtn.type = 'button';
+      minusBtn.disabled = curUse <= 0;
+      minusBtn.addEventListener('click', () => {
+        const next = Math.max(0, curUse - 1);
+        uiState.gachaBooster = next > 0 ? b.id : '';
+        uiState.gachaBoosterCount = next;
         renderPhone();
       });
-      bGrid.appendChild(btn);
+      const numEl = el('span', 'xbw-p-step-num', String(curUse));
+      const plusBtn = el('button', 'xbw-p-step-btn', '+');
+      plusBtn.type = 'button';
+      plusBtn.disabled = curUse >= Math.min(5, stock);
+      plusBtn.addEventListener('click', () => {
+        uiState.gachaBooster = b.id;
+        uiState.gachaBoosterCount = Math.min(Math.min(5, stock), curUse + 1);
+        renderPhone();
+      });
+      stepper.append(minusBtn, numEl, plusBtn);
+      bottom.appendChild(stepper);
+      box.append(top, bottom);
+      bGrid.appendChild(box);
     });
     bCard.appendChild(bGrid);
     scroll.appendChild(bCard);
 
-    // Pull Action Buttons
+    // Pull Execution (×1 / ×5 / ×10 with 90% cost & high-grade guarantee)
     const runPulls = async count => {
       if (uiState.gachaAnimating) return;
-      const needShards = Math.max(1, Number(crystal.shardCost || 1)) * count;
+      const needShards = computeBatchShardCost(crystal.id, count);
       const available = getLiveOriginShards();
       if (available < needShards) {
-        showToast(`起源碎片不足 ${needShards} 枚（当前仅剩 ${available} 枚），可点右上角“+ 测试补给”。`, true);
+        showToast(`起源碎片不足 ${needShards} 枚（当前仅剩 ${available} 枚），可先前往「赏金」页签领取探索奖励！`, true);
         return;
       }
       const reducedMotion = Boolean(apiSettings.skipGachaAnimation)
@@ -8745,88 +10758,112 @@
         for (const step of [1, 2, 3]) {
           uiState.gachaSilhouetteStep = step;
           renderPhone();
-          await new Promise(r => HOST.setTimeout(r, 260));
+          await new Promise(r => HOST.setTimeout(r, 240));
         }
         uiState.gachaAnimating = false;
       }
-      const results = [];
-      for (let i = 0; i < count; i += 1) {
-        const useB = i === 0 ? uiState.gachaBoosterCount : 0;
-        const r = rollSingleResonance({
-          crystalType: uiState.gachaCrystal,
-          boosterId: uiState.gachaBooster,
-          boosterCount: useB,
-          poolMode: uiState.gachaPoolMode,
-        });
-        if (!r.ok) { showToast(r.error, true); break; }
-        results.push(r);
+      const batch = rollResonanceBatch({
+        count,
+        crystalType: uiState.gachaCrystal,
+        boosterId: uiState.gachaBooster,
+        boosterPerPull: uiState.gachaBoosterCount,
+        poolMode: uiState.gachaPoolMode,
+      });
+      if (!batch.ok) {
+        showToast(batch.error, true);
+        renderPhone();
+        return;
       }
-      if (results.length) {
-        uiState.gachaLatestResults = results;
-        if (uiState.gachaBooster) {
-          uiState.gachaBoosterCount = Math.min(uiState.gachaBoosterCount, Number(g.boosters[uiState.gachaBooster] || 0));
-        }
-        const rareHit = results.find(x => x.result.isRare);
-        showToast(rareHit
-          ? `✨ 起源共鸣成功！唤醒了 ${rareHit.result.rarity}「${rareHit.result.name}」！`
-          : `同调完成，获得 ${results.length} 名通用异刃（可留作护卫或放生换增幅器）。`);
+      uiState.gachaLatestResults = batch.results;
+      if (uiState.gachaBooster) {
+        uiState.gachaBoosterCount = Math.min(uiState.gachaBoosterCount, Number(g.boosters[uiState.gachaBooster] || 0));
       }
+      const rareHits = batch.results.filter(x => x.result.isRare);
+      const msg = rareHits.length
+        ? `✨ 共鸣成功！唤醒了 ${rareHits.map(x => `「${x.result.name}」`).join('、')}！`
+        : (count === 10
+          ? '十连共鸣完成（已享 9 折、保底高阶好礼并额外获赠 星辉晶核 ×5）！'
+          : `同调完成，收获 ${batch.results.length} 项战利品与星辉晶核！`);
+      showToast(msg);
       renderPhone();
     };
 
-    const pullRow = el('div', 'xbw-p-grid-2');
-    const pull1 = el('button', 'xbw-p-icon-btn is-accent', `同调 ×1（耗 ${crystal.shardCost} 碎片）`);
-    pull1.type = 'button';
-    pull1.style.minHeight = '44px';
-    pull1.disabled = uiState.gachaAnimating;
-    pull1.addEventListener('click', () => runPulls(1));
-    const pull5 = el('button', 'xbw-p-icon-btn is-gold', `连抽 ×5（耗 ${crystal.shardCost * 5} 碎片）`);
-    pull5.type = 'button';
-    pull5.style.minHeight = '44px';
-    pull5.disabled = uiState.gachaAnimating;
-    pull5.addEventListener('click', () => runPulls(5));
-    pullRow.append(pull1, pull5);
+    const pullRow = el('div', 'xbw-p-gacha-pull-grid');
+    const cost1 = computeBatchShardCost(crystal.id, 1);
+    const cost5 = computeBatchShardCost(crystal.id, 5);
+    const cost10 = computeBatchShardCost(crystal.id, 10);
+    const mkPullBtn = (cls, title, sub, n) => {
+      const btn = el('button', `xbw-p-icon-btn xbw-p-pull-btn ${cls}`);
+      btn.type = 'button';
+      btn.disabled = uiState.gachaAnimating;
+      btn.append(el('span', '', title), el('small', '', sub));
+      btn.addEventListener('click', () => runPulls(n));
+      return btn;
+    };
+    pullRow.append(
+      mkPullBtn('is-accent', '同调 ×1', `耗 ${cost1} 碎片`, 1),
+      mkPullBtn('is-accent', '五连 ×5', `耗 ${cost5} 碎片`, 5),
+      mkPullBtn('is-gold', '十连 ×10', `9折 ${cost10}碎片·保底+5星辉`, 10),
+    );
     scroll.appendChild(pullRow);
 
-    // Latest Pull Results with 1-Click Deploy to Status Bar & Story + Add Friend + Release
+    // Latest Pull Results (Blades + 4-Track Substantive Item Drops + Duplicate Conversion)
     if (uiState.gachaLatestResults.length) {
-      scroll.appendChild(el('div', 'xbw-p-sec-head', '本次同调结果'));
+      scroll.appendChild(el('div', 'xbw-p-sec-head', `本次同调成果（共 ${uiState.gachaLatestResults.length} 项）`));
       uiState.gachaLatestResults.forEach(({ result, pityTriggered }) => {
-        const card = el('div', `xbw-p-card${result.isRare ? ' is-gold' : ''}`);
+        const isGold = Boolean(result.isRare || result.isHighGradeItem || result.isDuplicateConversion);
+        const card = el('div', `xbw-p-card${isGold ? ' is-gold' : ''}`);
         const top = el('div', 'xbw-p-row');
         const left = el('div', 'xbw-p-row');
-        left.appendChild(buildAvatarNode(result.id, result.name, '', 'xb2'));
+        if (result.isItemReward || result.isDuplicateConversion) {
+          const thumb = el('div', 'xbw-p-reward-thumb');
+          thumb.appendChild(makeGachaWebpIcon(result.iconUrl, result.name, '', '✨'));
+          left.appendChild(thumb);
+        } else {
+          left.appendChild(buildAvatarNode(result.id, result.name, '', 'xb2'));
+        }
         const info = el('div', 'xbw-p-item-main');
+        const badges = [
+          pityTriggered ? '【保底触发】' : '',
+          result.isTenPullGuarantee ? '【十连保底】' : '',
+        ].filter(Boolean).join('');
         info.appendChild(el('div', 'xbw-p-item-name', `${result.name} · ${result.rarity}`));
-        info.appendChild(el('div', 'xbw-p-muted', `${result.element}属性 · ${result.weapon} · ${result.power}${pityTriggered ? ' · 【保底触发】' : ''}`));
+        info.appendChild(el('div', 'xbw-p-muted', `${result.element} · ${result.weapon} · ${result.power}${badges ? ` ${badges}` : ''}`));
         left.appendChild(info);
         top.appendChild(left);
+        if (result.isRare && safeText(result.rarity).includes('SSR')) {
+          top.appendChild(makeGachaWebpIcon(GACHA_UI_ASSETS.rewards.ssr_crest, 'SSR', 'xbw-p-ssr-crest', '👑'));
+        }
         card.appendChild(top);
-        card.appendChild(el('div', 'xbw-p-post-body', `「${result.greeting}」`));
+        card.appendChild(el('div', 'xbw-p-post-body', result.isItemReward || result.isDuplicateConversion ? result.greeting : `「${result.greeting}」`));
 
         const acts = el('div', 'xbw-p-row-wrap');
-        const deployBtn = el('button', 'xbw-p-icon-btn is-accent', '写入状态栏并融入剧情');
-        deployBtn.type = 'button';
-        deployBtn.addEventListener('click', async () => {
-          const res = await deployPullToStoryAndStatusBar(result, { addAsFriend: true });
-          showToast(res.mvuCommitted
-            ? `已将「${result.name}」写入状态栏、加为小手机好友，下轮主剧情将自然演出觉醒登场！`
-            : `已将「${result.name}」加入剧情觉醒同步队列与小手机好友！`);
-          renderPhone();
-        });
-        acts.appendChild(deployBtn);
-        if (result.isCommonBlade) {
-          const relBtn = el('button', 'xbw-p-icon-btn', '放生换增幅器 +8保底');
-          relBtn.type = 'button';
-          relBtn.addEventListener('click', () => {
-            const res = releaseCommonBlade(result.id);
-            if (res.ok) {
-              uiState.gachaLatestResults = uiState.gachaLatestResults.filter(x => x.result.id !== result.id);
-              showToast(`已返还云海，获得 ${res.boosterName} ×1 与保底 +${res.pityAdded} 点！`);
-              renderPhone();
-            }
+        if (result.isItemReward || result.isDuplicateConversion) {
+          acts.appendChild(el('span', 'xbw-p-pill is-ok', result.isDuplicateConversion ? '✓ 已入账星辉与增幅器' : '✓ 已自动写入 MVU 背包'));
+        } else {
+          const deployBtn = el('button', 'xbw-p-icon-btn is-accent', '写入状态栏并融入剧情');
+          deployBtn.type = 'button';
+          deployBtn.addEventListener('click', async () => {
+            const res = await deployPullToStoryAndStatusBar(result, { addAsFriend: true });
+            showToast(res.mvuCommitted
+              ? `已将「${result.name}」写入状态栏、加为小手机好友，下轮主剧情将自然演出觉醒登场！`
+              : `已将「${result.name}」加入剧情觉醒同步队列与小手机好友！`);
+            renderPhone();
           });
-          acts.appendChild(relBtn);
+          acts.appendChild(deployBtn);
+          if (result.isCommonBlade) {
+            const relBtn = el('button', 'xbw-p-icon-btn', '放生换增幅器 +4星辉 +8保底');
+            relBtn.type = 'button';
+            relBtn.addEventListener('click', () => {
+              const res = releaseCommonBlade(result.id);
+              if (res.ok) {
+                uiState.gachaLatestResults = uiState.gachaLatestResults.filter(x => x.result.id !== result.id);
+                showToast(`已返还云海，获得 ${res.boosterName} ×1、星辉 +${res.starlightGained}、保底 +${res.pityAdded}！`);
+                renderPhone();
+              }
+            });
+            acts.appendChild(relBtn);
+          }
         }
         card.appendChild(acts);
         scroll.appendChild(card);
@@ -8835,22 +10872,131 @@
     container.appendChild(scroll);
   }
 
+  function renderGachaBountiesView(scroll, summary) {
+    const headCard = el('div', 'xbw-p-card is-highlight');
+    const row = el('div', 'xbw-p-row');
+    row.appendChild(el('div', 'xbw-p-sec-head', `同调游玩赏金（待领取 ${summary.count} 项）`));
+    const claimAllBtn = el('button', 'xbw-p-icon-btn is-gold', '一键全部领取');
+    claimAllBtn.type = 'button';
+    claimAllBtn.disabled = summary.count === 0;
+    claimAllBtn.addEventListener('click', () => {
+      const res = claimAllGachaMilestones();
+      if (!res.ok) { showToast(res.error || '暂无可领赏金', true); return; }
+      const bCount = Object.values(res.totalBoosters || {}).reduce((a, b) => a + b, 0);
+      showToast(`已全部领取：起源碎片 +${res.totalShards}、理念增幅器 ×${bCount}！`);
+      renderPhone();
+    });
+    row.appendChild(claimAllBtn);
+    headCard.appendChild(row);
+    headCard.appendChild(el('div', 'xbw-p-muted', `已累计推进 ${summary.maxFloorSeen} 层（已结算至第 ${summary.floorClaimedUpTo} 层）· 已解锁并领取 ${summary.claimedCount} 项里程碑`));
+    scroll.appendChild(headCard);
+
+    if (!summary.items.length) {
+      const emptyCard = el('div', 'xbw-p-card');
+      emptyCard.appendChild(el('div', 'xbw-p-muted', '当前赏金已全部领完！继续推进主线剧情、结识新同伴、提升好感度或开启新章节即可持续自动解锁起源碎片与增幅器。'));
+      scroll.appendChild(emptyCard);
+    } else {
+      summary.items.forEach(item => {
+        const card = el('div', 'xbw-p-card is-gold');
+        const r = el('div', 'xbw-p-row');
+        const meta = el('div', 'xbw-p-item-main');
+        meta.append(el('div', 'xbw-p-item-name', item.title), el('div', 'xbw-p-muted', item.desc));
+        const btn = el('button', 'xbw-p-icon-btn is-accent is-compact-act', `领取 +${item.shards}`);
+        btn.type = 'button';
+        btn.addEventListener('click', () => {
+          const res = claimGachaMilestone(item.key);
+          if (res.ok) showToast(`已领取「${item.title}」：起源碎片 +${res.totalShards}！`);
+          renderPhone();
+        });
+        r.append(meta, btn);
+        card.appendChild(r);
+        scroll.appendChild(card);
+      });
+    }
+
+    const rulesCard = el('div', 'xbw-p-card');
+    rulesCard.appendChild(el('div', 'xbw-p-sec-head', '自动产水规则（Swipe / 重随严格幂等防重复）'));
+    [
+      '• 启程同调迎新礼：新档首次领取 +15 起源碎片 + 四系增幅器各 ×2',
+      '• 剧情探索步进：每新增 1 层有效楼层 +2 碎片，每满 5 层加赠 1 枚增幅器',
+      '• 章节首通大奖：每进入新作品/新章节 +10 碎片 + 四系增幅器各 ×1',
+      '• 角色好感突破：好感达 30/50/75/90 分别解锁 +4/+6/+10/+15 碎片 + 属性增幅器',
+      '• 新角色初见建档：每位新同伴加入状态栏即解锁 +3 碎片',
+    ].forEach(txt => rulesCard.appendChild(el('div', 'xbw-p-muted', txt)));
+    scroll.appendChild(rulesCard);
+  }
+
   function renderGachaCodexView(scroll) {
     const g = phoneState.gacha;
+    const filterBar = el('div', 'xbw-p-row-wrap');
+    [
+      ['all', `全部 (${RARE_BLADE_POOL.length})`],
+      ['owned', `已唤醒 (${g.ownedRareIds.length})`],
+      ['missing', `未唤醒 (${Math.max(0, RARE_BLADE_POOL.length - g.ownedRareIds.length)})`],
+      ['common', `普通仓库 (${(g.commonBlades || []).length})`],
+    ].forEach(([fId, label]) => {
+      const b = el('button', `xbw-p-icon-btn is-compact-act${uiState.gachaCodexFilter === fId ? ' is-accent' : ''}`, label);
+      b.type = 'button';
+      b.addEventListener('click', () => { uiState.gachaCodexFilter = fId; renderPhone(); });
+      filterBar.appendChild(b);
+    });
+    scroll.appendChild(filterBar);
+
+    if ((g.commonBlades || []).length > 0 || uiState.gachaCodexFilter === 'common') {
+      const commonCard = el('div', 'xbw-p-card is-highlight');
+      const cHead = el('div', 'xbw-p-row');
+      cHead.appendChild(el('div', 'xbw-p-sec-head', `普通异刃仓库（${g.commonBlades.length}/40）`));
+      const batchRelBtn = el('button', 'xbw-p-icon-btn is-gold is-compact-act', '一键批量分解全部');
+      batchRelBtn.type = 'button';
+      batchRelBtn.disabled = g.commonBlades.length === 0;
+      batchRelBtn.addEventListener('click', () => {
+        const res = releaseAllCommonBlades();
+        if (!res.ok) { showToast(res.error || '分解失败', true); return; }
+        showToast(`已批量分解 ${res.releasedCount} 名普通异刃：增幅器 +${res.releasedCount}、星辉 +${res.starlightGained}、保底 +${res.pityAdded}！`);
+        renderPhone();
+      });
+      cHead.appendChild(batchRelBtn);
+      commonCard.appendChild(cHead);
+      commonCard.appendChild(el('div', 'xbw-p-muted', '批量分解每名普通异刃返还：+1 对应增幅器（写回 MVU 背包）+ 4 星辉晶核 + 6 保底进度。'));
+      if (uiState.gachaCodexFilter === 'common') {
+        if (!g.commonBlades.length) {
+          commonCard.appendChild(el('div', 'xbw-p-muted', '当前暂无待处理的普通异刃。'));
+        } else {
+          g.commonBlades.forEach(cb => {
+            const cr = el('div', 'xbw-p-row');
+            cr.appendChild(el('span', 'xbw-p-muted', `${cb.name} · ${cb.rarity} · ${cb.element}${cb.weapon}`));
+            const dep = el('button', 'xbw-p-icon-btn is-compact-act', '入队');
+            dep.type = 'button';
+            dep.addEventListener('click', async () => {
+              await deployPullToStoryAndStatusBar(cb, { addAsFriend: true });
+              showToast(`已将「${cb.name}」写入状态栏！`);
+              renderPhone();
+            });
+            cr.appendChild(dep);
+            commonCard.appendChild(cr);
+          });
+        }
+      }
+      scroll.appendChild(commonCard);
+      if (uiState.gachaCodexFilter === 'common') return;
+    }
+
     scroll.appendChild(el('div', 'xbw-p-sec-head', `原版阿尔斯特稀有异刃图鉴（已唤醒 ${g.ownedRareIds.length} / ${RARE_BLADE_POOL.length}）`));
     RARE_BLADE_POOL.forEach(b => {
       const owned = g.ownedRareIds.includes(b.id);
+      if (uiState.gachaCodexFilter === 'owned' && !owned) return;
+      if (uiState.gachaCodexFilter === 'missing' && owned) return;
       const card = el('div', `xbw-p-card${owned ? ' is-gold' : ''}`);
       const row = el('div', 'xbw-p-row');
       const left = el('div', 'xbw-p-row');
-      left.appendChild(buildAvatarNode(b.id, owned ? b.name : '？', 'is-sm', 'xb2'));
+      left.appendChild(buildAvatarNode(b.id, b.name, 'is-sm', 'xb2'));
       const info = el('div', 'xbw-p-item-main');
-      info.appendChild(el('div', 'xbw-p-item-name', owned ? `${b.name} (${b.rarity})` : `未同调 · ${b.element}属性 ${b.weapon}`));
-      info.appendChild(el('div', 'xbw-p-muted', owned ? `${b.element}·${b.weapon}·${b.persona.slice(0, 42)}…` : `提示：配合对应属性增幅器更易唤醒`));
+      info.appendChild(el('div', 'xbw-p-item-name', owned ? `${b.name} (${b.rarity})` : `${b.name} · 未唤醒 (${b.rarity})`));
+      info.appendChild(el('div', 'xbw-p-muted', owned ? `${b.element}·${b.weapon}·${b.persona.slice(0, 38)}…` : `${b.element}·${b.weapon} · 配合对应增幅器更易唤醒`));
       left.appendChild(info);
       row.appendChild(left);
       if (owned) {
-        const depBtn = el('button', 'xbw-p-icon-btn is-accent', '入队/发信');
+        const depBtn = el('button', 'xbw-p-icon-btn is-accent is-compact-act', '入队/发信');
         depBtn.type = 'button';
         depBtn.addEventListener('click', async () => {
           await deployPullToStoryAndStatusBar({ ...b, isRare: true, crystalType: 'rare' }, { addAsFriend: true });
@@ -8858,10 +11004,128 @@
           renderPhone();
         });
         row.appendChild(depBtn);
+      } else if (safeText(b.rarity).includes('SSR')) {
+        row.appendChild(makeGachaWebpIcon(GACHA_UI_ASSETS.rewards.ssr_crest, 'SSR', 'xbw-p-ssr-crest', '👑'));
       }
       card.appendChild(row);
       scroll.appendChild(card);
     });
+  }
+
+  function renderGachaShopAndHistoryView(scroll) {
+    const g = phoneState.gacha;
+    const starBal = Number(g.starlightCores || 0);
+    const balCard = el('div', 'xbw-p-card is-gold');
+    const balRow = el('div', 'xbw-p-row');
+    const balLeft = el('div', 'xbw-p-row');
+    const stThumb = el('div', 'xbw-p-reward-thumb');
+    stThumb.appendChild(makeGachaWebpIcon(GACHA_UI_ASSETS.rewards.starlight, '星辉晶核', '', '✨'));
+    const balMeta = el('div', 'xbw-p-item-main');
+    balMeta.append(
+      el('div', 'xbw-p-item-name', `星辉兑换所 · 当前余额 ${starBal} 星辉晶核`),
+      el('div', 'xbw-p-muted', '每次同调赠 1/3/5 星辉；十连额外 +5；重复或 22 毕业转换 +25 星辉'),
+    );
+    balLeft.append(stThumb, balMeta);
+    balRow.appendChild(balLeft);
+    balCard.appendChild(balRow);
+    scroll.appendChild(balCard);
+
+    scroll.appendChild(el('div', 'xbw-p-sec-head', '自选异刃与强化物资兑换'));
+    STARLIGHT_SHOP_CATALOG.forEach(item => {
+      const card = el('div', 'xbw-p-card');
+      const row = el('div', 'xbw-p-row');
+      const left = el('div', 'xbw-p-row');
+      if (item.kind === 'blade') {
+        const b = RARE_BLADE_BY_ID[item.bladeId];
+        left.appendChild(buildAvatarNode(item.bladeId, b?.name || item.title, 'is-sm', 'xb2'));
+      } else {
+        const thumb = el('div', 'xbw-p-reward-thumb');
+        const ico = item.kind === 'booster_bundle'
+          ? GACHA_UI_ASSETS.rewards.booster_justice
+          : (item.kind === 'epic_chip'
+            ? GACHA_UI_ASSETS.rewards.core_chip
+            : (item.kind === 'pouch_gift' ? GACHA_UI_ASSETS.rewards.pouch_gift : GACHA_UI_ASSETS.rewards.ssr_crest));
+        thumb.appendChild(makeGachaWebpIcon(ico, item.title, '', '🎁'));
+        left.appendChild(thumb);
+      }
+      const meta = el('div', 'xbw-p-item-main');
+      meta.append(el('div', 'xbw-p-item-name', item.title), el('div', 'xbw-p-muted', item.desc));
+      left.appendChild(meta);
+
+      const alreadyOwned = item.kind === 'blade' && g.ownedRareIds.includes(item.bladeId);
+      const actBtn = el('button', `xbw-p-icon-btn ${alreadyOwned ? '' : 'is-accent'} is-compact-act`, alreadyOwned ? '已拥有' : `${item.cost} 星辉兑换`);
+      actBtn.type = 'button';
+      actBtn.disabled = alreadyOwned || (item.kind !== 'sr_select' && starBal < item.cost);
+      if (item.kind !== 'sr_select') {
+        actBtn.addEventListener('click', () => {
+          const res = redeemStarlightItem(item.id);
+          if (!res.ok) { showToast(res.error || '兑换失败', true); return; }
+          showToast(res.kind === 'blade'
+            ? `✨ 星辉兑换成功：「${res.blade.name}」已入图鉴！`
+            : `✨ 兑换成功：${res.item?.name || res.label} 已自动写入 MVU 背包！`);
+          renderPhone();
+        });
+      }
+      row.append(left, actBtn);
+      card.appendChild(row);
+
+      if (item.kind === 'sr_select') {
+        const unownedSrs = RARE_BLADE_POOL.filter(b => isSrOnlyRareBlade(b) && !g.ownedRareIds.includes(b.id));
+        if (!unownedSrs.length) {
+          actBtn.textContent = '20 SR 已全齐';
+          actBtn.disabled = true;
+        } else {
+          const sel = el('select');
+          unownedSrs.forEach(b => {
+            const opt = el('option', '', `${b.name}（${b.element} · ${b.weapon}）`);
+            opt.value = b.id;
+            sel.appendChild(opt);
+          });
+          if (uiState.gachaShopSelectedSrId && unownedSrs.some(x => x.id === uiState.gachaShopSelectedSrId)) {
+            sel.value = uiState.gachaShopSelectedSrId;
+          } else {
+            uiState.gachaShopSelectedSrId = unownedSrs[0].id;
+          }
+          sel.addEventListener('change', () => { uiState.gachaShopSelectedSrId = sel.value; });
+          actBtn.disabled = starBal < item.cost;
+          actBtn.addEventListener('click', () => {
+            const res = redeemStarlightItem('sr_select', sel.value || uiState.gachaShopSelectedSrId);
+            if (!res.ok) { showToast(res.error || '兑换失败', true); return; }
+            showToast(`✨ 星辉兑换成功：「${res.blade.name}」已加入图鉴！`);
+            renderPhone();
+          });
+          card.appendChild(sel);
+        }
+      }
+      scroll.appendChild(card);
+    });
+
+    const ratesCard = el('div', 'xbw-p-card');
+    ratesCard.appendChild(el('div', 'xbw-p-sec-head', '概率与保底透明公示'));
+    [
+      '• 水晶基础稀有出率：标准 6% (+5保底) / 精粹 18% (+25保底) / 史诗 36% (+50保底)；保底满 100 必出未拥有稀有异刃。',
+      '• 十连机制：消耗享 9 折（9/27/45 碎片）、必出至少 1 件高阶奖品（SR/SSR 异刃 或 史诗晶片/精选甜点）并额外赠送 +5 星辉。',
+      '• 非稀有 4 轨：35% 以太核心晶片（直接进 MVU 背包）、25% 诺彭信赖甜点、20% 增幅器补给、20% 普通异刃。',
+    ].forEach(line => ratesCard.appendChild(el('div', 'xbw-p-muted', line)));
+    scroll.appendChild(ratesCard);
+
+    scroll.appendChild(el('div', 'xbw-p-sec-head', `近期同调记录（最近 ${(g.history || []).length} 条）`));
+    if (!(g.history || []).length) {
+      const emp = el('div', 'xbw-p-card');
+      emp.appendChild(el('div', 'xbw-p-muted', '暂无同调历史记录，前往「祭坛」完成首次共鸣吧！'));
+      scroll.appendChild(emp);
+    } else {
+      const hCard = el('div', 'xbw-p-card');
+      g.history.slice(0, 30).forEach(h => {
+        const line = el('div', 'xbw-p-row');
+        line.append(
+          el('span', `xbw-p-item-name`, `${h.isRare ? '★ ' : ''}${h.name}`),
+          el('span', 'xbw-p-muted', `${h.rarity} · ${h.time || ''}`),
+        );
+        hCard.appendChild(line);
+      });
+      scroll.appendChild(hCard);
+    }
   }
 
   // ---- TAB 5: CONNECTION & SETTINGS (API, Preset, Worldbook, Bidirectional Story Sync) ----
@@ -9662,6 +11926,26 @@
         savePhonePrefs({ ...phonePrefs, logDefaultCollapsed: v });
         hydrateMainlineCards(true);
       }),
+      (() => {
+        const gachaOn = isGachaEnabled();
+        const r = el('div', 'xbw-p-row');
+        const meta = el('div', 'xbw-p-toggle-meta');
+        meta.append(
+          el('div', 'xbw-p-toggle-title', '核心同调（抽卡功能）'),
+          el('div', 'xbw-p-muted', '默认关闭；开启后在桌面显示「同调」应用并启用游玩赏金与星辉兑换'),
+        );
+        const toggleBtn = el('button', `xbw-p-icon-btn${gachaOn ? ' is-accent' : ''}`, gachaOn ? '已开启' : '已关闭');
+        toggleBtn.type = 'button';
+        toggleBtn.dataset.settingKey = 'gachaEnabled';
+        toggleBtn.setAttribute('aria-pressed', String(gachaOn));
+        toggleBtn.addEventListener('click', () => {
+          const next = !isGachaEnabled();
+          setGachaEnabled(next);
+          showToast(next ? '已开启核心同调（抽卡功能），桌面已显示「同调」应用。' : '已关闭核心同调（抽卡功能），已保存的抽卡数据仍安全保留。');
+        });
+        r.append(meta, toggleBtn);
+        return r;
+      })(),
     );
     const exportAllRow = el('div', 'xbw-p-row');
     const exportAllBtn = el('button', 'xbw-p-btn is-secondary', '导出全部对话为标准 <xbw_log>');
@@ -9678,8 +11962,34 @@
       renderPhone();
     });
     exportAllRow.appendChild(exportAllBtn);
-    uiCard.appendChild(exportAllRow);
+
+    const wallSummary = resolveWallpaperMedia('desktop');
+    const wallRow = el('div', 'xbw-p-row');
+    wallRow.appendChild(el('span', 'xbw-p-muted', `桌面壁纸：${wallSummary.label}`));
+    const wallActs = el('div', 'xbw-p-row-actions');
+    const wallToggleBtn = el('button', `xbw-p-icon-btn is-compact-act${uiState.settingsWallpaperOpen ? ' is-accent' : ''}`, uiState.settingsWallpaperOpen ? '收起' : '快捷设置');
+    wallToggleBtn.type = 'button';
+    wallToggleBtn.addEventListener('click', () => {
+      uiState.settingsWallpaperOpen = !uiState.settingsWallpaperOpen;
+      renderPhone();
+    });
+    const wallOpenBtn = el('button', 'xbw-p-icon-btn is-compact-act', '打开壁纸应用');
+    wallOpenBtn.type = 'button';
+    wallOpenBtn.addEventListener('click', () => {
+      uiState.activeTab = 'wallpaper';
+      renderPhone();
+    });
+    wallActs.append(wallToggleBtn, wallOpenBtn);
+    wallRow.appendChild(wallActs);
+
+    uiCard.append(exportAllRow, wallRow);
     scroll.appendChild(uiCard);
+    if (uiState.settingsWallpaperOpen) {
+      scroll.appendChild(buildWallpaperEditorCard({
+        scope: 'desktop',
+        onClose: () => { uiState.settingsWallpaperOpen = false; renderPhone(); },
+      }));
+    }
 
     // Bidirectional Sync Controls & Pending Queue Viewer
     const syncCard = el('div', 'xbw-p-card');
@@ -9688,8 +11998,12 @@
       makeToggle('允许手机与抽卡动态同步给主线正文（0008 EJS）', phoneState.syncToStoryEnabled !== false, v => { phoneState.syncToStoryEnabled = v; savePhoneState(); }),
       makeToggle('私聊/群聊关键约定自动记入正文联动队列', apiSettings.autoSyncChatToStory !== false, v => { saveApiSettings({ ...apiSettings, autoSyncChatToStory: v }); }),
       makeToggle('主线新楼层后自动引动熟人发来一条私信', apiSettings.autoTriggerFromStory !== false, v => { saveApiSettings({ ...apiSettings, autoTriggerFromStory: v }); }),
-      makeToggle('跳过核心水晶同调三段剪影演出', apiSettings.skipGachaAnimation === true, v => { saveApiSettings({ ...apiSettings, skipGachaAnimation: v }); }),
     );
+    if (isGachaEnabled()) {
+      syncCard.appendChild(
+        makeToggle('跳过核心水晶同调三段剪影演出', apiSettings.skipGachaAnimation === true, v => { saveApiSettings({ ...apiSettings, skipGachaAnimation: v }); }),
+      );
+    }
 
     const activeSyncItems = (phoneState.pendingStorySync || []).filter(x => x && !x.consumed && typeof x.injectedAtFloor !== 'number');
     const injectedSyncItems = (phoneState.pendingStorySync || []).filter(x => x && !x.consumed && typeof x.injectedAtFloor === 'number');
@@ -9716,6 +12030,43 @@
       syncCard.appendChild(clearQueueBtn);
     }
     scroll.appendChild(syncCard);
+
+    // Collapsible Developer Debug Tools (+ 测试补给 relocated cleanly from Gacha Altar)
+    const devCard = el('div', 'xbw-p-card');
+    const devRow = el('div', 'xbw-p-row');
+    devRow.appendChild(el('div', 'xbw-p-sec-head', '开发者调试'));
+    const devToggle = el('button', `xbw-p-icon-btn is-compact-act${uiState.devDebugOpen ? ' is-accent' : ''}`, uiState.devDebugOpen ? '收起调试' : '展开调试');
+    devToggle.type = 'button';
+    devToggle.addEventListener('click', () => {
+      uiState.devDebugOpen = !uiState.devDebugOpen;
+      renderPhone();
+    });
+    devRow.appendChild(devToggle);
+    devCard.appendChild(devRow);
+    if (uiState.devDebugOpen) {
+      devCard.appendChild(el('div', 'xbw-p-muted', '仅供调测同调奖池与背包同步使用；正常游玩请在「同调 → 赏金」领取正式探索奖励。'));
+      const supplyBtn = el('button', 'xbw-p-icon-btn is-gold', '+ 测试补给（+15 起源碎片 & 增幅器×3）');
+      supplyBtn.type = 'button';
+      supplyBtn.addEventListener('click', () => {
+        const addShards = 15;
+        adjustOriginShardsInMvu(addShards, `以太终端测试补给 +${addShards} 起源碎片`);
+        Object.values(IDEA_BOOSTERS).forEach(b => {
+          phoneState.gacha.boosters[b.id] = Number(phoneState.gacha.boosters[b.id] || 0) + 3;
+          adjustPlayerInventoryInMvu(b.itemName, 3, {
+            quality: '稀有',
+            type: '消耗品',
+            slot: '随身',
+            desc: b.desc,
+            source: '开发者测试补给',
+          });
+        });
+        savePhoneState();
+        showToast(`已发放测试补给：起源碎片 +${addShards}、四系增幅器各×3！`);
+        renderPhone();
+      });
+      devCard.appendChild(supplyBtn);
+    }
+    scroll.appendChild(devCard);
     container.appendChild(scroll);
   }
 
@@ -10031,13 +12382,16 @@
 
   function stripMainlineNonNarrativeBlocks(rawText) {
     let out = safeText(rawText ?? '');
-    const pairedExactRe = /<(think|thinking|thought|reasoning|analysis|cot|scratchpad|reflection|lore_search|story_driver|update|updatevariable)\b[^>]*>[\s\S]*?<\/\1>/gi;
+    out = out.replace(/<!--[\s\S]*?-->/g, '\n');
+    const pairedExactRe = /<(think|thinking|thought|reasoning|analysis|cot|scratchpad|reflection|lore_search|story_driver|update|updatevariable|details|summary|options|choices|style|script|disclaimer)\b[^>]*>[\s\S]*?<\/\1>/gi;
     let prev = '';
     while (out !== prev) {
       prev = out;
       out = out.replace(pairedExactRe, '\n');
     }
-    out = out.replace(/<(think|thinking|thought|reasoning|analysis|cot|scratchpad|reflection|lore_search|story_driver|update|updatevariable)\b[^>]*>[\s\S]*$/gi, '\n');
+    out = out.replace(/^(?:(?!<xbw_msg\b)[\s\S])*?<\/(?:think|thinking|thought|reasoning|analysis|cot|scratchpad|reflection|lore_search|story_driver)\b[^>]*>/gi, '\n');
+    out = out.replace(/<(think|thinking|thought|reasoning|analysis|cot|scratchpad|reflection|lore_search|story_driver|update|updatevariable|details|summary|options|choices|style|script|disclaimer)\b[^>]*>[\s\S]*$/gi, '\n');
+    out = out.replace(/<StatusPlaceHolderImpl\s*\/?>/gi, '');
     out = out.replace(/```[\s\S]*?```/g, '\n');
     out = out.replace(/```[\s\S]*$/g, '\n');
     out = out.replace(/`[^`\r\n]+`/g, ' ');
@@ -11419,16 +13773,19 @@
         syncInventoryFromMvu();
         uiState.openChatKey = '';
         uiState.creatingGroup = false;
+        uiState.chatWallpaperOpenKey = '';
         uiState.replyTarget = null;
         uiState.batchMode = false;
         uiState.batchSelectedIds.clear();
         uiState.gachaLatestResults = [];
+        scanGachaMilestones();
         scheduleHydrationAndReconcile(true);
         refreshPhoneIfSafe();
       });
       bind(events.MESSAGE_RECEIVED, () => {
         settleInjectedPhoneSyncOnStoryReply();
         syncInventoryFromMvu();
+        scanGachaMilestones();
         scheduleHydrationAndReconcile(false);
         schedulePostGenHydrateFallbacks();
         if (apiSettings.autoTriggerFromStory && Object.keys(phoneState?.contacts || {}).length > 0) {
@@ -11448,6 +13805,7 @@
       });
       bind(events.GENERATION_ENDED, () => {
         syncInventoryFromMvu();
+        scanGachaMilestones();
         scheduleHydrationAndReconcile(false);
         schedulePostGenHydrateFallbacks();
         refreshPhoneIfSafe();
@@ -11589,6 +13947,7 @@
     openPhone,
     openPhoneToChat,
     openPhoneTransferTo,
+    goHome,
     closePhone,
     togglePhone,
     destroy,
@@ -11605,6 +13964,14 @@
     getState: () => JSON.parse(JSON.stringify(phoneState || createEmptyPhoneState())),
     getPrefs: () => ({ ...phonePrefs }),
     savePhonePrefs,
+    PHONE_WALLPAPER_PRESETS,
+    getDesktopWallpaper,
+    saveDesktopWallpaper,
+    resetDesktopWallpaper,
+    getChatWallpaper,
+    saveChatWallpaper,
+    clearChatWallpaper,
+    resolveWallpaperMedia,
     getApiSettings: () => ({
       ...apiSettings,
       customApiKey: apiSettings.customApiKey ? '[REDACTED]' : '',
@@ -11614,6 +13981,8 @@
       })),
     }),
     saveApiSettings,
+    isGachaEnabled,
+    setGachaEnabled,
     saveCustomApiProfile,
     applyCustomApiProfile,
     deleteCustomApiProfile,
@@ -11626,6 +13995,7 @@
     deletePromptPresetById,
     exportPromptPresetJson,
     importPromptPresetJson,
+    normalizePhonePromptPreset,
     compilePresetMessages,
     stripThinkingAndMeta,
     extractOpenAiResponseText,
@@ -11642,14 +14012,31 @@
     getHostSyncReport: () => ({ ...hostSyncReport }),
     getLastLlmDebug: () => (lastLlmDebug ? { ...lastLlmDebug } : null),
     inferWorkIdFromProfile,
+    getActiveWorldbookDigest,
+    extractNarrativeFromStoryMessage,
+    getRecentStoryTranscript,
+    buildWorldAndStoryContext,
+    canCharacterSendProactiveSms,
+    triggerIncomingStoryMessage,
     getViewportMetrics,
     syncOverlayViewport,
     syncFloatingBallPosition,
     getRareBladePool: () => RARE_BLADE_POOL,
+    GACHA_UI_ASSETS,
+    STARLIGHT_SHOP_CATALOG,
     getBuiltinStickers: () => BUILTIN_STICKERS,
     syncInventoryFromMvu,
+    scanGachaMilestones,
+    getUnclaimedMilestoneSummary,
+    claimGachaMilestone,
+    claimAllGachaMilestones,
     rollSingleResonance,
+    rollResonanceBatch,
+    computeBatchShardCost,
     releaseCommonBlade,
+    releaseAllCommonBlades,
+    redeemStarlightItem,
+    adjustPlayerInventoryInMvu,
     deployPullToStoryAndStatusBar,
     addContact: addContactInternal,
     canCharacterUseForum,

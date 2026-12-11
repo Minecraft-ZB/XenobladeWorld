@@ -8,7 +8,7 @@
       "arrayIdx": 203,
       "contentFile": "0203_XB2-LOC-WORLD-001_阿尔特斯.md",
       "contentEol": "lf",
-      "contentSha256": "02094d39c80aeae8ff3c01081bba7a1fd8520387a8e21511101da4e9a15fd094",
+      "contentSha256": "af4a65e48cb637b19ba1b75fd77e05dec3160a0072e3d0537301f6c4b8f36421",
       "keyOrder": [
         "id",
         "keys",
@@ -30,7 +30,7 @@
           "阿尔特斯"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-WORLD-001·C01·地点] 阿尔特斯",
+        "comment": "[本体][XB2][地点]XB2-LOC-WORLD-001_阿尔特斯",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -77,7 +77,7 @@
       "arrayIdx": 204,
       "contentFile": "0204_XB2-LOC-WORLD-002_云海.md",
       "contentEol": "lf",
-      "contentSha256": "36ff6cd7267628aca19118bfa7d85aa1407021d5503668c30262627dd119e4dc",
+      "contentSha256": "db561b5b629f9d89f62edec0eeedba944586276e008b1bb198bbfb6b0d21f980",
       "keyOrder": [
         "id",
         "keys",
@@ -98,8 +98,14 @@
           "XB2-LOC-WORLD-002",
           "云海"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-WORLD-002·C01·地点] 云海",
+        "secondary_keys": [
+          "阿尔特斯",
+          "巨神兽",
+          "打捞",
+          "阿伐利缇亚",
+          "船"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-WORLD-002_云海",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -146,7 +152,7 @@
       "arrayIdx": 205,
       "contentFile": "0205_XB2-LOC-WORLD-003_大虚空.md",
       "contentEol": "lf",
-      "contentSha256": "2f9d40438ab5ee033a6f8c58274e6242a96e126bf7cfa0443d3cd6990ceed49e",
+      "contentSha256": "573004fb632178770097fbf018ce428eaaf519358fd5e94ef6a0dc48ea20a677",
       "keyOrder": [
         "id",
         "keys",
@@ -167,8 +173,14 @@
           "XB2-LOC-WORLD-003",
           "大虚空"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-WORLD-003·C03·地点] 大虚空",
+        "secondary_keys": [
+          "阿尔特斯",
+          "云海",
+          "世界树",
+          "俄菲翁",
+          "巨神兽"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-WORLD-003_大虚空",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -215,7 +227,7 @@
       "arrayIdx": 206,
       "contentFile": "0206_XB2-LOC-WORLD-004_世界树.md",
       "contentEol": "lf",
-      "contentSha256": "b9e95c261b9e12bd54a6889cf47a012f28c11f4862d335dd160a2e3c88d8c4a7",
+      "contentSha256": "9d0367782d1a8b18e4244d0c837f52e9277fd0808285bd534220ab4ffb790b68",
       "keyOrder": [
         "id",
         "keys",
@@ -236,8 +248,14 @@
           "XB2-LOC-WORLD-004",
           "世界树"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-WORLD-004·C01·地点] 世界树",
+        "secondary_keys": [
+          "阿尔特斯",
+          "云海",
+          "乐园",
+          "大虚空",
+          "天之圣杯"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-WORLD-004_世界树",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -284,7 +302,7 @@
       "arrayIdx": 207,
       "contentFile": "0207_XB2-LOC-WORLD-005_乐园.md",
       "contentEol": "lf",
-      "contentSha256": "a07119ecc930fc70b17a2c4197e1370fc276c2dc46049527050b01b78e548f03",
+      "contentSha256": "29033d56ca5632b4231c17f826bd03961eadd00ae610d5bd3f46ed27a026aa79",
       "keyOrder": [
         "id",
         "keys",
@@ -305,8 +323,14 @@
           "XB2-LOC-WORLD-005",
           "乐园"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-WORLD-005·C10·地点] 乐园",
+        "secondary_keys": [
+          "阿尔特斯",
+          "世界树",
+          "天之圣杯",
+          "焰",
+          "光"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-WORLD-005_乐园",
         "constant": false,
         "selective": true,
         "insertion_order": 130,
@@ -353,7 +377,7 @@
       "arrayIdx": 208,
       "contentFile": "0208_XB2-LOC-WORLD-006_摩里萨之地.md",
       "contentEol": "lf",
-      "contentSha256": "30714cc9e145cde4ee973bf87a3e9c724010d13d45066d96b0adabd441372ecd",
+      "contentSha256": "ea58af6c9a83fe28c2cfc6967cc7f8ee493069479c71ebf9beef6ba72d725d57",
       "keyOrder": [
         "id",
         "keys",
@@ -375,7 +399,7 @@
           "摩里萨之地"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-WORLD-006·C08·地点] 摩里萨之地",
+        "comment": "[本体][XB2][地点]XB2-LOC-WORLD-006_摩里萨之地",
         "constant": false,
         "selective": true,
         "insertion_order": 128,
@@ -422,7 +446,7 @@
       "arrayIdx": 209,
       "contentFile": "0209_XB2-LOC-WORLD-007_旧世界.md",
       "contentEol": "lf",
-      "contentSha256": "bfed8e2bdd9e9f919de5b64bb4c823448ff7afd560f2fb7ccc98332e437bf93b",
+      "contentSha256": "65f0ba296527a4132887e324c01ea39530e10476d7a607d7a37a50bfe1b82868",
       "keyOrder": [
         "id",
         "keys",
@@ -443,8 +467,14 @@
           "XB2-LOC-WORLD-007",
           "旧世界"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-WORLD-007·C10·地点] 旧世界",
+        "secondary_keys": [
+          "阿尔特斯",
+          "世界树",
+          "摩里萨之地",
+          "建筑师",
+          "克劳斯"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-WORLD-007_旧世界",
         "constant": false,
         "selective": true,
         "insertion_order": 130,
@@ -491,7 +521,7 @@
       "arrayIdx": 210,
       "contentFile": "0210_XB2-LOC-WORLD-008_第一低轨道站.md",
       "contentEol": "lf",
-      "contentSha256": "01d46ad6af1909312f3c9b96c4f6b8da0948e326ac267146f62cea79ea9ce5e4",
+      "contentSha256": "04c4c42e2b250efa2ace7f38954e7fecfb615113f4bd52f4f8d89689e6f6ef72",
       "keyOrder": [
         "id",
         "keys",
@@ -513,7 +543,7 @@
           "第一低轨道站"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-WORLD-008·C10·地点] 第一低轨道站",
+        "comment": "[本体][XB2][地点]XB2-LOC-WORLD-008_第一低轨道站",
         "constant": false,
         "selective": true,
         "insertion_order": 130,
@@ -560,7 +590,7 @@
       "arrayIdx": 211,
       "contentFile": "0211_XB2-LOC-HIST-001_科亚.md",
       "contentEol": "lf",
-      "contentSha256": "eff89c6006a239d4edd318fa133d9902901fa3d4824a994b3444434ca80b7bbc",
+      "contentSha256": "579589e46145a190233dfabf9521a877c040bf2b4aa42355f081e253ae820dce",
       "keyOrder": [
         "id",
         "keys",
@@ -581,8 +611,14 @@
           "XB2-LOC-HIST-001",
           "科亚"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-HIST-001·C01·地点] 科亚",
+        "secondary_keys": [
+          "阿尔特斯",
+          "巨神兽",
+          "灭",
+          "圣杯战争",
+          "伊拉"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-HIST-001_科亚",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -629,7 +665,7 @@
       "arrayIdx": 212,
       "contentFile": "0212_XB2-LOC-HIST-002_旧伊拉.md",
       "contentEol": "lf",
-      "contentSha256": "e719b5c83538b829ed6121cd8a7f965fea8a5eed4c43a99ab1909aa8e34d5d0f",
+      "contentSha256": "46d6ef1ac04e06bc2bc390149435ad3d5abb0bfd09de11efe770e1c4499a277f",
       "keyOrder": [
         "id",
         "keys",
@@ -650,8 +686,14 @@
           "XB2-LOC-HIST-002",
           "旧伊拉"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-HIST-002·C05·地点] 旧伊拉",
+        "secondary_keys": [
+          "阿尔特斯",
+          "巨神兽",
+          "伊拉",
+          "阿德尔",
+          "真"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-HIST-002_旧伊拉",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -698,7 +740,7 @@
       "arrayIdx": 213,
       "contentFile": "0213_XB2-LOC-TITAN-001_尤拉雅.md",
       "contentEol": "lf",
-      "contentSha256": "a74c70c2811089a0f6a4d8ad11ce306ac97d76803b5a3669439250eeacd28d8d",
+      "contentSha256": "a7ce8d6880594dffc81be54ca370252835c000a651506676aa9eb062533eae73",
       "keyOrder": [
         "id",
         "keys",
@@ -720,7 +762,7 @@
           "尤拉雅"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-001·C03·地点] 尤拉雅",
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-001_尤拉雅",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -767,7 +809,7 @@
       "arrayIdx": 214,
       "contentFile": "0214_XB2-LOC-TITAN-002_莫尔·阿尔丹.md",
       "contentEol": "lf",
-      "contentSha256": "71e439d5e4fe734d56cb9714cae852b04883de749e6f957de0ca9760f559b381",
+      "contentSha256": "3791302213d67806e06383794cc005f2fb0d9a029ca03ee3fa32180bbf115321",
       "keyOrder": [
         "id",
         "keys",
@@ -789,7 +831,7 @@
           "莫尔·阿尔丹"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-002·C02·地点] 莫尔·阿尔丹",
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-002_莫尔·阿尔丹",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -836,7 +878,7 @@
       "arrayIdx": 215,
       "contentFile": "0215_XB2-LOC-TITAN-003_古尔莫特.md",
       "contentEol": "lf",
-      "contentSha256": "35c355a00128cae32e41a7d9a4cde25c7ff63b4b7d262e3c0ccd788eb77667e5",
+      "contentSha256": "76c0ca112e3e8aaf79010014b14f5a7dcf5c8d960e968ce6c0397796013ed48c",
       "keyOrder": [
         "id",
         "keys",
@@ -858,7 +900,7 @@
           "古尔莫特"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-003·C02·地点] 古尔莫特",
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-003_古尔莫特",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -905,7 +947,7 @@
       "arrayIdx": 216,
       "contentFile": "0216_XB2-LOC-TITAN-004_印多林.md",
       "contentEol": "lf",
-      "contentSha256": "869226503a74daa22ca1b56af0a213d441e65677b99c98da1baacea8bc8cf4d6",
+      "contentSha256": "f9b8b9d385f5afbc768047e9ff46750fd89e938d4db0c09aeb1cb8bcaa99d872",
       "keyOrder": [
         "id",
         "keys",
@@ -928,8 +970,14 @@
           "因多卢",
           "群岛国"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-004·C03·地点] 印多林",
+        "secondary_keys": [
+          "阿尔特斯",
+          "巨神兽",
+          "印多林",
+          "阿卡狄亚",
+          "阿玛尔萨斯"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-004_印多林",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -976,7 +1024,7 @@
       "arrayIdx": 217,
       "contentFile": "0217_XB2-LOC-TITAN-005_玄武.md",
       "contentEol": "lf",
-      "contentSha256": "176c75da27ba9627f46f35d00b8bc1c87740a3db2e6d4049054a7a57f4290699",
+      "contentSha256": "e2c7773f22ec5d686d12e86032240142a35ccbfe4cbfec1cecf3bfde3e8bf769",
       "keyOrder": [
         "id",
         "keys",
@@ -997,8 +1045,14 @@
           "XB2-LOC-TITAN-005",
           "玄武"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-005·C06·地点] 玄武",
+        "secondary_keys": [
+          "阿尔特斯",
+          "巨神兽",
+          "洛修利亚",
+          "坦塔尔",
+          "云海"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-005_玄武",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -1045,7 +1099,7 @@
       "arrayIdx": 218,
       "contentFile": "0218_XB2-LOC-TITAN-006_金口.md",
       "contentEol": "lf",
-      "contentSha256": "e9960ba3005628c72cf82d954c203f544e66c698c5cd9e91a3f12c98c73a0b00",
+      "contentSha256": "e4ceef4a35059a7ac83dccc88ca97859f5cdb3fc19616ce4594571a842d3ea90",
       "keyOrder": [
         "id",
         "keys",
@@ -1066,8 +1120,14 @@
           "XB2-LOC-TITAN-006",
           "金口"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-006·C01·地点] 金口",
+        "secondary_keys": [
+          "阿尔特斯",
+          "巨神兽",
+          "阿伐利缇亚",
+          "阿尔根特姆",
+          "云海"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-006_金口",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -1114,7 +1174,7 @@
       "arrayIdx": 219,
       "contentFile": "0219_XB2-LOC-TITAN-007_英维迪亚烈王国.md",
       "contentEol": "lf",
-      "contentSha256": "c2991a606a68022fec4505b56ce23d206bb92ed01ddff2310dcb10fad5cb01af",
+      "contentSha256": "bf1140de539eebe9988b4d6e0c95851aae5b0e84a6bcb9e6fb295795312bddb2",
       "keyOrder": [
         "id",
         "keys",
@@ -1137,7 +1197,7 @@
           "英维迪亚"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-007·C03·地点] 英维迪亚烈王国",
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-007_英维迪亚烈王国",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -1184,7 +1244,7 @@
       "arrayIdx": 220,
       "contentFile": "0220_XB2-LOC-TITAN-008_斯佩比亚帝国.md",
       "contentEol": "lf",
-      "contentSha256": "11f96f3a18c5c310d5388fccbde235c6f21b94b0145b08c2d938fc0d4716f84e",
+      "contentSha256": "fe6fef78c6b1815253b9b90157c76aaa0b9b32340c47fc0a1a53772bcda92a1c",
       "keyOrder": [
         "id",
         "keys",
@@ -1208,7 +1268,7 @@
           "斯佩比亚"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-008·C02·地点] 斯佩比亚帝国",
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-008_斯佩比亚帝国",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -1255,7 +1315,7 @@
       "arrayIdx": 221,
       "contentFile": "0221_XB2-LOC-TITAN-009_古拉领.md",
       "contentEol": "lf",
-      "contentSha256": "3ece8efecafd8b77122ec861b95d2aacc14b1577a8e2a6ab06be18ac5459b94f",
+      "contentSha256": "1420c5812cb07a45e242cf9108b0b66fd1d748013bc5dba1842b4354d70cc2c8",
       "keyOrder": [
         "id",
         "keys",
@@ -1278,8 +1338,14 @@
           "古尔莫特",
           "古拉"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-009·C02·地点] 古拉领",
+        "secondary_keys": [
+          "阿尔特斯",
+          "巨神兽",
+          "古尔莫特",
+          "托里戈斯",
+          "云海"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-009_古拉领",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -1326,7 +1392,7 @@
       "arrayIdx": 222,
       "contentFile": "0222_XB2-LOC-TITAN-010_阿卡狄亚法王厅.md",
       "contentEol": "lf",
-      "contentSha256": "c51facfbfda7c3d0dd6956e101dcd789de1dd4bcb008a23513d1e1502486331d",
+      "contentSha256": "b8b9c108e38144ca0a6ad78cffbe981856f30cd5b22dadbd42de873d78eddeb2",
       "keyOrder": [
         "id",
         "keys",
@@ -1349,8 +1415,14 @@
           "阿卡狄亚",
           "法王厅"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-010·C03·地点] 阿卡狄亚法王厅",
+        "secondary_keys": [
+          "印多林",
+          "阿玛尔萨斯",
+          "阿尔特斯",
+          "巨神兽",
+          "核心水晶"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-010_阿卡狄亚法王厅",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -1397,7 +1469,7 @@
       "arrayIdx": 223,
       "contentFile": "0223_XB2-LOC-TITAN-011_阿伐利缇亚商会.md",
       "contentEol": "lf",
-      "contentSha256": "73593093403dc61373c19b9245f1981b0d969f6370c2799a303b0a9ade140a43",
+      "contentSha256": "c288d70d0b5cad05be1254ede977be31ac79c026ae8f6b7b5dadcda12d12a6b5",
       "keyOrder": [
         "id",
         "keys",
@@ -1421,7 +1493,7 @@
           "阿伐利缇亚"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-011·C01·地点] 阿伐利缇亚商会",
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-011_阿伐利缇亚商会",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -1468,7 +1540,7 @@
       "arrayIdx": 224,
       "contentFile": "0224_XB2-LOC-TITAN-012_洛修利亚王国.md",
       "contentEol": "lf",
-      "contentSha256": "e274f01b54073bddc7673ce2e67d6b132bab2b8ddbcb0617885979bf8ded3efc",
+      "contentSha256": "f6877f13aacc1e8f84de5e338bbe9e0d1a523ada556c40fe50457c58b13d5249",
       "keyOrder": [
         "id",
         "keys",
@@ -1492,7 +1564,7 @@
           "洛修利亚"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-012·C05·地点] 洛修利亚王国",
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-012_洛修利亚王国",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -1539,7 +1611,7 @@
       "arrayIdx": 225,
       "contentFile": "0225_XB2-LOC-TITAN-013_雷斯弗利亚群岛.md",
       "contentEol": "lf",
-      "contentSha256": "c3c8fc72b8fa5d1aa3df2810ff7a56925e7e892e0b131be2b7615854a0661254",
+      "contentSha256": "12c7c5cab31674a4ea6819b70bc826483f209e339db61daee0957ab2970e6e66",
       "keyOrder": [
         "id",
         "keys",
@@ -1563,7 +1635,7 @@
           "莱夫忒里亚"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-013·C01·地点] 雷斯弗利亚群岛",
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-013_雷斯弗利亚群岛",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -1610,7 +1682,7 @@
       "arrayIdx": 226,
       "contentFile": "0226_XB2-LOC-TITAN-014_泰姆佩兰提亚.md",
       "contentEol": "lf",
-      "contentSha256": "5daf79e6ef36a144e5d68d2bede469e24ac89d2b7b39c1b7f941ab6be97a3d41",
+      "contentSha256": "cf9fd9222720a925032abf0c39ae4bd8489a4dd5024f2896a79d8904836ad32b",
       "keyOrder": [
         "id",
         "keys",
@@ -1632,7 +1704,7 @@
           "泰姆佩兰提亚"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-014·C05·地点] 泰姆佩兰提亚",
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-014_泰姆佩兰提亚",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -1679,7 +1751,7 @@
       "arrayIdx": 227,
       "contentFile": "0227_XB2-LOC-TITAN-015_灵核熔炉·埃尔皮斯.md",
       "contentEol": "lf",
-      "contentSha256": "3c214efc38590895bef8cbc4511571a4f0d7bf66304bcbe93c3f366adce77edc",
+      "contentSha256": "e0bbbf7707926b15c28aedbe51cfc7dc25165c984aef3c27550d5f716c89b3f0",
       "keyOrder": [
         "id",
         "keys",
@@ -1703,7 +1775,7 @@
           "埃尔皮斯"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-TITAN-015·C07·地点] 灵核熔炉·埃尔皮斯",
+        "comment": "[本体][XB2][地点]XB2-LOC-TITAN-015_灵核熔炉·埃尔皮斯",
         "constant": false,
         "selective": true,
         "insertion_order": 127,
@@ -1750,7 +1822,7 @@
       "arrayIdx": 228,
       "contentFile": "0228_XB2-LOC-SETTLE-001_阿尔根特姆贸易行会.md",
       "contentEol": "lf",
-      "contentSha256": "173dccdf7e3d924568c9f38e20e85b5a1d35dbc5212f0e1f96f782636d4083a0",
+      "contentSha256": "bf4e0bed390e9d4897482d81df12938b03c3e077d6b27e63b2feb17c02434030",
       "keyOrder": [
         "id",
         "keys",
@@ -1772,7 +1844,7 @@
           "阿尔根特姆贸易行会"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-001·C01·地点] 阿尔根特姆贸易行会",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-001_阿尔根特姆贸易行会",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -1819,7 +1891,7 @@
       "arrayIdx": 229,
       "contentFile": "0229_XB2-LOC-SETTLE-002_迈尔斯特罗姆号.md",
       "contentEol": "lf",
-      "contentSha256": "990697f579ff04e5064b7d0e2324318a1e0b4d8b73b6c1b7bbee258d644c5339",
+      "contentSha256": "fdd25acfe1e7a1b553c2a89040b57cdd2edf33771c661440d7eea05b76b4460c",
       "keyOrder": [
         "id",
         "keys",
@@ -1841,7 +1913,7 @@
           "迈尔斯特罗姆号"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-002·C01·地点] 迈尔斯特罗姆号",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-002_迈尔斯特罗姆号",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -1888,7 +1960,7 @@
       "arrayIdx": 230,
       "contentFile": "0230_XB2-LOC-SETTLE-003_深海古船.md",
       "contentEol": "lf",
-      "contentSha256": "997002b5abc3b979edb4a114cf9cdfa923f26f57b760adb981006fb64a19026a",
+      "contentSha256": "327a0f90e9b05b3d19dd922be9ac14767fce64ead24a70f15772a1094a5e4a3c",
       "keyOrder": [
         "id",
         "keys",
@@ -1909,8 +1981,14 @@
           "XB2-LOC-SETTLE-003",
           "深海古船"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-003·C01·地点] 深海古船",
+        "secondary_keys": [
+          "阿尔特斯",
+          "云海",
+          "打捞",
+          "金口",
+          "天之圣杯"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-003_深海古船",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -1957,7 +2035,7 @@
       "arrayIdx": 231,
       "contentFile": "0231_XB2-LOC-SETTLE-004_托里戈斯.md",
       "contentEol": "lf",
-      "contentSha256": "4bf05c67846517bce98ce2fc69faea800686a8fff309b433d4e3f074593ea73f",
+      "contentSha256": "35498cbb9b5600ec9ed05a950dafa70799989ad322fe413e4b21078f3357fcdc",
       "keyOrder": [
         "id",
         "keys",
@@ -1979,7 +2057,7 @@
           "托里戈斯"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-004·C02·地点] 托里戈斯",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-004_托里戈斯",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -2026,7 +2104,7 @@
       "arrayIdx": 232,
       "contentFile": "0232_XB2-LOC-SETTLE-005_古尔莫特森林.md",
       "contentEol": "lf",
-      "contentSha256": "a156a88c60b3399831402be9aaafd5b4bed7727929f6041070a2a321d2029ce9",
+      "contentSha256": "c4e8888d9c1bd30990858677cd1a947d07101e96d84f2ba82b93012c2c15be24",
       "keyOrder": [
         "id",
         "keys",
@@ -2048,7 +2126,7 @@
           "古尔莫特森林"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-005·C02·地点] 古尔莫特森林",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-005_古尔莫特森林",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -2095,7 +2173,7 @@
       "arrayIdx": 233,
       "contentFile": "0233_XB2-LOC-SETTLE-006_托拉藏身处.md",
       "contentEol": "lf",
-      "contentSha256": "b9ae75072547ffb41261047a2bb04bb615875540b4c137c7726a7552c35a07ca",
+      "contentSha256": "8afcef46632c7b9a50d243c1ec72cdb024c4210082694265158ed1dbaaacfe9c",
       "keyOrder": [
         "id",
         "keys",
@@ -2117,7 +2195,7 @@
           "托拉藏身处"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-006·C02·地点] 托拉藏身处",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-006_托拉藏身处",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -2164,7 +2242,7 @@
       "arrayIdx": 234,
       "contentFile": "0234_XB2-LOC-SETTLE-007_莫拉格的巨神兽战舰.md",
       "contentEol": "lf",
-      "contentSha256": "888adcd9feb4ab4b963f4f30bc5199291912f42afa6659d6ad77e7612dec0634",
+      "contentSha256": "e814e21601d95013c6e0871e3a14b09b41956b19ef21289a69418ae01f57545f",
       "keyOrder": [
         "id",
         "keys",
@@ -2186,7 +2264,7 @@
           "莫拉格的巨神兽战舰"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-007·C02·地点] 莫拉格的巨神兽战舰",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-007_莫拉格的巨神兽战舰",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -2233,7 +2311,7 @@
       "arrayIdx": 235,
       "contentFile": "0235_XB2-LOC-SETTLE-008_加丰特.md",
       "contentEol": "lf",
-      "contentSha256": "c1306354d66147e83b488a115aefad921a6e0d928b20ca627f54b6bd566bedc4",
+      "contentSha256": "98606609b8c9992bbbdee90e8125ddbff5a9df9da2cfebab01fe7b6f7a7b8f12",
       "keyOrder": [
         "id",
         "keys",
@@ -2255,7 +2333,7 @@
           "加丰特"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-008·C03·地点] 加丰特",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-008_加丰特",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -2302,7 +2380,7 @@
       "arrayIdx": 236,
       "contentFile": "0236_XB2-LOC-SETTLE-009_凡萨·米玛.md",
       "contentEol": "lf",
-      "contentSha256": "36013e7bd585ab210fce96a7356d8c5856d5c40346a3e0c21c2d7db75b9aeff6",
+      "contentSha256": "b86f76b2e4eb8a8d5a5e07ffbf5abc25953a09a0020d65729fb7fb9ff7bf6f50",
       "keyOrder": [
         "id",
         "keys",
@@ -2324,7 +2402,7 @@
           "凡萨·米玛"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-009·C03·地点] 凡萨·米玛",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-009_凡萨·米玛",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -2371,7 +2449,7 @@
       "arrayIdx": 237,
       "contentFile": "0237_XB2-LOC-SETTLE-010_奥莱斯罗遗迹.md",
       "contentEol": "lf",
-      "contentSha256": "5033a13162bde928741cf33d7e50eb80ae68092da1913038e4d2cea15bf319b0",
+      "contentSha256": "b2ab01f505eb429e40fd69880562165cf515ae4c1da63b7ad456ea78af047878",
       "keyOrder": [
         "id",
         "keys",
@@ -2393,7 +2471,7 @@
           "奥莱斯罗遗迹"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-010·C03·地点] 奥莱斯罗遗迹",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-010_奥莱斯罗遗迹",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -2440,7 +2518,7 @@
       "arrayIdx": 238,
       "contentFile": "0238_XB2-LOC-SETTLE-011_尤拉雅腹中通路.md",
       "contentEol": "lf",
-      "contentSha256": "a0ed32427c5b0f2fb7d743d15bfbe00698ba09868ffbfe2af04308e20398bf2b",
+      "contentSha256": "77050155a57ff3a5730514de8c51d561606d496ddbb79a73006cc58a9d7bc991",
       "keyOrder": [
         "id",
         "keys",
@@ -2462,7 +2540,7 @@
           "尤拉雅腹中通路"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-011·C03·地点] 尤拉雅腹中通路",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-011_尤拉雅腹中通路",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -2509,7 +2587,7 @@
       "arrayIdx": 239,
       "contentFile": "0239_XB2-LOC-SETTLE-012_阿尔巴·卡瓦尼奇.md",
       "contentEol": "lf",
-      "contentSha256": "c7c069100e2688cf436af3197eb57a08c02b669692e11f203e1c52dc68fb9c0f",
+      "contentSha256": "fcfabf1850e828780fdef386e6dbbc75cb92d0ab04a035946f2ede587e781c66",
       "keyOrder": [
         "id",
         "keys",
@@ -2531,7 +2609,7 @@
           "阿尔巴·卡瓦尼奇"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-012·C04·地点] 阿尔巴·卡瓦尼奇",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-012_阿尔巴·卡瓦尼奇",
         "constant": false,
         "selective": true,
         "insertion_order": 124,
@@ -2578,7 +2656,7 @@
       "arrayIdx": 240,
       "contentFile": "0240_XB2-LOC-SETTLE-013_旧工业区.md",
       "contentEol": "lf",
-      "contentSha256": "5367d72abf5ae3774f99c5bd7932f689b64f63aa34ca7794a3c9d43204fffa31",
+      "contentSha256": "4ba750a9c7381f5f3bc043667038e2edb5cb344a258d5b4d7f8a8736e4da19d0",
       "keyOrder": [
         "id",
         "keys",
@@ -2599,8 +2677,14 @@
           "XB2-LOC-SETTLE-013",
           "旧工业区"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-013·C04·地点] 旧工业区",
+        "secondary_keys": [
+          "莫尔·阿尔丹",
+          "斯佩比亚",
+          "阿尔巴·卡瓦尼奇",
+          "人造刃",
+          "巨神兽"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-013_旧工业区",
         "constant": false,
         "selective": true,
         "insertion_order": 124,
@@ -2647,7 +2731,7 @@
       "arrayIdx": 241,
       "contentFile": "0241_XB2-LOC-SETTLE-014_废弃人造刃工厂.md",
       "contentEol": "lf",
-      "contentSha256": "286c8b5ea3fe943b37a74692412ec9afcc3619efa89e4cba14a41d626a080be3",
+      "contentSha256": "72e0e42d741cfd194ecda0ac849a5ddfc298e3d5ff2864bb548122bcff3764d6",
       "keyOrder": [
         "id",
         "keys",
@@ -2668,8 +2752,14 @@
           "XB2-LOC-SETTLE-014",
           "废弃人造刃工厂"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-014·C04·地点] 废弃人造刃工厂",
+        "secondary_keys": [
+          "莫尔·阿尔丹",
+          "斯佩比亚",
+          "旧工业区",
+          "人造刃",
+          "塔塔佐"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-014_废弃人造刃工厂",
         "constant": false,
         "selective": true,
         "insertion_order": 124,
@@ -2716,7 +2806,7 @@
       "arrayIdx": 242,
       "contentFile": "0242_XB2-LOC-SETTLE-015_工厂港口.md",
       "contentEol": "lf",
-      "contentSha256": "b443b721862904a7c372b357bf1ec4d2f8db399a225159b65547c0d1d44489ac",
+      "contentSha256": "fed94df6190cb48baf44e43d33181b460ff3c01e197223121ece9e2495c28f8e",
       "keyOrder": [
         "id",
         "keys",
@@ -2737,8 +2827,14 @@
           "XB2-LOC-SETTLE-015",
           "工厂港口"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-015·C04·地点] 工厂港口",
+        "secondary_keys": [
+          "莫尔·阿尔丹",
+          "斯佩比亚",
+          "旧工业区",
+          "废弃人造刃工厂",
+          "云海"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-015_工厂港口",
         "constant": false,
         "selective": true,
         "insertion_order": 124,
@@ -2785,7 +2881,7 @@
       "arrayIdx": 243,
       "contentFile": "0243_XB2-LOC-SETTLE-016_雷斯弗利亚海域.md",
       "contentEol": "lf",
-      "contentSha256": "50859a5068d5f7e3bd09afb83d7ccbf3f82430281c5ae9552674f3269069c49b",
+      "contentSha256": "0cde002edf4812a13d71c9c9e23093ab0f24e3a6e4e25ca2063bc6d42554cbd0",
       "keyOrder": [
         "id",
         "keys",
@@ -2807,7 +2903,7 @@
           "雷斯弗利亚海域"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-016·C05·地点] 雷斯弗利亚海域",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-016_雷斯弗利亚海域",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -2854,7 +2950,7 @@
       "arrayIdx": 244,
       "contentFile": "0244_XB2-LOC-SETTLE-017_凡塞特村.md",
       "contentEol": "lf",
-      "contentSha256": "73fe6793ba0bb83f3bd8df5dafae74fa5453b4f20c0c885edd6f522a28dfe438",
+      "contentSha256": "28e5857508f5c0f275285519de7a02ff29ae642b1a18d0f639f812e4e5e9d034",
       "keyOrder": [
         "id",
         "keys",
@@ -2876,7 +2972,7 @@
           "凡塞特村"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-017·C05·地点] 凡塞特村",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-017_凡塞特村",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -2923,7 +3019,7 @@
       "arrayIdx": 245,
       "contentFile": "0245_XB2-LOC-SETTLE-018_伊谢瓦港.md",
       "contentEol": "lf",
-      "contentSha256": "43c46c17081f0ac4c419d3476dcded66979bc866c531bfbc7db9327ab7b53f40",
+      "contentSha256": "0863d213d0c8ef90023fbdb1f11847274073a3b4f68b0cb79f1e47392554c417",
       "keyOrder": [
         "id",
         "keys",
@@ -2945,7 +3041,7 @@
           "伊谢瓦港"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-018·C05·地点] 伊谢瓦港",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-018_伊谢瓦港",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -2992,7 +3088,7 @@
       "arrayIdx": 246,
       "contentFile": "0246_XB2-LOC-SETTLE-019_印多林使节船.md",
       "contentEol": "lf",
-      "contentSha256": "069c7712886b6cdf7b549d9feaeaab44e1d3b41a67fbb9947bf4b20ae7fbb44c",
+      "contentSha256": "96596853da4413e16c7eefb9979daaf36ea3a454fd6cabeae3034447fc45331a",
       "keyOrder": [
         "id",
         "keys",
@@ -3014,7 +3110,7 @@
           "印多林使节船"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-019·C05·地点] 印多林使节船",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-019_印多林使节船",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -3061,7 +3157,7 @@
       "arrayIdx": 247,
       "contentFile": "0247_XB2-LOC-SETTLE-020_印多林谒见厅.md",
       "contentEol": "lf",
-      "contentSha256": "5312d004882a2707c6f9fcb01ca30d6854399a573f88325d025d49dd51cc7c40",
+      "contentSha256": "c15233dafcaf0fff9d8e12e01a346eec39d772a88c56a321f57ee0466ac81f32",
       "keyOrder": [
         "id",
         "keys",
@@ -3083,7 +3179,7 @@
           "印多林谒见厅"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-020·C05·地点] 印多林谒见厅",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-020_印多林谒见厅",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -3130,7 +3226,7 @@
       "arrayIdx": 248,
       "contentFile": "0248_XB2-LOC-SETTLE-021_宴席船.md",
       "contentEol": "lf",
-      "contentSha256": "8da4437bf503518a5663a289c7255c3869a892a60c8d2852d7b6129f0aaee80b",
+      "contentSha256": "c3141a3cbd9c960fc99ef32ed0e3ca5f051e952f1eeb4423ab9a4630fcac05ff",
       "keyOrder": [
         "id",
         "keys",
@@ -3151,8 +3247,14 @@
           "XB2-LOC-SETTLE-021",
           "宴席船"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-021·C06·地点] 宴席船",
+        "secondary_keys": [
+          "洛修利亚",
+          "玄武",
+          "坦塔尔",
+          "斯佩比亚",
+          "欧米伽束缚"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-021_宴席船",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -3199,7 +3301,7 @@
       "arrayIdx": 249,
       "contentFile": "0249_XB2-LOC-SETTLE-022_机库.md",
       "contentEol": "lf",
-      "contentSha256": "4c8a8ea985e2d338dbef6d96e1307a2909b34780b194fb58346ffdcb04192c93",
+      "contentSha256": "f5bf09fa15b05bbd1eef5107dc13253e7b4838fb42ed845894c79fb28dc4a3f5",
       "keyOrder": [
         "id",
         "keys",
@@ -3220,8 +3322,14 @@
           "XB2-LOC-SETTLE-022",
           "机库"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-022·C06·地点] 机库",
+        "secondary_keys": [
+          "洛修利亚",
+          "玄武",
+          "提奥索伊尔",
+          "宴席船",
+          "欧米伽束缚"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-022_机库",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -3268,7 +3376,7 @@
       "arrayIdx": 250,
       "contentFile": "0250_XB2-LOC-SETTLE-023_提奥索伊尔.md",
       "contentEol": "lf",
-      "contentSha256": "e2facb0104dc5ad9c303e1e26ebf1807f41700b1919b3a0018c299e27ce2b98f",
+      "contentSha256": "e348c50096330eb3189413804dc438a4f543bd9eb682c1f7d9cb680e8fea1378",
       "keyOrder": [
         "id",
         "keys",
@@ -3290,7 +3398,7 @@
           "提奥索伊尔"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-023·C06·地点] 提奥索伊尔",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-023_提奥索伊尔",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -3337,7 +3445,7 @@
       "arrayIdx": 251,
       "contentFile": "0251_XB2-LOC-SETTLE-024_洛修利亚王宫.md",
       "contentEol": "lf",
-      "contentSha256": "df16acbe4e27471e95359b0faae08a2940dc9afce3965c71618ed5f7b8f9c694",
+      "contentSha256": "362aa3eaa06358e0aaa3c790193764fbffed8d80a445cddc93524900d7a786b7",
       "keyOrder": [
         "id",
         "keys",
@@ -3359,7 +3467,7 @@
           "洛修利亚王宫"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-024·C06·地点] 洛修利亚王宫",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-024_洛修利亚王宫",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -3406,7 +3514,7 @@
       "arrayIdx": 252,
       "contentFile": "0252_XB2-LOC-SETTLE-025_洛修利亚古战场.md",
       "contentEol": "lf",
-      "contentSha256": "9dd40bbc84864d0ad080aa7632506c4e802a3569b742cf22f3b7aef7023f52de",
+      "contentSha256": "65f4c23164fc70eddb67be9381fb01cd941280a8bf4502a91682c2eef8141e97",
       "keyOrder": [
         "id",
         "keys",
@@ -3428,7 +3536,7 @@
           "洛修利亚古战场"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-025·C06·地点] 洛修利亚古战场",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-025_洛修利亚古战场",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -3475,7 +3583,7 @@
       "arrayIdx": 253,
       "contentFile": "0253_XB2-LOC-SETTLE-026_欧米伽束缚安放处.md",
       "contentEol": "lf",
-      "contentSha256": "3a1a285f5cf48c10dd9436202a5c9d3db1a926f60b784b28b6fed7b23d7342e7",
+      "contentSha256": "c2e579f9df5d56486421154f89e978da66861a5747679223765f7a9ba2f3e680",
       "keyOrder": [
         "id",
         "keys",
@@ -3497,7 +3605,7 @@
           "欧米伽束缚安放处"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-026·C06·地点] 欧米伽束缚安放处",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-026_欧米伽束缚安放处",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -3544,7 +3652,7 @@
       "arrayIdx": 254,
       "contentFile": "0254_XB2-LOC-SETTLE-027_英雄宝库.md",
       "contentEol": "lf",
-      "contentSha256": "fdad0f637f1e5506e7038b071f79886d3383110db6fbf5d1267508e7721d4b57",
+      "contentSha256": "148796099bf8aa2dcf4bfc4cbaaf569e973afc493570776b32fbd7c4dcabea36",
       "keyOrder": [
         "id",
         "keys",
@@ -3565,8 +3673,14 @@
           "XB2-LOC-SETTLE-027",
           "英雄宝库"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-027·C07·地点] 英雄宝库",
+        "secondary_keys": [
+          "洛修利亚",
+          "玄武",
+          "灵核熔炉·埃尔皮斯",
+          "阿德尔",
+          "天之圣杯"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-027_英雄宝库",
         "constant": false,
         "selective": true,
         "insertion_order": 127,
@@ -3613,7 +3727,7 @@
       "arrayIdx": 255,
       "contentFile": "0255_XB2-LOC-SETTLE-028_巴尔克斯遗迹.md",
       "contentEol": "lf",
-      "contentSha256": "6f3d824d8786910f1bcc649128416a7e117111fe5e17b0f6a41d86ee4368c5e6",
+      "contentSha256": "4d00a73c71d45ccdecf8907b1f274c4e385bd70c282706a3f094eb8e0cdca8d3",
       "keyOrder": [
         "id",
         "keys",
@@ -3635,7 +3749,7 @@
           "巴尔克斯遗迹"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-028·C07·地点] 巴尔克斯遗迹",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-028_巴尔克斯遗迹",
         "constant": false,
         "selective": true,
         "insertion_order": 127,
@@ -3682,7 +3796,7 @@
       "arrayIdx": 256,
       "contentFile": "0256_XB2-LOC-SETTLE-029_摩里萨断崖.md",
       "contentEol": "lf",
-      "contentSha256": "d79e6735b91f3f389b2a9cded4897268e3dcb8a97e90ad111e041b2048042d37",
+      "contentSha256": "e31f269ec3ed22a8a00e4f6ebe897f769346aa0f3195a2fc0bdd16c263714fe2",
       "keyOrder": [
         "id",
         "keys",
@@ -3704,7 +3818,7 @@
           "摩里萨断崖"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-029·C07·地点] 摩里萨断崖",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-029_摩里萨断崖",
         "constant": false,
         "selective": true,
         "insertion_order": 127,
@@ -3751,7 +3865,7 @@
       "arrayIdx": 257,
       "contentFile": "0257_XB2-LOC-SETTLE-030_世界树树根.md",
       "contentEol": "lf",
-      "contentSha256": "83e4fb14caee5af08e0d984af8679d4677d468814ddfd588f6415eaae8750a61",
+      "contentSha256": "760b9e5ef5a75f11446393be9248b2c5a96c7a04bc3f770948d5938cba2ae2ec",
       "keyOrder": [
         "id",
         "keys",
@@ -3773,7 +3887,7 @@
           "世界树树根"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-030·C08·地点] 世界树树根",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-030_世界树树根",
         "constant": false,
         "selective": true,
         "insertion_order": 128,
@@ -3820,7 +3934,7 @@
       "arrayIdx": 258,
       "contentFile": "0258_XB2-LOC-SETTLE-031_世界树树干.md",
       "contentEol": "lf",
-      "contentSha256": "ed3a5943bff9e04cf7a68a7e3acba56e9aa18d3b185b3e002628493800c57cb6",
+      "contentSha256": "63b00a3413906f4a5354da6b961d9434b3e696113600cead08fc0a12cb6871b2",
       "keyOrder": [
         "id",
         "keys",
@@ -3842,7 +3956,7 @@
           "世界树树干"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-031·C08·地点] 世界树树干",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-031_世界树树干",
         "constant": false,
         "selective": true,
         "insertion_order": 128,
@@ -3889,7 +4003,7 @@
       "arrayIdx": 259,
       "contentFile": "0259_XB2-LOC-SETTLE-032_世界树中央电梯.md",
       "contentEol": "lf",
-      "contentSha256": "73f3703527f8e12714c35a41cce5b561ecc4d45c2640f53d13127b526ef72015",
+      "contentSha256": "64909399ff1e7cf6b6265fa2301787fad920773ec326d0f35c9377df27e03c2a",
       "keyOrder": [
         "id",
         "keys",
@@ -3911,7 +4025,7 @@
           "世界树中央电梯"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-032·C08·地点] 世界树中央电梯",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-032_世界树中央电梯",
         "constant": false,
         "selective": true,
         "insertion_order": 128,
@@ -3958,7 +4072,7 @@
       "arrayIdx": 260,
       "contentFile": "0260_XB2-LOC-SETTLE-033_世界树境界层.md",
       "contentEol": "lf",
-      "contentSha256": "10226563956851eff81d2d9c6e251a51eb09f14918f60e91a307ac562c337008",
+      "contentSha256": "650301f565f7513eb22a8fc04c6ecf6d83d88acab97c1fe1c3747e49d6b882d4",
       "keyOrder": [
         "id",
         "keys",
@@ -3980,7 +4094,7 @@
           "世界树境界层"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-033·C08·地点] 世界树境界层",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-033_世界树境界层",
         "constant": false,
         "selective": true,
         "insertion_order": 128,
@@ -4027,7 +4141,7 @@
       "arrayIdx": 261,
       "contentFile": "0261_XB2-LOC-SETTLE-034_乐园秘密通道.md",
       "contentEol": "lf",
-      "contentSha256": "eeb623d8bca71b6742536fcf831e5a12689781d31161fc3808223e50d7cdae33",
+      "contentSha256": "a053dc3ca7ecefe7d825e93f13de2808361257ada3c9faec6fcbf97b0e2d1f93",
       "keyOrder": [
         "id",
         "keys",
@@ -4049,7 +4163,7 @@
           "乐园秘密通道"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-034·C10·地点] 乐园秘密通道",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-034_乐园秘密通道",
         "constant": false,
         "selective": true,
         "insertion_order": 130,
@@ -4096,7 +4210,7 @@
       "arrayIdx": 262,
       "contentFile": "0262_XB2-LOC-SETTLE-035_乐园核心.md",
       "contentEol": "lf",
-      "contentSha256": "f3b8fd6821cdbe980556beb45b5565f83bc1a48dcfafcf55d2a3902ee35b246b",
+      "contentSha256": "f8efe403c69eb8877bb23518009dfcb7fad1ebe1aad91ad181a1e1655730a65b",
       "keyOrder": [
         "id",
         "keys",
@@ -4118,7 +4232,7 @@
           "乐园核心"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-035·C10·地点] 乐园核心",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-035_乐园核心",
         "constant": false,
         "selective": true,
         "insertion_order": 130,
@@ -4165,7 +4279,7 @@
       "arrayIdx": 263,
       "contentFile": "0263_XB2-LOC-SETTLE-036_埃翁控制区.md",
       "contentEol": "lf",
-      "contentSha256": "f7c96d387f0a86e6a87a5faed652ef3840d3a62633c58e8a6995feecc4e75419",
+      "contentSha256": "11c3e362a8ab9901cac6cc9e52e3179af8bc77e52455beafae43bebde062c391",
       "keyOrder": [
         "id",
         "keys",
@@ -4187,7 +4301,7 @@
           "埃翁控制区"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-036·C10·地点] 埃翁控制区",
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-036_埃翁控制区",
         "constant": false,
         "selective": true,
         "insertion_order": 130,
@@ -4234,7 +4348,7 @@
       "arrayIdx": 264,
       "contentFile": "0264_XB2-LOC-SETTLE-037_新大陆与海洋.md",
       "contentEol": "lf",
-      "contentSha256": "f5f32de3919738d961b932bbaeb749cba4d6df1a32415048430b91deea5f1672",
+      "contentSha256": "436d8a42deb9ccad5d820f3e97ae674eec1487cf604cf91fb28b9a77131ea9b1",
       "keyOrder": [
         "id",
         "keys",
@@ -4255,8 +4369,14 @@
           "XB2-LOC-SETTLE-037",
           "新大陆与海洋"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-LOC-SETTLE-037·C10·地点] 新大陆与海洋",
+        "secondary_keys": [
+          "阿尔特斯",
+          "云海",
+          "乐园",
+          "世界树",
+          "巨神兽"
+        ],
+        "comment": "[本体][XB2][地点]XB2-LOC-SETTLE-037_新大陆与海洋",
         "constant": false,
         "selective": true,
         "insertion_order": 130,

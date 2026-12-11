@@ -8,7 +8,7 @@
       "arrayIdx": 64,
       "contentFile": "0064_XB3-CHAR-NOAH-001_诺亚.md",
       "contentEol": "lf",
-      "contentSha256": "e595eb0a1aafd9cc738b3cd4fe3d9ade03abdc67dbbdd3f5abaef3056adde5ca",
+      "contentSha256": "9b95e4feb822082d40fe7fba907f91457c976ac0757c0dab029340a97547eb9b",
       "keyOrder": [
         "id",
         "keys",
@@ -30,7 +30,7 @@
           "诺亚"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-NOAH-001·详细] 诺亚",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-NOAH-001_诺亚",
         "constant": false,
         "selective": true,
         "insertion_order": 501,
@@ -77,7 +77,7 @@
       "arrayIdx": 65,
       "contentFile": "0065_XB3-CHAR-MIO-001_弥央.md",
       "contentEol": "lf",
-      "contentSha256": "3dd9a1ff03ab20f82c4625c97220f472d8fbb22290f899de68ab1077f8e31d72",
+      "contentSha256": "055612f546462b4ccbbad3afa623e5008bf7af2215fd680d0d5a28b4d4dd29a5",
       "keyOrder": [
         "id",
         "keys",
@@ -100,7 +100,7 @@
           "Mio"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-MIO-001·详细] 弥央",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-MIO-001_弥央",
         "constant": false,
         "selective": true,
         "insertion_order": 500,
@@ -147,7 +147,7 @@
       "arrayIdx": 66,
       "contentFile": "0066_XB3-CHAR-EUNIE-001_优妮.md",
       "contentEol": "lf",
-      "contentSha256": "3d1e68b2f072f9cca3dc2e854737183e15e089b07bbf5aca474dca636add7d39",
+      "contentSha256": "7aa2198d0908739673480ebf1209ed427796ccb71582a76a4b75433369efcbb7",
       "keyOrder": [
         "id",
         "keys",
@@ -170,7 +170,7 @@
           "尤妮"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-EUNIE-001·详细] 优妮",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-EUNIE-001_优妮",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -217,7 +217,7 @@
       "arrayIdx": 67,
       "contentFile": "0067_XB3-CHAR-TAION-001_泰恩.md",
       "contentEol": "lf",
-      "contentSha256": "4030940e58bf12c854d1f9f0167d581f969112c40ede8beaacbc60735f3c7f8a",
+      "contentSha256": "0ca8b8ecbef58128cbc6b7ecbba0c20e35d920926bb8c74abc9523549d9a88b4",
       "keyOrder": [
         "id",
         "keys",
@@ -239,7 +239,7 @@
           "泰恩"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-TAION-001·详细] 泰恩",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-TAION-001_泰恩",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -286,7 +286,7 @@
       "arrayIdx": 68,
       "contentFile": "0068_XB3-CHAR-LANZ-001_兰兹.md",
       "contentEol": "lf",
-      "contentSha256": "7e601b3190ae996e30afb7632438d64c67bcb79924c403f1478114c62b46b11f",
+      "contentSha256": "1c607d40bf008d88e1f6675aa2217db5e57aded39e880e6a54260b2f6dc9e931",
       "keyOrder": [
         "id",
         "keys",
@@ -308,7 +308,7 @@
           "兰兹"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-LANZ-001·详细] 兰兹",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-LANZ-001_兰兹",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -355,7 +355,7 @@
       "arrayIdx": 69,
       "contentFile": "0069_XB3-CHAR-SENA-001_圣奈.md",
       "contentEol": "lf",
-      "contentSha256": "80eabef1b6620d93131ef37afeb9b4a2d173574729b7ef3df62521ebd3583b73",
+      "contentSha256": "4d17613abbcaf68b883ab24cf5e46314833d10761bb7ebf3b29f624cf1594039",
       "keyOrder": [
         "id",
         "keys",
@@ -378,7 +378,7 @@
           "塞娜"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-SENA-001·详细] 圣奈",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-SENA-001_圣奈",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -425,7 +425,7 @@
       "arrayIdx": 70,
       "contentFile": "0070_XB3-CHAR-RIKU-001_里克.md",
       "contentEol": "lf",
-      "contentSha256": "000c16f55ac5ded27c5e18549c5cb4dbf7b40c087533464aa826db56a5cf3101",
+      "contentSha256": "e70c6a76f74264a2420775c874fceb43f11adf36e9e551ba5d32553322ea0847",
       "keyOrder": [
         "id",
         "keys",
@@ -448,7 +448,7 @@
           "里库"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-RIKU-001·详细] 里克",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-RIKU-001_里克",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -495,7 +495,7 @@
       "arrayIdx": 71,
       "contentFile": "0071_XB3-CHAR-MANANA-001_玛娜娜.md",
       "contentEol": "lf",
-      "contentSha256": "6820202c77cdada40c3007eeaee6dcdc977d6a44cc39fd273c004bcce3e188a7",
+      "contentSha256": "d832e1266bd81fb43663afcbfa3985c657272d96ba9af9e1fb1c830007c8fdc5",
       "keyOrder": [
         "id",
         "keys",
@@ -517,7 +517,7 @@
           "玛娜娜"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-MANANA-001·详细] 玛娜娜",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-MANANA-001_玛娜娜",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -564,7 +564,7 @@
       "arrayIdx": 72,
       "contentFile": "0072_XB3-CHAR-Z-001_Z.md",
       "contentEol": "lf",
-      "contentSha256": "2b5ed35d6d6da6810aa3e87e6d6f248f455497fb8d03b06e0e0f8730895cdcfe",
+      "contentSha256": "683755792d989fab30900ebb3b96ffea56f8d2ca215ebc91bc3742b11cc01eeb",
       "keyOrder": [
         "id",
         "keys",
@@ -585,11 +585,12 @@
           "XB3-CHAR-Z-001",
           "Z",
           "领事Z",
+          "执政官Z",
           "梅比乌斯Z",
           "摩比斯Z"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-Z-001·详细] Z",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-Z-001_Z",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -611,9 +612,9 @@
           "prevent_recursion": true,
           "delay_until_recursion": false,
           "scan_depth": null,
-          "match_whole_words": null,
+          "match_whole_words": true,
           "use_group_scoring": false,
-          "case_sensitive": null,
+          "case_sensitive": true,
           "automation_id": "",
           "role": 0,
           "vectorized": false,
@@ -636,7 +637,7 @@
       "arrayIdx": 73,
       "contentFile": "0073_XB3-CHAR-N-001_N.md",
       "contentEol": "lf",
-      "contentSha256": "c147d95a5806ae4efb59708f70c8924b6cba9d683dd5821751b9f48d14337b7e",
+      "contentSha256": "ff1730ec13ba3c10c2b6b91a4094996ab3e47a141e296631a99a47c5e23f90b9",
       "keyOrder": [
         "id",
         "keys",
@@ -657,11 +658,12 @@
           "XB3-CHAR-N-001",
           "N",
           "领事N",
+          "执政官N",
           "梅比乌斯N",
           "摩比斯N"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-N-001·详细] N",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-N-001_N",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -683,9 +685,9 @@
           "prevent_recursion": true,
           "delay_until_recursion": false,
           "scan_depth": null,
-          "match_whole_words": null,
+          "match_whole_words": true,
           "use_group_scoring": false,
-          "case_sensitive": null,
+          "case_sensitive": true,
           "automation_id": "",
           "role": 0,
           "vectorized": false,
@@ -708,7 +710,7 @@
       "arrayIdx": 10,
       "contentFile": "1350_XB3-CHAR-MELIA-001_梅里亚.md",
       "contentEol": "lf",
-      "contentSha256": "0fda0f9ead95892384eacfe541b77d13fbd92fba991f5ee4be13d83cd3e5e5fc",
+      "contentSha256": "0922322a430cfc80f16be64afa592bf98b9e0fce8256509c71c3ea51861d5ae7",
       "keyOrder": [
         "id",
         "keys",
@@ -733,7 +735,7 @@
           "科维斯真女王"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-MELIA-001·详细] 梅里亚",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-MELIA-001_梅里亚",
         "constant": false,
         "selective": true,
         "insertion_order": 500,
@@ -780,7 +782,7 @@
       "arrayIdx": 11,
       "contentFile": "1352_XB3-CHAR-NIA-001_尼娅.md",
       "contentEol": "lf",
-      "contentSha256": "2522c6b51320f024fb7993f657297460eacf89a99bea46a4c55d5e525aeca078",
+      "contentSha256": "04b69775bb7f5072f5875e63ec1427c3c8493b59cb2986e7768ce320b40680b8",
       "keyOrder": [
         "id",
         "keys",
@@ -805,7 +807,7 @@
           "安格努斯真女王"
         ],
         "secondary_keys": [],
-        "comment": "[XB3-CHAR-NIA-001·详细] 尼娅",
+        "comment": "[本体][XB3][角色·详]XB3-CHAR-NIA-001_尼娅",
         "constant": false,
         "selective": true,
         "insertion_order": 500,

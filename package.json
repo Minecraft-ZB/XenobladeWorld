@@ -1,6 +1,6 @@
 {
   "name": "xenoblade-world-card",
-  "version": "0.17.1",
+  "version": "0.18.0",
   "private": true,
   "type": "module",
   "description": "Maintainable source workspace and lossless PNG/JSON toolchain for the XenobladeWorld SillyTavern character card.",

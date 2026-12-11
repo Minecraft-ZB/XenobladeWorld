@@ -8,7 +8,7 @@
       "arrayIdx": 1314,
       "contentFile": "1314_XB1-RULE-001_巨神与机神的生命循环.md",
       "contentEol": "lf",
-      "contentSha256": "924da5036c6ed0b7d03771bfdd239b62790a035f6447abd041ef4c78d4343a16",
+      "contentSha256": "cf29090d423bd6b986ff330b5fb64198da711604b50301e1cc8cb118dafd28f3",
       "keyOrder": [
         "id",
         "keys",
@@ -33,8 +33,15 @@
           "巨神界",
           "机神界"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-RULE-001·C01·规则] 巨神与机神的生命循环",
+        "secondary_keys": [
+          "巨神界",
+          "机神界",
+          "赞扎",
+          "美纳斯",
+          "莫纳德",
+          "荷姆斯"
+        ],
+        "comment": "[本体][XB1][规则]XB1-RULE-001·C01_巨神与机神的生命循环",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -81,7 +88,7 @@
       "arrayIdx": 1315,
       "contentFile": "1315_XB1-RULE-002_莫纳德与未来视.md",
       "contentEol": "lf",
-      "contentSha256": "4c8451f438a083dba8b85820c467728e05a3a9747ca0cf5e27542cd6b65f2db0",
+      "contentSha256": "dcb252f181454f065ecf325f5ac4a4f046eaec430a5503b9461fb8585cc8945a",
       "keyOrder": [
         "id",
         "keys",
@@ -105,8 +112,15 @@
           "未来视",
           "阿尔维斯"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-RULE-002·C01·规则] 莫纳德与未来视",
+        "secondary_keys": [
+          "巨神界",
+          "机神界",
+          "修尔克",
+          "丹邦",
+          "赞扎",
+          "机神兵"
+        ],
+        "comment": "[本体][XB1][规则]XB1-RULE-002·C01_莫纳德与未来视",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -153,7 +167,7 @@
       "arrayIdx": 1316,
       "contentFile": "1316_XB1-RULE-003_特雷西亚与高阶层.md",
       "contentEol": "lf",
-      "contentSha256": "2a16b8fcaa251bdf5aabbf6007d0c99369553b969112f2b7292619e0c5378f93",
+      "contentSha256": "6ae8e856e89e64e15e2da909659d2c8995ca0a4eca04a8c0e2bcb29aa3ded990",
       "keyOrder": [
         "id",
         "keys",
@@ -177,8 +191,15 @@
           "高阶层",
           "循环"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-RULE-003·C01·规则] 特雷西亚与高阶层",
+        "secondary_keys": [
+          "巨神界",
+          "特雷西亚",
+          "高阶层",
+          "赞扎",
+          "阿尔卡莫斯",
+          "梅里亚"
+        ],
+        "comment": "[本体][XB1][规则]XB1-RULE-003·C01_特雷西亚与高阶层",
         "constant": false,
         "selective": true,
         "insertion_order": 42,

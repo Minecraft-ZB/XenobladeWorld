@@ -8,7 +8,7 @@
       "arrayIdx": 467,
       "contentFile": "0467_XBX-RES-MIM-001_拟形体维护组件.md",
       "contentEol": "lf",
-      "contentSha256": "08ccf4662ce065b67fd9a7fd760609316f60e15cb91617e711fa8531143aff7a",
+      "contentSha256": "55adbb59f32a78dc124e30f91ce9ec1cc6d635719448d195c3fbaa5395e64bd1",
       "keyOrder": [
         "id",
         "keys",
@@ -28,10 +28,17 @@
         "keys": [
           "XBX-RES-MIM-001",
           "拟形体维护组件",
-          "生命维持"
+          "拟形体维护"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-RES-MIM-001·C01·资源] 拟形体维护组件",
+        "secondary_keys": [
+          "米拉",
+          "新洛杉矶",
+          "白鲸",
+          "布莱德",
+          "生命保存舱",
+          "艾尔玛"
+        ],
+        "comment": "[本体][XBX][资源]XBX-RES-MIM-001·C01_拟形体维护组件",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -78,7 +85,7 @@
       "arrayIdx": 468,
       "contentFile": "0468_XBX-RES-PROBE-001_数据探针.md",
       "contentEol": "lf",
-      "contentSha256": "5a3bd5c24c95b5841492e9dcc3b1172669244a71326651d83dc06cff9bd8689e",
+      "contentSha256": "9c086480cc5822d71f885e0c92c9725f99ab2c8b52af4b86857d0f08932186cf",
       "keyOrder": [
         "id",
         "keys",
@@ -98,10 +105,17 @@
         "keys": [
           "XBX-RES-PROBE-001",
           "数据探针",
-          "探索设备"
+          "前沿导航探针"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-RES-PROBE-001·C01·资源] 数据探针",
+        "secondary_keys": [
+          "米拉",
+          "新洛杉矶",
+          "布莱德",
+          "前沿导航",
+          "白鲸",
+          "艾尔玛"
+        ],
+        "comment": "[本体][XBX][资源]XBX-RES-PROBE-001·C01_数据探针",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -148,7 +162,7 @@
       "arrayIdx": 469,
       "contentFile": "0469_XBX-RES-LIFE-001_生命保存舱核心.md",
       "contentEol": "lf",
-      "contentSha256": "76f82885c0de2f4f324575a8f901a50423ced84efc2effeb9f1bcc7728c7fe9e",
+      "contentSha256": "9a765830041fb09c6323236d7e50f85c083380d0627cafb0ae3d76f12391d7f3",
       "keyOrder": [
         "id",
         "keys",
@@ -168,10 +182,17 @@
         "keys": [
           "XBX-RES-LIFE-001",
           "生命保存舱核心",
-          "人类存续装置"
+          "生命保存舱"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-RES-LIFE-001·C01·资源] 生命保存舱核心",
+        "secondary_keys": [
+          "米拉",
+          "新洛杉矶",
+          "白鲸",
+          "布莱德",
+          "拟形体",
+          "艾尔玛"
+        ],
+        "comment": "[本体][XBX][资源]XBX-RES-LIFE-001·C01_生命保存舱核心",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -218,7 +239,7 @@
       "arrayIdx": 470,
       "contentFile": "0470_XBX-RES-SK-001_机偶.md",
       "contentEol": "lf",
-      "contentSha256": "3da95d5436892ddf6fe307e2dc472172cce2836def45ab776d64814d4b32f761",
+      "contentSha256": "96ea4acc64f41cc9c76e397594dd19627ad8995d1a8f1c76ab3f6600aeadf07e",
       "keyOrder": [
         "id",
         "keys",
@@ -238,10 +259,18 @@
         "keys": [
           "XBX-RES-SK-001",
           "机偶",
+          "多尔机偶",
           "载具与兵器"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-RES-SK-001·C01·资源] 机偶",
+        "secondary_keys": [
+          "米拉",
+          "新洛杉矶",
+          "布莱德",
+          "白鲸",
+          "艾尔玛",
+          "原始大陆"
+        ],
+        "comment": "[本体][XBX][资源]XBX-RES-SK-001·C01_机偶",
         "constant": false,
         "selective": true,
         "insertion_order": 180,

@@ -8,7 +8,7 @@
       "arrayIdx": 1317,
       "contentFile": "1317_XB3-RULE-001_艾欧尼翁与十年寿命.md",
       "contentEol": "lf",
-      "contentSha256": "3791436fc76881d6ee98f15061edd9fa3c54246a452b2187233a6b97e887b08e",
+      "contentSha256": "0afac6588844fec045aee15518a941f3c371e34c6a60714f5f81987f766f6494",
       "keyOrder": [
         "id",
         "keys",
@@ -32,8 +32,15 @@
           "十年寿命",
           "命火之钟"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-RULE-001·C01·规则] 艾欧尼翁与十年寿命",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "命火之钟",
+          "科维斯",
+          "安格努斯",
+          "殖民地",
+          "送行者"
+        ],
+        "comment": "[本体][XB3][规则]XB3-RULE-001·C01_艾欧尼翁与十年寿命",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -80,7 +87,7 @@
       "arrayIdx": 1318,
       "contentFile": "1318_XB3-RULE-002_衔尾蛇与互惠.md",
       "contentEol": "lf",
-      "contentSha256": "b3fb1c1cef78fb9885b2f68f30c52668f04b99c77119c6bc94eaedc0d95e35af",
+      "contentSha256": "f8ca9d5890109038930f22fdaf031c23d9856f279a7a1b312f5cbd4af2eab5ef",
       "keyOrder": [
         "id",
         "keys",
@@ -104,8 +111,15 @@
           "互惠",
           "融合"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-RULE-002·C01·规则] 衔尾蛇与互惠",
+        "secondary_keys": [
+          "衔尾蛇",
+          "艾欧尼翁",
+          "科维斯",
+          "安格努斯",
+          "诺亚",
+          "弥央"
+        ],
+        "comment": "[本体][XB3][规则]XB3-RULE-002·C01_衔尾蛇与互惠",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -152,7 +166,7 @@
       "arrayIdx": 1319,
       "contentFile": "1319_XB3-RULE-003_摩比斯与起源.md",
       "contentEol": "lf",
-      "contentSha256": "9eeaba3e4d61b5c106e3b863eb6378fc2e8f5c45b840f40c632f0f710c8514e8",
+      "contentSha256": "1797425ecf2b6b509064cb46eb2cd5d946a142ea2b1f8b9435f769ad7667b2d8",
       "keyOrder": [
         "id",
         "keys",
@@ -174,10 +188,19 @@
           "摩比斯与起源",
           "摩比斯",
           "起源",
-          "Z"
+          "梅比乌斯",
+          "执政官Z",
+          "梅比乌斯Z"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-RULE-003·C01·规则] 摩比斯与起源",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "命火之钟",
+          "梅比乌斯",
+          "摩比斯",
+          "殖民地",
+          "诺亚"
+        ],
+        "comment": "[本体][XB3][规则]XB3-RULE-003·C01_摩比斯与起源",
         "constant": false,
         "selective": true,
         "insertion_order": 42,

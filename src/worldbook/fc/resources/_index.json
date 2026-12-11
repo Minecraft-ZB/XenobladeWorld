@@ -8,7 +8,7 @@
       "arrayIdx": 475,
       "contentFile": "0475_FC-RES-MIST-001_雾之结晶.md",
       "contentEol": "lf",
-      "contentSha256": "2e098fe5c6b5fccfa74714a2556fb680750467dcceeefe4543897796a49d3068",
+      "contentSha256": "c0b979717acc0c8fa8ce4cb794e039870e9152b51fe846e04d741b4655b12faf",
       "keyOrder": [
         "id",
         "keys",
@@ -28,10 +28,17 @@
         "keys": [
           "FC-RES-MIST-001",
           "雾之结晶",
-          "异常以太"
+          "异常以太结晶"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-RES-MIST-001·C01·资源] 雾之结晶",
+        "secondary_keys": [
+          "巨神之肩",
+          "雾兽",
+          "雾之王",
+          "阿尔卡莫斯",
+          "梅里亚",
+          "修尔克"
+        ],
+        "comment": "[本体][FC][资源]FC-RES-MIST-001·C01_雾之结晶",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -78,7 +85,7 @@
       "arrayIdx": 476,
       "contentFile": "0476_FC-RES-PURE-001_高纯度以太水晶.md",
       "contentEol": "lf",
-      "contentSha256": "1e2cedca879cb35f9bdc9ae62aa85f3470cfd5697c2808d1cbe669ff80a3bc53",
+      "contentSha256": "162f0d1a67e81fa6096bb228490ed6d92a1ef8f7c5d5fbc8c86cb0fe39d479da",
       "keyOrder": [
         "id",
         "keys",
@@ -98,10 +105,17 @@
         "keys": [
           "FC-RES-PURE-001",
           "高纯度以太水晶",
-          "装备材料"
+          "高纯度以太"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-RES-PURE-001·C01·资源] 高纯度以太水晶",
+        "secondary_keys": [
+          "巨神之肩",
+          "诺彭",
+          "测绘队",
+          "梅里亚",
+          "修尔克",
+          "格兰戴尔"
+        ],
+        "comment": "[本体][FC][资源]FC-RES-PURE-001·C01_高纯度以太水晶",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -148,7 +162,7 @@
       "arrayIdx": 477,
       "contentFile": "0477_FC-RES-MASK-001_刺客面具.md",
       "contentEol": "lf",
-      "contentSha256": "93657bda6165766343f99597ff4e40e30636f6da748eafb0760ece5209e63c8a",
+      "contentSha256": "ee76dc88a50da8230fad5f7808301f1380450cbf96984f7b7f378e836c46eabd",
       "keyOrder": [
         "id",
         "keys",
@@ -168,10 +182,17 @@
         "keys": [
           "FC-RES-MASK-001",
           "刺客面具",
-          "通行凭证"
+          "暗杀团面具"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-RES-MASK-001·C01·资源] 刺客面具",
+        "secondary_keys": [
+          "阿尔卡莫斯",
+          "泰蕾娅",
+          "高阶层",
+          "巨神之肩",
+          "梅里亚",
+          "修尔克"
+        ],
+        "comment": "[本体][FC][资源]FC-RES-MASK-001·C01_刺客面具",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -218,7 +239,7 @@
       "arrayIdx": 478,
       "contentFile": "0478_FC-RES-NOTE-001_特雷西亚研究笔记.md",
       "contentEol": "lf",
-      "contentSha256": "2b6d2edbe8de6ee880972f86dc322ab406adc816622b09378a1565800be43235",
+      "contentSha256": "5a9322922631c02a76b3a552a470190cd01fd4056b28cf043ec43b2c5f6af7ad",
       "keyOrder": [
         "id",
         "keys",
@@ -238,10 +259,17 @@
         "keys": [
           "FC-RES-NOTE-001",
           "特雷西亚研究笔记",
-          "情报"
+          "特雷西亚研究情报"
         ],
-        "secondary_keys": [],
-        "comment": "[FC-RES-NOTE-001·C01·资源] 特雷西亚研究笔记",
+        "secondary_keys": [
+          "特雷西亚",
+          "阿尔卡莫斯",
+          "巨神之肩",
+          "雾之王",
+          "梅里亚",
+          "蒂兰"
+        ],
+        "comment": "[本体][FC][资源]FC-RES-NOTE-001·C01_特雷西亚研究笔记",
         "constant": false,
         "selective": true,
         "insertion_order": 180,

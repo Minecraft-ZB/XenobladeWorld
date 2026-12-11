@@ -1,4 +1,4 @@
-<div class="xbw-status-root" data-xbw-layout="v3" data-active-tab="status">
+<div class="xbw-status-root" data-xbw-layout="v3" data-active-tab="status" data-role-subtab="status">
   <div class="xbw-status-portrait-stage" data-field="portraitStage" aria-hidden="true">
     <img class="xbw-status-portrait-image" data-field="portrait" alt="" decoding="async" referrerpolicy="no-referrer">
     <span class="xbw-status-portrait-scrim"></span>
@@ -9,6 +9,7 @@
   </button>
   <div class="xbw-status-topbar">
     <div class="xbw-status-location-wrap">
+      <span class="xbw-status-emblem" data-field="workEmblem" aria-hidden="true"><img class="xbw-status-emblem-image" data-field="workEmblemImg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" hidden></span>
       <span class="xbw-status-pin">●</span>
       <strong class="xbw-status-location" data-field="location">未记录地点</strong>
     </div>
@@ -16,18 +17,18 @@
       <span class="xbw-status-time" data-field="time">时间未知</span>
       <span class="xbw-status-mode" data-field="mode">主线</span>
       <div class="xbw-status-quick-actions" aria-label="快捷修改">
-        <button type="button" class="xbw-status-quick-button" data-xbw-status-action="toggle-collapse" aria-expanded="true" aria-label="折叠状态栏">折叠</button>
         <button type="button" class="xbw-status-quick-button xbw-status-ui-toggle" data-xbw-status-action="toggle-ui" aria-pressed="false" aria-label="隐藏状态栏界面，仅查看角色立绘">
           <span>UI</span>
           <span data-field="uiToggleLabel">隐藏界面</span>
+        </button>
+        <button type="button" class="xbw-status-quick-button xbw-status-collapse-btn" data-xbw-status-action="toggle-collapse" aria-expanded="true" aria-label="折叠状态栏">
+          <span class="xbw-status-collapse-label">折叠</span>
+          <span class="xbw-status-collapse-chevron" aria-hidden="true">▴</span>
         </button>
       </div>
     </div>
   </div>
   <div class="xbw-status-scroll">
-    <div class="xbw-status-relation-rail">
-      <div class="xbw-status-rail-items" data-field="relationRail"></div>
-    </div>
     <div class="xbw-status-panes">
       <section class="xbw-status-pane" data-xbw-pane="player" hidden>
         <div class="xbw-status-status-content" data-field="playerContent">
@@ -84,6 +85,9 @@
         </div>
       </section>
       <section class="xbw-status-pane" data-xbw-pane="status">
+        <div class="xbw-status-relation-rail">
+          <div class="xbw-status-rail-items" data-field="relationRail"></div>
+        </div>
         <div class="xbw-status-status-content" data-field="statusContent">
           <div class="xbw-status-current">
             <div class="xbw-status-monogram xbw-status-avatar-frame" data-field="avatarFrame">
@@ -108,50 +112,82 @@
               <span class="xbw-status-affection-stage" data-field="characterRelationshipStage">阶段未记录</span>
             </div>
           </div>
-          <section class="xbw-status-section xbw-status-thought-section" data-field="thoughtSection" hidden>
-            <h4>心里话</h4>
-            <blockquote class="xbw-status-quote" data-field="innerThought">本轮心里话尚未更新</blockquote>
-          </section>
-          <div class="xbw-status-badges">
-            <div class="xbw-status-badge" data-field="presence">当前在场</div>
-            <div class="xbw-status-badge" data-field="intimacy">非性爱状态</div>
+          <div class="xbw-status-subtabs" data-xbw-role-subtabs role="tablist" aria-label="角色详情分区">
+            <button type="button" class="xbw-status-subtab is-active" data-xbw-role-subtab="status" role="tab" aria-selected="true">状态</button>
+            <button type="button" class="xbw-status-subtab" data-xbw-role-subtab="bonds" role="tab" aria-selected="false">牵绊</button>
+            <button type="button" class="xbw-status-subtab" data-xbw-role-subtab="actions" role="tab" aria-selected="false">资料</button>
           </div>
-          <section class="xbw-status-section" data-field="combatSection" hidden>
-            <h4>战斗力</h4>
-            <div class="xbw-status-detail-grid">
-              <div class="xbw-status-detail xbw-status-combat-detail"><span>当前战斗力</span><strong data-field="combatPower">T6 无战力级</strong></div>
-              <div class="xbw-status-detail xbw-status-combat-detail"><span>御刃者契合度</span><strong data-field="affinity">不适用</strong></div>
+          <div class="xbw-status-role-view" data-xbw-role-view="status">
+            <section class="xbw-status-section xbw-status-thought-section" data-field="thoughtSection" hidden>
+              <h4>心里话</h4>
+              <blockquote class="xbw-status-quote" data-field="innerThought">本轮心里话尚未更新</blockquote>
+            </section>
+            <div class="xbw-status-badges">
+              <div class="xbw-status-badge" data-field="presence">当前在场</div>
+              <div class="xbw-status-badge" data-field="intimacy">非性爱状态</div>
             </div>
-          </section>
-          <div class="xbw-status-body-grid" data-field="bodyStats"></div>
-          <section class="xbw-status-section">
-            <h4>外貌与衣着</h4>
-            <div class="xbw-status-detail-grid">
-              <div class="xbw-status-detail"><span>外貌</span><strong data-field="outfitAppearance">未记录</strong></div>
-              <div class="xbw-status-detail"><span>上装</span><strong data-field="outfitTop">未记录</strong></div>
-              <div class="xbw-status-detail"><span>下装</span><strong data-field="outfitBottom">未记录</strong></div>
-              <div class="xbw-status-detail"><span>饰品</span><strong data-field="outfitAccessory">未记录</strong></div>
-              <div class="xbw-status-detail"><span>其他</span><strong data-field="outfitOther">未记录</strong></div>
-            </div>
-          </section>
-          <section class="xbw-status-section">
-            <h4>携带物品</h4>
-            <div class="xbw-status-list" data-field="carriedItems"></div>
-          </section>
-          <section class="xbw-status-section">
-            <h4>私密档案</h4>
-            <div class="xbw-status-detail-grid">
-              <div class="xbw-status-detail"><span>性爱经验</span><strong data-field="sexExperience">未记录</strong></div>
-              <div class="xbw-status-detail"><span>持久痕迹</span><strong data-field="persistentMarks"></strong></div>
-            </div>
-          </section>
-          <section class="xbw-status-section">
-            <h4>性爱日志</h4>
-            <div class="xbw-status-log-summary" data-field="sexLogSummary">共 0 场 · 累计高潮 0 次</div>
-            <div class="xbw-status-log" data-field="sexLogs"></div>
-          </section>
+            <section class="xbw-status-section" data-field="combatSection" hidden>
+              <h4>战斗力</h4>
+              <div class="xbw-status-detail-grid">
+                <div class="xbw-status-detail xbw-status-combat-detail"><span>当前战斗力</span><strong data-field="combatPower">T6 无战力级</strong></div>
+                <div class="xbw-status-detail xbw-status-combat-detail"><span>御刃者契合度</span><strong data-field="affinity">不适用</strong></div>
+              </div>
+            </section>
+            <div class="xbw-status-body-grid" data-field="bodyStats"></div>
+            <section class="xbw-status-section">
+              <h4>外貌与衣着</h4>
+              <div class="xbw-status-detail-grid">
+                <div class="xbw-status-detail"><span>外貌</span><strong data-field="outfitAppearance">未记录</strong></div>
+                <div class="xbw-status-detail"><span>上装</span><strong data-field="outfitTop">未记录</strong></div>
+                <div class="xbw-status-detail"><span>下装</span><strong data-field="outfitBottom">未记录</strong></div>
+                <div class="xbw-status-detail"><span>饰品</span><strong data-field="outfitAccessory">未记录</strong></div>
+                <div class="xbw-status-detail"><span>其他</span><strong data-field="outfitOther">未记录</strong></div>
+              </div>
+            </section>
+            <section class="xbw-status-section">
+              <h4>携带物品</h4>
+              <div class="xbw-status-list" data-field="carriedItems"></div>
+            </section>
+            <section class="xbw-status-section">
+              <h4>私密档案</h4>
+              <div class="xbw-status-detail-grid">
+                <div class="xbw-status-detail"><span>性爱经验</span><strong data-field="sexExperience">未记录</strong></div>
+                <div class="xbw-status-detail"><span>持久痕迹</span><strong data-field="persistentMarks"></strong></div>
+              </div>
+            </section>
+            <section class="xbw-status-section">
+              <h4>性爱日志</h4>
+              <div class="xbw-status-log-summary" data-field="sexLogSummary">共 0 场 · 累计高潮 0 次</div>
+              <div class="xbw-status-log" data-field="sexLogs"></div>
+            </section>
+          </div>
+          <div class="xbw-status-role-view" data-xbw-role-view="bonds" hidden>
+            <section class="xbw-status-section">
+              <h4>已记录关系</h4>
+              <div class="xbw-status-list" data-field="relationshipList"></div>
+            </section>
+            <section class="xbw-status-section">
+              <h4>在场角色心里话</h4>
+              <div class="xbw-status-list" data-field="presentThoughts"></div>
+            </section>
+            <section class="xbw-status-section">
+              <h4>当前角色已知信息</h4>
+              <div class="xbw-status-list" data-field="knownInformation"></div>
+            </section>
+          </div>
+          <div class="xbw-status-role-view" data-xbw-role-view="actions" hidden>
+            <section class="xbw-status-section">
+              <h4>能力与限制</h4>
+              <div class="xbw-status-list" data-field="abilityList"></div>
+            </section>
+            <section class="xbw-status-section">
+              <h4>可用工具与条件</h4>
+              <div class="xbw-status-list" data-field="actionItems"></div>
+            </section>
+          </div>
         </div>
       </section>
+      <section class="xbw-status-pane" data-xbw-pane="inventory" hidden></section>
       <section class="xbw-status-pane" data-xbw-pane="story" hidden>
         <section class="xbw-status-section">
           <h4>当前章节</h4>
@@ -183,37 +219,12 @@
           <div class="xbw-status-list" data-field="worldlineChanges"></div>
         </section>
       </section>
-      <section class="xbw-status-pane" data-xbw-pane="bonds" hidden>
-        <section class="xbw-status-section">
-          <h4>已记录关系</h4>
-          <div class="xbw-status-list" data-field="relationshipList"></div>
-        </section>
-        <section class="xbw-status-section">
-          <h4>在场角色心里话</h4>
-          <div class="xbw-status-list" data-field="presentThoughts"></div>
-        </section>
-        <section class="xbw-status-section">
-          <h4>当前角色已知信息</h4>
-          <div class="xbw-status-list" data-field="knownInformation"></div>
-        </section>
-      </section>
-      <section class="xbw-status-pane" data-xbw-pane="actions" hidden>
-        <section class="xbw-status-section">
-          <h4>能力与限制</h4>
-          <div class="xbw-status-list" data-field="abilityList"></div>
-        </section>
-        <section class="xbw-status-section">
-          <h4>可用工具与条件</h4>
-          <div class="xbw-status-list" data-field="actionItems"></div>
-        </section>
-      </section>
     </div>
   </div>
-  <nav class="xbw-status-footer" style="--xbw-status-tab-count:5" aria-label="状态栏分区">
+  <nav class="xbw-status-footer" style="--xbw-status-tab-count:4" aria-label="状态栏分区">
     <button type="button" class="xbw-status-tab" data-xbw-tab="player" aria-selected="false"><span class="xbw-status-tab-icon">◈</span><span>主角</span></button>
-    <button type="button" class="xbw-status-tab is-active" data-xbw-tab="status" aria-selected="true"><span class="xbw-status-tab-icon">◉</span><span>状态</span></button>
+    <button type="button" class="xbw-status-tab is-active" data-xbw-tab="status" aria-selected="true"><span class="xbw-status-tab-icon">◉</span><span>角色</span></button>
+    <button type="button" class="xbw-status-tab" data-xbw-tab="inventory" aria-selected="false"><span class="xbw-status-tab-icon">🎒</span><span>背包</span></button>
     <button type="button" class="xbw-status-tab" data-xbw-tab="story" aria-selected="false"><span class="xbw-status-tab-icon">▤</span><span>剧情</span></button>
-    <button type="button" class="xbw-status-tab" data-xbw-tab="bonds" aria-selected="false"><span class="xbw-status-tab-icon">♥</span><span>牵绊</span></button>
-    <button type="button" class="xbw-status-tab" data-xbw-tab="actions" aria-selected="false"><span class="xbw-status-tab-icon">⚡</span><span>资料</span></button>
   </nav>
 </div>

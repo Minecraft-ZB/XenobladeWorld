@@ -8,6 +8,34 @@
   const SETTINGS_KEY = 'xenoblade-world:console:v1';
   const STATUS_ROOT_SELECTOR = '.xbw-status-root, .custom-xbw-status-root';
   const WIKIA_IMAGE_PROXY_BASE = 'https://images.weserv.nl/?url=';
+  const MEDIA_CACHE_NAME = 'xbw-media-v1';
+  const MEDIA_MEMORY_MAX = 96;
+  const MEDIA_PRIMARY_ORIGIN = 'https://pic.91qubaobao.com/';
+  const MEDIA_FALLBACK_HOST = 'img.' + 'ghuaoi.cc.cd';
+  const STATUS_FAILED_TTL_MS = 60000;
+  const XBW_UI_ASSETS = Object.freeze({
+    backdrop: 'https://pic.91qubaobao.com/i/LjNJzMRL9KCW.webp',
+    emblems: Object.freeze({
+      xb1: 'https://pic.91qubaobao.com/i/sm1bYWyLzZDv.webp',
+      xb2: 'https://pic.91qubaobao.com/i/m2Dk4wOfNg51.webp',
+      xb3: 'https://pic.91qubaobao.com/i/hLZmCOyzYTkd.webp',
+      xbx: 'https://pic.91qubaobao.com/i/dV41LVzhztfk.webp',
+      torna: 'https://pic.91qubaobao.com/i/TmDmrgt2EXx4.webp',
+      fc: 'https://pic.91qubaobao.com/i/DMWa4DLNSlQG.webp',
+      fr: 'https://pic.91qubaobao.com/i/SgH6e5mhzV2n.webp',
+      hub: 'https://pic.91qubaobao.com/i/bl2wLcSu4CT8.webp',
+    }),
+  });
+  const WORK_THEME_TOKENS = Object.freeze({
+    xb1: Object.freeze({ accent: '#f5b544', accent2: '#ef4444', glow: 'rgba(239, 92, 68, .42)' }),
+    xb2: Object.freeze({ accent: '#3ee0b5', accent2: '#22d3ee', glow: 'rgba(45, 212, 191, .40)' }),
+    xb3: Object.freeze({ accent: '#fbbf24', accent2: '#22d3ee', glow: 'rgba(251, 191, 36, .36)' }),
+    xbx: Object.freeze({ accent: '#7cb8ff', accent2: '#a78bfa', glow: 'rgba(96, 165, 250, .42)' }),
+    torna: Object.freeze({ accent: '#f2b75b', accent2: '#fb923c', glow: 'rgba(245, 158, 11, .40)' }),
+    fc: Object.freeze({ accent: '#c99bff', accent2: '#34d399', glow: 'rgba(192, 132, 252, .42)' }),
+    fr: Object.freeze({ accent: '#a5b4fc', accent2: '#f472b6', glow: 'rgba(129, 140, 248, .44)' }),
+    hub: Object.freeze({ accent: '#e8cf97', accent2: '#7fe3e0', glow: 'rgba(232, 207, 151, .34)' }),
+  });
   const PYRA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
       'https://static.wikia.nocookie.net/xenoblade/images/6/64/XC2_Pyra_artwork.png/revision/latest?cb=20231007073154',
@@ -48,12 +76,12 @@
   });
   const NIA_XB3_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/d9CydmQeSs9l.png',
+      'https://pic.91qubaobao.com/i/QTBynCfadDD4.webp',
       'https://static.wikia.nocookie.net/xenoblade/images/5/59/Nia_Queen_of_Agnus_Artwork.png/revision/latest?cb=20240901180455',
       'https://static.wikia.nocookie.net/xenoblade/images/d/df/XC3_Nia_Artwork.png/revision/latest?cb=20230720042723',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/ZJ7gK1PyHrk0.png',
+      'https://pic.91qubaobao.com/i/p158zcUi9HTR.webp',
       'https://static.wikia.nocookie.net/xenoblade/images/b/b2/Hero_Nia.png/revision/latest?cb=20240901175903',
     ]),
   });
@@ -87,10 +115,10 @@
   });
   const MELIA_XB3_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/PFoIA63f6685.png',
+      'https://pic.91qubaobao.com/i/5JPU13ovrxOK.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/01e0nQ3rNpZa.png',
+      'https://pic.91qubaobao.com/i/svAIVMS1XzV8.webp',
       'https://static.wikia.nocookie.net/xenoblade/images/b/bd/Hero_Melia.png/revision/latest?cb=20220804153008',
     ]),
   });
@@ -121,348 +149,377 @@
   });
   const SHULK_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/aMm9mH3qAeTV.png',
+      'https://pic.91qubaobao.com/i/zk6VYI357ueC.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/vdlQuu00U1Ok.png',
+      'https://pic.91qubaobao.com/i/ntmhAY7uZHL1.webp',
     ]),
   });
   const SHULK_FR_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/EhktfAe2XaaI.png',
+      'https://pic.91qubaobao.com/i/68zVrcmgmsBm.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/3jPdG4qwFdnK.png',
+      'https://pic.91qubaobao.com/i/LoUDJvNqSYpg.webp',
     ]),
   });
   const FIORA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/89ptXH2eGt2h.png',
+      'https://pic.91qubaobao.com/i/SmS0LLDDwUVa.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/4pB7kcJzGC1D.png',
+      'https://pic.91qubaobao.com/i/P80UmHZB993K.webp',
     ]),
   });
   const REYN_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/e1gkAUpplVKT.png',
+      'https://pic.91qubaobao.com/i/ZA4RpsRsvokm.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/Sqz7dIYVKtQL.png',
+      'https://pic.91qubaobao.com/i/o55XqVGatdXX.webp',
     ]),
   });
   const DUNBAN_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/lKJo1XaeK3XD.png',
+      'https://pic.91qubaobao.com/i/7p0TgXjt4fWb.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/qobVjhUWI4OI.png',
+      'https://pic.91qubaobao.com/i/VcXkuOx3huUZ.webp',
     ]),
   });
   const SHARLA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/hmw7e00GuHZD.png',
+      'https://pic.91qubaobao.com/i/wvayPPBp2sr5.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/zIK0KQvludvi.png',
+      'https://pic.91qubaobao.com/i/4dn87T5tQoH1.webp',
     ]),
   });
   const RIKI_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/BiQUnmb3v1Q4.png',
+      'https://pic.91qubaobao.com/i/ZcJjYMWbUnX5.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/JcF4pD5HJp8B.png',
+      'https://pic.91qubaobao.com/i/RwT5yrxrOHT5.webp',
     ]),
   });
   const ALVIS_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/JUnIVpfJMcFp.png',
+      'https://pic.91qubaobao.com/i/XPvBZVvxxZca.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/pVGHLP2e54pd.png',
+      'https://pic.91qubaobao.com/i/OhG6VGx11tYG.webp',
     ]),
   });
   const REX_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/glSRlZbnL5WO.png',
+      'https://pic.91qubaobao.com/i/fLaEAE3p9IIj.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/Wu03bZPDRQ5L.png',
+      'https://pic.91qubaobao.com/i/s8YwgA84vXlS.webp',
     ]),
   });
   const REX_FR_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/YBrLoYHM8Z1W.png',
+      'https://pic.91qubaobao.com/i/52F4mcQXWn30.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/DqIx3OJ49e6S.png',
+      'https://pic.91qubaobao.com/i/9LiDjKPiL1gX.webp',
     ]),
   });
   const TORA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/MExKkZR5IY10.png',
+      'https://pic.91qubaobao.com/i/yBoEnu5ODvTz.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/Hjg2DTc37G9h.png',
+      'https://pic.91qubaobao.com/i/YdbxNbQbVAsF.webp',
     ]),
   });
   const POPPI_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/FwwxWnJnktbT.png',
+      'https://pic.91qubaobao.com/i/AzcFZ2Cd61uq.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/SGNg7lGnEaoJ.png',
+      'https://pic.91qubaobao.com/i/rrbCYMq3YQkR.webp',
     ]),
   });
   const DROMARCH_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/wro7T2vUEoik.png',
+      'https://pic.91qubaobao.com/i/DJuG7WqP2d2R.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/MFaDXGosaxlw.png',
+      'https://pic.91qubaobao.com/i/nrpfgJMZNsFY.webp',
     ]),
   });
   const MORAG_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/nCvoIuIxoTL2.png',
+      'https://pic.91qubaobao.com/i/i0HGi9Fn1SlE.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/Sm1qEsmQodJQ.png',
+      'https://pic.91qubaobao.com/i/jYP0rgcS8i5i.webp',
     ]),
   });
   const BRIGHID_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/3a4PqYl6F3EX.png',
+      'https://pic.91qubaobao.com/i/JRC1dxhwoti1.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/9h10Rt08h77i.png',
+      'https://pic.91qubaobao.com/i/mIK1EVHQAO44.webp',
     ]),
   });
   const ZEKE_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/sRbspio2IUDE.png',
+      'https://pic.91qubaobao.com/i/1stLPbAGbTxC.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/uvy54GCvi4vt.png',
+      'https://pic.91qubaobao.com/i/lkOzKh0rSxyc.webp',
     ]),
   });
   const PANDORIA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/rO6B71zeNpnu.png',
+      'https://pic.91qubaobao.com/i/wC0SY3zLbB9c.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/F7LYuBDiPw6A.png',
+      'https://pic.91qubaobao.com/i/tcP2sDyNHLKD.webp',
     ]),
   });
   const JIN_XB2_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/MXd5sxFdLxOV.png',
+      'https://pic.91qubaobao.com/i/f01WhEwQ1ZIl.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/eu9p6Wg8Oy26.png',
+      'https://pic.91qubaobao.com/i/QYFIVFA3U3Dg.webp',
     ]),
   });
   const JIN_TORNA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/pHrnEj8tFn7A.png',
+      'https://pic.91qubaobao.com/i/YZCkgLnIaK5D.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/0mXvJpfbOdsf.png',
+      'https://pic.91qubaobao.com/i/oYecYalv0Bjp.webp',
     ]),
   });
   const MALOS_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/XEUc9RfOPqBu.png',
+      'https://pic.91qubaobao.com/i/Bwi7aN2rtiPt.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/NarLHWva7HQf.png',
+      'https://pic.91qubaobao.com/i/z97NPv2O2YD8.webp',
     ]),
   });
   const AZURDA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/rFw4QCc8bBoI.png',
+      'https://pic.91qubaobao.com/i/MH47kasU1SMx.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/gePmhxzqmdGh.png',
+      'https://pic.91qubaobao.com/i/syia6Y0BeM9b.webp',
     ]),
   });
   const AEGAEON_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/4tF8eDapBd2p.png',
+      'https://pic.91qubaobao.com/i/TbbEfe04JO42.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/LAmEWh0ES6Jw.png',
+      'https://pic.91qubaobao.com/i/L58triMRiz25.webp',
     ]),
   });
   const NOAH_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/FpDq3SggLbkT.png',
+      'https://pic.91qubaobao.com/i/guDsI6nPnNVb.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/QcRAx15NKka1.png',
+      'https://pic.91qubaobao.com/i/rH7tZzVGASoL.webp',
     ]),
   });
   const TAION_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/ZlGDINBExtmm.png',
+      'https://pic.91qubaobao.com/i/ahqq1O9xmyZG.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/STRPa375feVy.png',
+      'https://pic.91qubaobao.com/i/U4uFgEWh7b8L.webp',
     ]),
   });
   const LANZ_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/24HuaQTROJHY.png',
+      'https://pic.91qubaobao.com/i/PLbC7kh1OHDJ.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/EVeS409ATaQ6.png',
+      'https://pic.91qubaobao.com/i/jVXL3onGFmoc.webp',
     ]),
   });
   const RIKU_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/Wlrp4WN1jQFb.png',
+      'https://pic.91qubaobao.com/i/2cpPj4MGUN7u.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/txleLQE5wVZN.png',
+      'https://pic.91qubaobao.com/i/3R1e737WW0b2.webp',
     ]),
   });
   const MANANA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/Sdhqh7UyeNwa.png',
+      'https://pic.91qubaobao.com/i/d9xBwvA3Qd8j.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/vtVBFojVzHRO.png',
+      'https://pic.91qubaobao.com/i/aHZN7u2kxBnj.webp',
     ]),
   });
   const ELMA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/aE9AO0ZVAWRY.png',
+      'https://pic.91qubaobao.com/i/tmh8LRIL3o92.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/M8fBUpMwJ2IC.png',
+      'https://pic.91qubaobao.com/i/shSpnyraJn6B.webp',
     ]),
   });
   const LIN_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/3Pekwz7CPvhx.png',
+      'https://pic.91qubaobao.com/i/gzt9v25xxH7H.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/5DLEkJ5gTFZm.png',
+      'https://pic.91qubaobao.com/i/Cn7Cf92E8QGx.webp',
     ]),
   });
   const IRINA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/y00cxPZVjPkR.png',
+      'https://pic.91qubaobao.com/i/Z10KCi7ytLFp.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/aArkypkl4FN4.png',
+      'https://pic.91qubaobao.com/i/5bc7pHYCQU0h.webp',
     ]),
   });
   const DOUG_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/GBP5F5mMnDG4.png',
+      'https://pic.91qubaobao.com/i/KCm9Uw7QyKr1.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/ETyYvqgYR56s.png',
+      'https://pic.91qubaobao.com/i/0IFELWvkVTx4.webp',
     ]),
   });
   const CROSS_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/GhLPYjWWTfQy.png',
+      'https://pic.91qubaobao.com/i/0u0AV5YZ7Z19.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/OEde4M7is8z9.png',
+      'https://pic.91qubaobao.com/i/MT0d72Ia7cPY.webp',
     ]),
   });
   const LORA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/449O0irlBA35.png',
+      'https://pic.91qubaobao.com/i/Nby4MaBj56dS.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/FlCNt9CGoBKY.png',
+      'https://pic.91qubaobao.com/i/XhG3vR9UkUZ7.webp',
     ]),
   });
   const ADDAM_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/e15qCWjw74SE.png',
+      'https://pic.91qubaobao.com/i/IEzd0RFxmA41.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/lZ6375GbLQft.png',
+      'https://pic.91qubaobao.com/i/DTxDInB1JSLV.webp',
     ]),
   });
   const HAZE_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/NlF05k3Rd7cp.png',
+      'https://pic.91qubaobao.com/i/3H4cutESeqS2.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/H8MqDWC33X6m.png',
+      'https://pic.91qubaobao.com/i/c4CaDj0wGs1c.webp',
     ]),
   });
   const HUGO_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/uhKplURTBPI0.png',
+      'https://pic.91qubaobao.com/i/dBhw1Es4PUZq.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/YhAT59wlgHYI.png',
+      'https://pic.91qubaobao.com/i/p0DwuapAwaEr.webp',
     ]),
   });
   const MIKHAIL_TORNA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/LROYIYoGLPww.png',
+      'https://pic.91qubaobao.com/i/noJHGM6ht1RB.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/Yj7iptt02Y0O.png',
+      'https://pic.91qubaobao.com/i/yFIYiXg1rY5b.webp',
     ]),
   });
   const KINO_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/6YL1UGvSnEDH.png',
+      'https://pic.91qubaobao.com/i/MHWfKaajN1RS.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/evVmzxs0160X.png',
+      'https://pic.91qubaobao.com/i/TBx7vIG0oJg2.webp',
     ]),
   });
   const NENE_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/S65L507fBL0x.png',
+      'https://pic.91qubaobao.com/i/sKPlM1Mfn4Ut.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/UUl2hsym2le6.png',
+      'https://pic.91qubaobao.com/i/50n3CIdZYhqh.webp',
     ]),
   });
   const TYREA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/tLC4ja2C0Ymq.png',
+      'https://pic.91qubaobao.com/i/ZzTa6p870yYU.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/uPjjC71T1Jlo.png',
+      'https://pic.91qubaobao.com/i/u3us64XqfpOW.webp',
     ]),
   });
   const MATTHEW_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/qsjLwc6lyqUM.png',
+      'https://pic.91qubaobao.com/i/vYP5Ty7NJUK2.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/pN78Lo0sC3cT.png',
+      'https://pic.91qubaobao.com/i/6yNHrzrWjI34.webp',
     ]),
   });
   const NIKOL_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/NaRQnqvo0JyD.png',
+      'https://pic.91qubaobao.com/i/g0v4aVwbK3zT.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/phu0qwEtOmcH.png',
+      'https://pic.91qubaobao.com/i/nt9xmAXBVJri.webp',
     ]),
   });
   const NAEL_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/7twwXpeiujtH.png',
+      'https://pic.91qubaobao.com/i/pUw9mnFwsHTc.webp',
     ]),
     avatars: Object.freeze([
-      'https://img.ghuaoi.cc.cd/i/wXoDcHTsyfYo.png',
+      'https://pic.91qubaobao.com/i/WFiXqUM6vL23.webp',
     ]),
   });
+  const RARE_BLADE_VISUAL_ENTRIES = [
+    ['XB2-BLADE-KOSMOS-001', ['KOS-MOS Re:', 'KOS-MOS'], 'https://pic.91qubaobao.com/i/vbc3kxLo0pBd.webp'],
+    ['XB2-BLADE-TELOS-001', ['T-elos Re:', 'T-elos'], 'https://pic.91qubaobao.com/i/RW25Q6YPQtua.webp'],
+    ['XB2-BLADE-ZENOBIA-001', ['婆娑罗', 'Zenobia'], 'https://pic.91qubaobao.com/i/VFm2uqlPG3lM.webp'],
+    ['XB2-BLADE-ADENINE-001', ['式', 'Adenine'], 'https://pic.91qubaobao.com/i/U8OLVeZNTSgD.webp'],
+    ['XB2-BLADE-AGATE-001', ['玛瑙', 'Agate'], 'https://pic.91qubaobao.com/i/FJMnSWdOnzVb.webp'],
+    ['XB2-BLADE-AZAMI-001', ['蓟', 'Azami'], 'https://pic.91qubaobao.com/i/97WU0Rykrj86.webp'],
+    ['XB2-BLADE-VALE-001', ['鸣', 'Vale'], 'https://pic.91qubaobao.com/i/AEta0fY5XGYq.webp'],
+    ['XB2-BLADE-PERUN-001', ['红莲', 'Perun'], 'https://pic.91qubaobao.com/i/P5aP2oQeicMa.webp'],
+    ['XB2-BLADE-DAHLIA-001', ['月', 'Dahlia'], 'https://pic.91qubaobao.com/i/B43BnujxmGYr.webp'],
+    ['XB2-BLADE-NEWT-001', ['纽兹', 'Newt'], 'https://pic.91qubaobao.com/i/NfLVwn1KlJtQ.webp'],
+    ['XB2-BLADE-NIM-001', ['宇迦', 'Nim'], 'https://pic.91qubaobao.com/i/RDGKdBFZFqp8.webp'],
+    ['XB2-BLADE-KASANDRA-001', ['重音', 'Kasandra'], 'https://pic.91qubaobao.com/i/E4mdh4P5Cxw5.webp'],
+    ['XB2-BLADE-KORA-001', ['结', 'Kora'], 'https://pic.91qubaobao.com/i/9DiyoRN2VCvi.webp'],
+    ['XB2-BLADE-FINCH-001', ['伊吹', 'Finch'], 'https://pic.91qubaobao.com/i/QJ3WRM30exuQ.webp'],
+    ['XB2-BLADE-FLOREN-001', ['萤', 'Floren'], 'https://pic.91qubaobao.com/i/7K3cKRCAbLkC.webp'],
+    ['XB2-BLADE-DAGAS-001', ['时叶', 'Dagas'], 'https://pic.91qubaobao.com/i/E0l21MZh2tJE.webp'],
+    ['XB2-BLADE-PERCEVAL-001', ['宫比罗', 'Perceval'], 'https://pic.91qubaobao.com/i/rDFDlw0X9KwI.webp'],
+    ['XB2-BLADE-GODFREY-001', ['雄黄', 'Godfrey'], 'https://pic.91qubaobao.com/i/ieRD9eGiTc5y.webp'],
+    ['XB2-BLADE-GORG-001', ['八重切', 'Gorg'], 'https://pic.91qubaobao.com/i/VOw66vLalh19.webp'],
+    ['XB2-BLADE-BOREAS-001', ['韦驮天', 'Boreas'], 'https://pic.91qubaobao.com/i/OSeFWZ5qccpB.webp'],
+    ['XB2-BLADE-ELECTRA-001', ['雷鼓', 'Electra'], 'https://pic.91qubaobao.com/i/rwXU0IRZUghT.webp'],
+    ['XB2-BLADE-URSULA-001', ['七冰', 'Ursula'], 'https://pic.91qubaobao.com/i/q2MYitzjd9R2.webp'],
+  ].reduce((acc, [id, aliases, url]) => {
+    const asset = Object.freeze({ portraits: Object.freeze([]), avatars: Object.freeze([url]) });
+    acc[id] = asset;
+    aliases.forEach(alias => { acc[alias] = asset; });
+    return acc;
+  }, {});
   const CHARACTER_VISUAL_ASSETS = Object.freeze({
     // Exact canonical & shared IDs
     'XB1-CHAR-SHULK-001': SHULK_VISUAL_ASSETS,
@@ -614,6 +671,7 @@
     A: A_VISUAL_ASSETS,
     娜艾尔: NAEL_VISUAL_ASSETS,
     奈尔: NAEL_VISUAL_ASSETS,
+    ...RARE_BLADE_VISUAL_ENTRIES,
   });
   const AFFECTION_STAGES = Object.freeze([
     { min: -100, max: -91, name: '仇恨憎恶', attitude: '称呼：只以“敌人”指代；语气：压低声量、短句打断，句尾带明确拒绝；行为：当面阻止玩家同行，并在玩家靠近时举起武器；边界：玩家解释、示好或靠近时立即攻击或驱逐；变化原因：正文已经发生该角色认定玩家不可共存的敌对事件。' },
@@ -961,6 +1019,7 @@
   let statusUiVisible = true;
   let statusBarCollapsed = true;
   let statusActiveTab = 'status';
+  let statusRoleSubtab = 'status';
   let statusSelectedCharacterId = '';
   const statusViewByChat = new Map();
   const statusVisualIndex = new Map();
@@ -1235,6 +1294,7 @@
     .xbw-status-avatar-image,.custom-xbw-status-avatar-image{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;object-fit:cover;object-position:center top;image-rendering:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0)}
     .xbw-status-avatar-frame:not(.has-image)>.xbw-status-avatar-image,.custom-xbw-status-avatar-frame:not(.custom-has-image):not(.has-image)>.custom-xbw-status-avatar-image{display:none}
     .xbw-status-avatar-frame>.xbw-status-monogram,.custom-xbw-status-avatar-frame>.custom-xbw-status-monogram{position:relative;z-index:1}
+    .xbw-status-root img.xbw-img-pending,.custom-xbw-status-root img.xbw-img-pending,.xbw-img-pending{opacity:0!important;transition:none!important}
     .xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-topbar,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-topbar,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-player-rail,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-player-rail,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-relation-rail,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-relation-rail,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-footer,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-footer{background:rgba(10,9,14,.54);backdrop-filter:blur(8px)}
     .xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-panes,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-panes{background:rgba(7,7,11,.12)}
     .xbw-status-root.has-portrait .xbw-status-pane,.custom-xbw-status-root.has-portrait .custom-xbw-status-pane{background:rgba(7,7,11,.18)}
@@ -1679,6 +1739,136 @@
 .xbw-status-ledger-title,.custom-xbw-status-ledger-title{font-size:11.5px;font-weight:800;color:#d8b4fe}
 .xbw-status-ledger-item,.custom-xbw-status-ledger-item{padding:5px 8px;border-radius:4px;border:1px solid rgba(139,130,170,.16);background:rgba(13,13,20,.64);color:#cbd5e1;font-size:11.5px;line-height:1.45;overflow-wrap:anywhere}
 @media(max-width:720px){.xbw-inv-wallet-inline,.custom-xbw-inv-wallet-inline{justify-content:flex-start}.xbw-inv-subfilters,.custom-xbw-inv-subfilters{flex-wrap:wrap;gap:4px 10px;overflow-x:hidden}.xbw-inv-subfilter,.custom-xbw-inv-subfilter{max-width:100%;white-space:normal;text-align:left}.xbw-inv-split,.custom-xbw-inv-split{grid-template-columns:minmax(0,1fr);max-height:none}.xbw-inv-list,.custom-xbw-inv-list{max-height:210px;border-right:0;border-bottom:1px solid rgba(139,130,170,.2)}.xbw-inv-detail,.custom-xbw-inv-detail{padding:10px}.xbw-status-inv-owners,.custom-xbw-status-inv-owners{padding:6px 8px;gap:5px}.xbw-status-inv-owner-chip,.custom-xbw-status-inv-owner-chip{padding:3px 7px;font-size:11px;flex-wrap:wrap}}
+.xbw-status-root[data-xbw-layout="v3"],.custom-xbw-status-root[data-xbw-layout="v3"]{--xbw-work-accent:#e8cf97;--xbw-work-accent-2:#7fe3e0;--xbw-work-glow:rgba(232, 207, 151, .34);--xbw-gold:#e8cf97;--xbw-gold-line:rgba(232, 207, 151, .18);--xbw-ether:#7fe3e0;--xbw-hud-edge:rgba(255, 240, 214, .12);--xbw-hud-recess:inset 0 1px 2px rgba(0, 0, 0, .62), inset 0 -1px 0 rgba(255, 240, 214, .04);isolation:isolate;border-color:rgba(232, 207, 151, .22);background-color:#0b0a10;background-image:linear-gradient(180deg, rgba(15, 13, 21, .9) 0%, rgba(9, 8, 13, .95) 100%), url("https://pic.91qubaobao.com/i/LjNJzMRL9KCW.webp");background-size:cover;background-position:center top;background-repeat:no-repeat;box-shadow:inset 0 1px 0 var(--xbw-hud-edge), 0 0 0 1px rgba(0, 0, 0, .55), 0 22px 60px rgba(0, 0, 0, .55), 0 0 46px -20px var(--xbw-work-glow)}
+.xbw-status-root[data-xbw-layout="v3"]::before,.custom-xbw-status-root[data-xbw-layout="v3"]::before{content:'';position:absolute;top:0;left:7%;right:7%;height:1px;z-index:8;pointer-events:none;background:linear-gradient(90deg, transparent, var(--xbw-work-accent) 30%, var(--xbw-gold) 50%, var(--xbw-work-accent-2) 70%, transparent);opacity:.72}
+.xbw-status-root .xbw-status-ui-restore,.custom-xbw-status-root .custom-xbw-status-ui-restore{position:absolute;top:10px;right:10px;z-index:7;display:none}
+.xbw-status-root.has-portrait[data-ui-visible="false"] .xbw-status-ui-restore,.custom-xbw-status-root.has-portrait[data-ui-visible="false"] .custom-xbw-status-ui-restore,.xbw-status-root.has-custom-bg[data-ui-visible="false"] .xbw-status-ui-restore,.custom-xbw-status-root.has-custom-bg[data-ui-visible="false"] .custom-xbw-status-ui-restore{display:inline-flex}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar{position:relative;flex-wrap:wrap;row-gap:8px;column-gap:12px;align-items:center;border-bottom-color:var(--xbw-gold-line);background:linear-gradient(180deg, rgba(27, 24, 35, .95) 0%, rgba(11, 10, 16, .97) 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .07), 0 10px 20px -14px rgba(0, 0, 0, .85)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar::after,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar::after{content:'';position:absolute;left:0;right:0;bottom:-1px;height:1px;pointer-events:none;background:linear-gradient(90deg, transparent 0%, var(--xbw-work-accent) 20%, var(--xbw-gold) 50%, var(--xbw-work-accent-2) 80%, transparent 100%);opacity:.52}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-location-wrap,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-location-wrap{flex:1 1 260px;min-width:0;max-width:100%;align-items:center}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-location,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-location{color:#fbf3e2}
+.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]) .xbw-status-world-meta,.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]) .custom-xbw-status-world-meta{display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:6px;margin-left:auto;max-width:100%}
+.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions,.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions{flex-wrap:wrap;gap:6px;max-width:100%}
+.xbw-status-emblem,.custom-xbw-status-emblem{position:relative;flex:0 0 auto;display:inline-grid;place-items:center;width:30px;height:30px;margin:-3px 1px -3px -3px;border-radius:50%;background:radial-gradient(circle at 50% 46%, var(--xbw-work-glow, rgba(232, 207, 151, .34)) 0%, transparent 70%);pointer-events:none}
+.xbw-status-emblem:not(.has-image):not(.custom-has-image),.custom-xbw-status-emblem:not(.has-image):not(.custom-has-image){display:none}
+.xbw-status-emblem-image,.custom-xbw-status-emblem-image{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px rgba(0, 0, 0, .75)) drop-shadow(0 0 6px var(--xbw-work-glow, rgba(232, 207, 151, .34)))}
+.xbw-status-emblem.has-image + .xbw-status-pin,.custom-xbw-status-emblem.has-image + .custom-xbw-status-pin,.xbw-status-emblem.custom-has-image + .xbw-status-pin,.custom-xbw-status-emblem.custom-has-image + .custom-xbw-status-pin{display:none}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-time,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-time,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-mode,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-mode{border-color:rgba(0, 0, 0, .55);background:linear-gradient(180deg, #0f0e15 0%, #16141d 100%);color:#efe6d4;box-shadow:var(--xbw-hud-recess);font-variant-numeric:tabular-nums}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-mode,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-mode{color:var(--xbw-work-accent);border-color:rgba(232, 207, 151, .2);background:linear-gradient(180deg, #100e16 0%, #191621 100%)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-quick-button,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-quick-button{border-color:rgba(232, 207, 151, .26);background:linear-gradient(180deg, #25212f 0%, #15131c 100%);color:#f2e7d0;box-shadow:inset 0 1px 0 rgba(255, 240, 214, .1), 0 2px 6px rgba(0, 0, 0, .45);transition:border-color .16s ease, box-shadow .16s ease, transform .16s ease, color .16s ease}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-quick-button:hover,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-quick-button:hover{border-color:var(--xbw-work-accent);color:#fffaf0;box-shadow:inset 0 1px 0 rgba(255, 240, 214, .14), 0 4px 12px rgba(0, 0, 0, .5), 0 0 12px -3px var(--xbw-work-glow)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar .xbw-status-quick-button:hover,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar .custom-xbw-status-quick-button:hover{transform:translateY(-1px)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-quick-button:active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-quick-button:active{transform:translateY(0);box-shadow:inset 0 2px 5px rgba(0, 0, 0, .65)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-quick-button:focus-visible,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-quick-button:focus-visible{outline:2px solid var(--xbw-work-accent);outline-offset:2px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-quick-button[data-xbw-status-action="toggle-collapse"],.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-quick-button[data-xbw-status-action="toggle-collapse"]{display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.xbw-status-collapse-chevron,.custom-xbw-status-collapse-chevron{display:inline-block;font-size:11px;line-height:1;color:var(--xbw-work-accent, #e8cf97);transition:transform .18s ease, color .18s ease}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-player-rail,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-player-rail,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-relation-rail{border-bottom-color:rgba(232, 207, 151, .14);background:linear-gradient(180deg, rgba(19, 17, 26, .92) 0%, rgba(13, 12, 19, .96) 100%)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-pane[data-xbw-pane="status"] > .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-pane[data-xbw-pane="status"] > .custom-xbw-status-relation-rail{min-height:0;padding:6px 8px;border:1px solid rgba(232, 207, 151, .16);border-radius:8px;background:linear-gradient(180deg, rgba(24, 21, 33, .88) 0%, rgba(14, 13, 21, .94) 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .05), 0 6px 16px -12px rgba(0, 0, 0, .7)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-rail-label,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-rail-label{color:#d8c7a3}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-chip,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-chip{border-color:rgba(232, 207, 151, .16);background:linear-gradient(180deg, #1f1b28 0%, #14121a 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .06), 0 2px 5px rgba(0, 0, 0, .4);transition:border-color .16s ease, box-shadow .16s ease, background .16s ease}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-chip:hover,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-chip:hover{border-color:rgba(232, 207, 151, .4)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-chip.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-chip.is-active{border-color:var(--xbw-work-accent);background:linear-gradient(180deg, #2c2534 0%, #1a1621 100%);color:#fffaf0;box-shadow:inset 0 1px 0 rgba(255, 240, 214, .12), inset 0 -2px 0 var(--xbw-work-accent), 0 0 14px -4px var(--xbw-work-glow)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-chip:focus-visible,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-chip:focus-visible{outline-color:var(--xbw-work-accent)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-pane,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-pane{background:linear-gradient(180deg, rgba(16, 14, 23, .92) 0%, rgba(11, 10, 16, .96) 100%)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-status-content,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-status-content{display:grid;grid-template-columns:minmax(0, 1fr);gap:10px;min-width:0}
+.xbw-status-subtabs,.custom-xbw-status-subtabs{display:grid;grid-template-columns:repeat(3, minmax(0, 1fr));gap:5px;padding:4px;border:1px solid rgba(232, 207, 151, .18);border-radius:9px;background:linear-gradient(180deg, #0b0a10 0%, #121019 100%);box-shadow:var(--xbw-hud-recess)}
+.xbw-status-subtab,.custom-xbw-status-subtab{appearance:none;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:5px;min-width:0;min-height:34px;margin:0;padding:6px 10px;border:1px solid transparent;border-radius:6px;background:transparent;color:#a9a1b6;font:700 12.5px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:color .16s ease, background .16s ease, border-color .16s ease, box-shadow .16s ease}
+.xbw-status-subtab:hover,.custom-xbw-status-subtab:hover{color:#f6ecd6;background:rgba(232, 207, 151, .06)}
+.xbw-status-subtab.is-active,.custom-xbw-status-subtab.is-active{border-color:var(--xbw-work-accent, #e8cf97);background:linear-gradient(180deg, rgba(44, 37, 55, .94) 0%, rgba(22, 19, 30, .96) 100%);color:#fff9ec;box-shadow:inset 0 1px 0 rgba(255, 240, 214, .12), 0 0 14px -5px var(--xbw-work-glow, rgba(232, 207, 151, .34))}
+.xbw-status-subtab:focus-visible,.custom-xbw-status-subtab:focus-visible{outline:2px solid var(--xbw-work-accent, #e8cf97);outline-offset:2px}
+.xbw-status-role-view,.custom-xbw-status-role-view{display:grid;grid-template-columns:minmax(0, 1fr);gap:10px;min-width:0}
+.xbw-status-role-view[hidden],.custom-xbw-status-role-view[hidden]{display:none !important}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-current{border-color:rgba(232, 207, 151, .2);background:linear-gradient(135deg, rgba(35, 29, 44, .92) 0%, rgba(21, 18, 28, .94) 52%, rgba(14, 13, 20, .96) 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .08), 0 0 0 1px rgba(0, 0, 0, .35), 0 16px 32px -20px rgba(0, 0, 0, .9)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-current::after,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-current::after{width:54%;background:radial-gradient(ellipse at 100% 0%, var(--xbw-work-glow) 0%, transparent 64%);opacity:.55}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-monogram,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-monogram{border-color:rgba(232, 207, 151, .38);box-shadow:inset 0 0 0 1px rgba(255, 255, 255, .04), 0 0 0 3px rgba(0, 0, 0, .45), 0 0 18px -3px var(--xbw-work-glow)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-avatar-frame.has-image:hover,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-avatar-frame.has-image:hover,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-avatar-frame.custom-has-image:hover,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-avatar-frame.custom-has-image:hover{border-color:var(--xbw-work-accent);box-shadow:0 0 0 2px var(--xbw-work-glow)}
+.xbw-status-root[data-xbw-layout="v3"] [data-field="name"].xbw-status-name,.custom-xbw-status-root[data-xbw-layout="v3"] [data-field="name"].custom-xbw-status-name,.xbw-status-root[data-xbw-layout="v3"] [data-field="name"] .xbw-status-name,.custom-xbw-status-root[data-xbw-layout="v3"] [data-field="name"] .custom-xbw-status-name{color:#fbf4e6}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-role,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-role{border-color:rgba(232, 207, 151, .22);background:linear-gradient(180deg, rgba(24, 21, 32, .94) 0%, rgba(16, 14, 22, .96) 100%);color:#e6dac3}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-affection,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-affection{border-color:rgba(232, 207, 151, .26);background:linear-gradient(180deg, rgba(14, 12, 19, .86) 0%, rgba(24, 20, 30, .8) 100%);box-shadow:var(--xbw-hud-recess), 0 0 16px -8px var(--xbw-work-glow)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-section{border-color:rgba(232, 207, 151, .14);background:linear-gradient(180deg, rgba(34, 30, 42, .52) 0%, rgba(20, 18, 26, 0) 46%), #14121a;box-shadow:inset 0 1px 0 rgba(255, 240, 214, .055), 0 12px 24px -16px rgba(0, 0, 0, .8)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-section h4,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-section h4{position:relative;padding-left:22px;border-color:rgba(232, 207, 151, .12);background:linear-gradient(90deg, rgba(232, 207, 151, .08) 0%, transparent 62%);color:#f6e7c8;letter-spacing:.4px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-section h4::before,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-section h4::before{content:'';position:absolute;left:11px;top:50%;width:3px;height:14px;margin-top:-7px;border-radius:99px;background:linear-gradient(180deg, var(--xbw-gold), var(--xbw-work-accent));box-shadow:0 0 8px var(--xbw-work-glow)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-badge,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-badge,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-metric{border-color:rgba(0, 0, 0, .5);box-shadow:var(--xbw-hud-recess)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-detail,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-detail{border-color:rgba(232, 207, 151, .08)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-detail strong,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-detail strong,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-kv strong,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-kv strong{color:#fbf4e6}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-combat-detail strong,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-combat-detail strong{color:var(--xbw-work-accent)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-quote,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-quote{border-left-color:var(--xbw-work-accent);box-shadow:var(--xbw-hud-recess)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-list-row,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-list-row{border-color:rgba(232, 207, 151, .11);background:linear-gradient(180deg, rgba(19, 17, 26, .92) 0%, rgba(13, 12, 18, .96) 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .03)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-td-item,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-td-item{border-color:rgba(232, 207, 151, .15);background:linear-gradient(180deg, rgba(22, 20, 31, .88) 0%, rgba(14, 13, 21, .92) 100%);box-shadow:var(--xbw-hud-recess)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-inv-owners,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-inv-owners,.xbw-status-root[data-xbw-layout="v3"] .xbw-inv-shell,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-inv-shell{border-color:rgba(232, 207, 151, .16);background:linear-gradient(180deg, rgba(25, 22, 34, .88) 0%, rgba(14, 13, 20, .94) 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .05), 0 8px 20px -14px rgba(0, 0, 0, .75)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-inv-owner-chip.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-inv-owner-chip.is-active,.xbw-status-root[data-xbw-layout="v3"] .xbw-inv-subtab.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-inv-subtab.is-active{border-color:var(--xbw-work-accent);background:linear-gradient(180deg, rgba(44, 37, 56, .95) 0%, rgba(25, 21, 34, .95) 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .12), inset 0 -2px 0 var(--xbw-work-accent);color:#fffaf0}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-inv-split,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-inv-split{border-color:rgba(232, 207, 151, .15);background:rgba(10, 9, 15, .86);box-shadow:var(--xbw-hud-recess)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-inv-row.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-inv-row.is-active{border-left-color:var(--xbw-work-accent);background:linear-gradient(90deg, rgba(232, 207, 151, .14) 0%, rgba(127, 227, 224, .06) 100%)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-inv-subfilter.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-inv-subfilter.is-active{border-bottom-color:var(--xbw-work-accent)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-inv-sec-title,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-inv-sec-title{color:var(--xbw-gold)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-portrait-scrim,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-portrait-scrim{box-shadow:inset 0 0 120px 24px rgba(5, 4, 8, .6), inset 0 -90px 120px -60px var(--xbw-work-glow)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-topbar,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-topbar{background:linear-gradient(180deg, rgba(24, 21, 32, .72) 0%, rgba(10, 9, 15, .6) 100%)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-player-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-player-rail,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-relation-rail,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-player-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-player-rail,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-relation-rail,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-pane[data-xbw-pane="status"] > .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-pane[data-xbw-pane="status"] > .custom-xbw-status-relation-rail,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-pane[data-xbw-pane="status"] > .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-pane[data-xbw-pane="status"] > .custom-xbw-status-relation-rail{background:rgba(17, 16, 23, .56)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-subtabs,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-subtabs{background:rgba(11, 10, 16, .62)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-status-content > .custom-xbw-status-role-view,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-status-content > .custom-xbw-status-role-view,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-status-content > .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-status-content > .custom-xbw-status-subtabs,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-status-content > .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-status-content > .custom-xbw-status-subtabs{backdrop-filter:none;-webkit-backdrop-filter:none}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-status-content > .custom-xbw-status-role-view,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-status-content > .custom-xbw-status-role-view{background:transparent;box-shadow:none}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-chip,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-chip,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-chip,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-chip{background:rgba(23, 21, 30, .54)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-pane,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-pane,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-pane,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-pane{background:rgba(7, 7, 11, .16)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-current,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-current{background:linear-gradient(135deg, rgba(33, 25, 38, .54) 0%, rgba(21, 19, 28, .36) 48%, rgba(14, 13, 20, .3) 100%)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-metric,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-metric{background:rgba(21, 19, 28, .38)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-section,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-section{background:linear-gradient(180deg, rgba(34, 30, 42, .46) 0%, rgba(20, 18, 26, .34) 100%)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-list-row,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-list-row,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-list-row,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-list-row{background:rgba(16, 15, 21, .4)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-badge,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-badge,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-badge,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-badge{background:rgba(23, 21, 30, .46)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-footer,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-footer{background:linear-gradient(180deg, rgba(14, 12, 20, .68) 0%, rgba(8, 7, 12, .74) 100%)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-footer{border-top-color:var(--xbw-gold-line);background:linear-gradient(180deg, #0c0b11 0%, #08070c 100%);box-shadow:inset 0 2px 7px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 240, 214, .05)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab{position:relative;border-top-color:transparent;background:linear-gradient(180deg, rgba(255, 255, 255, .018) 0%, rgba(0, 0, 0, .1) 100%);transition:color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab:hover,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab:hover{color:#f1e5c9;background:linear-gradient(180deg, rgba(232, 207, 151, .065) 0%, rgba(0, 0, 0, .08) 100%)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab::before,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab::before{content:'';position:absolute;left:20%;right:20%;top:0;height:2px;border-radius:0 0 3px 3px;background:linear-gradient(90deg, transparent, var(--xbw-work-accent), transparent);opacity:0;transform:scaleX(.35);transition:opacity .22s ease, transform .22s ease;pointer-events:none}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab.is-active{border-top-color:transparent;color:#fff8ea;background:linear-gradient(180deg, rgba(42, 36, 50, .97) 0%, rgba(20, 18, 26, .98) 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .1), 0 -8px 18px -10px var(--xbw-work-glow);transform:translateY(-1px)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab.is-active::before,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab.is-active::before{opacity:1;transform:scaleX(1);box-shadow:0 0 10px var(--xbw-work-glow)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab.is-active .xbw-status-tab-icon,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab.is-active .custom-xbw-status-tab-icon{color:var(--xbw-work-accent);filter:drop-shadow(0 0 6px var(--xbw-work-glow))}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab:focus-visible,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab:focus-visible{outline:2px solid var(--xbw-work-accent);outline-offset:-3px}
+#xbw-console-overlay{--xbw-work-accent:#e8cf97;--xbw-work-accent-2:#7fe3e0;--xbw-work-glow:rgba(232, 207, 151, .34);--xbw-gold:#e8cf97}
+#xbw-console-overlay .xbw-console-modal{border-color:rgba(232, 207, 151, .22);background-color:#0c0b12;background-image:linear-gradient(180deg, rgba(19, 17, 26, .96) 0%, rgba(10, 9, 15, .98) 100%), url("https://pic.91qubaobao.com/i/LjNJzMRL9KCW.webp");background-size:cover;background-position:center;background-repeat:no-repeat;box-shadow:inset 0 1px 0 rgba(255, 240, 214, .12), 0 0 0 1px rgba(0, 0, 0, .6), 0 32px 90px rgba(0, 0, 0, .72), 0 0 64px -26px var(--xbw-work-glow)}
+#xbw-console-overlay .xbw-console-modal::before{height:1px;background:linear-gradient(90deg, transparent, var(--xbw-work-accent) 26%, var(--xbw-gold) 50%, var(--xbw-work-accent-2) 74%, transparent);box-shadow:0 0 12px var(--xbw-work-glow)}
+#xbw-console-overlay .xbw-console-header{border-bottom-color:rgba(232, 207, 151, .16);background:radial-gradient(ellipse at 0% 0%, var(--xbw-work-glow) 0%, transparent 56%), linear-gradient(180deg, rgba(30, 26, 40, .9) 0%, rgba(14, 13, 20, .94) 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .06), 0 10px 22px -16px rgba(0, 0, 0, .85)}
+#xbw-console-overlay .xbw-console-brand{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 auto}
+#xbw-console-overlay .xbw-console-brand-text{min-width:0}
+#xbw-console-overlay .xbw-console-emblem{flex:0 0 auto;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:radial-gradient(circle at 50% 46%, var(--xbw-work-glow) 0%, transparent 70%);pointer-events:none}
+#xbw-console-overlay .xbw-console-emblem.is-emblem-missing{display:none}
+#xbw-console-overlay .xbw-console-emblem img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0, 0, 0, .7)) drop-shadow(0 0 10px var(--xbw-work-glow))}
+#xbw-console-overlay .xbw-console-kicker{color:var(--xbw-gold);letter-spacing:3px}
+#xbw-console-overlay .xbw-console-header h3{color:#fcf5e6;overflow-wrap:anywhere}
+#xbw-console-overlay .xbw-console-header p{overflow-wrap:anywhere}
+#xbw-console-overlay .xbw-console-close{border-color:rgba(232, 207, 151, .26);background:linear-gradient(180deg, #26212f 0%, #15131c 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .1), 0 2px 6px rgba(0, 0, 0, .45)}
+#xbw-console-overlay .xbw-console-close:hover{border-color:var(--xbw-work-accent);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .14), 0 0 12px -3px var(--xbw-work-glow)}
+#xbw-console-overlay .xbw-console-close:focus-visible{outline:2px solid var(--xbw-work-accent);outline-offset:2px}
+#xbw-console-overlay .xbw-console-panel,#xbw-console-overlay .xbw-vis-section,#xbw-console-overlay .xbw-vis-hero,#xbw-console-overlay .xbw-worldbook-row{border-color:rgba(232, 207, 151, .16);background-image:linear-gradient(180deg, rgba(36, 32, 46, .48) 0%, rgba(16, 14, 22, .12) 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .055), 0 12px 24px -18px rgba(0, 0, 0, .85)}
+#xbw-console-overlay .xbw-worldbook-row:hover,#xbw-console-overlay .xbw-vis-card:hover{border-color:rgba(232, 207, 151, .38)}
+#xbw-console-overlay .xbw-vis-card{border-color:rgba(232, 207, 151, .15);background:linear-gradient(180deg, #15131e 0%, #0c0b12 100%);box-shadow:inset 0 1px 0 rgba(255, 240, 214, .04), 0 6px 16px -12px rgba(0, 0, 0, .75)}
+#xbw-console-overlay .xbw-stat{border-color:rgba(0, 0, 0, .5);background:linear-gradient(180deg, rgba(12, 11, 18, .92) 0%, rgba(22, 20, 30, .88) 100%);box-shadow:inset 0 1px 2px rgba(0, 0, 0, .6), inset 0 -1px 0 rgba(255, 240, 214, .04)}
+#xbw-console-overlay .xbw-console-modal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]),#xbw-console-overlay .xbw-console-modal textarea{appearance:none;-webkit-appearance:none;width:100%;min-width:0;min-height:36px;margin:0;background-color:rgba(10, 15, 26, .88) !important;background-image:none !important;color:#eef4ff !important;-webkit-text-fill-color:#eef4ff;border:1px solid rgba(138, 174, 224, .28) !important;border-radius:10px;padding:8px 11px;box-shadow:inset 0 1px 2px rgba(0, 0, 0, .62), inset 0 -1px 0 rgba(255, 240, 214, .04);outline:none}
+#xbw-console-overlay .xbw-console-modal select{background-color:rgba(10, 15, 26, .88) !important;color:#eef4ff !important;border:1px solid rgba(138, 174, 224, .28) !important;border-radius:10px;box-shadow:inset 0 1px 2px rgba(0, 0, 0, .62), inset 0 -1px 0 rgba(255, 240, 214, .04)}
+#xbw-console-overlay .xbw-console-modal input::placeholder,#xbw-console-overlay .xbw-console-modal textarea::placeholder{color:rgba(186, 204, 232, .52) !important;-webkit-text-fill-color:rgba(186, 204, 232, .52);opacity:1}
+#xbw-console-overlay .xbw-console-modal input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]):not([type="button"]):not([type="submit"]):focus,#xbw-console-overlay .xbw-console-modal textarea:focus,#xbw-console-overlay .xbw-console-modal select:focus{border-color:var(--xbw-work-accent) !important;background-color:rgba(14, 20, 34, .94) !important;box-shadow:inset 0 1px 2px rgba(0, 0, 0, .6), 0 0 0 3px var(--xbw-work-glow) !important}
+#xbw-console-overlay .xbw-console-button{box-shadow:inset 0 1px 0 rgba(255, 240, 214, .08), 0 2px 6px rgba(0, 0, 0, .4)}
+#xbw-console-overlay .xbw-console-button:hover{box-shadow:inset 0 1px 0 rgba(255, 240, 214, .12), 0 4px 12px rgba(0, 0, 0, .45), 0 0 12px -4px var(--xbw-work-glow)}
+#xbw-console-overlay .xbw-console-button:active{box-shadow:inset 0 2px 5px rgba(0, 0, 0, .6)}
+#xbw-console-overlay .xbw-console-button:focus-visible{outline-color:var(--xbw-work-accent)}
+#xbw-console-overlay .xbw-mode-row .xbw-console-button{box-shadow:none}
+@media (max-width:720px){.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]) .xbw-status-location-wrap,.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]) .custom-xbw-status-location-wrap{flex:1 1 auto;width:100%}
+.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]) .xbw-status-world-meta,.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]) .custom-xbw-status-world-meta{display:grid;grid-template-columns:minmax(0, 1fr) auto;width:100%;margin-left:0;justify-content:stretch}
+.xbw-status-emblem,.custom-xbw-status-emblem{width:26px;height:26px;margin:-2px 0 -2px -2px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-status-content,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-status-content,.xbw-status-role-view,.custom-xbw-status-role-view{gap:8px}
+.xbw-status-subtab,.custom-xbw-status-subtab{min-height:32px;padding:5px 8px;font-size:12px}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-status-content > .custom-xbw-status-role-view,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-status-content > .custom-xbw-status-role-view{background:transparent;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-section h4,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-section h4{padding-left:20px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-section h4::before,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-section h4::before{left:9px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab.is-active{transform:none}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-topbar,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-topbar,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-footer,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-footer{background:rgba(11, 10, 16, .84);backdrop-filter:none;-webkit-backdrop-filter:none}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-section,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-section{background:rgba(16, 14, 23, .76);backdrop-filter:none;-webkit-backdrop-filter:none}
+.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-current,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-metric,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-relation-rail{backdrop-filter:none;-webkit-backdrop-filter:none}
+#xbw-console-overlay .xbw-console-brand{gap:10px}
+#xbw-console-overlay .xbw-console-emblem{width:40px;height:40px}
+}
+@media (prefers-reduced-motion:reduce){.xbw-status-root[data-xbw-layout="v3"] .xbw-status-quick-button,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-quick-button,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-chip,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-chip,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab::before,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab::before,.xbw-status-collapse-chevron,.custom-xbw-status-collapse-chevron,.xbw-status-subtab,.custom-xbw-status-subtab{transition:none}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar .xbw-status-quick-button:hover,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar .custom-xbw-status-quick-button:hover,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab.is-active{transform:none}
+}
 `;
 
   const safeText = value => String(value ?? '');
@@ -1689,18 +1879,23 @@
 
   function createFallbackStatData() {
     const data = {
-      元数据: { schema版本: 2, 卡版本: '0.17.1', 身份锁定: false, 最后更新: '' },
+      元数据: { schema版本: 3, 卡版本: '0.18.0', 身份锁定: false, 最后更新: '' },
       身份: {
         姓名: '',
         性别与代词: '男',
         年龄或外观年龄: 18,
-        外貌: '',
         性格: '',
         种族或出身: '',
         语言口音与称呼偏好: '',
         身份来历: '原作世界本地人',
+        阵营: '',
+        生死状态: '存活',
+        所在地点: chapterDefaultLocation('xb2', 1),
+        当前目标: '',
         开局设定摘要: '',
         外观与衣着: { 外貌: '', 上装: '', 下装: '', 饰品: '', 其他: '' },
+        已知信息: {},
+        当前关系标签: {},
       },
       世界: {
         作品ID: 'xb2',
@@ -1727,23 +1922,19 @@
         剧情触发器: {},
       },
       角色状态: {},
-      持有: { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 道具: {}, 武器: {}, 素材: {}, 收支账本: [] },
+      持有: { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 背包: {}, 素材: {}, _收支账本: [] },
       能力: { 能力条目: {}, 当前限制: {} },
       世界线: {
         原著主角处理模式: '存在且顶替',
-        原著主角是否存在: true,
-        顶替所有原著主角: true,
         是否是原著主角: false,
         扮演原著主角ID: '',
         关键事件承担者: '玩家',
         已发生世界线变化: {},
-        跨作品启用: true,
       },
       控制: {
         详细角色上限: 3,
         自由探索模式: false,
         后日谈模式: false,
-        战斗力结算版本: 4,
         世界书条目覆盖: {},
         手动固定详细角色: {},
         跨作品启用: true,
@@ -1927,14 +2118,14 @@
             changed = true;
           }
           if (!record.私密档案 || typeof record.私密档案 !== 'object' || Array.isArray(record.私密档案)) {
-            record.私密档案 = { 性爱经验: '', 持久痕迹: '', 总高潮次数: 0 };
+            record.私密档案 = { 性爱经验: '', 持久痕迹: '', _总高潮次数: 0 };
           }
-          const prevCount = Math.max(0, Math.trunc(Number(record.私密档案.总高潮次数) || 0));
-          record.私密档案.总高潮次数 = Math.min(9999, prevCount + 1);
+          const prevCount = Math.max(0, Math.trunc(Number(record.私密档案._总高潮次数) || 0));
+          record.私密档案._总高潮次数 = Math.min(9999, prevCount + 1);
           const targetAfterglow = record.即时状态?.性爱进行中 === true ? 25 : 10;
           if (currentDesire > targetAfterglow) {
             record.情欲度 = targetAfterglow;
-            record.情欲阶段 = desireStageFor(targetAfterglow).name;
+            record._情欲阶段 = desireStageFor(targetAfterglow).name;
           }
           settledRoleIds.add(roleId);
           changed = true;
@@ -1959,21 +2150,21 @@
         const climaxTriggeredFromFull = prevDesire >= 100 && currDesire <= 50;
         if (logDelta > 0 || climaxTriggeredFromFull) {
           if (!record.私密档案 || typeof record.私密档案 !== 'object' || Array.isArray(record.私密档案)) {
-            record.私密档案 = { 性爱经验: '', 持久痕迹: '', 总高潮次数: 0 };
+            record.私密档案 = { 性爱经验: '', 持久痕迹: '', _总高潮次数: 0 };
           }
-          const prevCount = Math.max(0, Math.trunc(Number(record.私密档案.总高潮次数) || 0));
-          record.私密档案.总高潮次数 = Math.min(9999, prevCount + (logDelta > 0 ? logDelta : 1));
+          const prevCount = Math.max(0, Math.trunc(Number(record.私密档案._总高潮次数) || 0));
+          record.私密档案._总高潮次数 = Math.min(9999, prevCount + (logDelta > 0 ? logDelta : 1));
           const targetAfterglow = record.即时状态?.性爱进行中 === true ? 25 : 10;
           if (currDesire > targetAfterglow) {
             record.情欲度 = targetAfterglow;
-            record.情欲阶段 = desireStageFor(targetAfterglow).name;
+            record._情欲阶段 = desireStageFor(targetAfterglow).name;
           }
           settledRoleIds.add(roleId);
           changed = true;
           return;
         }
         record.情欲度 = prevDesire;
-        record.情欲阶段 = desireStageFor(prevDesire).name;
+        record._情欲阶段 = desireStageFor(prevDesire).name;
         changed = true;
       });
     }
@@ -1991,8 +2182,8 @@
           pending[key] = label;
           changed = true;
         }
-        if (record.情欲阶段 !== '高潮爆发') {
-          record.情欲阶段 = '高潮爆发';
+        if (record._情欲阶段 !== '高潮爆发') {
+          record._情欲阶段 = '高潮爆发';
           changed = true;
         }
       }
@@ -2005,8 +2196,9 @@
     const isMilestonePresent = record => {
       if (!record || typeof record !== 'object' || Array.isArray(record)) return false;
       if (/死亡|已故|阵亡/.test(safeText(record.生死状态))) return false;
-      const raw = record.当前在场;
-      if (raw === true || /^(?:true|1|yes|是|在场)$/i.test(safeText(raw).trim())) return true;
+      const explicitPresence = normalizePresenceValue(record.当前在场);
+      if (explicitPresence === true) return true;
+      if (explicitPresence === false) return false;
       const imm = record.即时状态 && typeof record.即时状态 === 'object' && !Array.isArray(record.即时状态)
         ? record.即时状态
         : {};
@@ -2054,6 +2246,10 @@
     let changed = false;
     const roles = state.角色状态;
     if (roles && typeof roles === 'object' && !Array.isArray(roles)) {
+      if (Object.prototype.hasOwnProperty.call(roles, PLAYER_CHARACTER_ID)) {
+        delete roles[PLAYER_CHARACTER_ID];
+        changed = true;
+      }
       Object.entries(roles).forEach(([id, record]) => {
         if (id === PLAYER_CHARACTER_ID || !record || typeof record !== 'object' || Array.isArray(record)) return;
         if (Object.prototype.hasOwnProperty.call(record, '好感度')) {
@@ -2063,8 +2259,8 @@
             changed = true;
           }
           const stage = affectionStageFor(affection).name;
-          if (record.关系阶段 !== stage) {
-            record.关系阶段 = stage;
+          if (record._关系阶段 !== stage) {
+            record._关系阶段 = stage;
             changed = true;
           }
         }
@@ -2074,8 +2270,8 @@
           changed = true;
         }
         const tStage = trustStageFor(trust).name;
-        if (record.信任阶段 !== tStage) {
-          record.信任阶段 = tStage;
+        if (record._信任阶段 !== tStage) {
+          record._信任阶段 = tStage;
           changed = true;
         }
         const desireProfile = characterProfileFor(id, record.显示名, record.名称);
@@ -2085,8 +2281,8 @@
             record.情欲度 = 0;
             changed = true;
           }
-          if (record.情欲阶段 !== '不适用') {
-            record.情欲阶段 = '不适用';
+          if (record._情欲阶段 !== '不适用') {
+            record._情欲阶段 = '不适用';
             changed = true;
           }
           if (record.即时状态 && typeof record.即时状态 === 'object' && record.即时状态.性爱进行中 === true) {
@@ -2100,8 +2296,8 @@
             changed = true;
           }
           const dStage = desireStageFor(desire).name;
-          if (record.情欲阶段 !== dStage) {
-            record.情欲阶段 = dStage;
+          if (record._情欲阶段 !== dStage) {
+            record._情欲阶段 = dStage;
             changed = true;
           }
         }
@@ -2127,8 +2323,8 @@
             damage,
             baseTier,
           );
-          if (record.战斗力 !== finalTier) {
-            record.战斗力 = finalTier;
+          if (record._战斗力 !== finalTier) {
+            record._战斗力 = finalTier;
             changed = true;
           }
         }
@@ -2567,19 +2763,71 @@
     const overlay = DOC.createElement('div');
     overlay.id = OVERLAY_ID;
     overlay.className = 'xbw-console-overlay';
-    overlay.innerHTML = `
-      <div class="xbw-console-modal" role="dialog" aria-modal="true" aria-label="${title}">
-        <header class="xbw-console-header">
-          <div>
-            <div class="xbw-console-kicker">XENOBLADE WORLD</div>
-            <h3>${title}</h3>
-            <p>${subtitle}</p>
-          </div>
-          <button type="button" class="xbw-console-close" data-action="close" aria-label="关闭">×</button>
-        </header>
-        <div class="xbw-console-body"></div>
-      </div>
-    `;
+    const activeState = lastKnownStatusState() || currentState();
+    const workId = applyWorkThemeTokens(overlay, resolveUiWorkId(activeState?.世界));
+
+    const modal = DOC.createElement('div');
+    modal.className = 'xbw-console-modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-label', safeText(title));
+
+    const header = DOC.createElement('header');
+    header.className = 'xbw-console-header';
+
+    const brand = DOC.createElement('div');
+    brand.className = 'xbw-console-brand';
+
+    const emblemWrap = DOC.createElement('div');
+    emblemWrap.className = 'xbw-console-emblem';
+    emblemWrap.setAttribute('aria-hidden', 'true');
+    const emblemUrl = safeStatusAssetUrl(workEmblemUrl(workId));
+    const hubEmblemUrl = safeStatusAssetUrl(XBW_UI_ASSETS.emblems.hub);
+    if (emblemUrl) {
+      const emblemImg = DOC.createElement('img');
+      emblemImg.alt = '';
+      emblemImg.loading = 'lazy';
+      emblemImg.decoding = 'async';
+      emblemImg.referrerPolicy = 'no-referrer';
+      emblemImg.src = emblemUrl;
+      emblemImg.addEventListener('error', () => {
+        if (hubEmblemUrl && emblemImg.dataset.xbwEmblemStage !== 'hub' && emblemImg.getAttribute('src') !== hubEmblemUrl) {
+          emblemImg.dataset.xbwEmblemStage = 'hub';
+          emblemImg.src = hubEmblemUrl;
+          return;
+        }
+        emblemWrap.classList.add('is-emblem-missing');
+      });
+      emblemWrap.append(emblemImg);
+    } else {
+      emblemWrap.classList.add('is-emblem-missing');
+    }
+
+    const brandText = DOC.createElement('div');
+    brandText.className = 'xbw-console-brand-text';
+    const kicker = DOC.createElement('div');
+    kicker.className = 'xbw-console-kicker';
+    kicker.textContent = 'XENOBLADE WORLD';
+    const heading = DOC.createElement('h3');
+    heading.textContent = safeText(title);
+    const sub = DOC.createElement('p');
+    sub.textContent = safeText(subtitle);
+    brandText.append(kicker, heading, sub);
+    brand.append(emblemWrap, brandText);
+
+    const closeBtn = DOC.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'xbw-console-close';
+    closeBtn.dataset.action = 'close';
+    closeBtn.setAttribute('aria-label', '关闭');
+    closeBtn.textContent = '×';
+
+    header.append(brand, closeBtn);
+    const body = DOC.createElement('div');
+    body.className = 'xbw-console-body';
+    modal.append(header, body);
+    overlay.append(modal);
+
     overlay.addEventListener('click', event => {
       if (event.target === overlay || event.target.closest('[data-action="close"]')) closeOverlay();
     });
@@ -2588,7 +2836,7 @@
     };
     DOC.addEventListener('keydown', overlayKeydownHandler);
     DOC.body.append(overlay);
-    builder($(overlay, '.xbw-console-body'), overlay);
+    builder(body, overlay);
     return overlay;
   }
 
@@ -2625,20 +2873,32 @@
         模式: '主线',
       },
       剧情状态: { 长期目标: '', 当前事件: '', 当前节点: '', 下一节点: '', 上一事件: '', 上一节点: '', 终止条件: '', 章节可推进: false, 章节推进依据: '', 剧情触发器: {} },
-      控制: { 自由探索模式: false, 后日谈模式: false, 详细角色上限: 3, 战斗力结算版本: 4, 兽形情欲启用: false },
-      世界线: { 跨作品启用: true },
+      控制: { 自由探索模式: false, 后日谈模式: false, 详细角色上限: 3, 兽形情欲启用: false, 跨作品启用: true },
+      世界线: {},
     };
   }
 
   const PLAYER_CHARACTER_ID = '__player__';
   const STATUS_TABS = Object.freeze([
     ['player', '◈', '主角'],
-    ['status', '◉', '状态'],
+    ['status', '◉', '角色'],
     ['inventory', '🎒', '背包'],
     ['story', '▤', '剧情'],
-    ['bonds', '♥', '牵绊'],
-    ['actions', '⚡', '资料'],
   ]);
+  const STATUS_ROLE_SUBTABS = Object.freeze([
+    ['status', '状态'],
+    ['bonds', '牵绊'],
+    ['actions', '资料'],
+  ]);
+
+  function normalizePrimaryStatusTab(value) {
+    if (value === 'bonds' || value === 'actions') return 'status';
+    return STATUS_TABS.some(([id]) => id === value) ? value : 'status';
+  }
+
+  function normalizeRoleSubtab(value) {
+    return STATUS_ROLE_SUBTABS.some(([id]) => id === value) ? value : 'status';
+  }
   const INVENTORY_CATEGORIES = Object.freeze(['all', '装备', '背包', '素材']);
   const CURRENCY_CATALOG = Object.freeze([
     Object.freeze({ id: '信用点', label: '信用点', short: '信用点', icon: '🪙', tone: 'is-cash', isCash: true }),
@@ -2670,6 +2930,8 @@
   const latestRootUiStateAdapter = {
     get activeTab() { return statusActiveTab; },
     set activeTab(value) { statusActiveTab = value; },
+    get roleSubtab() { return statusRoleSubtab; },
+    set roleSubtab(value) { statusRoleSubtab = value; },
     get characterId() { return statusSelectedCharacterId; },
     set characterId(value) { statusSelectedCharacterId = value; },
     get bagFilter() { return statusBagFilter; },
@@ -2706,11 +2968,13 @@
     if (!isHistorical || !root) return latestRootUiStateAdapter;
     let entry = historicalRootUiState.get(root);
     if (!entry) {
-      const domTab = STATUS_TABS.some(([id]) => id === root.dataset?.activeTab)
-        ? root.dataset.activeTab
-        : 'status';
+      const rawDomTab = root.dataset?.activeTab;
+      const domTab = normalizePrimaryStatusTab(rawDomTab);
+      const rawSubtab = root.dataset?.roleSubtab
+        || ((rawDomTab === 'bonds' || rawDomTab === 'actions') ? rawDomTab : 'status');
       entry = {
         activeTab: domTab,
+        roleSubtab: normalizeRoleSubtab(rawSubtab),
         characterId: statusText(root.dataset?.characterId, ''),
         bagFilter: 'all',
         inventoryOwnerId: PLAYER_CHARACTER_ID,
@@ -2875,23 +3139,6 @@
     return withCombatTierRank(COMBAT_TIERS[`T${base}`], rank);
   }
 
-  function combatPowerRuleVersion(state) {
-    const value = Math.trunc(Number(state?.控制?.战斗力结算版本));
-    return Number.isFinite(value) && value > 0 ? value : 1;
-  }
-
-  function needsLegacyCombatPowerMigration(state) {
-    return combatPowerRuleVersion(state) < 2;
-  }
-
-  function needsLegacyAffinitySemanticsMigration(state) {
-    return combatPowerRuleVersion(state) < 3;
-  }
-
-  function needsSmallTierCombatMigration(state) {
-    return combatPowerRuleVersion(state) < 4;
-  }
-
   function runtimeAffinityLinkable(record, profile) {
     if (profile?.affinityLinkable !== true) return false;
     const statusTags = record?.即时状态 && typeof record.即时状态 === 'object'
@@ -2913,19 +3160,13 @@
     damage = 0,
     finalValue = '',
     fallback = 'T6 无战力级·巅峰',
-    migrateLegacyReapplication = false,
-    migrateToSmallTiers = false,
   ) {
     const baseTier = normalizeCombatTier(baseValue, fallback);
     const affinityTier = currentCombatPowerForAffinity(baseTier, affinityValue, 0, fallback);
-    let finalTier = explicitCombatTier(finalValue);
+    const finalTier = explicitCombatTier(finalValue);
     const finalHasSmallTier = /·(?:初阶|中阶|高阶|巅峰)/.test(statusText(finalValue, ''));
-    if (!finalTier || !finalHasSmallTier || migrateToSmallTiers) {
+    if (!finalTier || !finalHasSmallTier) {
       return currentCombatPowerForAffinity(baseTier, affinityValue, damage, fallback);
-    }
-    if (migrateLegacyReapplication) {
-      const legacyTier = currentCombatPowerForAffinity(baseTier, affinityValue, damage, fallback);
-      if (finalTier === legacyTier && legacyTier !== affinityTier) finalTier = affinityTier;
     }
     const finalScore = combatTierScore(finalTier, fallback);
     const affinityScore = combatTierScore(affinityTier, fallback);
@@ -3106,6 +3347,7 @@
   function inferPresenceFromRecords(records, { currentLocation = '' } = {}) {
     const known = records.map(record => normalizePresenceValue(record?.当前在场));
     if (known.includes(true)) return true;
+    if (known.includes(false)) return false;
     const activeTags = records.flatMap(record => trueKeys(record?.即时状态));
     if (activeTags.some(tag => /同行|随行|陪同|在场|现身|登场/.test(tag))) return true;
     const locationKey = normalizeLocationKey(currentLocation);
@@ -3118,7 +3360,6 @@
     ) {
       return true;
     }
-    if (known.includes(false)) return false;
     return false;
   }
 
@@ -3175,7 +3416,7 @@
       return {
         信用点: h.金钱 !== undefined && h.金钱 !== null
           ? normalizeMoneyAmount(h.金钱, 1500)
-          : normalizeMoneyAmount(s?.角色状态?.[PLAYER_CHARACTER_ID]?.金钱, 1500),
+          : 1500,
         诺彭金币: normalizeMoneyAmount(hc.诺彭金币, 0),
         以太结晶: normalizeMoneyAmount(hc.以太结晶, 0),
         起源碎片: hc.起源碎片 !== undefined && hc.起源碎片 !== null ? normalizeMoneyAmount(hc.起源碎片, 10) : 10,
@@ -3255,16 +3496,13 @@
     const numQty = isObj && item.数量 !== undefined && item.数量 !== null && Number.isFinite(Number(item.数量))
       ? Math.max(0, Math.trunc(Number(item.数量)))
       : null;
-    const rawQtyStr = isObj ? statusText(item.数量或完整程度, '') : '';
-    const qtyRaw = rawQtyStr && (rawQtyStr !== '1' || numQty === null)
-      ? rawQtyStr
-      : (numQty !== null ? String(numQty) : '1');
+    const qtyRaw = numQty !== null ? String(numQty) : '1';
     const slot = isObj ? statusText(item.位置, '') : '';
     const source = isObj ? statusText(item.来源, '') : '';
-    const usage = isObj ? statusText(item.描述 || item.现实用途, '') : statusText(item, '');
-    const limits = isObj ? statusText(item.限制和损耗, '') : '';
-    const quality = inferItemQuality(isObj ? item.品质 : '', name, `${usage} ${limits}`);
-    const subType = inferItemSubType(isObj ? item.类型 : (subLabel === '武器' ? '武器' : ''), bucket, name, `${usage} ${limits}`);
+    const usage = isObj ? statusText(item.描述, '') : statusText(item, '');
+    const limits = '';
+    const quality = inferItemQuality(isObj ? item.品质 : '', name, usage);
+    const subType = inferItemSubType(isObj ? item.类型 : subLabel, bucket, name, usage);
     const equipped = bucket === '装备' || (isObj && item.已装备 === true);
     const valuation = isObj ? normalizeMoneyAmount(item.估值, 0) : 0;
     const valuationText = isObj && valuation <= 0 && typeof item.估值 === 'string' && item.估值.trim() ? item.估值.trim() : '';
@@ -3282,12 +3520,8 @@
         if (k && cleanV) effects[k] = cleanV;
       });
     }
-    if (!Object.keys(effects).length && usage) effects['现实用途'] = usage;
-    if (limits && limits !== qtyRaw && limits !== usage) effects['限制与损耗'] = limits;
-    const detailParts = [
-      usage,
-      limits && limits !== qtyRaw && limits !== usage ? `限制：${limits}` : '',
-    ].filter(Boolean);
+    if (!Object.keys(effects).length && usage) effects['用途说明'] = usage;
+    const detailParts = [usage].filter(Boolean);
     return {
       id,
       itemKey: `${bucket}:${id}`,
@@ -3324,10 +3558,40 @@
   }
 
   function parseWorldbookStarterLoadout(source) {
-    const text = safeText(source);
-    const secMatch = text.match(/###\s*初始装备与背包[\s\S]*?```(?:ya?ml)?\s*\r?\n([\s\S]*?)```/i);
-    if (!secMatch) return null;
-    const yaml = secMatch[1];
+    const text = safeText(source).replace(/\r\n?/g, '\n');
+    let yaml = '';
+    const fenced = text.match(/###\s*初始装备与背包[\s\S]*?```(?:ya?ml)?\s*\n([\s\S]*?)```/i);
+    if (fenced) {
+      yaml = fenced[1];
+    } else {
+      const cleaned = text
+        .replace(/<\/?[A-Za-z0-9_\u4e00-\u9fa5][^>\n]*>\s*\n?/g, '')
+        .replace(/(?:^|\n)[ \t]*阶段差异(?:表)?[：:]\s*(?:\n(?:[ \t]+.*|[ \t]*))*/g, '\n');
+      const allLines = cleaned.split('\n');
+      const startIdx = allLines.findIndex(line => /^[ \t]*初始装备与背包[：:]\s*(.*)$/.test(line));
+      if (startIdx < 0) return null;
+      const startMatch = allLines[startIdx].match(/^([ \t]*)初始装备与背包[：:]\s*(.*)$/);
+      const headerIndent = (startMatch?.[1] || '').length;
+      if ((startMatch?.[2] || '').trim() === '{}') return null;
+      const blockLines = [];
+      for (let i = startIdx + 1; i < allLines.length; i += 1) {
+        const line = allLines[i];
+        const trimmed = line.trim();
+        if (!trimmed || trimmed.startsWith('#')) {
+          blockLines.push(line);
+          continue;
+        }
+        const indent = (line.match(/^(\s*)/)?.[1] || '').length;
+        if (indent <= headerIndent) break;
+        blockLines.push(line);
+      }
+      const nonEmptyIndents = blockLines
+        .filter(line => line.trim() && !line.trim().startsWith('#'))
+        .map(line => (line.match(/^(\s*)/)?.[1] || '').length);
+      const baseIndent = nonEmptyIndents.length ? Math.min(...nonEmptyIndents) : 0;
+      yaml = blockLines.map(line => (line.length >= baseIndent ? line.slice(baseIndent) : line)).join('\n');
+    }
+    if (!yaml.trim()) return null;
     const out = {
       金钱: 0,
       硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 0 },
@@ -3339,12 +3603,12 @@
     let topSection = '';
     let currentItem = null;
     let inEffects = false;
-    const lines = yaml.split(/\r?\n/);
+    const lines = yaml.split('\n');
     for (const rawLine of lines) {
       if (!rawLine.trim() || rawLine.trim().startsWith('#')) continue;
       const indent = (rawLine.match(/^(\s*)/)?.[1] || '').length;
       const trimmed = rawLine.trim();
-      const colonIdx = trimmed.indexOf(':');
+      const colonIdx = trimmed.search(/[:：]/);
       if (colonIdx <= 0) continue;
       const key = unquoteYamlScalar(trimmed.slice(0, colonIdx));
       const valRaw = trimmed.slice(colonIdx + 1).trim();
@@ -3370,20 +3634,22 @@
       if (indent === 2 && (topSection === '装备' || topSection === '背包' || topSection === '素材' || topSection === '资产')) {
         inEffects = false;
         if (topSection === '资产') {
-          currentItem = { 显示名: key, 品质: '', 类型: '住房', 位置: '', 位置或归属: '', 估值: 0, 标签: [], 描述: '', 说明: '', 状态: '正常' };
+          currentItem = { 显示名: key, 品质: '稀有', 类型: '住房', 位置: '', 估值: 0, 标签: [], 描述: '', 状态: '正常' };
         } else {
           currentItem = {
             显示名: key,
-            品质: '',
-            类型: '',
+            品质: '普通',
+            类型: topSection === '装备' ? '装备' : topSection === '素材' ? '素材' : '道具',
             位置: '',
             数量: 1,
-            数量或完整程度: '1',
             标签: [],
             效果: {},
             描述: '',
-            现实用途: '',
+            估值: 0,
             已装备: topSection === '装备',
+            标星: false,
+            来源: '初始携带',
+            剧情关键: false,
           };
         }
         out[topSection][key] = currentItem;
@@ -3391,7 +3657,8 @@
       }
       if (indent === 4 && currentItem) {
         if (key === '效果') {
-          inEffects = valRaw !== '{}';
+          inEffects = valRaw !== '{}' && valRaw !== '';
+          if (valRaw !== '{}') inEffects = true;
           continue;
         }
         inEffects = false;
@@ -3403,18 +3670,15 @@
         } else if (key === '数量') {
           const qty = Math.max(1, Math.trunc(Number(unquoteYamlScalar(valRaw)) || 1));
           currentItem.数量 = qty;
-          currentItem.数量或完整程度 = String(qty);
         } else if (key === '估值') {
           currentItem.估值 = normalizeMoneyAmount(unquoteYamlScalar(valRaw), 0);
         } else if (key === '描述') {
-          const d = unquoteYamlScalar(valRaw);
-          currentItem.描述 = d;
-          if (topSection === '资产') currentItem.说明 = d;
-          else currentItem.现实用途 = d;
+          currentItem.描述 = unquoteYamlScalar(valRaw);
         } else if (key === '位置') {
-          const p = unquoteYamlScalar(valRaw);
-          currentItem.位置 = p;
-          if (topSection === '资产') currentItem.位置或归属 = p;
+          currentItem.位置 = unquoteYamlScalar(valRaw);
+        } else if (key === '已装备' || key === '标星' || key === '剧情关键') {
+          const rawBool = unquoteYamlScalar(valRaw).toLowerCase();
+          currentItem[key] = rawBool === 'true' || rawBool === '1' || rawBool === '是';
         } else {
           currentItem[key] = unquoteYamlScalar(valRaw);
         }
@@ -3436,7 +3700,6 @@
   function hasAnyItemContent(record) {
     if (!record || typeof record !== 'object') return false;
     const hasKeys = obj => Boolean(obj && typeof obj === 'object' && Object.keys(obj).some(k => k && !k.startsWith('$')));
-    if (hasKeys(record.携带物品)) return true;
     const bag = record.背包;
     if (bag && typeof bag === 'object' && (hasKeys(bag.装备) || hasKeys(bag.背包) || hasKeys(bag.素材))) return true;
     return false;
@@ -3512,9 +3775,9 @@
       if (!id || id.startsWith('$')) return;
       const isObj = Boolean(item && typeof item === 'object' && !Array.isArray(item));
       const name = isObj ? statusText(item.显示名 || id, '未命名资产') : statusText(id, '未命名资产');
-      const detail = isObj ? statusText(item.描述 || item.说明, '') : statusText(item, '');
+      const detail = isObj ? statusText(item.描述, '') : statusText(item, '');
       const assetType = classifyAssetType(isObj ? item.类型 : '', name, detail);
-      const location = isObj ? statusText(item.位置 || item.位置或归属, '') : '';
+      const location = isObj ? statusText(item.位置, '') : '';
       const status = isObj ? statusText(item.状态, '正常') : '正常';
       const valuation = isObj ? normalizeMoneyAmount(item.估值, 0) : 0;
       const rawTags = isObj && Array.isArray(item.标签) ? item.标签.map(t => safeText(t).trim()).filter(Boolean) : [];
@@ -3566,8 +3829,7 @@
       });
     };
     pushFrom(holdings?.装备, '装备', '装备', '装备');
-    pushFrom(holdings?.武器, '装备', '武器', '武器');
-    pushFrom(holdings?.道具, '背包', '道具', '道具');
+    pushFrom(holdings?.背包, '背包', '背包', '背包');
     pushFrom(holdings?.素材, '素材', '素材', '素材');
     const assets = buildRealEstateAssets(holdings?.资产);
     return {
@@ -3596,18 +3858,6 @@
       pushStructured(bag.装备, '装备');
       pushStructured(bag.背包, '背包');
       pushStructured(bag.素材, '素材');
-    }
-    // Backward-compatible fallback: classify legacy 携带物品 entries cleanly without duplicating structured items
-    const legacy = source?.携带物品 && typeof source.携带物品 === 'object' ? source.携带物品 : null;
-    if (legacy) {
-      Object.entries(legacy).forEach(([id, detail]) => {
-        if (!id || id.startsWith('$')) return;
-        const key = safeText(id).trim().toLowerCase();
-        if (seen.has(key)) return;
-        seen.add(key);
-        const bucket = classifyInventoryCategory('', id, detail);
-        buckets[bucket].push(normalizeInventoryEntryRow(id, detail, bucket, bucket, '携带物品'));
-      });
     }
     const assets = buildRealEstateAssets(source?.资产);
     return {
@@ -3651,10 +3901,12 @@
     if (st.持有.硬通货.起源碎片 === undefined) st.持有.硬通货.起源碎片 = 10;
     st.持有.资产 ??= {};
     st.持有.装备 ??= {};
-    st.持有.道具 ??= {};
-    st.持有.武器 ??= {};
+    st.持有.背包 ??= {};
     st.持有.素材 ??= {};
-    if (!Array.isArray(st.持有.收支账本)) st.持有.收支账本 = [];
+    if (!Array.isArray(st.持有._收支账本)) st.持有._收支账本 = [];
+    delete st.持有.道具;
+    delete st.持有.武器;
+    delete st.持有.收支账本;
     return st.持有;
   }
 
@@ -3691,22 +3943,15 @@
         const safeNext = normalizeMoneyAmount(next, 0);
         if (curId === '信用点') {
           holdings.金钱 = safeNext;
-          if (st.角色状态?.[PLAYER_CHARACTER_ID] && typeof st.角色状态[PLAYER_CHARACTER_ID] === 'object') {
-            st.角色状态[PLAYER_CHARACTER_ID].金钱 = safeNext;
-          }
         } else {
           holdings.硬通货[curId] = safeNext;
-          if (st.角色状态?.[PLAYER_CHARACTER_ID] && typeof st.角色状态[PLAYER_CHARACTER_ID] === 'object') {
-            st.角色状态[PLAYER_CHARACTER_ID].硬通货 ??= { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 };
-            st.角色状态[PLAYER_CHARACTER_ID].硬通货[curId] = safeNext;
-          }
         }
         if (summary) {
           const tLabel = safeText(gameTime || st.世界?.时间点 || '近期').trim();
           const sign = applied > 0 ? `+${applied}` : `${applied}`;
-          const prev = Array.isArray(holdings.收支账本) ? holdings.收支账本.slice() : [];
+          const prev = Array.isArray(holdings._收支账本) ? holdings._收支账本.slice() : [];
           prev.push(`[${tLabel}] ${safeText(summary).trim()} (${sign} ${curId})｜终端已结算`);
-          holdings.收支账本 = prev.slice(-10);
+          holdings._收支账本 = prev.slice(-10);
         }
         outcome = { ok: true, currencyId: curId, balance: safeNext, prevBalance: cur, applied, unit: curId };
         return true;
@@ -3737,9 +3982,9 @@
       }
       if (summary) {
         const tLabel = safeText(gameTime || st.世界?.时间点 || '近期').trim();
-        const prev = Array.isArray(holdings.收支账本) ? holdings.收支账本.slice() : [];
+        const prev = Array.isArray(holdings._收支账本) ? holdings._收支账本.slice() : [];
         prev.push(`[${tLabel}] ${safeText(summary).trim()}｜终端已结算`);
-        holdings.收支账本 = prev.slice(-10);
+        holdings._收支账本 = prev.slice(-10);
       }
       outcome = { ok: true, currencyId: curId, balance: safeNext, prevBalance: cur, applied, unit: curId };
       return true;
@@ -3796,15 +4041,8 @@
         if (isP) {
           if (curId === '信用点') {
             holdings.金钱 = val;
-            if (st.角色状态[PLAYER_CHARACTER_ID] && typeof st.角色状态[PLAYER_CHARACTER_ID] === 'object') {
-              st.角色状态[PLAYER_CHARACTER_ID].金钱 = val;
-            }
           } else {
             holdings.硬通货[curId] = val;
-            if (st.角色状态[PLAYER_CHARACTER_ID] && typeof st.角色状态[PLAYER_CHARACTER_ID] === 'object') {
-              st.角色状态[PLAYER_CHARACTER_ID].硬通货 ??= { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 };
-              st.角色状态[PLAYER_CHARACTER_ID].硬通货[curId] = val;
-            }
           }
         } else if (st.角色状态[key] && typeof st.角色状态[key] === 'object') {
           if (curId === '信用点') st.角色状态[key].金钱 = val;
@@ -3824,9 +4062,9 @@
       const line = srcIsPlayer
         ? `[${tLabel}] 向 ${toName || dstKey} 转账 -${cleanAmt} ${curId}${notePart}｜终端已结算`
         : `[${tLabel}] 收到 ${fromName || srcKey} 转账 +${cleanAmt} ${curId}${notePart}｜终端已结算`;
-      const prev = Array.isArray(holdings.收支账本) ? holdings.收支账本.slice() : [];
+      const prev = Array.isArray(holdings._收支账本) ? holdings._收支账本.slice() : [];
       prev.push(line);
-      holdings.收支账本 = prev.slice(-10);
+      holdings._收支账本 = prev.slice(-10);
 
       outcome = {
         ok: true,
@@ -3860,21 +4098,15 @@
       const resolved = resolveStatRoleKey(st, ownerId);
       if (resolved === PLAYER_CHARACTER_ID) {
         const h = ensurePlayerHoldingsObj(st);
-        if (sourceGroup === '装备' && h.装备?.[itemId] !== undefined) {
+        if ((sourceGroup === '装备' || h.装备?.[itemId] !== undefined) && h.装备?.[itemId] !== undefined) {
           const val = h.装备[itemId];
           delete h.装备[itemId];
-          h.道具[itemId] = typeof val === 'object' && val ? { ...val, 已装备: false } : val;
+          h.背包[itemId] = typeof val === 'object' && val ? { ...val, 已装备: false } : val;
           return true;
         }
-        if (sourceGroup === '武器' && h.武器?.[itemId] !== undefined) {
-          const val = h.武器[itemId];
-          delete h.武器[itemId];
-          h.道具[itemId] = typeof val === 'object' && val ? { ...val, 已装备: false } : val;
-          return true;
-        }
-        if (h.道具?.[itemId] !== undefined) {
-          const val = h.道具[itemId];
-          delete h.道具[itemId];
+        if (h.背包?.[itemId] !== undefined) {
+          const val = h.背包[itemId];
+          delete h.背包[itemId];
           h.装备[itemId] = typeof val === 'object' && val ? { ...val, 已装备: true } : val;
           return true;
         }
@@ -3907,6 +4139,137 @@
       return true;
     }
     return false;
+  }
+
+  /** Atomically adjust an item in MVU stat_data.持有 (背包/素材/装备) for gacha/phone sync. */
+  async function adjustPlayerInventoryItem(nameOrOpts, delta = 1, meta = null) {
+    const opts = nameOrOpts && typeof nameOrOpts === 'object' && !Array.isArray(nameOrOpts)
+      ? nameOrOpts
+      : { name: nameOrOpts, delta, ...(meta && typeof meta === 'object' ? meta : {}) };
+    const itemName = safeText(opts.name ?? opts.显示名 ?? opts.id).trim();
+    if (!itemName || itemName.length > 80 || itemName.startsWith('$')
+      || itemName === '__proto__' || itemName === 'constructor' || itemName === 'prototype') {
+      return { ok: false, reason: '道具名称无效' };
+    }
+    const rawDelta = Number(opts.delta);
+    const amt = Number.isFinite(rawDelta) ? Math.trunc(rawDelta) : 0;
+    if (!amt) {
+      return { ok: false, reason: '数量变化必须为非零整数', name: itemName };
+    }
+    const rawBucket = safeText(opts.bucket ?? opts.group ?? opts.分组).trim();
+    const explicitBucket = ['装备', '背包', '素材'].includes(rawBucket) ? rawBucket : '';
+    const allowClamp = opts.allowClamp === true;
+    const summary = safeText(opts.summary).trim();
+    const gameTime = safeText(opts.gameTime).trim();
+
+    let outcome = { ok: false, reason: '未读取到 MVU 存档状态', name: itemName, bucket: explicitBucket || '背包', quantity: 0, prevQuantity: 0 };
+    const result = await commitMvuChanges(data => {
+      if (!data?.stat_data || typeof data.stat_data !== 'object') return false;
+      const st = data.stat_data;
+      const holdings = ensurePlayerHoldingsObj(st);
+      const findExistingKey = map => {
+        if (!map || typeof map !== 'object' || Array.isArray(map)) return '';
+        if (Object.prototype.hasOwnProperty.call(map, itemName)) return itemName;
+        const targetLower = itemName.toLowerCase();
+        return Object.keys(map).find(k => {
+          if (!k || k.startsWith('$')) return false;
+          const entry = map[k];
+          const disp = entry && typeof entry === 'object' ? safeText(entry.显示名).trim() : '';
+          return k.toLowerCase() === targetLower || (disp && disp.toLowerCase() === targetLower);
+        }) || '';
+      };
+
+      let targetBucket = explicitBucket;
+      let existingKey = targetBucket ? findExistingKey(holdings[targetBucket]) : '';
+      if (!targetBucket) {
+        for (const candidateBucket of ['背包', '素材', '装备']) {
+          const hit = findExistingKey(holdings[candidateBucket]);
+          if (hit) {
+            targetBucket = candidateBucket;
+            existingKey = hit;
+            break;
+          }
+        }
+        if (!targetBucket) targetBucket = '背包';
+      }
+
+      const targetMap = holdings[targetBucket] ?? (holdings[targetBucket] = {});
+      const itemKey = existingKey || itemName;
+      const rawExisting = existingKey ? targetMap[existingKey] : undefined;
+      const existingObj = rawExisting && typeof rawExisting === 'object' && !Array.isArray(rawExisting) ? rawExisting : null;
+      const prevQty = rawExisting === undefined
+        ? 0
+        : (existingObj && existingObj.数量 !== undefined && Number.isFinite(Number(existingObj.数量))
+          ? Math.max(0, Math.trunc(Number(existingObj.数量)))
+          : 1);
+
+      let nextQty = prevQty + amt;
+      if (nextQty < 0) {
+        if (!allowClamp) {
+          outcome = { ok: false, reason: `${itemName}数量不足（当前 ${prevQty}）`, name: itemName, bucket: targetBucket, quantity: prevQty, prevQuantity: prevQty };
+          return false;
+        }
+        nextQty = 0;
+      }
+
+      if (nextQty === 0) {
+        if (rawExisting === undefined) {
+          outcome = { ok: true, name: itemName, bucket: targetBucket, quantity: 0, prevQuantity: 0, applied: 0, removed: true };
+          return false;
+        }
+        delete targetMap[itemKey];
+      } else {
+        const defaultType = targetBucket === '素材' ? '素材' : (targetBucket === '装备' ? '武器' : '消耗品');
+        const nextEntry = {
+          ...(existingObj || {}),
+          显示名: statusText(existingObj?.显示名 || opts.显示名 || opts.displayName, itemName),
+          品质: statusText(opts.品质 ?? opts.quality ?? existingObj?.品质, '稀有'),
+          类型: statusText(opts.类型 ?? opts.type ?? existingObj?.类型, defaultType),
+          位置: statusText(opts.位置 ?? opts.slot ?? existingObj?.位置, ''),
+          数量: nextQty,
+          描述: statusText(
+            opts.描述 ?? opts.desc ?? opts.description ?? existingObj?.描述,
+            typeof rawExisting === 'string' ? rawExisting : '核心同调获得道具',
+          ),
+          已装备: targetBucket === '装备' ? true : Boolean(opts.已装备 ?? existingObj?.已装备 ?? false),
+        };
+        const source = statusText(opts.来源 ?? opts.source ?? existingObj?.来源, '');
+        if (source) nextEntry.来源 = source;
+        if (opts.效果 && typeof opts.效果 === 'object' && !Array.isArray(opts.效果)) {
+          nextEntry.效果 = { ...(existingObj?.效果 || {}), ...opts.效果 };
+        }
+        targetMap[itemKey] = nextEntry;
+      }
+
+      if (summary) {
+        const applied = nextQty - prevQty;
+        const tLabel = safeText(gameTime || st.世界?.时间点 || '近期').trim();
+        const sign = applied > 0 ? `+${applied}` : `${applied}`;
+        const prev = Array.isArray(holdings._收支账本) ? holdings._收支账本.slice() : [];
+        prev.push(`[${tLabel}] ${summary} (${itemName} ${sign})｜终端已同步`);
+        holdings._收支账本 = prev.slice(-10);
+      }
+
+      outcome = {
+        ok: true,
+        name: itemName,
+        key: itemKey,
+        bucket: targetBucket,
+        prevQuantity: prevQty,
+        quantity: nextQty,
+        applied: nextQty - prevQty,
+        removed: nextQty === 0,
+      };
+      return true;
+    }, { source: 'phone-inventory-adjust' });
+
+    if (outcome.ok && result?.data?.stat_data) {
+      lastStatusState = null;
+      statusStateByChat.delete(currentChatKey());
+      clearCharacterModelsCache();
+      renderStatusBars(result.data.stat_data, { replaceCache: true, forceRender: true });
+    }
+    return outcome;
   }
 
   function holdingRows(holdings) {
@@ -3996,48 +4359,79 @@
             <span class="xbw-status-affection-stage" data-field="characterRelationshipStage">阶段未记录</span>
           </div>
         </div>
-        <section class="xbw-status-section xbw-status-thought-section" data-field="thoughtSection" hidden>
-          <h4>心里话</h4>
-          <blockquote class="xbw-status-quote" data-field="innerThought">本轮心里话尚未更新</blockquote>
-        </section>
-        <div class="xbw-status-badges">
-          <div class="xbw-status-badge" data-field="presence">当前在场</div>
-          <div class="xbw-status-badge" data-field="intimacy">性爱进行中</div>
+        <div class="xbw-status-subtabs" data-xbw-role-subtabs role="tablist" aria-label="角色详情分区">
+          <button type="button" class="xbw-status-subtab is-active" data-xbw-role-subtab="status" role="tab" aria-selected="true">状态</button>
+          <button type="button" class="xbw-status-subtab" data-xbw-role-subtab="bonds" role="tab" aria-selected="false">牵绊</button>
+          <button type="button" class="xbw-status-subtab" data-xbw-role-subtab="actions" role="tab" aria-selected="false">资料</button>
         </div>
-        <section class="xbw-status-section" data-field="combatSection" hidden>
-          <h4>战斗力</h4>
-          <div class="xbw-status-detail-grid">
-            <div class="xbw-status-detail xbw-status-combat-detail"><span>当前战斗力</span><strong data-field="combatPower">T6 无战力级·巅峰</strong></div>
-            <div class="xbw-status-detail xbw-status-combat-detail"><span>御刃者契合度</span><strong data-field="affinity">不适用</strong></div>
+        <div class="xbw-status-role-view" data-xbw-role-view="status">
+          <section class="xbw-status-section xbw-status-thought-section" data-field="thoughtSection" hidden>
+            <h4>心里话</h4>
+            <blockquote class="xbw-status-quote" data-field="innerThought">本轮心里话尚未更新</blockquote>
+          </section>
+          <div class="xbw-status-badges">
+            <div class="xbw-status-badge" data-field="presence">当前在场</div>
+            <div class="xbw-status-badge" data-field="intimacy">性爱进行中</div>
           </div>
-        </section>
-        <div class="xbw-status-body-grid" data-field="bodyStats"></div>
-        <section class="xbw-status-section">
-          <h4>外貌与衣着</h4>
-          <div class="xbw-status-detail-grid">
-            <div class="xbw-status-detail"><span>外貌</span><strong data-field="outfitAppearance">未记录</strong></div>
-            <div class="xbw-status-detail"><span>上装</span><strong data-field="outfitTop">未记录</strong></div>
-            <div class="xbw-status-detail"><span>下装</span><strong data-field="outfitBottom">未记录</strong></div>
-            <div class="xbw-status-detail"><span>饰品</span><strong data-field="outfitAccessory">未记录</strong></div>
-            <div class="xbw-status-detail"><span>其他</span><strong data-field="outfitOther">未记录</strong></div>
-          </div>
-        </section>
-        <section class="xbw-status-section">
-          <h4>携带物品</h4>
-          <div class="xbw-status-list" data-field="carriedItems"></div>
-        </section>
-        <section class="xbw-status-section">
-          <h4>私密档案</h4>
-          <div class="xbw-status-detail-grid">
-            <div class="xbw-status-detail"><span>性爱经验</span><strong data-field="sexExperience">未记录</strong></div>
-            <div class="xbw-status-detail"><span>持久痕迹</span><strong data-field="persistentMarks"></strong></div>
-          </div>
-        </section>
-        <section class="xbw-status-section">
-          <h4>性爱日志</h4>
-          <div class="xbw-status-log-summary" data-field="sexLogSummary">共 0 场 · 累计高潮 0 次</div>
-          <div class="xbw-status-log" data-field="sexLogs"></div>
-        </section>
+          <section class="xbw-status-section" data-field="combatSection" hidden>
+            <h4>战斗力</h4>
+            <div class="xbw-status-detail-grid">
+              <div class="xbw-status-detail xbw-status-combat-detail"><span>当前战斗力</span><strong data-field="combatPower">T6 无战力级·巅峰</strong></div>
+              <div class="xbw-status-detail xbw-status-combat-detail"><span>御刃者契合度</span><strong data-field="affinity">不适用</strong></div>
+            </div>
+          </section>
+          <div class="xbw-status-body-grid" data-field="bodyStats"></div>
+          <section class="xbw-status-section">
+            <h4>外貌与衣着</h4>
+            <div class="xbw-status-detail-grid">
+              <div class="xbw-status-detail"><span>外貌</span><strong data-field="outfitAppearance">未记录</strong></div>
+              <div class="xbw-status-detail"><span>上装</span><strong data-field="outfitTop">未记录</strong></div>
+              <div class="xbw-status-detail"><span>下装</span><strong data-field="outfitBottom">未记录</strong></div>
+              <div class="xbw-status-detail"><span>饰品</span><strong data-field="outfitAccessory">未记录</strong></div>
+              <div class="xbw-status-detail"><span>其他</span><strong data-field="outfitOther">未记录</strong></div>
+            </div>
+          </section>
+          <section class="xbw-status-section">
+            <h4>携带物品</h4>
+            <div class="xbw-status-list" data-field="carriedItems"></div>
+          </section>
+          <section class="xbw-status-section">
+            <h4>私密档案</h4>
+            <div class="xbw-status-detail-grid">
+              <div class="xbw-status-detail"><span>性爱经验</span><strong data-field="sexExperience">未记录</strong></div>
+              <div class="xbw-status-detail"><span>持久痕迹</span><strong data-field="persistentMarks"></strong></div>
+            </div>
+          </section>
+          <section class="xbw-status-section">
+            <h4>性爱日志</h4>
+            <div class="xbw-status-log-summary" data-field="sexLogSummary">共 0 场 · 累计高潮 0 次</div>
+            <div class="xbw-status-log" data-field="sexLogs"></div>
+          </section>
+        </div>
+        <div class="xbw-status-role-view" data-xbw-role-view="bonds" hidden>
+          <section class="xbw-status-section">
+            <h4>已记录关系</h4>
+            <div class="xbw-status-list" data-field="relationshipList"></div>
+          </section>
+          <section class="xbw-status-section">
+            <h4>在场角色心里话</h4>
+            <div class="xbw-status-list" data-field="presentThoughts"></div>
+          </section>
+          <section class="xbw-status-section">
+            <h4>当前角色已知信息</h4>
+            <div class="xbw-status-list" data-field="knownInformation"></div>
+          </section>
+        </div>
+        <div class="xbw-status-role-view" data-xbw-role-view="actions" hidden>
+          <section class="xbw-status-section">
+            <h4>能力与限制</h4>
+            <div class="xbw-status-list" data-field="abilityList"></div>
+          </section>
+          <section class="xbw-status-section">
+            <h4>可用工具与条件</h4>
+            <div class="xbw-status-list" data-field="actionItems"></div>
+          </section>
+        </div>
       </div>
     `;
   }
@@ -4054,6 +4448,7 @@
       </button>
       <div class="xbw-status-topbar">
         <div class="xbw-status-location-wrap">
+          <span class="xbw-status-emblem" data-field="workEmblem" aria-hidden="true"><img class="xbw-status-emblem-image" data-field="workEmblemImg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" hidden></span>
           <span class="xbw-status-pin">●</span>
           <strong class="xbw-status-location" data-field="location">未记录地点</strong>
         </div>
@@ -4061,25 +4456,29 @@
           <span class="xbw-status-time" data-field="time">时间未知</span>
           <span class="xbw-status-mode" data-field="mode">主线</span>
           <div class="xbw-status-quick-actions" aria-label="快捷修改">
-            <button type="button" class="xbw-status-quick-button" data-xbw-status-action="toggle-collapse" aria-expanded="true" aria-label="折叠状态栏">折叠</button>
             <button type="button" class="xbw-status-quick-button xbw-status-ui-toggle" data-xbw-status-action="toggle-ui" aria-pressed="false" aria-label="隐藏状态栏界面，仅查看角色立绘">
               <span>UI</span>
               <span data-field="uiToggleLabel">隐藏界面</span>
+            </button>
+            <button type="button" class="xbw-status-quick-button xbw-status-collapse-btn" data-xbw-status-action="toggle-collapse" aria-expanded="true" aria-label="折叠状态栏">
+              <span class="xbw-status-collapse-label">折叠</span>
+              <span class="xbw-status-collapse-chevron" aria-hidden="true">▴</span>
             </button>
           </div>
         </div>
       </div>
       <div class="xbw-status-scroll">
-      <div class="xbw-status-relation-rail">
-        <div class="xbw-status-rail-items" data-field="relationRail"></div>
-      </div>
       <div class="xbw-status-panes">
         <section class="xbw-status-pane" data-xbw-pane="player" hidden>
           ${playerStatusPaneMarkup()}
         </section>
         <section class="xbw-status-pane" data-xbw-pane="status">
+          <div class="xbw-status-relation-rail">
+            <div class="xbw-status-rail-items" data-field="relationRail"></div>
+          </div>
           ${characterStatusPaneMarkup()}
         </section>
+        <section class="xbw-status-pane" data-xbw-pane="inventory" hidden></section>
         <section class="xbw-status-pane" data-xbw-pane="story" hidden>
           <section class="xbw-status-section">
             <h4>当前章节</h4>
@@ -4111,30 +4510,6 @@
             <div class="xbw-status-list" data-field="worldlineChanges"></div>
           </section>
         </section>
-        <section class="xbw-status-pane" data-xbw-pane="bonds" hidden>
-          <section class="xbw-status-section">
-            <h4>已记录关系</h4>
-            <div class="xbw-status-list" data-field="relationshipList"></div>
-          </section>
-          <section class="xbw-status-section">
-            <h4>在场角色心里话</h4>
-            <div class="xbw-status-list" data-field="presentThoughts"></div>
-          </section>
-          <section class="xbw-status-section">
-            <h4>当前角色已知信息</h4>
-            <div class="xbw-status-list" data-field="knownInformation"></div>
-          </section>
-        </section>
-        <section class="xbw-status-pane" data-xbw-pane="actions" hidden>
-          <section class="xbw-status-section">
-            <h4>能力与限制</h4>
-            <div class="xbw-status-list" data-field="abilityList"></div>
-          </section>
-          <section class="xbw-status-section">
-            <h4>可用工具与条件</h4>
-            <div class="xbw-status-list" data-field="actionItems"></div>
-          </section>
-        </section>
       </div>
       </div>
       <nav class="xbw-status-footer" style="--xbw-status-tab-count:${STATUS_TABS.length}" aria-label="状态栏分区">
@@ -4164,6 +4539,373 @@
     } catch {
       return '';
     }
+  }
+
+  function resolveUiWorkId(worldOrValue) {
+    if (worldOrValue && typeof worldOrValue === 'object') {
+      const raw = safeText(worldOrValue.作品ID || worldOrValue.大版本).trim();
+      if (!raw || raw.toLowerCase() === 'hub') return 'hub';
+      return resolveWorkId(raw);
+    }
+    const raw = safeText(worldOrValue).trim();
+    if (!raw || raw.toLowerCase() === 'hub') return 'hub';
+    return resolveWorkId(raw);
+  }
+
+  function workThemeTokens(workId) {
+    const key = workId === 'hub' ? 'hub' : resolveUiWorkId(workId);
+    return WORK_THEME_TOKENS[key] || WORK_THEME_TOKENS.hub;
+  }
+
+  function workEmblemUrl(workId) {
+    const key = workId === 'hub' ? 'hub' : resolveUiWorkId(workId);
+    return XBW_UI_ASSETS.emblems[key] || XBW_UI_ASSETS.emblems.hub;
+  }
+
+  function applyWorkThemeTokens(target, workId) {
+    if (!target || !target.style?.setProperty) return 'hub';
+    const resolved = workId === 'hub' ? 'hub' : resolveUiWorkId(workId);
+    const tokens = workThemeTokens(resolved);
+    target.dataset.xbwWork = resolved;
+    target.style.setProperty('--xbw-work-accent', tokens.accent);
+    target.style.setProperty('--xbw-work-accent-2', tokens.accent2);
+    target.style.setProperty('--xbw-work-glow', tokens.glow);
+    return resolved;
+  }
+
+  function ensureWorkEmblemNode(root) {
+    if (!root) return null;
+    const locWrap = root.querySelector('.xbw-status-location-wrap, .custom-xbw-status-location-wrap');
+    if (!locWrap) return null;
+    let emblem = locWrap.querySelector('[data-field="workEmblem"]');
+    let img = emblem?.querySelector('[data-field="workEmblemImg"]') || null;
+    if (!emblem || !img) {
+      if (!emblem) {
+        emblem = DOC.createElement('span');
+        emblem.className = 'xbw-status-emblem';
+        emblem.dataset.field = 'workEmblem';
+        emblem.setAttribute('aria-hidden', 'true');
+        const pin = locWrap.querySelector('.xbw-status-pin, .custom-xbw-status-pin');
+        locWrap.insertBefore(emblem, pin || locWrap.firstChild);
+      } else {
+        emblem.replaceChildren();
+      }
+      img = DOC.createElement('img');
+      img.className = 'xbw-status-emblem-image';
+      img.dataset.field = 'workEmblemImg';
+      img.alt = '';
+      img.loading = 'lazy';
+      img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
+      img.setAttribute('loading', 'lazy');
+      img.setAttribute('decoding', 'async');
+      img.setAttribute('referrerpolicy', 'no-referrer');
+      img.hidden = true;
+      emblem.append(img);
+    }
+    return { emblem, img };
+  }
+
+  function applyStatusWorkTheme(root, worldOrWorkId) {
+    if (!root) return;
+    const resolved = applyWorkThemeTokens(root, worldOrWorkId);
+    const slot = ensureWorkEmblemNode(root);
+    if (!slot) return;
+    const targetUrl = safeStatusAssetUrl(workEmblemUrl(resolved));
+    const { emblem, img } = slot;
+    if (!targetUrl) {
+      emblem.classList.remove('has-image', 'custom-has-image');
+      img.hidden = true;
+      return;
+    }
+    if (img.dataset.xbwWorkEmblem !== resolved) {
+      delete img.dataset.xbwEmblemStage;
+      delete img.dataset.xbwFailedUrl;
+      img.dataset.xbwWorkEmblem = resolved;
+    }
+    const shown = setStatusImage(img, targetUrl, '');
+    if (shown) {
+      emblem.classList.add('has-image');
+      if (root.classList?.contains('custom-xbw-status-root')) {
+        emblem.classList.add('custom-has-image');
+      }
+    } else if (targetUrl !== XBW_UI_ASSETS.emblems.hub && setStatusImage(img, XBW_UI_ASSETS.emblems.hub, '')) {
+      img.dataset.xbwEmblemStage = 'hub';
+      emblem.classList.add('has-image');
+    } else {
+      emblem.classList.remove('has-image', 'custom-has-image');
+    }
+  }
+
+  function createStatusEl(tag, className = '', attrs = null, children = []) {
+    const el = DOC.createElement(tag);
+    if (className) el.className = className;
+    if (attrs) {
+      for (const [key, val] of Object.entries(attrs)) {
+        if (key === 'text') el.textContent = val;
+        else if (key === 'hidden') el.hidden = Boolean(val);
+        else if (val !== undefined && val !== null) el.setAttribute(key, String(val));
+      }
+    }
+    if (children.length) el.append(...children);
+    return el;
+  }
+
+  function createStatusSection(title, body, attrs = null) {
+    return createStatusEl('section', 'xbw-status-section', attrs, [
+      createStatusEl('h4', '', { text: title }),
+      body,
+    ]);
+  }
+
+  function createDetailGrid(items, extraClass = '') {
+    const grid = createStatusEl('div', 'xbw-status-detail-grid');
+    const rowClass = extraClass ? `xbw-status-detail ${extraClass}` : 'xbw-status-detail';
+    for (const [label, field, fallback] of items) {
+      grid.append(createStatusEl('div', rowClass, null, [
+        createStatusEl('span', '', { text: label }),
+        createStatusEl('strong', '', { 'data-field': field, text: fallback }),
+      ]));
+    }
+    return grid;
+  }
+
+  function createCharacterHero(roleLabel, withAffection) {
+    const avatar = createStatusEl('img', 'xbw-status-avatar-image', {
+      'data-field': 'avatar',
+      alt: '',
+      decoding: 'async',
+      referrerpolicy: 'no-referrer',
+    });
+    const frame = createStatusEl('div', 'xbw-status-monogram xbw-status-avatar-frame', { 'data-field': 'avatarFrame' }, [
+      avatar,
+      createStatusEl('span', '', { 'data-field': 'monogram', text: '?' }),
+    ]);
+    const switches = createStatusEl('span', 'xbw-status-visual-switches', { 'data-field': 'visualSwitches' }, [
+      createStatusEl('button', 'xbw-status-visual-button', { type: 'button', 'data-xbw-status-action': 'cycle-avatar', hidden: true, text: '头像 1/1' }),
+      createStatusEl('button', 'xbw-status-visual-button', { type: 'button', 'data-xbw-status-action': 'cycle-portrait', hidden: true, text: '立绘 1/1' }),
+    ]);
+    const nameRow = createStatusEl('div', 'xbw-status-name-row', null, [
+      createStatusEl('strong', 'xbw-status-name', { 'data-field': 'name', text: '尚未创建身份' }),
+      createStatusEl('span', 'xbw-status-role', { 'data-field': 'characterRoles', text: roleLabel }),
+      createStatusEl('span', 'xbw-status-role', { 'data-field': 'characterGender', hidden: true, text: '性别：--' }),
+      switches,
+    ]);
+    const infoCol = createStatusEl('div', '', null, [
+      nameRow,
+      createStatusEl('div', 'xbw-status-subtitle', { 'data-field': 'characterSubtitle', text: '身份、阵营与所在地点' }),
+    ]);
+    const nodes = [frame, infoCol];
+    if (withAffection) {
+      nodes.push(createStatusEl('div', 'xbw-status-affection', null, [
+        createStatusEl('span', '', { text: '好感度' }),
+        createStatusEl('strong', '', { 'data-field': 'characterAffection', text: '--' }),
+        createStatusEl('span', 'xbw-status-affection-stage', { 'data-field': 'characterRelationshipStage', text: '阶段未记录' }),
+      ]));
+    }
+    return createStatusEl('div', 'xbw-status-current', null, nodes);
+  }
+
+  function buildStatusBarFragment() {
+    const frag = DOC.createDocumentFragment();
+    const outfitItems = [
+      ['外貌', 'outfitAppearance', '未记录'],
+      ['上装', 'outfitTop', '未记录'],
+      ['下装', 'outfitBottom', '未记录'],
+      ['饰品', 'outfitAccessory', '未记录'],
+      ['其他', 'outfitOther', '未记录'],
+    ];
+
+    const portraitStage = createStatusEl('div', 'xbw-status-portrait-stage', { 'data-field': 'portraitStage', 'aria-hidden': 'true' }, [
+      createStatusEl('img', 'xbw-status-portrait-image', { 'data-field': 'portrait', alt: '', decoding: 'async', referrerpolicy: 'no-referrer' }),
+      createStatusEl('span', 'xbw-status-portrait-scrim'),
+    ]);
+
+    const uiRestoreBtn = createStatusEl('button', 'xbw-status-quick-button xbw-status-ui-toggle xbw-status-ui-restore', {
+      type: 'button',
+      'data-xbw-status-action': 'toggle-ui',
+      'aria-pressed': 'false',
+      'aria-label': '显示状态栏界面',
+    }, [
+      createStatusEl('span', '', { text: 'UI' }),
+      createStatusEl('span', '', { 'data-field': 'uiToggleLabel', text: '显示界面' }),
+    ]);
+
+    const topbar = createStatusEl('div', 'xbw-status-topbar', null, [
+      createStatusEl('div', 'xbw-status-location-wrap', null, [
+        createStatusEl('span', 'xbw-status-emblem', { 'data-field': 'workEmblem', 'aria-hidden': 'true' }, [
+          createStatusEl('img', 'xbw-status-emblem-image', {
+            'data-field': 'workEmblemImg',
+            alt: '',
+            loading: 'lazy',
+            decoding: 'async',
+            referrerpolicy: 'no-referrer',
+            hidden: true,
+          }),
+        ]),
+        createStatusEl('span', 'xbw-status-pin', { text: '●' }),
+        createStatusEl('strong', 'xbw-status-location', { 'data-field': 'location', text: '未记录地点' }),
+      ]),
+      createStatusEl('div', 'xbw-status-world-meta', null, [
+        createStatusEl('span', 'xbw-status-time', { 'data-field': 'time', text: '时间未知' }),
+        createStatusEl('span', 'xbw-status-mode', { 'data-field': 'mode', text: '主线' }),
+        createStatusEl('div', 'xbw-status-quick-actions', { 'aria-label': '快捷修改' }, [
+          createStatusEl('button', 'xbw-status-quick-button xbw-status-ui-toggle', {
+            type: 'button',
+            'data-xbw-status-action': 'toggle-ui',
+            'aria-pressed': 'false',
+            'aria-label': '隐藏状态栏界面，仅查看角色立绘',
+          }, [
+            createStatusEl('span', '', { text: 'UI' }),
+            createStatusEl('span', '', { 'data-field': 'uiToggleLabel', text: '隐藏界面' }),
+          ]),
+          createStatusEl('button', 'xbw-status-quick-button xbw-status-collapse-btn', {
+            type: 'button',
+            'data-xbw-status-action': 'toggle-collapse',
+            'aria-expanded': 'true',
+            'aria-label': '折叠状态栏',
+          }, [
+            createStatusEl('span', 'xbw-status-collapse-label', { text: '折叠' }),
+            createStatusEl('span', 'xbw-status-collapse-chevron', { 'aria-hidden': 'true', text: '▴' }),
+          ]),
+        ]),
+      ]),
+    ]);
+
+    const playerContent = createStatusEl('div', 'xbw-status-status-content', { 'data-field': 'playerContent' }, [
+      createCharacterHero('玩家', false),
+      createStatusSection('身份', createDetailGrid([
+        ['性别与代词', 'playerGender', '未记录'],
+        ['年龄或外观年龄', 'playerAge', '未记录'],
+        ['种族或出身', 'playerRaceOrigin', '未记录'],
+        ['身份来历', 'playerIdentityOrigin', '未记录'],
+        ['是否为原著主角', 'playerOriginalProtagonist', '否'],
+        ['当前目标', 'playerGoal', '未设置'],
+        ['生死状态', 'playerAlive', '未知'],
+        ['所在地点', 'playerLocation', '未记录'],
+        ['身份档案', 'playerSummary', '未记录'],
+      ])),
+      createStatusSection('技能', createStatusEl('div', 'xbw-status-list', { 'data-field': 'playerAbilityList' })),
+      createStatusSection('财产', createStatusEl('div', 'xbw-status-list', { 'data-field': 'playerHoldings' })),
+      createStatusSection('外貌与衣着', createDetailGrid(outfitItems)),
+    ]);
+
+    const sexLogSec = createStatusEl('section', 'xbw-status-section', null, [
+      createStatusEl('h4', '', { text: '性爱日志' }),
+      createStatusEl('div', 'xbw-status-log-summary', { 'data-field': 'sexLogSummary', text: '共 0 场 · 累计高潮 0 次' }),
+      createStatusEl('div', 'xbw-status-log', { 'data-field': 'sexLogs' }),
+    ]);
+
+    const roleSubtabs = createStatusEl('div', 'xbw-status-subtabs', {
+      'data-xbw-role-subtabs': '',
+      role: 'tablist',
+      'aria-label': '角色详情分区',
+    }, STATUS_ROLE_SUBTABS.map(([id, label]) => createStatusEl('button', `xbw-status-subtab${id === 'status' ? ' is-active' : ''}`, {
+      type: 'button',
+      'data-xbw-role-subtab': id,
+      role: 'tab',
+      'aria-selected': id === 'status' ? 'true' : 'false',
+      text: label,
+    })));
+
+    const roleStatusView = createStatusEl('div', 'xbw-status-role-view', { 'data-xbw-role-view': 'status' }, [
+      createStatusEl('section', 'xbw-status-section xbw-status-thought-section', { 'data-field': 'thoughtSection', hidden: true }, [
+        createStatusEl('h4', '', { text: '心里话' }),
+        createStatusEl('blockquote', 'xbw-status-quote', { 'data-field': 'innerThought', text: '本轮心里话尚未更新' }),
+      ]),
+      createStatusEl('div', 'xbw-status-badges', null, [
+        createStatusEl('div', 'xbw-status-badge', { 'data-field': 'presence', text: '当前在场' }),
+        createStatusEl('div', 'xbw-status-badge', { 'data-field': 'intimacy', text: '性爱进行中' }),
+      ]),
+      createStatusSection('战斗力', createDetailGrid([
+        ['当前战斗力', 'combatPower', 'T6 无战力级·巅峰'],
+        ['御刃者契合度', 'affinity', '不适用'],
+      ], 'xbw-status-combat-detail'), { 'data-field': 'combatSection', hidden: true }),
+      createStatusEl('div', 'xbw-status-body-grid', { 'data-field': 'bodyStats' }),
+      createStatusSection('外貌与衣着', createDetailGrid(outfitItems)),
+      createStatusSection('携带物品', createStatusEl('div', 'xbw-status-list', { 'data-field': 'carriedItems' })),
+      createStatusSection('私密档案', createDetailGrid([
+        ['性爱经验', 'sexExperience', '未记录'],
+        ['持久痕迹', 'persistentMarks', ''],
+      ])),
+      sexLogSec,
+    ]);
+
+    const roleBondsView = createStatusEl('div', 'xbw-status-role-view', { 'data-xbw-role-view': 'bonds', hidden: true }, [
+      createStatusSection('已记录关系', createStatusEl('div', 'xbw-status-list', { 'data-field': 'relationshipList' })),
+      createStatusSection('在场角色心里话', createStatusEl('div', 'xbw-status-list', { 'data-field': 'presentThoughts' })),
+      createStatusSection('当前角色已知信息', createStatusEl('div', 'xbw-status-list', { 'data-field': 'knownInformation' })),
+    ]);
+
+    const roleActionsView = createStatusEl('div', 'xbw-status-role-view', { 'data-xbw-role-view': 'actions', hidden: true }, [
+      createStatusSection('能力与限制', createStatusEl('div', 'xbw-status-list', { 'data-field': 'abilityList' })),
+      createStatusSection('可用工具与条件', createStatusEl('div', 'xbw-status-list', { 'data-field': 'actionItems' })),
+    ]);
+
+    const statusContent = createStatusEl('div', 'xbw-status-status-content', { 'data-field': 'statusContent' }, [
+      createCharacterHero('角色', true),
+      roleSubtabs,
+      roleStatusView,
+      roleBondsView,
+      roleActionsView,
+    ]);
+
+    const chapterList = createStatusEl('div', '', null, [
+      ['作品版本', 'version', '未记录'],
+      ['章节', 'chapter', '未记录'],
+      ['地点', 'storyLocation', '未记录'],
+      ['时间', 'storyTime', '未记录'],
+      ['模式', 'storyMode', '主线'],
+    ].map(([label, field, fallback]) => createStatusEl('div', 'xbw-status-kv', null, [
+      createStatusEl('span', '', { text: label }),
+      createStatusEl('strong', '', { 'data-field': field, text: fallback }),
+    ])));
+
+    const plotRows = [
+      ['长期目标', createStatusEl('strong', '', { 'data-field': 'goal', text: '未设置' })],
+      ['当前事件', createStatusEl('div', 'xbw-status-plot-value', null, [createStatusEl('strong', '', { 'data-field': 'event', text: '未设置' }), createStatusEl('small', '', { 'data-field': 'eventSummary' })])],
+      ['当前节点', createStatusEl('div', 'xbw-status-plot-value', null, [createStatusEl('strong', '', { 'data-field': 'node', text: '未设置' }), createStatusEl('small', '', { 'data-field': 'nodeSummary' })])],
+      ['下一节点', createStatusEl('div', 'xbw-status-plot-value', null, [createStatusEl('strong', '', { 'data-field': 'nextNode', text: '未设置' }), createStatusEl('small', '', { 'data-field': 'nextNodeSummary' })])],
+      ['上一事件', createStatusEl('div', 'xbw-status-plot-value', null, [createStatusEl('strong', '', { 'data-field': 'lastEvent', text: '未设置' }), createStatusEl('small', '', { 'data-field': 'lastEventSummary' })])],
+      ['终止条件', createStatusEl('strong', '', { 'data-field': 'exitCondition', text: '未设置' })],
+    ].map(([label, valNode]) => createStatusEl('div', 'xbw-status-kv', null, [
+      createStatusEl('span', '', { text: label }),
+      valNode,
+    ]));
+
+    const storyPane = createStatusEl('section', 'xbw-status-pane', { 'data-xbw-pane': 'story', hidden: true }, [
+      createStatusSection('当前章节', chapterList),
+      createStatusSection('剧情推进', createStatusEl('div', '', null, plotRows)),
+      createStatusSection('剧情触发器', createStatusEl('div', 'xbw-status-list', { 'data-field': 'storyTriggers' })),
+      createStatusSection('世界线变化', createStatusEl('div', 'xbw-status-list', { 'data-field': 'worldlineChanges' })),
+    ]);
+
+    const scroll = createStatusEl('div', 'xbw-status-scroll', null, [
+      createStatusEl('div', 'xbw-status-panes', null, [
+        createStatusEl('section', 'xbw-status-pane', { 'data-xbw-pane': 'player', hidden: true }, [playerContent]),
+        createStatusEl('section', 'xbw-status-pane', { 'data-xbw-pane': 'status' }, [
+          createStatusEl('div', 'xbw-status-relation-rail', null, [
+            createStatusEl('div', 'xbw-status-rail-items', { 'data-field': 'relationRail' }),
+          ]),
+          statusContent,
+        ]),
+        createStatusEl('section', 'xbw-status-pane', { 'data-xbw-pane': 'inventory', hidden: true }),
+        storyPane,
+      ]),
+    ]);
+
+    const footer = createStatusEl('nav', 'xbw-status-footer', { 'aria-label': '状态栏分区' }, STATUS_TABS.map(([id, icon, label]) => createStatusEl('button', `xbw-status-tab${id === 'status' ? ' is-active' : ''}`, {
+      type: 'button',
+      'data-xbw-tab': id,
+      'aria-selected': id === 'status' ? 'true' : 'false',
+    }, [
+      createStatusEl('span', 'xbw-status-tab-icon', { text: icon }),
+      createStatusEl('span', '', { text: label }),
+    ])));
+    footer.style?.setProperty?.('--xbw-status-tab-count', String(STATUS_TABS.length));
+
+    frag.append(portraitStage, uiRestoreBtn, topbar, scroll, footer);
+    return frag;
   }
 
   function normalizeCustomImageUrl(raw) {
@@ -4920,7 +5662,7 @@
 
     const showIndex = nextIdx => {
       currentIndex = ((nextIdx % list.length) + list.length) % list.length;
-      delete img.dataset.xbwFailedUrls;
+      clearNodeFailedUrls(img);
       setStatusImage(img, list[currentIndex], `${title} ${currentIndex + 1}/${list.length}`);
       counter.textContent = `${currentIndex + 1} / ${list.length}`;
       applyZoom(false);
@@ -4936,10 +5678,10 @@
     });
     img.addEventListener('error', () => {
       const failedUrl = img.currentSrc || img.getAttribute('src') || '';
-      if (failedUrl) {
-        const failed = new Set(String(img.dataset.xbwFailedUrls || '').split('|').filter(Boolean));
-        failed.add(failedUrl);
-        img.dataset.xbwFailedUrls = [...failed].join('|');
+      if (failedUrl) recordStatusFailedUrl(img, failedUrl);
+      if (img.dataset.xbwActiveCand) {
+        mediaCache.evict(img.dataset.xbwActiveCand);
+        recordStatusFailedUrl(img, img.dataset.xbwActiveCand);
       }
       setStatusImage(img, img.dataset.xbwSource, img.alt);
     });
@@ -4980,8 +5722,10 @@
     const topbar = root.querySelector('.xbw-status-topbar, .custom-xbw-status-topbar');
     const visible = root.dataset.uiVisible !== 'false'
       && topbar
-      && topbar.getClientRects().length;
-    const height = visible ? Math.ceil(topbar.getBoundingClientRect().height) : 0;
+      && (typeof topbar.getClientRects === 'function' ? topbar.getClientRects().length : true);
+    const height = visible && typeof topbar.getBoundingClientRect === 'function'
+      ? Math.ceil(Number(topbar.getBoundingClientRect()?.height) || 0)
+      : 0;
     root.style.setProperty('--xbw-status-topbar-height', `${height}px`);
     syncStatusUiHiddenHeight(root);
   }
@@ -5049,52 +5793,551 @@
     if (shell) shell.dataset.xbwCollapsed = nextCollapsed ? 'true' : 'false';
     const toggle = root.querySelector('[data-xbw-status-action="toggle-collapse"]');
     if (!toggle) return;
-    toggle.textContent = nextCollapsed ? '展开' : '折叠';
+    toggle.classList.add('xbw-status-collapse-btn', 'custom-xbw-status-collapse-btn');
+    let labelEl = toggle.querySelector('.xbw-status-collapse-label, .custom-xbw-status-collapse-label');
+    let chevronEl = toggle.querySelector('.xbw-status-collapse-chevron, .custom-xbw-status-collapse-chevron');
+    if (!labelEl || !chevronEl) {
+      toggle.replaceChildren();
+      labelEl = DOC.createElement('span');
+      labelEl.className = 'xbw-status-collapse-label custom-xbw-status-collapse-label';
+      chevronEl = DOC.createElement('span');
+      chevronEl.className = 'xbw-status-collapse-chevron custom-xbw-status-collapse-chevron';
+      chevronEl.setAttribute('aria-hidden', 'true');
+      toggle.append(labelEl, chevronEl);
+    }
+    labelEl.textContent = nextCollapsed ? '展开' : '折叠';
+    chevronEl.textContent = nextCollapsed ? '▾' : '▴';
     toggle.setAttribute('aria-expanded', nextCollapsed ? 'false' : 'true');
     toggle.setAttribute('aria-label', nextCollapsed ? '展开状态栏' : '折叠状态栏');
     syncStatusPortraitOffset(root);
   }
 
-  function activateStatusTab(root, tabId) {
-    if (!STATUS_TABS.some(([id]) => id === tabId)) return;
+  function applyRoleSubtabVisibility(root, subtabId) {
+    if (!root) return 'status';
+    const next = normalizeRoleSubtab(subtabId);
+    root.dataset.roleSubtab = next;
+    $$(root, '[data-xbw-role-subtab]').forEach(button => {
+      const active = button.dataset.xbwRoleSubtab === next;
+      button.classList.toggle('is-active', active);
+      button.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    $$(root, '[data-xbw-role-view]').forEach(view => {
+      view.hidden = view.dataset.xbwRoleView !== next;
+    });
+    return next;
+  }
+
+  function activateRoleSubtab(root, subtabId) {
+    if (!root) return;
+    const next = normalizeRoleSubtab(subtabId);
     const isHistorical = isHistoricalStatusRoot(root);
     const viewState = getRootViewState(root, isHistorical);
-    viewState.activeTab = tabId;
-    if (!isHistorical) rememberStatusView({ activeTab: tabId });
-    root.dataset.activeTab = tabId;
+    viewState.roleSubtab = next;
+    if (!isHistorical) rememberStatusView({ roleSubtab: next });
+    applyRoleSubtabVisibility(root, next);
     renderStatusBars(null, { targetRoot: root });
+  }
+
+  function activateStatusTab(root, tabId) {
+    let nextTab = tabId;
+    const isHistorical = isHistoricalStatusRoot(root);
+    const viewState = getRootViewState(root, isHistorical);
+    if (tabId === 'bonds' || tabId === 'actions') {
+      viewState.roleSubtab = tabId;
+      if (!isHistorical) rememberStatusView({ roleSubtab: tabId });
+      applyRoleSubtabVisibility(root, tabId);
+      nextTab = 'status';
+    }
+    if (!STATUS_TABS.some(([id]) => id === nextTab)) return;
+    viewState.activeTab = nextTab;
+    if (!isHistorical) rememberStatusView({ activeTab: nextTab });
+    root.dataset.activeTab = nextTab;
+    renderStatusBars(null, { targetRoot: root });
+  }
+
+  function createSharedMediaCache({ maxEntries = MEDIA_MEMORY_MAX } = {}) {
+    const mem = new Map();
+    const warmUrls = new Set();
+    const inflight = new Map();
+    let cacheOpenPromise = null;
+
+    const urlApi = () => HOST.URL || globalThis.URL;
+    const safeCreateObjectUrl = blob => {
+      try {
+        const fn = urlApi()?.createObjectURL;
+        return typeof fn === 'function' ? fn.call(urlApi(), blob) : '';
+      } catch {
+        return '';
+      }
+    };
+    const safeRevokeObjectUrl = objUrl => {
+      if (!objUrl || typeof objUrl !== 'string' || !objUrl.startsWith('blob:')) return;
+      try {
+        const fn = urlApi()?.revokeObjectURL;
+        if (typeof fn === 'function') fn.call(urlApi(), objUrl);
+      } catch {}
+    };
+
+    const openL2Cache = () => {
+      if (cacheOpenPromise) return cacheOpenPromise;
+      const cacheStorage = HOST.caches ?? globalThis.caches;
+      if (!cacheStorage || typeof cacheStorage.open !== 'function') {
+        cacheOpenPromise = Promise.resolve(null);
+        return cacheOpenPromise;
+      }
+      cacheOpenPromise = Promise.resolve(cacheStorage.open(MEDIA_CACHE_NAME)).catch(() => null);
+      return cacheOpenPromise;
+    };
+
+    const isBlobUrlInDom = objUrl => {
+      if (!objUrl || typeof objUrl !== 'string' || !objUrl.startsWith('blob:')) return false;
+      try {
+        const imgs = DOC?.querySelectorAll?.('img');
+        if (!imgs) return false;
+        for (const im of imgs) {
+          if (im.getAttribute?.('src') === objUrl || im.src === objUrl) return true;
+        }
+      } catch {}
+      return false;
+    };
+
+    const lruSet = (url, entry) => {
+      if (mem.has(url)) {
+        const prev = mem.get(url);
+        if (prev?.isObjectUrl && prev.blobUrl && prev.blobUrl !== entry.blobUrl && !isBlobUrlInDom(prev.blobUrl)) {
+          safeRevokeObjectUrl(prev.blobUrl);
+        }
+        mem.delete(url);
+      }
+      mem.set(url, { ...entry, usedAt: Date.now() });
+      while (mem.size > maxEntries) {
+        const oldestKey = mem.keys().next().value;
+        const evicted = mem.get(oldestKey);
+        mem.delete(oldestKey);
+        if (evicted?.isObjectUrl && evicted.blobUrl && !isBlobUrlInDom(evicted.blobUrl)) {
+          safeRevokeObjectUrl(evicted.blobUrl);
+        }
+      }
+    };
+
+    const getSyncUrl = rawUrl => {
+      const url = safeStatusAssetUrl(rawUrl);
+      if (!url) return '';
+      const entry = mem.get(url);
+      if (!entry) return '';
+      mem.delete(url);
+      entry.usedAt = Date.now();
+      mem.set(url, entry);
+      return entry.blobUrl || '';
+    };
+
+    const isWarm = rawUrl => {
+      const url = safeStatusAssetUrl(rawUrl);
+      if (!url) return false;
+      const entry = mem.get(url);
+      return Boolean(entry?.decoded || warmUrls.has(url));
+    };
+
+    const markWarm = rawUrl => {
+      const url = safeStatusAssetUrl(rawUrl);
+      if (!url) return;
+      warmUrls.add(url);
+      const entry = mem.get(url);
+      if (entry) entry.decoded = true;
+    };
+
+    const evict = rawUrl => {
+      const url = safeStatusAssetUrl(rawUrl);
+      if (!url) return;
+      warmUrls.delete(url);
+      const prev = mem.get(url);
+      if (prev) {
+        mem.delete(url);
+        if (prev.isObjectUrl && prev.blobUrl && !isBlobUrlInDom(prev.blobUrl)) {
+          safeRevokeObjectUrl(prev.blobUrl);
+        }
+      }
+      openL2Cache().then(cache => cache?.delete?.(url)).catch(() => {});
+    };
+
+    const fallbackMirrorUrl = url => {
+      if (!url.startsWith(MEDIA_PRIMARY_ORIGIN)) return '';
+      return `https://${MEDIA_FALLBACK_HOST}/${url.slice(MEDIA_PRIMARY_ORIGIN.length)}`;
+    };
+
+    const probeDirectImage = candUrl => new Promise((resolve, reject) => {
+      const ImgCtor = HOST.Image ?? globalThis.Image;
+      if (typeof ImgCtor !== 'function') {
+        resolve(candUrl);
+        return;
+      }
+      const probe = new ImgCtor();
+      probe.referrerPolicy = 'no-referrer';
+      probe.decoding = 'async';
+      probe.onload = () => {
+        if (typeof probe.decode === 'function') {
+          probe.decode().then(() => resolve(candUrl), () => resolve(candUrl));
+        } else {
+          resolve(candUrl);
+        }
+      };
+      probe.onerror = () => reject(new Error('Direct image load failed'));
+      probe.src = candUrl;
+    });
+
+    const resolve = (rawUrl, { allowFallback = true } = {}) => {
+      const url = safeStatusAssetUrl(rawUrl);
+      if (!url) return Promise.reject(new Error('Invalid media URL'));
+      if (url.startsWith('blob:') || url.startsWith('data:')) return Promise.resolve(url);
+
+      const hit = getSyncUrl(url);
+      if (hit) return Promise.resolve(hit);
+      if (inflight.has(url)) return inflight.get(url);
+
+      const job = (async () => {
+        const cacheStorage = HOST.caches ?? globalThis.caches;
+        const cache = cacheStorage && typeof cacheStorage.open === 'function' ? await openL2Cache() : null;
+        if (cache && typeof cache.match === 'function') {
+          try {
+            const cachedResp = await cache.match(url);
+            if (cachedResp && cachedResp.ok && typeof cachedResp.blob === 'function') {
+              const cachedBlob = await cachedResp.blob();
+              if (cachedBlob && cachedBlob.size > 0) {
+                const objUrl = safeCreateObjectUrl(cachedBlob);
+                if (objUrl) {
+                  lruSet(url, { blobUrl: objUrl, isObjectUrl: true, decoded: true, sourceUrl: url });
+                  warmUrls.add(url);
+                  return objUrl;
+                }
+              }
+            }
+          } catch {}
+        }
+
+        const fetchFn = HOST.fetch ?? globalThis.fetch;
+        const mirror = allowFallback ? fallbackMirrorUrl(url) : '';
+        const fetchCandidates = mirror ? [url, mirror] : [url];
+        let sawHttpFailure = false;
+        let sawNetworkOrCorsError = false;
+
+        // Never issue CORS fetch() against bare static.wikia.nocookie.net (no ACAO header -> noisy browser CORS error)
+        const corsAllowed = !/^https:\/\/static\.wikia\.nocookie\.net\//i.test(url);
+        if (corsAllowed && typeof fetchFn === 'function') {
+          for (const cand of fetchCandidates) {
+            try {
+              const res = await fetchFn(cand, { mode: 'cors', cache: 'force-cache' });
+              if (!res || !res.ok || res.type === 'opaque') {
+                if (res && res.status >= 400) sawHttpFailure = true;
+                continue;
+              }
+              const cloneForCache = typeof res.clone === 'function' ? res.clone() : null;
+              const blob = typeof res.blob === 'function' ? await res.blob() : null;
+              if (!blob || blob.size === 0) continue;
+              if (cache && cloneForCache && typeof cache.put === 'function') {
+                cache.put(url, cloneForCache).catch(() => {});
+              }
+              const objUrl = safeCreateObjectUrl(blob);
+              if (objUrl) {
+                lruSet(url, { blobUrl: objUrl, isObjectUrl: true, decoded: false, sourceUrl: url });
+                return objUrl;
+              }
+              warmUrls.add(url);
+              return cand;
+            } catch {
+              sawNetworkOrCorsError = true;
+            }
+          }
+        }
+
+        if (sawHttpFailure && !sawNetworkOrCorsError) {
+          throw new Error(`HTTP failure fetching media: ${url}`);
+        }
+
+        for (const cand of fetchCandidates) {
+          try {
+            const loaded = await probeDirectImage(cand);
+            warmUrls.add(url);
+            return loaded;
+          } catch {
+            // Try fallback host if direct load failed
+          }
+        }
+        if (typeof fetchFn !== 'function' && typeof (HOST.Image ?? globalThis.Image) !== 'function') {
+          return url;
+        }
+        throw new Error(`Unable to load media: ${url}`);
+      })().finally(() => {
+        inflight.delete(url);
+      });
+
+      inflight.set(url, job);
+      return job;
+    };
+
+    const prewarm = async (urls = [], { concurrency = 2 } = {}) => {
+      const conn = HOST.navigator?.connection ?? globalThis.navigator?.connection;
+      if (conn?.saveData) return 0;
+      const queue = [...new Set((urls || [])
+        .map(u => safeStatusAssetUrl(u))
+        .filter(u => u && (u.startsWith('https://') || u.startsWith('http://')) && !/^https:\/\/static\.wikia\.nocookie\.net\//i.test(u)))]
+        .filter(u => !isWarm(u) && !mem.has(u));
+      if (!queue.length) return 0;
+      let cursor = 0;
+      let warmed = 0;
+      const limit = Math.max(1, Math.min(4, Number(concurrency) || 2));
+      const worker = async () => {
+        while (cursor < queue.length) {
+          const target = queue[cursor];
+          cursor += 1;
+          try {
+            const resolved = await resolve(target, { allowFallback: true });
+            await probeDirectImage(resolved);
+            markWarm(target);
+            warmed += 1;
+          } catch {}
+        }
+      };
+      await Promise.all(Array.from({ length: Math.min(limit, queue.length) }, worker));
+      return warmed;
+    };
+
+    return {
+      maxEntries,
+      getSyncUrl,
+      isWarm,
+      markWarm,
+      evict,
+      resolve,
+      prewarm,
+      stats: () => ({
+        memSize: mem.size,
+        warmCount: warmUrls.size,
+        inflightCount: inflight.size,
+        l2Available: typeof (HOST.caches ?? globalThis.caches)?.open === 'function',
+      }),
+      dispose: () => {
+        for (const entry of mem.values()) {
+          if (entry?.isObjectUrl && entry.blobUrl) safeRevokeObjectUrl(entry.blobUrl);
+        }
+        mem.clear();
+        warmUrls.clear();
+        inflight.clear();
+      },
+    };
+  }
+
+  try { HOST.__XBW_MEDIA_CACHE__?.dispose?.(); } catch {}
+  const mediaCache = createSharedMediaCache({ maxEntries: MEDIA_MEMORY_MAX });
+  HOST.__XBW_MEDIA_CACHE__ = mediaCache;
+
+  const statusFailedMap = new WeakMap();
+  let statusImgSeq = 0;
+
+  function clearNodeFailedUrls(node) {
+    if (!node) return;
+    statusFailedMap.delete(node);
+    delete node.dataset.xbwFailedUrls;
+    delete node.dataset.xbwFailedUrl;
+  }
+
+  function getActiveStatusFailedSet(node) {
+    if (!node) return new Set();
+    if (!node.dataset.xbwFailedUrls) {
+      statusFailedMap.delete(node);
+      return new Set();
+    }
+    const now = Date.now();
+    let map = statusFailedMap.get(node);
+    if (!map) {
+      map = new Map();
+      statusFailedMap.set(node, map);
+    }
+    const rawList = String(node.dataset.xbwFailedUrls || '').split('|').filter(Boolean);
+    rawList.forEach(item => {
+      if (!map.has(item)) map.set(item, now);
+    });
+    let changed = false;
+    for (const [u, ts] of map.entries()) {
+      if (now - ts >= STATUS_FAILED_TTL_MS) {
+        map.delete(u);
+        changed = true;
+      }
+    }
+    if (changed) {
+      if (map.size) node.dataset.xbwFailedUrls = [...map.keys()].join('|');
+      else delete node.dataset.xbwFailedUrls;
+    }
+    return new Set(map.keys());
+  }
+
+  function recordStatusFailedUrl(node, failedUrl) {
+    const clean = String(failedUrl || '').trim();
+    if (!node || !clean) return;
+    const now = Date.now();
+    let map = statusFailedMap.get(node);
+    if (!map) {
+      map = new Map();
+      statusFailedMap.set(node, map);
+    }
+    map.set(clean, now);
+    node.dataset.xbwFailedUrls = [...map.keys()].join('|');
+  }
+
+  function buildStatusImageCandidates(rawSource, isAvatar = false) {
+    const url = safeStatusAssetUrl(rawSource);
+    const candidates = [];
+    if (!url) return { url: '', candidates };
+    if (/^https:\/\/static\.wikia\.nocookie\.net\//.test(url)) {
+      const stripped = encodeURIComponent(url.replace(/^https?:\/\//, ''));
+      if (isAvatar) {
+        // Server-side Lanczos3 downsampling to 256x256 Retina WebP eliminates thin-line aliasing on small avatar frames
+        candidates.push(`${WIKIA_IMAGE_PROXY_BASE}${stripped}&w=256&h=256&fit=cover&a=top&we&output=webp&q=92`);
+      }
+      candidates.push(`${WIKIA_IMAGE_PROXY_BASE}${stripped}`);
+    }
+    candidates.push(url);
+    return { url, candidates };
   }
 
   function setStatusImage(node, source, alt) {
     if (!node) return false;
-    const url = safeStatusAssetUrl(source);
     const isAvatar = node.dataset?.field === 'avatar'
       || node.classList?.contains('xbw-status-avatar-image')
       || Boolean(node.closest?.('.xbw-vis-hero-avatar'));
-    const candidates = [];
-    if (url) {
-      if (/^https:\/\/static\.wikia\.nocookie\.net\//.test(url)) {
-        const stripped = encodeURIComponent(url.replace(/^https?:\/\//, ''));
-        if (isAvatar) {
-          // Server-side Lanczos3 downsampling to 256x256 Retina WebP eliminates thin-line aliasing on small avatar frames
-          candidates.push(`${WIKIA_IMAGE_PROXY_BASE}${stripped}&w=256&h=256&fit=cover&a=top&we&output=webp&q=92`);
-        }
-        candidates.push(`${WIKIA_IMAGE_PROXY_BASE}${stripped}`);
-      }
-      candidates.push(url);
-    }
-    const failed = new Set(String(node.dataset.xbwFailedUrls || '').split('|').filter(Boolean));
+    const { url, candidates } = buildStatusImageCandidates(source, isAvatar);
+    const failed = getActiveStatusFailedSet(node);
     const next = candidates.find(candidate => !failed.has(candidate)) || '';
-    node.hidden = !next;
-    node.alt = next ? alt : '';
-    if (next) {
-      node.dataset.xbwSource = url;
-      if (node.getAttribute('src') !== next) node.src = next;
-    } else {
+    if (!next) {
+      statusImgSeq += 1;
+      node.dataset.xbwImgToken = String(statusImgSeq);
+      node.classList?.remove?.('xbw-img-pending');
+      delete node.dataset.xbwActiveCand;
+      node.hidden = true;
+      node.alt = '';
       node.removeAttribute('data-xbw-source');
       node.removeAttribute('src');
+      return false;
     }
-    return Boolean(next);
+
+    // Status images are actively loaded & decoded by JS; prevent off-screen loading="lazy" decode rejections
+    try {
+      if (node.loading !== 'eager') node.loading = 'eager';
+    } catch {}
+
+    const isLocal = next.startsWith('blob:') || next.startsWith('data:');
+    const syncCached = isLocal ? next : mediaCache.getSyncUrl(next);
+    const targetSrc = syncCached || next;
+    const isHot = Boolean(isLocal ? mediaCache.isWarm(next) : (syncCached || mediaCache.isWarm(next)));
+
+    if (
+      node.dataset.xbwSource === url
+      && node.getAttribute('src') === targetSrc
+      && !node.classList?.contains?.('xbw-img-pending')
+      && !node.hidden
+    ) {
+      node.alt = alt;
+      return true;
+    }
+
+    statusImgSeq += 1;
+    const token = String(statusImgSeq);
+    node.dataset.xbwImgToken = token;
+    node.dataset.xbwSource = url;
+    node.dataset.xbwActiveCand = next;
+    node.alt = alt;
+    node.hidden = false;
+
+    if (isHot) {
+      node.classList?.remove?.('xbw-img-pending');
+      if (node.getAttribute('src') !== targetSrc) node.src = targetSrc;
+      return true;
+    }
+
+    // Hide old bitmap immediately so slow cold loads never ghost the previous character
+    node.classList?.add?.('xbw-img-pending');
+    node.removeAttribute('src');
+
+    const loadPromise = isLocal ? Promise.resolve(next) : mediaCache.resolve(next, { allowFallback: true });
+    loadPromise.then(resolvedSrc => {
+      if (!resolvedSrc) throw new Error('Empty resolved media src');
+      if (node.dataset.xbwImgToken !== token || node.dataset.xbwSource !== url) return;
+      node.hidden = false;
+      node.alt = alt;
+      if (node.getAttribute('src') !== resolvedSrc) node.src = resolvedSrc;
+      const finish = () => {
+        if (node.dataset.xbwImgToken !== token || node.dataset.xbwSource !== url) return;
+        mediaCache.markWarm(next);
+        node.classList?.remove?.('xbw-img-pending');
+        const ownerRoot = node.closest?.(STATUS_ROOT_SELECTOR);
+        if (ownerRoot && (node.dataset.field === 'portrait' || node.dataset.field === 'bgImage')) {
+          syncStatusUiHiddenHeight(ownerRoot);
+        }
+      };
+      if (typeof node.decode === 'function') {
+        node.decode().then(finish, () => {
+          if (node.dataset.xbwImgToken !== token || node.dataset.xbwSource !== url) return;
+          if (node.complete && node.naturalWidth > 0) {
+            finish();
+            return;
+          }
+          // Do not evict/revoke shared blob URLs on off-screen decode rejection; wait for native load/error
+          if (typeof node.addEventListener === 'function') {
+            node.addEventListener('load', () => finish(), { once: true });
+          } else {
+            finish();
+          }
+        });
+        return;
+      }
+      finish();
+    }).catch(() => {
+      if (node.dataset.xbwImgToken !== token || node.dataset.xbwSource !== url) return;
+      mediaCache.evict(next);
+      recordStatusFailedUrl(node, next);
+      setStatusImage(node, source, alt);
+    });
+    return true;
+  }
+
+  let statusPrewarmSignature = '';
+  let statusPrewarmTimer = null;
+
+  function scheduleStatusMediaPrewarm(characters = []) {
+    if (!Array.isArray(characters) || !characters.length) return;
+    const prioritized = [
+      ...characters.filter(c => !c.isPlayer && c.present === true),
+      ...characters.filter(c => !c.isPlayer && c.present !== true),
+      ...characters.filter(c => c.isPlayer),
+    ].slice(0, 8);
+    const urls = [];
+    const seen = new Set();
+    for (const ch of prioritized) {
+      const avCand = buildStatusImageCandidates(ch?.visual?.avatars?.[0], true).candidates[0] || '';
+      const ptCand = buildStatusImageCandidates(ch?.visual?.portraits?.[0], false).candidates[0] || '';
+      for (const u of [avCand, ptCand]) {
+        if (u && (u.startsWith('https://') || u.startsWith('http://')) && !/^https:\/\/static\.wikia\.nocookie\.net\//i.test(u) && !seen.has(u)) {
+          seen.add(u);
+          urls.push(u);
+        }
+      }
+    }
+    if (!urls.length) return;
+    const sig = urls.join('|');
+    if (sig === statusPrewarmSignature) return;
+    statusPrewarmSignature = sig;
+    if (statusPrewarmTimer !== null) {
+      try { HOST.clearTimeout?.(statusPrewarmTimer); } catch {}
+      statusPrewarmTimer = null;
+    }
+    const run = () => {
+      statusPrewarmTimer = null;
+      mediaCache.prewarm(urls, { concurrency: 2 }).catch(() => {});
+    };
+    if (typeof HOST.requestIdleCallback === 'function') {
+      HOST.requestIdleCallback(run, { timeout: 1200 });
+    } else if (typeof HOST.setTimeout === 'function') {
+      statusPrewarmTimer = HOST.setTimeout(run, 350);
+    }
   }
 
   function mirrorStatusClassVariants(root) {
@@ -5134,18 +6377,27 @@
       bgScrim.dataset.field = 'bgScrim';
       bgStage.append(bgImg, bgScrim);
     }
+    ensureWorkEmblemNode(root);
     const quickActions = root.querySelector('.xbw-status-quick-actions, .custom-xbw-status-quick-actions');
-    if (quickActions && !quickActions.querySelector('[data-xbw-status-action="open-visuals"]')) {
-      const btn = DOC.createElement('button');
-      btn.type = 'button';
-      btn.className = 'xbw-status-quick-button xbw-status-visual-entry';
-      btn.dataset.xbwStatusAction = 'open-visuals';
-      btn.setAttribute('aria-label', '自定义头像、立绘与状态栏背景');
-      btn.title = '自定义头像、角色立绘与状态栏背景（图床链接跨设备同步）';
-      btn.textContent = '自定义图';
+    if (quickActions) {
+      let btn = quickActions.querySelector('[data-xbw-status-action="open-visuals"]');
+      const uiToggleBtn = quickActions.querySelector('[data-xbw-status-action="toggle-ui"]');
       const collapseBtn = quickActions.querySelector('[data-xbw-status-action="toggle-collapse"]');
-      if (collapseBtn) quickActions.insertBefore(btn, collapseBtn);
-      else quickActions.append(btn);
+      if (!btn) {
+        btn = DOC.createElement('button');
+        btn.type = 'button';
+        btn.className = 'xbw-status-quick-button xbw-status-visual-entry';
+        btn.dataset.xbwStatusAction = 'open-visuals';
+        btn.setAttribute('aria-label', '自定义头像、立绘与状态栏背景');
+        btn.title = '自定义头像、角色立绘与状态栏背景（图床链接跨设备同步）';
+        btn.textContent = '自定义图';
+        const anchorBtn = uiToggleBtn || collapseBtn;
+        if (anchorBtn) quickActions.insertBefore(btn, anchorBtn);
+        else quickActions.append(btn);
+      }
+      if (uiToggleBtn && collapseBtn) {
+        quickActions.append(collapseBtn);
+      }
     }
     const panes = root.querySelector('.xbw-status-panes, .custom-xbw-status-panes');
     if (panes && !panes.querySelector('[data-xbw-pane="inventory"]')) {
@@ -5408,6 +6660,13 @@
         }
         return;
       }
+      const roleSubtabBtn = event.target.closest?.('[data-xbw-role-subtab]');
+      if (roleSubtabBtn && root.contains(roleSubtabBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        activateRoleSubtab(root, roleSubtabBtn.dataset.xbwRoleSubtab || 'status');
+        return;
+      }
       const tab = event.target.closest?.('[data-xbw-tab]');
       if (tab && root.contains(tab)) {
         event.preventDefault();
@@ -5450,6 +6709,10 @@
     root.addEventListener('load', event => {
       const image = event.target;
       if (!(image instanceof HOST.HTMLImageElement)) return;
+      if (typeof image.decode !== 'function') {
+        image.classList?.remove?.('xbw-img-pending');
+        if (image.dataset.xbwActiveCand) mediaCache.markWarm(image.dataset.xbwActiveCand);
+      }
       if (image.dataset.field === 'portrait' || image.dataset.field === 'bgImage') {
         syncStatusUiHiddenHeight(root);
       }
@@ -5458,10 +6721,10 @@
       const image = event.target;
       if (!(image instanceof HOST.HTMLImageElement)) return;
       const failedUrl = image.currentSrc || image.getAttribute('src') || '';
-      if (failedUrl) {
-        const failed = new Set(String(image.dataset.xbwFailedUrls || '').split('|').filter(Boolean));
-        failed.add(failedUrl);
-        image.dataset.xbwFailedUrls = [...failed].join('|');
+      if (failedUrl) recordStatusFailedUrl(image, failedUrl);
+      if (image.dataset.xbwActiveCand) {
+        mediaCache.evict(image.dataset.xbwActiveCand);
+        recordStatusFailedUrl(image, image.dataset.xbwActiveCand);
       }
       const retried = setStatusImage(image, image.dataset.xbwSource, image.alt);
       if (retried) return;
@@ -5471,6 +6734,15 @@
       image.hidden = true;
       if (image.dataset.field === 'avatar') {
         image.closest('[data-field="avatarFrame"]')?.classList.remove('has-image');
+      }
+      if (image.dataset.field === 'workEmblemImg') {
+        const failed = new Set(String(image.dataset.xbwFailedUrls || '').split('|').filter(Boolean));
+        const hubUrl = safeStatusAssetUrl(XBW_UI_ASSETS.emblems.hub);
+        if (hubUrl && !failed.has(hubUrl) && setStatusImage(image, hubUrl, '')) {
+          image.dataset.xbwEmblemStage = 'hub';
+          return;
+        }
+        image.closest('[data-field="workEmblem"]')?.classList.remove('has-image', 'custom-has-image');
       }
       if (image.dataset.field === 'bgImage') {
         root.classList.remove('has-custom-bg', 'custom-has-custom-bg');
@@ -5491,6 +6763,7 @@
     'portraitStage',
     'bgStage',
     'bgScrim',
+    'workEmblem',
     'avatarFrame',
     'playerContent',
     'statusContent',
@@ -5538,8 +6811,8 @@
         || (field.children && field.children.length > 0)
         || Boolean(field.querySelector?.('[data-field], img, button, section, h4, blockquote'));
       if (hasNestedStructure) {
-        if (name === 'avatarFrame') {
-          field.classList.remove('has-image');
+        if (name === 'avatarFrame' || name === 'workEmblem') {
+          field.classList.remove('has-image', 'custom-has-image');
           field.removeAttribute('title');
         } else if (name === 'thoughtSection' || name === 'combatSection') {
           field.hidden = true;
@@ -5582,6 +6855,11 @@
       || !root.querySelector('[data-xbw-pane="player"] [data-field="visualSwitches"] [data-xbw-status-action="cycle-avatar"]')
       || !root.querySelector('[data-xbw-pane="status"] [data-field="visualSwitches"] [data-xbw-status-action="cycle-avatar"]')
       || !root.querySelector('[data-xbw-pane="status"] [data-field="visualSwitches"] [data-xbw-status-action="cycle-portrait"]')
+      || !root.querySelector('[data-xbw-pane="status"] [data-xbw-role-subtabs]')
+      || !root.querySelector('[data-xbw-pane="status"] [data-xbw-role-view="status"]')
+      || !root.querySelector('[data-xbw-pane="status"] [data-xbw-role-view="bonds"]')
+      || !root.querySelector('[data-xbw-pane="status"] [data-xbw-role-view="actions"]')
+      || Boolean(root.querySelector('[data-xbw-tab="bonds"], [data-xbw-tab="actions"], [data-xbw-pane="bonds"], [data-xbw-pane="actions"]'))
       || !root.querySelector('[data-xbw-status-action="toggle-collapse"]')
       || !root.querySelector('.xbw-status-scroll, .custom-xbw-status-scroll')
     );
@@ -5601,9 +6879,15 @@
       && root.dataset.xbwLayout === 'v3'
       && STATUS_BOUND_ROOTS.has(root);
     const needsRebuild = hasCorruptedStatusStructure(root);
+    const isSyntheticMinimalV3Stub = needsRebuild
+      && typeof root.innerHTML !== 'string'
+      && root.dataset.xbwLayout === 'v3'
+      && Boolean(root.querySelector('[data-xbw-pane="player"]'))
+      && Boolean(root.querySelector('[data-xbw-pane="status"]'))
+      && Boolean(root.querySelector('.xbw-status-footer, .custom-xbw-status-footer'));
     if (!alreadyHydrated || needsRebuild) {
-      if (needsRebuild) {
-        root.innerHTML = statusBarMarkup();
+      if (needsRebuild && !isSyntheticMinimalV3Stub) {
+        root.replaceChildren(buildStatusBarFragment());
         root.dataset.xbwLayout = 'v3';
         delete root.dataset.xbwRenderSig;
       }
@@ -5619,11 +6903,13 @@
     const wantCollapsed = desiredCollapsed ? 'true' : 'false';
     if (
       !root.querySelector('[data-field="bgStage"] [data-field="bgImage"]')
+      || !root.querySelector('[data-field="workEmblem"] [data-field="workEmblemImg"]')
       || !root.querySelector('[data-xbw-pane="inventory"]')
       || !root.querySelector('[data-xbw-tab="inventory"]')
     ) {
       ensureCustomVisualStatusNodes(root);
       mirrorStatusClassVariants(root);
+      delete root.dataset.xbwRenderSig;
     }
     if (root.dataset.uiVisible !== wantUi) setStatusUiVisible(root, desiredUiVisible);
     if (root.dataset.xbwCollapsed !== wantCollapsed) setStatusCollapsed(root, desiredCollapsed);
@@ -5638,7 +6924,7 @@
     const view = currentStatusView();
     root.dataset.activeTab = view.activeTab;
     root.dataset.characterId = view.characterId;
-    root.innerHTML = statusBarMarkup();
+    root.replaceChildren(buildStatusBarFragment());
     ensureCustomVisualStatusNodes(root);
     mirrorStatusClassVariants(root);
     bindStatusInteractions(root);
@@ -5651,7 +6937,6 @@
 
   function playerRoleIdentityKeys(state) {
     const identity = state?.身份 ?? {};
-    const playerRecord = state?.角色状态?.[PLAYER_CHARACTER_ID] ?? {};
     return new Set([
       PLAYER_CHARACTER_ID,
       '我',
@@ -5659,15 +6944,10 @@
       '主角',
       '主角队',
       identity.姓名,
-      playerRecord.显示名,
-      playerRecord.名称,
-      ...(Array.isArray(playerRecord.别名) ? playerRecord.别名 : []),
     ].map(normalizeCharacterProfileKey).filter(Boolean));
   }
 
   function resolvePlayerRoleRecord(roles, state) {
-    const primary = roles?.[PLAYER_CHARACTER_ID];
-    if (primary && typeof primary === 'object') return primary;
     const identityKeys = playerRoleIdentityKeys(state);
     return Object.entries(roles ?? {}).find(([id, record]) => (
       id !== PLAYER_CHARACTER_ID
@@ -5785,20 +7065,19 @@
     const roles = state.角色状态 ?? {};
     const currentWorldLocation = resolveWorldLocation(world, '');
     const playerIdentityKeys = playerRoleIdentityKeys(state);
-    const playerRecord = resolvePlayerRoleRecord(roles, state);
-    const playerName = statusText(playerRecord.显示名 || identity.姓名, '尚未创建身份');
+    const playerName = statusText(identity.姓名, '尚未创建身份');
     const currencyUnit = getCurrencyUnit(state);
     const playerInventory = buildPlayerInventoryBuckets(state.持有);
     const playerItems = playerInventory.all;
     const playerWallet = getCharacterWallet(PLAYER_CHARACTER_ID, state);
     const playerMoney = playerWallet.信用点;
-    const playerLedger = Array.isArray(state.持有?.收支账本) ? state.持有.收支账本.slice(-10) : [];
-    const playerLocation = isChapterDefaultLocation(playerRecord.所在地点)
+    const playerLedger = Array.isArray(state.持有?._收支账本) ? state.持有._收支账本.slice(-10) : [];
+    const playerLocation = isChapterDefaultLocation(identity.所在地点)
       ? resolveWorldLocation(world, '未记录')
-      : normalizeLocationPath(playerRecord.所在地点, currentWorldLocation, '未记录');
-    const playerRoles = trueKeys(playerRecord.当前关系标签).slice(0, 3);
-    const playerTitle = statusText(playerRecord.身份标签 || identity.身份来历, '玩家');
-    const playerFaction = statusText(playerRecord.阵营, '');
+      : normalizeLocationPath(identity.所在地点, currentWorldLocation, '未记录');
+    const playerRoles = trueKeys(identity.当前关系标签).slice(0, 3);
+    const playerTitle = statusText(identity.身份来历, '玩家');
+    const playerFaction = statusText(identity.阵营, '');
     const playerModel = {
       id: PLAYER_CHARACTER_ID,
       aliases: [PLAYER_CHARACTER_ID],
@@ -5811,7 +7090,7 @@
       faction: playerFaction,
       isOriginalProtagonist: state.世界线?.是否是原著主角 === true,
       subtitle: buildConciseCharacterSubtitle({
-        title: playerRecord.身份标签 || identity.身份来历,
+        title: identity.身份来历,
         raceIdentity: identity.种族或出身,
         faction: playerFaction,
         location: playerLocation,
@@ -5821,11 +7100,11 @@
       }),
       innerThought: '',
       outfit: {
-        外貌: playerRecord.外观与衣着?.外貌 || identity.外观与衣着?.外貌 || identity.外貌 || '',
-        上装: playerRecord.外观与衣着?.上装 || identity.外观与衣着?.上装 || '',
-        下装: playerRecord.外观与衣着?.下装 || identity.外观与衣着?.下装 || '',
-        饰品: playerRecord.外观与衣着?.饰品 || identity.外观与衣着?.饰品 || '',
-        其他: playerRecord.外观与衣着?.其他 || identity.外观与衣着?.其他 || '',
+        外貌: identity.外观与衣着?.外貌 || '',
+        上装: identity.外观与衣着?.上装 || '',
+        下装: identity.外观与衣着?.下装 || '',
+        饰品: identity.外观与衣着?.饰品 || '',
+        其他: identity.外观与衣着?.其他 || '',
       },
       carriedItems: playerItems,
       inventory: playerInventory,
@@ -5834,11 +7113,11 @@
       money: playerMoney,
       currencyUnit,
       ledger: playerLedger,
-      knownInformation: playerRecord.已知信息 ?? {},
-      relationshipTags: trueKeys(playerRecord.当前关系标签),
-      alive: statusText(playerRecord.生死状态, '未知'),
+      knownInformation: identity.已知信息 && typeof identity.已知信息 === 'object' ? identity.已知信息 : {},
+      relationshipTags: trueKeys(identity.当前关系标签),
+      alive: statusText(identity.生死状态, '存活'),
       location: playerLocation,
-      goal: statusText(playerRecord.当前目标 || plot.长期目标, '未设置'),
+      goal: statusText(identity.当前目标 || plot.长期目标, '未设置'),
       ability,
       holdings: state.持有 ?? {},
     };
@@ -5909,14 +7188,14 @@
         });
         const migratedDisplay = migrateCoreCrystalProfile(rawBody, mergedOutfit);
         const body = { ...migratedDisplay.body };
-        const profileCore = safeText(profile?.body?.核心特征).trim();
-        const displayCore = safeText(body.核心特征).trim();
+        const profileCore = safeText(profile?.body?.核心水晶).trim();
+        const displayCore = safeText(body.核心水晶).trim();
         if (
           profileCore
           && profileCore.length <= 36
           && (!hasUsefulStatusValue(displayCore) || (displayCore.length > 40 && displayCore !== profileCore))
         ) {
-          body.核心特征 = profileCore;
+          body.核心水晶 = profileCore;
         }
         const migratedOutfit = { ...migratedDisplay.outfit };
         if (!hasUsefulStatusValue(migratedOutfit.外貌) && hasUsefulStatusValue(profile?.outfit?.外貌)) {
@@ -5936,13 +7215,9 @@
         const innerThought = validInnerThought(rawInnerThought);
         const baseCombatPower = hasUsefulStatusValue(source.战力基准)
           ? resolveBaseCombatPower(source.战力基准, profile?.combatPower)
-          : normalizeCombatTier(profile?.combatPower || source.战斗力, 'T6 无战力级·巅峰');
+          : normalizeCombatTier(profile?.combatPower || source._战斗力, 'T6 无战力级·巅峰');
         const baseCombatTier = normalizeCombatTier(baseCombatPower, 'T6 无战力级·巅峰');
-        const legacyCombatReapplication = needsLegacyCombatPowerMigration(state);
-        const migrateSmallTierCombat = needsSmallTierCombatMigration(state);
-        const combatDamage = migrateSmallTierCombat
-          ? Math.max(0, Math.min(31, Math.trunc(Number(source.战力折损) || 0) * COMBAT_TIER_RANKS.length))
-          : Math.max(0, Math.min(31, Math.trunc(Number(source.战力折损) || 0)));
+        const combatDamage = Math.max(0, Math.min(31, Math.trunc(Number(source.战力折损) || 0)));
         const affinityLinkable = runtimeAffinityLinkable(source, profile);
         const affinity = normalizeAffinityStatus(
           source.御刃者契合度 || profile?.affinity,
@@ -5953,10 +7228,8 @@
           baseCombatPower,
           affinity,
           combatDamage,
-          source.战斗力,
+          source._战斗力,
           baseCombatTier,
-          legacyCombatReapplication,
-          migrateSmallTierCombat,
         );
         const presence = inferPresenceFromRecords([source], {
           currentLocation: resolveWorldLocation(world, '未记录'),
@@ -6150,7 +7423,7 @@
     return Number.isFinite(count) ? Math.max(0, Math.trunc(count)) : 0;
   }
 
-  function renderStatusLogs(root, logs) {
+  function renderStatusLogs(root, logs, storedClimaxTotal = 0) {
     const summary = root.querySelector('[data-field="sexLogSummary"]');
     const container = root.querySelector('[data-field="sexLogs"]');
     if (!container && !summary) return;
@@ -6158,7 +7431,8 @@
     const entries = Object.entries(logs ?? {})
       .map(([id, entry]) => ({ id, ...(entry ?? {}) }))
       .sort((left, right) => String(right.时间 || '').localeCompare(String(left.时间 || '')));
-    const totalClimaxes = entries.reduce((total, entry) => total + normalizedClimaxCount(entry.高潮次数), 0);
+    const logClimaxes = entries.reduce((total, entry) => total + normalizedClimaxCount(entry.高潮次数), 0);
+    const totalClimaxes = Math.max(logClimaxes, normalizedClimaxCount(storedClimaxTotal));
     if (summary) summary.textContent = `共 ${entries.length} 场 · 累计高潮 ${totalClimaxes} 次`;
     if (!container) return;
     if (!entries.length) {
@@ -6191,7 +7465,7 @@
       ['身高', character.body?.身高],
        ['体重', character.body?.体重],
        ['三维与罩杯', character.body?.躯体特征],
-       ['核心水晶', character.body?.核心特征],
+       ['核心水晶', character.body?.核心水晶],
     ].forEach(([label, value]) => {
       const metric = DOC.createElement('div');
       metric.className = 'xbw-status-metric';
@@ -6218,7 +7492,6 @@
       return;
     }
     const identity = state.身份 ?? {};
-    const playerRecord = resolvePlayerRoleRecord(state.角色状态, state);
     const ability = state.能力 ?? {};
     const set = (field, value, fallback = '未记录') => {
       const node = pane.querySelector(`[data-field="${field}"]`);
@@ -6275,7 +7548,7 @@
       '否',
     );
     set('playerGoal', character.goal);
-    set('playerAlive', playerRecord.生死状态);
+    set('playerAlive', identity.生死状态 || character.alive);
     set('playerLocation', character.location);
     set('playerSummary', identity.开局设定摘要);
     set('outfitAppearance', character.outfit?.外貌);
@@ -6896,7 +8169,7 @@
         return card;
       };
       strip.append(buildCard('trust', '信任度'), buildCard('desire', '情欲度'));
-      anchor.after(strip);
+      if (anchor.parentNode) anchor.parentNode.insertBefore(strip, anchor.nextSibling);
     }
     strip.hidden = false;
     const trust = normalizeTrust(character.trust);
@@ -7104,7 +8377,7 @@
     }
     set('sexExperience', character.privateProfile?.性爱经验);
     set('persistentMarks', normalizePersistentMarks(character.privateProfile?.持久痕迹), '');
-    renderStatusLogs(pane, character.sexLogs);
+    renderStatusLogs(pane, character.sexLogs, character.privateProfile?._总高潮次数);
 
     setRoot('version', world.小版本);
     setRoot('chapter', `${world.章节号 || '--'} · ${world.章节名 || '--'}`);
@@ -7327,24 +8600,39 @@
   function currentStatusView() {
     const chatKey = currentChatKey();
     const stored = statusViewByChat.get(chatKey);
-    const activeTab = STATUS_TABS.some(([id]) => id === stored?.activeTab)
-      ? stored.activeTab
-      : statusActiveTab;
+    const rawTab = stored?.activeTab ?? statusActiveTab;
+    const activeTab = normalizePrimaryStatusTab(rawTab);
+    const rawSubtab = stored?.roleSubtab
+      ?? ((rawTab === 'bonds' || rawTab === 'actions') ? rawTab : statusRoleSubtab);
     return {
-      activeTab: STATUS_TABS.some(([id]) => id === activeTab) ? activeTab : 'status',
+      activeTab,
+      roleSubtab: normalizeRoleSubtab(rawSubtab),
       characterId: statusText(stored?.characterId ?? statusSelectedCharacterId, ''),
     };
   }
 
   function rememberStatusView(patch = {}) {
     const current = currentStatusView();
+    const rawPatchTab = patch.activeTab;
+    let nextTab = rawPatchTab !== undefined
+      ? normalizePrimaryStatusTab(rawPatchTab)
+      : current.activeTab;
+    let nextSubtab = patch.roleSubtab !== undefined
+      ? normalizeRoleSubtab(patch.roleSubtab)
+      : current.roleSubtab;
+    if (rawPatchTab === 'bonds' || rawPatchTab === 'actions') {
+      nextTab = 'status';
+      nextSubtab = rawPatchTab;
+    }
     const next = {
-      activeTab: STATUS_TABS.some(([id]) => id === patch.activeTab) ? patch.activeTab : current.activeTab,
+      activeTab: nextTab,
+      roleSubtab: nextSubtab,
       characterId: patch.characterId !== undefined
         ? statusText(patch.characterId, '')
         : current.characterId,
     };
     statusActiveTab = next.activeTab;
+    statusRoleSubtab = next.roleSubtab;
     statusSelectedCharacterId = next.characterId;
     statusViewByChat.set(currentChatKey(), next);
     return next;
@@ -7385,6 +8673,7 @@
     root.dataset.xbwHistorical = isHistorical ? 'true' : 'false';
     root.dataset.characterId = view.characterId;
     root.dataset.activeTab = view.activeTab;
+    applyRoleSubtabVisibility(root, view.roleSubtab);
     delete root.dataset.xbwFloorSwipe;
     clearStatusFieldCollection(root, {
       leafDefaults: {
@@ -7401,6 +8690,7 @@
       delete invPane.dataset.xbwInvShellSig;
     }
     root.classList.remove('has-portrait', 'custom-has-portrait', 'has-custom-bg', 'custom-has-custom-bg');
+    applyStatusWorkTheme(root, 'hub');
     setStatusUiToggleVisibility(root, false);
     if (root.dataset.uiVisible === 'false') {
       if (isHistorical) view.uiVisible = true;
@@ -7416,10 +8706,10 @@
       const body = record.身体资料 && typeof record.身体资料 === 'object' ? record.身体资料 : {};
       const outfit = record.外观与衣着 && typeof record.外观与衣着 === 'object' ? record.外观与衣着 : {};
       if (migrateCoreCrystalProfile(body, outfit).changed) return true;
-      const currentCore = safeText(body.核心特征).trim();
+      const currentCore = safeText(body.核心水晶).trim();
       if (currentCore.length > 40) {
         const profile = characterProfileFor(id, record.显示名, record.名称);
-        const nextCore = safeText(profile?.body?.核心特征).trim();
+        const nextCore = safeText(profile?.body?.核心水晶).trim();
         if (!profile || (nextCore && nextCore.length <= 36 && currentCore !== nextCore)) return true;
       }
       if (!hasUsefulGenderValue(record.性别)) {
@@ -7632,6 +8922,7 @@
       const storedLatestView = currentStatusView();
       const lazyObserver = !targetRoot && allRoots.length > 2 ? ensureStatusLazyObserver() : null;
       let latestSideEffectsDone = false;
+      let prewarmChars = null;
 
       allRoots.forEach((root, index) => {
         const resolution = resolveStatusStateForRoot(root, latestCtx);
@@ -7674,6 +8965,7 @@
 
         const stateSig = computeStatusStateSignature(state, viewState.visualRevision);
         const characters = cachedModelsForState(state, stateSig, forceRender);
+        if (!isHistorical || !prewarmChars) prewarmChars = characters;
         const playerCharacter = characters ? (characters.find(c => c.isPlayer) ?? characters[0]) : null;
         const teamCharacters = characters ? characters.filter(c => !c.isPlayer) : [];
         const requestedCharacterId = root.dataset.characterId
@@ -7685,17 +8977,21 @@
         const selectedId = selected?.id || '';
         root.dataset.characterId = selectedId;
         viewState.characterId = selectedId;
-        const fallbackTab = isHistorical ? viewState.activeTab : storedLatestView.activeTab;
-        const activeTab = STATUS_TABS.some(([id]) => id === root.dataset.activeTab)
-          ? root.dataset.activeTab
-          : (STATUS_TABS.some(([id]) => id === fallbackTab) ? fallbackTab : 'status');
+        const rawRequestedTab = root.dataset.activeTab || (isHistorical ? viewState.activeTab : storedLatestView.activeTab);
+        const activeTab = normalizePrimaryStatusTab(rawRequestedTab);
+        const rawRequestedSubtab = root.dataset.roleSubtab
+          || ((rawRequestedTab === 'bonds' || rawRequestedTab === 'actions') ? rawRequestedTab : '')
+          || (isHistorical ? viewState.roleSubtab : storedLatestView.roleSubtab);
+        const activeRoleSubtab = normalizeRoleSubtab(rawRequestedSubtab);
         root.dataset.activeTab = activeTab;
+        root.dataset.roleSubtab = activeRoleSubtab;
         viewState.activeTab = activeTab;
+        viewState.roleSubtab = activeRoleSubtab;
         if (!isHistorical) {
-          rememberStatusView({ activeTab, characterId: selectedId });
+          rememberStatusView({ activeTab, roleSubtab: activeRoleSubtab, characterId: selectedId });
         }
 
-        const renderSig = `h:${expectedHistoricalAttr}|f:${floorSwipeKey}|${stateSig}|t:${activeTab}|c:${selectedId}|b:${viewState.bagFilter}|o:${viewState.inventoryOwnerId}|st:${viewState.invSubtab}|tf:${viewState.invTypeFilter}|sk:${viewState.invSelectedKey}|sq:${viewState.invSearch}|sr:${viewState.starredItems.size}|u:${viewState.uiVisible ? 1 : 0}|k:${viewState.collapsed ? 1 : 0}`;
+        const renderSig = `h:${expectedHistoricalAttr}|f:${floorSwipeKey}|${stateSig}|t:${activeTab}|rs:${activeRoleSubtab}|c:${selectedId}|b:${viewState.bagFilter}|o:${viewState.inventoryOwnerId}|st:${viewState.invSubtab}|tf:${viewState.invTypeFilter}|sk:${viewState.invSelectedKey}|sq:${viewState.invSearch}|sr:${viewState.starredItems.size}|u:${viewState.uiVisible ? 1 : 0}|k:${viewState.collapsed ? 1 : 0}`;
         if (!forceRender && root.dataset.xbwRenderSig === renderSig) {
           delete root.dataset.xbwStale;
           return;
@@ -7726,6 +9022,8 @@
         $$(root, '[data-xbw-pane]').forEach(pane => {
           pane.hidden = pane.dataset.xbwPane !== activeTab;
         });
+        applyRoleSubtabVisibility(root, activeRoleSubtab);
+        applyStatusWorkTheme(root, world);
         renderStatusBackground(root);
         const globalCharacter = activeTab === 'player' || !selected ? playerCharacter : selected;
         renderStatusPlayer(root, state, playerCharacter, {
@@ -7746,6 +9044,7 @@
         });
         syncStatusUiHiddenHeight(root);
       });
+      if (prewarmChars) scheduleStatusMediaPrewarm(prewarmChars);
     } finally {
       isRenderingStatusBars = false;
     }
@@ -7866,7 +9165,7 @@
         statCard('自由探索', control.自由探索模式 ? '开启' : '关闭'),
         statCard('后日谈', control.后日谈模式 ? '开启' : '关闭'),
         statCard('世界线', worldlineModeLabel(state)),
-        statCard('跨作品', state.世界线?.跨作品启用 === false ? '关闭' : '开启'),
+        statCard('跨作品', state.控制?.跨作品启用 === false ? '关闭' : '开启'),
       );
 
       const detail = DOC.createElement('div');
@@ -7958,8 +9257,6 @@
             id: `${prefix.toLowerCase()}-chapter-${String(targetChapter).padStart(2, '0')}`,
             显示名: chapterDefaultLocation(targetWorkId, targetChapter),
           };
-          data.stat_data.世界线 ??= {};
-          data.stat_data.世界线.跨作品启用 = true;
           data.stat_data.控制 ??= {};
           data.stat_data.控制.跨作品启用 = true;
           if (sameWork) {
@@ -8263,115 +9560,135 @@
     ).trim();
   }
 
+  function stripWorldbookXmlWrapper(content) {
+    const text = safeText(content).replace(/\r\n?/g, '\n');
+    const lines = text.split('\n');
+    while (lines.length && !lines[0].trim()) lines.shift();
+    if (lines.length && /^<[A-Za-z0-9_\u4e00-\u9fa5][^>\n]*>$/.test(lines[0].trim())) {
+      lines.shift();
+    }
+    while (lines.length && !lines[lines.length - 1].trim()) lines.pop();
+    if (lines.length && /^<\/[A-Za-z0-9_\u4e00-\u9fa5][^>\n]*>$/.test(lines[lines.length - 1].trim())) {
+      lines.pop();
+    }
+    return lines.join('\n');
+  }
+
+  function stripWorldbookStageTable(content) {
+    const text = stripWorldbookXmlWrapper(content);
+    const lines = text.split('\n');
+    const kept = [];
+    let skipping = false;
+    let stageIndent = 0;
+    for (const line of lines) {
+      const trimmed = line.trim();
+      const indent = (line.match(/^(\s*)/)?.[1] || '').length;
+      if (!skipping) {
+        const stageStart = line.match(/^([ \t]*)阶段差异(?:表)?[：:]\s*(.*)$/);
+        if (stageStart) {
+          skipping = true;
+          stageIndent = stageStart[1].length;
+          continue;
+        }
+        kept.push(line);
+      } else {
+        if (!trimmed || trimmed.startsWith('#') || indent > stageIndent) {
+          continue;
+        }
+        skipping = false;
+        kept.push(line);
+      }
+    }
+    return kept.join('\n');
+  }
+
   function nameMeta(name) {
-    const compactCharacter = name.match(/^(.+?)\s*\[(Pro|Lite)\](?:\s*\[C(\d{2})·P(\d{1,3})\])?$/i);
-    if (compactCharacter) {
-      const detailed = compactCharacter[2].toLowerCase() === 'pro';
+    const cleanName = safeText(name).trim();
+    if (/^\[本体\]\[(?:变量|剧情)\]/.test(cleanName)) {
+      return { kind: 'system', category: '系统' };
+    }
+
+    const charDetailed = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·详\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/);
+    if (charDetailed) {
       return {
-        kind: detailed ? 'character-detailed' : 'character-brief',
+        kind: 'character-detailed',
         category: '人物',
-        character: compactCharacter[1].trim(),
-        variant: detailed ? 'detailed' : 'brief',
-        ...(compactCharacter[4] ? { priority: Number(compactCharacter[4]) } : {}),
+        pairId: charDetailed[2],
+        character: charDetailed[3].trim(),
+        variant: 'detailed',
+        work: workIdFromCode(charDetailed[1]),
       };
     }
 
-    const character = name.match(/^\[((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)·(详细|缩略)\]\s*(.+)$/);
-    if (character) {
-      const detailed = character[2] === '详细';
+    const charBrief = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·略\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/);
+    if (charBrief) {
       return {
-        kind: detailed ? 'character-detailed' : 'character-brief',
+        kind: 'character-brief',
         category: '人物',
-        pairId: character[1],
-        character: character[3].trim(),
-        variant: detailed ? 'detailed' : 'brief',
-        work: workIdFromCode(character[1].split('-')[0]),
+        pairId: charBrief[2],
+        character: charBrief[3].trim(),
+        variant: 'brief',
+        work: workIdFromCode(charBrief[1]),
       };
     }
 
-    const chapter = name.match(/^\[((XB1|XB2|XB3|XBX|TORNA|FC|FR)-C(\d{2}))·章节\]\s*(.+)$/);
+    const chapter = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[章节\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-C(\d{2}))_(.+)$/);
     if (chapter) {
       return {
         kind: 'story-chapter',
         category: '剧情章节',
-        work: workIdFromCode(chapter[2]),
-        id: chapter[1],
+        work: workIdFromCode(chapter[1]),
+        id: chapter[2],
         chapter: Number(chapter[3]),
         character: chapter[4].trim(),
       };
     }
 
-    const event = name.match(/^\[((XB1|XB2|XB3|XBX|TORNA|FC|FR)-C(\d{2})-E(\d{2}))·事件\]\s*(.+)$/);
-    if (event) {
-      return {
-        kind: 'story-event',
-        category: '剧情事件',
-        work: workIdFromCode(event[2]),
-        id: event[1],
-        chapter: Number(event[3]),
-        eventNumber: Number(event[4]),
-        character: event[5].trim(),
-      };
-    }
-
-    const node = name.match(/^\[((XB1|XB2|XB3|XBX|TORNA|FC|FR)-C(\d{2})-N(\d{2}))·节点\]\s*(.+)$/);
-    if (node) {
-      return {
-        kind: 'story-node',
-        category: '剧情节点',
-        work: workIdFromCode(node[2]),
-        id: node[1],
-        chapter: Number(node[3]),
-        nodeNumber: Number(node[4]),
-        character: node[5].trim(),
-      };
-    }
-
-    const rule = name.match(/^\[((XB1|XB2|XB3|XBX|TORNA|FC|FR)-RULE-(\d{3}))·C(\d{2})(?:\/C\d{2})?·规则\]\s*(.+)$/);
-    if (rule) {
-      return {
-        kind: 'world-rule',
-        category: '世界规则',
-        work: workIdFromCode(rule[2]),
-        id: rule[1],
-        chapter: Number(rule[4]),
-        character: rule[5].trim(),
-      };
-    }
-
-    const location = name.match(/^\[((XB1|XB2|XB3|XBX|TORNA|FC|FR)-LOC-[A-Z0-9-]+)·C(\d{2})·地点\]\s*(.+)$/);
+    const location = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[地点\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-LOC-[A-Z0-9-]+)(?:·C(\d{2}))?_(.+)$/);
     if (location) {
       return {
         kind: 'location',
         category: '地点',
-        work: workIdFromCode(location[2]),
-        id: location[1],
-        chapter: Number(location[3]),
+        work: workIdFromCode(location[1]),
+        id: location[2],
+        ...(location[3] ? { chapter: Number(location[3]) } : {}),
         character: location[4].trim(),
       };
     }
 
-    const mapEdge = name.match(/^\[((XB1|XB2|XB3|XBX|TORNA|FC|FR)-EDGE-[A-Z0-9-]+)·C(\d{2})·地图\]\s*(.+)$/);
-    if (mapEdge) {
-      return {
-        kind: 'map-edge',
-        category: '地图',
-        work: workIdFromCode(mapEdge[2]),
-        id: mapEdge[1],
-        chapter: Number(mapEdge[3]),
-        character: mapEdge[4].trim(),
-      };
-    }
-
-    const resource = name.match(/^\[((XB1|XB2|XB3|XBX|TORNA|FC|FR)-RES-[A-Z0-9-]+)·C(\d{2})·资源\]\s*(.+)$/);
+    const resource = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[资源\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-RES-[A-Z0-9-]+)(?:·C(\d{2}))?_(.+)$/);
     if (resource) {
       return {
         kind: 'resource',
         category: '资源',
-        work: workIdFromCode(resource[2]),
-        id: resource[1],
-        chapter: Number(resource[3]),
+        work: workIdFromCode(resource[1]),
+        id: resource[2],
+        ...(resource[3] ? { chapter: Number(resource[3]) } : {}),
         character: resource[4].trim(),
+      };
+    }
+
+    const mapEdge = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[连线\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-EDGE-[A-Z0-9-]+)(?:·C(\d{2}))?_(.+)$/);
+    if (mapEdge) {
+      return {
+        kind: 'map-edge',
+        category: '地图',
+        work: workIdFromCode(mapEdge[1]),
+        id: mapEdge[2],
+        ...(mapEdge[3] ? { chapter: Number(mapEdge[3]) } : {}),
+        character: mapEdge[4].trim(),
+      };
+    }
+
+    const rule = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[规则\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-RULE-\d{3})(?:·C(\d{2}))?_(.+)$/);
+    if (rule) {
+      return {
+        kind: 'world-rule',
+        category: '世界规则',
+        work: workIdFromCode(rule[1]),
+        id: rule[2],
+        ...(rule[3] ? { chapter: Number(rule[3]) } : {}),
+        character: rule[4].trim(),
       };
     }
 
@@ -8385,8 +9702,11 @@
       entry?.xbw,
     ];
     const explicit = explicitCandidates.find(value => value && typeof value === 'object') ?? {};
-    const content = safeText(entry?.content);
     const name = nameMeta(entryName(entry));
+    if (name.kind === 'system') {
+      return { ...name, ...explicit };
+    }
+    const content = stripWorldbookStageTable(safeText(entry?.content));
     const keys = [
       ...(Array.isArray(entry?.key) ? entry.key : []),
       ...(Array.isArray(entry?.keys) ? entry.keys : []),
@@ -8395,17 +9715,21 @@
       ...(Array.isArray(entry?.secondary_keys) ? entry.secondary_keys : []),
       ...(Array.isArray(entry?.strategy?.keys_secondary?.keys) ? entry.strategy.keys_secondary.keys : []),
     ].map(value => safeText(value).trim());
-    const chapter = content.match(/(?:^|\n)首次可见：C(\d{2})(?:\s|$)/);
-    const priority = content.match(/(?:^|\n)详细优先：(\d{1,3})(?:\s|$)/);
-    const pairId = content.match(/(?:^|\n)人物ID：([^\n]+)/)?.[1]?.trim()
+    const visibilityMatch = content.match(/^[ \t]*[-*]?[ \t]*首次可见[：:]\s*['"]?(C(\d{2})|全程)['"]?\s*$/m);
+    const chapterNoField = content.match(/^[ \t]*[-*]?[ \t]*章节号[：:]\s*['"]?(\d{1,3})['"]?\s*$/m);
+    const parsedChapter = visibilityMatch
+      ? (visibilityMatch[2] ? Number(visibilityMatch[2]) : 1)
+      : (chapterNoField ? Number(chapterNoField[1]) : 0);
+    const priority = content.match(/^[ \t]*[-*]?[ \t]*详细优先[：:]\s*['"]?(\d{1,3})['"]?\s*$/m);
+    const pairId = worldbookField(content, '人物ID')
       || keys.find(value => /^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+$/.test(value))
       || '';
-    const work = content.match(/(?:^|\n)作品ID：([^\n]+)/)?.[1]?.trim()
+    const work = worldbookField(content, '作品ID')
       || (pairId ? workIdFromCode(pairId.split('-')[0]) : '');
     return {
       ...name,
       ...(work ? { work: resolveWorkId(work) } : {}),
-      ...(chapter ? { chapter: Number(chapter[1]) } : {}),
+      ...(parsedChapter ? { chapter: parsedChapter } : {}),
       ...(priority ? { priority: Number(priority[1]) } : {}),
       ...(pairId ? { pairId } : {}),
       ...explicit,
@@ -8433,9 +9757,10 @@
     const groups = new Map();
     worldbookEntryList(entries).forEach(entry => {
       const meta = entryMeta(entry);
+      if (meta.kind === 'system') return;
       const source = safeText(entry?.content);
       const pairId = safeText(meta.pairId)
-        || safeText(source.match(/(?:^|\n)人物ID：([^\n]+)/)?.[1])
+        || worldbookField(source, '人物ID')
         || safeText(
           [
             ...(Array.isArray(entry?.key) ? entry.key : []),
@@ -8465,20 +9790,85 @@
   }
 
   function worldbookSection(content, heading) {
-    const text = safeText(content).replace(/\r\n?/g, '\n');
-    const escaped = heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const cleanHeading = safeText(heading).trim();
+    const keepStage = cleanHeading.startsWith('阶段差异');
+    const text = keepStage ? stripWorldbookXmlWrapper(content) : stripWorldbookStageTable(content);
+    const escaped = cleanHeading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const legacy = text.match(new RegExp(`(?:^|\\n)\\[${escaped}\\]\\s*\\n([\\s\\S]*?)(?=\\n\\[[^\\n]+\\]\\s*(?:\\n|$)|$)`));
     if (legacy) return legacy[1].trim();
     const markdown = text.match(
       new RegExp(`(?:^|\\n)#{1,6}\\s*${escaped}(?:\\s*\\([^\\n]*\\))?\\s*\\n([\\s\\S]*?)(?=\\n#{1,6}\\s+|$)`),
     );
-    return markdown ? markdown[1].trim() : '';
+    if (markdown) return markdown[1].trim();
+    const lines = text.split('\n');
+    const keyRe = new RegExp(`^([ \\t]*)${escaped}[：:][ \\t]*(.*)$`);
+    for (let i = 0; i < lines.length; i += 1) {
+      const m = lines[i].match(keyRe);
+      if (!m) continue;
+      const baseIndent = m[1].length;
+      const inlineVal = m[2].trim();
+      if (inlineVal === '{}' || inlineVal === '[]') continue;
+      if (inlineVal && inlineVal !== '|' && inlineVal !== '>') {
+        return unquoteYamlScalar(inlineVal);
+      }
+      const childLines = [];
+      for (let j = i + 1; j < lines.length; j += 1) {
+        const cur = lines[j];
+        const trimmed = cur.trim();
+        if (!trimmed || trimmed.startsWith('#')) {
+          childLines.push(cur);
+          continue;
+        }
+        const curIndent = (cur.match(/^(\s*)/)?.[1] || '').length;
+        if (curIndent <= baseIndent) break;
+        childLines.push(cur);
+      }
+      while (childLines.length && !childLines[childLines.length - 1].trim()) childLines.pop();
+      const nonEmptyIndents = childLines
+        .filter(line => line.trim() && !line.trim().startsWith('#'))
+        .map(line => (line.match(/^(\s*)/)?.[1] || '').length);
+      const minIndent = nonEmptyIndents.length ? Math.min(...nonEmptyIndents) : 0;
+      const out = childLines.map(line => (line.length >= minIndent ? line.slice(minIndent) : line)).join('\n').trim();
+      if (out) return out;
+    }
+    return '';
   }
 
   function worldbookField(content, label) {
-    const escaped = safeText(label).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const match = safeText(content).replace(/\r\n?/g, '\n').match(new RegExp(`^\\s*[-*]?\\s*${escaped}[：:]\\s*(.+)$`, 'm'));
-    return match ? match[1].trim() : '';
+    const cleanLabel = safeText(label).trim();
+    const text = cleanLabel.startsWith('阶段差异')
+      ? stripWorldbookXmlWrapper(content)
+      : stripWorldbookStageTable(content);
+    const escaped = cleanLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const lines = text.split('\n');
+    const fieldRe = new RegExp(`^([ \\t]*)(?:[-*]\\s+)?${escaped}[：:][ \\t]*(.*)$`);
+    for (let i = 0; i < lines.length; i += 1) {
+      const m = lines[i].match(fieldRe);
+      if (!m) continue;
+      const baseIndent = m[1].length;
+      const inlineVal = m[2].trim();
+      if (!inlineVal || inlineVal === '{}' || inlineVal === '[]') continue;
+      if (inlineVal === '|' || inlineVal === '>') {
+        const childLines = [];
+        for (let j = i + 1; j < lines.length; j += 1) {
+          const cur = lines[j];
+          const trimmed = cur.trim();
+          if (!trimmed) {
+            childLines.push('');
+            continue;
+          }
+          const curIndent = (cur.match(/^(\s*)/)?.[1] || '').length;
+          if (curIndent <= baseIndent) break;
+          childLines.push(trimmed);
+        }
+        const block = childLines.join(' ').trim();
+        if (block) return block;
+        continue;
+      }
+      const unquoted = unquoteYamlScalar(inlineVal);
+      if (unquoted) return unquoted;
+    }
+    return '';
   }
 
   function worldbookParagraphs(content) {
@@ -8489,7 +9879,7 @@
     return safeText(content)
       .replace(/\r\n?/g, '\n')
       .split(/\n+/)
-      .map(value => value.trim().replace(/^[-*]\s+/, ''))
+      .map(value => unquoteYamlScalar(value.trim().replace(/^[-*]\s+/, '')))
       .filter(value => value && !/^#{1,6}\s+/.test(value));
   }
 
@@ -8793,10 +10183,11 @@
       || worldbookSection(content, '核心特征与身体标记');
     const behaviorPattern = /语气|性格|态度|说话|不会|不愿|愿意|害怕|厌恶|反感|尊重|礼貌|安抚|安慰|照顾|陪伴|隐瞒|撒谎|紧张|信任|逃避|主动|习惯|喜欢|讨厌|容易|善于|很少|回应|转移话题|对待|保持|拒绝|接受|思考|判断|承担|牺牲|抱怨|确认|责怪|翻脸|回报|命令|划清|救人|保护|威胁|笑料|愤怒|担忧|情绪|表情|眼神|目光/;
     const behaviorLines = [
+      ...worldbookLines(worldbookSection(content, '声音举止与姿态')),
       ...worldbookLines(worldbookSection(content, '声音、举止与姿态')),
       ...worldbookLines(worldbookSection(content, '发型与面容')).filter(line => behaviorPattern.test(line)),
     ];
-    const explicitCore = worldbookField(content, '核心水晶') || worldbookField(content, '核心特征');
+    const explicitCore = worldbookField(content, '核心水晶');
     const fallbackCoreLine = worldbookLines(coreSource)[0] || '';
     const fallbackCore = fallbackCoreLine
       ? (splitStatusSegments(fallbackCoreLine)[0] || '').slice(0, 36)
@@ -8804,16 +10195,16 @@
     return {
       ...explicit,
       行为: compactStatusText(behaviorLines).join('；'),
-      核心特征: explicitCore || fallbackCore,
+      核心水晶: explicitCore || fallbackCore,
     };
   }
 
   function worldbookAbilityEntries(content) {
     const entries = {};
     worldbookLines(content).forEach((paragraph, index) => {
-      const match = paragraph.match(/^\s*[-*]?\s*([^：:\n]{1,16})[：:]\s*([\s\S]+)$/);
-      const name = match ? match[1].trim() : `资料${index + 1}`;
-      const description = match ? match[2].trim() : paragraph;
+      const match = paragraph.match(/^\s*[-*]?\s*([^：:\n]{1,24})[：:]\s*([\s\S]+)$/);
+      const name = match ? unquoteYamlScalar(match[1].trim()) : `资料${index + 1}`;
+      const description = match ? unquoteYamlScalar(match[2].trim()) : paragraph;
       if (name && description) entries[name] = { 说明: description };
     });
     return entries;
@@ -8924,7 +10315,8 @@
       const relationship = worldbookParagraphs(worldbookSection(source, '关系与互动抓手'))[0]
         || worldbookLines(worldbookSection(source, '人际牵绊'))[0]
         || worldbookField(briefPoints, '关系抓手');
-      const goal = worldbookParagraphs(worldbookSection(source, '目标、恐惧与人物代价'))[0]
+      const goal = worldbookField(source, '喜欢与日常倾向')
+        || worldbookParagraphs(worldbookSection(source, '目标、恐惧与人物代价'))[0]
         || worldbookLines(worldbookSection(source, '个人喜好'))[0]
         || worldbookLines(worldbookSection(source, '性格特点'))[0]
         || worldbookField(briefPoints, '眼前动机');
@@ -9002,7 +10394,7 @@
           身高: worldbookField(source, '身高') || '原作未公开具体数值',
           体重: worldbookField(source, '体重') || '原作未公开具体数值',
           躯体特征: normalizeBodyMetricsText(worldbookField(source, '三维与罩杯') || worldbookField(source, '躯体特征')),
-          核心特征: worldbookField(source, '核心特征') || outfitProfile.核心特征,
+          核心水晶: worldbookField(source, '核心水晶') || outfitProfile.核心水晶,
         },
         outfit: {
           外貌: outfitProfile.外貌,
@@ -9213,7 +10605,7 @@
           ? '胸围：未填写；腰围：未填写；臀围：未填写；罩杯：未填写'
           : '胸围：按设定；腰围：按设定；臀围：按设定；罩杯：按设定',
       ),
-      核心特征: statusText(merged.核心特征, isPlayer ? '角色档案未填写核心水晶' : '未记录核心水晶'),
+      核心水晶: statusText(merged.核心水晶, isPlayer ? '角色档案未填写核心水晶' : '未记录核心水晶'),
     };
   }
 
@@ -9300,7 +10692,7 @@
     };
     const nextBody = body && typeof body === 'object' ? { ...body } : {};
     const nextOutfit = outfit && typeof outfit === 'object' ? { ...outfit } : {};
-    let coreText = safeText(nextBody.核心特征).trim();
+    let coreText = safeText(nextBody.核心水晶).trim();
     const append = (key, value) => {
       const text = safeText(value).trim();
       if (!text) return;
@@ -9354,8 +10746,12 @@
       }
     });
 
-    if (safeText(nextBody.核心特征).trim() !== coreText) {
-      nextBody.核心特征 = coreText;
+    if (safeText(nextBody.核心水晶).trim() !== coreText) {
+      nextBody.核心水晶 = coreText;
+      changedFields.body = true;
+    }
+    if ('核心特征' in nextBody) {
+      delete nextBody.核心特征;
       changedFields.body = true;
     }
     if ('身体标记' in nextBody || '特殊标记' in nextBody) {
@@ -9373,15 +10769,16 @@
   function completePrivateProfile(primary, fallback) {
     const merged = mergeStatusValues(primary, fallback);
     return {
-      性爱经验: statusText(merged.性爱经验 || merged.亲密经历, '尚无性爱经验记录'),
+      性爱经验: statusText(merged.性爱经验, '尚无性爱经验记录'),
       持久痕迹: normalizePersistentMarks(merged.持久痕迹),
+      _总高潮次数: normalizedClimaxCount(merged._总高潮次数),
     };
   }
 
   function readSexLogs(...sources) {
     for (const source of sources) {
       if (!source || typeof source !== 'object') continue;
-      const logs = source.性爱日志 ?? source.亲密日志;
+      const logs = source.性爱日志;
       if (logs && typeof logs === 'object' && !Array.isArray(logs)) return logs;
     }
     return {};
@@ -9402,9 +10799,13 @@
           changed = true;
         }
 
-        // 1. Purge player mirror role records
+        // 1. Purge player mirror role records & legacy __player__ entry
         const roles = state?.角色状态;
         if (roles && typeof roles === 'object') {
+          if (Object.prototype.hasOwnProperty.call(roles, PLAYER_CHARACTER_ID)) {
+            delete roles[PLAYER_CHARACTER_ID];
+            changed = true;
+          }
           const mirrorIds = playerMirrorRoleIds(roles, state);
           if (mirrorIds.length) {
             mirrorIds.forEach(id => {
@@ -9417,21 +10818,11 @@
         // 2. Purge legacy player-exclusive variables
         const ability = state?.能力;
         const identity = state?.身份;
-        const playerRecord = roles?.[PLAYER_CHARACTER_ID];
         const hadAbilityTier = Boolean(ability && Object.prototype.hasOwnProperty.call(ability, '战斗力层级'));
-        const playerFields = ['战斗力', '战力基准', '战力折损', '当前在场', '即时状态', '好感度', '关系阶段', '信任度', '信任阶段', '情欲度', '情欲阶段', '当前态度', '身体资料', '私密档案', '性爱日志', '携带物品'];
         const identityFields = ['身体资料', '私密档案', '性爱日志'];
         if (hadAbilityTier) {
           delete ability.战斗力层级;
           changed = true;
-        }
-        if (playerRecord && typeof playerRecord === 'object') {
-          playerFields.forEach(field => {
-            if (Object.prototype.hasOwnProperty.call(playerRecord, field)) {
-              delete playerRecord[field];
-              changed = true;
-            }
-          });
         }
         if (identity && typeof identity === 'object') {
           identityFields.forEach(field => {
@@ -9447,9 +10838,6 @@
 
         // 4. Hydrate character profile records from worldbook cache
         if (fingerprint && profiles && roles && typeof roles === 'object') {
-          const migrateLegacyCombatPower = needsLegacyCombatPowerMigration(state);
-          const migrateLegacyAffinitySemantics = needsLegacyAffinitySemanticsMigration(state);
-          const migrateSmallTierCombat = needsSmallTierCombatMigration(state);
           if (canonicalizeCharacterRoleRecords(roles, profiles)) changed = true;
           Object.entries(roles).forEach(([id, record]) => {
             if (!record || typeof record !== 'object') return;
@@ -9477,7 +10865,7 @@
             const profileCombatPower = safeText(profile.combatPower).trim();
             const baseCombatPower = hasUsefulStatusValue(record.战力基准)
               ? normalizeCombatTier(record.战力基准)
-              : normalizeCombatTier(profileCombatPower || record.战斗力);
+              : normalizeCombatTier(profileCombatPower || record._战斗力);
             if (record.战力基准 !== baseCombatPower) {
               record.战力基准 = baseCombatPower;
               changed = true;
@@ -9491,10 +10879,7 @@
               record.御刃者契合度 = recordAffinity;
               changed = true;
             }
-            const rawCombatDamage = Math.max(0, Math.trunc(Number(record.战力折损) || 0));
-            const combatDamage = migrateSmallTierCombat
-              ? Math.min(31, rawCombatDamage * COMBAT_TIER_RANKS.length)
-              : Math.min(31, rawCombatDamage);
+            const combatDamage = Math.max(0, Math.min(31, Math.trunc(Number(record.战力折损) || 0)));
             if (record.战力折损 !== combatDamage) {
               record.战力折损 = combatDamage;
               changed = true;
@@ -9503,13 +10888,11 @@
               baseCombatPower,
               recordAffinity,
               combatDamage,
-              record.战斗力,
+              record._战斗力,
               baseCombatPower,
-              migrateLegacyCombatPower,
-              migrateSmallTierCombat,
             );
-            if (record.战斗力 !== nextRecordCombatPower) {
-              record.战斗力 = nextRecordCombatPower;
+            if (record._战斗力 !== nextRecordCombatPower) {
+              record._战斗力 = nextRecordCombatPower;
               changed = true;
             }
             const migratedHair = migrateLegacyDefaultHairstyle(profile, outfit);
@@ -9518,7 +10901,7 @@
             Object.entries(profile.body ?? {}).forEach(([key, value]) => {
               const currentText = safeText(body[key]).trim();
               const nextText = safeText(value).trim();
-              const shouldShrinkVerboseCore = key === '核心特征'
+              const shouldShrinkVerboseCore = key === '核心水晶'
                 && currentText.length > 40
                 && nextText.length > 0
                 && nextText.length <= 36
@@ -9558,13 +10941,6 @@
             record.身体资料 = body;
             record.外观与衣着 = outfit;
           });
-          if (migrateLegacyCombatPower || migrateLegacyAffinitySemantics || migrateSmallTierCombat) {
-            if (!state.控制 || typeof state.控制 !== 'object' || Array.isArray(state.控制)) state.控制 = {};
-            if (state.控制.战斗力结算版本 !== 4) {
-              state.控制.战斗力结算版本 = 4;
-              changed = true;
-            }
-          }
         }
 
         // 5. Sync frozen chapter exit condition from worldbook cache
@@ -9676,21 +11052,15 @@
         const state = data.stat_data;
         const ability = state?.能力;
         const identity = state?.身份;
-        const playerRecord = state?.角色状态?.[PLAYER_CHARACTER_ID];
+        const had__player__ = Boolean(state?.角色状态 && Object.prototype.hasOwnProperty.call(state.角色状态, PLAYER_CHARACTER_ID));
         const hadAbilityTier = Boolean(ability && Object.prototype.hasOwnProperty.call(ability, '战斗力层级'));
-        const playerFields = ['战斗力', '战力基准', '战力折损', '当前在场', '即时状态', '好感度', '关系阶段', '信任度', '信任阶段', '情欲度', '情欲阶段', '当前态度', '身体资料', '私密档案', '性爱日志', '携带物品'];
         const identityFields = ['身体资料', '私密档案', '性爱日志'];
-        const removedPlayerFields = playerRecord && typeof playerRecord === 'object'
-          ? playerFields.filter(field => Object.prototype.hasOwnProperty.call(playerRecord, field))
-          : [];
         const removedIdentityFields = identity && typeof identity === 'object'
           ? identityFields.filter(field => Object.prototype.hasOwnProperty.call(identity, field))
           : [];
-        if (!hadAbilityTier && !removedPlayerFields.length && !removedIdentityFields.length) return false;
+        if (!had__player__ && !hadAbilityTier && !removedIdentityFields.length) return false;
+        if (had__player__) delete state.角色状态[PLAYER_CHARACTER_ID];
         if (hadAbilityTier) delete ability.战斗力层级;
-        removedPlayerFields.forEach(field => {
-          delete playerRecord[field];
-        });
         removedIdentityFields.forEach(field => {
           delete identity[field];
         });
@@ -9709,9 +11079,6 @@
         const state = data.stat_data;
         const roles = state?.角色状态;
         if (!roles || typeof roles !== 'object') return false;
-        const migrateLegacyCombatPower = needsLegacyCombatPowerMigration(state);
-        const migrateLegacyAffinitySemantics = needsLegacyAffinitySemanticsMigration(state);
-        const migrateSmallTierCombat = needsSmallTierCombatMigration(state);
         let changed = canonicalizeCharacterRoleRecords(roles, profiles);
         Object.entries(roles).forEach(([id, record]) => {
           if (!record || typeof record !== 'object') return;
@@ -9739,7 +11106,7 @@
           const profileCombatPower = safeText(profile.combatPower).trim();
           const baseCombatPower = hasUsefulStatusValue(record.战力基准)
             ? normalizeCombatTier(record.战力基准)
-            : normalizeCombatTier(profileCombatPower || record.战斗力);
+            : normalizeCombatTier(profileCombatPower || record._战斗力);
           if (record.战力基准 !== baseCombatPower) {
             record.战力基准 = baseCombatPower;
             changed = true;
@@ -9753,10 +11120,7 @@
             record.御刃者契合度 = recordAffinity;
             changed = true;
           }
-          const rawCombatDamage = Math.max(0, Math.trunc(Number(record.战力折损) || 0));
-          const combatDamage = migrateSmallTierCombat
-            ? Math.min(31, rawCombatDamage * COMBAT_TIER_RANKS.length)
-            : Math.min(31, rawCombatDamage);
+          const combatDamage = Math.max(0, Math.min(31, Math.trunc(Number(record.战力折损) || 0)));
           if (record.战力折损 !== combatDamage) {
             record.战力折损 = combatDamage;
             changed = true;
@@ -9765,13 +11129,11 @@
             baseCombatPower,
             recordAffinity,
             combatDamage,
-            record.战斗力,
+            record._战斗力,
             baseCombatPower,
-            migrateLegacyCombatPower,
-            migrateSmallTierCombat,
           );
-          if (record.战斗力 !== nextRecordCombatPower) {
-            record.战斗力 = nextRecordCombatPower;
+          if (record._战斗力 !== nextRecordCombatPower) {
+            record._战斗力 = nextRecordCombatPower;
             changed = true;
           }
           const migratedHair = migrateLegacyDefaultHairstyle(profile, outfit);
@@ -9780,7 +11142,7 @@
           Object.entries(profile.body ?? {}).forEach(([key, value]) => {
             const currentText = safeText(body[key]).trim();
             const nextText = safeText(value).trim();
-            const shouldShrinkVerboseCore = key === '核心特征'
+            const shouldShrinkVerboseCore = key === '核心水晶'
               && currentText.length > 40
               && nextText.length > 0
               && nextText.length <= 36
@@ -9820,13 +11182,6 @@
           record.身体资料 = body;
           record.外观与衣着 = outfit;
         });
-        if (migrateLegacyCombatPower || migrateLegacyAffinitySemantics || migrateSmallTierCombat) {
-          if (!state.控制 || typeof state.控制 !== 'object' || Array.isArray(state.控制)) state.控制 = {};
-          if (state.控制.战斗力结算版本 !== 4) {
-            state.控制.战斗力结算版本 = 4;
-            changed = true;
-          }
-        }
         return changed;
       }, { source: 'character-profile-hydration' });
       if (result.changed) {
@@ -9984,11 +11339,11 @@
     const currentWorkId = resolveWorkId(state.世界?.作品ID || state.世界?.大版本);
     if (meta.work && resolveWorkId(meta.work) !== currentWorkId) return false;
     const currentChapter = Math.max(1, Math.min(chapterCount(currentWorkId), Number(state.世界?.章节号) || 1));
-    if (!meta.chapter || meta.chapter > currentChapter) return false;
     if (meta.kind === 'location' || meta.kind === 'map-edge' || meta.kind === 'resource') {
-      return meta.chapter <= currentChapter;
+      return !meta.chapter || meta.chapter <= currentChapter;
     }
-    if (meta.kind === 'world-rule') return meta.chapter <= currentChapter;
+    if (meta.kind === 'world-rule') return !meta.chapter || meta.chapter <= currentChapter;
+    if (!meta.chapter || meta.chapter > currentChapter) return false;
     if (meta.kind === 'story-chapter') return meta.chapter === currentChapter;
 
     if (meta.kind === 'story-event') {
@@ -10042,15 +11397,15 @@
       const name = safeText(state?.身份?.姓名).trim();
       return name ? `扮演本人·${name}` : '扮演原著主角';
     }
-    if (mode === '不存在' || worldline.原著主角是否存在 === false) return '原著男主不存在';
-    if (mode === '存在且不顶替' && worldline.顶替所有原著主角 !== true) return '原著主角共存';
+    if (mode === '不存在') return '原著男主不存在';
+    if (mode === '存在且不顶替') return '原著主角共存';
     return '顶替原著男主';
   }
 
   function characterVisible(meta, state) {
     const currentWorkId = resolveWorkId(state.世界?.作品ID || state.世界?.大版本);
     if (eraVariantBlocked(meta.pairId, currentWorkId)) return false;
-    const crossWorkEnabled = state.控制?.跨作品启用 !== false && state.世界线?.跨作品启用 !== false;
+    const crossWorkEnabled = state.控制?.跨作品启用 !== false;
     const isNativeToWork = !meta.work
       || resolveWorkId(meta.work) === currentWorkId
       || Boolean(WORK_NATIVE_SHARED_CHARACTERS[currentWorkId]?.has(meta.pairId));
@@ -10062,9 +11417,7 @@
     }
     const worldline = state.世界线 ?? {};
     const mode = safeText(worldline.原著主角处理模式).trim();
-    const isCoexist = mode === '存在且不顶替'
-      && worldline.原著主角是否存在 !== false
-      && worldline.顶替所有原著主角 !== true;
+    const isCoexist = mode === '存在且不顶替';
     if (isCoexist) return true;
     if (ALL_MALE_PROTAGONIST_IDS.has(meta.pairId)) return false;
     return true;
@@ -11762,10 +13115,11 @@
         const nextChatKey = currentChatKey();
         const chatIdentityChanged = Boolean(lastStatusChatKey && nextChatKey !== lastStatusChatKey);
         if (!statusViewByChat.has(nextChatKey)) {
-          statusViewByChat.set(nextChatKey, { activeTab: 'status', characterId: '' });
+          statusViewByChat.set(nextChatKey, { activeTab: 'status', roleSubtab: 'status', characterId: '' });
         }
         const nextView = statusViewByChat.get(nextChatKey);
-        statusActiveTab = nextView.activeTab || 'status';
+        statusActiveTab = normalizePrimaryStatusTab(nextView.activeTab || 'status');
+        statusRoleSubtab = normalizeRoleSubtab(nextView.roleSubtab || 'status');
         statusSelectedCharacterId = nextView.characterId || '';
         statusChatEpoch += 1;
         if (statusRefreshTimer) HOST.clearTimeout(statusRefreshTimer);
@@ -11854,7 +13208,7 @@
       eventOn(tavernEvents.GENERATION_ENDED, () => scheduleAutoSwitchWorldbook(false, 500));
     }
     HOST.__XBW_CONSOLE__ = {
-      revision: 'v0.17.1-r2-live-verified-20261208',
+      revision: 'v0.18.0-babel-r1-20261210',
       openPlotConsole,
       openWorldbookConsole,
       openVisualsConsole,
@@ -11871,6 +13225,7 @@
       transferCurrencyBetweenCharacters,
       transferMoneyBetweenCharacters,
       toggleInventoryItemEquipped,
+      adjustPlayerInventoryItem,
       buildPlayerInventoryBuckets,
       buildNpcInventoryBuckets,
       buildRealEstateAssets,
@@ -11891,6 +13246,7 @@
         return [...unique.values()];
       },
       getCharacterVisual: (id, name) => characterVisualFor(id, name),
+      setStatusImage,
       getActiveWorldbookEntries: async () => {
         try {
           const entries = await readWorldbookCached(false);

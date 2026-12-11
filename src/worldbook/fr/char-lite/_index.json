@@ -8,7 +8,7 @@
       "arrayIdx": 197,
       "contentFile": "0197_FR-CHAR-MATTHEW-001_马修.md",
       "contentEol": "lf",
-      "contentSha256": "0ea48cd1a2862f45ddf92ea614db74dcf70b1fcd64690cbddcc6dab88f30ff65",
+      "contentSha256": "b068fd14b9167d55a7e4097389d3e76477ed19a169a71c10de1a419179e62d34",
       "keyOrder": [
         "id",
         "keys",
@@ -30,7 +30,7 @@
           "马修"
         ],
         "secondary_keys": [],
-        "comment": "[FR-CHAR-MATTHEW-001·缩略] 马修",
+        "comment": "[本体][FR][角色·略]FR-CHAR-MATTHEW-001_马修",
         "constant": false,
         "selective": true,
         "insertion_order": 400,
@@ -77,7 +77,7 @@
       "arrayIdx": 198,
       "contentFile": "0198_FR-CHAR-A-001_A.md",
       "contentEol": "lf",
-      "contentSha256": "b9d6c9f67eede570a1c82e3bfb8d7de36488f5182f157f9e2272c6de0cf004cf",
+      "contentSha256": "a54bad922c8d7842f0c00ec8a614f01049546c13eefe47aa0faebdbb5da06b35",
       "keyOrder": [
         "id",
         "keys",
@@ -97,10 +97,18 @@
         "keys": [
           "FR-CHAR-A-001",
           "A",
-          "艾"
+          "翁托斯A",
+          "伙伴A"
         ],
-        "secondary_keys": [],
-        "comment": "[FR-CHAR-A-001·缩略] A",
+        "secondary_keys": [
+          "马修",
+          "艾欧尼翁",
+          "解放者",
+          "起源",
+          "修尔克",
+          "莱克斯"
+        ],
+        "comment": "[本体][FR][角色·略]FR-CHAR-A-001_A",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -122,9 +130,9 @@
           "prevent_recursion": true,
           "delay_until_recursion": false,
           "scan_depth": null,
-          "match_whole_words": null,
+          "match_whole_words": true,
           "use_group_scoring": false,
-          "case_sensitive": null,
+          "case_sensitive": true,
           "automation_id": "",
           "role": 0,
           "vectorized": false,
@@ -147,7 +155,7 @@
       "arrayIdx": 199,
       "contentFile": "0199_FR-CHAR-NIKOL-001_尼科尔.md",
       "contentEol": "lf",
-      "contentSha256": "59f4b17ac367c30e89978af268ced77ca0451e270588ac6be5428169593705f3",
+      "contentSha256": "70d2c653e3d877cd419425c624adf628a2adef6e30a062847a810f39e69cbf3a",
       "keyOrder": [
         "id",
         "keys",
@@ -170,7 +178,7 @@
           "尼克尔"
         ],
         "secondary_keys": [],
-        "comment": "[FR-CHAR-NIKOL-001·缩略] 尼科尔",
+        "comment": "[本体][FR][角色·略]FR-CHAR-NIKOL-001_尼科尔",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -217,7 +225,7 @@
       "arrayIdx": 200,
       "contentFile": "0200_FR-CHAR-GLIMMER-001_火光.md",
       "contentEol": "lf",
-      "contentSha256": "7eea0b0a43bd66c22e4bd52f38815b4f001959a48f5722801dc1f9008ee1b5ae",
+      "contentSha256": "7db7061d939fdf97f3adf3c7470eb42266dea3988e2cb2a3c01cb5b5572dd0e3",
       "keyOrder": [
         "id",
         "keys",
@@ -239,8 +247,15 @@
           "火光",
           "格琳玛"
         ],
-        "secondary_keys": [],
-        "comment": "[FR-CHAR-GLIMMER-001·缩略] 火光",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "解放者",
+          "马修",
+          "尼科尔",
+          "莱克斯",
+          "崭新的未来"
+        ],
+        "comment": "[本体][FR][角色·略]FR-CHAR-GLIMMER-001_火光",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -287,7 +302,7 @@
       "arrayIdx": 201,
       "contentFile": "0201_FR-CHAR-NAEL-001_娜艾尔.md",
       "contentEol": "lf",
-      "contentSha256": "074d14d6f36faf46774323a86325e4fd00e40a30388f2c8ce68fed24cc6f0d51",
+      "contentSha256": "5ce2c17c41c7908348ee4935d209eec95fac402aa7704f48dfcf1dacf49b9a1b",
       "keyOrder": [
         "id",
         "keys",
@@ -310,7 +325,7 @@
           "奈尔"
         ],
         "secondary_keys": [],
-        "comment": "[FR-CHAR-NAEL-001·缩略] 娜艾尔",
+        "comment": "[本体][FR][角色·略]FR-CHAR-NAEL-001_娜艾尔",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -357,7 +372,7 @@
       "arrayIdx": 202,
       "contentFile": "0202_FR-CHAR-ALPHA-001_阿尔法.md",
       "contentEol": "lf",
-      "contentSha256": "892dcfc33f29631b589d65cf9a4bfc0ad2b0405bea4567811727b3616cdee5f2",
+      "contentSha256": "9c69275b687357f7b8137c02f552ebed0e724d372d0853225bbe05c3ff3870d9",
       "keyOrder": [
         "id",
         "keys",
@@ -379,7 +394,7 @@
           "阿尔法"
         ],
         "secondary_keys": [],
-        "comment": "[FR-CHAR-ALPHA-001·缩略] 阿尔法",
+        "comment": "[本体][FR][角色·略]FR-CHAR-ALPHA-001_阿尔法",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -426,7 +441,7 @@
       "arrayIdx": 6,
       "contentFile": "1333_FR-CHAR-REX-001_莱克斯.md",
       "contentEol": "lf",
-      "contentSha256": "96622fa669ccbfef443d33e2c6d75ff20f28c3c37199fb3653160a05dbb7718a",
+      "contentSha256": "faa36c0b3d940d23635d2fa83966c77d82eb19a3e08a70f5c9778de1d9afcc61",
       "keyOrder": [
         "id",
         "keys",
@@ -450,7 +465,7 @@
           "雷克斯"
         ],
         "secondary_keys": [],
-        "comment": "[FR-CHAR-REX-001·缩略] 莱克斯",
+        "comment": "[本体][FR][角色·略]FR-CHAR-REX-001_莱克斯",
         "constant": false,
         "selective": true,
         "insertion_order": 400,
@@ -497,7 +512,7 @@
       "arrayIdx": 7,
       "contentFile": "1335_FR-CHAR-SHULK-001_修尔克.md",
       "contentEol": "lf",
-      "contentSha256": "092b22954dd94e326fcf5a0bd4a3e5ecebbe65a6251d645403775988c753250f",
+      "contentSha256": "28a9ac9b4b38d26a765f875c5366c1717e9d0b5902e04a67c4191295f0a2ae45",
       "keyOrder": [
         "id",
         "keys",
@@ -520,7 +535,7 @@
           "舒尔克"
         ],
         "secondary_keys": [],
-        "comment": "[FR-CHAR-SHULK-001·缩略] 修尔克",
+        "comment": "[本体][FR][角色·略]FR-CHAR-SHULK-001_修尔克",
         "constant": false,
         "selective": true,
         "insertion_order": 400,

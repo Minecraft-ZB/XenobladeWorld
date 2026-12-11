@@ -1,104 +1,88 @@
 # NEXT · 唯一续接与交接指针
 
-- **更新日期**：2026-12-09
+- **更新日期**：2026-12-11
 - **项目目标**：维护并迭代《异度之刃》全系列七作 SillyTavern MVU+Zod 角色卡源码工程（`g:/AntiGravity/SillyTavern/xenoblade-world`，公开仓库 `https://github.com/Minecraft-ZB/XenobladeWorld`），交付可无损构建且经真机验证的高稳定度 `.png` 角色卡。
 - **当前所处阶段**：
-  - Git 基线为 `main` 分支 `1aa2b31`（`v0.14.0`，与 `origin/main` 同步）；本次将 **`v0.14.1 → v0.17.1`** 全部 `124` 个已跟踪改动文件提交并推送至 `origin/main`（单分支、无未跟踪文件、无独立 worktree）。
-  - 当前已打包成品：`dist/XenobladeWorld-v0.17.1.png`（`15.11 MiB` / `15,844,869` 字节，沿用 `700×1024` 封面 `src/cover.png`，SHA-256 `222e98d14dfa9bfc414bf91df16e419515234ea621183da7d8925399e42e55a8`）。
+  - Git 基线为 `origin/main` `7bfc83f`（`v0.17.1`）；本地工作区已完成 **`v0.18.0` 巴别塔化方案 B 大更新**（`schemaVersionTarget: 3`，明确不兼容 `v0.17.1` 及更早旧存档，待玩家本人验收获签后择机定稿升 `v1.0.0`；暂未执行 `git commit`）。
+  - 当前已打包成品：`dist/XenobladeWorld-v0.18.0.png`（`16.60 MiB` / `17,407,389` 字节，沿用 `700×1024` 封面 `src/cover.png`，SHA-256 `da573b4570f43958fce99b4396d23dff8f00fd99e14cd31c9b4f02add8234200`），配套 `dist/XenobladeWorld-v0.18.0.json`（`6,364,548` 字节，SHA-256 `535aa2f5a2e6369c39fb498bd043c07334f05775f0976b2feb649755f4f405ea`）。
   - 已在本机仓库外搭好常驻独立测试酒馆 `g:/AntiGravity/SillyTavern/st-test-env`（端口 `8123`，`SillyTavern 1.19.1 'release' (82b64a4)` + `JS-Slash-Runner v4.13.0` + `ST-Prompt-Template v1.17.10.1` + `咩咩预设 - ver 6.1.2` + `咩咩破限独立版 - ver 6.1.2` + Custom OpenAI `<本机自配 OpenAI 兼容中转，详见 st-test-env>` 正文 `gemini-4-argon-low` / 小手机 `gemini-3.8-flash-low`；密钥仅隔离保存在该测试目录本地 `secrets.json` 与浏览器 `localStorage`，严禁写入 `xenoblade-world` 仓库；若重启会话后该服务已停，执行 `cd g:\AntiGravity\SillyTavern\st-test-env; node server.js` 即可秒启）。
 
 ---
 
-## 一、本轮已完成的关键改动与涉及文件路径（`v0.14.1 → v0.17.1`）
+## 一、本轮已完成的关键改动与涉及文件路径（`v0.17.1 → v0.18.0` 巴别塔化方案 B 大更新）
 
-### 修改文件总清单（共 `124` 个已跟踪文件，全部已在主工作区）
-- **版本与工程配置（5）**：[manifest.json](manifest.json)、[package.json](package.json)、[src/card.meta.json](src/card.meta.json)、[README.md](README.md)、[NEXT.md](NEXT.md)
-- **核心内置脚本（4）**：
-  - [src/scripts/01-XBW_Opening.js](src/scripts/01-XBW_Opening.js)：`BUILD = '0.17.1'`；统一初始 `信用点` / `起源碎片: 10` / 纯不动产 `资产: {}`；开局自动按世界书 `starterLoadout` 装载登场角色初始装备与背包。
-  - [src/scripts/02-XBW_Console.js](src/scripts/02-XBW_Console.js)：`revision = 'v0.17.1-r2-live-verified-20261208'`；状态栏动态注入第 6 页签 **`🎒 背包`**（双栏主从检视器 + 紧凑 `1+3` 币种胶囊 + 实时搜索/类型筛选/标星/穿戴切换/右侧详情含 `穿戴位置`）；补齐窄屏下 `.xbw-inv-shell`/`.xbw-inv-body-host`/`.xbw-inv-subfilters`/`.xbw-inv-split`/`.xbw-inv-search` 轨道约束与安全折行（零横向溢出且桌面双栏无回归）；新增 `parseWorldbookStarterLoadout()`、`hasAnyItemContent()` 与一次性自动水合（`初始装备已载入: true`，即使 LLM 建档已填非零金钱也照常补载装备且不覆盖已有资金、清空后不复生）；头像 `images.weserv.nl` Lanczos3 降采样抗锯齿；**梯度 1 全 7 作核心角色美术补齐（45 位角色 / 90 张 `https://img.ghuaoi.cc.cd/i/<code>.png` 图床外链，覆盖 63 个精确角色 ID 含 15/15 可扮演主角、25/25 专属事件女主与 XB2 真/灭/阿祖尔达，兼做 XB1/XB3 梅里亚与 XB2/XB3 尼娅跨时代拆分并完整保留原 10 位 Wikia 通道）**；**状态栏冷启动容器保护与布局自愈（`clearStatusFieldCollection()` + `hasCorruptedStatusStructure()`，零触碰 SHA-256 锁定段）**；**多楼层状态栏按 `mesid` 独立快照修复（`resolveStatusStateForRoot()` / `historicalRootUiState` UI 隔离 + 历史楼层只读保护 + `MESSAGE_SWIPED`/`EDITED`/`DELETED` 刷新联动，零触碰 SHA-256 锁定段）**；补齐 `work`/`workId` 与统一转账事务桥。
-  - [src/scripts/03-Zod.js](src/scripts/03-Zod.js)：新增 `资金值`、`硬通货Schema`（`诺彭金币`/`以太结晶`/`起源碎片`）、`不动产资产条目`（仅 `住房`/`店铺`/`载具`）、巴别塔原生字段（`数量`/`位置`/`描述`/`品质`/`类型`/`标签`/`效果`）及防重生标记 `初始装备已载入`。
-  - [src/scripts/04-XBW_Phone.js](src/scripts/04-XBW_Phone.js)：`BUILD = '0.17.1'`、`DEFAULT_PRESET_SCHEMA_REV = 4`；QQ 扁平无框中框列表 + `50px` 圆形高清头像 + 非换行水平按钮；移动端 `visualViewport` 全屏与双端分存悬浮球；三通道多端云同步；深度提示词预设工作室 + 读取酒馆预设列表 + `SPreset` 工具解包桥 + 请求侧残留占位工具隔离器 `sanitizePhoneGenerateRequestBody()`（剔除主预设泄露的 `mie_reply({ think })` 并关 `show_thoughts`）；`looksLikeThirdPersonPlan()` 拦截与防泄漏硬闸；设置页 `.xbw-p-scroll.scrollTop` 像素级保持、长折叠按钮 `.xbw-p-icon-btn.is-wrap` 安全折行与 `.xbw-p-btn.is-secondary` 深浅双主题高对比样式；四币种双向聊天转账托管（`2×2` 币种与快捷金额网格防截断、窄屏单行输入框占位符、确认/拒收退还同步写入 `pendingStorySync` 与撤回/删除清理联动、自动触发第一人称 `<sms>` 回信）；起源碎片同调抽卡与 MVU 实时互通；小手机 ↔ 正文双向联动全链路修复（无 `<summary>` 自动保底入队与手动「同步」保玩家原话、两阶段 Swipe 安全核销、优先读取 `stat?.身份?.姓名` 杜绝假联系人、剥离思考/规划块与代码示例、ST 1.19.1 `DOMPurify` 回填水合 `.xbw-inline-sms-card`、同楼层 `<xbw_call>` 与自动来信互斥、`mainlineInlineEnabled` 同步、以及 `installMainlineObserver()` 原地覆写防自激监听 + `180ms/700ms` 延时水合兜底）。
-- **系统世界书规则（3）**：[0002_mvu_update变量更新规则.md](src/worldbook/system/0002_mvu_update变量更新规则.md)、[0004_InitVar请勿打开.md](src/worldbook/system/0004_InitVar请勿打开.md)、[0008_mvu_plot小手机与抽卡同步.md](src/worldbook/system/0008_mvu_plot小手机与抽卡同步.md)
-- **全 7 作原著角色详细档案（110）**：`src/worldbook/{xb1,xb2,xb3,xbx,torna,fc,fr}/char-pro/*.md`（全部 110/110 写入无剧透的巴别塔 YAML 格式 `### 初始装备与背包` 区块）。
-- **测试与护栏工具（2）**：[tools/test-phone-and-gacha.mjs](tools/test-phone-and-gacha.mjs)（扩充至 **33 项**回归测试）、[tools/validate.mjs](tools/validate.mjs)
+### 核心改动总览（全部位于本地工作区，尚未提交 Git）
+- **版本与工程元数据**：[manifest.json](manifest.json)、[package.json](package.json)、[src/card.meta.json](src/card.meta.json)、[src/scripts/index.json](src/scripts/index.json)、[src/regex/index.json](src/regex/index.json)、[src/worldbook/book.meta.json](src/worldbook/book.meta.json)、[NEXT.md](NEXT.md)（`cardVersion = '0.18.0'`、`schemaVersionTarget = 3`、`worldbookEntries = 621` 跨越 `50` 个分类）。
+- **Nano Banana 3 界面美化、透明表情包、图床迁移与 90 角色 WebP 轻量化 + 防串图客户端缓存**：
+  - 全仓主图床域名由 `img.ghuaoi.cc.cd` 全面切换至国内 200M 直连备案主域 **`https://pic.91qubaobao.com`**（`01`/`02`/`04` 零旧域主链残留；`MEDIA_CACHE` 内置 1 跳海外容灾回退，保留原有 35 条 Wikia 兼容链路）。
+  - 全套 **40 枚压缩 WebP 素材**托管于 PictureManager 独立隔离库 `XenobladeWorld 界面与表情包`（`lib_0d4883fb2a00`，`ai_auto_classify: false`；总原图 `63.52 MB` → 最终 `1.05 MB`，节省 `98.3%`）：含 7 作横幅（`1200×675`）+ `hud_backdrop.webp`（`8.60 KB`）+ 8 枚透明作品/主标题徽记（`256×256` RGBA，含 `01_emblem_xb1`..`07_emblem_fr` + `08_emblem_hub`）+ 24 枚透明 Q 版小手机表情包（`256×256` RGBA）。
+  - **核心同调 v2.0 抽卡美术增量 36 枚 WebP**（同库 `lib_0d4883fb2a00`；7 张原图 `8.14 MiB` → `567.69 KB`，节省 `93.2%`）：祭坛背景 `gacha_altar_bg.webp`（`1200×675`）+ 4 枚透明核心水晶 + 9 枚透明增幅器/道具/徽章图标（`256×256` RGBA，四角 `alpha=0`）+ 22 位稀有异刃头像（`256×256` 不透明，已剔除合图纯黑分割线）。
+  - **90 张角色美术 PNG 全面轻量化为 WebP**（同库 `lib_ff81e9d0fdca`，`ai_auto_classify: false`；原 `95.69 MiB` → **`3.17 MiB`**，节省 **`96.7%`**）：45 张头像 `384×384`（`q=0.84`，均值 `20.0 KB`）+ 45 张立绘 `701×1024`（`q=0.82`，均值 `52.1 KB`），彻底消除手机切人每张 ~1.1 MB 拉取延迟。
+  - [src/scripts/01-XBW_Opening.js](src/scripts/01-XBW_Opening.js)：`BUILD = '0.18.0'`、`schema版本: 3`；移除旧兼容键并全面显式写入 `当前在场: true/false`；**实装 3D 纵深感旗舰开局大厅**：`hud_backdrop` 黑曜石暗纹舞台、`XBW_UI_ASSETS` 全 16 枚 WebP（`https://pic.91qubaobao.com`）与 SVG 兜底、`.xbw-header` 主标题徽与动态横幅、Section `01` 7 作 `perspective: 1100px` / `preserve-3d` 3 层 Z 轴选作画廊（`rAF` 指针倾斜 + 键盘方向键 + `<select>` 双向同步 + 移动端对称 2 列降级零溢出）；**精简运行环境自检条**：全部正常时 `#xbw-dependency-status` 完全隐藏不占位，存在异常/警告时仅展示对应卡片（红/琥珀提示 + 排查引导）与「其余 N 项运行环境正常」轻提示，同时保留全部开局依赖拦截；并通过 `buildOpeningShell()` 移除遗留 `innerHTML` 使安全审计降为 **`0/0/0`**。
+  - [src/regex/01-status-ui.html](src/regex/01-status-ui.html) + [src/scripts/02-XBW_Console.js](src/scripts/02-XBW_Console.js)：`revision = 'v0.18.0-babel-r1-20261210'`、`schema版本: 3`；按用户放宽授权更新红线 3（[01-status-ui.html](src/regex/01-status-ui.html)，`sha256=f8d55a03…`）与红线 4（`consoleStatusPaneMarkup` 切片，`sha256=7dec038e…`）：除 8 枚透明作品徽记/主题辉光、黑曜石×香槟金×以太青分层 HUD 质感（顶栏换行、暗底输入、双级兜底）外，**完成两项交互重构**：① 将折叠按钮右移至 `UI 隐藏界面` 右侧（`[自定义图] [UI 隐藏界面] [折叠 ▴/展开 ▾]`）并同步静态/动态状态箭头；② 底部 6 项主导航精简为 **4 主入口**（`◈ 主角` / `◉ 角色` / `🎒 背包` / `▤ 剧情`），在 `◉ 角色` 内整合「角色切换条 + 固定紧凑名片头 + 三段式分段子页签 `状态 | 牵绊 | 资料`」，无损保留 90 张角色 WebP 美术、每层楼独立快照、旧 6 键楼层自愈及 **`0/0/0`** 安全审计。另新增 `RARE_BLADE_VISUAL_ENTRIES`（并入 `CHARACTER_VISUAL_ASSETS`）注册 22 位稀有异刃 `XB2-BLADE-KOSMOS-001`..`XB2-BLADE-URSULA-001` 的 WebP 头像与中英文别名（不触碰红线 4），在 `HOST.__XBW_CONSOLE__` 暴露 `adjustPlayerInventoryItem(nameOrOpts, delta = 1, meta = null)`；并新增共享客户端缓存 **`HOST.__XBW_MEDIA_CACHE__`**（L1 96 条 `blob:` LRU + `URL.revokeObjectURL`、安全上下文自动启用 L2 `Cache API` `xbw-media-v1` 与局域网 HTTP 无缝降级、`pic.91qubaobao.com` → `img.ghuaoi.cc.cd` 1 跳容灾、当前楼层最多 8 人空闲低并发预热）、`setStatusImage()` `.xbw-img-pending` 即时消隐 + `xbwImgToken` 竞态防反写 + `decode()` 门控 + 60 秒失败冷却可重试，根治切角色顶着旧头像/背景的串图问题（含强制 eager 防离屏 lazy decode 误杀共享 blob:、与预热走 weserv 代理消除裸 Wikia CORS 报错）。
+  - [src/scripts/03-Zod.js](src/scripts/03-Zod.js)：`schema版本` 升至 `3`、`卡版本` 升至 `'0.18.0'`；清理旧存档冗余字段与兼容垫片，收口 `_`-prefixed 只读派生字段约束、剔除 `__player__`、`当前在场` `.prefault(false)` 与新 `1+3` 纯不动产经济结构。
+  - [src/scripts/04-XBW_Phone.js](src/scripts/04-XBW_Phone.js)：`BUILD = '0.18.0'`、`DEFAULT_PRESET_SCHEMA_REV = 5`；去除 `角色状态.__player__` 回退并对齐 schema v3 路径；`getActiveWorldbookDigest()` 与 `preset_main` 过滤规则升级匹配 `[本体][变量]`/`[本体][剧情]`；实装主动发信严格离场门控、`extractNarrativeFromStoryMessage()` + `trimNarrativeTailFirst()`、`schemaRev = 5` 自动迁移与全部 24 枚 `BUILTIN_STICKERS` 透明 Q 版 WebP 直链；**新增真实智能手机 OS 桌面与双维度自定义壁纸**：默认进入桌面（世界状态小组件 + 毛玻璃应用网格，开启抽卡时 3×2 显示 `消息/通讯录/见闻坛/同调/壁纸/连接`，**默认关闭抽卡时自动隐藏 `同调` 并以 `.is-five-apps` 3+2 居中对称排布 5 应用无空洞** + 实时未读红点），取消 5 键底部大 Tab 栏改为轻巧 `⌂ 桌面`/Home 横条导航；同时支持 **桌面壁纸** 与 **联系人/群聊独立聊天壁纸**（9 套内置 WebP 预设、一键套用角色立绘/头像、校验外链 URL、Canvas ≤720px 本地图片上传压缩与 `QuotaExceededError` 回滚、暗度/模糊调节），保持 **`0/0/0`** 安全审计与全部 v0.17.1 已验证能力。**核心同调 v2.0（默认关闭 `gachaEnabled: false`、可随时无损开启）**：在 `连接` 设置页提供 **`核心同调（抽卡功能）`** 开关，默认与缺省老配置均关闭（隐藏桌面 `同调` 图标、小组件 `起源碎片`/赏金条、消息空页抽卡按钮，关闭期间跳过 `scanGachaMilestones` 且徽标不计未领赏金，强开 `'gacha'` 安全回退 `'home'`）；玩家主动开启后立即恢复完整核心同调 v2.0 并跨刷新持久化，关闭再重开仍完整保留 `ownedRareIds` / `starlightCores` / `history` 等既有数据；`GACHA_UI_ASSETS` 接入 14 枚祭坛/水晶/奖励 WebP、`RARE_BLADE_POOL` 22 位稀有异刃写入 WebP 头像（经 `sanitizeAssetUrl` + `no-referrer`，断链回退 SVG）；新增幂等赏金引擎（`scanGachaMilestones` / `claimAllGachaMilestones`：启程迎新礼、按最大楼层高水位的剧情步进赏金、`作品:章节` 首通奖、角色初见奖、好感 `30/50/75/90` 突破奖，Swipe/删楼重发不重复领）；`×1`/`×5`/`×10` 连抽（十连 9 折、必出 ≥1 件高阶奖品并赠 `星辉晶核 ×5`）、非稀有 4 轨实物掉落（核心晶片 35% / 甜点礼盒 25% / 增幅器 20% / 普通异刃 20%）、`releaseAllCommonBlades()` 批量分解、`STARLIGHT_SHOP_CATALOG` 星辉兑换所；通过 `adjustPlayerInventoryInMvu()`（优先走控制台 `adjustPlayerInventoryItem` 桥）与 MVU `持有.背包` 双向同步；同调页重构为 `祭坛 | 赏金 | 图鉴 | 兑换·记录` 4 子页签，原 `+ 测试补给` 移入 `连接 → 开发者调试`；按真机实拍修复 3 处细节：同调滚动容器子项 `flex-shrink:0`（十连后祭坛舞台不再被压成 `30px` 窄缝）、增幅器卡片改为上下两行（`[图标] 勇气 · 火/水` + `库存 N` / 步进器，名称不再截断）、星辉兑换所 60 星辉「自选未拥有 SR」下拉与兑换校验统一用 `isSrOnlyRareBlade()` 排除 SSR（`KOS-MOS Re:` / `T-elos Re:` 只走 120 星辉档）；全面迁至 `https://pic.91qubaobao.com` 并复用 `HOST.__XBW_MEDIA_CACHE__.getSyncUrl()` 共享快取（头像/表情包/壁纸/同调图标零重复拉取）。
+- **15 条巴别塔式系统世界书（[src/worldbook/system/](src/worldbook/system/_index.json)）**：
+  - `0009_公共函数.md`（共享 EJS `xbwReadStatData` / `xbwVisibleState` / `_isPresent` 等）、`0001_当前变量列表.md`（只读裁剪 `<status_current_variables>` 视图：隐藏 `元数据`/`控制`/`待处理事件`/`已完成角色事件`/`初始装备已载入`/`详细版优先`，并将 `当前在场: false` 或沉睡/离场角色折叠为轻量摘要）、`0012_mvu变量修改日志.md`（`<mvu变量上一轮次修改日志>` + 时间推进合规校验 + Swipe 重 roll 隔离）。
+  - `@D` 深度分层重构（`d=2`：`0002_变量更新规则.md`/`0010_变量输出规则.md`/`0003_核心主持规则.md`/`0011_世界观与角色行为规则.md`；`d=1`：`0001`/`0005_在场角色动态监视器.md`/`0006_待处理事件导演.md`/`0007_角色专属事件导演.md`/`0008_小手机与抽卡同步.md`/`0012` 及默认关闭的 `0014`；`d=0`：`0000_变量输出格式.md` 及默认关闭的 `0013`/`0004`）。
+  - `0000` / `0002` 明确 `replace`/`delta`/`insert`/`remove`/`move` 五操作、严禁输出 `null` 与禁止修改 `_`-prefixed 只读键，并落地 **`当前在场` 严格布尔权威**（开局/进场必须显式写 `true`，离场/沉睡必须写 `false`）；新增默认关闭的额外更新模型（`extra_update_model`）两条切换条 `0013_额外模型变量输出格式.md`、`0014_额外模型用户输入.md`；`0004_InitVar.md` 同步 `schema版本: 3`、`卡版本: '0.18.0'`。
+- **606 条 7 作世界书全量无损巴别塔化（`src/worldbook/{xb1,xb2,xb3,xbx,torna,fc,fr}/`）**：
+  - 全部 `606` 条 7 作世界书（加 `15` 条系统条目共 **`621` 条**、零空条目）统一迁移至 `[本体][<WORK>][类别]` 命名、`39` 条规则条与 `67` 章沙盒章节（含 `374` 锚点：`XB1` 19ch/106a、`XB2` 10ch/62a、`XB3` 7ch/47a、`XBX` 14ch/74a、`TORNA` 8ch/41a、`FC` 4ch/21a、`FR` 5ch/23a）全部采用 `<XML>` 围栏 + `yaml@2.8.3` 可解析合法 YAML，并为 **`233` 条**条目补齐 `secondary_keys`（含 110 角色 `[角色·详]`/`[角色·略]`、18 条 Class B 阶段表与全 7 作地名/规则）。
+- **测试与护栏工具（[tools/validate.mjs](tools/validate.mjs) + [tools/test-phone-and-gacha.mjs](tools/test-phone-and-gacha.mjs)）**：
+  - `tools/validate.mjs` 升级 `renderLocalEjs` 预加载 `0009_公共函数.md`，覆盖 15 条系统世界书检查、621 条 XML/YAML/`secondary_keys` 校验（`621/621`）与 `explicitFalseSameLocFoldedAndExcluded` 严格在场回归（总计 **33 项**）。
+  - `tools/test-phone-and-gacha.mjs` 同步至 Schema v3（总计 **39 项**回归），含第 34 项 `v0180.schemaV3SystemFilterAndCleanSettlement`、第 35 项 `v0180.phoneSpatialRealityTailContextAndPresenceGating`、第 36 项 `ui.homeScreenDesktopAndPerChatWallpapers`、第 37 项 `gacha.v2RewardsMilestonesTenPullStarlightShopAndAssets`、第 38 项 `media.domainMigrationZeroGhostSwitchAndCache`（校验全仓零旧域主链、90 角色 `.webp`、A→B→C 连切防反写与 `.xbw-img-pending`、60s 失败冷却、LRU 淘汰 `revokeObjectURL` 与 `04` 快取复用）与第 39 项 `ui.gachaFeatureToggleDefaultOffAndOptIn`（默认关闭与缺省老存档兼容性、5 应用无空洞排版、小组件与空消息页抽卡隐藏、跳过里程碑扫描与徽标计入、强跳 `'gacha'` 回退 `'home'`、开启后恢复且开关切换无损保留抽卡存档）。
 
 ### 已验证 vs. 未验证边界
-- **离线自动化验证（最新产物全部通过）**：
-  - `audit-rolecard-security.mjs --fail-on medium src/scripts/04-XBW_Phone.js`：`high: 0, medium: 0, low: 0`（零 `innerHTML` / 动态执行）；`src/scripts/02-XBW_Console.js` 维持基线 `0/3/0`（0 新增危险写法）。
-  - `npm run validate -- --check-dist`：**32 / 32 通过**（4 条锁定红线 SHA-256 零变动，`proCount=110, coreFieldIssues=0`，`srcVsJsonDiffs=0, jsonVsPngDiffs=0`）。
-  - `node tools/test-phone-and-gacha.mjs`：**33 / 33 通过**（覆盖第 31 项转账退还与窄屏布局、第 32 项双向联动与 DOMPurify/Swipe 安全、第 33 项流式原地覆写 `MutationObserver` 与 `180ms` 延时兜底回归测试）。
-  - `npm run roundtrip`：最新产物 `dist/XenobladeWorld-v0.17.1.png`（`15,844,869` 字节，SHA-256 `222e98d14dfa9bfc414bf91df16e419515234ea621183da7d8925399e42e55a8`）实测通过，双沙盒回环 **`0` 差异**（`pngVsJsonDiffCount=0, reextractDiffCount=0`）。
-  - 仓库 API Key 全量检索：**0 命中**（仓库零密钥）。
-- **真实 SillyTavern 1.19.1 实机已验证（`http://127.0.0.1:8123/`，累计多轮删旧世界书重导实机复测零 `Console error` / `Pageerror`）**：
-  - **严格重导流程（先删旧世界书再导入新 `.png` 并重建 615 条目世界书 + F5 刷新）**：已在新包 `15,740,597` 字节（双向联动）与最新包 `15,752,205` 字节（免刷新实时水合）两轮连续确认 `XBW_Phone`（最新 `537,051` 字符）与 `615` 条目世界书在真实浏览器生效。
-  - **既有存档初始装备与状态栏（桌面 `1280×850`）**：第 2 回合既有存档中**尼娅**（`白虎双环刃`/`古拉轻甲战斗服`/`古拉烤鱼便当`/`应急回复药瓶`/`水以太晶尘`，保留 `1,350 信用点`）、**真**（5 件）、**灭**（4 件）、**巴纳**（5 件）、**阿祖尔达**（3 件）全部自动补载并持久化 `初始装备已载入: true`，右侧详情面板正常显示 `穿戴位置: 主武器` 与效果词条；复测后尼娅 5 子类型下 `.xbw-inv-split` 保持 `206.797px 263.188px` 左右双栏零塌陷。
-  - **手机窄屏实机复测（`390×844`，`isMobile/hasTouch`）**：
-    * 悬浮球位于安全区（`(332, 135)`）且可独立拖拽并经「连接 → 重置悬浮球位置」归位；小手机全屏贴合、5 Tab 底栏与聊天输入区正常。
-    * 状态栏 `🎒 背包`（尼娅 5 子类型）：`.xbw-status-pane`（`276/276`）、`.xbw-inv-shell`（`254/254`）、`.xbw-inv-subfilters`（两行自然换行）、`.xbw-inv-split`（单列 `232px`）、`.xbw-inv-detail` 与 `[卸下]` 全部零向右溢出。
-    * 小手机「连接」页：两枚长折叠按钮（`.is-wrap`）安全换行零溢出；「导出全部对话为标准 `<xbw_log>`」（`.xbw-p-btn.is-secondary`）在深色/浅色双主题均高对比清晰可读；`scrollTop` 在开关切换时像素级保持。
-    * 小手机转账面板与聊天输入框：四币种与快捷金额（含 `1000 信用点`）均为 `2×2` 网格单行全称零截断、无词内折行（桌面 `400px` 抽屉同样零截断）；聊天输入框单行占位符完整无裁切。
-  - **小手机 LLM 协议与转账全链路（桌面 `1280×850`）**：
-    * `custom_api`（`gemini-3.8-flash-low` + 载入 `咩咩破限独立版`）与 `preset_main` 均零第三人称规划泄漏，正常输出第一人称 `<sms>` 气泡与表情包。
-    * 玩家 → 角色：自动收款（`50 信用点`）、手动「确认对方收款」（`100 信用点`）与手动点击「对方拒收/退还」（`200 信用点`，全额退还玩家且卡片置灰防重）均通过，且退还后即时触发真实 LLM 第一人称 `<sms>` 回信并将 `【以太汇款】...对方已拒收退还...` 写入 `pendingStorySync`（含 `storySyncIds` 清理联动）。
-    * 角色 → 玩家 `<transfer/>`：自然对话引导 2 轮因贴合第 1 章剧情角色婉拒掏钱；随后通过真实解析入口（`requestPrivateReply` → `parseAiSmsItems`）可控复现转账卡片，实测点击「✓ 确认收款」（`250 信用点`）与「退还」（`180 信用点`，双方资金零变动）均完成结算防重、触发真实 LLM 第一人称 `<sms>` 回信并写入 `pendingStorySync`（含 `【以太汇款】...玩家已婉拒退还，双方资金未变动...`）。
-  - **小手机 ↔ 正文双向联动与免刷新实时水合（桌面 `1280×850` 两轮实机复测）**：
-    * **小手机 → 正文保底入队 & Swipe 两阶段安全核销**：私聊无 `<summary>` 时自动触发 `buildAutoTurnStorySummary()` 生成摘要入队，手动点「同步」保留玩家「翡翠星尘」暗号原话；T1 实机抓包确认 `0008` 成功注入且同层 `.swipe_right` 重 roll 仍保留待同步队列与出站包（`consumed: false`），发下一回合 T2 后即时核销且 T2 出站包不重复注入。
-    * **正文 → 小手机入库、真名识别 & DOMPurify 回填**：真实 T2 同时含 `<think>`/`<lore_search>`/`<story_driver>` 与 5 条 `<xbw_msg>` 时完整剥离思考/示例块、将玩家真名「徐空」归入右侧用户消息（通讯录仅 `["XB2-CHAR-NIA-001"]`，无假联系人「徐空」）；可控 `MESSAGE_RECEIVED` 实测验证合并双气泡 `.xbw-inline-sms-card`、「回信 ▸」直达私聊、`<xbw_call>` 拉起副模型发信且同楼层跳过 `autoTriggerFromStory`（共 `1` 次副模型请求），以及设置页开关关闭保留原文/重开恢复卡片。
-    * **流式收尾原地覆写免刷新实时水合（最新包 `15,752,205` 字节复测通过）**：不发 `MESSAGE_UPDATED`、不刷新页面直接清空并原地覆写 T2 `.mes_text` 为 8 段裸文本 `<p>`，`350ms` 内自动水合出 `4` 张 `.xbw-inline-sms-card` 且 `950ms / 1850ms` 持续稳定 `4 → 4 → 4`（零重复渲染/自激循环）；新楼层触发 `MESSAGE_RECEIVED` 后延迟 `100ms` 原地覆写 `<p>` 同样免刷新稳定渲染 `1` 张合并气泡卡。
-    * **轻微排版边界（刻意保留护栏）**：独立空行分段下裸文本可完整隐藏仅留内联卡；若 `<xbw_msg>` 紧贴前文叙事在同一 `<p>` 内且含 `「...」` 被 Markdown 拆成 `<q>` 节点，为保护前段叙事不误隐藏，该混排行会同时保留原段文本与内联卡。
-  - **梯度 1 全 7 作核心角色美术补齐（0 Anlas · 自托管图床）**：基于 NAI 工作台原版「二游立绘画风」按状态栏已有资源标尺（完整全身暗底站姿 `832×1216` + 放大面部锁骨裁切头像 `1024×1024`）批产并全量肉眼品控 **45 位角色 / 90 张图**，统一托管至 PictureManager 隔离库 `XenobladeWorld 角色美术`（`lib_ff81e9d0fdca`，永久外链 `https://img.ghuaoi.cc.cd/i/<code>.png`），写入 `02-XBW_Console.js` 覆盖 **63 个精确角色 ID**（含 100% 可扮演主角 15/15、100% 专属事件女主 25/25、XB2 首章真/灭/阿祖尔达，以及 XB1/XB3 梅里亚、XB2/XB3 尼娅跨时代拆分，保留原 10 位 Wikia 及 `weserv.nl` 通道兼容）。
-  - **状态栏冷启动容器误擦除修复（`02-XBW_Console.js`）**：收敛 `resetStatusRoot` / `!character` 分支至 `clearStatusFieldCollection()` 并新增 `hasCorruptedStatusStructure()` 布局自愈，根治全新浏览器空 `localStorage` 冷启动下状态栏 `portraitStage` / `avatarFrame` / `playerContent` / `statusContent` 被清空黑屏的问题（零触碰 SHA-256 锁定段）。
-  - **实机验证记录（`v0.17.1-r5`，`15,804,237` 字节）**：先删旧世界书 `XenobladeWorld` 后重导新 `.png` 并重建 615 条目世界书，空 `localStorage` 冷启动下状态栏真/灭/阿祖尔达/尼娅立绘与头像、「隐藏界面」全屏立绘及小手机全 7 作通讯录（49/49 `200 image/png`）与视觉图库（6/6 `200 OK`）全部通过，`brokenImages=0`、`Console error=0`、`Pageerror=0`。
-  - **多楼层状态栏按 `mesid` 独立快照修复与实机复测（`v0.17.1-r6`，`15,844,869` 字节）**：在 `02-XBW_Console.js` 新增 `resolveStatusStateForRoot()`、`historicalRootUiState` UI 隔离、历史楼层只读保护及 `MESSAGE_SWIPED`/`EDITED`/`DELETED` 刷新联动（零触碰 SHA-256 锁定段）；先删旧世界书 `XenobladeWorld` 后重导新 `.png` 并重建 615 条目世界书，在空 `localStorage` 冷启动下于 `sync-qa-r2-1280x850` 实测确认尼娅 Floor #4/#6/#8（`10:20`/`12:10`/`21:30`）与阿祖尔达 Floor #2/#4 各自独立显示当回合心里话、时间与地点，Floor #4 切换角色/页签零污染 Floor #8/#12，历史楼层点击标星/穿戴弹出 `只读快照` 提示且零 MVU 写入，`brokenImages=0`、`Console error=0`、`Pageerror=0`。
+- **离线自动化验证（最新 `17,407,389` B 构建产物全量通过，退出码全部为 `0`）**：
+  - `node --check`（`00`/`01`/`02`/`03`/`04` 全部核心脚本）：语法全部通过。
+  - `npm run validate -- --check-dist`：**`33 / 33` 全部通过**（0 error / 0 warning；`worldbook.v018XmlYamlAndSecondaryKeys` `621/621`、`proCount=110, coreFieldIssues=0`、`explicitFalseSameLocFoldedAndExcluded=true`、`srcVsJsonDiffs=0, jsonVsPngDiffs=0`；红线 1/2 原哈希永久未动：`v0.60.png` `06d5da86…`、`00-MVU.js` `16e4dc80…`；已获授权放宽的红线 3 `01-status-ui.html` 与红线 4 `consoleStatusPaneMarkup` 已同步至 `f8d55a03…` 与 `7dec038e…`）。
+  - `node tools/test-phone-and-gacha.mjs`：**`39 / 39` 全部通过**。
+  - `npm run roundtrip`：`passed: true`，最新 `dist/XenobladeWorld-v0.18.0.png`（`17,407,389` B / SHA-256 `da573b4570f43958fce99b4396d23dff8f00fd99e14cd31c9b4f02add8234200`）双沙盒往返 **`0` 差异**（`pngVsJsonDiffCount=0, reextractDiffCount=0`），原卡 `XenobladeWorld-v0.60.png` `unchanged: true`。
+  - `audit-rolecard-security.mjs --fail-on medium`：`01-XBW_Opening.js`、`01-status-ui.html`、`02-XBW_Console.js`、`04-XBW_Phone.js` **全部 `0 / 0 / 0`**（全面清零 `innerHTML` / 动态执行）。
+- **真实 SillyTavern 1.19.1 实机已验证（`http://127.0.0.1:8123/`，桌面端 `1280×850`，仓库 `xenoblade-world/` 全程只读，原主存档 `XenobladeWorld - 2026-12-08@16h09m51s896ms.jsonl` 未触碰 SHA-256 `98615351…`）**：
+  - **删旧世界书重导与浏览器生效**：先删除旧 `XenobladeWorld` 世界书并确认磁盘 `worlds/XenobladeWorld.json` 移除，再导入 `XenobladeWorld-v0.18.0.png` 并重建世界书为 **`621` 条目**，F5 强刷确认 `01/02/03/04` 生效为 `0.18.0` / `schemaVersion = 3`；全程 **`Console error = 0`、`Pageerror = 0`、`MVU 错误弹窗 = 0`、`brokenImages = 0`**（57/57 实图全部加载）。
+  - **XB2 新存档开局 & 动态切换 & Schema v3**：新建独立聊天 `XenobladeWorld - 2026-12-10@11h57m17s184ms`（XB2 扮演莱克斯 `XB2-CHAR-REX-001`），开局依赖 **13/13 全绿**；621 条中启用 137 条（12 常驻系统 + 79 XB2 + 46 跨作 `[角色·略]`，额外模型 2 条与其余 6 作其余类别均关闭）；`stat_data` 确认无 `__player__`/`持有.武器`/`持有.道具`/`携带物品`，清醒同伴 `阿祖尔达/焰/托拉` `当前在场: true`，沉睡/异地 `光/科琳` `当前在场: false`，只读 `_` 派生字段、`1+3` 货币与初始装备正确初始化。
+  - **T1 / T2 / Swipe 出站抓包与 MVU 真实落盘**：T1 出站确认 `0009` 公共函数正常执行、`<status_current_variables>` 隐藏内部字段并折叠 `科琳`/`光`、`@D` 深度 `d=2→1→0` 严格有序；主模型（`gemini-4-argon-low`）T1/T2 **自然产出并成功落盘** `remove`/`replace`/`insert` 与 `delta`（如 `焰.信任度` `70→72→73`、`托拉.信任度` `60→61→62`）；T2 与 T2 Swipe（`swId 0→1`）均实证注入准确的 `<mvu变量上一轮次修改日志>` 且重 roll 未误算当层净差。
+  - **多楼层状态栏、图床立绘、双栏背包与小手机零污染**：Floor 2（`08:40`）与 Floor 4（`09:10`）独立显示各回合时间与心里话，`https://img.ghuaoi.cc.cd/i/...` 外链全部正常，双栏背包（`背包 3 / 装备 1 / 资产 0`）与 `1+3` 货币正常；小手机通讯录从 `[本体][XB2][角色·详]` `<XML>`/YAML 解析 17 行与圆形头像，私聊「焰」（副模型 `gemini-3.8-flash-low`）返回 3 条第一人称 `<sms>` + `[sticker:加油]`，无第三人称泄漏且出站零 15 条系统世界书污染。
+  - **小手机空间现实与正文尾部上下文三场景真机复测（#121，`16,774,477` B 包删旧世界书重导 621 条目后）**：① **场景 A**（仅留 `当前在场: true` 的 `阿祖尔达/焰/托拉` 与沉睡态 `光`）：`triggerIncomingStoryMessage({ manual: false })` 返回 `null`（0 次副模型请求），点击「查收来信」弹出友好提示；② **场景 B**（向此刻就在身侧的 `焰` 发手动私聊）：出站抓包实证注入剥思考块后的尾部优先最新正文、焰的 `心里话`/阶段/地点列表与【当前空间现实】在场面对面硬约束，副模型原样返回贴合身旁情景的 3 条第一人称 `<sms>`（零异地幻觉、零第三人称泄漏）；③ **场景 C**（加回清醒离场 `科琳`）：稳定选中 `科琳` 并注入异地通讯约束返回第一人称隔空来信；全程 `Console error = 0`、`Pageerror = 0`、`brokenImages = 0`（44/44 实图），内置预设 `default_xbw_sms` 确认自动迁至 `schemaRev = 5`。（注：随后按 #127 真实楼层抓包发现补强优先提取 `<story_scene>` 并剥离 `<npc_log>`/`<affinity>`/`<memory_log>`/`<wlog>`/`<status>`/`<char_state>`/`<world_log>`/`<event_log>`/`<parallel_events>`，重打包为上方 `16,776,861` B 成品，已由 `35/35` 单测与 `33/33` 护栏/`roundtrip`/`0/0/0` 安全审计全绿验毕。）
 - **尚未实机验证的边界**：
-  1. 剩余次要配角/反派（约 52 位）与 22 位抽卡稀有异刃（梯度 2/扩展）按需后续补图；
-  2. 角色在纯自然对话下自发吐出 `<transfer/>` 与主模型在无特定诱导下自发吐出 `<xbw_call/>` 的低概率实机触发（均已走真实解析/触发链路可控验毕）；
-  3. 玩家本人亲自试玩确认 **`driver-accepted`**（自动化与本地测试环境不能替代用户最终验收）。
+  1. 核心同调默认关闭开关（`gachaEnabled: false`、桌面 5 图标居中对称、设置内开启与开关切换保留抽卡存档）重打包后的最新 **`17,407,389` B** 成品在小手机桌面与设置页中的实机复验（注：此前 `17,396,085` B 成品已完成全部图床迁移、`0` 断链与零串图高速切换真机实测 `PASS`）；
+  2. 额外更新模型（`extra_update_model`）开启态真机独立实测（当前 2 条切换条 `0013`/`0014` 默认关闭，已通过离线 EJS 渲染核验）；
+  3. 其余 6 部作品（`XB1` / `XB3` / `XBX` / `Torna` / `FC` / `FR`）新存档开局真机逐一试跑（离线校验与动态世界书切换已覆盖）；
+  4. 玩家本人亲自试玩确认 **`driver-accepted`** 及后续定稿升 `v1.0.0` / `git commit` / Release 授权（自动化与本地测试环境不能替代用户最终验收）。
 
 ---
 
 ## 二、本轮已定死的方案、偏好与硬红线（严禁触碰）
 
-1. **4 条 SHA-256 锁定红线（一字节都不要改）**：
-   - 历史基线原卡 `../XenobladeWorld-v0.60.png`（`06d5da86…b9d52e`）
-   - MVU 单源加载脚本 [src/scripts/00-MVU.js](src/scripts/00-MVU.js)（`16e4dc80…25bf87b`，严禁改为多源）
-   - 状态栏正则模板 [src/regex/01-status-ui.html](src/regex/01-status-ui.html)（`c94f795c…619a81`）
-   - [src/scripts/02-XBW_Console.js](src/scripts/02-XBW_Console.js) 中从 `function playerStatusPaneMarkup()` 到 `function characterVisualFor(` 的状态栏锁定段（`91351627…60a486`）
+1. **4 条 SHA-256 锁定红线（前 2 条永久严守；红线 3 与红线 4 已按用户放宽授权同步新基准）**：
+   - **永久严守** — 历史基线原卡 `../XenobladeWorld-v0.60.png`（`06d5da86…b9d52e`）
+   - **永久严守** — MVU 单源加载脚本 [src/scripts/00-MVU.js](src/scripts/00-MVU.js)（`16e4dc80…25bf87b`，严禁改为多源）
+   - **已按用户授权更新基线** — 状态栏正则模板 [src/regex/01-status-ui.html](src/regex/01-status-ui.html)（`f8d55a03…eda242`，含 `workEmblem` 槽位、顶栏折叠按钮右移+状态箭标与 4 主入口/角色分段视图骨架）
+   - **已按用户授权更新基线** — [src/scripts/02-XBW_Console.js](src/scripts/02-XBW_Console.js) 状态栏骨架切片（`7dec038e…aecaa1`，同步 4 主入口、角色三段子视图与折叠箭标）
 2. **安全与前端红线**：
    - [src/scripts/04-XBW_Phone.js](src/scripts/04-XBW_Phone.js) 严禁 `.innerHTML =` / `.outerHTML =` / `document.write(` / `eval(` / `new Function(`，必须保持安全审计 `0/0/0`。
    - 严禁把任何 API Key 写入 `xenoblade-world` 仓库、`chatMetadata`、MVU 变量、交接文档或导出角色卡。
 3. **本轮定死的产品与设计方案（勿推翻重来）**：
-   - **经济体系**：全 7 作统一基础货币 **`信用点`** + 仅保留 **3 种**通用可交易硬通货（**`诺彭金币`** / **`以太结晶`** / **`起源碎片`**）；严禁用“核心水晶”称呼外部抽卡/交易货币（防与异刃躯体核心水晶歧义）；同调抽卡统一消耗 **`起源碎片`**（标准 `1` / 精粹 `3` / 史诗 `5`）并与状态栏同源。
-   - **资产边界**：`资产` 栏位**严格只存长期不动产（`住房` / `店铺` / `载具`）**及主角收支账本，不混入普通道具/消耗品。
-   - **视觉风格**：状态栏暂维持当前暗黑黑曜石视觉风格，未获明确指示前不改整体换肤。
-   - **初始装备格式**：原著角色初始装备按《巴别塔 v4.3.4》YAML 格式保存在各角色 `[Pro]` 世界书的 `### 初始装备与背包` 区块中，运行时一次性水合后置 `初始装备已载入: true`，绝不复生。
+   - **巴别塔 Schema v3 + 严格布尔在场语义**：明确不兼容 `v0.17.1` 及以下旧存档；所有只在 UI/派生呈现的只读状态统一使用 `_` 前缀并由控制台/Zod 自动派生（严禁 AI 直接写入 `_` 字段，严禁输出 `null`）；`当前在场` 严格以布尔值为权威，`当前在场: false` 即便同地点也必须在 `0001` 折叠、被 `0007`/`0008` 排除且在控制台判定不在场；7 作世界书统一采用 `[本体][<WORK>][类别]` 命名 + `<XML>` 围栏 + 合法 YAML。
+   - **经济体系与资产边界**：全 7 作统一基础货币 **`信用点`** + **3 种**通用硬通货（**`诺彭金币`** / **`以太结晶`** / **`起源碎片`**，初始 `10` 枚统一驱动同调抽卡）；`资产` 栏位严格只存长期不动产（`住房`/`店铺`/`载具`）。
    - **Git 与发布规范**：未经用户明确授权不执行 `git commit` / `git push` / GitHub Release；GitHub Releases **只上传 `.png` 文件，绝不上传 `.json`**；`dist/` 与 `../XenobladeWorld-v0.60.png` 保持 `.gitignore` 排除。
    - **沟通偏好**：`TW_GUIDANCE_LEVEL=熟练`，全程大白话，先给结论/影响再给依据与下一步。
 
 ---
 
-## 三、已知坑点与待拍板事项
+## 三、已知坑点与注意事项
 
-- **已踩过并已加护栏的 2 个高危真机坑（后续改代码务必防回退）**：
-  1. **主预设残留全局工具坑**：`咩咩预设 - ver 6.1.2` 的 `SPreset` 会向酒馆全局 `ToolManager` 注册仅含 `think` 参数的占位工具 `mie_reply`；任何经 `TavernHelper.generateRaw` 发出的小手机请求都会被酒馆顺带塞进这枚工具，导致模型把推理文本填进 `mie_reply.think` 而不吐 `<sms>`。现已由 `PHONE_NO_TOOLS_MARKER` + `sanitizePhoneGenerateRequestBody()` 在请求侧彻底隔离，**切勿移除该请求净化桥**。
-  2. **非零金钱屏蔽初始装备水合坑**：正文 LLM 初次建档原著角色时会自填非零 `金钱` 与空 `背包`；判断初始装备水合必须仅看 `hasAnyItemContent(record)`（不能看 `金钱 > 0`），且合并时保留已有非零金钱。
-  3. **校验护栏细节**：[src/scripts/02-XBW_Console.js](src/scripts/02-XBW_Console.js) 中 `normalizeInventoryEntryRow` 保留了 `if (item && typeof item === 'object' && !Array.isArray(item))` 字符串检查；各 `char-pro/*.md` 中的 `### 初始装备与背包` 必须位于 `### 能力与武器` 之后、`### 阶段差异表` 之前，才能保证 `validate.mjs` 32/32 全绿。
-  4. **本地酒馆更新角色卡必须先删旧世界书再导入**：在酒馆更新/重导角色卡前，**必须先删除当前绑定的旧世界书（如 `XenobladeWorld`）再导入新版 `.png` 并重建世界书**，然后 F5 刷新；绝不允许不删旧世界书直接覆盖更新，避免旧世界书残留。
-- **待用户拍板的问题**：
-  1. 手机窄屏、转账边界、「小手机 ↔ 正文双向联动 + 流式收尾免刷新水合」、`v0.17.1-r5` 梯度 1 核心角色美术（45 角色 / 90 图）与状态栏冷启动修复、以及 `v0.17.1-r6` 多楼层按 `mesid` 独立快照修复均已完成删旧世界书重导真机复测；请玩家本人试玩确认 **`driver-accepted`** 后，授权执行最终 `git commit` 与 `v0.17.1` 仅 `.png` GitHub Release。
+1. **本地酒馆导入大版本必须先删旧世界书再开新存档**：在酒馆导入 `XenobladeWorld-v0.18.0.png` 前，**必须先删除旧 `XenobladeWorld` 世界书再导入重建 `621` 条目并 F5 刷新**，且因为 Schema v3 不兼容旧存档，**必须开全新聊天游玩**，否则会残留旧世界书或旧变量结构。
+2. **`renderLocalEjs` 闭坑（校验脚本必守）**：预加载 [0009_公共函数.md](src/worldbook/system/0009_公共函数.md) 的 `define()` 全局助手时，必须通过可变运行时代理盒传入 `getvar`/`getMessageVar` 并在每次调用时透传 `globalThis.SillyTavern`，否则 `xbwReadStatData` 会永久捕获空闭包导致 `0001`/`0012`/动态导演渲染失败。
+3. **保留既有防护护栏**：不可移除 [04-XBW_Phone.js](src/scripts/04-XBW_Phone.js) 中的 `PHONE_NO_TOOLS_MARKER` + `sanitizePhoneGenerateRequestBody()`（隔离 `咩咩预设` `mie_reply` 占位工具）以及 `getActiveWorldbookDigest()` 对 `[本体][变量]`/`[本体][剧情]` 的过滤；不可移除 [02-XBW_Console.js](src/scripts/02-XBW_Console.js) 中仅依据 `hasAnyItemContent()` 判定初始装备水合、不覆盖已有非零资金的逻辑。
 
 ---
 
-## 四、下一阶段具体任务与 `/swarm` 并行拆解建议
+## 四、待用户验收与下一阶段门控
 
-> 手机窄屏（`390×844`）、转账边界、小手机 ↔ 正文双向联动/流式水合、`v0.17.1-r5` 角色美术/冷启动修复及 `v0.17.1-r6` 多楼层状态栏独立快照复测均已全绿；后续仅剩最终核验、可选梯度 2 补图与发布门控：
-
-1. **任务 A `[已完成]` — 手机窄屏、转账边界、双向联动、梯度 1 角色美术、冷启动修复与多楼层独立快照实机复测**：
-   - 已修复并经多轮删旧世界书重导真机复测通过：状态栏 `🎒 背包` 窄屏防溢出、连接页 `.is-wrap`/`.xbw-p-btn.is-secondary`、转账面板 `2×2` 网格、拒收/退还 `pendingStorySync` 联动、双向联动 6 项修复 + 流式收尾原地覆写免刷新实时水合、梯度 1 核心角色美术补齐（45 角色 / 90 图）、状态栏冷启动容器保护与布局自愈、以及多楼层状态栏按 `mesid` 独立快照与只读隔离。
-2. **任务 B `[可并行 · 独立文案/数据精修（若用户需要）]` — 经济/初始装备或视觉细化**：
-   - 如用户后续要微调部分角色初始装备/不动产、或启动状态栏浅色/米纸风视觉重构（需先确认不触碰 2 条状态栏 HTML 锁定红线），可由独立前端/世界书队员分目录施工（`src/worldbook/` 与 `src/scripts/04-XBW_Phone.js` 互不冲突）。
-3. **任务 C `[串行门控 · 需用户授权]` — 最终全套回归与 `v0.17.1` Git 提交/发布**：
-   - 必须等用户亲自试玩确认 `driver-accepted` 并明确授权后，再串行执行：`npm run build` → `npm run validate -- --check-dist` → `npm run roundtrip` → `node tools/test-phone-and-gacha.mjs` → `audit-rolecard-security.mjs` → `git commit` + `git push` + 创建仅含 `.png` 的 GitHub Release。
+1. **待玩家本人验收（`driver-accepted`）**：请先按「先删旧世界书 → 导入 `dist/XenobladeWorld-v0.18.0.png` → 重建 621 条世界书 → F5 刷新 → 开全新存档」实玩体验 `v0.18.0` 并确认 **`driver-accepted`**（或补充其余 6 作 / 额外模型开启态实测反馈）。
+2. **串行收口门控（仅在用户明确授权后执行）**：确认定稿后按需升级版本号（如 `v1.0.0`）、重跑全量 `npm run build` / `npm run validate -- --check-dist` / `npm run roundtrip` / `node tools/test-phone-and-gacha.mjs` / `audit-rolecard-security.mjs`，再执行 `git commit` + `git push` + 仅含 `.png` 的 GitHub Release。
 
 ---
 

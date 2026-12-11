@@ -8,7 +8,7 @@
       "arrayIdx": 92,
       "contentFile": "0092_FC-CHAR-KINO-001_奇诺.md",
       "contentEol": "lf",
-      "contentSha256": "c2142c2a982b6e8b4250520881553a56d9bdaacea8dfac26ec2fce16df13c171",
+      "contentSha256": "6236140a76ec6c415384d17e9acfb204500873cd056d4f56cf4391b4f1fa8f21",
       "keyOrder": [
         "id",
         "keys",
@@ -31,7 +31,7 @@
           "基诺"
         ],
         "secondary_keys": [],
-        "comment": "[FC-CHAR-KINO-001·详细] 奇诺",
+        "comment": "[本体][FC][角色·详]FC-CHAR-KINO-001_奇诺",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -78,7 +78,7 @@
       "arrayIdx": 93,
       "contentFile": "0093_FC-CHAR-NENE-001_妮妮.md",
       "contentEol": "lf",
-      "contentSha256": "6f491f7c05d96cd81a951ecc233b07d7bef624dd3534996403bc8f92f50b75b7",
+      "contentSha256": "36076a3d1c2c41b762c645d6d11ef92172e1aea6ea0a0544cbfd0f518301f1e7",
       "keyOrder": [
         "id",
         "keys",
@@ -100,7 +100,7 @@
           "妮妮"
         ],
         "secondary_keys": [],
-        "comment": "[FC-CHAR-NENE-001·详细] 妮妮",
+        "comment": "[本体][FC][角色·详]FC-CHAR-NENE-001_妮妮",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -147,7 +147,7 @@
       "arrayIdx": 94,
       "contentFile": "0094_FC-CHAR-TYREA-001_泰蕾娅.md",
       "contentEol": "lf",
-      "contentSha256": "c1f7c2aee9bfc20cc8a032a6ca787ec5a2057d1c7e7b727a91d6278b85a99702",
+      "contentSha256": "6d5a0ef23a065124c049a0ccef748c0f079a6086c255a3ea9c99697e9523d620",
       "keyOrder": [
         "id",
         "keys",
@@ -169,7 +169,7 @@
           "泰蕾娅"
         ],
         "secondary_keys": [],
-        "comment": "[FC-CHAR-TYREA-001·详细] 泰蕾娅",
+        "comment": "[本体][FC][角色·详]FC-CHAR-TYREA-001_泰蕾娅",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -216,7 +216,7 @@
       "arrayIdx": 95,
       "contentFile": "0095_FC-CHAR-GAELGAR-001_加尔加尔.md",
       "contentEol": "lf",
-      "contentSha256": "dd9dedc6501d66b2d35e1640d2c12baa8185cb8df738ecccfc354f5eb9d10f0e",
+      "contentSha256": "6b96be0d91754e2b1d2dee334f47808f595f3ba92be1c3442fa35b56419ee07d",
       "keyOrder": [
         "id",
         "keys",
@@ -238,7 +238,7 @@
           "加尔加尔"
         ],
         "secondary_keys": [],
-        "comment": "[FC-CHAR-GAELGAR-001·详细] 加尔加尔",
+        "comment": "[本体][FC][角色·详]FC-CHAR-GAELGAR-001_加尔加尔",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -285,7 +285,7 @@
       "arrayIdx": 96,
       "contentFile": "0096_FC-CHAR-RADZAM-001_拉兹达姆.md",
       "contentEol": "lf",
-      "contentSha256": "50cb5350eadd12b52e79415ded8b0505e1848e19cd6cff75baea68fcd1f3c666",
+      "contentSha256": "f4269b372db74e33332d7b4bf85098597e888e6f877a1d89a01cc5d5be93ca05",
       "keyOrder": [
         "id",
         "keys",
@@ -307,7 +307,7 @@
           "拉兹达姆"
         ],
         "secondary_keys": [],
-        "comment": "[FC-CHAR-RADZAM-001·详细] 拉兹达姆",
+        "comment": "[本体][FC][角色·详]FC-CHAR-RADZAM-001_拉兹达姆",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -354,7 +354,7 @@
       "arrayIdx": 97,
       "contentFile": "0097_FC-CHAR-TEELAN-001_蒂兰.md",
       "contentEol": "lf",
-      "contentSha256": "929fc23be9328f7260a1ca801eb8d65fa70a0389b193844a7768b3a8be18e655",
+      "contentSha256": "1201f89f8662df7c2a250ba93795d5ddafe8626b926b68c601cef3c3ef57b6f8",
       "keyOrder": [
         "id",
         "keys",
@@ -376,7 +376,7 @@
           "蒂兰"
         ],
         "secondary_keys": [],
-        "comment": "[FC-CHAR-TEELAN-001·详细] 蒂兰",
+        "comment": "[本体][FC][角色·详]FC-CHAR-TEELAN-001_蒂兰",
         "constant": false,
         "selective": true,
         "insertion_order": 481,

@@ -8,7 +8,7 @@
       "arrayIdx": 284,
       "contentFile": "0284_XB3-LOC-C01-001_艾欧尼翁·森特欧姆尼亚-梅尔纳斯之肩-战场遗迹-第九殖民地前线-衔尾蛇觉醒区.md",
       "contentEol": "lf",
-      "contentSha256": "47b654f7f4f95dc8fc6bf0a8d0f27954251b525ad6013659455f98b19c9f78cf",
+      "contentSha256": "38b853bc753b75cc05e875ca991f1d81ebc725c93998a60de6082216b88304cc",
       "keyOrder": [
         "id",
         "keys",
@@ -30,8 +30,14 @@
           "艾欧尼翁·森特欧姆尼亚-梅尔纳斯之肩-战场遗迹-第九殖民地前线-衔尾蛇觉醒区",
           "第1章 衔尾蛇"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-LOC-C01-001·C01·地点] 艾欧尼翁·森特欧姆尼亚-梅尔纳斯之肩-战场遗迹-第九殖民地前线-衔尾蛇觉醒区",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "梅尔纳斯之肩",
+          "战场遗迹",
+          "科维斯",
+          "安格努斯"
+        ],
+        "comment": "[本体][XB3][地点]XB3-LOC-C01-001·C01_艾欧尼翁·森特欧姆尼亚-梅尔纳斯之肩-战场遗迹-第九殖民地前线-衔尾蛇觉醒区",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -78,7 +84,7 @@
       "arrayIdx": 285,
       "contentFile": "0285_XB3-LOC-C02-001_艾欧尼翁·佛尼斯地区-米利克草原-草原营地-科维斯战线-摩比斯观测区.md",
       "contentEol": "lf",
-      "contentSha256": "089b8ba72c1d8235760c3d1196b0b91df7ed1d4d39cc4ad970c68377c9487b9e",
+      "contentSha256": "f490bfd8eb27c61eb334525b6d7753d5429c64f567141f9b4ddad758952aae34",
       "keyOrder": [
         "id",
         "keys",
@@ -100,8 +106,14 @@
           "艾欧尼翁·佛尼斯地区-米利克草原-草原营地-科维斯战线-摩比斯观测区",
           "第2章 摩比斯"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-LOC-C02-001·C02·地点] 艾欧尼翁·佛尼斯地区-米利克草原-草原营地-科维斯战线-摩比斯观测区",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "米利克草原",
+          "草原营地",
+          "科维斯",
+          "安格努斯"
+        ],
+        "comment": "[本体][XB3][地点]XB3-LOC-C02-001·C02_艾欧尼翁·佛尼斯地区-米利克草原-草原营地-科维斯战线-摩比斯观测区",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -148,7 +160,7 @@
       "arrayIdx": 286,
       "contentFile": "0286_XB3-LOC-C03-001_艾欧尼翁·彭特拉斯地区-里比平原-莎弗罗尼亚殖民地-殖民地主区-中央庭院.md",
       "contentEol": "lf",
-      "contentSha256": "e79445757dc62f57e5ff903fa35dd90d114c1343e94e8bcf13b47fc04ed0fde3",
+      "contentSha256": "728cf7c29e5f87669c71ef8c99f198a7910bae5fc5b55f748d370e05ea4fc3cd",
       "keyOrder": [
         "id",
         "keys",
@@ -170,8 +182,14 @@
           "艾欧尼翁·彭特拉斯地区-里比平原-莎弗罗尼亚殖民地-殖民地主区-中央庭院",
           "第3章 莎弗罗尼亚"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-LOC-C03-001·C03·地点] 艾欧尼翁·彭特拉斯地区-里比平原-莎弗罗尼亚殖民地-殖民地主区-中央庭院",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "里比平原",
+          "莎弗罗尼亚殖民地",
+          "科维斯",
+          "安格努斯"
+        ],
+        "comment": "[本体][XB3][地点]XB3-LOC-C03-001·C03_艾欧尼翁·彭特拉斯地区-里比平原-莎弗罗尼亚殖民地-殖民地主区-中央庭院",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -218,7 +236,7 @@
       "arrayIdx": 287,
       "contentFile": "0287_XB3-LOC-C04-001_艾欧尼翁·佛尼斯地区-玛克萨密林-密林深处-古战场遗迹-生命调查区.md",
       "contentEol": "lf",
-      "contentSha256": "6096acebe14d1554fad351323998b7ed02fd2562f2aab20e658d534502ce4c64",
+      "contentSha256": "00214124ba2a051da0d004975f44fdc3c6b8483f84dd2101f0888af6daef730d",
       "keyOrder": [
         "id",
         "keys",
@@ -240,8 +258,14 @@
           "艾欧尼翁·佛尼斯地区-玛克萨密林-密林深处-古战场遗迹-生命调查区",
           "第4章 生命"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-LOC-C04-001·C04·地点] 艾欧尼翁·佛尼斯地区-玛克萨密林-密林深处-古战场遗迹-生命调查区",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "玛克萨密林",
+          "密林深处",
+          "科维斯",
+          "安格努斯"
+        ],
+        "comment": "[本体][XB3][地点]XB3-LOC-C04-001·C04_艾欧尼翁·佛尼斯地区-玛克萨密林-密林深处-古战场遗迹-生命调查区",
         "constant": false,
         "selective": true,
         "insertion_order": 124,
@@ -288,7 +312,7 @@
       "arrayIdx": 288,
       "contentFile": "0288_XB3-LOC-C05-001_艾欧尼翁·剑行域-中央大剑-剑锋营地-日蚀观测区-都市联络线.md",
       "contentEol": "lf",
-      "contentSha256": "1caf08542ea35518bf507d1607647faf25f5a4f5a2a3e8b7e2aa0284ae80b167",
+      "contentSha256": "96afdf9c3c86af25542782b592e8f5997338d5317460b3002c275d4c6ea9b69c",
       "keyOrder": [
         "id",
         "keys",
@@ -310,8 +334,14 @@
           "艾欧尼翁·剑行域-中央大剑-剑锋营地-日蚀观测区-都市联络线",
           "第5章 日蚀"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-LOC-C05-001·C05·地点] 艾欧尼翁·剑行域-中央大剑-剑锋营地-日蚀观测区-都市联络线",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "中央大剑",
+          "剑锋营地",
+          "科维斯",
+          "安格努斯"
+        ],
+        "comment": "[本体][XB3][地点]XB3-LOC-C05-001·C05_艾欧尼翁·剑行域-中央大剑-剑锋营地-日蚀观测区-都市联络线",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -358,7 +388,7 @@
       "arrayIdx": 289,
       "contentFile": "0289_XB3-LOC-C06-001_艾欧尼翁·云之藏所-悬浮岛群-中枢平台-记忆回廊-抉择祭坛.md",
       "contentEol": "lf",
-      "contentSha256": "b816ea5618e2fe052b08064fa62c5da17af6bf27df09225797625cd8da33b04a",
+      "contentSha256": "dc652a97e66373bec9ef303e48db338c0515a17bd8ee017891dc69294f5ac7d6",
       "keyOrder": [
         "id",
         "keys",
@@ -380,8 +410,14 @@
           "艾欧尼翁·云之藏所-悬浮岛群-中枢平台-记忆回廊-抉择祭坛",
           "第6章 抉择"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-LOC-C06-001·C06·地点] 艾欧尼翁·云之藏所-悬浮岛群-中枢平台-记忆回廊-抉择祭坛",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "悬浮岛群",
+          "中枢平台",
+          "科维斯",
+          "安格努斯"
+        ],
+        "comment": "[本体][XB3][地点]XB3-LOC-C06-001·C06_艾欧尼翁·云之藏所-悬浮岛群-中枢平台-记忆回廊-抉择祭坛",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -428,7 +464,7 @@
       "arrayIdx": 290,
       "contentFile": "0290_XB3-LOC-C07-001_起源-内部核心-时间回廊-世界融合中枢-最终决战区.md",
       "contentEol": "lf",
-      "contentSha256": "b6456304a15f475f1f7a4193573f62632bbaeb352527a6517fcd04982d0935c5",
+      "contentSha256": "89413f7c78387e618c170e566c586910db3f89652df92f281f07b85f2580de9d",
       "keyOrder": [
         "id",
         "keys",
@@ -450,8 +486,14 @@
           "起源-内部核心-时间回廊-世界融合中枢-最终决战区",
           "第7章 时间重新流动"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-LOC-C07-001·C07·地点] 起源-内部核心-时间回廊-世界融合中枢-最终决战区",
+        "secondary_keys": [
+          "起源-内部核心",
+          "内部核心",
+          "时间回廊",
+          "艾欧尼翁",
+          "科维斯"
+        ],
+        "comment": "[本体][XB3][地点]XB3-LOC-C07-001·C07_起源-内部核心-时间回廊-世界融合中枢-最终决战区",
         "constant": false,
         "selective": true,
         "insertion_order": 127,

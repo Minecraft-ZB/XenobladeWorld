@@ -8,7 +8,7 @@
       "arrayIdx": 173,
       "contentFile": "0173_XBX-CHAR-ELMA-001_艾尔玛.md",
       "contentEol": "lf",
-      "contentSha256": "c1b62c49fb0d65d9dd32671a6eef07dcffa2f7ffd11b549d8511c30ad4040449",
+      "contentSha256": "3738cf5fa83209b59855e334380fcdc6e4b7ec08d8cc57988601f1da5be76564",
       "keyOrder": [
         "id",
         "keys",
@@ -31,7 +31,7 @@
           "Elma"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-ELMA-001·缩略] 艾尔玛",
+        "comment": "[本体][XBX][角色·略]XBX-CHAR-ELMA-001_艾尔玛",
         "constant": false,
         "selective": true,
         "insertion_order": 401,
@@ -78,7 +78,7 @@
       "arrayIdx": 174,
       "contentFile": "0174_XBX-CHAR-LIN-001_林.md",
       "contentEol": "lf",
-      "contentSha256": "8435bbd60aeace43203214cce65c8d1f5d1ac06dd848f77dc465ef3722afd603",
+      "contentSha256": "0e610d8c1a8480126604641b531659016c9369c94fc6e4c49c457cf7579a918b",
       "keyOrder": [
         "id",
         "keys",
@@ -100,8 +100,15 @@
           "林",
           "林·李·库"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-CHAR-LIN-001·缩略] 林",
+        "secondary_keys": [
+          "米拉",
+          "新洛杉矶",
+          "布莱德",
+          "艾尔玛",
+          "塔茨",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][角色·略]XBX-CHAR-LIN-001_林",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -148,7 +155,7 @@
       "arrayIdx": 175,
       "contentFile": "0175_XBX-CHAR-DOUG-001_道格.md",
       "contentEol": "lf",
-      "contentSha256": "6c4182f80a13e66c92160afd22960f603816ef14c33cbb00fc0ab0fb456e75bb",
+      "contentSha256": "b93178b95f54ee3ddd98ec4bb15bbd0a19da1d19a2de60f03e51a9061ac31754",
       "keyOrder": [
         "id",
         "keys",
@@ -171,7 +178,7 @@
           "道格·巴雷特"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-DOUG-001·缩略] 道格",
+        "comment": "[本体][XBX][角色·略]XBX-CHAR-DOUG-001_道格",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -218,7 +225,7 @@
       "arrayIdx": 176,
       "contentFile": "0176_XBX-CHAR-LAO-001_劳.md",
       "contentEol": "lf",
-      "contentSha256": "50ecb055ccee240e29a0f8e3ba647f953c719af6142e5e9f44a202055803e13e",
+      "contentSha256": "d90f61697d846852f9261b7df59c7bf99bcfa75e79a1e6e2517f4757651dbfa0",
       "keyOrder": [
         "id",
         "keys",
@@ -240,8 +247,15 @@
           "劳",
           "劳·黄"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-CHAR-LAO-001·缩略] 劳",
+        "secondary_keys": [
+          "米拉",
+          "新洛杉矶",
+          "布莱德",
+          "艾尔玛",
+          "生命保存舱",
+          "白鲸"
+        ],
+        "comment": "[本体][XBX][角色·略]XBX-CHAR-LAO-001_劳",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -288,7 +302,7 @@
       "arrayIdx": 177,
       "contentFile": "0177_XBX-CHAR-NAGI-001_纳吉.md",
       "contentEol": "lf",
-      "contentSha256": "b5b52e4c9809ee5ad7ac9b0d6f71ec271b974b061b04eee70a4620a142b9b7a7",
+      "contentSha256": "5f4326039c82a3de698d3c5c72782d59d310b40bb30eb2b8baadd3cefcad8c84",
       "keyOrder": [
         "id",
         "keys",
@@ -311,7 +325,7 @@
           "肯特罗·纳吉"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-NAGI-001·缩略] 纳吉",
+        "comment": "[本体][XBX][角色·略]XBX-CHAR-NAGI-001_纳吉",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -358,7 +372,7 @@
       "arrayIdx": 178,
       "contentFile": "0178_XBX-CHAR-VANDHAM-001_范丹.md",
       "contentEol": "lf",
-      "contentSha256": "4c38b5d9a8bde2714cc16cb6fdad591d6dd25ad98b514ff2599ddb73fed76bce",
+      "contentSha256": "4bac4a2518561bd40374b94439f7434780c1bfaf28c3bd4eda010da097835626",
       "keyOrder": [
         "id",
         "keys",
@@ -381,7 +395,7 @@
           "杰克·范丹"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-VANDHAM-001·缩略] 范丹",
+        "comment": "[本体][XBX][角色·略]XBX-CHAR-VANDHAM-001_范丹",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -428,7 +442,7 @@
       "arrayIdx": 179,
       "contentFile": "0179_XBX-CHAR-CHAUSSON-001_肖松.md",
       "contentEol": "lf",
-      "contentSha256": "baa43dfed6a24b48f23977e44c79dc02428c797e4a440213da6f401c5c7de5f4",
+      "contentSha256": "8ebeeb2af9ebaf9affa2ec3a1929b748a39ec3bf58f5160c9c3b64bb1f88d5bb",
       "keyOrder": [
         "id",
         "keys",
@@ -451,7 +465,7 @@
           "莫里斯·肖松"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-CHAUSSON-001·缩略] 肖松",
+        "comment": "[本体][XBX][角色·略]XBX-CHAR-CHAUSSON-001_肖松",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -498,7 +512,7 @@
       "arrayIdx": 180,
       "contentFile": "0180_XBX-CHAR-IRINA-001_伊琳娜.md",
       "contentEol": "lf",
-      "contentSha256": "6a65380d8c94707cc754027bda2bd05c5e726172896686e0aaa4c8f56279b6f5",
+      "contentSha256": "05ddf7009ef84575839ef33523bdc5d5525c0320ea00a16e870b9c4afc2eac43",
       "keyOrder": [
         "id",
         "keys",
@@ -522,7 +536,7 @@
           "伊莉娜"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-IRINA-001·缩略] 伊琳娜",
+        "comment": "[本体][XBX][角色·略]XBX-CHAR-IRINA-001_伊琳娜",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -569,7 +583,7 @@
       "arrayIdx": 181,
       "contentFile": "0181_XBX-CHAR-L-001_莱西鲁夫.md",
       "contentEol": "lf",
-      "contentSha256": "f83d22755d49176183a683773fe4cd7db64f39cbec5f3ab3becedf9421bae505",
+      "contentSha256": "823fefce682df10101fcdf7113fefca46c52cec51d20746d645470b884a27433",
       "keyOrder": [
         "id",
         "keys",
@@ -591,8 +605,15 @@
           "莱西鲁夫",
           "L"
         ],
-        "secondary_keys": [],
-        "comment": "[XBX-CHAR-L-001·缩略] 莱西鲁夫",
+        "secondary_keys": [
+          "米拉",
+          "新洛杉矶",
+          "布莱德",
+          "艾尔玛",
+          "白鲸",
+          "拟形体"
+        ],
+        "comment": "[本体][XBX][角色·略]XBX-CHAR-L-001_莱西鲁夫",
         "constant": false,
         "selective": true,
         "insertion_order": 381,
@@ -614,9 +635,9 @@
           "prevent_recursion": true,
           "delay_until_recursion": false,
           "scan_depth": null,
-          "match_whole_words": null,
+          "match_whole_words": true,
           "use_group_scoring": false,
-          "case_sensitive": null,
+          "case_sensitive": true,
           "automation_id": "",
           "role": 0,
           "vectorized": false,
@@ -639,7 +660,7 @@
       "arrayIdx": 182,
       "contentFile": "0182_XBX-CHAR-TATSU-001_塔茨.md",
       "contentEol": "lf",
-      "contentSha256": "e3c6e6dbff6fc3fb587e0f8ae680f21d1edc2c87eda02e1202e32f25fe2445e0",
+      "contentSha256": "1ee3983953daac8a34678cee6c6affe9460fa78ee726a80f55c0d8d7c8dad030",
       "keyOrder": [
         "id",
         "keys",
@@ -662,7 +683,7 @@
           "塔兹"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-TATSU-001·缩略] 塔茨",
+        "comment": "[本体][XBX][角色·略]XBX-CHAR-TATSU-001_塔茨",
         "constant": false,
         "selective": true,
         "insertion_order": 381,

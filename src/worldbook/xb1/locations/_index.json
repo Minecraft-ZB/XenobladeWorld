@@ -8,7 +8,7 @@
       "arrayIdx": 265,
       "contentFile": "0265_XB1-LOC-C01-001_巨神界·上部-巨神-剑谷-加拉哈德前线-战场遗迹-中央断崖.md",
       "contentEol": "lf",
-      "contentSha256": "d1756eb19e83fa0a4a0dfcf942a997fd163139481b7fa2a0d3a65e2931f51886",
+      "contentSha256": "a478b82090c6b1f7ce54aeebc6c278952908c9b928842ea324b3bdd2c0f12ccb",
       "keyOrder": [
         "id",
         "keys",
@@ -30,8 +30,14 @@
           "巨神界·上部-巨神-剑谷-加拉哈德前线-战场遗迹-中央断崖",
           "序章 改变命运的机会"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C01-001·C01·地点] 巨神界·上部-巨神-剑谷-加拉哈德前线-战场遗迹-中央断崖",
+        "secondary_keys": [
+          "巨神界",
+          "剑谷",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C01-001·C01_巨神界·上部-巨神-剑谷-加拉哈德前线-战场遗迹-中央断崖",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -78,7 +84,7 @@
       "arrayIdx": 266,
       "contentFile": "0266_XB1-LOC-C02-001_巨神界·上部-巨神-殖民地9-居住区-中央广场-居民服务区.md",
       "contentEol": "lf",
-      "contentSha256": "15d9ee02bd5933a3e1545f22ae3308808991078cba82f5eb77184ad230d956fb",
+      "contentSha256": "8882326aefb3b5cb4afe2a80bb90f46c5b490fd4da25b08e702fc4843059c649",
       "keyOrder": [
         "id",
         "keys",
@@ -100,8 +106,14 @@
           "巨神界·上部-巨神-殖民地9-居住区-中央广场-居民服务区",
           "第1章 真正特别之物"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C02-001·C02·地点] 巨神界·上部-巨神-殖民地9-居住区-中央广场-居民服务区",
+        "secondary_keys": [
+          "巨神界",
+          "殖民地9",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C02-001·C02_巨神界·上部-巨神-殖民地9-居住区-中央广场-居民服务区",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -148,7 +160,7 @@
       "arrayIdx": 267,
       "contentFile": "0267_XB1-LOC-C03-001_巨神界·上部-巨神-殖民地9-居住区-中央街道-居民生活区.md",
       "contentEol": "lf",
-      "contentSha256": "150d4146217347d40634a7a6809201d47c436517411ff29e3f2e6045cabecac5",
+      "contentSha256": "725d6e069c21511759cf76b5371cd1fdfa0ff7eaa244eb3b527e1452bcbc22b7",
       "keyOrder": [
         "id",
         "keys",
@@ -170,8 +182,14 @@
           "巨神界·上部-巨神-殖民地9-居住区-中央街道-居民生活区",
           "第2章 让他们付出代价"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C03-001·C03·地点] 巨神界·上部-巨神-殖民地9-居住区-中央街道-居民生活区",
+        "secondary_keys": [
+          "巨神界",
+          "殖民地9",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C03-001·C03_巨神界·上部-巨神-殖民地9-居住区-中央街道-居民生活区",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -218,7 +236,7 @@
       "arrayIdx": 268,
       "contentFile": "0268_XB1-LOC-C04-001_巨神界·膝部-巨神-泰普拉洞窟-巨神之膝-洞窟主道-地下湖泊区.md",
       "contentEol": "lf",
-      "contentSha256": "8035a77b4339df466ed996afa153c147acc72cd5616a9c9a702fbe6e1371d32e",
+      "contentSha256": "068d9af269b5cd7d5189b3a7ecac6c7cc6658a47142dec555d697686e4027f4b",
       "keyOrder": [
         "id",
         "keys",
@@ -240,8 +258,14 @@
           "巨神界·膝部-巨神-泰普拉洞窟-巨神之膝-洞窟主道-地下湖泊区",
           "第3章 与你一同成长"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C04-001·C04·地点] 巨神界·膝部-巨神-泰普拉洞窟-巨神之膝-洞窟主道-地下湖泊区",
+        "secondary_keys": [
+          "巨神界",
+          "泰普拉洞窟",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C04-001·C04_巨神界·膝部-巨神-泰普拉洞窟-巨神之膝-洞窟主道-地下湖泊区",
         "constant": false,
         "selective": true,
         "insertion_order": 124,
@@ -288,7 +312,7 @@
       "arrayIdx": 269,
       "contentFile": "0269_XB1-LOC-C05-001_巨神界·腿部-巨神-巨神之腿-难民营地-营地主区-补给帐篷区.md",
       "contentEol": "lf",
-      "contentSha256": "8fee0595a8ea3c720e1e7fc1c9711b070e85cb572fb63256ff67d990f6cdd9a4",
+      "contentSha256": "ce6429228c9e81d2fd700c4f59bd742629ecc3e29228f69d64470b00b1f581fc",
       "keyOrder": [
         "id",
         "keys",
@@ -310,8 +334,14 @@
           "巨神界·腿部-巨神-巨神之腿-难民营地-营地主区-补给帐篷区",
           "第4章 我们自己走一趟"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C05-001·C05·地点] 巨神界·腿部-巨神-巨神之腿-难民营地-营地主区-补给帐篷区",
+        "secondary_keys": [
+          "巨神界",
+          "巨神之腿",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C05-001·C05_巨神界·腿部-巨神-巨神之腿-难民营地-营地主区-补给帐篷区",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -358,7 +388,7 @@
       "arrayIdx": 270,
       "contentFile": "0270_XB1-LOC-C06-001_巨神界·上部-巨神-殖民地6-以太矿场-矿区主层-采掘平台.md",
       "contentEol": "lf",
-      "contentSha256": "1560aaa7a5cb6eba1ade7317ee37b1f8196a027d8663752e5726c7e757026630",
+      "contentSha256": "7bdf5b6657e2c8d555806e829ddaeda0da53915e08186e87b2f178f9cf29c905",
       "keyOrder": [
         "id",
         "keys",
@@ -380,8 +410,14 @@
           "巨神界·上部-巨神-殖民地6-以太矿场-矿区主层-采掘平台",
           "第5章 约定"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C06-001·C06·地点] 巨神界·上部-巨神-殖民地6-以太矿场-矿区主层-采掘平台",
+        "secondary_keys": [
+          "巨神界",
+          "殖民地6",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C06-001·C06_巨神界·上部-巨神-殖民地6-以太矿场-矿区主层-采掘平台",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -428,7 +464,7 @@
       "arrayIdx": 271,
       "contentFile": "0271_XB1-LOC-C07-001_巨神界·腰部-巨神-萨托尔沼泽-湿地腹地-北部浅滩-毒沼水域.md",
       "contentEol": "lf",
-      "contentSha256": "bfcfedf5119a53a5fe5cd00c9a2d05c71398eed37f54757a168ef277f59c8c54",
+      "contentSha256": "054081ad32f5e2292a0ec32ddddc7bc5c81bd1ae3d6f5afb40caa28a4c0b01d2",
       "keyOrder": [
         "id",
         "keys",
@@ -450,8 +486,14 @@
           "巨神界·腰部-巨神-萨托尔沼泽-湿地腹地-北部浅滩-毒沼水域",
           "第6章 他会付出代价"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C07-001·C07·地点] 巨神界·腰部-巨神-萨托尔沼泽-湿地腹地-北部浅滩-毒沼水域",
+        "secondary_keys": [
+          "巨神界",
+          "萨托尔沼泽",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C07-001·C07_巨神界·腰部-巨神-萨托尔沼泽-湿地腹地-北部浅滩-毒沼水域",
         "constant": false,
         "selective": true,
         "insertion_order": 127,
@@ -498,7 +540,7 @@
       "arrayIdx": 272,
       "contentFile": "0272_XB1-LOC-C08-001_巨神界·背部-巨神-玛克纳森林-边境村落-林冠平台-诺彭聚落.md",
       "contentEol": "lf",
-      "contentSha256": "d545b90d189d2b119635ce3205e45e572ba8f0dd59d3d6a0dff7ebbc9db986cf",
+      "contentSha256": "b21b1ed529556c71cc1e4c7cc9e86cd2ce71b5cfaaa80c68ad628063b28b40fb",
       "keyOrder": [
         "id",
         "keys",
@@ -520,8 +562,14 @@
           "巨神界·背部-巨神-玛克纳森林-边境村落-林冠平台-诺彭聚落",
           "第7章 传说中的英雄诺彭"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C08-001·C08·地点] 巨神界·背部-巨神-玛克纳森林-边境村落-林冠平台-诺彭聚落",
+        "secondary_keys": [
+          "巨神界",
+          "玛克纳森林",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C08-001·C08_巨神界·背部-巨神-玛克纳森林-边境村落-林冠平台-诺彭聚落",
         "constant": false,
         "selective": true,
         "insertion_order": 128,
@@ -568,7 +616,7 @@
       "arrayIdx": 273,
       "contentFile": "0273_XB1-LOC-C09-001_巨神界·头部-巨神-艾尔特海-阿尔卡莫斯-皇都主区-海皇宫殿.md",
       "contentEol": "lf",
-      "contentSha256": "819c0f889e59a1c411a9b61b747be271c71d4316569c9b13c34c2f857d2e09ca",
+      "contentSha256": "57558c0caed320be2c3e3fc9c4ca52d3d99aa0c69475443fa12c9c3f6aaa8ea6",
       "keyOrder": [
         "id",
         "keys",
@@ -590,8 +638,14 @@
           "巨神界·头部-巨神-艾尔特海-阿尔卡莫斯-皇都主区-海皇宫殿",
           "第8章 梅里亚·安提卡"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C09-001·C09·地点] 巨神界·头部-巨神-艾尔特海-阿尔卡莫斯-皇都主区-海皇宫殿",
+        "secondary_keys": [
+          "巨神界",
+          "艾尔特海",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C09-001·C09_巨神界·头部-巨神-艾尔特海-阿尔卡莫斯-皇都主区-海皇宫殿",
         "constant": false,
         "selective": true,
         "insertion_order": 129,
@@ -638,7 +692,7 @@
       "arrayIdx": 274,
       "contentFile": "0274_XB1-LOC-C10-001_巨神界·头部-巨神-监狱岛-囚禁区-中央塔-封印回廊.md",
       "contentEol": "lf",
-      "contentSha256": "1defcfc8a67a55cd7a883d0076f7f3500c02b1b199ca8e0071f3e2b4b84bc544",
+      "contentSha256": "9ade53b06482f19310783478f7aa8271abfe22959d5d2fd9ec8a4daa4c7c8e4d",
       "keyOrder": [
         "id",
         "keys",
@@ -660,8 +714,14 @@
           "巨神界·头部-巨神-监狱岛-囚禁区-中央塔-封印回廊",
           "第9章 赞扎"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C10-001·C10·地点] 巨神界·头部-巨神-监狱岛-囚禁区-中央塔-封印回廊",
+        "secondary_keys": [
+          "巨神界",
+          "监狱岛",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C10-001·C10_巨神界·头部-巨神-监狱岛-囚禁区-中央塔-封印回廊",
         "constant": false,
         "selective": true,
         "insertion_order": 130,
@@ -708,7 +768,7 @@
       "arrayIdx": 275,
       "contentFile": "0275_XB1-LOC-C11-001_巨神界·背部-巨神-瓦拉克山-雪线山道-山腹洞窟-梅纳斯祭坛.md",
       "contentEol": "lf",
-      "contentSha256": "dde4c6f11fa5ac6738f48fc7268da5b8263fc468a7eb8b62f2f2d6e5559ea437",
+      "contentSha256": "1c6319be1256f1f47ddd3018949e3f7ca03ba9cd3577a0560369cbf647a96912",
       "keyOrder": [
         "id",
         "keys",
@@ -730,8 +790,14 @@
           "巨神界·背部-巨神-瓦拉克山-雪线山道-山腹洞窟-梅纳斯祭坛",
           "第10章 美纳斯的使者"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C11-001·C11·地点] 巨神界·背部-巨神-瓦拉克山-雪线山道-山腹洞窟-梅纳斯祭坛",
+        "secondary_keys": [
+          "巨神界",
+          "瓦拉克山",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C11-001·C11_巨神界·背部-巨神-瓦拉克山-雪线山道-山腹洞窟-梅纳斯祭坛",
         "constant": false,
         "selective": true,
         "insertion_order": 131,
@@ -778,7 +844,7 @@
       "arrayIdx": 276,
       "contentFile": "0276_XB1-LOC-C12-001_巨神界·边界-剑谷-加拉哈德要塞-外围桥头-要塞中庭-核心指挥区.md",
       "contentEol": "lf",
-      "contentSha256": "8d99cce190f8d7c964c999a2790ef05807fd37ea2beaa0851402e3863f494b1d",
+      "contentSha256": "5740ac512be2c00e078f24a5ddfbe95659ef090c44df4c410ccc40599872ba39",
       "keyOrder": [
         "id",
         "keys",
@@ -800,8 +866,14 @@
           "巨神界·边界-剑谷-加拉哈德要塞-外围桥头-要塞中庭-核心指挥区",
           "第11章 把他们全杀光"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C12-001·C12·地点] 巨神界·边界-剑谷-加拉哈德要塞-外围桥头-要塞中庭-核心指挥区",
+        "secondary_keys": [
+          "巨神界",
+          "剑谷",
+          "加拉哈德要塞",
+          "机神界",
+          "荷姆斯"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C12-001·C12_巨神界·边界-剑谷-加拉哈德要塞-外围桥头-要塞中庭-核心指挥区",
         "constant": false,
         "selective": true,
         "insertion_order": 132,
@@ -848,7 +920,7 @@
       "arrayIdx": 277,
       "contentFile": "0277_XB1-LOC-C13-001_巨神界·下部-坠落的机神之臂-海岸坠落带-残骸平原-内部通路.md",
       "contentEol": "lf",
-      "contentSha256": "e0da282268fa7b87631016d0e28089789235f3397a6d6a998fc4ec78e639a09a",
+      "contentSha256": "e0659ca929994399e9a794ffa292a34640e0845e508525f3033be8299735c498",
       "keyOrder": [
         "id",
         "keys",
@@ -870,8 +942,14 @@
           "巨神界·下部-坠落的机神之臂-海岸坠落带-残骸平原-内部通路",
           "第12章 欢迎回来"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C13-001·C13·地点] 巨神界·下部-坠落的机神之臂-海岸坠落带-残骸平原-内部通路",
+        "secondary_keys": [
+          "巨神界",
+          "坠落的机神之臂",
+          "海岸坠落带",
+          "机神界",
+          "荷姆斯"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C13-001·C13_巨神界·下部-坠落的机神之臂-海岸坠落带-残骸平原-内部通路",
         "constant": false,
         "selective": true,
         "insertion_order": 133,
@@ -918,7 +996,7 @@
       "arrayIdx": 278,
       "contentFile": "0278_XB1-LOC-C14-001_机神界·腿部-机神-机神之腿-中央工厂区-生产层-控制中枢.md",
       "contentEol": "lf",
-      "contentSha256": "a135c815317ca966b37ea06053b91ee74b5bf8326046c5f81f5698fd540be5d4",
+      "contentSha256": "cf8858beea3b02a0dfefae1c6018cb981f298d0c965930bbff095880432e8828",
       "keyOrder": [
         "id",
         "keys",
@@ -940,8 +1018,14 @@
           "机神界·腿部-机神-机神之腿-中央工厂区-生产层-控制中枢",
           "第13章 混乱"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C14-001·C14·地点] 机神界·腿部-机神-机神之腿-中央工厂区-生产层-控制中枢",
+        "secondary_keys": [
+          "机神界",
+          "机神之腿",
+          "巨神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C14-001·C14_机神界·腿部-机神-机神之腿-中央工厂区-生产层-控制中枢",
         "constant": false,
         "selective": true,
         "insertion_order": 134,
@@ -988,7 +1072,7 @@
       "arrayIdx": 279,
       "contentFile": "0279_XB1-LOC-C15-001_机神界·胸部-机神-阿格尼拉萨都-皇都中枢-中央塔-机神宫殿.md",
       "contentEol": "lf",
-      "contentSha256": "6733e8796f5947070b86a59b7ba094e635de406113bb2b68fdd9f3576bee3ebc",
+      "contentSha256": "0f670b1dfcc2a9755d6a81cec28f881f646ebd08f97d574926267b4ee1c569e0",
       "keyOrder": [
         "id",
         "keys",
@@ -1010,8 +1094,14 @@
           "机神界·胸部-机神-阿格尼拉萨都-皇都中枢-中央塔-机神宫殿",
           "第14章 大家都爱着你"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C15-001·C15·地点] 机神界·胸部-机神-阿格尼拉萨都-皇都中枢-中央塔-机神宫殿",
+        "secondary_keys": [
+          "机神界",
+          "阿格尼拉萨都",
+          "巨神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C15-001·C15_机神界·胸部-机神-阿格尼拉萨都-皇都中枢-中央塔-机神宫殿",
         "constant": false,
         "selective": true,
         "insertion_order": 135,
@@ -1058,7 +1148,7 @@
       "arrayIdx": 280,
       "contentFile": "0280_XB1-LOC-C16-001_机神界·胸部-机神-机神核心-核心回廊-动力中枢-主反应层.md",
       "contentEol": "lf",
-      "contentSha256": "6fb7cab73019cae455dd7b3137441d66256b1a88726d96788a6a83d7a63f683d",
+      "contentSha256": "571e2db5a60071a6b0e2dbef90d8da55f79e0895f54afb92c6a7056613fb6007",
       "keyOrder": [
         "id",
         "keys",
@@ -1080,8 +1170,14 @@
           "机神界·胸部-机神-机神核心-核心回廊-动力中枢-主反应层",
           "第15章 你不该那么做"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C16-001·C16·地点] 机神界·胸部-机神-机神核心-核心回廊-动力中枢-主反应层",
+        "secondary_keys": [
+          "机神界",
+          "机神核心",
+          "巨神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C16-001·C16_机神界·胸部-机神-机神核心-核心回廊-动力中枢-主反应层",
         "constant": false,
         "selective": true,
         "insertion_order": 136,
@@ -1128,7 +1224,7 @@
       "arrayIdx": 281,
       "contentFile": "0281_XB1-LOC-C17-001_巨神界·胸腔内部-巨神-巨神心脏-监狱岛内部-心脏回廊-封印核心.md",
       "contentEol": "lf",
-      "contentSha256": "e35324ffdeca101e00e525cafb243f278f49c784ac6b417f698a935fa69faa84",
+      "contentSha256": "8655834c10c4fbfd3e3908ca1ec57490610b8f9b5ee9c23a731d150423742026",
       "keyOrder": [
         "id",
         "keys",
@@ -1150,8 +1246,14 @@
           "巨神界·胸腔内部-巨神-巨神心脏-监狱岛内部-心脏回廊-封印核心",
           "第16章 命运之路"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C17-001·C17·地点] 巨神界·胸腔内部-巨神-巨神心脏-监狱岛内部-心脏回廊-封印核心",
+        "secondary_keys": [
+          "巨神界",
+          "巨神心脏",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C17-001·C17_巨神界·胸腔内部-巨神-巨神心脏-监狱岛内部-心脏回廊-封印核心",
         "constant": false,
         "selective": true,
         "insertion_order": 137,
@@ -1198,7 +1300,7 @@
       "arrayIdx": 282,
       "contentFile": "0282_XB1-LOC-C18-001_巨神界·头部-巨神-监狱岛-神之居所-中枢大厅-最终祭坛.md",
       "contentEol": "lf",
-      "contentSha256": "3d80f788a2be235a308961f6c299b67926cc7e2868667521b13f3cc2d3b9bad9",
+      "contentSha256": "be40f91f0b4f8e6a7c7cf7fb4b5bdf64d9c75308119331574577e6ab1a2ecf12",
       "keyOrder": [
         "id",
         "keys",
@@ -1220,8 +1322,14 @@
           "巨神界·头部-巨神-监狱岛-神之居所-中枢大厅-最终祭坛",
           "第17章 宣告终结"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C18-001·C18·地点] 巨神界·头部-巨神-监狱岛-神之居所-中枢大厅-最终祭坛",
+        "secondary_keys": [
+          "巨神界",
+          "监狱岛",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C18-001·C18_巨神界·头部-巨神-监狱岛-神之居所-中枢大厅-最终祭坛",
         "constant": false,
         "selective": true,
         "insertion_order": 138,
@@ -1268,7 +1376,7 @@
       "arrayIdx": 283,
       "contentFile": "0283_XB1-LOC-C19-001_巨神界·上部-巨神-殖民地9-海岸区-港湾平台-复兴聚落.md",
       "contentEol": "lf",
-      "contentSha256": "f60e27eb079b57859775042c1fbfbfe65d972862d0ac9c8eb7f09024c1a2f7a3",
+      "contentSha256": "9bf189f24d59fe1237c2a087a7f1cb7db4d3e7ffd77e0d9904477cfb4b3bcb0c",
       "keyOrder": [
         "id",
         "keys",
@@ -1290,8 +1398,14 @@
           "巨神界·上部-巨神-殖民地9-海岸区-港湾平台-复兴聚落",
           "尾声 新的世界"
         ],
-        "secondary_keys": [],
-        "comment": "[XB1-LOC-C19-001·C19·地点] 巨神界·上部-巨神-殖民地9-海岸区-港湾平台-复兴聚落",
+        "secondary_keys": [
+          "巨神界",
+          "殖民地9",
+          "机神界",
+          "荷姆斯",
+          "修尔克"
+        ],
+        "comment": "[本体][XB1][地点]XB1-LOC-C19-001·C19_巨神界·上部-巨神-殖民地9-海岸区-港湾平台-复兴聚落",
         "constant": false,
         "selective": true,
         "insertion_order": 139,

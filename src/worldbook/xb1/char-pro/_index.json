@@ -8,7 +8,7 @@
       "arrayIdx": 54,
       "contentFile": "0054_XB1-CHAR-SHULK-001_修尔克.md",
       "contentEol": "lf",
-      "contentSha256": "a3c58a15942d1c412660c55ab4aa836b9fd2c8953484a6229ffc453aee323569",
+      "contentSha256": "24edcb099d576b6f89fe5e217b0b4960f2fcf702e5c41caedd7397f90c0abed1",
       "keyOrder": [
         "id",
         "keys",
@@ -31,7 +31,7 @@
           "舒尔克"
         ],
         "secondary_keys": [],
-        "comment": "[XB1-CHAR-SHULK-001·详细] 修尔克",
+        "comment": "[本体][XB1][角色·详]XB1-CHAR-SHULK-001_修尔克",
         "constant": false,
         "selective": true,
         "insertion_order": 501,
@@ -78,7 +78,7 @@
       "arrayIdx": 55,
       "contentFile": "0055_XB1-CHAR-FIORA-001_菲奥伦.md",
       "contentEol": "lf",
-      "contentSha256": "06d91c8dde51e88dfa7853ee887f310f5cb27c84be8fbf2d49f5a916d83f9e35",
+      "contentSha256": "88d49516c62d23e103c46a8f410ed40b1cbdb5c87c19596875a9ad3f368b3615",
       "keyOrder": [
         "id",
         "keys",
@@ -100,7 +100,7 @@
           "菲奥伦"
         ],
         "secondary_keys": [],
-        "comment": "[XB1-CHAR-FIORA-001·详细] 菲奥伦",
+        "comment": "[本体][XB1][角色·详]XB1-CHAR-FIORA-001_菲奥伦",
         "constant": false,
         "selective": true,
         "insertion_order": 499,
@@ -147,7 +147,7 @@
       "arrayIdx": 56,
       "contentFile": "0056_XB1-CHAR-REYN-001_莱茵.md",
       "contentEol": "lf",
-      "contentSha256": "9c073f12a0a11f54acac07b548be0f592d030cd98b18a6e06a79b513dac71346",
+      "contentSha256": "17c6068ea125d3d8b769d94a9bc8d9384824a2782c82dc0589b965a40755f8fc",
       "keyOrder": [
         "id",
         "keys",
@@ -169,7 +169,7 @@
           "莱茵"
         ],
         "secondary_keys": [],
-        "comment": "[XB1-CHAR-REYN-001·详细] 莱茵",
+        "comment": "[本体][XB1][角色·详]XB1-CHAR-REYN-001_莱茵",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -216,7 +216,7 @@
       "arrayIdx": 57,
       "contentFile": "0057_XB1-CHAR-DUNBAN-001_丹邦.md",
       "contentEol": "lf",
-      "contentSha256": "46d881025c901c35a61fa374c3522a3423905a2d5534f4f16eb3ea642c02415c",
+      "contentSha256": "55157309d829e35ceae594dad5a3351a24fa741c0dae4da94fee94a3658d22b5",
       "keyOrder": [
         "id",
         "keys",
@@ -239,7 +239,7 @@
           "丹巴"
         ],
         "secondary_keys": [],
-        "comment": "[XB1-CHAR-DUNBAN-001·详细] 丹邦",
+        "comment": "[本体][XB1][角色·详]XB1-CHAR-DUNBAN-001_丹邦",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -286,7 +286,7 @@
       "arrayIdx": 58,
       "contentFile": "0058_XB1-CHAR-SHARLA-001_卡尔娜.md",
       "contentEol": "lf",
-      "contentSha256": "53ce00bdb962588a7351e6f2858cc3656729c7cc37f4da5d890d783a4847bd80",
+      "contentSha256": "e2e3b6e57c94bd1ba5c543c06d5abf79523c2e1fe712731188651aff78ae5388",
       "keyOrder": [
         "id",
         "keys",
@@ -309,7 +309,7 @@
           "夏尔拉"
         ],
         "secondary_keys": [],
-        "comment": "[XB1-CHAR-SHARLA-001·详细] 卡尔娜",
+        "comment": "[本体][XB1][角色·详]XB1-CHAR-SHARLA-001_卡尔娜",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -356,7 +356,7 @@
       "arrayIdx": 59,
       "contentFile": "0059_XB1-CHAR-MELIA-001_梅里亚.md",
       "contentEol": "lf",
-      "contentSha256": "085e44bfa4402c4064732e423c50b51981e87ecb0bd7deb4bb33e2cc886c50d3",
+      "contentSha256": "368db86b452f83d0a64d3558938632c646cf6c5974c1fc400eb00185bddb5299",
       "keyOrder": [
         "id",
         "keys",
@@ -379,7 +379,7 @@
           "梅莉亚"
         ],
         "secondary_keys": [],
-        "comment": "[XB1-CHAR-MELIA-001·详细] 梅里亚",
+        "comment": "[本体][XB1][角色·详]XB1-CHAR-MELIA-001_梅里亚",
         "constant": false,
         "selective": true,
         "insertion_order": 497,
@@ -426,7 +426,7 @@
       "arrayIdx": 60,
       "contentFile": "0060_XB1-CHAR-RIKI-001_力奇.md",
       "contentEol": "lf",
-      "contentSha256": "d6a28e4b7cc1923c8b063764111905c32804b14cd4695cb9547e39a1b3fe4f51",
+      "contentSha256": "86cf7437d6e2b1a3e250505f19ee0c32d131a4fa2814a4bb56d28f4ec25af8b0",
       "keyOrder": [
         "id",
         "keys",
@@ -449,7 +449,7 @@
           "里奇"
         ],
         "secondary_keys": [],
-        "comment": "[XB1-CHAR-RIKI-001·详细] 力奇",
+        "comment": "[本体][XB1][角色·详]XB1-CHAR-RIKI-001_力奇",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -496,7 +496,7 @@
       "arrayIdx": 61,
       "contentFile": "0061_XB1-CHAR-ALVIS-001_阿尔维斯.md",
       "contentEol": "lf",
-      "contentSha256": "7068f3c39a849708ff120d4bfee20eef70f60f5f54d97b754fae1176b0f6da0c",
+      "contentSha256": "28760459171051cb16dbc4cdc60d9f49bfe7d69c7a0e05476c8d48c9b7bd1a49",
       "keyOrder": [
         "id",
         "keys",
@@ -519,7 +519,7 @@
           "艾尔维斯"
         ],
         "secondary_keys": [],
-        "comment": "[XB1-CHAR-ALVIS-001·详细] 阿尔维斯",
+        "comment": "[本体][XB1][角色·详]XB1-CHAR-ALVIS-001_阿尔维斯",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -566,7 +566,7 @@
       "arrayIdx": 62,
       "contentFile": "0062_XB1-CHAR-ZANZA-001_赞扎.md",
       "contentEol": "lf",
-      "contentSha256": "157c7e78dd0af41e31509e79c685dcca5132bc7f5fc317039f071061f8a09e4a",
+      "contentSha256": "61a8951daf64825dfe7ec60260a796a11b6e4f28ffa8f66a8407e4156cc96acd",
       "keyOrder": [
         "id",
         "keys",
@@ -588,7 +588,7 @@
           "赞扎"
         ],
         "secondary_keys": [],
-        "comment": "[XB1-CHAR-ZANZA-001·详细] 赞扎",
+        "comment": "[本体][XB1][角色·详]XB1-CHAR-ZANZA-001_赞扎",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -635,7 +635,7 @@
       "arrayIdx": 63,
       "contentFile": "0063_XB1-CHAR-EGIL-001_埃吉尔.md",
       "contentEol": "lf",
-      "contentSha256": "66b7d1df65e34fc0a30ed66d3e1bb37e118f27836218a6c4beac0f9218aa40e9",
+      "contentSha256": "c14df300bfb8683233f0e2494e8dc9e5107b5b8e88c8ca6ef02f313b7bb1dac3",
       "keyOrder": [
         "id",
         "keys",
@@ -657,7 +657,7 @@
           "埃吉尔"
         ],
         "secondary_keys": [],
-        "comment": "[XB1-CHAR-EGIL-001·详细] 埃吉尔",
+        "comment": "[本体][XB1][角色·详]XB1-CHAR-EGIL-001_埃吉尔",
         "constant": false,
         "selective": true,
         "insertion_order": 481,

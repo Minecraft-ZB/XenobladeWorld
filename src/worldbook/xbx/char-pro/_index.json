@@ -8,7 +8,7 @@
       "arrayIdx": 74,
       "contentFile": "0074_XBX-CHAR-ELMA-001_艾尔玛.md",
       "contentEol": "lf",
-      "contentSha256": "20d7224dafe17167828ccaf88eab461944e812043d454cda843cab9efbec4910",
+      "contentSha256": "edcefba79a32f46dc9dd189a77d84a20e0e0b9def58db758175e583d84be3ca6",
       "keyOrder": [
         "id",
         "keys",
@@ -31,7 +31,7 @@
           "Elma"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-ELMA-001·详细] 艾尔玛",
+        "comment": "[本体][XBX][角色·详]XBX-CHAR-ELMA-001_艾尔玛",
         "constant": false,
         "selective": true,
         "insertion_order": 501,
@@ -78,7 +78,7 @@
       "arrayIdx": 75,
       "contentFile": "0075_XBX-CHAR-LIN-001_林.md",
       "contentEol": "lf",
-      "contentSha256": "fb51ac7f02fbd65522066d5bc324e74402eb506d657d8084bf8f2893412ca558",
+      "contentSha256": "cb06484bc7138001a2d3372bbba956ca45d32f84ef81ed91ccb4a02a466f1917",
       "keyOrder": [
         "id",
         "keys",
@@ -101,7 +101,7 @@
           "林·李·库"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-LIN-001·详细] 林",
+        "comment": "[本体][XBX][角色·详]XBX-CHAR-LIN-001_林",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -148,7 +148,7 @@
       "arrayIdx": 76,
       "contentFile": "0076_XBX-CHAR-DOUG-001_道格.md",
       "contentEol": "lf",
-      "contentSha256": "934895bf8ce78dd6d833f33fc0471fd0ec1d73fb73495e8e1473dff2a28c46a8",
+      "contentSha256": "4e593501e1bcbe4c51a5b241514d14e6630828545ce14645768263e145f7a6d8",
       "keyOrder": [
         "id",
         "keys",
@@ -171,7 +171,7 @@
           "道格·巴雷特"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-DOUG-001·详细] 道格",
+        "comment": "[本体][XBX][角色·详]XBX-CHAR-DOUG-001_道格",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -218,7 +218,7 @@
       "arrayIdx": 77,
       "contentFile": "0077_XBX-CHAR-LAO-001_劳.md",
       "contentEol": "lf",
-      "contentSha256": "d0b81b7f2ec168db97c5c6ae2adb97f803d358bc2341b8a0b95d48637e864063",
+      "contentSha256": "2aed3cb7f99fe36f890c4409a60dafbc9f7be0e31d909df4f4cee3d9ec290199",
       "keyOrder": [
         "id",
         "keys",
@@ -241,7 +241,7 @@
           "劳·黄"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-LAO-001·详细] 劳",
+        "comment": "[本体][XBX][角色·详]XBX-CHAR-LAO-001_劳",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -288,7 +288,7 @@
       "arrayIdx": 78,
       "contentFile": "0078_XBX-CHAR-NAGI-001_纳吉.md",
       "contentEol": "lf",
-      "contentSha256": "cc8e6e49c99e93e285469dacf957a6353028225fe819a9172ed7f2cec4c49d16",
+      "contentSha256": "d0014f29949438d9b1ce2258c05ec6a35f6168d36925d42bf71e561d7dbb42e2",
       "keyOrder": [
         "id",
         "keys",
@@ -311,7 +311,7 @@
           "肯特罗·纳吉"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-NAGI-001·详细] 纳吉",
+        "comment": "[本体][XBX][角色·详]XBX-CHAR-NAGI-001_纳吉",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -358,7 +358,7 @@
       "arrayIdx": 79,
       "contentFile": "0079_XBX-CHAR-VANDHAM-001_范丹.md",
       "contentEol": "lf",
-      "contentSha256": "92ffd8ed919a46c554186e6b0e38aa00112bd7e19db5fccc0f518474f46a9dfb",
+      "contentSha256": "52d8804f2a71d9ce2f66b2d2e2377e9a6efdcbe1703d8f7a142fcdaa57aa1cf7",
       "keyOrder": [
         "id",
         "keys",
@@ -381,7 +381,7 @@
           "杰克·范丹"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-VANDHAM-001·详细] 范丹",
+        "comment": "[本体][XBX][角色·详]XBX-CHAR-VANDHAM-001_范丹",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -428,7 +428,7 @@
       "arrayIdx": 80,
       "contentFile": "0080_XBX-CHAR-CHAUSSON-001_肖松.md",
       "contentEol": "lf",
-      "contentSha256": "932031485ca4ee360d9234333c8db25a9b2c5b1bf73dd4bfa4b8b3ced2d47274",
+      "contentSha256": "9ae0bf4ce6981afd989349bd3b82ee35b45efca77675c3382bc9384685e46bf9",
       "keyOrder": [
         "id",
         "keys",
@@ -451,7 +451,7 @@
           "莫里斯·肖松"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-CHAUSSON-001·详细] 肖松",
+        "comment": "[本体][XBX][角色·详]XBX-CHAR-CHAUSSON-001_肖松",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -498,7 +498,7 @@
       "arrayIdx": 81,
       "contentFile": "0081_XBX-CHAR-IRINA-001_伊琳娜.md",
       "contentEol": "lf",
-      "contentSha256": "23511e130861f234ff4ed6aae0a611e310d2bf1481668ca87e1904308072d52e",
+      "contentSha256": "7aa6ad9ddd2c150e9cd4255d9ac89ff2f6f4104fc6fce00e3cc18c7ffdbbf336",
       "keyOrder": [
         "id",
         "keys",
@@ -522,7 +522,7 @@
           "伊莉娜"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-IRINA-001·详细] 伊琳娜",
+        "comment": "[本体][XBX][角色·详]XBX-CHAR-IRINA-001_伊琳娜",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -569,7 +569,7 @@
       "arrayIdx": 82,
       "contentFile": "0082_XBX-CHAR-L-001_莱西鲁夫.md",
       "contentEol": "lf",
-      "contentSha256": "e104e6673fdbfa91a3d69079f2c2b1c96a7417e73cdf4b90f232f5fdedfabec8",
+      "contentSha256": "7a037e8d8500dc18a26575987534ab0b384f5393e9a6574ba6208cd2ff7e90a6",
       "keyOrder": [
         "id",
         "keys",
@@ -592,7 +592,7 @@
           "L"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-L-001·详细] 莱西鲁夫",
+        "comment": "[本体][XBX][角色·详]XBX-CHAR-L-001_莱西鲁夫",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -614,9 +614,9 @@
           "prevent_recursion": true,
           "delay_until_recursion": false,
           "scan_depth": null,
-          "match_whole_words": null,
+          "match_whole_words": true,
           "use_group_scoring": false,
-          "case_sensitive": null,
+          "case_sensitive": true,
           "automation_id": "",
           "role": 0,
           "vectorized": false,
@@ -639,7 +639,7 @@
       "arrayIdx": 83,
       "contentFile": "0083_XBX-CHAR-TATSU-001_塔茨.md",
       "contentEol": "lf",
-      "contentSha256": "272897a451e240f6d37db24cb47067c33297b5a15b72aed48ec3b956fba89bc3",
+      "contentSha256": "391aee64fe9a3a339e78d11ce2bc520e6139ed6c51f6e518cb4f1419b0a8b12f",
       "keyOrder": [
         "id",
         "keys",
@@ -662,7 +662,7 @@
           "塔兹"
         ],
         "secondary_keys": [],
-        "comment": "[XBX-CHAR-TATSU-001·详细] 塔茨",
+        "comment": "[本体][XBX][角色·详]XBX-CHAR-TATSU-001_塔茨",
         "constant": false,
         "selective": true,
         "insertion_order": 481,

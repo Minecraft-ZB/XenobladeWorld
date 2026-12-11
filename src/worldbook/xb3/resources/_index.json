@@ -8,7 +8,7 @@
       "arrayIdx": 463,
       "contentFile": "0463_XB3-RES-FLAME-001_命火之钟.md",
       "contentEol": "lf",
-      "contentSha256": "3c15de35295cd10ae89352ca6a7c0ea14d14d061ed136c60f7581d422c382144",
+      "contentSha256": "6900792470d19790cdd296581648a1eb93bff2976b8588c2af4d331719ed68cd",
       "keyOrder": [
         "id",
         "keys",
@@ -28,10 +28,17 @@
         "keys": [
           "XB3-RES-FLAME-001",
           "命火之钟",
-          "生命装置"
+          "命火时钟"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-RES-FLAME-001·C01·资源] 命火之钟",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "科维斯",
+          "安格努斯",
+          "殖民地",
+          "诺亚",
+          "弥央"
+        ],
+        "comment": "[本体][XB3][资源]XB3-RES-FLAME-001·C01_命火之钟",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -78,7 +85,7 @@
       "arrayIdx": 464,
       "contentFile": "0464_XB3-RES-OURO-001_衔尾蛇之石.md",
       "contentEol": "lf",
-      "contentSha256": "38311391e67c19da46ad3b52c2d9f38ef1e2fbad59b0bd979b23aecb7abf075e",
+      "contentSha256": "ff37cb4d5b429f6f340527bb6822958e3a38021cb8275f642bfd4bb23463b7b0",
       "keyOrder": [
         "id",
         "keys",
@@ -98,10 +105,17 @@
         "keys": [
           "XB3-RES-OURO-001",
           "衔尾蛇之石",
-          "特殊核心"
+          "衔尾蛇石"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-RES-OURO-001·C01·资源] 衔尾蛇之石",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "衔尾蛇",
+          "科维斯",
+          "安格努斯",
+          "诺亚",
+          "弥央"
+        ],
+        "comment": "[本体][XB3][资源]XB3-RES-OURO-001·C01_衔尾蛇之石",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -148,7 +162,7 @@
       "arrayIdx": 465,
       "contentFile": "0465_XB3-RES-ORIGIN-001_起源核心资料.md",
       "contentEol": "lf",
-      "contentSha256": "c5d528dec2263857128ee7ad1058ac0b4041df9ba4bc8d52e9c0508f20e5b358",
+      "contentSha256": "0b241c23be8245ca4399691713bf7591b3b49c3d33ffc20106b43f5039f948a5",
       "keyOrder": [
         "id",
         "keys",
@@ -168,10 +182,17 @@
         "keys": [
           "XB3-RES-ORIGIN-001",
           "起源核心资料",
-          "世界装置"
+          "起源金属"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-RES-ORIGIN-001·C01·资源] 起源核心资料",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "梅比乌斯",
+          "摩比斯",
+          "梅里亚",
+          "尼娅",
+          "诺亚"
+        ],
+        "comment": "[本体][XB3][资源]XB3-RES-ORIGIN-001·C01_起源核心资料",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -218,7 +239,7 @@
       "arrayIdx": 466,
       "contentFile": "0466_XB3-RES-LEV-001_列维斯兵器残片.md",
       "contentEol": "lf",
-      "contentSha256": "cb1c71b77c23289fa9628645e770404ccc672313a880f72891050b0839728399",
+      "contentSha256": "8cff2b2cbd2299cc362ffcf5c03a0649d95432b201cd37743f132a24557b041a",
       "keyOrder": [
         "id",
         "keys",
@@ -238,10 +259,17 @@
         "keys": [
           "XB3-RES-LEV-001",
           "列维斯兵器残片",
-          "技术资源"
+          "列维斯残片"
         ],
-        "secondary_keys": [],
-        "comment": "[XB3-RES-LEV-001·C01·资源] 列维斯兵器残片",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "科维斯",
+          "安格努斯",
+          "殖民地",
+          "铁巨神",
+          "诺亚"
+        ],
+        "comment": "[本体][XB3][资源]XB3-RES-LEV-001·C01_列维斯兵器残片",
         "constant": false,
         "selective": true,
         "insertion_order": 180,

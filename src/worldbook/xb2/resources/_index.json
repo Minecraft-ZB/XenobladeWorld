@@ -8,7 +8,7 @@
       "arrayIdx": 397,
       "contentFile": "0397_XB2-RES-CORE-001_核心水晶.md",
       "contentEol": "lf",
-      "contentSha256": "e5b41814a9119209a13788b8cbba3dca88592901cdaa595fe08ef1ea71ef9979",
+      "contentSha256": "6a9ca2a1488d5f47030cdbd8e2759405b300f741afd310af1eda6cb2fcf4a0c8",
       "keyOrder": [
         "id",
         "keys",
@@ -29,8 +29,15 @@
           "XB2-RES-CORE-001",
           "核心水晶"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-CORE-001·C02·资源] 核心水晶",
+        "secondary_keys": [
+          "异刃",
+          "御刃者",
+          "核心水晶",
+          "共鸣",
+          "巨神兽",
+          "阿尔特斯"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-CORE-001_核心水晶",
         "constant": false,
         "selective": true,
         "insertion_order": 162,
@@ -77,7 +84,7 @@
       "arrayIdx": 398,
       "contentFile": "0398_XB2-RES-CORE-002_惰性核心水晶与黑暗核心水晶.md",
       "contentEol": "lf",
-      "contentSha256": "cb85c88dad6fd260fc823d0f6825192c70698fcde5aa10c3601cb5f20341d1c9",
+      "contentSha256": "25a4a0fc68b952dd520c09e576fb9f92bb3b4a8ab7c51630ea59248ed0ddd733",
       "keyOrder": [
         "id",
         "keys",
@@ -99,7 +106,7 @@
           "惰性核心水晶与黑暗核心水晶"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-CORE-002·C03·资源] 惰性核心水晶与黑暗核心水晶",
+        "comment": "[本体][XB2][资源]XB2-RES-CORE-002_惰性核心水晶与黑暗核心水晶",
         "constant": false,
         "selective": true,
         "insertion_order": 163,
@@ -146,7 +153,7 @@
       "arrayIdx": 399,
       "contentFile": "0399_XB2-RES-CORE-003_凡·拉·诺恩的半边核心水晶.md",
       "contentEol": "lf",
-      "contentSha256": "40ab29321dd350f314ab7fde790d8b80fb887a8a1218bdcd626f669dab8c4026",
+      "contentSha256": "3c36b9e13aa95f6e7eca3ecac145822cd84c9e6f97b13f5cda697c93b2c14208",
       "keyOrder": [
         "id",
         "keys",
@@ -169,7 +176,7 @@
           "霞的一半核心"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-CORE-003·C05·资源] 凡·拉·诺恩的半边核心水晶",
+        "comment": "[本体][XB2][资源]XB2-RES-CORE-003_凡·拉·诺恩的半边核心水晶",
         "constant": false,
         "selective": true,
         "insertion_order": 165,
@@ -216,7 +223,7 @@
       "arrayIdx": 400,
       "contentFile": "0400_XB2-RES-CORE-004_潘多莉亚的半边核心水晶.md",
       "contentEol": "lf",
-      "contentSha256": "289d9796f64cda1da7d4421a34461f5a78a943c1fd6be5800e7c2666e4498f3d",
+      "contentSha256": "aa444662e702603471772616f89ce8f65f19fc3d96739069f67b50b8be6e7871",
       "keyOrder": [
         "id",
         "keys",
@@ -238,7 +245,7 @@
           "潘多莉亚的半边核心水晶"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-CORE-004·C07·资源] 潘多莉亚的半边核心水晶",
+        "comment": "[本体][XB2][资源]XB2-RES-CORE-004_潘多莉亚的半边核心水晶",
         "constant": false,
         "selective": true,
         "insertion_order": 167,
@@ -285,7 +292,7 @@
       "arrayIdx": 401,
       "contentFile": "0401_XB2-RES-CORE-005_艾盖翁核心水晶.md",
       "contentEol": "lf",
-      "contentSha256": "1b66fa05eebd707d06e3b35d199bb0b25790545ca4f3f4fd6b80a80b09a3d8e2",
+      "contentSha256": "4dfef9eeda9358c1c78f492efbcbe089b885dba5bae0789e6dd72c15037e35fb",
       "keyOrder": [
         "id",
         "keys",
@@ -307,7 +314,7 @@
           "艾盖翁核心水晶"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-CORE-005·C04·资源] 艾盖翁核心水晶",
+        "comment": "[本体][XB2][资源]XB2-RES-CORE-005_艾盖翁核心水晶",
         "constant": false,
         "selective": true,
         "insertion_order": 164,
@@ -354,7 +361,7 @@
       "arrayIdx": 402,
       "contentFile": "0402_XB2-RES-CORE-006_罗克核心水晶.md",
       "contentEol": "lf",
-      "contentSha256": "968b662a8531aab0eb1d2c5564b02fb11ef5c413b914a12d38765d49ae10d778",
+      "contentSha256": "2980c122614f946ab926d3730836ac31032130a7240e6f73749935dbeac6f68a",
       "keyOrder": [
         "id",
         "keys",
@@ -376,7 +383,7 @@
           "罗克核心水晶"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-CORE-006·C03·资源] 罗克核心水晶",
+        "comment": "[本体][XB2][资源]XB2-RES-CORE-006_罗克核心水晶",
         "constant": false,
         "selective": true,
         "insertion_order": 163,
@@ -423,7 +430,7 @@
       "arrayIdx": 403,
       "contentFile": "0403_XB2-RES-AEGIS-001_普内玛天之圣杯核心.md",
       "contentEol": "lf",
-      "contentSha256": "06d83edef75ea1371225d5fc27cb0e16283bf84a9988803d147be2c270467e4c",
+      "contentSha256": "c905fcc54bfcac68d85b2735a60891f42040f85c9acf61e9937e205fd8e15bf2",
       "keyOrder": [
         "id",
         "keys",
@@ -445,7 +452,7 @@
           "普内玛天之圣杯核心"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-AEGIS-001·C07·资源] 普内玛天之圣杯核心",
+        "comment": "[本体][XB2][资源]XB2-RES-AEGIS-001_普内玛天之圣杯核心",
         "constant": false,
         "selective": true,
         "insertion_order": 167,
@@ -492,7 +499,7 @@
       "arrayIdx": 404,
       "contentFile": "0404_XB2-RES-AEGIS-002_洛戈斯天之圣杯核心.md",
       "contentEol": "lf",
-      "contentSha256": "578ee0e332b9373d667f52299fb24e972c837bf4bc9f37a13eb8c5484af3e232",
+      "contentSha256": "484fa6b409eeb61291a7be99513fbc7bfb46e2b47d30725918ea313fcbe68a07",
       "keyOrder": [
         "id",
         "keys",
@@ -514,7 +521,7 @@
           "洛戈斯天之圣杯核心"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-AEGIS-002·C10·资源] 洛戈斯天之圣杯核心",
+        "comment": "[本体][XB2][资源]XB2-RES-AEGIS-002_洛戈斯天之圣杯核心",
         "constant": false,
         "selective": true,
         "insertion_order": 170,
@@ -561,7 +568,7 @@
       "arrayIdx": 405,
       "contentFile": "0405_XB2-RES-AEGIS-003_圣杯御刃者的交叉形核心水晶段.md",
       "contentEol": "lf",
-      "contentSha256": "e37332bf52f24b139daf1319934fd70580b50aa35e8be83b57cd04023366ccd0",
+      "contentSha256": "ccf0b623df20a497e9d04caea68f1e978d67afb55c8f6a6aa5ebdb331c4bf086",
       "keyOrder": [
         "id",
         "keys",
@@ -583,7 +590,7 @@
           "圣杯御刃者的交叉形核心水晶段"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-AEGIS-003·C01·资源] 圣杯御刃者的交叉形核心水晶段",
+        "comment": "[本体][XB2][资源]XB2-RES-AEGIS-003_圣杯御刃者的交叉形核心水晶段",
         "constant": false,
         "selective": true,
         "insertion_order": 161,
@@ -630,7 +637,7 @@
       "arrayIdx": 406,
       "contentFile": "0406_XB2-RES-AEGIS-004_佩涅玛余下的完整核心.md",
       "contentEol": "lf",
-      "contentSha256": "a2d7fa36e6b7bc9cb515a57640134821d9dba8523f94f84acda317ead2f5a68e",
+      "contentSha256": "1250d3b6936f5d5ad43dcd3bf86e789997cd2fae05f54192761dd08d75b79a99",
       "keyOrder": [
         "id",
         "keys",
@@ -652,7 +659,7 @@
           "佩涅玛余下的完整核心"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-AEGIS-004·C10·资源] 佩涅玛余下的完整核心",
+        "comment": "[本体][XB2][资源]XB2-RES-AEGIS-004_佩涅玛余下的完整核心",
         "constant": false,
         "selective": true,
         "insertion_order": 170,
@@ -699,7 +706,7 @@
       "arrayIdx": 407,
       "contentFile": "0407_XB2-RES-WPN-001_天之圣杯之剑.md",
       "contentEol": "lf",
-      "contentSha256": "9e5beb9f3b38481518b8bc411845584084009cf7a9573730881262ff5f8fbc43",
+      "contentSha256": "3a8a365c7e8c4d71a1eff6531827671c5f8e88d2bd3bf604bcf76ce5d7712b93",
       "keyOrder": [
         "id",
         "keys",
@@ -721,7 +728,7 @@
           "天之圣杯之剑"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-001·C01·资源] 天之圣杯之剑",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-001_天之圣杯之剑",
         "constant": false,
         "selective": true,
         "insertion_order": 161,
@@ -768,7 +775,7 @@
       "arrayIdx": 408,
       "contentFile": "0408_XB2-RES-WPN-002_第三把天之圣杯之剑.md",
       "contentEol": "lf",
-      "contentSha256": "1cf81e3860469a88a3afb307c231acbbb71905b41ed35a526b58a324cd23031f",
+      "contentSha256": "5a56b04010c79f840646ebde66491521abcece91b18c196d5007020b6d2b853f",
       "keyOrder": [
         "id",
         "keys",
@@ -790,7 +797,7 @@
           "第三把天之圣杯之剑"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-002·C07·资源] 第三把天之圣杯之剑",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-002_第三把天之圣杯之剑",
         "constant": false,
         "selective": true,
         "insertion_order": 167,
@@ -837,7 +844,7 @@
       "arrayIdx": 409,
       "contentFile": "0409_XB2-RES-WPN-003_米诺斯的短剑.md",
       "contentEol": "lf",
-      "contentSha256": "554e48a06685e9c4f4001580cc98d0703bd79489e3baa24a02b925284841ccb2",
+      "contentSha256": "3bbf3f7d6906e374def80323aab7559e0a237b046d21583a936950d0e1658d33",
       "keyOrder": [
         "id",
         "keys",
@@ -859,7 +866,7 @@
           "米诺斯的短剑"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-003·C04·资源] 米诺斯的短剑",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-003_米诺斯的短剑",
         "constant": false,
         "selective": true,
         "insertion_order": 164,
@@ -906,7 +913,7 @@
       "arrayIdx": 410,
       "contentFile": "0410_XB2-RES-WPN-004_真之野太刀.md",
       "contentEol": "lf",
-      "contentSha256": "3bcddce5915e953f8759db59d06e8608d2dc658f50ebec32de2ada5d7e2f4e03",
+      "contentSha256": "9656699743bba98518274ddc108196a5285e0a131138051ace231d67345deff4",
       "keyOrder": [
         "id",
         "keys",
@@ -928,7 +935,7 @@
           "真之野太刀"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-004·C01·资源] 真之野太刀",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-004_真之野太刀",
         "constant": false,
         "selective": true,
         "insertion_order": 161,
@@ -975,7 +982,7 @@
       "arrayIdx": 411,
       "contentFile": "0411_XB2-RES-WPN-005_祸之镰.md",
       "contentEol": "lf",
-      "contentSha256": "0893d69e6054936f397eaef53798912b8d112952277f8907ecd80ae733f46772",
+      "contentSha256": "c8000835b4d781de1e2b8a465e7a56e10fbe20841fdb4430caf01f4d18b54aa8",
       "keyOrder": [
         "id",
         "keys",
@@ -996,8 +1003,14 @@
           "XB2-RES-WPN-005",
           "祸之镰"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-005·C03·资源] 祸之镰",
+        "secondary_keys": [
+          "义经",
+          "伊拉",
+          "异刃",
+          "古尔莫特",
+          "奥布罗娜"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-005_祸之镰",
         "constant": false,
         "selective": true,
         "insertion_order": 163,
@@ -1044,7 +1057,7 @@
       "arrayIdx": 412,
       "contentFile": "0412_XB2-RES-WPN-006_眼镜蛇长戟.md",
       "contentEol": "lf",
-      "contentSha256": "7aa9e58753f6d1515584f98e27aaabc408357894c1e7d05107dd2b34d6c03e96",
+      "contentSha256": "abe662d40c6a2da1feb9c62366c5807dc1ff01751a9af68a0fe94dc2029da3f6",
       "keyOrder": [
         "id",
         "keys",
@@ -1066,7 +1079,7 @@
           "眼镜蛇长戟"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-006·C04·资源] 眼镜蛇长戟",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-006_眼镜蛇长戟",
         "constant": false,
         "selective": true,
         "insertion_order": 164,
@@ -1113,7 +1126,7 @@
       "arrayIdx": 413,
       "contentFile": "0413_XB2-RES-WPN-007_无尽扇.md",
       "contentEol": "lf",
-      "contentSha256": "c700dc391907fedaa911baf713e668805c8d80d71e742d91863dd8e538811362",
+      "contentSha256": "3f0baf433d68eb7c368aefc24c550969f446a6834aebdef06e08260fbb0abce4",
       "keyOrder": [
         "id",
         "keys",
@@ -1134,8 +1147,14 @@
           "XB2-RES-WPN-007",
           "无尽扇"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-007·C04·资源] 无尽扇",
+        "secondary_keys": [
+          "霞",
+          "凡·拉·诺恩",
+          "印多林",
+          "阿玛尔萨斯",
+          "异刃"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-007_无尽扇",
         "constant": false,
         "selective": true,
         "insertion_order": 164,
@@ -1182,7 +1201,7 @@
       "arrayIdx": 414,
       "contentFile": "0414_XB2-RES-WPN-008_催化剂.md",
       "contentEol": "lf",
-      "contentSha256": "ab24af0bbf108e5bd87f728d1683f19fda18ab32f04711b64f90096861b99072",
+      "contentSha256": "a4f136ad02dadd477502a26056cfbc12211650a372ff364c8440a1f38ab38693",
       "keyOrder": [
         "id",
         "keys",
@@ -1203,8 +1222,14 @@
           "XB2-RES-WPN-008",
           "催化剂"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-008·C07·资源] 催化剂",
+        "secondary_keys": [
+          "尼娅",
+          "水属性",
+          "食人种",
+          "异刃",
+          "多罗马克"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-008_催化剂",
         "constant": false,
         "selective": true,
         "insertion_order": 167,
@@ -1251,7 +1276,7 @@
       "arrayIdx": 415,
       "contentFile": "0415_XB2-RES-WPN-009_珀比武装组件.md",
       "contentEol": "lf",
-      "contentSha256": "d345fb1a78433d63983dcf82d89516ca15ee5b507fbbcc2c3d8b5090b3d910bf",
+      "contentSha256": "b3604fda9a2ca0d58af92cc7f74042e0602f789f4a5613aa4e5e0d8af6873d00",
       "keyOrder": [
         "id",
         "keys",
@@ -1273,7 +1298,7 @@
           "珀比武装组件"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-009·C02·资源] 珀比武装组件",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-009_珀比武装组件",
         "constant": false,
         "selective": true,
         "insertion_order": 162,
@@ -1320,7 +1345,7 @@
       "arrayIdx": 416,
       "contentFile": "0416_XB2-RES-WPN-010_罗克的双镰刀.md",
       "contentEol": "lf",
-      "contentSha256": "514649f6bc0dc6ea6486eab9322969a7efa5ee80ac8f72042cadd7aa251a105d",
+      "contentSha256": "d62452014e9fc6cef0b8ba19a18db8c4c7a96aac4b79631948f8dfb9236d5649",
       "keyOrder": [
         "id",
         "keys",
@@ -1342,7 +1367,7 @@
           "罗克的双镰刀"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-010·C03·资源] 罗克的双镰刀",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-010_罗克的双镰刀",
         "constant": false,
         "selective": true,
         "insertion_order": 163,
@@ -1389,7 +1414,7 @@
       "arrayIdx": 417,
       "contentFile": "0417_XB2-RES-WPN-011_邦蒂的火焰鞭.md",
       "contentEol": "lf",
-      "contentSha256": "f5d33f936913585c1ab86969582ada34ea87fcd34193fb6616b417c9ece3604e",
+      "contentSha256": "6114b4e09b298e377770ff24d4719e7a83fcba03c4db33e6a720453cbc414cfe",
       "keyOrder": [
         "id",
         "keys",
@@ -1411,7 +1436,7 @@
           "邦蒂的火焰鞭"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-011·C02·资源] 邦蒂的火焰鞭",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-011_邦蒂的火焰鞭",
         "constant": false,
         "selective": true,
         "insertion_order": 162,
@@ -1458,7 +1483,7 @@
       "arrayIdx": 418,
       "contentFile": "0418_XB2-RES-WPN-012_艾盖翁的显现武具（剑盾）.md",
       "contentEol": "lf",
-      "contentSha256": "696c92838bf8f8fb59743b3cc8c3007eeff5b8ca2db316eafd77bf1b5bf07c9c",
+      "contentSha256": "5c8fb8c55f6758d2cc863ed32fffae50a4ffab9463cdf3a8fe61da845893b479",
       "keyOrder": [
         "id",
         "keys",
@@ -1480,7 +1505,7 @@
           "艾盖翁的显现武具（剑盾）"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-012·C04·资源] 艾盖翁的显现武具（剑盾）",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-012_艾盖翁的显现武具（剑盾）",
         "constant": false,
         "selective": true,
         "insertion_order": 164,
@@ -1527,7 +1552,7 @@
       "arrayIdx": 419,
       "contentFile": "0419_XB2-RES-WPN-013_潘多莉亚的杖鞭.md",
       "contentEol": "lf",
-      "contentSha256": "c16acd8ff07dc72987dc7ed3b22997086046b1d8f0821fabee5050dde2ed317b",
+      "contentSha256": "7551d7d39ca3776f2c381a9d4ae48f1e998d1a36ecca11def9798da5bb767a37",
       "keyOrder": [
         "id",
         "keys",
@@ -1549,7 +1574,7 @@
           "潘多莉亚的杖鞭"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-013·C05·资源] 潘多莉亚的杖鞭",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-013_潘多莉亚的杖鞭",
         "constant": false,
         "selective": true,
         "insertion_order": 165,
@@ -1596,7 +1621,7 @@
       "arrayIdx": 420,
       "contentFile": "0420_XB2-RES-WPN-014_灭的显现之剑.md",
       "contentEol": "lf",
-      "contentSha256": "0f4596a5663e0f39f6bac4e5bf73295929332177b2fd7553282fff1bfbad3c43",
+      "contentSha256": "71df882e93fd2897328227fa67cf70192bee835d10d46ab6191588fc0ce612f3",
       "keyOrder": [
         "id",
         "keys",
@@ -1618,7 +1643,7 @@
           "灭的显现之剑"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-WPN-014·C04·资源] 灭的显现之剑",
+        "comment": "[本体][XB2][资源]XB2-RES-WPN-014_灭的显现之剑",
         "constant": false,
         "selective": true,
         "insertion_order": 164,
@@ -1665,7 +1690,7 @@
       "arrayIdx": 421,
       "contentFile": "0421_XB2-RES-MAT-001_以太.md",
       "contentEol": "lf",
-      "contentSha256": "0a6c3bd59bde30f5fe6d478a1c0f419a4dd1e0203558b90f4af80585a7670063",
+      "contentSha256": "f22b46afbb558d23390b7b3c232c5df34957db4366009e4872d0f98eaa3420e0",
       "keyOrder": [
         "id",
         "keys",
@@ -1686,8 +1711,15 @@
           "XB2-RES-MAT-001",
           "以太"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-MAT-001·C02·资源] 以太",
+        "secondary_keys": [
+          "核心水晶",
+          "异刃",
+          "御刃者",
+          "巨神兽",
+          "以太熔炉",
+          "阿尔特斯"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-MAT-001_以太",
         "constant": false,
         "selective": true,
         "insertion_order": 162,
@@ -1734,7 +1766,7 @@
       "arrayIdx": 422,
       "contentFile": "0422_XB2-RES-MAT-002_核心晶片.md",
       "contentEol": "lf",
-      "contentSha256": "df0213b28607c689efd9db2c6ff453cf405826da0270b665d9cbc1d5b86453a6",
+      "contentSha256": "18ddfb609af549a069c5281c31fde23e1ef590818e02382deb1de14ff27eb1f0",
       "keyOrder": [
         "id",
         "keys",
@@ -1755,8 +1787,14 @@
           "XB2-RES-MAT-002",
           "核心晶片"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-MAT-002·C07·资源] 核心晶片",
+        "secondary_keys": [
+          "核心水晶",
+          "异刃",
+          "核心晶片",
+          "武器",
+          "阿尔特斯"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-MAT-002_核心晶片",
         "constant": false,
         "selective": true,
         "insertion_order": 167,
@@ -1803,7 +1841,7 @@
       "arrayIdx": 423,
       "contentFile": "0423_XB2-RES-MAT-003_耐锈合金.md",
       "contentEol": "lf",
-      "contentSha256": "69e41e974c1c87f5b582426e68726d469ba85c418cda4a1ada73e7dfa3a4bce8",
+      "contentSha256": "79ad46771ac81aaaeb4a08f70bd89c0220498cef5ddf296e3788475c0d33cbf6",
       "keyOrder": [
         "id",
         "keys",
@@ -1824,8 +1862,14 @@
           "XB2-RES-MAT-003",
           "耐锈合金"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-MAT-003·C02·资源] 耐锈合金",
+        "secondary_keys": [
+          "斯佩比亚",
+          "莫尔·阿尔丹",
+          "人造刃",
+          "废弃人造刃工厂",
+          "耐锈合金"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-MAT-003_耐锈合金",
         "constant": false,
         "selective": true,
         "insertion_order": 162,
@@ -1872,7 +1916,7 @@
       "arrayIdx": 424,
       "contentFile": "0424_XB2-RES-MAT-004_云海.md",
       "contentEol": "lf",
-      "contentSha256": "467d1a715b5419caf473aac5258cb9feff1d682ae60837f9d2f491af0a6f7508",
+      "contentSha256": "1c421fc47b768a0b158174f353764d8fac5a9ddbe14378f089a05e1d1564e115",
       "keyOrder": [
         "id",
         "keys",
@@ -1893,8 +1937,15 @@
           "XB2-RES-MAT-004",
           "云海"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-MAT-004·C01·资源] 云海",
+        "secondary_keys": [
+          "阿尔特斯",
+          "巨神兽",
+          "打捞",
+          "阿伐利缇亚",
+          "雷斯弗利亚",
+          "古尔莫特"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-MAT-004_云海",
         "constant": false,
         "selective": true,
         "insertion_order": 161,
@@ -1941,7 +1992,7 @@
       "arrayIdx": 425,
       "contentFile": "0425_XB2-RES-MAT-005_核心水晶原型.md",
       "contentEol": "lf",
-      "contentSha256": "5238a174bb02e45d1a59fa9e46fb2550c03a6d5e618466517646a19784d24b38",
+      "contentSha256": "07a78735e6cac7036424ea0d065287b4351d710f213ab5418aa6422525cc60f1",
       "keyOrder": [
         "id",
         "keys",
@@ -1963,7 +2014,7 @@
           "核心水晶原型"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-MAT-005·C10·资源] 核心水晶原型",
+        "comment": "[本体][XB2][资源]XB2-RES-MAT-005_核心水晶原型",
         "constant": false,
         "selective": true,
         "insertion_order": 170,
@@ -2010,7 +2061,7 @@
       "arrayIdx": 426,
       "contentFile": "0426_XB2-RES-MAT-006_古尔多细胞组织.md",
       "contentEol": "lf",
-      "contentSha256": "dbff6c8755d5c25a1514bb0643cd3e5f42552c26a91caf97d25793a7be98cf2c",
+      "contentSha256": "7422f7d0491899e97a2929d74572132eb3424de69c1ea1fc297e16c3a1d6aeba",
       "keyOrder": [
         "id",
         "keys",
@@ -2032,7 +2083,7 @@
           "古尔多细胞组织"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-MAT-006·C08·资源] 古尔多细胞组织",
+        "comment": "[本体][XB2][资源]XB2-RES-MAT-006_古尔多细胞组织",
         "constant": false,
         "selective": true,
         "insertion_order": 168,
@@ -2079,7 +2130,7 @@
       "arrayIdx": 427,
       "contentFile": "0427_XB2-RES-ENV-001_以太瘴气.md",
       "contentEol": "lf",
-      "contentSha256": "e2a210dbcddcb7e13e2210dd5e599b855426cc525f2bb05ca180801e9baa44f0",
+      "contentSha256": "b806593b0d077316b13e0d2f1888367f7a4e1c1710335764a7f9a70490a09823",
       "keyOrder": [
         "id",
         "keys",
@@ -2100,8 +2151,14 @@
           "XB2-RES-ENV-001",
           "以太瘴气"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-ENV-001·C03·资源] 以太瘴气",
+        "secondary_keys": [
+          "灵核熔炉·埃尔皮斯",
+          "埃尔皮斯",
+          "以太",
+          "异刃",
+          "御刃者"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-ENV-001_以太瘴气",
         "constant": false,
         "selective": true,
         "insertion_order": 163,
@@ -2148,7 +2205,7 @@
       "arrayIdx": 428,
       "contentFile": "0428_XB2-RES-ENV-002_反以太力场.md",
       "contentEol": "lf",
-      "contentSha256": "89a4bdf268b5c55ab0c29c6dc0a9fe3837121d4c6870e952e977b2c1b70a2c73",
+      "contentSha256": "1100494249d87a171c10cca1b79def2a746201b0789abcf80a38c6c6b527a954",
       "keyOrder": [
         "id",
         "keys",
@@ -2169,8 +2226,14 @@
           "XB2-RES-ENV-002",
           "反以太力场"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-ENV-002·C03·资源] 反以太力场",
+        "secondary_keys": [
+          "异刃",
+          "以太",
+          "核心水晶",
+          "伊拉",
+          "奥布罗娜"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-ENV-002_反以太力场",
         "constant": false,
         "selective": true,
         "insertion_order": 163,
@@ -2217,7 +2280,7 @@
       "arrayIdx": 429,
       "contentFile": "0429_XB2-RES-ITEM-001_深渊背心.md",
       "contentEol": "lf",
-      "contentSha256": "d741e97fc23dd5bfb4602d6dc86d87b6ad36da81af2714921c674d0f16403c18",
+      "contentSha256": "a1804eb80f55917fc83dc21145e91d165d8a376a074c8571c81344a50d4a1835",
       "keyOrder": [
         "id",
         "keys",
@@ -2238,8 +2301,14 @@
           "XB2-RES-ITEM-001",
           "深渊背心"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-ITEM-001·C01·资源] 深渊背心",
+        "secondary_keys": [
+          "莱克斯",
+          "打捞",
+          "云海",
+          "深海古船",
+          "阿伐利缇亚"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-ITEM-001_深渊背心",
         "constant": false,
         "selective": true,
         "insertion_order": 161,
@@ -2286,7 +2355,7 @@
       "arrayIdx": 430,
       "contentFile": "0430_XB2-RES-AB-001_珀比.md",
       "contentEol": "lf",
-      "contentSha256": "4d11344bb8cb28bd0fa97ee2720f633359650e5f855dc117a045b95ed1734274",
+      "contentSha256": "2810454111300532ae662893794e54f658ab88c1c1f287cc3d2edeebe9555016",
       "keyOrder": [
         "id",
         "keys",
@@ -2307,8 +2376,14 @@
           "XB2-RES-AB-001",
           "珀比"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-AB-001·C02·资源] 珀比",
+        "secondary_keys": [
+          "人造刃",
+          "托拉",
+          "以太熔炉",
+          "人工刃",
+          "古尔莫特"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-AB-001_珀比",
         "constant": false,
         "selective": true,
         "insertion_order": 162,
@@ -2355,7 +2430,7 @@
       "arrayIdx": 431,
       "contentFile": "0431_XB2-RES-AB-002_莉拉.md",
       "contentEol": "lf",
-      "contentSha256": "f94b078c87808628f7e5476ba8f02c39c9bacae52b6903e6034203ec33fe965d",
+      "contentSha256": "12842e397d9073bb7ae68fdd77e5d159e7146c0cf157d5381cc168fd5e86c819",
       "keyOrder": [
         "id",
         "keys",
@@ -2376,8 +2451,14 @@
           "XB2-RES-AB-002",
           "莉拉"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-AB-002·C04·资源] 莉拉",
+        "secondary_keys": [
+          "人造刃",
+          "人工刃",
+          "塔塔佐",
+          "莫尔·阿尔丹",
+          "废弃人造刃工厂"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-AB-002_莉拉",
         "constant": false,
         "selective": true,
         "insertion_order": 164,
@@ -2424,7 +2505,7 @@
       "arrayIdx": 432,
       "contentFile": "0432_XB2-RES-AB-003_罗莎系列.md",
       "contentEol": "lf",
-      "contentSha256": "6cd594d730a6a9ab0ce1d7c98ca504728b99d69bdd7c23639ca61e74c73576df",
+      "contentSha256": "94df3d751c06603b67563766e94434915379f86d604268fb4a8b91a5af064abf",
       "keyOrder": [
         "id",
         "keys",
@@ -2445,8 +2526,14 @@
           "XB2-RES-AB-003",
           "罗莎系列"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-AB-003·C04·资源] 罗莎系列",
+        "secondary_keys": [
+          "人造刃",
+          "巴纳",
+          "塔塔佐",
+          "废弃人造刃工厂",
+          "莫尔·阿尔丹"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-AB-003_罗莎系列",
         "constant": false,
         "selective": true,
         "insertion_order": 164,
@@ -2493,7 +2580,7 @@
       "arrayIdx": 433,
       "contentFile": "0433_XB2-RES-DEV-001_以太熔炉.md",
       "contentEol": "lf",
-      "contentSha256": "0d04e2cf4005150b3e037d0be33a3b89fe6b3faba5f6f07c577e2ed439fc1c48",
+      "contentSha256": "010a734c7ceee158dfdad294f4172ff71525e8bc257edfb91b6dc0cdc99fbf80",
       "keyOrder": [
         "id",
         "keys",
@@ -2514,8 +2601,14 @@
           "XB2-RES-DEV-001",
           "以太熔炉"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-DEV-001·C02·资源] 以太熔炉",
+        "secondary_keys": [
+          "人造刃",
+          "珀比",
+          "托拉",
+          "以太",
+          "莫尔·阿尔丹"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-DEV-001_以太熔炉",
         "constant": false,
         "selective": true,
         "insertion_order": 162,
@@ -2562,7 +2655,7 @@
       "arrayIdx": 434,
       "contentFile": "0434_XB2-RES-DEV-002_过载装置.md",
       "contentEol": "lf",
-      "contentSha256": "def931be7d8a385d299f2bb02547e56a76b0a5c471d7db21511379f5f98c676b",
+      "contentSha256": "166f9f72ef09a3febe711165830bc6e9fbd96a892d6c31eadce81a611ae35a5d",
       "keyOrder": [
         "id",
         "keys",
@@ -2583,8 +2676,14 @@
           "XB2-RES-DEV-002",
           "过载装置"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-DEV-002·C04·资源] 过载装置",
+        "secondary_keys": [
+          "伊拉",
+          "莫尔·阿尔丹",
+          "废弃人造刃工厂",
+          "以太",
+          "巴纳"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-DEV-002_过载装置",
         "constant": false,
         "selective": true,
         "insertion_order": 164,
@@ -2631,7 +2730,7 @@
       "arrayIdx": 435,
       "contentFile": "0435_XB2-RES-DEV-003_欧米伽束缚.md",
       "contentEol": "lf",
-      "contentSha256": "08ab699601baacbc31f5f2af0ae75c6cc7ec83ba3f686a0cec895203ee8ed23f",
+      "contentSha256": "86202420bfcbf103d480037c16f13f8f5ff59fda370ad4d5166a2fb53bf0eabf",
       "keyOrder": [
         "id",
         "keys",
@@ -2653,7 +2752,7 @@
           "欧米伽束缚"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-DEV-003·C06·资源] 欧米伽束缚",
+        "comment": "[本体][XB2][资源]XB2-RES-DEV-003_欧米伽束缚",
         "constant": false,
         "selective": true,
         "insertion_order": 166,
@@ -2700,7 +2799,7 @@
       "arrayIdx": 436,
       "contentFile": "0436_XB2-RES-DEV-004_印多林增幅柱.md",
       "contentEol": "lf",
-      "contentSha256": "b62deb2262e011ff384c87f038276369006ee757d355968f4326a1aee125a7f9",
+      "contentSha256": "add5c2d833812ff4dfee9b6a2924db1a0f47f183f0cf5a9265f0f6d2c822207a",
       "keyOrder": [
         "id",
         "keys",
@@ -2722,7 +2821,7 @@
           "印多林增幅柱"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-DEV-004·C09·资源] 印多林增幅柱",
+        "comment": "[本体][XB2][资源]XB2-RES-DEV-004_印多林增幅柱",
         "constant": false,
         "selective": true,
         "insertion_order": 169,
@@ -2769,7 +2868,7 @@
       "arrayIdx": 437,
       "contentFile": "0437_XB2-RES-DEV-005_阿德尔纹章.md",
       "contentEol": "lf",
-      "contentSha256": "74354f4263d25d00eba6cb6dd9b33b3cbfa04f163684b70aa9f9b30e34c19f10",
+      "contentSha256": "299a61bca904206cbdc1bbc0cec2209e931e8937064112a5ae9f93b48f6367f9",
       "keyOrder": [
         "id",
         "keys",
@@ -2791,7 +2890,7 @@
           "阿德尔纹章"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-DEV-005·C01·资源] 阿德尔纹章",
+        "comment": "[本体][XB2][资源]XB2-RES-DEV-005_阿德尔纹章",
         "constant": false,
         "selective": true,
         "insertion_order": 161,
@@ -2838,7 +2937,7 @@
       "arrayIdx": 438,
       "contentFile": "0438_XB2-RES-DEV-006_村之守护者雕像.md",
       "contentEol": "lf",
-      "contentSha256": "c23c1909b25e7ae16cb74979be5069316343c0889be1a8e75ed893a5e482e595",
+      "contentSha256": "a39d39d158074935172790fe465812968afcd33ea6f79d81f5e42f70bbd3b133",
       "keyOrder": [
         "id",
         "keys",
@@ -2860,7 +2959,7 @@
           "村之守护者雕像"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-DEV-006·C07·资源] 村之守护者雕像",
+        "comment": "[本体][XB2][资源]XB2-RES-DEV-006_村之守护者雕像",
         "constant": false,
         "selective": true,
         "insertion_order": 167,
@@ -2907,7 +3006,7 @@
       "arrayIdx": 439,
       "contentFile": "0439_XB2-RES-DEV-007_世界树中央电梯.md",
       "contentEol": "lf",
-      "contentSha256": "8f55ca8f5f80b12aa57cc9401455322915157d79f70b83d34fda0c2cee77bb8c",
+      "contentSha256": "97679cf0b6ff971fb385d95b5d728e120ff590660d8067efa30c79af6a5124d5",
       "keyOrder": [
         "id",
         "keys",
@@ -2928,8 +3027,14 @@
           "XB2-RES-DEV-007",
           "世界树中央电梯"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-DEV-007·C08·资源] 世界树中央电梯",
+        "secondary_keys": [
+          "世界树",
+          "阿尔特斯",
+          "乐园",
+          "天之圣杯",
+          "摩里萨之地"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-DEV-007_世界树中央电梯",
         "constant": false,
         "selective": true,
         "insertion_order": 168,
@@ -2976,7 +3081,7 @@
       "arrayIdx": 440,
       "contentFile": "0440_XB2-RES-DEV-008_以太网牢房.md",
       "contentEol": "lf",
-      "contentSha256": "c4223b31178a69cfbb6d7c5e7a7b5b823b7a5feb77262b2ac59158f5380d9a52",
+      "contentSha256": "23d8798509979451e3df9d6c26355a79a13375aaffac30accef0f3be0ef9e6f9",
       "keyOrder": [
         "id",
         "keys",
@@ -2997,8 +3102,14 @@
           "XB2-RES-DEV-008",
           "以太网牢房"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-DEV-008·C06·资源] 以太网牢房",
+        "secondary_keys": [
+          "洛修利亚",
+          "玄武",
+          "以太",
+          "尼奥尔",
+          "斯佩比亚"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-DEV-008_以太网牢房",
         "constant": false,
         "selective": true,
         "insertion_order": 166,
@@ -3045,7 +3156,7 @@
       "arrayIdx": 441,
       "contentFile": "0441_XB2-RES-VEH-001_迈尔斯特罗姆号.md",
       "contentEol": "lf",
-      "contentSha256": "90a6e12f568757a68e96c52114ce0673af85d73d85f078efd567717a791c6d6d",
+      "contentSha256": "b6c9095373782358ac9d962efe9b32c0cee6b35ad2622c4cd07b7ffc523af44d",
       "keyOrder": [
         "id",
         "keys",
@@ -3067,7 +3178,7 @@
           "迈尔斯特罗姆号"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-VEH-001·C01·资源] 迈尔斯特罗姆号",
+        "comment": "[本体][XB2][资源]XB2-RES-VEH-001_迈尔斯特罗姆号",
         "constant": false,
         "selective": true,
         "insertion_order": 161,
@@ -3114,7 +3225,7 @@
       "arrayIdx": 442,
       "contentFile": "0442_XB2-RES-VEH-002_金口号.md",
       "contentEol": "lf",
-      "contentSha256": "af2205e494676ffca423281cea10d2327ea105e1ff6dbb122982b1d6dddb72db",
+      "contentSha256": "e916cd3d6fd4cb3aec6ecd05da89cd42ce2ac2f8bfc55b78d13d7d0b88cfce1c",
       "keyOrder": [
         "id",
         "keys",
@@ -3135,8 +3246,14 @@
           "XB2-RES-VEH-002",
           "金口号"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-VEH-002·C01·资源] 金口号",
+        "secondary_keys": [
+          "金口",
+          "阿伐利缇亚",
+          "云海",
+          "打捞",
+          "阿尔特斯"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-VEH-002_金口号",
         "constant": false,
         "selective": true,
         "insertion_order": 161,
@@ -3183,7 +3300,7 @@
       "arrayIdx": 443,
       "contentFile": "0443_XB2-RES-VEH-003_摩诺塞罗斯号.md",
       "contentEol": "lf",
-      "contentSha256": "089a80127e1b5407a837a504706746b49f9600472b0aef3aa59256605e1a8b7c",
+      "contentSha256": "e41b55324d44b15ae949f83097601624086de4bd21cf1e7662465780d933cc61",
       "keyOrder": [
         "id",
         "keys",
@@ -3205,7 +3322,7 @@
           "摩诺塞罗斯号"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-VEH-003·C03·资源] 摩诺塞罗斯号",
+        "comment": "[本体][XB2][资源]XB2-RES-VEH-003_摩诺塞罗斯号",
         "constant": false,
         "selective": true,
         "insertion_order": 163,
@@ -3252,7 +3369,7 @@
       "arrayIdx": 444,
       "contentFile": "0444_XB2-RES-VEH-004_玛尔萨内斯号.md",
       "contentEol": "lf",
-      "contentSha256": "54e04b14d8547699e0e03931b3a103c1e6e4869100bec9563f5757625dc6dfd3",
+      "contentSha256": "dc99456cbb4edea8c3efb9b567b130fb0cd827c4bcde9ad01ac2748d65215d09",
       "keyOrder": [
         "id",
         "keys",
@@ -3274,7 +3391,7 @@
           "玛尔萨内斯号"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-VEH-004·C05·资源] 玛尔萨内斯号",
+        "comment": "[本体][XB2][资源]XB2-RES-VEH-004_玛尔萨内斯号",
         "constant": false,
         "selective": true,
         "insertion_order": 165,
@@ -3321,7 +3438,7 @@
       "arrayIdx": 445,
       "contentFile": "0445_XB2-RES-ART-001_俄菲翁.md",
       "contentEol": "lf",
-      "contentSha256": "de7fd3bc0a032a37bb235f0a51adb81d314dfffe019c386bd7e024ace48a7ae7",
+      "contentSha256": "8eb42a10b6f99e770fb188673b94f3c618f1f47d7fb34fdc17151cea8a16ee3d",
       "keyOrder": [
         "id",
         "keys",
@@ -3342,8 +3459,14 @@
           "XB2-RES-ART-001",
           "俄菲翁"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-ART-001·C03·资源] 俄菲翁",
+        "secondary_keys": [
+          "天之圣杯",
+          "世界树",
+          "大虚空",
+          "光",
+          "埃尔皮斯"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-ART-001_俄菲翁",
         "constant": false,
         "selective": true,
         "insertion_order": 163,
@@ -3390,7 +3513,7 @@
       "arrayIdx": 446,
       "contentFile": "0446_XB2-RES-ART-002_塞壬.md",
       "contentEol": "lf",
-      "contentSha256": "55d44cfd626ad129d95e2a921a98f81bc66631696d8ad817b51e4700cf80239d",
+      "contentSha256": "75f9c646a9c72caaf7416e4e5d79b6ae7645fccbaa2489ec67ab5f4e9360107c",
       "keyOrder": [
         "id",
         "keys",
@@ -3411,8 +3534,15 @@
           "XB2-RES-ART-002",
           "塞壬"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-ART-002·C03·资源] 塞壬",
+        "secondary_keys": [
+          "天之圣杯",
+          "光",
+          "灭",
+          "世界树",
+          "以太",
+          "伊拉"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-ART-002_塞壬",
         "constant": false,
         "selective": true,
         "insertion_order": 163,
@@ -3459,7 +3589,7 @@
       "arrayIdx": 447,
       "contentFile": "0447_XB2-RES-ART-003_埃翁.md",
       "contentEol": "lf",
-      "contentSha256": "b4e3b753222f587f1ded4636576c3a72be7ab507f9b925064c13689131131f59",
+      "contentSha256": "725447763c5803d98c3c51932aacae8f3a40a29fc23fd14b80c706f223393486",
       "keyOrder": [
         "id",
         "keys",
@@ -3480,8 +3610,15 @@
           "XB2-RES-ART-003",
           "埃翁"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-ART-003·C07·资源] 埃翁",
+        "secondary_keys": [
+          "天之圣杯",
+          "灭",
+          "世界树",
+          "乐园",
+          "第一低轨道站",
+          "阿尔特斯"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-ART-003_埃翁",
         "constant": false,
         "selective": true,
         "insertion_order": 167,
@@ -3528,7 +3665,7 @@
       "arrayIdx": 448,
       "contentFile": "0448_XB2-RES-ART-004_石像鬼.md",
       "contentEol": "lf",
-      "contentSha256": "9b337ee0f7185ef020f1d602736cc7bbf8250ed0bcb59a3e4f26f545b9fbe113",
+      "contentSha256": "5f686be0eb20f6da8a97bc1f551a6bd5f9bec57d801cc40e008ef829b8212443",
       "keyOrder": [
         "id",
         "keys",
@@ -3549,8 +3686,15 @@
           "XB2-RES-ART-004",
           "石像鬼"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-ART-004·C10·资源] 石像鬼",
+        "secondary_keys": [
+          "天之圣杯",
+          "灭",
+          "世界树",
+          "阿玛尔萨斯",
+          "埃翁",
+          "阿尔特斯"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-ART-004_石像鬼",
         "constant": false,
         "selective": true,
         "insertion_order": 170,
@@ -3597,7 +3741,7 @@
       "arrayIdx": 449,
       "contentFile": "0449_XB2-RES-ART-005_以太加速炮.md",
       "contentEol": "lf",
-      "contentSha256": "c0f00af28805902514a2886fd47afca179dc68067dd70b59b9ff99735aeedf39",
+      "contentSha256": "cde3ecc5abd85264611868f8182e44ade49d36d23545cbcc020850994868b313",
       "keyOrder": [
         "id",
         "keys",
@@ -3618,8 +3762,14 @@
           "XB2-RES-ART-005",
           "以太加速炮"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-ART-005·C06·资源] 以太加速炮",
+        "secondary_keys": [
+          "洛修利亚",
+          "斯佩比亚",
+          "莫尔·阿尔丹",
+          "以太",
+          "天之圣杯"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-ART-005_以太加速炮",
         "constant": false,
         "selective": true,
         "insertion_order": 166,
@@ -3666,7 +3816,7 @@
       "arrayIdx": 450,
       "contentFile": "0450_XB2-RES-ART-006_朱迪奇乌姆巨神兽武器.md",
       "contentEol": "lf",
-      "contentSha256": "3a083b66bb5fdc1cd068f693ffe7420377d86b43244ed20fd342c8870ab03520",
+      "contentSha256": "62140bc8975e3f82790382747243c2954795f4f0a1b2ef9cfe822a2bfccbab4e",
       "keyOrder": [
         "id",
         "keys",
@@ -3688,7 +3838,7 @@
           "朱迪奇乌姆巨神兽武器"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-ART-006·C05·资源] 朱迪奇乌姆巨神兽武器",
+        "comment": "[本体][XB2][资源]XB2-RES-ART-006_朱迪奇乌姆巨神兽武器",
         "constant": false,
         "selective": true,
         "insertion_order": 165,
@@ -3735,7 +3885,7 @@
       "arrayIdx": 451,
       "contentFile": "0451_XB2-RES-DOC-001_邦蒂的转生日志.md",
       "contentEol": "lf",
-      "contentSha256": "b47a7b26110c06067f77fa5113911465ba99c6aa9d6d6a6d3677aeb3802799a9",
+      "contentSha256": "20dc4cbf6b48b7fc6cd024aeac0e2940370e4d455310b239bfd71bcc69da6ac6",
       "keyOrder": [
         "id",
         "keys",
@@ -3757,7 +3907,7 @@
           "邦蒂的转生日志"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-DOC-001·C05·资源] 邦蒂的转生日志",
+        "comment": "[本体][XB2][资源]XB2-RES-DOC-001_邦蒂的转生日志",
         "constant": false,
         "selective": true,
         "insertion_order": 165,
@@ -3804,7 +3954,7 @@
       "arrayIdx": 452,
       "contentFile": "0452_XB2-RES-DOC-002_阿德尔耳环中的全息信息.md",
       "contentEol": "lf",
-      "contentSha256": "756bb8fe7afeb6f3bad4ae8d43b053ac6e4b6a2682ec2375baf3b887ecdaf580",
+      "contentSha256": "608194bf800d4630131bfe74fb5207a28c0a4ae966c8cae89a4cc9b16bb8d128",
       "keyOrder": [
         "id",
         "keys",
@@ -3826,7 +3976,7 @@
           "阿德尔耳环中的全息信息"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-DOC-002·C06·资源] 阿德尔耳环中的全息信息",
+        "comment": "[本体][XB2][资源]XB2-RES-DOC-002_阿德尔耳环中的全息信息",
         "constant": false,
         "selective": true,
         "insertion_order": 166,
@@ -3873,7 +4023,7 @@
       "arrayIdx": 453,
       "contentFile": "0453_XB2-RES-DOC-003_摩里萨人类身份证.md",
       "contentEol": "lf",
-      "contentSha256": "9fce558762f37b77db17b9cc88c72ae83cbd655f8f48d204e8eab74fba240932",
+      "contentSha256": "02198d348e60478c5cbe09eab05bb2df0abe2b4a83fcfaa8b1c6933bab2b6e35",
       "keyOrder": [
         "id",
         "keys",
@@ -3895,7 +4045,7 @@
           "摩里萨人类身份证"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-DOC-003·C08·资源] 摩里萨人类身份证",
+        "comment": "[本体][XB2][资源]XB2-RES-DOC-003_摩里萨人类身份证",
         "constant": false,
         "selective": true,
         "insertion_order": 168,
@@ -3942,7 +4092,7 @@
       "arrayIdx": 454,
       "contentFile": "0454_XB2-RES-DOC-004_印多林威胁信.md",
       "contentEol": "lf",
-      "contentSha256": "c4b8dc24f4db0c0e0d2874fc2bcf01ba8e5f418aa37bc8af7072f17f146b82bf",
+      "contentSha256": "831a2e1240e00364cf2d4225b368a3c34fc5258b40b7094a2edf0883ef75807a",
       "keyOrder": [
         "id",
         "keys",
@@ -3964,7 +4114,7 @@
           "印多林威胁信"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-DOC-004·C07·资源] 印多林威胁信",
+        "comment": "[本体][XB2][资源]XB2-RES-DOC-004_印多林威胁信",
         "constant": false,
         "selective": true,
         "insertion_order": 167,
@@ -4011,7 +4161,7 @@
       "arrayIdx": 455,
       "contentFile": "0455_XB2-RES-DOC-005_真的旧居照片与留言.md",
       "contentEol": "lf",
-      "contentSha256": "dad2a5cf1698abc98d6724104771af90f4267c0fafe60f9597ca9eb345a13705",
+      "contentSha256": "b893e7dc0ce664db3c5e59c46c999fa58db4c932c1855efe8a83c67b4f18d76d",
       "keyOrder": [
         "id",
         "keys",
@@ -4033,7 +4183,7 @@
           "真的旧居照片与留言"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-DOC-005·C09·资源] 真的旧居照片与留言",
+        "comment": "[本体][XB2][资源]XB2-RES-DOC-005_真的旧居照片与留言",
         "constant": false,
         "selective": true,
         "insertion_order": 169,
@@ -4080,7 +4230,7 @@
       "arrayIdx": 456,
       "contentFile": "0456_XB2-RES-DOC-006_阿德尔之书.md",
       "contentEol": "lf",
-      "contentSha256": "d0f2fade41f5456154f9b2c37491709c0d2caf03851e8e7dd6e0f62e06bdb81f",
+      "contentSha256": "b1e599825c755153943683ad59c18e38fe0e98afe5f7964beeebfc1a857e67b3",
       "keyOrder": [
         "id",
         "keys",
@@ -4101,8 +4251,14 @@
           "XB2-RES-DOC-006",
           "阿德尔之书"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-DOC-006·C07·资源] 阿德尔之书",
+        "secondary_keys": [
+          "阿德尔",
+          "阿德尔之书",
+          "洛修利亚",
+          "灵核熔炉·埃尔皮斯",
+          "天之圣杯"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-DOC-006_阿德尔之书",
         "constant": false,
         "selective": true,
         "insertion_order": 167,
@@ -4149,7 +4305,7 @@
       "arrayIdx": 457,
       "contentFile": "0457_XB2-RES-SYS-001_门.md",
       "contentEol": "lf",
-      "contentSha256": "82f71f94b6568362f97079f839eae035117b87053be826be0ec945049cb4002c",
+      "contentSha256": "d197188355c669c6bf4f086d5d4b7d20e6ac3bf4cf7c32fd4ad5144821770739",
       "keyOrder": [
         "id",
         "keys",
@@ -4170,8 +4326,15 @@
           "XB2-RES-SYS-001",
           "门"
         ],
-        "secondary_keys": [],
-        "comment": "[XB2-RES-SYS-001·C10·资源] 门",
+        "secondary_keys": [
+          "三位一体处理器",
+          "世界树",
+          "乐园",
+          "克劳斯",
+          "建筑师",
+          "天之圣杯"
+        ],
+        "comment": "[本体][XB2][资源]XB2-RES-SYS-001_门",
         "constant": false,
         "selective": true,
         "insertion_order": 170,
@@ -4218,7 +4381,7 @@
       "arrayIdx": 458,
       "contentFile": "0458_XB2-RES-SYS-002_三位一体处理器.md",
       "contentEol": "lf",
-      "contentSha256": "9547d77b98b35ccb7700a87812feaa32a56a3677d8dbece80a78337528347e14",
+      "contentSha256": "41391df963084a131a63264d6770e5bafd9b748c5b96bc839f4d5b32bd3b0b19",
       "keyOrder": [
         "id",
         "keys",
@@ -4240,7 +4403,7 @@
           "三位一体处理器"
         ],
         "secondary_keys": [],
-        "comment": "[XB2-RES-SYS-002·C10·资源] 三位一体处理器",
+        "comment": "[本体][XB2][资源]XB2-RES-SYS-002_三位一体处理器",
         "constant": false,
         "selective": true,
         "insertion_order": 170,

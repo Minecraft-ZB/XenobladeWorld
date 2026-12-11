@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "projectId": "xenoblade-world",
   "cardName": "XenobladeWorld",
-  "cardVersion": "0.17.1",
-  "schemaVersionTarget": 2,
+  "cardVersion": "0.18.0",
+  "schemaVersionTarget": 3,
   "primaryCardType": "mvu_zod",
   "capabilities": [
     "regex",
@@ -23,11 +23,11 @@
   "packaging": {
     "includeChara": true,
     "includeCcv3": true,
-    "artifactBasename": "XenobladeWorld-v0.17.1"
+    "artifactBasename": "XenobladeWorld-v0.18.0"
   },
   "worldbook": {
     "boundName": "XenobladeWorld",
-    "systemEnabledIds": [0, 1, 2, 3, 1354, 1355, 1356, 1357],
+    "systemEnabledIds": [0, 1, 2, 3, 1354, 1355, 1356, 1357, 1358, 1359, 1360, 1361],
     "initVarId": 4
   },
   "guardrails": {
@@ -39,15 +39,15 @@
     },
     "statusBarRegexHtml": {
       "file": "src/regex/01-status-ui.html",
-      "sha256": "c94f795c82a4c0ea04b1f0fe8157098d90ffadf4c163023ecdb6fca5e6919a81",
-      "reason": "Driver confirmed red line: MVU status bar layout is final and locked."
+      "sha256": "f8d55a03352a8466a4e5fa7e6bcbf539d056e7e70c07752eba4c1d3b91eda242",
+      "reason": "User-authorized v0.18.0 UI upgrade: workEmblem slot, collapse button/chevron placement, and 4-tab role center."
     },
     "consoleStatusPaneMarkup": {
       "file": "src/scripts/02-XBW_Console.js",
       "startMarker": "  function playerStatusPaneMarkup() {",
       "endMarker": "  function characterVisualFor(",
-      "sha256": "91351627b14aff2f547a2d761eb995e96dbe996567906df5ce279b6f3260a486",
-      "reason": "Driver confirmed red line: MVU status bar layout markup in XBW_Console is locked."
+      "sha256": "7dec038ecc8d7301d4ca2c938ca328ca652b17c91fbfbbae0eaade4fa7aecaa1",
+      "reason": "User-authorized v0.18.0 UI upgrade: 4-tab layout with role subviews and collapse chevron in XBW_Console."
     }
   },
   "runtimeDependencies": [

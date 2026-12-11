@@ -26,32 +26,44 @@ function checkJsSyntax(filePath) {
   });
 }
 
-function renderLocalEjs(template, statData) {
+const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+let cachedEjsHelpers = null;
+const validateEjsBox = {
+  ctx: { chat: [], chatMetadata: {} },
+  getvar: () => undefined,
+  getMessageVar: () => undefined,
+};
+const validateStShim = {
+  getContext: () => validateEjsBox.ctx,
+};
+
+function compileLocalEjs(template) {
+  const cleaned = String(template || '').replace(/^(?:@@[^\r\n]*\r?\n)+/, '');
   const tokens = [];
   const tagRe = /<%([_-]?)([\s\S]*?)([_-]?)%>/g;
   let lastIdx = 0;
   let m;
-  while ((m = tagRe.exec(template)) !== null) {
-    let literal = template.slice(lastIdx, m.index);
+  while ((m = tagRe.exec(cleaned)) !== null) {
+    let literal = cleaned.slice(lastIdx, m.index);
     const openFlag = m[1];
     const code = m[2];
     const closeFlag = m[3];
     if (openFlag === '_') literal = literal.replace(/[ \t]+$/, '');
     if (literal) tokens.push({ type: 'text', value: literal });
-    if (openFlag === '-') {
-      tokens.push({ type: 'expr', value: code.trim() });
+    if (openFlag === '-' || code.startsWith('=')) {
+      tokens.push({ type: 'expr', value: code.replace(/^=/, '').trim() });
     } else {
       tokens.push({ type: 'code', value: code });
     }
     lastIdx = m.index + m[0].length;
     if (closeFlag === '_') {
-      const rest = template.slice(lastIdx);
+      const rest = cleaned.slice(lastIdx);
       const ws = rest.match(/^[ \t]*\r?\n/);
       if (ws) lastIdx += ws[0].length;
     }
   }
-  if (lastIdx < template.length) {
-    tokens.push({ type: 'text', value: template.slice(lastIdx) });
+  if (lastIdx < cleaned.length) {
+    tokens.push({ type: 'text', value: cleaned.slice(lastIdx) });
   }
   const body = ['let __out = "";'];
   for (const tok of tokens) {
@@ -60,8 +72,69 @@ function renderLocalEjs(template, statData) {
     else body.push(tok.value);
   }
   body.push('return __out;');
-  const fn = new Function('getvar', body.join('\n'));
-  return fn(name => (name === 'stat_data' ? statData : undefined));
+  return body.join('\n');
+}
+
+function renderLocalEjs(template, statData = {}, rootDir = DEFAULT_ROOT) {
+  const hasStat = Boolean(statData && typeof statData === 'object' && Object.keys(statData).length > 0);
+  const callerST = globalThis.SillyTavern;
+  const resolveContext = () => (callerST && typeof callerST.getContext === 'function' ? callerST.getContext() : { chat: [], chatMetadata: {} });
+  validateEjsBox.ctx = resolveContext();
+  validateEjsBox.getvar = name => (name === 'stat_data' && hasStat ? statData : undefined);
+  validateEjsBox.getMessageVar = (name, opt = {}) => {
+    if (name !== 'stat_data') return undefined;
+    const id = opt?.withMsg?.id;
+    const chat = resolveContext()?.chat;
+    if (typeof id === 'number' && Array.isArray(chat) && chat[id]) {
+      const msg = chat[id];
+      const sw = Number(msg.swipe_id ?? 0);
+      const slot = Array.isArray(msg.variables) ? msg.variables[sw] : msg.variables;
+      if (slot?.stat_data) return slot.stat_data;
+    }
+    return hasStat ? statData : (opt?.defaults ?? undefined);
+  };
+  if (!cachedEjsHelpers) {
+    const defines = {};
+    const commonPath = path.join(rootDir || DEFAULT_ROOT, 'src', 'worldbook', 'system', '0009_公共函数.md');
+    if (fs.existsSync(commonPath)) {
+      const commonCode = compileLocalEjs(fs.readFileSync(commonPath, 'utf8'));
+      const defineFn = (name, fn) => { defines[name] = fn; };
+      const initFn = new Function('getvar', 'getMessageVar', 'SillyTavern', 'define', commonCode);
+      const prevST = globalThis.SillyTavern;
+      try {
+        globalThis.SillyTavern = { getContext: () => resolveContext() };
+        initFn(
+          (...a) => validateEjsBox.getvar(...a),
+          (...a) => validateEjsBox.getMessageVar(...a),
+          globalThis.SillyTavern,
+          defineFn,
+        );
+      } finally {
+        if (prevST === undefined) delete globalThis.SillyTavern;
+        else globalThis.SillyTavern = prevST;
+      }
+    }
+    cachedEjsHelpers = defines;
+  }
+  const helperEntries = Object.entries(cachedEjsHelpers);
+  const argNames = ['getvar', 'getMessageVar', 'SillyTavern', 'define', ...helperEntries.map(([k]) => k)];
+  const activeST = callerST && typeof callerST.getContext === 'function' ? callerST : validateStShim;
+  const argVals = [
+    (...a) => validateEjsBox.getvar(...a),
+    (...a) => validateEjsBox.getMessageVar(...a),
+    activeST,
+    (name, fn) => { cachedEjsHelpers[name] = fn; },
+    ...helperEntries.map(([, v]) => v),
+  ];
+  const fn = new Function(...argNames, compileLocalEjs(template));
+  const prevST = globalThis.SillyTavern;
+  try {
+    globalThis.SillyTavern = activeST;
+    return fn(...argVals);
+  } finally {
+    if (prevST === undefined) delete globalThis.SillyTavern;
+    else globalThis.SillyTavern = prevST;
+  }
 }
 
 function extractConsoleMarkupBlock(consoleText) {
@@ -186,15 +259,25 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     `entries=${entries.length}, dupIds=${dupIds}, empty=${emptyEntries}, noKeysNonConst=${missingKeysNonConst}`,
   );
 
-  // System MVU entries & InitVar state
+  // System MVU entries, depth hierarchy (before_char / d=2 / d=1 / d=0), extra_model disabled & InitVar state
   const byId = new Map(entries.map(e => [e.id, e]));
+  const systemEntries = entries.filter(e => /^\[本体\]\[(?:变量|剧情)\]/.test(e.comment || ''));
   const sysEnabledOk = manifest.worldbook.systemEnabledIds.every(id => byId.get(id)?.enabled === true);
   const initVarEntry = byId.get(manifest.worldbook.initVarId);
-  const initVarDisabledOk = initVarEntry && initVarEntry.enabled === false;
+  const initVarDisabledOk = Boolean(initVarEntry && initVarEntry.enabled === false);
+  const extraModelDisabledOk = Boolean(byId.get(1362)?.enabled === false && byId.get(1363)?.enabled === false);
+  const sysDepthsOk = Boolean(
+    byId.get(1358)?.position === 'before_char'
+    && [1359, 2, 3, 1360].every(id => byId.get(id)?.extensions?.depth === 2)
+    && [1, 1361, 1354, 1355, 1356, 1357, 1363].every(id => byId.get(id)?.extensions?.depth === 1)
+    && [0, 1362, 4].every(id => byId.get(id)?.extensions?.depth === 0),
+  );
+  const format0000Text = String(byId.get(0)?.content || '');
+  const format0000DeltaNoNull = format0000Text.includes('delta') && /NEVER emit `null`/i.test(format0000Text);
   record(
     'worldbook.systemMvuStates',
-    Boolean(sysEnabledOk && initVarDisabledOk),
-    `sysEnabledOk=${sysEnabledOk}, initVarDisabled=${initVarDisabledOk}`,
+    Boolean(systemEntries.length === 15 && sysEnabledOk && initVarDisabledOk && extraModelDisabledOk && sysDepthsOk && format0000DeltaNoNull),
+    `sysCount=${systemEntries.length}, sysEnabledOk=${sysEnabledOk}, initVarDisabled=${initVarDisabledOk}, extraDisabled=${extraModelDisabledOk}, depthsOk=${sysDepthsOk}, format0000=${format0000DeltaNoNull}`,
   );
 
   // Regex checks
@@ -235,7 +318,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
 
   const versionSites = {
     character_version: data.character_version,
-    initVar: initVarText.match(/卡版本:\s*([^\s\r\n]+)/)?.[1] ?? null,
+    initVar: (initVarText.match(/卡版本:\s*([^\s\r\n]+)/)?.[1] ?? '').replace(/^['"]|['"]$/g, '') || null,
     openingBuild: openingText.match(/const BUILD = '([^']+)'/)?.[1] ?? null,
     consoleFallback: consoleText.match(/卡版本:\s*'([^']+)'/)?.[1] ?? null,
     zodPrefault: zodText.match(/卡版本:\s*z\.string\(\)\.prefault\('([^']+)'\)/)?.[1] ?? null,
@@ -277,22 +360,37 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
 
   const plotEntry = byId.get(3);
   const formatEntry = byId.get(0);
+  const outputRuleEntry = byId.get(1359);
+  const fn0009Entry = byId.get(1358);
+  const worldBehaviorEntry = byId.get(1360);
+  const currentVarEntry = byId.get(1);
+  const changeLogEntry = byId.get(1361);
   const plotText = String(plotEntry?.content || '');
   const formatText = String(formatEntry?.content || '');
+  const outputRuleText = String(outputRuleEntry?.content || '');
+  const fn0009Text = String(fn0009Entry?.content || '');
+  const worldBehaviorText = String(worldBehaviorEntry?.content || '');
+  const currentVarText = String(currentVarEntry?.content || '');
+  const changeLogText = String(changeLogEntry?.content || '');
   const plotHasMarker = String(plotEntry?.comment || '').includes('[mvu_plot]');
-  const plotForbidsJsonPatch = /不要直接输出.*JSONPatch/.test(plotText);
+  const plotForbidsJsonPatch = /禁止在正文中暴露好感度|变量更新统一置于回复末尾的\s*<UpdateVariable>/.test(plotText);
   const plotNoContradictoryWrite = !/在同一轮\s*JSONPatch\s*更新/.test(plotText);
   const formatHasRequiredTags = formatText.includes('<StatusPlaceHolderImpl/>')
     && formatText.includes('<UpdateVariable>')
     && formatText.includes('<Analysis>')
-    && formatText.includes('<JSONPatch>');
+    && formatText.includes('<JSONPatch>')
+    && formatText.includes('delta')
+    && /NEVER emit `null`/i.test(formatText);
+  const outputRuleOk = String(outputRuleEntry?.comment || '').includes('[mvu_update]')
+    && outputRuleText.includes('delta')
+    && /NEVER emit `null`/i.test(outputRuleText);
   record(
     'prompt.dualModelBoundary',
-    plotHasMarker && plotForbidsJsonPatch && plotNoContradictoryWrite && formatHasRequiredTags,
-    `plotMarker=${plotHasMarker}, plotForbidsPatch=${plotForbidsJsonPatch}, noContradiction=${plotNoContradictoryWrite}, formatTags=${formatHasRequiredTags}`,
+    plotHasMarker && plotForbidsJsonPatch && plotNoContradictoryWrite && formatHasRequiredTags && outputRuleOk,
+    `plotMarker=${plotHasMarker}, plotForbidsPatch=${plotForbidsJsonPatch}, noContradiction=${plotNoContradictoryWrite}, formatTags=${formatHasRequiredTags}, outputRule=${outputRuleOk}`,
   );
 
-  // 7c. Route A Full 7-Work Chapter Sandbox Cards & Character Sanity checks
+  // 7c. Route A Full 7-Work Chapter Sandbox Cards, XML+YAML Integrity & Character Sanity checks
   const expectedWorkChapters = {
     XB1: { chapters: 19, anchors: 106 },
     XB2: { chapters: 10, anchors: 62 },
@@ -302,7 +400,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     FC: { chapters: 4, anchors: 21 },
     FR: { chapters: 5, anchors: 23 },
   };
-  const allChapters = entries.filter(e => /^\[(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-C\d{2}·章节\]/.test(e.comment || ''));
+  const allChapters = entries.filter(e => /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[章节\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-C\d{2})_(.+)$/.test(e.comment || ''));
   const allStandaloneRail = entries.filter(e => /^\[(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-C\d{2}-[EN]\d{2}·/.test(e.comment || ''));
   const perWorkSummary = {};
   let totalPoolAnchors = 0;
@@ -311,17 +409,21 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
   let allWorksMatch = true;
 
   for (const [code, exp] of Object.entries(expectedWorkChapters)) {
-    const chs = allChapters.filter(e => (e.comment || '').startsWith(`[${code}-C`));
+    const chs = allChapters.filter(e => (e.comment || '').startsWith(`[本体][${code}][章节]`));
     let anchors = 0;
     let exits = 0;
     let jargon = 0;
     const lineRe = new RegExp(`^${code}-C\\d{2}-E\\d{2}\\s*[｜|]\\s*[^｜|\\n]+`);
     for (const ch of chs) {
-      const txt = String(ch.content || '');
-      if (txt.includes('[章节终止条件]')) exits += 1;
+      const txt = String(ch.content || '').replace(/\r\n?/g, '\n');
+      const hasXml = /^<章节\s+[^\n>]*>/.test(txt.trim()) && /<\/章节>\s*$/.test(txt.trim());
+      if (hasXml && /(?:^|\n)章节终止条件[：:]/.test(txt)) exits += 1;
       if (/L168|状态落盘|开场脚本|译注：|在同一轮\s*JSONPatch|_异度神剑2/.test(txt)) jargon += 1;
-      const m = txt.match(/\[本章事件锚点池\]\n([\s\S]*?)(?:\n\[|$)/);
-      const lines = (m?.[1] || '').split('\n').map(l => l.trim().replace(/^-\s*/, '')).filter(Boolean);
+      const m = txt.match(/(?:^|\n)本章事件锚点池[：:]\s*\n((?:[ \t]+.*\n?)*)/);
+      const lines = (m?.[1] || '')
+        .split('\n')
+        .map(l => l.trim().replace(/^-\s*/, '').replace(/^['"]|['"]$/g, '').trim())
+        .filter(Boolean);
       for (const line of lines) {
         if (lineRe.test(line)) anchors += 1;
       }
@@ -338,6 +440,66 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     'routeA.allWorksSandboxChapters',
     allWorksMatch && allChapters.length === 67 && allStandaloneRail.length === 0 && totalExitCount === 67 && totalPoolAnchors === 374 && totalJargonHits === 0,
     `chapters=${allChapters.length}, standaloneRail=${allStandaloneRail.length}, exits=${totalExitCount}, poolAnchors=${totalPoolAnchors}, jargonHits=${totalJargonHits}, works=${JSON.stringify(perWorkSummary)}`,
+  );
+
+  // 7c-2. v0.18.0 621-entry XML+YAML structural integrity & secondary_keys coverage
+  const nonSysEntries = entries.filter(e => !/^\[本体\]\[(?:变量|剧情)\]/.test(e.comment || ''));
+  const commentTagSpec = [
+    { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·详\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/, tag: '角色档案_详' },
+    { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·略\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/, tag: '角色档案_略' },
+    { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[地点\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-LOC-[A-Z0-9-]+)(?:·(C\d{2}))?_(.+)$/, tag: '地点' },
+    { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[资源\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-RES-[A-Z0-9-]+)(?:·(C\d{2}))?_(.+)$/, tag: '资源' },
+    { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[连线\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-EDGE-[A-Z0-9-]+)(?:·(C\d{2}))?_(.+)$/, tag: '连线' },
+    { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[章节\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-C(\d{2}))_(.+)$/, tag: '章节' },
+    { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[规则\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-RULE-\d{3})(?:·(C\d{2}))?_(.+)$/, tag: '规则' },
+  ];
+  let badCommentCount = 0;
+  let badXmlCount = 0;
+  let badYamlNullCount = 0;
+  let rulesTotal = 0;
+  let rulesWithSecondary = 0;
+  let chaptersConstUnselective = 0;
+  for (const e of nonSysEntries) {
+    const cmt = String(e.comment || '');
+    const spec = commentTagSpec.find(s => s.re.test(cmt));
+    if (!spec) {
+      badCommentCount += 1;
+      continue;
+    }
+    const body = String(e.content || '').replace(/\r\n?/g, '\n').trim();
+    const openRe = new RegExp(`^<${spec.tag}\\s+[^>]+>\\n`);
+    const closeRe = new RegExp(`\\n<\\/${spec.tag}>$`);
+    if (!openRe.test(body) || !closeRe.test(body)) {
+      badXmlCount += 1;
+    } else {
+      const innerLines = body.replace(openRe, '').replace(closeRe, '').split('\n');
+      const hasTopKey = innerLines.some(l => /^[\u4e00-\u9fa5A-Za-z0-9_]+[：:]/.test(l));
+      const hasUnquotedNull = innerLines.some(l => /:\s*(?:null|undefined)\s*$/i.test(l));
+      if (!hasTopKey || hasUnquotedNull) badYamlNullCount += 1;
+    }
+    if (spec.tag === '规则') {
+      rulesTotal += 1;
+      if (Array.isArray(e.secondary_keys) && e.secondary_keys.length > 0 && e.extensions?.selectiveLogic === 0) {
+        rulesWithSecondary += 1;
+      }
+    }
+    if (spec.tag === '章节') {
+      if (e.constant === true && e.selective === false && (!e.keys || e.keys.length === 0) && (!e.secondary_keys || e.secondary_keys.length === 0)) {
+        chaptersConstUnselective += 1;
+      }
+    }
+  }
+  record(
+    'worldbook.v018XmlYamlAndSecondaryKeys',
+    entries.length === 621
+      && nonSysEntries.length === 606
+      && badCommentCount === 0
+      && badXmlCount === 0
+      && badYamlNullCount === 0
+      && rulesTotal === 39
+      && rulesWithSecondary === 39
+      && chaptersConstUnselective === 67,
+    `total=${entries.length}/621, works=${nonSysEntries.length}/606, badComment=${badCommentCount}, badXml=${badXmlCount}, badYaml=${badYamlNullCount}, rulesSec=${rulesWithSecondary}/${rulesTotal}, chaptersConst=${chaptersConstUnselective}/67`,
   );
 
   const xb2Chars = entries.filter(e => (e.keys?.[0] || '').startsWith('XB2-CHAR-'));
@@ -371,13 +533,13 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     return pair.length === 2 && pair.every(fn);
   };
   const sixWorksChecks = {
-    xb3NNotVirgin: checkBoth('XB3-CHAR-N-001', e => /是否为处女[：:]\s*否/.test(e.content || '') && !(e.content || '').includes('无法接受主角位承担者之死')),
+    xb3NNotVirgin: checkBoth('XB3-CHAR-N-001', e => /是否为处女[：:]\s*['"]?否['"]?/.test(e.content || '') && !(e.content || '').includes('无法接受主角位承担者之死')),
     tornaHazeWind: checkBoth('TORNA-CHAR-HAZE-001', e => (e.content || '').includes('风属性') && !(e.content || '').includes('水属性刃')),
     tornaGortBladeEater: checkBoth('TORNA-CHAR-GORT-001', e => (e.content || '').includes('食刃种') && !(e.content || '').includes('食人种实验体')),
     tornaHugoMorArdain: checkBoth('TORNA-CHAR-HUGO-001', e => (e.content || '').includes('莫尔·阿尔丹') && !(e.content || '').includes('摩尔斯丁') && (e.keys || []).includes('胡戈')),
-    fcNeneBioDaughter: checkBoth('FC-CHAR-NENE-001', e => (e.content || '').includes('力奇亲生长女') && !(e.content || '').includes('力奇养女') && /是否为处女[：:]\s*不记录/.test(e.content || '')),
+    fcNeneBioDaughter: checkBoth('FC-CHAR-NENE-001', e => (e.content || '').includes('力奇亲生长女') && !(e.content || '').includes('力奇养女') && /是否为处女[：:]\s*['"]?不记录['"]?/.test(e.content || '')),
     fcTyreaStepsister: checkBoth('FC-CHAR-TYREA-001', e => (e.content || '').includes('异父异母继姐妹') && !(e.content || '').includes('同母异父姐妹')),
-    xbxLinProtected: checkBoth('XBX-CHAR-LIN-001', e => /是否为处女[：:]\s*不记录/.test(e.content || '') && (e.keys || []).includes('林·李·库')),
+    xbxLinProtected: checkBoth('XBX-CHAR-LIN-001', e => /是否为处女[：:]\s*['"]?不记录['"]?/.test(e.content || '') && (e.keys || []).includes('林·李·库')),
     sixWorksAliases: [
       ['XB1-CHAR-SHULK-001', '舒尔克'],
       ['XB1-CHAR-DUNBAN-001', '丹巴'],
@@ -430,10 +592,10 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     checkBoth(id, e => e.enabled === false)
   ));
   const nonBladeNoAffinityTrap = nonBladeEraSplitIds.every(id => {
-    const pro = findPair(id).find(e => (e.comment || '').includes('详细'));
+    const pro = findPair(id).find(e => /\[角色·详\]/.test(e.comment || ''));
     if (!pro) return false;
-    const race = (pro.content.match(/- 种族与身份：(.+)/) || [])[1] || '';
-    const group = (pro.content.match(/^人物分组：(.+)/m) || [])[1] || '';
+    const race = (pro.content.match(/^[ \t]*种族与身份[：:]\s*(.+)$/m) || [])[1] || '';
+    const group = (pro.content.match(/^[ \t]*人物分组[：:]\s*(.+)$/m) || [])[1] || '';
     return !/异刃|食人种|食刃种|天之圣杯|人工异刃/.test(`${race} / ${group}`);
   });
   const consoleHasEraRules = consoleText.includes('const ERA_VARIANT_GROUPS =')
@@ -478,21 +640,22 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
   let classBParserSafe = true;
   for (const id of classBIds) {
     const pair = findPair(id);
-    const pro = pair.find(e => /详细|\[Pro\]/.test(e.comment || ''));
-    const lite = pair.find(e => /缩略|\[Lite\]/.test(e.comment || ''));
+    const pro = pair.find(e => /\[角色·详\]/.test(e.comment || ''));
+    const lite = pair.find(e => /\[角色·略\]/.test(e.comment || ''));
     if (pro) {
       const c = String(pro.content || '');
-      const stageIdx = c.indexOf('### 阶段差异表（同卡单 ID');
-      const outfitIdx = c.indexOf('### 外貌细节');
-      if (stageIdx > 0 && stageIdx > outfitIdx && /\| 阶段与适用窗口 \|/.test(c)) {
+      const stageIdx = c.indexOf('阶段差异表:');
+      const outfitIdx = c.indexOf('外貌与核心水晶:');
+      const interIdx = c.indexOf('交互与状态修正:');
+      if (stageIdx > 0 && stageIdx > outfitIdx && (interIdx < 0 || stageIdx < interIdx) && /阶段与适用窗口[：:]/.test(c)) {
         classBProOk += 1;
       }
-      const stageSlice = stageIdx > 0 ? c.slice(stageIdx, c.indexOf('### 交互与状态修正')) : '';
-      if (/^-\s*(?:外貌|上装|下装|战力等级|战力层级|种族与身份|主要御刃者|御刃者契合度)[：:]/m.test(stageSlice)) {
+      const stageSlice = stageIdx > 0 ? c.slice(stageIdx, interIdx > stageIdx ? interIdx : undefined) : '';
+      if (/^[ \t]{0,2}(?:外貌|上装|下装|核心水晶|战力等级|种族与身份|主要御刃者|御刃者契合度)[：:]/m.test(stageSlice)) {
         classBParserSafe = false;
       }
     }
-    if (lite && String(lite.content || '').includes('阶段差异（单 ID 按当前进度执行')) {
+    if (lite && /阶段差异[：:]/.test(String(lite.content || ''))) {
       classBLiteOk += 1;
     }
   }
@@ -506,14 +669,15 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
 
   // 7g. Concise core crystal fields (all 110 Pro profiles) & Console anti-proliferation/self-heal guards
   const allProChars = entries.filter(e => (
-    /详细|\[Pro\]/.test(e.comment || '')
+    /\[角色·详\]/.test(e.comment || '')
     && /^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-/.test(e.keys?.[0] || '')
   ));
   const coreFieldIssues = [];
   for (const e of allProChars) {
     const id = e.keys?.[0] || String(e.id);
-    const m = String(e.content || '').match(/^\s*-\s*核心水晶[：:]\s*([^\r\n]+)/m);
-    const val = m ? m[1].trim() : '';
+    const cleaned = String(e.content || '').replace(/(?:^|\n)[ \t]*阶段差异(?:表)?[：:][\s\S]*?(?=\n[A-Za-z\u4e00-\u9fa5_]+[：:]|\n<\/|$)/, '');
+    const m = cleaned.match(/^[ \t]*核心水晶[：:]\s*([^\r\n]+)/m);
+    const val = m ? m[1].trim().replace(/^['"]|['"]$/g, '').trim() : '';
     if (!val || val.length > 36 || /。(?=.)/.test(val)) {
       coreFieldIssues.push(`${id}(len=${val.length})`);
     }
@@ -634,7 +798,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && openingText.includes('#xbw-opening-root [hidden]{display:none!important}'),
     zodInitPlotAligned: zodText.includes('扮演原著主角ID:')
       && initVarText.includes('扮演原著主角ID:')
-      && plotText.includes('扮演原著主角（扮演原著主角本人）'),
+      && worldBehaviorText.includes('扮演原著主角（扮演原著主角本人）'),
   };
   record(
     'protagonist.cleanModesAndNoPlaceholders',
@@ -652,8 +816,8 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && zodText.includes("章节推进依据: z.string().prefault('')")
       && initVarText.includes('章节可推进: false')
       && initVarText.includes("章节推进依据: ''")
-      && formatRuleText.includes('chapter exit:')
-      && updateRuleText.includes('严禁擅自修改 `/世界/章节号` 或 `/世界/章节名`')
+      && formatRuleText.includes('章节可推进')
+      && updateRuleText.includes('/剧情状态/章节可推进')
       && consoleText.includes('function isChapterReadyToAdvance(')
       && consoleText.includes('function maybeNotifyChapterExitReady(')
       && consoleText.includes('function renderChapterReadyBanner(')
@@ -685,26 +849,21 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && zodText.includes('兽形情欲启用: z.boolean().prefault(false)')
       && initVarText.includes('兽形情欲启用: false')
       && zodText.includes('信任度: 百分值.prefault(0)')
-      && zodText.includes("信任阶段: z.string().prefault('戒备观望')")
+      && zodText.includes("_信任阶段: z.string().prefault('戒备观望')")
       && zodText.includes('情欲度: 百分值.prefault(0)')
-      && zodText.includes("情欲阶段: z.string().prefault('平静克制')")
-      && zodText.includes('delete player.信任度;')
-      && zodText.includes('delete player.情欲度;')
+      && zodText.includes("_情欲阶段: z.string().prefault('平静克制')")
+      && zodText.includes('delete roles.__player__;')
       && zodText.includes('if (isDesireLockedEntry(id, record, allowNonHumanDesire))'),
-    rulesDecoupledDesireAndToggle: formatRuleText.includes('好感度/信任度/情欲度')
-      && formatRuleText.includes('情欲度 is FULLY INDEPENDENT of 好感度 and 信任度')
-      && formatRuleText.includes('/控制/兽形情欲启用')
-      && formatRuleText.includes('/角色状态/<stable ID>/信任度')
-      && formatRuleText.includes('/角色状态/<stable ID>/情欲度')
-      && updateRuleText.includes('信任阶段')
-      && updateRuleText.includes('情欲阶段')
-      && updateRuleText.includes('  情欲度:')
-      && updateRuleText.includes('兽形/非人可选开关（`/控制/兽形情欲启用`')
-      && updateRuleText.includes('与好感度、信任度完全脱钩，不设好感或信任前置门槛')
+    rulesDecoupledDesireAndToggle: outputRuleText.includes('好感度/信任度/情欲度')
+      && worldBehaviorText.includes('完全独立于好感与信任')
+      && worldBehaviorText.includes('/控制/兽形情欲启用')
+      && updateRuleText.includes('_信任阶段')
+      && updateRuleText.includes('_情欲阶段')
+      && updateRuleText.includes('情欲度: number')
+      && updateRuleText.includes('/控制/兽形情欲启用')
       && !updateRuleText.includes('好感度低于 60 或信任度低于 50 时')
-      && plotText.includes('完全独立于好感度与信任度')
-      && plotText.includes('/控制/兽形情欲启用')
-      && !plotText.includes('好感度低于 60 或信任度低于 50 时'),
+      && worldBehaviorText.includes('完全独立于好感与信任')
+      && !worldBehaviorText.includes('好感度低于 60 或信任度低于 50 时'),
     openingTrustPresetsAndParser: openingText.includes('function normalizeTrust(')
       && openingText.includes('function trustStageFor(')
       && openingText.includes("makeField('信任度', trust)")
@@ -742,29 +901,32 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     directorClimaxInjected: false,
     updateReceiptInjected: false,
     minorNeverInMonitor: false,
+    currentVarAndChangeLogRendered: false,
   };
   let ejsRenderError = '';
   try {
-    const emptyMonitor = renderLocalEjs(monitorText, {}).trim();
-    const emptyDirector = renderLocalEjs(directorText, {}).trim();
+    const emptyMonitor = renderLocalEjs(monitorText, {}, absRoot).trim();
+    const emptyDirector = renderLocalEjs(directorText, {}, absRoot).trim();
+    const emptyCurrentVar = renderLocalEjs(currentVarText, {}, absRoot).trim();
+    const emptyChangeLog = renderLocalEjs(changeLogText, {}, absRoot).trim();
     const xb1State = {
       世界: { 作品ID: 'xb1', 章节号: 19, 模式: '自由探索' },
-      世界线: { 原著主角处理模式: '扮演原著主角', 跨作品启用: false },
-      控制: { 兽形情欲启用: false },
+      世界线: { 原著主角处理模式: '扮演原著主角' },
+      控制: { 兽形情欲启用: false, 跨作品启用: false },
       剧情状态: { 待处理事件: {} },
       角色状态: {
         $meta: { extensible: true },
         'XB2-CHAR-REX-001': { 显示名: '莱克斯', 当前在场: true, 好感度: 50, 信任度: 20, 情欲度: 100 },
       },
     };
-    const xb1Plot = renderLocalEjs(plotText, xb1State);
-    const xb1Update = renderLocalEjs(updateRuleText, xb1State);
-    const xb1Monitor = renderLocalEjs(monitorText, xb1State).trim();
+    const xb1Plot = renderLocalEjs(worldBehaviorText, xb1State, absRoot);
+    const xb1Update = renderLocalEjs(updateRuleText, xb1State, absRoot);
+    const xb1Monitor = renderLocalEjs(monitorText, xb1State, absRoot).trim();
 
     const climaxState = {
-      世界: { 作品ID: 'xb2', 章节号: 2, 模式: '主线' },
-      世界线: { 原著主角处理模式: '存在且顶替', 跨作品启用: true },
-      控制: { 兽形情欲启用: false },
+      世界: { 作品ID: 'xb2', 章节号: 2, 模式: '主线', 时间点: '0001-01-01 09:00' },
+      世界线: { 原著主角处理模式: '存在且顶替' },
+      控制: { 兽形情欲启用: false, 跨作品启用: true },
       剧情状态: {
         待处理事件: {
           $meta: { extensible: true },
@@ -783,19 +945,42 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
         },
       },
     };
-    const climaxMonitor = renderLocalEjs(monitorText, climaxState);
-    const climaxDirector = renderLocalEjs(directorText, climaxState);
-    const climaxUpdate = renderLocalEjs(updateRuleText, climaxState);
-    const climaxFormat = renderLocalEjs(formatRuleText, climaxState);
+    const climaxMonitor = renderLocalEjs(monitorText, climaxState, absRoot);
+    const climaxDirector = renderLocalEjs(directorText, climaxState, absRoot);
+    const climaxUpdate = renderLocalEjs(updateRuleText, climaxState, absRoot);
+    const climaxFormat = renderLocalEjs(formatRuleText, climaxState, absRoot);
+    const activeCurrentVar = renderLocalEjs(currentVarText, climaxState, absRoot);
+
+    const prevClimaxState = JSON.parse(JSON.stringify(climaxState));
+    prevClimaxState.世界.时间点 = '0001-01-01 08:00';
+    prevClimaxState.角色状态['XB2-CHAR-NIA-001'].好感度 = 80;
+    const prevSTForLog = globalThis.SillyTavern;
+    let activeChangeLog = '';
+    try {
+      globalThis.SillyTavern = {
+        getContext: () => ({
+          chat: [
+            { is_user: false, is_system: false, swipe_id: 0, variables: [{ stat_data: prevClimaxState }] },
+            { is_user: false, is_system: false, swipe_id: 0, variables: [{ stat_data: climaxState }] },
+          ],
+          chatMetadata: {},
+        }),
+      };
+      activeChangeLog = renderLocalEjs(changeLogText, climaxState, absRoot);
+    } finally {
+      if (prevSTForLog === undefined) delete globalThis.SillyTavern;
+      else globalThis.SillyTavern = prevSTForLog;
+    }
 
     ejsRenderChecks = {
-      emptyZeroToken: emptyMonitor === '' && emptyDirector === '',
+      emptyZeroToken: emptyMonitor === '' && emptyDirector === '' && emptyChangeLog === '' && emptyCurrentVar.includes('{}'),
       worldlineTrimmed: xb1Plot.includes('扮演原著主角（扮演原著主角本人）')
-        && !xb1Plot.includes('原著主角存在且顶替（顶替原著主角）')
-        && !xb1Plot.includes('原著主角存在且不顶替（原著主角共存）'),
-      nonAlrestTrimmed: !xb1Plot.includes('异度之刃X为独立平行世界')
-        && !xb1Plot.includes('御刃者契合度只决定异刃与御刃者的协同')
-        && xb1Update.includes('当前非阿尔斯特异刃主线')
+        && !xb1Plot.includes('存在且顶替（顶替原著主角）')
+        && !xb1Plot.includes('存在且不顶替（原著主角共存）'),
+      nonAlrestTrimmed: !xb1Plot.includes('《异度之刃X》为独立平行宇宙')
+        && !xb1Plot.includes('御刃者契合度与好感、信任、情欲完全脱钩')
+        && !xb1Update.includes('御刃者契合度` 格式为')
+        && !xb1Update.includes('当前非阿尔斯特异刃主线')
         && !xb1Update.includes('章节终止条件判定（只提示，不自动跳章）'),
       monitorActiveCues: climaxMonitor.includes('尼娅（XB2-CHAR-NIA-001）')
         && climaxMonitor.includes('生死相托')
@@ -814,13 +999,21 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
             'XB2-CHAR-REX-001': { 显示名: '莱克斯', 当前在场: true, 好感度: 80, 信任度: 80, 情欲度: 100 },
           },
         };
-        const out = renderLocalEjs(directorText, directOnlyState);
+        const out = renderLocalEjs(directorText, directOnlyState, absRoot);
         return out.includes('强制性高潮爆发') && out.includes('XB2-CHAR-NIA-001') && !out.includes('XB2-CHAR-REX-001');
       })(),
       updateReceiptInjected: climaxUpdate.includes('本轮待核销事件回执')
         && climaxUpdate.includes('/剧情状态/待处理事件/高潮事件::XB2-CHAR-NIA-001')
-        && climaxFormat.includes('/剧情状态/待处理事件/高潮事件::XB2-CHAR-NIA-001'),
+        && climaxFormat.includes('高潮事件::XB2-CHAR-NIA-001')
+        && climaxFormat.includes('MANDATORY PENDING-EVENT RECEIPTS'),
       minorNeverInMonitor: !xb1Monitor.includes('情欲') && !xb1Monitor.includes('高潮'),
+      currentVarAndChangeLogRendered: activeCurrentVar.includes('<status_current_variables>')
+        && activeCurrentVar.includes('_作品ID: xb2')
+        && activeCurrentVar.includes('XB2-CHAR-NIA-001')
+        && !activeCurrentVar.includes('待处理事件')
+        && activeChangeLog.includes('<mvu变量上一轮次修改日志>')
+        && activeChangeLog.includes('推进1小时')
+        && activeChangeLog.includes('好感度+10'),
     };
   } catch (err) {
     ejsRenderError = String(err?.message || err);
@@ -844,7 +1037,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && directorEntry?.extensions?.exclude_recursion === true
     ),
     schemaAndConsoleClimaxBus: zodText.includes("name: '高潮爆发'")
-      && zodText.includes('总高潮次数:')
+      && zodText.includes('_总高潮次数:')
       && zodText.includes('待处理事件:')
       && initVarText.includes('待处理事件: {}')
       && consoleText.includes("const PENDING_CLIMAX_PREFIX = '高潮事件::';")
@@ -856,11 +1049,12 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && consoleText.includes('const sumSexLogClimaxes = rec =>')
       && consoleText.includes('const targetAfterglow = record.即时状态?.性爱进行中 === true ? 25 : 10;')
       && consoleText.includes('.xbw-status-td-item.is-desire.is-desire-climax'),
-    ejsMultiScopeGetvar: [formatRuleText, updateRuleText, plotText, monitorText, directorText].every(txt => txt.includes("scope: 'message'")),
-    monotonicIncreaseOnlyDesire: formatRuleText.includes('INCREASE-ONLY')
-      && updateRuleText.includes('只增不减规则（严禁平时扣减）')
+    ejsMultiScopeGetvar: fn0009Text.includes("scope: 'message'")
+      && [formatRuleText, updateRuleText, plotText, worldBehaviorText, monitorText, directorText].every(txt => txt.includes('xbwReadStatData')),
+    monotonicIncreaseOnlyDesire: outputRuleText.includes('never _-prefixed stages')
+      && updateRuleText.includes('只增不减，仅高潮核销后回落')
       && !updateRuleText.includes('经历长时间跳过、过夜休整或冷静分开后，回落至 0~10')
-      && plotText.includes('平时只增不减'),
+      && worldBehaviorText.includes('只增不减'),
     noEjsRenderError: ejsRenderError === '',
     ...ejsRenderChecks,
   };
@@ -936,6 +1130,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     climaxYieldsAndBespokeProfiles: false,
     completedMilestoneNeverRepeats: false,
     openingSameLocTriggersAndSleepingExcluded: false,
+    explicitFalseSameLocFoldedAndExcluded: false,
     all6RemainingWorksGuardsAndEraAliases: false,
   };
   let charEventRenderError = '';
@@ -1024,7 +1219,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
         },
         'XB2-CHAR-PYRA-001': {
           显示名: '焰',
-          当前在场: false,
+          当前在场: true,
           好感度: 68,
           情欲度: 0,
           所在地点: '古拉-托里格镇-商业街-旅店客房',
@@ -1033,6 +1228,27 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       },
     };
     const openingSameLocOut = renderLocalEjs(charEventText, openingSameLocState);
+    const openingSameLocVarOut = renderLocalEjs(currentVarText, openingSameLocState);
+
+    const explicitFalseSameLocState = {
+      世界: { 作品ID: 'xb2', 章节号: 2, 模式: '主线', 地点: { id: '', 显示名: '古拉-托里格镇-商业街-旅店客房' } },
+      控制: { 兽形情欲启用: false },
+      剧情状态: { 待处理事件: {}, 已完成角色事件: {} },
+      角色状态: {
+        'XB2-CHAR-PYRA-001': {
+          显示名: '焰',
+          当前在场: false,
+          好感度: 68,
+          信任度: 60,
+          情欲度: 0,
+          所在地点: '古拉-托里格镇-商业街-旅店客房',
+          即时状态: { 同行中: true },
+          已知信息: { 开局档案: '在隔壁房间整理行李' },
+        },
+      },
+    };
+    const explicitFalseVarOut = renderLocalEjs(currentVarText, explicitFalseSameLocState);
+    const explicitFalseCharOut = renderLocalEjs(charEventText, explicitFalseSameLocState).trim();
 
     // Spot-check all 6 newly added works (spoiler/era/consent guards + work-aware era alias disambiguation)
     const fioraC02Out = renderLocalEjs(charEventText, {
@@ -1106,7 +1322,13 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
         && niaClimaxC02Out.includes('严禁暴露食人种真身'),
       completedMilestoneNeverRepeats: completedDoneOut === '',
       openingSameLocTriggersAndSleepingExcluded: openingSameLocOut.includes('灶火旁停下的手')
-        && !openingSameLocOut.includes('被戳破的逞强'),
+        && !openingSameLocOut.includes('被戳破的逞强')
+        && openingSameLocVarOut.includes('正在身旁同行')
+        && !openingSameLocVarOut.includes('沉睡在深层意识中'),
+      explicitFalseSameLocFoldedAndExcluded: explicitFalseVarOut.includes('XB2-CHAR-PYRA-001')
+        && explicitFalseVarOut.includes('当前在场: false')
+        && !explicitFalseVarOut.includes('整理行李')
+        && explicitFalseCharOut === '',
       all6RemainingWorksGuardsAndEraAliases: fioraC02Out.includes('多备的那一份热饭')
         && fioraC02Out.includes('严禁提前剧透机神兵改造')
         && mioC04Out.includes('合上日记本的夜风')
@@ -1140,11 +1362,13 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && charEventEntry?.extensions?.exclude_recursion === true
       && charEventText.includes("scope: 'message'")
     ),
-    liveHostReaderAndNoCacheAcrossAll6Ejs: [formatRuleText, updateRuleText, plotText, monitorText, directorText, charEventText].every(txt => (
-      txt.includes('SillyTavern?.getContext?.()')
-      && txt.includes('noCache: true')
-      && txt.includes("scope: 'message'")
-    )),
+    liveHostReaderAndNoCacheAcrossAll6Ejs: fn0009Text.includes('SillyTavern?.getContext?.()')
+      && fn0009Text.includes('noCache: true')
+      && fn0009Text.includes("scope: 'message'")
+      && [formatRuleText, updateRuleText, plotText, worldBehaviorText, monitorText, directorText, charEventText].every(txt => (
+        txt.includes('xbwReadStatData')
+        && txt.includes("scope: 'message'")
+      )),
     preGenManualEditReconcileWired: consoleText.includes('function reconcileLiveHostStatDataInPlace()')
       && consoleText.includes('tavernEvents.GENERATION_AFTER_COMMANDS')
       && consoleText.includes('tavernEvents.GENERATION_STARTED')

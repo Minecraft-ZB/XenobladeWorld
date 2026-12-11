@@ -8,7 +8,7 @@
       "arrayIdx": 1329,
       "contentFile": "1329_FR-RULE-001_解放者与都市.md",
       "contentEol": "lf",
-      "contentSha256": "9a79a60149d399e5d8f4cec27764b7b10bf763fb47ad0d04276354ee6903d808",
+      "contentSha256": "eb10367c318d2466f535f9918c0a8bb655a2a406a77f885509dde44e1dc8ab4d",
       "keyOrder": [
         "id",
         "keys",
@@ -32,8 +32,15 @@
           "解放者",
           "都市"
         ],
-        "secondary_keys": [],
-        "comment": "[FR-RULE-001·C01·规则] 解放者与都市",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "起源",
+          "阿尔法",
+          "马修",
+          "修尔克",
+          "莱克斯"
+        ],
+        "comment": "[本体][FR][规则]FR-RULE-001·C01_解放者与都市",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -80,7 +87,7 @@
       "arrayIdx": 1330,
       "contentFile": "1330_FR-RULE-002_阿尔法与记忆空间.md",
       "contentEol": "lf",
-      "contentSha256": "4f4ecb9ac9967848225768600de5cb16051a983b89ca649eebe0e9f99c1b168d",
+      "contentSha256": "6c373d9a321f81d4a14650cb0823e0ffedfe6e91b6f447e30c2c1b88d85049af",
       "keyOrder": [
         "id",
         "keys",
@@ -104,8 +111,15 @@
           "记忆空间",
           "方舟"
         ],
-        "secondary_keys": [],
-        "comment": "[FR-RULE-002·C01·规则] 阿尔法与记忆空间",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "起源",
+          "解放者",
+          "修尔克",
+          "莱克斯",
+          "马修"
+        ],
+        "comment": "[本体][FR][规则]FR-RULE-002·C01_阿尔法与记忆空间",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -152,7 +166,7 @@
       "arrayIdx": 1331,
       "contentFile": "1331_FR-RULE-003_新旧世界的连接.md",
       "contentEol": "lf",
-      "contentSha256": "e1f729654d277e91df5ccd863565ab719000eea5955db7f74bdbba212b2faa43",
+      "contentSha256": "d43846c1062f80aa10d0e0a0afe8fb4115246a7b79cc8268b7704c4848dded0a",
       "keyOrder": [
         "id",
         "keys",
@@ -176,8 +190,15 @@
           "修尔克",
           "莱克斯"
         ],
-        "secondary_keys": [],
-        "comment": "[FR-RULE-003·C01·规则] 新旧世界的连接",
+        "secondary_keys": [
+          "起源",
+          "阿尔法",
+          "艾欧尼翁",
+          "解放者",
+          "马修",
+          "火光"
+        ],
+        "comment": "[本体][FR][规则]FR-RULE-003·C01_新旧世界的连接",
         "constant": false,
         "selective": true,
         "insertion_order": 42,

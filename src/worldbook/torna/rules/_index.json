@@ -8,7 +8,7 @@
       "arrayIdx": 1323,
       "contentFile": "1323_TORNA-RULE-001_五百年前的伊拉.md",
       "contentEol": "lf",
-      "contentSha256": "0566ddc8183a3b17458d6919e2214cc42042c5191ab6fb90c70b7d90ebc473a2",
+      "contentSha256": "f7ade4d5ea2ae3fa779f77c2eda21226276520655e6e0019dd3356547a04702a",
       "keyOrder": [
         "id",
         "keys",
@@ -32,8 +32,15 @@
           "五百年前",
           "伊拉王国"
         ],
-        "secondary_keys": [],
-        "comment": "[TORNA-RULE-001·C01·规则] 五百年前的伊拉",
+        "secondary_keys": [
+          "伊拉",
+          "黄金之国伊拉",
+          "劳拉",
+          "阿德尔",
+          "灭",
+          "巨神兽"
+        ],
+        "comment": "[本体][TORNA][规则]TORNA-RULE-001_五百年前的伊拉",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -80,7 +87,7 @@
       "arrayIdx": 1324,
       "contentFile": "1324_TORNA-RULE-002_圣杯战争与造物.md",
       "contentEol": "lf",
-      "contentSha256": "9b6bb436055d0323b7adda04a3fc80b45b7ef2eab7ebc8a4703d6f73f53bb72f",
+      "contentSha256": "762571fcff9d89a7b89e3fc5dd1ec6bdc39677d8053da4fc9bfa7882e45e872f",
       "keyOrder": [
         "id",
         "keys",
@@ -104,8 +111,15 @@
           "塞壬",
           "造物"
         ],
-        "secondary_keys": [],
-        "comment": "[TORNA-RULE-002·C01·规则] 圣杯战争与造物",
+        "secondary_keys": [
+          "天之圣杯",
+          "圣杯战争",
+          "塞壬",
+          "伊拉",
+          "光",
+          "灭"
+        ],
+        "comment": "[本体][TORNA][规则]TORNA-RULE-002_圣杯战争与造物",
         "constant": false,
         "selective": true,
         "insertion_order": 42,
@@ -152,7 +166,7 @@
       "arrayIdx": 1325,
       "contentFile": "1325_TORNA-RULE-003_食人种起源.md",
       "contentEol": "lf",
-      "contentSha256": "032e4033f74c8b98261b2590a534b43da126c8e4d1fbec9e2f44f32721339c76",
+      "contentSha256": "0ca5a9310762269a486f7258d5126828ec93d4995453caca34578cbc2799f4d2",
       "keyOrder": [
         "id",
         "keys",
@@ -176,8 +190,15 @@
           "食刃者",
           "禁忌研究"
         ],
-        "secondary_keys": [],
-        "comment": "[TORNA-RULE-003·C01·规则] 食人种起源",
+        "secondary_keys": [
+          "食人种",
+          "食刃种",
+          "伊拉",
+          "核心水晶",
+          "阿玛尔萨斯",
+          "异刃"
+        ],
+        "comment": "[本体][TORNA][规则]TORNA-RULE-003_食人种起源",
         "constant": false,
         "selective": true,
         "insertion_order": 42,

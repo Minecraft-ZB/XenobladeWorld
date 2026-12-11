@@ -8,7 +8,7 @@
       "arrayIdx": 479,
       "contentFile": "0479_FR-RES-LIB-001_解放者补给.md",
       "contentEol": "lf",
-      "contentSha256": "42f6c10095e4c8835b1c16e013584c886b95b8d688038879660226f0671d4962",
+      "contentSha256": "dcdb4ca2140e9a52e267e292d39f5f7981bf0fed59272a09f0e101feeb402356",
       "keyOrder": [
         "id",
         "keys",
@@ -28,10 +28,17 @@
         "keys": [
           "FR-RES-LIB-001",
           "解放者补给",
-          "组织资源"
+          "解放者物资"
         ],
-        "secondary_keys": [],
-        "comment": "[FR-RES-LIB-001·C01·资源] 解放者补给",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "解放者",
+          "马修",
+          "修尔克",
+          "莱克斯",
+          "9号殖民地"
+        ],
+        "comment": "[本体][FR][资源]FR-RES-LIB-001·C01_解放者补给",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -78,7 +85,7 @@
       "arrayIdx": 480,
       "contentFile": "0480_FR-RES-CORE-001_起源权限核心.md",
       "contentEol": "lf",
-      "contentSha256": "1fb30292d5658b127d537bc49def7a179abb4cb391ce1fc734ccc7762bf7020e",
+      "contentSha256": "bef7bf8eb80709da0375394437c10535c95feb40693c6a8a95641e1d06b94b07",
       "keyOrder": [
         "id",
         "keys",
@@ -98,10 +105,17 @@
         "keys": [
           "FR-RES-CORE-001",
           "起源权限核心",
-          "世界装置"
+          "起源权限"
         ],
-        "secondary_keys": [],
-        "comment": "[FR-RES-CORE-001·C01·资源] 起源权限核心",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "起源",
+          "阿尔法",
+          "马修",
+          "修尔克",
+          "莱克斯"
+        ],
+        "comment": "[本体][FR][资源]FR-RES-CORE-001·C01_起源权限核心",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -148,7 +162,7 @@
       "arrayIdx": 481,
       "contentFile": "0481_FR-RES-CITY-001_都市联合记录.md",
       "contentEol": "lf",
-      "contentSha256": "b7e907ac4102b304ea490d4007eb9c2b6cadf3c49b224cb96caf9693acf92c39",
+      "contentSha256": "d3ccfa1a5921c6de77c2b274cfd4afcfaf8c6567d8c780dcfbc1e6bdc6dc2461",
       "keyOrder": [
         "id",
         "keys",
@@ -168,10 +182,17 @@
         "keys": [
           "FR-RES-CITY-001",
           "都市联合记录",
-          "情报"
+          "都市联合情报"
         ],
-        "secondary_keys": [],
-        "comment": "[FR-RES-CITY-001·C01·资源] 都市联合记录",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "都市",
+          "解放者",
+          "马修",
+          "娜艾尔",
+          "阿尔法"
+        ],
+        "comment": "[本体][FR][资源]FR-RES-CITY-001·C01_都市联合记录",
         "constant": false,
         "selective": true,
         "insertion_order": 180,
@@ -218,7 +239,7 @@
       "arrayIdx": 482,
       "contentFile": "0482_FR-RES-A-001_A的观测资料.md",
       "contentEol": "lf",
-      "contentSha256": "2a8e706db026888a4f89973e8bf7cc6d94692a5af6e0f570b32e37ce7393ac39",
+      "contentSha256": "2760655e3925ec5d412e5d5b2e9732a7c4c51ee848a12188b022df52ded2d265",
       "keyOrder": [
         "id",
         "keys",
@@ -238,10 +259,17 @@
         "keys": [
           "FR-RES-A-001",
           "A的观测资料",
-          "特殊情报"
+          "翁托斯观测资料"
         ],
-        "secondary_keys": [],
-        "comment": "[FR-RES-A-001·C01·资源] A的观测资料",
+        "secondary_keys": [
+          "艾欧尼翁",
+          "马修",
+          "起源",
+          "阿尔法",
+          "莫纳德",
+          "解放者"
+        ],
+        "comment": "[本体][FR][资源]FR-RES-A-001·C01_A的观测资料",
         "constant": false,
         "selective": true,
         "insertion_order": 180,

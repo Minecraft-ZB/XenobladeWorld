@@ -8,7 +8,7 @@
       "arrayIdx": 5,
       "contentFile": "0005_XB2-CHAR-PYRA-001_焰.md",
       "contentEol": "lf",
-      "contentSha256": "50d2e87f190d640443730068e1c2d30babc1e4e35f91075e2447bc7d12859e83",
+      "contentSha256": "afa8fc8aa1072aeeb24f3d5e3ff0889b0dd7f5fe06dc984929a67ef0b9f12fa3",
       "keyOrder": [
         "id",
         "keys",
@@ -30,7 +30,7 @@
           "焰"
         ],
         "secondary_keys": [],
-        "comment": "焰 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-PYRA-001_焰",
         "constant": false,
         "selective": true,
         "insertion_order": 401,
@@ -77,7 +77,7 @@
       "arrayIdx": 6,
       "contentFile": "0006_XB2-CHAR-NIA-001_尼娅.md",
       "contentEol": "lf",
-      "contentSha256": "bfa2301a0694b857992c72840379a2393650efb605b291f3283d432c12e06e0e",
+      "contentSha256": "8134673aa96ab0a20bb65bdf08852a74ee565883cc11a5d852cbbde5b61a6e30",
       "keyOrder": [
         "id",
         "keys",
@@ -99,7 +99,7 @@
           "尼娅"
         ],
         "secondary_keys": [],
-        "comment": "尼娅 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-NIA-001_尼娅",
         "constant": false,
         "selective": true,
         "insertion_order": 401,
@@ -146,7 +146,7 @@
       "arrayIdx": 7,
       "contentFile": "0007_XB2-CHAR-JIN-001_真.md",
       "contentEol": "lf",
-      "contentSha256": "73930940e57792b6cf423adcd79e029697efe0d5003e0894a5dfeb465fdd53db",
+      "contentSha256": "c8ee9b45291f68e8c6e1a8d0ab1a3ed8db101e8525dd5ead366deaf2577bf672",
       "keyOrder": [
         "id",
         "keys",
@@ -168,7 +168,7 @@
           "真"
         ],
         "secondary_keys": [],
-        "comment": "真 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-JIN-001_真",
         "constant": false,
         "selective": true,
         "insertion_order": 401,
@@ -215,7 +215,7 @@
       "arrayIdx": 8,
       "contentFile": "0008_XB2-CHAR-REX-001_莱克斯.md",
       "contentEol": "lf",
-      "contentSha256": "4367e7a51943237a00b3e332b110fa386cd80abc33e3bb40c8970983510f4003",
+      "contentSha256": "16e1ce598c4127d0b6d462572a547ba401a223c2ac6bc822b27f8954a685cc5b",
       "keyOrder": [
         "id",
         "keys",
@@ -239,7 +239,7 @@
           "雷克斯"
         ],
         "secondary_keys": [],
-        "comment": "莱克斯 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-REX-001_莱克斯",
         "constant": false,
         "selective": true,
         "insertion_order": 401,
@@ -286,7 +286,7 @@
       "arrayIdx": 9,
       "contentFile": "0009_XB2-CHAR-DROMARCH-001_多罗马克.md",
       "contentEol": "lf",
-      "contentSha256": "7cca9c5d9943bcb7f1741a940bcd5559af71da880163e78a268f0914661a3bb1",
+      "contentSha256": "ac4fb4a7cabfbaaeecadb283fff25b8b51d563b08ac28163389feb439413d2de",
       "keyOrder": [
         "id",
         "keys",
@@ -309,7 +309,7 @@
           "白虎"
         ],
         "secondary_keys": [],
-        "comment": "多罗马克 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-DROMARCH-001_多罗马克",
         "constant": false,
         "selective": true,
         "insertion_order": 401,
@@ -356,7 +356,7 @@
       "arrayIdx": 10,
       "contentFile": "0010_XB2-CHAR-AZURDA-001_阿祖尔达.md",
       "contentEol": "lf",
-      "contentSha256": "b01c770ea61d262ecb4cfd084620386e84238fccb43431ebb3b4d82ef1de9526",
+      "contentSha256": "6de1e4be96b55a38a63ae1c04cb7203e53a963079a0e9d154eb22056ec4867ae",
       "keyOrder": [
         "id",
         "keys",
@@ -380,7 +380,7 @@
           "青龙"
         ],
         "secondary_keys": [],
-        "comment": "阿祖尔达 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-AZURDA-001_阿祖尔达",
         "constant": false,
         "selective": true,
         "insertion_order": 401,
@@ -427,7 +427,7 @@
       "arrayIdx": 11,
       "contentFile": "0011_XB2-CHAR-MALOS-001_灭.md",
       "contentEol": "lf",
-      "contentSha256": "94e4ca40f6fe5fd97b9a58cf48166cbd8222c6921c07850496914ff53bad5dd1",
+      "contentSha256": "4531263dd7b755be8102a12480cd92a490bdb059ff88b76d2f45994675ed6a2c",
       "keyOrder": [
         "id",
         "keys",
@@ -449,7 +449,7 @@
           "灭"
         ],
         "secondary_keys": [],
-        "comment": "灭 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-MALOS-001_灭",
         "constant": false,
         "selective": true,
         "insertion_order": 401,
@@ -496,7 +496,7 @@
       "arrayIdx": 12,
       "contentFile": "0012_XB2-CHAR-BANA-001_巴纳.md",
       "contentEol": "lf",
-      "contentSha256": "877f044beef38467b259364dfd860f08e91a4bac48c6fbf4b7ad6a6732f62d7e",
+      "contentSha256": "1cbb0b359935b5a95603a63e48e3a4b6061c4af3aa6ad89d23b17609ef84936d",
       "keyOrder": [
         "id",
         "keys",
@@ -518,7 +518,7 @@
           "巴纳"
         ],
         "secondary_keys": [],
-        "comment": "巴纳 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-BANA-001_巴纳",
         "constant": false,
         "selective": true,
         "insertion_order": 401,
@@ -565,7 +565,7 @@
       "arrayIdx": 13,
       "contentFile": "0013_XB2-CHAR-PUPUNIN-001_普普宁.md",
       "contentEol": "lf",
-      "contentSha256": "1e2eac855e1b9aa31f819a446c578b186bfbb215809edd6d9b8482b363ee454f",
+      "contentSha256": "3b0472f9e611a44d7c8d48f00f71ccb21345a6a5157826eff33e637bb3d885cb",
       "keyOrder": [
         "id",
         "keys",
@@ -587,7 +587,7 @@
           "普普宁"
         ],
         "secondary_keys": [],
-        "comment": "普普宁 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-PUPUNIN-001_普普宁",
         "constant": false,
         "selective": true,
         "insertion_order": 401,
@@ -634,7 +634,7 @@
       "arrayIdx": 14,
       "contentFile": "0014_XB2-CHAR-TORA-001_托拉.md",
       "contentEol": "lf",
-      "contentSha256": "3ec197a1b66b07306b1e95948ba50c2930e99fd78ced8a640a70b47575ee3d10",
+      "contentSha256": "149df3ad31f6950d6795cba55cc7b53b363238aefde99d5c774490fa189b97ce",
       "keyOrder": [
         "id",
         "keys",
@@ -656,7 +656,7 @@
           "托拉"
         ],
         "secondary_keys": [],
-        "comment": "托拉 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-TORA-001_托拉",
         "constant": false,
         "selective": true,
         "insertion_order": 402,
@@ -703,7 +703,7 @@
       "arrayIdx": 15,
       "contentFile": "0015_XB2-CHAR-BRIGHID-001_邦蒂.md",
       "contentEol": "lf",
-      "contentSha256": "5e627600a0c706f48cc472291c93daabc81787e9d9a4be343c1bb534e77fde24",
+      "contentSha256": "54d0dda6a6f85411c347c871afcab0490203f6756cdc9f18f2e9424811c6fea7",
       "keyOrder": [
         "id",
         "keys",
@@ -727,7 +727,7 @@
           "布里吉德"
         ],
         "secondary_keys": [],
-        "comment": "邦蒂 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-BRIGHID-001_邦蒂",
         "constant": false,
         "selective": true,
         "insertion_order": 402,
@@ -774,7 +774,7 @@
       "arrayIdx": 16,
       "contentFile": "0016_XB2-CHAR-POPPI-001_珀比.md",
       "contentEol": "lf",
-      "contentSha256": "7a5e13c36efc5bedb60f6142c7371cf1e257a1c44f5c5ef50aa7f6f6124a4062",
+      "contentSha256": "875fc94fcc0bbc899f15a0b3bc935af1855c387db836952eaba2cc534079dfea",
       "keyOrder": [
         "id",
         "keys",
@@ -797,7 +797,7 @@
           "波比"
         ],
         "secondary_keys": [],
-        "comment": "珀比 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-POPPI-001_珀比",
         "constant": false,
         "selective": true,
         "insertion_order": 402,
@@ -844,7 +844,7 @@
       "arrayIdx": 17,
       "contentFile": "0017_XB2-CHAR-MORAG-001_莫拉格.md",
       "contentEol": "lf",
-      "contentSha256": "73fd2d5745c358b8f226bf08c88dd256a812cfdbba8c7e2e85dbea3dcc98051f",
+      "contentSha256": "b31eabc2d1e51e5cbc4ba3ef8ed78913eaa02ee28de78ddd99833544b0849352",
       "keyOrder": [
         "id",
         "keys",
@@ -867,7 +867,7 @@
           "梅勒芙"
         ],
         "secondary_keys": [],
-        "comment": "莫拉格 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-MORAG-001_莫拉格",
         "constant": false,
         "selective": true,
         "insertion_order": 402,
@@ -914,7 +914,7 @@
       "arrayIdx": 18,
       "contentFile": "0018_XB2-CHAR-PADRAIG-001_帕德拉伊格.md",
       "contentEol": "lf",
-      "contentSha256": "5fe22122fb36e878c892c58e49a08dc3f0e96e0eb9bc5d0713a75083ef28d2df",
+      "contentSha256": "59485c2b33bedf5ad8e0183a837819b4eadfdb87a07a0ec6f1a74a015301bfae",
       "keyOrder": [
         "id",
         "keys",
@@ -936,7 +936,7 @@
           "帕德拉伊格"
         ],
         "secondary_keys": [],
-        "comment": "帕德拉伊格 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-PADRAIG-001_帕德拉伊格",
         "constant": false,
         "selective": true,
         "insertion_order": 402,
@@ -983,7 +983,7 @@
       "arrayIdx": 19,
       "contentFile": "0019_XB2-CHAR-DUGHALL-001_杜格尔.md",
       "contentEol": "lf",
-      "contentSha256": "0b0353fa75e0bcfacc8059b1debed5dad408bbf6e4917071b9d482d7deff4991",
+      "contentSha256": "2a4f75f254605131995cee59d23666d158f1ae9a0877018080d11a9270c24a59",
       "keyOrder": [
         "id",
         "keys",
@@ -1005,7 +1005,7 @@
           "杜格尔"
         ],
         "secondary_keys": [],
-        "comment": "杜格尔 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-DUGHALL-001_杜格尔",
         "constant": false,
         "selective": true,
         "insertion_order": 402,
@@ -1052,7 +1052,7 @@
       "arrayIdx": 20,
       "contentFile": "0020_XB2-CHAR-DOLMES-001_多尔梅斯.md",
       "contentEol": "lf",
-      "contentSha256": "97285ef7379cf599ab37b692a58346e23b13d93bc138729fe95f7ae08969de38",
+      "contentSha256": "ef23ca3d77733a2ae3dc2f8d06e89c5aa25317b462ce833d0a76926f564a7f36",
       "keyOrder": [
         "id",
         "keys",
@@ -1074,7 +1074,7 @@
           "多尔梅斯"
         ],
         "secondary_keys": [],
-        "comment": "多尔梅斯 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-DOLMES-001_多尔梅斯",
         "constant": false,
         "selective": true,
         "insertion_order": 402,
@@ -1121,7 +1121,7 @@
       "arrayIdx": 21,
       "contentFile": "0021_XB2-CHAR-MYTHRA-001_光.md",
       "contentEol": "lf",
-      "contentSha256": "047789c935157646d4b06d418b21a4f821587927add7243752bde4efced06a79",
+      "contentSha256": "c38be76f1a5794cc17ca4b10a11c0b732d05b1b977a718deb723313beddc60be",
       "keyOrder": [
         "id",
         "keys",
@@ -1143,7 +1143,7 @@
           "光"
         ],
         "secondary_keys": [],
-        "comment": "光 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-MYTHRA-001_光",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1190,7 +1190,7 @@
       "arrayIdx": 22,
       "contentFile": "0022_XB2-CHAR-VANDHAM-001_范德姆.md",
       "contentEol": "lf",
-      "contentSha256": "f9390aaa182e7f257bbdf577f2cb82e7b0c2dc0f3e61cc53eaf1d1dbe31d494a",
+      "contentSha256": "9a5206359ae8cfebd0c5f7f5ea2b651955539f13f6b7d4dac9e592703afcf712",
       "keyOrder": [
         "id",
         "keys",
@@ -1213,7 +1213,7 @@
           "范达姆"
         ],
         "secondary_keys": [],
-        "comment": "范德姆 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-VANDHAM-001_范德姆",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1260,7 +1260,7 @@
       "arrayIdx": 23,
       "contentFile": "0023_XB2-CHAR-ROC-001_罗克.md",
       "contentEol": "lf",
-      "contentSha256": "4c506ca95a79ce826626dcfb521e218a3a388204bc6b18993624dc42567ecfa3",
+      "contentSha256": "d882fcd60899e0e6e95e4623790f3befd0ef2499337fd9b9b05637ae0e1079a0",
       "keyOrder": [
         "id",
         "keys",
@@ -1282,7 +1282,7 @@
           "罗克"
         ],
         "secondary_keys": [],
-        "comment": "罗克 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-ROC-001_罗克",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1329,7 +1329,7 @@
       "arrayIdx": 24,
       "contentFile": "0024_XB2-CHAR-COLE-001_科尔.md",
       "contentEol": "lf",
-      "contentSha256": "be072e768de03dc61f7269d5e7df12321d9f3a345db1509a18055d7cb07dac48",
+      "contentSha256": "0a19ab5337567ad4bed1af282a0f8094519bc96905126da491a811f2cee07a09",
       "keyOrder": [
         "id",
         "keys",
@@ -1352,7 +1352,7 @@
           "米诺斯"
         ],
         "secondary_keys": [],
-        "comment": "科尔 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-COLE-001_科尔",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1399,7 +1399,7 @@
       "arrayIdx": 25,
       "contentFile": "0025_XB2-CHAR-AKHOS-001_义经.md",
       "contentEol": "lf",
-      "contentSha256": "7db9195355a3aab059d0cdd6da0b6841100633f45af5418b0e4146a9497dbaaa",
+      "contentSha256": "50228124a18757d7444a66b8abee91660c20910466d90ca7db49e0020e6cf617",
       "keyOrder": [
         "id",
         "keys",
@@ -1421,7 +1421,7 @@
           "义经"
         ],
         "secondary_keys": [],
-        "comment": "义经 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-AKHOS-001_义经",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1468,7 +1468,7 @@
       "arrayIdx": 26,
       "contentFile": "0026_XB2-CHAR-OBRONA-001_奥布罗娜.md",
       "contentEol": "lf",
-      "contentSha256": "42459887eb71ca39d668c7a4707dfdbc9d75e1b0d4bf3145cd6f26dfa2d21ee9",
+      "contentSha256": "7ff57d8ac13d62071735daef21eb112c360e9e5cef6b2efd67778fe31c5e8c21",
       "keyOrder": [
         "id",
         "keys",
@@ -1490,7 +1490,7 @@
           "奥布罗娜"
         ],
         "secondary_keys": [],
-        "comment": "奥布罗娜 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-OBRONA-001_奥布罗娜",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1537,7 +1537,7 @@
       "arrayIdx": 27,
       "contentFile": "0027_XB2-CHAR-PATROKA-001_帕特罗卡.md",
       "contentEol": "lf",
-      "contentSha256": "13247790aa98e0b6b1510f81c6a753785eb495011583474c98c4f278604b98d1",
+      "contentSha256": "5785b2bcedb17d06ecdf1e6136e8a7ccb032f0b3109c74e376d01295420415af",
       "keyOrder": [
         "id",
         "keys",
@@ -1559,7 +1559,7 @@
           "帕特罗卡"
         ],
         "secondary_keys": [],
-        "comment": "帕特罗卡 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-PATROKA-001_帕特罗卡",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1606,7 +1606,7 @@
       "arrayIdx": 28,
       "contentFile": "0028_XB2-CHAR-SEVER-001_塞维罗.md",
       "contentEol": "lf",
-      "contentSha256": "7512c3fefede560c9f831b1d7605726996e5616195f5c9e9db06481532e39b9d",
+      "contentSha256": "26d9ef2a4bcee5e57f037642da9bbb74712a694e343f6ef7364d8bab99570e7b",
       "keyOrder": [
         "id",
         "keys",
@@ -1628,7 +1628,7 @@
           "塞维罗"
         ],
         "secondary_keys": [],
-        "comment": "塞维罗 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-SEVER-001_塞维罗",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1675,7 +1675,7 @@
       "arrayIdx": 29,
       "contentFile": "0029_XB2-CHAR-AMALTHUS-001_阿玛尔萨斯.md",
       "contentEol": "lf",
-      "contentSha256": "f3ec76367894d77166b5dfdacd8a4434b6f38c6d9adf53d12ee6b865ec98cfa6",
+      "contentSha256": "0e3fb1f63fc5407326c671360dd0cfe3edd0d18ff95b9482e3eb31419bed1388",
       "keyOrder": [
         "id",
         "keys",
@@ -1698,7 +1698,7 @@
           "玛尔贝尼"
         ],
         "secondary_keys": [],
-        "comment": "阿玛尔萨斯 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-AMALTHUS-001_阿玛尔萨斯",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1745,7 +1745,7 @@
       "arrayIdx": 30,
       "contentFile": "0030_XB2-CHAR-IONA-001_伊奥娜.md",
       "contentEol": "lf",
-      "contentSha256": "31616e5efe24c5198e5e07a44bfcd1f074a582c31699b1ddc3a0f3b74480654f",
+      "contentSha256": "e592209e7730647d87d8180ff05c6898958512084e98cfb407ca176db8a16ace",
       "keyOrder": [
         "id",
         "keys",
@@ -1767,7 +1767,7 @@
           "伊奥娜"
         ],
         "secondary_keys": [],
-        "comment": "伊奥娜 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-IONA-001_伊奥娜",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1814,7 +1814,7 @@
       "arrayIdx": 31,
       "contentFile": "0031_XB2-CHAR-UMON-001_乌蒙.md",
       "contentEol": "lf",
-      "contentSha256": "110f211a9f677d5e39c66ac82a67868d9ecabb62b93e154bd272a06b2239fa40",
+      "contentSha256": "379f617b6dce2ade50c4e29e5fdf4d858d47591f1edb32597cc19b7b162d9643",
       "keyOrder": [
         "id",
         "keys",
@@ -1836,7 +1836,7 @@
           "乌蒙"
         ],
         "secondary_keys": [],
-        "comment": "乌蒙 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-UMON-001_乌蒙",
         "constant": false,
         "selective": true,
         "insertion_order": 403,
@@ -1883,7 +1883,7 @@
       "arrayIdx": 32,
       "contentFile": "0032_XB2-CHAR-FAN-001_凡·拉·诺恩.md",
       "contentEol": "lf",
-      "contentSha256": "9416c93ab8aaed4a2be82caeb80a132d2efd14f4916c03b29554bcb3ea4945f7",
+      "contentSha256": "b9fe8252fb95d7df405f125bb1102052f649795ffcd3b0fd91d28d9f437ca5a8",
       "keyOrder": [
         "id",
         "keys",
@@ -1903,11 +1903,10 @@
         "keys": [
           "XB2-CHAR-FAN-001",
           "凡·拉·诺恩",
-          "霞",
-          "雾"
+          "霞"
         ],
         "secondary_keys": [],
-        "comment": "凡·拉·诺恩 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-FAN-001_凡·拉·诺恩",
         "constant": false,
         "selective": true,
         "insertion_order": 404,
@@ -1954,7 +1953,7 @@
       "arrayIdx": 33,
       "contentFile": "0033_XB2-CHAR-AEGAEON-001_艾盖翁.md",
       "contentEol": "lf",
-      "contentSha256": "90618a869fed4287937411512078b89acaa67be88ada10c11e7f240f912fc87c",
+      "contentSha256": "4c17f21cafae79d20a94309ecb996651ac4fce9e55934f16e68ad656c3fe919f",
       "keyOrder": [
         "id",
         "keys",
@@ -1976,7 +1975,7 @@
           "艾盖翁"
         ],
         "secondary_keys": [],
-        "comment": "艾盖翁 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-AEGAEON-001_艾盖翁",
         "constant": false,
         "selective": true,
         "insertion_order": 404,
@@ -2023,7 +2022,7 @@
       "arrayIdx": 34,
       "contentFile": "0034_XB2-CHAR-MIKHAIL-001_米哈伊尔.md",
       "contentEol": "lf",
-      "contentSha256": "9824d63e6c6e577e2285fc6aaf88ca2e8b95e4557980f8692304a23425a39b91",
+      "contentSha256": "9f39d36c88fc006d8d1d5b2f0c397bf83c7e009e2a3d2deb25e7971eb307b46c",
       "keyOrder": [
         "id",
         "keys",
@@ -2046,7 +2045,7 @@
           "佐田彦"
         ],
         "secondary_keys": [],
-        "comment": "米哈伊尔 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-MIKHAIL-001_米哈伊尔",
         "constant": false,
         "selective": true,
         "insertion_order": 404,
@@ -2093,7 +2092,7 @@
       "arrayIdx": 35,
       "contentFile": "0035_XB2-CHAR-PERDIDO-001_佩尔迪多.md",
       "contentEol": "lf",
-      "contentSha256": "a4446194755a8d661ff1e88e7827c5590872c9fc362f8299d3a2fdeee20d32ce",
+      "contentSha256": "af414ee52921c1e5fb6e42c55bab11a8b71edce84cde1e4ed64dc1761bfcfbeb",
       "keyOrder": [
         "id",
         "keys",
@@ -2115,7 +2114,7 @@
           "佩尔迪多"
         ],
         "secondary_keys": [],
-        "comment": "佩尔迪多 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-PERDIDO-001_佩尔迪多",
         "constant": false,
         "selective": true,
         "insertion_order": 404,
@@ -2162,7 +2161,7 @@
       "arrayIdx": 36,
       "contentFile": "0036_XB2-CHAR-CRESSIDUS-001_克雷西杜斯.md",
       "contentEol": "lf",
-      "contentSha256": "7c31827a53c979dc4ecb066f2766389f0aa197f456681d15dfe30f3cfd0320ec",
+      "contentSha256": "9155c1f3703cd3683297e24f9bdcef7b7f8c531a286e1959698a6612954d6398",
       "keyOrder": [
         "id",
         "keys",
@@ -2184,7 +2183,7 @@
           "克雷西杜斯"
         ],
         "secondary_keys": [],
-        "comment": "克雷西杜斯 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-CRESSIDUS-001_克雷西杜斯",
         "constant": false,
         "selective": true,
         "insertion_order": 404,
@@ -2231,7 +2230,7 @@
       "arrayIdx": 37,
       "contentFile": "0037_XB2-CHAR-MUIMUI-001_穆伊穆伊.md",
       "contentEol": "lf",
-      "contentSha256": "16405defa1b4d42cd103cd2c5e4ecafb725282a2d55003ffae3caf397583c7f4",
+      "contentSha256": "031c1b1c0ef7505701e93ca3189a97bcaa51051199921c5e2d9a1b158c44842b",
       "keyOrder": [
         "id",
         "keys",
@@ -2253,7 +2252,7 @@
           "穆伊穆伊"
         ],
         "secondary_keys": [],
-        "comment": "穆伊穆伊 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-MUIMUI-001_穆伊穆伊",
         "constant": false,
         "selective": true,
         "insertion_order": 404,
@@ -2300,7 +2299,7 @@
       "arrayIdx": 38,
       "contentFile": "0038_XB2-CHAR-TATAZO-001_塔塔佐.md",
       "contentEol": "lf",
-      "contentSha256": "19e3ad6fd4fbdb2911fc2b44c7ba5b6b1ab84a7e1c16cf215314b68b8688907a",
+      "contentSha256": "422a4a57ea787e8d7d4c2f34fb9636add5c5b809b9709e06b9d86f92e2d9b91b",
       "keyOrder": [
         "id",
         "keys",
@@ -2322,7 +2321,7 @@
           "塔塔佐"
         ],
         "secondary_keys": [],
-        "comment": "塔塔佐 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-TATAZO-001_塔塔佐",
         "constant": false,
         "selective": true,
         "insertion_order": 404,
@@ -2369,7 +2368,7 @@
       "arrayIdx": 39,
       "contentFile": "0039_XB2-CHAR-NIALL-001_尼奥尔.md",
       "contentEol": "lf",
-      "contentSha256": "15fdb5a1772e19fd3ed280cd20f19e6cb9d556b0883f7d8b18e1399c72f5cf1a",
+      "contentSha256": "fe991ab16949161bf99ec4f252ac19b9e121082e804cdc85803439cf6d24252e",
       "keyOrder": [
         "id",
         "keys",
@@ -2392,7 +2391,7 @@
           "尼亚尔"
         ],
         "secondary_keys": [],
-        "comment": "尼奥尔 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-NIALL-001_尼奥尔",
         "constant": false,
         "selective": true,
         "insertion_order": 404,
@@ -2439,7 +2438,7 @@
       "arrayIdx": 40,
       "contentFile": "0040_XB2-CHAR-RAQURA-001_拉库拉.md",
       "contentEol": "lf",
-      "contentSha256": "edafcaf235760bb54aa63e01a18647e56dd6e142f805b7600a8ab07b0eba3d89",
+      "contentSha256": "8f797baaa7b2ac9b93d26434aa85e47fe53840ac83cdcee156b36d4a1c228beb",
       "keyOrder": [
         "id",
         "keys",
@@ -2461,7 +2460,7 @@
           "拉库拉"
         ],
         "secondary_keys": [],
-        "comment": "拉库拉 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-RAQURA-001_拉库拉",
         "constant": false,
         "selective": true,
         "insertion_order": 404,
@@ -2508,7 +2507,7 @@
       "arrayIdx": 41,
       "contentFile": "0041_XB2-CHAR-RHYS-001_里斯.md",
       "contentEol": "lf",
-      "contentSha256": "dbb9c27f8cb37df55aa6b16e5501a5a09cdf498d2df04fe72c5bcd140317a656",
+      "contentSha256": "79a68bb1eb4a4cff74c467522d4ca2dc8b6f13b41db40c449d570a1f8f1d0822",
       "keyOrder": [
         "id",
         "keys",
@@ -2530,7 +2529,7 @@
           "里斯"
         ],
         "secondary_keys": [],
-        "comment": "里斯 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-RHYS-001_里斯",
         "constant": false,
         "selective": true,
         "insertion_order": 404,
@@ -2577,7 +2576,7 @@
       "arrayIdx": 42,
       "contentFile": "0042_XB2-CHAR-ZEKE-001_齐格.md",
       "contentEol": "lf",
-      "contentSha256": "d4038e75aca9d806ce5e4c51f48ec58a51d0c9924b6ffd6666f89f1892ac3189",
+      "contentSha256": "fde826dab2286a8e63b2fdccce5dae0182883eca4d3db434ced7d72069824e3b",
       "keyOrder": [
         "id",
         "keys",
@@ -2601,7 +2600,7 @@
           "泽克"
         ],
         "secondary_keys": [],
-        "comment": "齐格 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-ZEKE-001_齐格",
         "constant": false,
         "selective": true,
         "insertion_order": 405,
@@ -2648,7 +2647,7 @@
       "arrayIdx": 43,
       "contentFile": "0043_XB2-CHAR-PANDORIA-001_潘多莉亚.md",
       "contentEol": "lf",
-      "contentSha256": "92d329804972fb822ba52523429c4c9636d81b538880e737521b2eac8cd02885",
+      "contentSha256": "e55a9543e9c220da39b40b12db7ee525e50299dfbac97fec55f4bf85764c51cd",
       "keyOrder": [
         "id",
         "keys",
@@ -2670,7 +2669,7 @@
           "潘多莉亚"
         ],
         "secondary_keys": [],
-        "comment": "潘多莉亚 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-PANDORIA-001_潘多莉亚",
         "constant": false,
         "selective": true,
         "insertion_order": 405,
@@ -2717,7 +2716,7 @@
       "arrayIdx": 44,
       "contentFile": "0044_XB2-CHAR-CORINNE-001_科琳.md",
       "contentEol": "lf",
-      "contentSha256": "94caedf3a0bb305b504d7209a1b90e990fc3699404f508dcb6d3a674b634b090",
+      "contentSha256": "ee0e14e66e3d8672a8e00a7934d764b6eed11ef85ad2e0f840ed8da77df9c218",
       "keyOrder": [
         "id",
         "keys",
@@ -2739,7 +2738,7 @@
           "科琳"
         ],
         "secondary_keys": [],
-        "comment": "科琳 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-CORINNE-001_科琳",
         "constant": false,
         "selective": true,
         "insertion_order": 405,
@@ -2786,7 +2785,7 @@
       "arrayIdx": 45,
       "contentFile": "0045_XB2-CHAR-EULOGIMENOS-001_欧罗基梅诺斯.md",
       "contentEol": "lf",
-      "contentSha256": "971121cf0cf2f7e69a42e84b580ed6a3ac473760b9de95577b4cb720363b3b21",
+      "contentSha256": "3d6a8fd7b6ad0405b79d8206af401977beb4dbc78a564de1fd4758d9bd82d74b",
       "keyOrder": [
         "id",
         "keys",
@@ -2808,7 +2807,7 @@
           "欧罗基梅诺斯"
         ],
         "secondary_keys": [],
-        "comment": "欧罗基梅诺斯 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-EULOGIMENOS-001_欧罗基梅诺斯",
         "constant": false,
         "selective": true,
         "insertion_order": 405,
@@ -2855,7 +2854,7 @@
       "arrayIdx": 46,
       "contentFile": "0046_XB2-CHAR-ADDAM-001_阿德尔.md",
       "contentEol": "lf",
-      "contentSha256": "e8a8eec3c92b739a46d0e2763f735153dd40c895ba31859e11efa666ffabc430",
+      "contentSha256": "2d6af84cc0dcfda764ea294d305f640a7f618daabc3fe6b01769605cbaf01e56",
       "keyOrder": [
         "id",
         "keys",
@@ -2877,7 +2876,7 @@
           "阿德尔"
         ],
         "secondary_keys": [],
-        "comment": "阿德尔 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-ADDAM-001_阿德尔",
         "constant": false,
         "selective": true,
         "insertion_order": 405,
@@ -2924,7 +2923,7 @@
       "arrayIdx": 47,
       "contentFile": "0047_XB2-CHAR-LORA-001_劳拉.md",
       "contentEol": "lf",
-      "contentSha256": "38c962279707f54b4e827da10a64d86bcb79daed40ebfd92f7c01d607a976445",
+      "contentSha256": "a8fc02c17678b0d7c31f30bd1691615108f59b2b47281887a51841d8690592db",
       "keyOrder": [
         "id",
         "keys",
@@ -2946,7 +2945,7 @@
           "劳拉"
         ],
         "secondary_keys": [],
-        "comment": "劳拉 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-LORA-001_劳拉",
         "constant": false,
         "selective": true,
         "insertion_order": 405,
@@ -2993,7 +2992,7 @@
       "arrayIdx": 48,
       "contentFile": "0048_XB2-CHAR-HUGO-001_胡戈.md",
       "contentEol": "lf",
-      "contentSha256": "a7a8fa0985edb561985bf2ec6bbc85aa1b2aef855a71a0b3a5709415b2a22886",
+      "contentSha256": "5f54cc57e54488799db6e775c065c221ded408c8f96e8aeb4444691d5121423a",
       "keyOrder": [
         "id",
         "keys",
@@ -3015,7 +3014,7 @@
           "胡戈"
         ],
         "secondary_keys": [],
-        "comment": "胡戈 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-HUGO-001_胡戈",
         "constant": false,
         "selective": true,
         "insertion_order": 405,
@@ -3062,7 +3061,7 @@
       "arrayIdx": 49,
       "contentFile": "0049_XB2-CHAR-MILTON-001_米尔顿.md",
       "contentEol": "lf",
-      "contentSha256": "9d0099d07764f051c5e394e7aa9e825eda2af8da012fee3c83cbe8d1b9f99859",
+      "contentSha256": "1b9000b277b810fbc81c2f7ac0dcc92f41fbda379571b3abbbd1e866cbbe1b75",
       "keyOrder": [
         "id",
         "keys",
@@ -3084,7 +3083,7 @@
           "米尔顿"
         ],
         "secondary_keys": [],
-        "comment": "米尔顿 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-MILTON-001_米尔顿",
         "constant": false,
         "selective": true,
         "insertion_order": 405,
@@ -3131,7 +3130,7 @@
       "arrayIdx": 50,
       "contentFile": "0050_XB2-CHAR-NIRANIRA-001_尼拉尼拉.md",
       "contentEol": "lf",
-      "contentSha256": "620999c76b2d343423b6bf16be2cfa4a2249a3a28dce1b40c4700681f922847e",
+      "contentSha256": "b5bc0a0c7e9daec707974aaec9ad3d38d52e8e5d0990ac89a3db39e01e10d24a",
       "keyOrder": [
         "id",
         "keys",
@@ -3153,7 +3152,7 @@
           "尼拉尼拉"
         ],
         "secondary_keys": [],
-        "comment": "尼拉尼拉 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-NIRANIRA-001_尼拉尼拉",
         "constant": false,
         "selective": true,
         "insertion_order": 406,
@@ -3200,7 +3199,7 @@
       "arrayIdx": 51,
       "contentFile": "0051_XB2-CHAR-PNEUMA-001_佩涅玛.md",
       "contentEol": "lf",
-      "contentSha256": "e3c83366b8b9feeab0571c05e44f39ef5950b105bebaee53f68ff4e161089087",
+      "contentSha256": "9cbb765a2622a11b9ae855341328627ea829d5262afd9e417c93b900b949208d",
       "keyOrder": [
         "id",
         "keys",
@@ -3223,7 +3222,7 @@
           "普内玛"
         ],
         "secondary_keys": [],
-        "comment": "佩涅玛 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-PNEUMA-001_佩涅玛",
         "constant": false,
         "selective": true,
         "insertion_order": 407,
@@ -3270,7 +3269,7 @@
       "arrayIdx": 52,
       "contentFile": "0052_XB2-CHAR-GALEA-001_盖莉亚.md",
       "contentEol": "lf",
-      "contentSha256": "05e6aae8e1778e029261fa81838ff181c9a9600deccca6302ff4c8ae09cce92e",
+      "contentSha256": "5c5cbc69f76edbbdb9643bb02304d0ce1145cb1eeb1fb97e699ab1bf7b54c86b",
       "keyOrder": [
         "id",
         "keys",
@@ -3292,7 +3291,7 @@
           "盖莉亚"
         ],
         "secondary_keys": [],
-        "comment": "盖莉亚 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-GALEA-001_盖莉亚",
         "constant": false,
         "selective": true,
         "insertion_order": 410,
@@ -3339,7 +3338,7 @@
       "arrayIdx": 53,
       "contentFile": "0053_XB2-CHAR-KLAUS-001_克劳斯.md",
       "contentEol": "lf",
-      "contentSha256": "ec75b2ad9a231b36df949d17268c33a488474a809ae0f8ef597902ff4f138589",
+      "contentSha256": "ccb3d880822906b7b01dc088b1022cc848d867461218816314592d1a97ab6200",
       "keyOrder": [
         "id",
         "keys",
@@ -3362,7 +3361,7 @@
           "建筑师"
         ],
         "secondary_keys": [],
-        "comment": "克劳斯 [Pro]",
+        "comment": "[本体][XB2][角色·详]XB2-CHAR-KLAUS-001_克劳斯",
         "constant": false,
         "selective": true,
         "insertion_order": 410,

@@ -8,7 +8,7 @@
       "arrayIdx": 305,
       "contentFile": "0305_TORNA-LOC-C01-001_阿拉斯·伊拉王国-伊拉王国森林-边境林道-灭灾后营地-救援集结点.md",
       "contentEol": "lf",
-      "contentSha256": "aaa91ff893194a44743191f03a3cc735df8f9fba170e8086d82c5c8f2df2e4e1",
+      "contentSha256": "f533e9b74117222657b0ca6ba3590582312c9b9c48fed7041f21af97250d79cb",
       "keyOrder": [
         "id",
         "keys",
@@ -31,7 +31,7 @@
           "第一章 灭灾后的阿拉斯"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-LOC-C01-001·C01·地点] 阿拉斯·伊拉王国-伊拉王国森林-边境林道-灭灾后营地-救援集结点",
+        "comment": "[本体][TORNA][地点]TORNA-LOC-C01-001_阿拉斯·伊拉王国-伊拉王国森林-边境林道-灭灾后营地-救援集结点",
         "constant": false,
         "selective": true,
         "insertion_order": 121,
@@ -78,7 +78,7 @@
       "arrayIdx": 306,
       "contentFile": "0306_TORNA-LOC-C02-001_阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所.md",
       "contentEol": "lf",
-      "contentSha256": "aa2bd9e6a9ee640dc971f623992be5167559977767645509211b310d7618db0e",
+      "contentSha256": "8216a74ab648e6e43378dd309c02e2593034cce7b69470f02e6c66a838535fad",
       "keyOrder": [
         "id",
         "keys",
@@ -101,7 +101,7 @@
           "第二章 劳拉与真"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-LOC-C02-001·C02·地点] 阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所",
+        "comment": "[本体][TORNA][地点]TORNA-LOC-C02-001_阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所",
         "constant": false,
         "selective": true,
         "insertion_order": 122,
@@ -148,7 +148,7 @@
       "arrayIdx": 307,
       "contentFile": "0307_TORNA-LOC-C03-001_阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地.md",
       "contentEol": "lf",
-      "contentSha256": "8f74c38df3440d06fb6e8c92730f1a69311f4a3392840937dab80aa720db591a",
+      "contentSha256": "66b096ccb56361c1bd00b0b30356839bdff2e5128d46e48a4ed1a24bce73e4e8",
       "keyOrder": [
         "id",
         "keys",
@@ -171,7 +171,7 @@
           "第三章 阿德尔与光"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-LOC-C03-001·C03·地点] 阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地",
+        "comment": "[本体][TORNA][地点]TORNA-LOC-C03-001_阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地",
         "constant": false,
         "selective": true,
         "insertion_order": 123,
@@ -218,7 +218,7 @@
       "arrayIdx": 308,
       "contentFile": "0308_TORNA-LOC-C04-001_古尔莫特-古拉领-托里戈斯-城镇中心-追查路线.md",
       "contentEol": "lf",
-      "contentSha256": "a5c762483a9d14365767107795a6bb8f3776c118ede01381db584012c7e64e63",
+      "contentSha256": "ac7ff840b73a46509ad89ef8bbc7f68949198630723c5c3cbbcec93be75028d8",
       "keyOrder": [
         "id",
         "keys",
@@ -241,7 +241,7 @@
           "第四章 托里戈斯追查"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-LOC-C04-001·C04·地点] 古尔莫特-古拉领-托里戈斯-城镇中心-追查路线",
+        "comment": "[本体][TORNA][地点]TORNA-LOC-C04-001_古尔莫特-古拉领-托里戈斯-城镇中心-追查路线",
         "constant": false,
         "selective": true,
         "insertion_order": 124,
@@ -288,7 +288,7 @@
       "arrayIdx": 309,
       "contentFile": "0309_TORNA-LOC-C05-001_阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢.md",
       "contentEol": "lf",
-      "contentSha256": "0d9b56f1f2a1ade8828bfbd4ac15fb35b2cd9e8592d57dc3b4e857fe12b12553",
+      "contentSha256": "c909c11e803efaef546dfc2fd8b24527892bde0fd4af54e6dc26ea089eff8f93",
       "keyOrder": [
         "id",
         "keys",
@@ -311,7 +311,7 @@
           "第五章 伊拉保卫战"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-LOC-C05-001·C05·地点] 阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢",
+        "comment": "[本体][TORNA][地点]TORNA-LOC-C05-001_阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢",
         "constant": false,
         "selective": true,
         "insertion_order": 125,
@@ -358,7 +358,7 @@
       "arrayIdx": 310,
       "contentFile": "0310_TORNA-LOC-C06-001_伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢.md",
       "contentEol": "lf",
-      "contentSha256": "95dcf50252bc537b88aeb4e70901cc8e844cde71827869a46a68da65a3364a6a",
+      "contentSha256": "68303383a04f0f4c141325388043a6642d0bd34e0ee926810882326fedf2a85c",
       "keyOrder": [
         "id",
         "keys",
@@ -381,7 +381,7 @@
           "第六章 巨神兽觉醒"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-LOC-C06-001·C06·地点] 伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢",
+        "comment": "[本体][TORNA][地点]TORNA-LOC-C06-001_伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢",
         "constant": false,
         "selective": true,
         "insertion_order": 126,
@@ -428,7 +428,7 @@
       "arrayIdx": 311,
       "contentFile": "0311_TORNA-LOC-C07-001_阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所.md",
       "contentEol": "lf",
-      "contentSha256": "5b31460e78895db734d3794a9154c13f601f59b25bec8518b4180709b2be48fb",
+      "contentSha256": "66fce427a1ebec969b858a6cdc6279eeaf8dfc9d1593c0c1aae6f547a3f4c422",
       "keyOrder": [
         "id",
         "keys",
@@ -451,7 +451,7 @@
           "第七章 奥雷斯科毁灭"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-LOC-C07-001·C07·地点] 阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所",
+        "comment": "[本体][TORNA][地点]TORNA-LOC-C07-001_阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所",
         "constant": false,
         "selective": true,
         "insertion_order": 127,
@@ -498,7 +498,7 @@
       "arrayIdx": 312,
       "contentFile": "0312_TORNA-LOC-C08-001_阿拉斯·伊拉王国-海伯村-村落边缘-真隐居处-食人种觉醒地.md",
       "contentEol": "lf",
-      "contentSha256": "2a549f96942154760329d3e8f5aa1a6d5763c251ec2e14e861720d26055d2a0f",
+      "contentSha256": "8b7957457efe548aa2c288a1d224dc03321482e3d7aa6fe133a08afad5e31d92",
       "keyOrder": [
         "id",
         "keys",
@@ -521,7 +521,7 @@
           "第八章 真成为食人种"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-LOC-C08-001·C08·地点] 阿拉斯·伊拉王国-海伯村-村落边缘-真隐居处-食人种觉醒地",
+        "comment": "[本体][TORNA][地点]TORNA-LOC-C08-001_阿拉斯·伊拉王国-海伯村-村落边缘-真隐居处-食人种觉醒地",
         "constant": false,
         "selective": true,
         "insertion_order": 128,

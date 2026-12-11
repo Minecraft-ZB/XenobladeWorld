@@ -8,7 +8,7 @@
       "arrayIdx": 84,
       "contentFile": "0084_TORNA-CHAR-LORA-001_劳拉.md",
       "contentEol": "lf",
-      "contentSha256": "9bd369b2b00790d06bcd6abf7fa62ae6bb0e429768c9c2a1b820f9999f8b8a61",
+      "contentSha256": "e8e807175995576582a3a64af734287407b74668cf48b8c9ac6d6b0bfcf5c413",
       "keyOrder": [
         "id",
         "keys",
@@ -30,7 +30,7 @@
           "劳拉"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-LORA-001·详细] 劳拉",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-LORA-001_劳拉",
         "constant": false,
         "selective": true,
         "insertion_order": 500,
@@ -77,7 +77,7 @@
       "arrayIdx": 85,
       "contentFile": "0085_TORNA-CHAR-ADDAM-001_阿德尔.md",
       "contentEol": "lf",
-      "contentSha256": "5449e3a6173281c5b24fc53ba7a6be225637d04ad6805b4b242518024e3ca49c",
+      "contentSha256": "99670e5c1d7caa00798060e157f3675c6e5ba5e9402df9928df29e4b589eed55",
       "keyOrder": [
         "id",
         "keys",
@@ -99,7 +99,7 @@
           "阿德尔"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-ADDAM-001·详细] 阿德尔",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-ADDAM-001_阿德尔",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -146,7 +146,7 @@
       "arrayIdx": 86,
       "contentFile": "0086_TORNA-CHAR-HUGO-001_雨果.md",
       "contentEol": "lf",
-      "contentSha256": "8ea18cb6bc70f55947e571a2119e813973dc8bfbdaf395d8b727563e44017e1d",
+      "contentSha256": "e3decd3c5bb8cf09587d123e0c565d71e59721a3adee4e5495c233b599145aab",
       "keyOrder": [
         "id",
         "keys",
@@ -169,7 +169,7 @@
           "胡戈"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-HUGO-001·详细] 雨果",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-HUGO-001_雨果",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -216,7 +216,7 @@
       "arrayIdx": 87,
       "contentFile": "0087_TORNA-CHAR-HAZE-001_霞.md",
       "contentEol": "lf",
-      "contentSha256": "34ce5a2940a87bb35027219f9d791473de6fb0f28fe8a8a9d6f6be2c6d6e0a82",
+      "contentSha256": "46dc8743fc434417c2e22d1c1961873bad33817728412cf914624ca1477581f7",
       "keyOrder": [
         "id",
         "keys",
@@ -239,7 +239,7 @@
           "海兹"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-HAZE-001·详细] 霞",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-HAZE-001_霞",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -286,7 +286,7 @@
       "arrayIdx": 88,
       "contentFile": "0088_TORNA-CHAR-MIKHAIL-001_米哈伊尔.md",
       "contentEol": "lf",
-      "contentSha256": "ab5bbf17456bb2e79cddf3f0581a8de4ec5f9604142cd38c2f037c396f326062",
+      "contentSha256": "8f6bc99c27f89fe5d7a81fbcedcf09349ed113bcbf8645dcc59bc5cc1eb96d7c",
       "keyOrder": [
         "id",
         "keys",
@@ -308,7 +308,7 @@
           "米哈伊尔"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-MIKHAIL-001·详细] 米哈伊尔",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-MIKHAIL-001_米哈伊尔",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -355,7 +355,7 @@
       "arrayIdx": 89,
       "contentFile": "0089_TORNA-CHAR-MINOTH-001_米诺斯.md",
       "contentEol": "lf",
-      "contentSha256": "16b9e82cc7b7f4ffffe66d8c7485743e46a6dd4710c932326e98e5af7e48b18a",
+      "contentSha256": "a65e73739cd2a61d3ba98632e802e4965b51ba823c4a1789d3bd3916a20a3a44",
       "keyOrder": [
         "id",
         "keys",
@@ -377,7 +377,7 @@
           "米诺斯"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-MINOTH-001·详细] 米诺斯",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-MINOTH-001_米诺斯",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -424,7 +424,7 @@
       "arrayIdx": 90,
       "contentFile": "0090_TORNA-CHAR-GORT-001_戈尔特.md",
       "contentEol": "lf",
-      "contentSha256": "9811c88b941d79112edf2a93b3512e6da07856483f84c94e489ae7d60384a171",
+      "contentSha256": "a57c301e57161ec681dd4e5be54bbbea48a674855c37df251b9474f10acba548",
       "keyOrder": [
         "id",
         "keys",
@@ -447,7 +447,7 @@
           "蓝拳"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-GORT-001·详细] 戈尔特",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-GORT-001_戈尔特",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -494,7 +494,7 @@
       "arrayIdx": 91,
       "contentFile": "0091_TORNA-CHAR-ZETTAR-001_泽塔尔.md",
       "contentEol": "lf",
-      "contentSha256": "0d3653f971f665cefee6f44575f5490d43cd3b3b31309f7cff52917e0dc5cab6",
+      "contentSha256": "68d66f6a553b46fbe1c1803b9b2c6ef45ce42fbc2231faeca6df2e2082486249",
       "keyOrder": [
         "id",
         "keys",
@@ -516,7 +516,7 @@
           "泽塔尔"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-ZETTAR-001·详细] 泽塔尔",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-ZETTAR-001_泽塔尔",
         "constant": false,
         "selective": true,
         "insertion_order": 481,
@@ -563,7 +563,7 @@
       "arrayIdx": 8,
       "contentFile": "1336_TORNA-CHAR-JIN-001_真.md",
       "contentEol": "lf",
-      "contentSha256": "cf8fee0a54f3f334e4da99e0d6ba121865fada7d40e1510546c5ba5f92335b72",
+      "contentSha256": "9e6a942c0a02354ee187b497f15c92ae4738cd7e1ede84d3be7e6dea57abea98",
       "keyOrder": [
         "id",
         "keys",
@@ -586,7 +586,7 @@
           "伊拉之刃真"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-JIN-001·详细] 真",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-JIN-001_真",
         "constant": false,
         "selective": true,
         "insertion_order": 500,
@@ -633,7 +633,7 @@
       "arrayIdx": 9,
       "contentFile": "1338_TORNA-CHAR-MYTHRA-001_光.md",
       "contentEol": "lf",
-      "contentSha256": "f7092c675edf819e0e879f1d4ca970f9eae51dd3d3639c5e3cdcf7ac3c7aad4b",
+      "contentSha256": "79e5c4069e5a0f4a3ea648e57372c981d5ed52ccca47566e1eefa4ae179592af",
       "keyOrder": [
         "id",
         "keys",
@@ -657,7 +657,7 @@
           "Mythra"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-MYTHRA-001·详细] 光",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-MYTHRA-001_光",
         "constant": false,
         "selective": true,
         "insertion_order": 500,
@@ -704,7 +704,7 @@
       "arrayIdx": 10,
       "contentFile": "1340_TORNA-CHAR-MALOS-001_灭.md",
       "contentEol": "lf",
-      "contentSha256": "74b4b3500d4c2324fdc4846cd2813f144ab7667c5cf8fff6c0d03bc65efbafe1",
+      "contentSha256": "566b6ed0f016edd9025b4a7081180e8244992e7847d9047476e7ab6415b37055",
       "keyOrder": [
         "id",
         "keys",
@@ -728,7 +728,7 @@
           "天之圣杯灭"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-MALOS-001·详细] 灭",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-MALOS-001_灭",
         "constant": false,
         "selective": true,
         "insertion_order": 500,
@@ -775,7 +775,7 @@
       "arrayIdx": 11,
       "contentFile": "1342_TORNA-CHAR-AMALTHUS-001_阿玛尔萨斯.md",
       "contentEol": "lf",
-      "contentSha256": "e9aa540b0f8c72988a55e601921f2f2cd0621fff74789ec6a3770dd158bcaebd",
+      "contentSha256": "efca3b37be74bcce9eca52424d41d8d3bf034e97f5026dd63f96d360c146864d",
       "keyOrder": [
         "id",
         "keys",
@@ -799,7 +799,7 @@
           "副教皇阿玛尔萨斯"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-AMALTHUS-001·详细] 阿玛尔萨斯",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-AMALTHUS-001_阿玛尔萨斯",
         "constant": false,
         "selective": true,
         "insertion_order": 500,
@@ -846,7 +846,7 @@
       "arrayIdx": 12,
       "contentFile": "1344_TORNA-CHAR-AZURDA-001_阿祖尔达.md",
       "contentEol": "lf",
-      "contentSha256": "dda275d0fd0382e03e2852c0b231d5cab9d25761e22b83bec868288812f540f8",
+      "contentSha256": "92c4c6136c6dfa6b38d3f2acecd27a8d666fea7fae6dca72a676f93a4e6b04c1",
       "keyOrder": [
         "id",
         "keys",
@@ -870,7 +870,7 @@
           "阿祖尔达大叔"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-AZURDA-001·详细] 阿祖尔达",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-AZURDA-001_阿祖尔达",
         "constant": false,
         "selective": true,
         "insertion_order": 500,
@@ -917,7 +917,7 @@
       "arrayIdx": 13,
       "contentFile": "1346_TORNA-CHAR-BRIGHID-001_邦蒂.md",
       "contentEol": "lf",
-      "contentSha256": "67c8ca9b7f691fd9b8b5d693fd586007108949b83f857cf765793ae998e0cb87",
+      "contentSha256": "815258d81f3568f1d7914a4c19a206bf3f18d9d941e73934f4c7115581fab7f6",
       "keyOrder": [
         "id",
         "keys",
@@ -941,7 +941,7 @@
           "布里吉德"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-BRIGHID-001·详细] 邦蒂",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-BRIGHID-001_邦蒂",
         "constant": false,
         "selective": true,
         "insertion_order": 500,
@@ -988,7 +988,7 @@
       "arrayIdx": 14,
       "contentFile": "1348_TORNA-CHAR-AEGAEON-001_艾盖翁.md",
       "contentEol": "lf",
-      "contentSha256": "078bbbb9ee2f41b642376f9e67b86be6163507ce1692fd33aba380e808b9314c",
+      "contentSha256": "feeb67b85bf969340f392867f71bdecbe0f722275caa75c2bb606436520921f1",
       "keyOrder": [
         "id",
         "keys",
@@ -1012,7 +1012,7 @@
           "埃该翁"
         ],
         "secondary_keys": [],
-        "comment": "[TORNA-CHAR-AEGAEON-001·详细] 艾盖翁",
+        "comment": "[本体][TORNA][角色·详]TORNA-CHAR-AEGAEON-001_艾盖翁",
         "constant": false,
         "selective": true,
         "insertion_order": 500,
