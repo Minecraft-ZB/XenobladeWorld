@@ -64,6 +64,209 @@
       'https://static.wikia.nocookie.net/xenoblade/images/1/15/NSO_Pneuma_Character_Icon.png/revision/latest?cb=20250130031344',
     ]),
   });
+  const CARTETHYIA_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://pic.91qubaobao.com/i/dcd2bHXcfA3x.webp',
+      'https://pic.91qubaobao.com/i/4RrkV9jxQJR2.webp',
+    ]),
+    avatars: Object.freeze([
+      'https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp',
+    ]),
+  });
+  const FLEURDELYS_VISUAL_ASSETS = Object.freeze({
+    portraits: Object.freeze([
+      'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp',
+      'https://pic.91qubaobao.com/i/i2xzxa0lwK0f.webp',
+    ]),
+    avatars: Object.freeze([
+      'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp',
+    ]),
+  });
+  const GUEST_REGISTRY = Object.freeze({
+    'GUEST-CHAR-CARTETHYIA-001': Object.freeze({
+      id: 'GUEST-CHAR-CARTETHYIA-001',
+      roleId: 'GUEST-CHAR-CARTETHYIA-001',
+      name: '卡提希娅',
+      fullName: '卡提希娅 / 芙露德莉斯',
+      originWork: '异域来客 · 风潮双形态',
+      rarity: 'SSR',
+      tags: Object.freeze(['异域来客', '双形态', 'SSR']),
+      defaultFormId: 'cartethyia',
+      summary: '坠入异度时空裂缝的流浪骑士。体内共栖娇小灵动的少女「卡提希娅」与风潮圣女「芙露德莉斯」双形态，切形态时好感、信任、情欲与记忆完全互通保留。',
+      starterDefaults: Object.freeze({
+        affection: 20,
+        trust: 30,
+        desire: 0,
+        presence: true,
+      }),
+      forms: Object.freeze({
+        cartethyia: Object.freeze({
+          formId: 'cartethyia',
+          label: '卡提希娅',
+          displayName: '卡提希娅',
+          shortLabel: '卡提希娅',
+          title: '流浪骑士',
+          roles: Object.freeze(['异域来客', '流浪骑士']),
+          gender: '女',
+          accentColor: '#8FC7E8',
+          wbProId: 1365,
+          wbLiteId: 1367,
+          wbPairId: 'GUEST-CHAR-CARTETHYIA-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp',
+          avatars: CARTETHYIA_VISUAL_ASSETS.avatars,
+          portraitUrl: 'https://pic.91qubaobao.com/i/dcd2bHXcfA3x.webp',
+          portraits: CARTETHYIA_VISUAL_ASSETS.portraits,
+          combatPower: 'T2 城市毁灭级·巅峰',
+          height: '146cm',
+          weight: '36kg',
+          bodyMetrics: '娇小灵动的白发少女体态，146cm / 36kg，肩侧留有浅青风潮剑印',
+          coreCrystal: '异界共鸣印记（非以太核心水晶）',
+          appearance: '柔顺银白齐肩短发，水蓝明澈双眸，额戴黑金棘叶桂冠，身姿娇小却极力维持端庄仪态',
+          outfitTop: '蓝白银镶边流浪骑士轻甲短袍，颈间缀微型蓝宝石饰链',
+          outfitBottom: '白色百褶短裙配海军蓝系带与轻甲护腿长袜',
+          outfitAccessory: '黑金棘叶小桂冠、三权短剑虚影佩饰',
+          outfitOther: '身周常伴细腻微风与青羽光尘，偏爱甜点与街头漫步',
+          intro: '平时努力摆出成熟骑士威严、实则偷偷惦记甜点的娇小少女骑士。',
+          phoneToneHint: '语气礼貌认真，被戳中娇小身高或甜点喜好时会微红着脸急着辩解。',
+        }),
+        fleurdelys: Object.freeze({
+          formId: 'fleurdelys',
+          label: '芙露德莉斯',
+          displayName: '芙露德莉斯',
+          shortLabel: '芙露德莉斯',
+          title: '风潮之王',
+          roles: Object.freeze(['异域来客', '风潮之王']),
+          gender: '女',
+          accentColor: '#E0C070',
+          wbProId: 1366,
+          wbLiteId: 1368,
+          wbPairId: 'GUEST-CHAR-FLEURDELYS-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp',
+          avatars: FLEURDELYS_VISUAL_ASSETS.avatars,
+          portraitUrl: 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp',
+          portraits: FLEURDELYS_VISUAL_ASSETS.portraits,
+          combatPower: 'T1- 区域改写级',
+          height: '224cm（可调168~224cm）',
+          weight: '64kg（随体态自适应均衡）',
+          bodyMetrics: '高挑神圣的风潮圣女体态，224cm（可调168~224cm），比例修长匀称',
+          coreCrystal: '高维风潮圣痕（非以太核心水晶）',
+          appearance: '如瀑银白长发披垂及膝，凛冽海蓝双眸，周身环绕风潮与金耀光尘的高挑圣女',
+          outfitTop: '象牙白与流金圣殿长袍，敞肩银饰甲片配束腰金纹护腕',
+          outfitBottom: '半透轻纱高开叉长裙摆，赤足缀金环踝链',
+          outfitAccessory: '重瓣黑金荆棘光环皇冠、悬浮大剑“看潮怒风哮之刃”',
+          outfitOther: '掌控高阶风压与空间干涉力，可随时自由收敛身高或换回少女姿态',
+          intro: '自风潮漩涡苏醒的昔日圣女，举手投足自带压迫感，战力直逼 T1- 区域改写级。',
+          phoneToneHint: '从容威仪而略带古风叹息的圣女口吻，话语背后藏着对同行的默然守护。',
+        }),
+      }),
+    }),
+  });
+  try { HOST.__XBW_GUEST_REGISTRY__ = GUEST_REGISTRY; } catch {}
+
+  const GUEST_CARTETHYIA = GUEST_REGISTRY['GUEST-CHAR-CARTETHYIA-001'];
+  const MULTI_FORM_GROUPS = Object.freeze([
+    Object.freeze({
+      roleId: 'GUEST-CHAR-CARTETHYIA-001',
+      isGuest: true,
+      defaultFormId: 'cartethyia',
+      unifyStorageToPrimary: true,
+      aliases: Object.freeze(['GUEST-CHAR-CARTETHYIA-001', 'GUEST-CHAR-FLEURDELYS-001', '卡提希娅', '芙露德莉斯', 'cartethyia', 'fleurdelys']),
+      forms: Object.freeze([
+        GUEST_CARTETHYIA.forms.cartethyia,
+        GUEST_CARTETHYIA.forms.fleurdelys,
+      ]),
+    }),
+    Object.freeze({
+      roleId: 'XB2-CHAR-PYRA-001',
+      isGuest: false,
+      defaultFormId: 'pyra',
+      unifyStorageToPrimary: false,
+      aliases: Object.freeze(['XB2-CHAR-PYRA-001', '焰', '光', '佩涅玛', 'pyra', 'mythra', 'pneuma']),
+      forms: Object.freeze([
+        Object.freeze({
+          formId: 'pyra',
+          label: '焰',
+          displayName: '焰',
+          shortLabel: '焰',
+          title: '天之圣杯·炎',
+          roles: Object.freeze(['异刃', '天之圣杯']),
+          gender: '女',
+          accentColor: '#FF5A5F',
+          wbProId: 5,
+          wbLiteId: 104,
+          wbPairId: 'XB2-CHAR-PYRA-001',
+          avatarUrl: PYRA_VISUAL_ASSETS.avatars[0],
+          avatars: PYRA_VISUAL_ASSETS.avatars,
+          portraitUrl: PYRA_VISUAL_ASSETS.portraits[0],
+          portraits: PYRA_VISUAL_ASSETS.portraits,
+          combatPower: 'T2 城市毁灭级·巅峰',
+          height: '163cm',
+          weight: '55kg',
+          bodyMetrics: '胸部丰满、腰身纤细的成熟少女体态（163cm / 55kg）',
+          coreCrystal: '完整翡翠绿十字形核心水晶',
+          appearance: '绯红短发双侧长鬓，红宝石般温柔赤瞳，头戴黑色发卡，胸口镶嵌完整翠绿十字核心水晶',
+          outfitTop: '黑红白配色紧身露肩战斗短上衣配红色短披肩',
+          outfitBottom: '红色超短裙配黑色系带热裤与白色过膝长靴',
+          outfitAccessory: '完整翡翠绿十字核心水晶、黑色发卡',
+          outfitOther: '体表泛着温暖火属性以太光泽，日常气质端庄居家',
+        }),
+        Object.freeze({
+          formId: 'mythra',
+          label: '光',
+          displayName: '光',
+          shortLabel: '光',
+          title: '天之圣杯·光',
+          roles: Object.freeze(['异刃', '天之圣杯']),
+          gender: '女',
+          accentColor: '#F4C95D',
+          wbProId: 21,
+          wbLiteId: 120,
+          wbPairId: 'XB2-CHAR-MYTHRA-001',
+          avatarUrl: MYTHRA_VISUAL_ASSETS.avatars[0],
+          avatars: MYTHRA_VISUAL_ASSETS.avatars,
+          portraitUrl: MYTHRA_VISUAL_ASSETS.portraits[0],
+          portraits: MYTHRA_VISUAL_ASSETS.portraits,
+          combatPower: 'T2 城市毁灭级·巅峰',
+          height: '163cm',
+          weight: '55kg',
+          bodyMetrics: '高挑匀称、双腿修长的金发少女体态（163cm / 55kg）',
+          coreCrystal: '完整翡翠绿十字形核心水晶',
+          appearance: '耀眼金色及腰长发，锐利澄澈翠绿双眸，金色发箍束发，胸口镶嵌完整翠绿十字核心水晶',
+          outfitTop: '纯白金边高叉紧身战斗服，胸口菱形镂空，双肩缀金边轻甲',
+          outfitBottom: '白金百褶战斗短裙配白色过膝袜与金边战靴',
+          outfitAccessory: '完整翡翠绿十字核心水晶、金色发饰',
+          outfitOther: '周身流转光属性以太微粒，可调用短暂因果律预判与因果光束',
+        }),
+        Object.freeze({
+          formId: 'pneuma',
+          label: '佩涅玛',
+          displayName: '佩涅玛',
+          shortLabel: '佩涅玛',
+          title: '天之圣杯·真身',
+          roles: Object.freeze(['异刃', '天之圣杯·觉醒态']),
+          gender: '女',
+          accentColor: '#3EE0B5',
+          wbProId: 51,
+          wbLiteId: 150,
+          wbPairId: 'XB2-CHAR-PNEUMA-001',
+          avatarUrl: PNEUMA_VISUAL_ASSETS.avatars[0],
+          avatars: PNEUMA_VISUAL_ASSETS.avatars,
+          portraitUrl: PNEUMA_VISUAL_ASSETS.portraits[0],
+          portraits: PNEUMA_VISUAL_ASSETS.portraits,
+          combatPower: 'T1 文明覆灭级·巅峰',
+          height: '163cm',
+          weight: '55kg',
+          bodyMetrics: '圣洁平衡的完全态体态，灵魂与记忆彻底统合（163cm / 55kg）',
+          coreCrystal: '完整翡翠绿十字形核心水晶（全功率共振）',
+          appearance: '翡翠绿色高马尾长发，青碧澄澈双瞳，面容兼具焰的温柔与光的清冷，胸前完整翠绿十字核心水晶绽放强光',
+          outfitTop: '纯白与祖母绿相间的半装甲光翼战斗服',
+          outfitBottom: '白色神圣战斗裙甲配翡翠能量光带与银白长靴',
+          outfitAccessory: '翡翠光翼冠饰、完整十字核心水晶',
+          outfitOther: '背后展开半透明翠绿光翼，周身空间流淌着可重写物理定律的神圣以太光辉',
+        }),
+      ]),
+    }),
+  ]);
   const NIA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
       'https://static.wikia.nocookie.net/xenoblade/images/0/09/Nia_artwork.png/revision/latest?cb=20231007081006',
@@ -539,6 +742,8 @@
     'XB2-CHAR-MYTHRA-001': MYTHRA_VISUAL_ASSETS,
     'TORNA-CHAR-MYTHRA-001': MYTHRA_VISUAL_ASSETS,
     'XB2-CHAR-PNEUMA-001': PNEUMA_VISUAL_ASSETS,
+    'GUEST-CHAR-CARTETHYIA-001': CARTETHYIA_VISUAL_ASSETS,
+    'GUEST-CHAR-FLEURDELYS-001': FLEURDELYS_VISUAL_ASSETS,
     'XB2-CHAR-NIA-001': NIA_VISUAL_ASSETS,
     'XB3-CHAR-NIA-001': NIA_XB3_VISUAL_ASSETS,
     'XB2-CHAR-TORA-001': TORA_VISUAL_ASSETS,
@@ -608,6 +813,10 @@
     焰: PYRA_VISUAL_ASSETS,
     光: MYTHRA_VISUAL_ASSETS,
     佩涅玛: PNEUMA_VISUAL_ASSETS,
+    卡提希娅: CARTETHYIA_VISUAL_ASSETS,
+    芙露德莉斯: FLEURDELYS_VISUAL_ASSETS,
+    流浪骑士: CARTETHYIA_VISUAL_ASSETS,
+    风潮之王: FLEURDELYS_VISUAL_ASSETS,
     尼娅: NIA_VISUAL_ASSETS,
     尼亚: NIA_VISUAL_ASSETS,
     安格努斯女王: NIA_XB3_VISUAL_ASSETS,
@@ -1030,6 +1239,310 @@
     const text = String(key ?? '').trim();
     return Boolean(text && !text.startsWith('$') && !UNSAFE_OBJECT_KEYS.has(text));
   };
+
+  const lastSyncedFormByRole = new Map();
+  let formSwitchSyncBusy = false;
+
+  function findMultiFormGroup(roleIdOrName, state = null) {
+    const clean = safeText(roleIdOrName).trim();
+    if (!clean) return null;
+    const lower = clean.toLowerCase();
+    const roles = state?.角色状态 && typeof state.角色状态 === 'object' ? state.角色状态 : null;
+    for (const group of MULTI_FORM_GROUPS) {
+      if (group.roleId.toLowerCase() === lower) return group;
+      if (group.aliases.some(alias => alias.toLowerCase() === lower)) {
+        if (!group.unifyStorageToPrimary && roles && roles['XB2-CHAR-PYRA-001']) {
+          const isStandaloneAlias = lower === 'xb2-char-mythra-001' || lower === 'xb2-char-pneuma-001';
+          if (isStandaloneAlias && roles[clean] && !roles[clean].当前形态) {
+            return null;
+          }
+        }
+        return group;
+      }
+      if (group.forms.some(f => f.wbPairId?.toLowerCase() === lower || f.formId.toLowerCase() === lower || f.displayName.toLowerCase() === lower)) {
+        if (!group.unifyStorageToPrimary && roles && roles['XB2-CHAR-PYRA-001']) {
+          const matchedStandalone = group.forms.find(f => f.wbPairId?.toLowerCase() === lower && f.wbPairId !== group.roleId);
+          if (matchedStandalone && roles[matchedStandalone.wbPairId] && !roles[matchedStandalone.wbPairId].当前形态) {
+            return null;
+          }
+        }
+        return group;
+      }
+    }
+    return null;
+  }
+
+  function findFormInGroup(group, formIdOrLabel) {
+    if (!group || !Array.isArray(group.forms)) return null;
+    const clean = safeText(formIdOrLabel).trim();
+    if (!clean) return null;
+    const lower = clean.toLowerCase();
+    return group.forms.find(f => (
+      f.formId.toLowerCase() === lower
+      || f.displayName.toLowerCase() === lower
+      || f.label.toLowerCase() === lower
+      || f.shortLabel.toLowerCase() === lower
+      || safeText(f.wbPairId).toLowerCase() === lower
+    )) || null;
+  }
+
+  function resolveActiveFormForRecord(group, record = null, roleIdHint = '') {
+    if (!group || !Array.isArray(group.forms) || !group.forms.length) return null;
+    const explicit = findFormInGroup(group, record?.当前形态)
+      || findFormInGroup(group, record?.显示名)
+      || findFormInGroup(group, roleIdHint);
+    if (explicit) return explicit;
+    return findFormInGroup(group, group.defaultFormId) || group.forms[0];
+  }
+
+  function resolveMultiFormRoleKey(statData, roleId, fallbackName = '') {
+    const cleanId = safeText(roleId).trim();
+    const roles = statData?.角色状态 && typeof statData.角色状态 === 'object' ? statData.角色状态 : null;
+    if (!roles) return '';
+    if (roles[cleanId] && typeof roles[cleanId] === 'object') return cleanId;
+    const direct = resolveStatRoleKey(statData, cleanId, fallbackName);
+    if (direct && roles[direct] && typeof roles[direct] === 'object') return direct;
+    const group = findMultiFormGroup(cleanId, statData) || findMultiFormGroup(fallbackName, statData);
+    if (group) {
+      if (roles[group.roleId] && typeof roles[group.roleId] === 'object') return group.roleId;
+      for (const form of group.forms) {
+        if (form.wbPairId && roles[form.wbPairId] && typeof roles[form.wbPairId] === 'object') {
+          return form.wbPairId;
+        }
+      }
+      for (const alias of group.aliases) {
+        const hit = Object.keys(roles).find(k => (
+          k !== PLAYER_CHARACTER_ID
+          && roles[k]
+          && typeof roles[k] === 'object'
+          && (k.toLowerCase() === alias.toLowerCase() || safeText(roles[k].显示名).trim().toLowerCase() === alias.toLowerCase())
+        ));
+        if (hit) return hit;
+      }
+    }
+    return '';
+  }
+
+  function applyFormFieldsToRoleRecord(group, record, targetForm) {
+    if (!group || !record || typeof record !== 'object' || !targetForm) return false;
+    let changed = false;
+    const available = group.forms.map(f => f.displayName);
+    if (!Array.isArray(record.可用形态) || record.可用形态.join('|') !== available.join('|')) {
+      record.可用形态 = available;
+      changed = true;
+    }
+    if (record.当前形态 !== targetForm.displayName) {
+      record.当前形态 = targetForm.displayName;
+      changed = true;
+    }
+    if (record.显示名 !== targetForm.displayName) {
+      record.显示名 = targetForm.displayName;
+      changed = true;
+    }
+    if (targetForm.title && record.身份标签 !== targetForm.title) {
+      record.身份标签 = targetForm.title;
+      changed = true;
+    }
+    if (targetForm.gender && !hasUsefulGenderValue(record.性别)) {
+      record.性别 = targetForm.gender;
+      changed = true;
+    }
+    if (targetForm.combatPower) {
+      const nextBase = normalizeCombatTier(targetForm.combatPower);
+      if (record.战力基准 !== nextBase) {
+        record.战力基准 = nextBase;
+        changed = true;
+      }
+      const nextFinal = currentCombatPowerForAffinity(
+        nextBase,
+        record.御刃者契合度 || '不适用',
+        record.战力折损 || 0,
+        nextBase,
+      );
+      if (record._战斗力 !== nextFinal) {
+        record._战斗力 = nextFinal;
+        changed = true;
+      }
+    }
+    const prevBody = record.身体资料 && typeof record.身体资料 === 'object' ? { ...record.身体资料 } : {};
+    const bodyUpdates = {
+      ...(targetForm.height ? { 身高: targetForm.height } : {}),
+      ...(targetForm.weight ? { 体重: targetForm.weight } : {}),
+      ...(targetForm.bodyMetrics ? { 躯体特征: targetForm.bodyMetrics } : {}),
+      ...(targetForm.coreCrystal ? { 核心水晶: targetForm.coreCrystal } : {}),
+    };
+    Object.entries(bodyUpdates).forEach(([k, v]) => {
+      if (v && prevBody[k] !== v) {
+        prevBody[k] = v;
+        changed = true;
+      }
+    });
+    record.身体资料 = prevBody;
+
+    const prevOutfit = record.外观与衣着 && typeof record.外观与衣着 === 'object' ? { ...record.外观与衣着 } : {};
+    const outfitUpdates = {
+      ...(targetForm.appearance ? { 外貌: targetForm.appearance } : {}),
+      ...(targetForm.outfitTop ? { 上装: targetForm.outfitTop } : {}),
+      ...(targetForm.outfitBottom ? { 下装: targetForm.outfitBottom } : {}),
+      ...(targetForm.outfitAccessory ? { 饰品: targetForm.outfitAccessory } : {}),
+      ...(targetForm.outfitOther ? { 其他: targetForm.outfitOther } : {}),
+    };
+    Object.entries(outfitUpdates).forEach(([k, v]) => {
+      if (v && prevOutfit[k] !== v) {
+        prevOutfit[k] = v;
+        changed = true;
+      }
+    });
+    record.外观与衣着 = prevOutfit;
+    return changed;
+  }
+
+  function getOpeningGuestSelectionsRaw(state = null) {
+    const context = liveContext();
+    const metadata = context?.chatMetadata ?? context?.chat_metadata;
+    const fromMeta = metadata?.xbw_opening_guest_v1;
+    if (fromMeta && typeof fromMeta === 'object' && !Array.isArray(fromMeta)) {
+      return cloneStatusState(fromMeta);
+    }
+    const st = state || lastKnownStatusState() || currentState();
+    const fromStat = st?.元数据?.异域来客配置;
+    if (fromStat && typeof fromStat === 'object' && !Array.isArray(fromStat)) {
+      return cloneStatusState(fromStat);
+    }
+    return {};
+  }
+
+  function isGuestDisabledInOpening(guestId, state = null) {
+    const selections = getOpeningGuestSelectionsRaw(state);
+    const group = findMultiFormGroup(guestId, state);
+    const key = group?.roleId || safeText(guestId).trim();
+    const sel = selections[key];
+    return sel?.mode === 'disabled';
+  }
+
+  function getGuestFallbackProfile(idOrKey) {
+    const group = findMultiFormGroup(idOrKey);
+    if (!group || !group.isGuest) return null;
+    const guestEntry = GUEST_REGISTRY[group.roleId];
+    if (!guestEntry) return null;
+    const form = findFormInGroup(group, idOrKey) || findFormInGroup(group, group.defaultFormId) || group.forms[0];
+    return {
+      id: group.roleId,
+      name: form.displayName,
+      work: 'guest',
+      workId: 'guest',
+      isGuest: true,
+      aliases: [...group.aliases],
+      gender: form.gender || '女',
+      hardDesireLocked: false,
+      nonHumanDesire: false,
+      title: form.title || '异域来客',
+      roles: [...(form.roles || ['异域来客'])],
+      raceIdentity: form.title || '异域来客',
+      identity: guestEntry.summary || form.intro || '',
+      goal: '在异度世界中寻找归途与风潮平衡之道',
+      combatPower: form.combatPower,
+      driver: '不适用',
+      affinity: '不适用',
+      affinityLinkable: false,
+      body: {
+        身高: form.height,
+        体重: form.weight,
+        躯体特征: form.bodyMetrics,
+        核心水晶: form.coreCrystal,
+      },
+      outfit: {
+        外貌: form.appearance,
+        上装: form.outfitTop,
+        下装: form.outfitBottom,
+        饰品: form.outfitAccessory,
+        其他: form.outfitOther,
+      },
+      knownInformation: { 异域背景: guestEntry.summary },
+      privateProfile: { 性爱经验: '未记录', 持久痕迹: '', _总高潮次数: 0 },
+      ability: { 能力条目: {} },
+    };
+  }
+
+  function dispatchFormChangedEvent(detail) {
+    if (!detail || typeof detail !== 'object') return;
+    const EvCtor = HOST.CustomEvent || globalThis.CustomEvent || HOST.Event || globalThis.Event;
+    if (typeof EvCtor !== 'function') return;
+    const emitOn = target => {
+      if (typeof target?.dispatchEvent !== 'function') return;
+      try {
+        const ev = EvCtor === HOST.Event || EvCtor === globalThis.Event
+          ? Object.assign(new EvCtor('xbw:form-changed', { bubbles: false }), { detail })
+          : new EvCtor('xbw:form-changed', { detail, bubbles: false });
+        target.dispatchEvent(ev);
+      } catch {}
+    };
+    emitOn(HOST);
+    if (DOC && DOC !== HOST) emitOn(DOC);
+  }
+
+  async function syncWorldbookEntriesForForm(group, targetForm) {
+    if (!group || !targetForm) return { updated: false, reason: 'missing-form' };
+    if (autoSwitchDebounceTimer) {
+      try { HOST.clearTimeout(autoSwitchDebounceTimer); } catch {}
+      autoSwitchDebounceTimer = null;
+    }
+    try {
+      const wbName = await resolveWorldbookName();
+      if (!wbName || typeof updateWorldbookWith !== 'function') {
+        return { updated: false, reason: 'no-worldbook-api' };
+      }
+      const proToEnable = new Set(targetForm.wbProId ? [Number(targetForm.wbProId)] : []);
+      const idsToDisable = new Set();
+      group.forms.forEach(form => {
+        if (form.formId === targetForm.formId) {
+          if (form.wbLiteId) idsToDisable.add(Number(form.wbLiteId));
+        } else {
+          if (form.wbProId) idsToDisable.add(Number(form.wbProId));
+          if (group.isGuest && form.wbLiteId) idsToDisable.add(Number(form.wbLiteId));
+        }
+      });
+      const targetPairEnable = safeText(targetForm.wbPairId).trim();
+      const inactivePairsDisable = new Set(
+        group.forms
+          .filter(f => f.formId !== targetForm.formId && f.wbPairId)
+          .map(f => f.wbPairId),
+      );
+
+      let touched = false;
+      const isEntryMatchId = (entry, idSet) => idSet.has(Number(entry?.uid ?? entry?.id));
+      const knownFormUids = new Set(group.forms.flatMap(f => [f.wbProId, f.wbLiteId].filter(Boolean).map(Number)));
+      await updateWorldbookWith(wbName, current => current.map(entry => {
+        const meta = entryMeta(entry);
+        const variant = pairVariant(entry);
+        const pairId = safeText(meta.pairId).trim();
+        const entryUid = Number(entry?.uid ?? entry?.id);
+        let nextEnabled = entry.enabled;
+        if (isEntryMatchId(entry, proToEnable)) {
+          nextEnabled = true;
+        } else if (isEntryMatchId(entry, idsToDisable)) {
+          nextEnabled = false;
+        } else if (!knownFormUids.has(entryUid) && targetPairEnable && pairId === targetPairEnable && variant === 'detailed') {
+          nextEnabled = true;
+        } else if (
+          (pairId && inactivePairsDisable.has(pairId) && (variant === 'detailed' || group.isGuest))
+          || (targetPairEnable && pairId === targetPairEnable && variant === 'brief')
+        ) {
+          nextEnabled = false;
+        } else {
+          return entry;
+        }
+        if (Boolean(entry.enabled) === Boolean(nextEnabled)) return entry;
+        touched = true;
+        return { ...entry, enabled: Boolean(nextEnabled) };
+      }));
+      invalidateWorldbookCache();
+      return { updated: touched, wbName };
+    } catch (error) {
+      console.warn('[Xenoblade world] syncWorldbookEntriesForForm failed', error);
+      return { updated: false, reason: safeText(error?.message || error) };
+    }
+  }
 
   let consolePortraitHeight = 0; // 0 = auto, or 190..760 px
   let floatHudEnabled = false;
@@ -1658,6 +2171,21 @@
 #xbw-console-overlay .xbw-chapter-ready-banner strong{font-size:13px;color:#a7f3d0}
 #xbw-console-overlay .xbw-chapter-ready-banner small{font-size:12px;color:#d8f5e8;line-height:1.45}
 .xbw-status-root[data-xbw-layout="v3"],.custom-xbw-status-root[data-xbw-layout="v3"]{contain:layout style}
+.xbw-status-form-bar,.custom-xbw-status-form-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;min-width:0;max-width:100%}
+.xbw-status-form-bar[hidden],.custom-xbw-status-form-bar[hidden]{display:none!important}
+.xbw-form-capsule,.custom-xbw-form-capsule{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;max-width:100%;padding:3px 5px;border:1px solid rgba(192,132,252,.34);border-radius:999px;background:rgba(16,15,24,.84)}
+.xbw-form-tag,.custom-xbw-form-tag{padding:0 4px 0 5px;font-size:10.5px;font-weight:700;color:#b9b2c8;white-space:nowrap}
+.xbw-form-pill,.custom-xbw-form-pill{appearance:none;position:relative;display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:3px 10px;border:1px solid rgba(139,130,170,.24);border-radius:999px;background:rgba(24,22,34,.84);color:#d8d5e8;font:700 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:border-color .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease}
+.xbw-form-pill::before,.custom-xbw-form-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--xbw-form-accent,#c084fc);opacity:.55;flex:0 0 auto}
+.xbw-form-pill:hover,.custom-xbw-form-pill:hover{border-color:var(--xbw-form-accent,#d8b4fe);color:#fff}
+.xbw-form-pill.is-active,.custom-xbw-form-pill.is-active{border-color:var(--xbw-form-accent,#d8b4fe);background:linear-gradient(135deg,rgba(44,32,62,.94),rgba(24,22,38,.94));color:#fff;box-shadow:0 0 10px rgba(192,132,252,.22)}
+.xbw-form-pill.is-active::before,.custom-xbw-form-pill.is-active::before{opacity:1;box-shadow:0 0 0 2px rgba(255,255,255,.18)}
+.xbw-form-swap-btn,.custom-xbw-form-swap-btn{appearance:none;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:26px;min-height:26px;padding:2px 8px;border:1px dashed rgba(224,192,112,.45);border-radius:999px;background:rgba(36,28,20,.72);color:#fde68a;font:700 11px/1 inherit;cursor:pointer;white-space:nowrap}
+.xbw-form-swap-btn:hover,.custom-xbw-form-swap-btn:hover{border-color:#fde68a;background:rgba(66,46,20,.88);color:#fff}
+.xbw-status-chip-badge,.custom-xbw-status-chip-badge{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 11px;border:1px solid rgba(56,189,248,.42);border-radius:6px;background:linear-gradient(135deg,rgba(12,38,58,.72),rgba(22,20,34,.86));color:#bae6fd;font-size:12px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.xbw-status-chip-badge[hidden],.custom-xbw-status-chip-badge[hidden]{display:none!important}
+.xbw-status-chip-tag,.custom-xbw-status-chip-tag{padding:1px 7px;border:1px solid rgba(56,189,248,.48);border-radius:999px;background:rgba(14,116,144,.32);color:#e0f2fe;font-size:10.5px;font-weight:800;white-space:nowrap}
+@media(max-width:720px){.xbw-form-capsule,.custom-xbw-form-capsule{gap:4px;padding:3px 4px;border-radius:10px}.xbw-form-pill,.custom-xbw-form-pill,.xbw-form-swap-btn,.custom-xbw-form-swap-btn{min-height:28px;padding:4px 9px;font-size:11px}.xbw-form-pill::after,.custom-xbw-form-pill::after,.xbw-form-swap-btn::after,.custom-xbw-form-swap-btn::after{content:'';position:absolute;inset:-6px -2px}.xbw-status-chip-badge,.custom-xbw-status-chip-badge{padding:6px 9px;font-size:11.5px}}
 .xbw-status-td-strip,.custom-xbw-status-td-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
 .xbw-status-td-strip.is-trust-only,.custom-xbw-status-td-strip.is-trust-only{grid-template-columns:minmax(0,1fr)}
 .xbw-status-td-strip[hidden],.custom-xbw-status-td-strip[hidden]{display:none!important}
@@ -2513,6 +3041,33 @@
             changed = true;
           }
         }
+        if (record.当前形态 !== undefined) {
+          const rawForm = safeText(record.当前形态).trim();
+          const fGroup = findMultiFormGroup(id, state) || findMultiFormGroup(record.显示名, state);
+          if (fGroup) {
+            const matchedForm = findFormInGroup(fGroup, rawForm);
+            if (matchedForm && applyFormFieldsToRoleRecord(fGroup, record, matchedForm)) {
+              changed = true;
+            }
+          } else if (record.当前形态 !== rawForm) {
+            record.当前形态 = rawForm;
+            changed = true;
+          }
+        }
+        if (Array.isArray(record.可用形态)) {
+          const cleanForms = [...new Set(record.可用形态.map(v => safeText(v).trim()).filter(Boolean))];
+          if (cleanForms.length !== record.可用形态.length) {
+            record.可用形态 = cleanForms;
+            changed = true;
+          }
+        }
+        if (record.已装配晶片 !== undefined) {
+          const cleanChip = safeText(record.已装配晶片).trim();
+          if (record.已装配晶片 !== cleanChip) {
+            record.已装配晶片 = cleanChip;
+            changed = true;
+          }
+        }
       });
       const mirrorIds = playerMirrorRoleIds(roles, state);
       mirrorIds.forEach(id => {
@@ -3219,7 +3774,7 @@
   }
   const INVENTORY_CATEGORIES = Object.freeze(['all', '装备', '背包', '素材']);
   const CURRENCY_CATALOG = Object.freeze([
-    Object.freeze({ id: '信用点', label: '信用点', short: '信用点', icon: '🪙', tone: 'is-cash', isCash: true }),
+    Object.freeze({ id: '信用点', label: '信用点', short: '信用点', icon: '◈', tone: 'is-cash', isCash: true }),
     Object.freeze({ id: '诺彭金币', label: '诺彭金币', short: '诺彭金', icon: '🟡', tone: 'is-nopon', isCash: false }),
     Object.freeze({ id: '以太结晶', label: '以太结晶', short: '以太晶', icon: '⚡', tone: 'is-ether', isCash: false }),
     Object.freeze({ id: '起源碎片', label: '起源碎片', short: '起源片', icon: '💠', tone: 'is-origin', isCash: false }),
@@ -3351,9 +3906,12 @@
 
   function normalizeCombatTier(value, fallback = 'T6 无战力级·巅峰') {
     const text = statusText(value, '');
-    const explicit = text.match(/^T([0-7])(?=\s|·|$)/i);
+    if (/^T1-\s*区域改写级(?:·(?:初阶|中阶|高阶|巅峰))?$/i.test(text)) {
+      return text.replace(/\s+/g, ' ').trim();
+    }
+    const explicit = text.match(/^T([0-7])([+-])?(?=\s|·|$)/i);
     if (explicit) {
-      const rank = text.match(/·(初阶|中阶|高阶|巅峰)/)?.[1] ?? '巅峰';
+      const rank = text.match(/·(初阶|中阶|高阶|巅峰)/)?.[1] ?? (explicit[2] === '-' ? '高阶' : '巅峰');
       return withCombatTierRank(COMBAT_TIERS[`T${explicit[1]}`], rank);
     }
     const legacy = LEGACY_COMBAT_TIER_PATTERNS.find(([pattern]) => pattern.test(text))?.[1];
@@ -3429,15 +3987,18 @@
     const baseTier = normalizeCombatTier(baseValue, fallback);
     const parsed = parseAffinityStatus(affinityValue);
     const grade = parsed.kind === 'unlinked' ? 'NO_AFFINITY' : parsed.grade;
-    const output = grade ? affinityOutputTier(baseTier, grade) : baseTier;
     const damageSteps = Math.max(0, Math.min(31, Math.trunc(Number(damage) || 0)));
+    if (!grade && damageSteps === 0 && /^T1-\s*区域改写级/i.test(baseTier)) {
+      return baseTier;
+    }
+    const output = grade ? affinityOutputTier(baseTier, grade) : baseTier;
     return combatTierFromScore(combatTierScore(output) - damageSteps);
   }
 
   function explicitCombatTier(value) {
     const text = statusText(value, '');
     if (!text) return '';
-    if (/^T[0-7](?=\s|·|$)/i.test(text) || LEGACY_COMBAT_TIER_PATTERNS.some(([pattern]) => pattern.test(text))) {
+    if (/^T[0-7][+-]?(?=\s|·|$)/i.test(text) || LEGACY_COMBAT_TIER_PATTERNS.some(([pattern]) => pattern.test(text))) {
       return normalizeCombatTier(text);
     }
     return '';
@@ -3446,7 +4007,8 @@
   function combatTierScore(value, fallback = 'T6 无战力级·巅峰') {
     const tier = normalizeCombatTier(value, fallback);
     const base = Number(tier.match(/^T([0-7])/)?.[1] ?? 6);
-    const rank = COMBAT_TIER_RANKS.indexOf(tier.match(/·(初阶|中阶|高阶|巅峰)$/)?.[1] ?? '巅峰');
+    const rankMatch = tier.match(/·(初阶|中阶|高阶|巅峰)$/)?.[1];
+    const rank = COMBAT_TIER_RANKS.indexOf(rankMatch || (/^T\d+-/i.test(tier) ? '高阶' : '巅峰'));
     return (7 - base) * COMBAT_TIER_RANKS.length + Math.max(0, rank);
   }
 
@@ -3480,6 +4042,14 @@
     fallback = 'T6 无战力级·巅峰',
   ) {
     const baseTier = normalizeCombatTier(baseValue, fallback);
+    if (
+      /^T1-\s*区域改写级/i.test(baseTier)
+      && Math.max(0, Math.trunc(Number(damage) || 0)) === 0
+      && !parseAffinityStatus(affinityValue).grade
+      && parseAffinityStatus(affinityValue).kind !== 'unlinked'
+    ) {
+      return baseTier;
+    }
     const affinityTier = currentCombatPowerForAffinity(baseTier, affinityValue, 0, fallback);
     const finalTier = explicitCombatTier(finalValue);
     const finalHasSmallTier = /·(?:初阶|中阶|高阶|巅峰)/.test(statusText(finalValue, ''));
@@ -4676,6 +5246,464 @@
     return outcome;
   }
 
+  function findPlayerInventoryKey(holdings, itemName) {
+    const clean = safeText(itemName).trim();
+    const targetLower = clean.toLowerCase();
+    for (const bucket of ['背包', '装备', '素材']) {
+      const map = holdings?.[bucket];
+      if (!map || typeof map !== 'object' || Array.isArray(map)) continue;
+      if (Object.prototype.hasOwnProperty.call(map, clean)) return { bucket, key: clean };
+      const hit = Object.keys(map).find(k => {
+        if (!k || k.startsWith('$')) return false;
+        const entry = map[k];
+        const disp = entry && typeof entry === 'object' ? safeText(entry.显示名).trim() : '';
+        return k.toLowerCase() === targetLower || (disp && disp.toLowerCase() === targetLower);
+      });
+      if (hit) return { bucket, key: hit };
+    }
+    return null;
+  }
+
+  function inventoryEntryQuantity(rawExisting) {
+    if (rawExisting === undefined || rawExisting === null) return 0;
+    const obj = typeof rawExisting === 'object' && !Array.isArray(rawExisting) ? rawExisting : null;
+    if (obj && obj.数量 !== undefined && Number.isFinite(Number(obj.数量))) {
+      return Math.max(0, Math.trunc(Number(obj.数量)));
+    }
+    return 1;
+  }
+
+  function consumeOneInventoryItemFromHoldings(holdings, itemName) {
+    const hit = findPlayerInventoryKey(holdings, itemName);
+    if (!hit) return { ok: false, prevQty: 0, nextQty: 0 };
+    const map = holdings[hit.bucket];
+    const raw = map[hit.key];
+    const prevQty = inventoryEntryQuantity(raw);
+    if (prevQty < 1) return { ok: false, prevQty, nextQty: prevQty };
+    const nextQty = prevQty - 1;
+    if (nextQty === 0) {
+      delete map[hit.key];
+    } else if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
+      map[hit.key] = { ...raw, 数量: nextQty };
+    } else {
+      delete map[hit.key];
+    }
+    return { ok: true, bucket: hit.bucket, key: hit.key, prevQty, nextQty };
+  }
+
+  function getGuestRegistry() {
+    return GUEST_REGISTRY;
+  }
+
+  function getOpeningGuestSelections() {
+    return getOpeningGuestSelectionsRaw();
+  }
+
+  function getCharacterFormState(roleId, state = null) {
+    const cleanId = safeText(roleId).trim();
+    if (!isSafeObjectKey(cleanId)) {
+      return { ok: false, reason: '角色标识无效' };
+    }
+    const st = state || lastKnownStatusState() || currentState() || {};
+    const group = findMultiFormGroup(cleanId, st);
+    const resolvedKey = resolveMultiFormRoleKey(st, cleanId);
+    const rec = resolvedKey ? st?.角色状态?.[resolvedKey] : null;
+    const activeForm = group ? resolveActiveFormForRecord(group, rec, cleanId) : null;
+    return {
+      ok: true,
+      roleId: group?.roleId || resolvedKey || cleanId,
+      storageKey: resolvedKey || '',
+      exists: Boolean(rec && typeof rec === 'object'),
+      isMultiForm: Boolean(group),
+      activeFormId: activeForm?.formId || '',
+      activeFormName: activeForm?.displayName || statusText(rec?.当前形态 || rec?.显示名, ''),
+      displayName: activeForm?.displayName || statusText(rec?.显示名, cleanId),
+      title: activeForm?.title || statusText(rec?.身份标签, ''),
+      accentColor: activeForm?.accentColor || '',
+      avatarUrl: activeForm?.avatars?.[0] || '',
+      portraitUrl: activeForm?.portraits?.[0] || '',
+      equippedChip: statusText(rec?.已装配晶片, ''),
+      inScene: Boolean(rec && normalizePresenceValue(rec.当前在场) === true),
+      affection: rec ? normalizeAffection(rec.好感度) : 0,
+      trust: rec ? normalizeTrust(rec.信任度) : 0,
+      desire: rec ? normalizeDesire(rec.情欲度) : 0,
+      availableForms: group
+        ? group.forms.map(f => ({
+          formId: f.formId,
+          displayName: f.displayName,
+          title: f.title,
+          accentColor: f.accentColor,
+          avatarUrl: f.avatars?.[0] || '',
+          portraitUrl: f.portraits?.[0] || '',
+          wbProId: f.wbProId,
+          wbLiteId: f.wbLiteId,
+        }))
+        : [],
+    };
+  }
+
+  async function switchCharacterForm(roleId, formId, opts = {}) {
+    const cleanRoleId = safeText(roleId).trim();
+    const cleanFormId = safeText(formId).trim();
+    if (!isSafeObjectKey(cleanRoleId) || !isSafeObjectKey(cleanFormId)) {
+      return { ok: false, reason: '角色或形态标识无效' };
+    }
+    const currentSnap = lastKnownStatusState() || currentState() || {};
+    const group = findMultiFormGroup(cleanRoleId, currentSnap);
+    if (!group) {
+      return { ok: false, reason: '该角色不支持多形态切换' };
+    }
+    const targetForm = findFormInGroup(group, cleanFormId);
+    if (!targetForm) {
+      return { ok: false, reason: `未找到形态：${cleanFormId}` };
+    }
+
+    let outcome = { ok: false, reason: '未读取到 MVU 存档状态', roleId: group.roleId, formId: targetForm.formId };
+    formSwitchSyncBusy = true;
+    try {
+      const result = await commitMvuChanges(data => {
+        if (!data?.stat_data || typeof data.stat_data !== 'object') return false;
+        const st = data.stat_data;
+        const targetKey = resolveMultiFormRoleKey(st, cleanRoleId, group.roleId);
+        const rec = targetKey ? st.角色状态?.[targetKey] : null;
+        if (!rec || typeof rec !== 'object') {
+          outcome = { ok: false, reason: '目标角色尚未入队或不在存档中', roleId: group.roleId, formId: targetForm.formId };
+          return false;
+        }
+        const changed = applyFormFieldsToRoleRecord(group, rec, targetForm);
+        const chatRoleKey = `${currentChatKey()}::${targetKey}`;
+        lastSyncedFormByRole.set(chatRoleKey, targetForm.formId);
+        lastSyncedFormByRole.set(`${currentChatKey()}::${group.roleId}`, targetForm.formId);
+        outcome = {
+          ok: true,
+          changed,
+          roleId: group.roleId,
+          storageKey: targetKey,
+          formId: targetForm.formId,
+          formName: targetForm.displayName,
+          displayName: targetForm.displayName,
+          title: targetForm.title,
+          avatarUrl: targetForm.avatars?.[0] || '',
+          portraitUrl: targetForm.portraits?.[0] || '',
+          accentColor: targetForm.accentColor,
+          affection: normalizeAffection(rec.好感度),
+          trust: normalizeTrust(rec.信任度),
+          desire: normalizeDesire(rec.情欲度),
+        };
+        return changed;
+      }, { source: opts.source ? `form-switch:${opts.source}` : 'form-switch', forceTimestamp: true });
+
+      if (!outcome.ok) return outcome;
+
+      const clearVisualKey = key => {
+        if (!key) return;
+        statusVisualIndex.delete(`${key}:avatar`);
+        statusVisualIndex.delete(`${key}:portrait`);
+        latestRootUiStateAdapter?.visualIndexMap?.delete?.(`${key}:avatar`);
+        latestRootUiStateAdapter?.visualIndexMap?.delete?.(`${key}:portrait`);
+      };
+      clearVisualKey(outcome.storageKey);
+      clearVisualKey(outcome.roleId);
+      statusVisualRevision += 1;
+
+      const wbRes = await syncWorldbookEntriesForForm(group, targetForm);
+      outcome.worldbookUpdated = Boolean(wbRes?.updated);
+
+      const liveStat = result?.data?.stat_data || findMvuData()?.data?.stat_data || null;
+      if (liveStat) {
+        lastStatusState = null;
+        statusStateByChat.delete(currentChatKey());
+        clearCharacterModelsCache();
+        renderStatusBars(liveStat, { replaceCache: true, forceRender: true });
+      }
+      dispatchFormChangedEvent({
+        roleId: outcome.roleId,
+        storageKey: outcome.storageKey,
+        formId: outcome.formId,
+        formName: outcome.formName,
+        displayName: outcome.displayName,
+        title: outcome.title,
+        avatarUrl: outcome.avatarUrl,
+        portraitUrl: outcome.portraitUrl,
+        accentColor: outcome.accentColor,
+        source: safeText(opts.source || 'switchCharacterForm'),
+      });
+      return outcome;
+    } finally {
+      formSwitchSyncBusy = false;
+    }
+  }
+
+  function syncAiDrivenFormChanges(liveStat, prevStat = null, options = {}) {
+    if (formSwitchSyncBusy || !liveStat?.角色状态 || typeof liveStat.角色状态 !== 'object') return false;
+    const chatKey = currentChatKey();
+    const pendingAsync = [];
+    let anyFieldChanged = false;
+
+    Object.entries(liveStat.角色状态).forEach(([id, rec]) => {
+      if (id === PLAYER_CHARACTER_ID || !rec || typeof rec !== 'object' || Array.isArray(rec)) return;
+      const group = findMultiFormGroup(id, liveStat);
+      if (!group) return;
+      const rawCurrent = safeText(rec.当前形态).trim();
+      if (!rawCurrent) return;
+      const targetForm = findFormInGroup(group, rawCurrent);
+      if (!targetForm) return;
+
+      const chatRoleKey = `${chatKey}::${id}`;
+      const prevKnownFormId = lastSyncedFormByRole.get(chatRoleKey) || '';
+      const prevRaw = safeText(prevStat?.角色状态?.[id]?.当前形态).trim();
+      const prevStatForm = prevRaw ? findFormInGroup(group, prevRaw) : null;
+      const fieldsMismatch = (
+        rec.显示名 !== targetForm.displayName
+        || rec.当前形态 !== targetForm.displayName
+        || (targetForm.title && rec.身份标签 !== targetForm.title)
+        || (targetForm.combatPower && rec.战力基准 !== normalizeCombatTier(targetForm.combatPower))
+        || (targetForm.height && safeText(rec.身体资料?.身高).trim() !== targetForm.height)
+      );
+      const changedFromPrevStat = Boolean(prevStatForm && prevStatForm.formId !== targetForm.formId);
+      const changedFromKnown = Boolean(prevKnownFormId && prevKnownFormId !== targetForm.formId);
+      const shouldSync = fieldsMismatch || changedFromPrevStat || changedFromKnown;
+
+      if (!shouldSync) {
+        if (!prevKnownFormId) lastSyncedFormByRole.set(chatRoleKey, targetForm.formId);
+        return;
+      }
+
+      if (applyFormFieldsToRoleRecord(group, rec, targetForm)) {
+        anyFieldChanged = true;
+      }
+      lastSyncedFormByRole.set(chatRoleKey, targetForm.formId);
+      lastSyncedFormByRole.set(`${chatKey}::${group.roleId}`, targetForm.formId);
+      statusVisualIndex.delete(`${id}:avatar`);
+      statusVisualIndex.delete(`${id}:portrait`);
+      latestRootUiStateAdapter?.visualIndexMap?.delete?.(`${id}:avatar`);
+      latestRootUiStateAdapter?.visualIndexMap?.delete?.(`${id}:portrait`);
+      statusVisualRevision += 1;
+      clearCharacterModelsCache();
+
+      pendingAsync.push({ group, id, targetForm });
+    });
+
+    if (pendingAsync.length) {
+      formSwitchSyncBusy = true;
+      Promise.resolve().then(async () => {
+        try {
+          for (const item of pendingAsync) {
+            await syncWorldbookEntriesForForm(item.group, item.targetForm);
+            dispatchFormChangedEvent({
+              roleId: item.group.roleId,
+              storageKey: item.id,
+              formId: item.targetForm.formId,
+              formName: item.targetForm.displayName,
+              displayName: item.targetForm.displayName,
+              title: item.targetForm.title,
+              avatarUrl: item.targetForm.avatars?.[0] || '',
+              portraitUrl: item.targetForm.portraits?.[0] || '',
+              accentColor: item.targetForm.accentColor,
+              source: safeText(options.source || 'ai-reverse-sync'),
+            });
+          }
+          if (options.commitIfNeeded && anyFieldChanged && !options.insideCommit) {
+            await commitMvuChanges(data => {
+              const st = data?.stat_data;
+              if (!st?.角色状态) return false;
+              let touched = false;
+              pendingAsync.forEach(({ group, id, targetForm }) => {
+                const targetRec = st.角色状态[id];
+                if (targetRec && applyFormFieldsToRoleRecord(group, targetRec, targetForm)) touched = true;
+              });
+              return touched;
+            }, { source: 'ai-form-reverse-sync' });
+          }
+        } finally {
+          formSwitchSyncBusy = false;
+        }
+      }).catch(() => { formSwitchSyncBusy = false; });
+    }
+    return anyFieldChanged;
+  }
+
+  async function equipCoreChipToCharacter(roleId, chipName, bonusText = '') {
+    const cleanRoleId = safeText(roleId).trim();
+    const cleanChip = safeText(chipName).trim();
+    if (!isSafeObjectKey(cleanRoleId)) return { ok: false, reason: '角色标识无效' };
+    if (!isSafeObjectKey(cleanChip) || cleanChip.length > 80) return { ok: false, reason: '晶片名称无效' };
+    const cleanBonus = safeText(bonusText).trim().slice(0, 120);
+
+    let outcome = { ok: false, reason: '未读取到 MVU 存档状态', roleId: cleanRoleId, chipName: cleanChip };
+    const result = await commitMvuChanges(data => {
+      if (!data?.stat_data || typeof data.stat_data !== 'object') return false;
+      const st = data.stat_data;
+      const holdings = ensurePlayerHoldingsObj(st);
+      const targetKey = resolveMultiFormRoleKey(st, cleanRoleId);
+      const rec = targetKey ? st.角色状态?.[targetKey] : null;
+      if (!rec || typeof rec !== 'object') {
+        outcome = { ok: false, reason: '角色尚未入队，无法装配核心晶片', roleId: cleanRoleId, chipName: cleanChip };
+        return false;
+      }
+      const consumed = consumeOneInventoryItemFromHoldings(holdings, cleanChip);
+      if (!consumed.ok) {
+        outcome = { ok: false, reason: `${cleanChip} 数量不足（当前 ${consumed.prevQty}）`, roleId: targetKey, chipName: cleanChip, quantity: consumed.prevQty };
+        return false;
+      }
+      const chipLabel = cleanBonus && !cleanChip.includes(cleanBonus) ? `${cleanChip}（${cleanBonus}）` : cleanChip;
+      rec.已装配晶片 = chipLabel;
+      const prevLedger = Array.isArray(holdings._收支账本) ? holdings._收支账本.slice() : [];
+      const tLabel = safeText(st.世界?.时间点 || '近期').trim();
+      prevLedger.push(`[${tLabel}] 核心晶片装配 -> ${statusText(rec.显示名, targetKey)}：${chipLabel}`);
+      holdings._收支账本 = prevLedger.slice(-10);
+
+      outcome = {
+        ok: true,
+        roleId: targetKey,
+        chipName: cleanChip,
+        equippedChip: chipLabel,
+        prevQuantity: consumed.prevQty,
+        remainingQuantity: consumed.nextQty,
+      };
+      return true;
+    }, { source: 'equip-core-chip' });
+
+    if (outcome.ok && result?.data?.stat_data) {
+      lastStatusState = null;
+      statusStateByChat.delete(currentChatKey());
+      clearCharacterModelsCache();
+      renderStatusBars(result.data.stat_data, { replaceCache: true, forceRender: true });
+    }
+    return outcome;
+  }
+
+  async function giftDessertToCharacter(roleId, dessertName, affinityDelta = 0, trustDelta = 0) {
+    const cleanRoleId = safeText(roleId).trim();
+    const cleanDessert = safeText(dessertName).trim();
+    if (!isSafeObjectKey(cleanRoleId)) return { ok: false, reason: '角色标识无效' };
+    if (!isSafeObjectKey(cleanDessert) || cleanDessert.length > 80) return { ok: false, reason: '甜点名称无效' };
+    const rawAff = Number(affinityDelta);
+    const rawTrust = Number(trustDelta);
+    const affStep = Number.isFinite(rawAff) ? Math.max(-100, Math.min(100, Math.trunc(rawAff))) : 0;
+    const trustStep = Number.isFinite(rawTrust) ? Math.max(-100, Math.min(100, Math.trunc(rawTrust))) : 0;
+
+    let outcome = { ok: false, reason: '未读取到 MVU 存档状态', roleId: cleanRoleId, dessertName: cleanDessert };
+    const result = await commitMvuChanges(data => {
+      if (!data?.stat_data || typeof data.stat_data !== 'object') return false;
+      const st = data.stat_data;
+      const holdings = ensurePlayerHoldingsObj(st);
+      const targetKey = resolveMultiFormRoleKey(st, cleanRoleId);
+      const rec = targetKey ? st.角色状态?.[targetKey] : null;
+      if (!rec || typeof rec !== 'object') {
+        outcome = { ok: false, reason: '角色尚未入队，无法赠送甜点', roleId: cleanRoleId, dessertName: cleanDessert };
+        return false;
+      }
+      const consumed = consumeOneInventoryItemFromHoldings(holdings, cleanDessert);
+      if (!consumed.ok) {
+        outcome = { ok: false, reason: `${cleanDessert} 数量不足（当前 ${consumed.prevQty}）`, roleId: targetKey, dessertName: cleanDessert, quantity: consumed.prevQty };
+        return false;
+      }
+      const affBefore = normalizeAffection(rec.好感度);
+      const trustBefore = normalizeTrust(rec.信任度);
+      const affAfter = Math.max(0, Math.min(100, normalizeAffection(affBefore + affStep)));
+      const trustAfter = normalizeTrust(trustBefore + trustStep);
+      rec.好感度 = affAfter;
+      const affStage = affectionStageFor(affAfter);
+      rec._关系阶段 = affStage.name;
+      rec.当前态度 = normalizePlayerAttitude(rec.当前态度, affStage.attitude);
+      rec.信任度 = trustAfter;
+      rec._信任阶段 = trustStageFor(trustAfter).name;
+
+      const prevLedger = Array.isArray(holdings._收支账本) ? holdings._收支账本.slice() : [];
+      const tLabel = safeText(st.世界?.时间点 || '近期').trim();
+      prevLedger.push(`[${tLabel}] 赠送甜点 ${cleanDessert} -> ${statusText(rec.显示名, targetKey)}（好感 ${affAfter}/信任 ${trustAfter}）`);
+      holdings._收支账本 = prevLedger.slice(-10);
+
+      outcome = {
+        ok: true,
+        roleId: targetKey,
+        dessertName: cleanDessert,
+        affectionBefore: affBefore,
+        affection: affAfter,
+        trustBefore,
+        trust: trustAfter,
+        prevQuantity: consumed.prevQty,
+        remainingQuantity: consumed.nextQty,
+      };
+      return true;
+    }, { source: 'gift-dessert' });
+
+    if (outcome.ok && result?.data?.stat_data) {
+      lastStatusState = null;
+      statusStateByChat.delete(currentChatKey());
+      clearCharacterModelsCache();
+      renderStatusBars(result.data.stat_data, { replaceCache: true, forceRender: true });
+    }
+    return outcome;
+  }
+
+  async function setCharacterPresence(roleId, inScene, maxSummoned = 3) {
+    const cleanRoleId = safeText(roleId).trim();
+    if (!isSafeObjectKey(cleanRoleId)) return { ok: false, reason: '角色标识无效' };
+    const wantInScene = Boolean(inScene);
+    const limit = Math.max(1, Math.min(12, Math.trunc(Number(maxSummoned) || 3)));
+
+    let outcome = { ok: false, reason: '未读取到 MVU 存档状态', roleId: cleanRoleId, inScene: wantInScene };
+    const result = await commitMvuChanges(data => {
+      if (!data?.stat_data || typeof data.stat_data !== 'object') return false;
+      const st = data.stat_data;
+      const roles = st.角色状态 && typeof st.角色状态 === 'object' ? st.角色状态 : null;
+      const targetKey = resolveMultiFormRoleKey(st, cleanRoleId);
+      const rec = targetKey ? roles?.[targetKey] : null;
+      if (!rec || typeof rec !== 'object') {
+        outcome = { ok: false, reason: '角色尚未入队或未记录在当前存档中', roleId: cleanRoleId, inScene: wantInScene };
+        return false;
+      }
+      const wasInScene = normalizePresenceValue(rec.当前在场) === true;
+      const presentOthers = Object.entries(roles).filter(([k, r]) => (
+        k !== PLAYER_CHARACTER_ID
+        && k !== targetKey
+        && r
+        && typeof r === 'object'
+        && !Array.isArray(r)
+        && normalizePresenceValue(r.当前在场) === true
+      )).length;
+
+      if (wantInScene && !wasInScene && presentOthers >= limit) {
+        outcome = {
+          ok: false,
+          reason: `当前在场随行同伴已达上限（${limit} 位），请先将其他同伴设为据点待命。`,
+          roleId: targetKey,
+          inScene: false,
+          currentInSceneCount: presentOthers,
+          maxSummoned: limit,
+        };
+        return false;
+      }
+
+      const changed = rec.当前在场 !== wantInScene;
+      rec.当前在场 = wantInScene;
+      if (wantInScene && !hasUsefulStatusValue(rec.所在地点)) {
+        const worldLoc = resolveWorldLocation(st.世界, '');
+        if (worldLoc) rec.所在地点 = worldLoc;
+      }
+      outcome = {
+        ok: true,
+        changed,
+        roleId: targetKey,
+        inScene: wantInScene,
+        currentInSceneCount: wantInScene ? presentOthers + 1 : presentOthers,
+        maxSummoned: limit,
+      };
+      return changed || true;
+    }, { source: 'set-character-presence' });
+
+    if (outcome.ok && result?.data?.stat_data) {
+      lastStatusState = null;
+      statusStateByChat.delete(currentChatKey());
+      clearCharacterModelsCache();
+      renderStatusBars(result.data.stat_data, { replaceCache: true, forceRender: true });
+      scheduleAutoSwitchWorldbook(false, 80);
+    }
+    return outcome;
+  }
+
   function holdingRows(holdings) {
     return buildPlayerInventoryBuckets(holdings).all;
   }
@@ -4699,6 +5727,7 @@
               </span>
             </div>
             <div class="xbw-status-subtitle" data-field="characterSubtitle">身份、阵营与所在地点</div>
+            <div class="xbw-status-form-bar" data-field="formSwitchSlot" hidden></div>
           </div>
         </div>
         <section class="xbw-status-section">
@@ -4756,6 +5785,7 @@
               </span>
             </div>
             <div class="xbw-status-subtitle" data-field="characterSubtitle">身份、阵营与所在地点</div>
+            <div class="xbw-status-form-bar" data-field="formSwitchSlot" hidden></div>
           </div>
           <div class="xbw-status-affection">
             <div class="xbw-status-affection-head">
@@ -4781,6 +5811,7 @@
             <div class="xbw-status-badge" data-field="presence">当前在场</div>
             <div class="xbw-status-badge" data-field="intimacy">性爱进行中</div>
           </div>
+          <div class="xbw-status-chip-badge" data-field="equippedChipBadge" hidden></div>
           <section class="xbw-status-section" data-field="combatSection" hidden>
             <h4>战斗力</h4>
             <div class="xbw-status-detail-grid">
@@ -4831,6 +5862,7 @@
           </section>
         </div>
         <div class="xbw-status-role-view" data-xbw-role-view="actions" hidden>
+          <div class="xbw-status-chip-badge" data-field="equippedChipActionBadge" hidden></div>
           <section class="xbw-status-section">
             <h4>能力与限制</h4>
             <div class="xbw-status-list" data-field="abilityList"></div>
@@ -5118,6 +6150,7 @@
     const infoCol = createStatusEl('div', '', null, [
       nameRow,
       createStatusEl('div', 'xbw-status-subtitle', { 'data-field': 'characterSubtitle', text: '身份、阵营与所在地点' }),
+      ...(withAffection ? [createStatusEl('div', 'xbw-status-form-bar', { 'data-field': 'formSwitchSlot', hidden: true })] : []),
     ]);
     const nodes = [frame, infoCol];
     if (withAffection) {
@@ -5266,6 +6299,7 @@
         createStatusEl('div', 'xbw-status-badge', { 'data-field': 'presence', text: '当前在场' }),
         createStatusEl('div', 'xbw-status-badge', { 'data-field': 'intimacy', text: '性爱进行中' }),
       ]),
+      createStatusEl('div', 'xbw-status-chip-badge', { 'data-field': 'equippedChipBadge', hidden: true }),
       createStatusSection('战斗力', createDetailGrid([
         ['当前战斗力', 'combatPower', 'T6 无战力级·巅峰'],
         ['御刃者契合度', 'affinity', '不适用'],
@@ -5287,6 +6321,7 @@
     ]);
 
     const roleActionsView = createStatusEl('div', 'xbw-status-role-view', { 'data-xbw-role-view': 'actions', hidden: true }, [
+      createStatusEl('div', 'xbw-status-chip-badge', { 'data-field': 'equippedChipActionBadge', hidden: true }),
       createStatusSection('能力与限制', createStatusEl('div', 'xbw-status-list', { 'data-field': 'abilityList' })),
       createStatusSection('可用工具与条件', createStatusEl('div', 'xbw-status-list', { 'data-field': 'actionItems' })),
     ]);
@@ -5898,9 +6933,26 @@
     return resolved;
   }
 
-  function characterVisualFor(id, name) {
-    const asset = CHARACTER_VISUAL_ASSETS[id] || CHARACTER_VISUAL_ASSETS[name] || {};
-    const { urlEntry, localEntry } = resolveCustomCharacterVisualEntry(id, name);
+  function characterVisualFor(id, name = '', formOverride = '') {
+    let asset = CHARACTER_VISUAL_ASSETS[id] || CHARACTER_VISUAL_ASSETS[name] || {};
+    let resolvedFormId = safeText(formOverride).trim();
+    const st = lastKnownStatusState() || currentState() || null;
+    const group = findMultiFormGroup(id, st) || findMultiFormGroup(name, st);
+    if (group) {
+      const storageKey = resolveMultiFormRoleKey(st, id, name);
+      const rec = storageKey ? st?.角色状态?.[storageKey] : null;
+      const targetForm = resolvedFormId
+        ? findFormInGroup(group, resolvedFormId)
+        : (rec?.当前形态 ? findFormInGroup(group, rec.当前形态) : (group.isGuest ? resolveActiveFormForRecord(group, rec, id) : null));
+      if (targetForm) {
+        resolvedFormId = targetForm.formId;
+        asset = { portraits: targetForm.portraits, avatars: targetForm.avatars };
+      }
+    }
+    const lookupKeys = resolvedFormId
+      ? [`${id}::${resolvedFormId}`, id, resolvedFormId, name]
+      : [id, name];
+    const { urlEntry, localEntry } = resolveCustomCharacterVisualEntry(...lookupKeys);
     return {
       portraits: mergeCharacterAssetList(
         urlEntry?.portraits,
@@ -7092,6 +8144,34 @@
     }
     syncPhoneUnreadBadges();
     applyPortraitHeightToRoots();
+
+    const statusPaneNode = root.querySelector('[data-xbw-pane="status"]');
+    if (statusPaneNode) {
+      const sub = statusPaneNode.querySelector('[data-field="characterSubtitle"]');
+      if (sub && sub.parentNode && !statusPaneNode.querySelector('[data-field="formSwitchSlot"]')) {
+        const slot = DOC.createElement('div');
+        slot.className = 'xbw-status-form-bar custom-xbw-status-form-bar';
+        slot.dataset.field = 'formSwitchSlot';
+        slot.hidden = true;
+        sub.parentNode.insertBefore(slot, sub.nextSibling);
+      }
+      const badges = statusPaneNode.querySelector('.xbw-status-badges, .custom-xbw-status-badges');
+      if (badges && badges.parentNode && !statusPaneNode.querySelector('[data-field="equippedChipBadge"]')) {
+        const chipBadge = DOC.createElement('div');
+        chipBadge.className = 'xbw-status-chip-badge custom-xbw-status-chip-badge';
+        chipBadge.dataset.field = 'equippedChipBadge';
+        chipBadge.hidden = true;
+        badges.parentNode.insertBefore(chipBadge, badges.nextSibling);
+      }
+      const actionsView = statusPaneNode.querySelector('[data-xbw-role-view="actions"]');
+      if (actionsView && !actionsView.querySelector('[data-field="equippedChipActionBadge"]')) {
+        const chipActionBadge = DOC.createElement('div');
+        chipActionBadge.className = 'xbw-status-chip-badge custom-xbw-status-chip-badge';
+        chipActionBadge.dataset.field = 'equippedChipActionBadge';
+        chipActionBadge.hidden = true;
+        actionsView.insertBefore(chipActionBadge, actionsView.firstChild);
+      }
+    }
   }
 
   function readPhoneUnreadCount() {
@@ -8291,6 +9371,21 @@
         renderStatusBars(null, { targetRoot: root });
         return;
       }
+      const formSwitchBtn = event.target.closest?.('[data-xbw-status-action="switch-form"], [data-xbw-status-action="toggle-form"]');
+      if (formSwitchBtn && root.contains(formSwitchBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (isHistorical) {
+          notifyHistoricalStatusReadonly();
+          return;
+        }
+        const targetRole = formSwitchBtn.dataset.roleId || root.dataset.characterId || '';
+        const targetFormId = formSwitchBtn.dataset.formId || '';
+        if (targetRole && targetFormId) {
+          void switchCharacterForm(targetRole, targetFormId, { source: 'statusbar' }).catch(() => {});
+        }
+        return;
+      }
       const avatarFrameClick = event.target.closest?.('[data-field="avatarFrame"]');
       if (avatarFrameClick && root.contains(avatarFrameClick) && avatarFrameClick.classList.contains('has-image')) {
         event.preventDefault();
@@ -8463,6 +9558,9 @@
 
   const STATUS_DYNAMIC_CONTAINER_FIELDS = new Set([
     'relationRail',
+    'formSwitchSlot',
+    'equippedChipBadge',
+    'equippedChipActionBadge',
     'playerAbilityList',
     'playerHoldings',
     'bodyStats',
@@ -8866,11 +9964,42 @@
           .slice(1)
           .reduce((merged, entry) => mergeCharacterRecordFallback(merged, entry.source), { ...preferred.source });
         const id = preferred.id;
-        const displayName = characterDisplayNameFor(id, source, profile);
+        const formGroup = findMultiFormGroup(id, state) || findMultiFormGroup(source.显示名, state);
+        const activeForm = formGroup ? resolveActiveFormForRecord(formGroup, source, id) : null;
+        const formMatchedInRecord = Boolean(formGroup && activeForm && (findFormInGroup(formGroup, source.当前形态) || formGroup.isGuest));
+        const effectiveProfile = formGroup && activeForm && formMatchedInRecord
+          ? {
+            ...(profile || {}),
+            name: activeForm.displayName,
+            title: activeForm.title || profile?.title,
+            roles: activeForm.roles || profile?.roles,
+            combatPower: activeForm.combatPower || profile?.combatPower,
+            gender: activeForm.gender || profile?.gender,
+            body: {
+              ...(profile?.body || {}),
+              ...(activeForm.height ? { 身高: activeForm.height } : {}),
+              ...(activeForm.weight ? { 体重: activeForm.weight } : {}),
+              ...(activeForm.bodyMetrics ? { 躯体特征: activeForm.bodyMetrics } : {}),
+              ...(activeForm.coreCrystal ? { 核心水晶: activeForm.coreCrystal } : {}),
+            },
+            outfit: {
+              ...(profile?.outfit || {}),
+              ...(activeForm.appearance ? { 外貌: activeForm.appearance } : {}),
+              ...(activeForm.outfitTop ? { 上装: activeForm.outfitTop } : {}),
+              ...(activeForm.outfitBottom ? { 下装: activeForm.outfitBottom } : {}),
+              ...(activeForm.outfitAccessory ? { 饰品: activeForm.outfitAccessory } : {}),
+              ...(activeForm.outfitOther ? { 其他: activeForm.outfitOther } : {}),
+            },
+          }
+          : profile;
+        const displayName = formMatchedInRecord && activeForm
+          ? activeForm.displayName
+          : characterDisplayNameFor(id, source, effectiveProfile);
         const aliases = [...new Set([
           id,
           profile?.id,
           profile?.name,
+          ...(formGroup ? formGroup.aliases : []),
           ...entries.map(entry => entry.id),
         ].map(value => statusText(value, '').trim()).filter(Boolean))];
         const affection = normalizeAffection(source.好感度);
@@ -8878,18 +10007,18 @@
         const trust = normalizeTrust(source.信任度);
         const trustStage = trustStageFor(trust);
         const allowNonHumanDesire = isNonHumanDesireEnabled(state);
-        const isNonHumanDesireTarget = isNonHumanDesireCharacter(id, source, profile);
-        const desireLocked = isDesireLockedForCharacter(id, source, profile, allowNonHumanDesire);
+        const isNonHumanDesireTarget = isNonHumanDesireCharacter(id, source, effectiveProfile);
+        const desireLocked = isDesireLockedForCharacter(id, source, effectiveProfile, allowNonHumanDesire);
         const desire = desireLocked ? 0 : normalizeDesire(source.情欲度);
         const desireStage = desireLocked ? '不适用' : desireStageFor(desire).name;
         const currentAttitude = normalizePlayerAttitude(source.当前态度, relationshipStage.attitude);
-        const rawBody = completeBodyProfile(source.身体资料, profile?.body, false);
-        const mergedOutfit = mergeDetailedStatusValues(source.外观与衣着, profile?.outfit, {
+        const rawBody = completeBodyProfile(source.身体资料, effectiveProfile?.body, false);
+        const mergedOutfit = mergeDetailedStatusValues(source.外观与衣着, effectiveProfile?.outfit, {
           preserveOutfitSupplements: true,
         });
         const migratedDisplay = migrateCoreCrystalProfile(rawBody, mergedOutfit);
         const body = { ...migratedDisplay.body };
-        const profileCore = safeText(profile?.body?.核心水晶).trim();
+        const profileCore = safeText(effectiveProfile?.body?.核心水晶).trim();
         const displayCore = safeText(body.核心水晶).trim();
         if (
           profileCore
@@ -8899,14 +10028,14 @@
           body.核心水晶 = profileCore;
         }
         const migratedOutfit = { ...migratedDisplay.outfit };
-        if (!hasUsefulStatusValue(migratedOutfit.外貌) && hasUsefulStatusValue(profile?.outfit?.外貌)) {
-          migratedOutfit.外貌 = profile.outfit.外貌;
+        if (!hasUsefulStatusValue(migratedOutfit.外貌) && hasUsefulStatusValue(effectiveProfile?.outfit?.外貌)) {
+          migratedOutfit.外貌 = effectiveProfile.outfit.外貌;
         }
-        const outfit = migrateLegacyDefaultHairstyle(profile, migratedOutfit).outfit;
+        const outfit = migrateLegacyDefaultHairstyle(effectiveProfile, migratedOutfit).outfit;
         const statusTags = trueKeys(source.即时状态);
-        const profileTags = Array.isArray(profile?.roles) ? profile.roles : [];
+        const profileTags = Array.isArray(effectiveProfile?.roles) ? effectiveProfile.roles : [];
         const roleTags = [...profileTags, ...statusTags].filter((value, index, list) => value && list.indexOf(value) === index);
-        const title = statusText(source.身份标签 || profile?.title, '');
+        const title = statusText(source.身份标签 || effectiveProfile?.title, '');
         const faction = statusText(source.阵营, '');
         const rawLocation = statusText(source.所在地点, '');
         const location = isChapterDefaultLocation(rawLocation)
@@ -8915,13 +10044,13 @@
         const rawInnerThought = String(source.心里话 ?? '').trim();
         const innerThought = validInnerThought(rawInnerThought);
         const baseCombatPower = hasUsefulStatusValue(source.战力基准)
-          ? resolveBaseCombatPower(source.战力基准, profile?.combatPower)
-          : normalizeCombatTier(profile?.combatPower || source._战斗力, 'T6 无战力级·巅峰');
+          ? resolveBaseCombatPower(source.战力基准, effectiveProfile?.combatPower)
+          : normalizeCombatTier(effectiveProfile?.combatPower || source._战斗力, 'T6 无战力级·巅峰');
         const baseCombatTier = normalizeCombatTier(baseCombatPower, 'T6 无战力级·巅峰');
         const combatDamage = Math.max(0, Math.min(31, Math.trunc(Number(source.战力折损) || 0)));
-        const affinityLinkable = runtimeAffinityLinkable(source, profile);
+        const affinityLinkable = runtimeAffinityLinkable(source, effectiveProfile);
         const affinity = normalizeAffinityStatus(
-          source.御刃者契合度 || profile?.affinity,
+          source.御刃者契合度 || effectiveProfile?.affinity,
           baseCombatTier,
           { affinityLinkable },
         );
@@ -8937,7 +10066,7 @@
         });
         const gender = hasUsefulGenderValue(source.性别)
           ? safeText(source.性别).trim()
-          : (hasUsefulGenderValue(profile?.gender) ? safeText(profile.gender).trim() : '未记录');
+          : (hasUsefulGenderValue(effectiveProfile?.gender) ? safeText(effectiveProfile.gender).trim() : '未记录');
         const effectiveSource = shouldHydrateStarterLoadout(source, profile)
           ? (() => {
             const copy = { ...source };
@@ -8953,11 +10082,27 @@
           起源碎片: normalizeMoneyAmount(effectiveSource.硬通货?.起源碎片, 0),
         };
         const npcMoney = npcWallet.信用点;
+        const equippedChip = statusText(source.已装配晶片, '');
+        const multiForm = formGroup && formGroup.forms.length >= 2
+          ? {
+            roleId: formGroup.roleId,
+            storageKey: id,
+            activeFormId: activeForm?.formId || formGroup.defaultFormId,
+            activeFormName: activeForm?.displayName || displayName,
+            forms: formGroup.forms.map(f => ({
+              formId: f.formId,
+              displayName: f.displayName,
+              label: f.label,
+              title: f.title,
+              accentColor: f.accentColor,
+            })),
+          }
+          : null;
         return {
           id,
           aliases,
           isPlayer: false,
-          visual: characterVisualFor(id, displayName),
+          visual: characterVisualFor(id, displayName, formMatchedInRecord && activeForm ? activeForm.formId : ''),
           name: statusText(displayName, '未命名角色'),
           roles: roleTags.slice(0, 3),
           gender,
@@ -8973,8 +10118,8 @@
           isNonHumanDesireTarget,
           currentAttitude,
           subtitle: buildConciseCharacterSubtitle({
-            title: source.身份标签 || profile?.raceIdentity || profile?.title,
-            raceIdentity: profile?.raceIdentity,
+            title: source.身份标签 || effectiveProfile?.raceIdentity || effectiveProfile?.title,
+            raceIdentity: effectiveProfile?.raceIdentity,
             faction,
             location,
             worldLocation: currentWorldLocation,
@@ -8986,6 +10131,8 @@
           innerThought,
           presence,
           intimacy: !desireLocked && source.即时状态?.['性爱进行中'] === true,
+          equippedChip,
+          multiForm,
           body,
           outfit,
           carriedItems: npcInventory.all,
@@ -10006,6 +11153,78 @@
     }
   }
 
+  function renderCharacterFormSwitcher(pane, character, isHistorical = false) {
+    const slot = pane?.querySelector?.('[data-field="formSwitchSlot"]');
+    if (!slot) return;
+    const mf = !character?.isPlayer ? character?.multiForm : null;
+    if (!mf || !Array.isArray(mf.forms) || mf.forms.length < 2) {
+      slot.hidden = true;
+      slot.replaceChildren();
+      return;
+    }
+    slot.hidden = false;
+    const isDual = mf.forms.length === 2;
+    const capsule = DOC.createElement('div');
+    capsule.className = `xbw-form-capsule custom-xbw-form-capsule ${isDual ? 'is-dual' : 'is-multi'}`;
+    capsule.setAttribute('role', 'group');
+    capsule.setAttribute('aria-label', '形态切换');
+    const tag = DOC.createElement('span');
+    tag.className = 'xbw-form-tag custom-xbw-form-tag';
+    tag.textContent = '形态';
+    capsule.append(tag);
+    mf.forms.forEach(form => {
+      const isActive = form.formId === mf.activeFormId;
+      const pill = DOC.createElement('button');
+      pill.type = 'button';
+      pill.className = `xbw-form-pill custom-xbw-form-pill${isActive ? ' is-active' : ''}`;
+      pill.dataset.xbwStatusAction = 'switch-form';
+      pill.dataset.roleId = mf.storageKey || character.id;
+      pill.dataset.formId = form.formId;
+      pill.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+      if (form.title) pill.title = `${form.displayName}（${form.title}）`;
+      if (form.accentColor) pill.style.setProperty('--xbw-form-accent', form.accentColor);
+      if (isHistorical) pill.disabled = true;
+      pill.textContent = form.displayName;
+      capsule.append(pill);
+    });
+    if (isDual && !isHistorical) {
+      const otherForm = mf.forms.find(f => f.formId !== mf.activeFormId) || mf.forms[0];
+      if (otherForm) {
+        const swapBtn = DOC.createElement('button');
+        swapBtn.type = 'button';
+        swapBtn.className = 'xbw-form-swap-btn custom-xbw-form-swap-btn';
+        swapBtn.dataset.xbwStatusAction = 'toggle-form';
+        swapBtn.dataset.roleId = mf.storageKey || character.id;
+        swapBtn.dataset.formId = otherForm.formId;
+        swapBtn.title = `一键切换为 ${otherForm.displayName}`;
+        swapBtn.setAttribute('aria-label', `一键切换形态为 ${otherForm.displayName}`);
+        swapBtn.textContent = '⇄';
+        capsule.append(swapBtn);
+      }
+    }
+    slot.replaceChildren(capsule);
+  }
+
+  function renderEquippedChipBadges(pane, character) {
+    const chipText = !character?.isPlayer ? statusText(character?.equippedChip, '') : '';
+    ['equippedChipBadge', 'equippedChipActionBadge'].forEach(field => {
+      const el = pane?.querySelector?.(`[data-field="${field}"]`);
+      if (!el) return;
+      if (!chipText) {
+        el.hidden = true;
+        el.replaceChildren();
+        return;
+      }
+      el.hidden = false;
+      const tag = DOC.createElement('span');
+      tag.className = 'xbw-status-chip-tag custom-xbw-status-chip-tag';
+      tag.textContent = '核心晶片';
+      const label = DOC.createElement('span');
+      label.textContent = `已装配：${chipText}`;
+      el.replaceChildren(tag, label);
+    });
+  }
+
   function renderStatusCharacter(root, state, character, paneId = 'status', modelOptions = {}) {
     const pane = root.querySelector(`[data-xbw-pane="${paneId}"]`);
     if (!pane) return;
@@ -10071,6 +11290,8 @@
       charSubtitleNode.textContent = charSubText;
       charSubtitleNode.hidden = !charSubText;
     }
+    renderCharacterFormSwitcher(pane, character, isHistorical);
+    renderEquippedChipBadges(pane, character);
     const affection = pane.querySelector('[data-field="characterAffection"]');
     if (affection) affection.textContent = character.isPlayer ? '--' : String(character.affection);
     const affectionEditBtn = pane.querySelector('[data-xbw-micro-edit="affection"]');
@@ -10834,6 +12055,7 @@
             maybeScheduleProfileAutoHeal(latestCtx.liveState);
           }
           if (hasMeaningfulStatusState(resolution.state)) {
+            syncAiDrivenFormChanges(resolution.state, null, { source: 'status-render', commitIfNeeded: true });
             rememberStatusState(resolution.state);
             maybeNotifyChapterExitReady(resolution.state);
           }
@@ -11881,27 +13103,46 @@
       return { kind: 'system', category: '系统' };
     }
 
-    const charDetailed = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·详\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/);
+    const guestChar = cleanName.match(/^\[异域\]\[角色\]\[(详版|详|略版|略)\](.+)$/);
+    if (guestChar) {
+      const rawChar = guestChar[2].trim();
+      const shortChar = rawChar.includes('·') ? rawChar.split('·').pop().trim() : rawChar;
+      const isDetailed = /详/.test(guestChar[1]);
+      return {
+        kind: isDetailed ? 'character-detailed' : 'character-brief',
+        category: '人物',
+        character: shortChar,
+        variant: isDetailed ? 'detailed' : 'brief',
+        work: 'guest',
+        isGuest: true,
+      };
+    }
+
+    const charDetailed = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)\]\[角色·详\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-CHAR-[A-Z0-9-]+)_(.+)$/);
     if (charDetailed) {
+      const isGuestCode = charDetailed[1] === 'GUEST';
       return {
         kind: 'character-detailed',
         category: '人物',
         pairId: charDetailed[2],
         character: charDetailed[3].trim(),
         variant: 'detailed',
-        work: workIdFromCode(charDetailed[1]),
+        work: isGuestCode ? 'guest' : workIdFromCode(charDetailed[1]),
+        ...(isGuestCode ? { isGuest: true } : {}),
       };
     }
 
-    const charBrief = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·略\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/);
+    const charBrief = cleanName.match(/^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)\]\[角色·略\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-CHAR-[A-Z0-9-]+)_(.+)$/);
     if (charBrief) {
+      const isGuestCode = charBrief[1] === 'GUEST';
       return {
         kind: 'character-brief',
         category: '人物',
         pairId: charBrief[2],
         character: charBrief[3].trim(),
         variant: 'brief',
-        work: workIdFromCode(charBrief[1]),
+        work: isGuestCode ? 'guest' : workIdFromCode(charBrief[1]),
+        ...(isGuestCode ? { isGuest: true } : {}),
       };
     }
 
@@ -11994,14 +13235,21 @@
       ? (visibilityMatch[2] ? Number(visibilityMatch[2]) : 1)
       : (chapterNoField ? Number(chapterNoField[1]) : 0);
     const priority = content.match(/^[ \t]*[-*]?[ \t]*详细优先[：:]\s*['"]?(\d{1,3})['"]?\s*$/m);
-    const pairId = worldbookField(content, '人物ID')
-      || keys.find(value => /^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+$/.test(value))
+    const rawPairId = worldbookField(content, '人物ID')
+      || keys.find(value => /^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-CHAR-[A-Z0-9-]+$/i.test(value))
       || '';
-    const work = worldbookField(content, '作品ID')
-      || (pairId ? workIdFromCode(pairId.split('-')[0]) : '');
+    const guestGroupFromName = name.isGuest ? findMultiFormGroup(name.character || rawPairId) : null;
+    const guestFormFromName = guestGroupFromName ? findFormInGroup(guestGroupFromName, name.character) : null;
+    const pairId = (guestFormFromName?.wbPairId && (!rawPairId || rawPairId === guestGroupFromName.roleId))
+      ? guestFormFromName.wbPairId
+      : (rawPairId || guestFormFromName?.wbPairId || guestGroupFromName?.roleId || '');
+    const rawWork = worldbookField(content, '作品ID')
+      || (pairId ? workIdFromCode(pairId.split('-')[0]) : '')
+      || (name.work || '');
+    const isGuestEntry = Boolean(name.isGuest || /^guest$/i.test(rawWork) || /^GUEST-CHAR-/i.test(pairId));
     return {
       ...name,
-      ...(work ? { work: resolveWorkId(work) } : {}),
+      ...(isGuestEntry ? { isGuest: true, work: 'guest' } : (rawWork ? { work: resolveWorkId(rawWork) } : {})),
       ...(parsedChapter ? { chapter: parsedChapter } : {}),
       ...(priority ? { priority: Number(priority[1]) } : {}),
       ...(pairId ? { pairId } : {}),
@@ -12039,7 +13287,7 @@
             ...(Array.isArray(entry?.key) ? entry.key : []),
             ...(Array.isArray(entry?.keys) ? entry.keys : []),
             ...(Array.isArray(entry?.strategy?.keys) ? entry.strategy.keys : []),
-          ].find(value => /^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+$/.test(safeText(value))),
+          ].find(value => /^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-CHAR-[A-Z0-9-]+$/i.test(safeText(value))),
         );
       const variant = pairVariant(entry);
       if (!pairId || !variant) return;
@@ -12503,7 +13751,7 @@
     return safeText(value).trim().replace(/\s+/g, '').toLowerCase();
   }
 
-  const CHARACTER_STABLE_ID_PATTERN = /^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+$/i;
+  const CHARACTER_STABLE_ID_PATTERN = /^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-CHAR-[A-Z0-9-]+$/i;
 
   function characterDisplayNameFor(id, record, profile) {
     const currentName = statusText(record?.显示名, '').trim();
@@ -12531,11 +13779,18 @@
       ) {
         return;
       }
+      const unifiedGroup = findMultiFormGroup(id, { 角色状态: roles }) || findMultiFormGroup(record.显示名, { 角色状态: roles });
       const profile = characterProfileFor(id, record.显示名, record.名称);
-      const canonicalId = statusText(profile?.id, '').trim();
+      const canonicalId = unifiedGroup?.unifyStorageToPrimary
+        ? unifiedGroup.roleId
+        : statusText(profile?.id, '').trim();
       if (!canonicalId) return;
-      const group = groups.get(canonicalId) ?? { profile, entries: [] };
+      const group = groups.get(canonicalId) ?? { profile, unifiedGroup, entries: [] };
       if (!group.profile && profile) group.profile = profile;
+      if (unifiedGroup?.unifyStorageToPrimary && !record.当前形态) {
+        const hintForm = findFormInGroup(unifiedGroup, id) || findFormInGroup(unifiedGroup, record.显示名);
+        if (hintForm) record.当前形态 = hintForm.displayName;
+      }
       group.entries.push({ id, record });
       groups.set(canonicalId, group);
     });
@@ -12633,7 +13888,8 @@
         .map(value => statusText(value, '').trim())
         .filter(Boolean)
         .join(' / ');
-      const profileWork = resolveWorkId(meta.work || workIdFromCode(safeText(id).split('-')[0]));
+      const isGuestProfile = Boolean(meta.isGuest || /^guest$/i.test(safeText(meta.work)) || /^GUEST-CHAR-/i.test(id));
+      const profileWork = isGuestProfile ? 'guest' : resolveWorkId(meta.work || workIdFromCode(safeText(id).split('-')[0]));
       const isAlrestWork = profileWork === 'xb2' || profileWork === 'torna';
       const explicitlyNoLongerBlade = /(?:失去|脱离)(?:了)?(?:异刃|刃)身份|不再(?:属于|是)(?:异刃|刃)|已不是(?:异刃|刃)|前(?:异刃|刃)(?:身份)?/.test(identityText);
       const hasCoreCrystal = /核心水晶|核心碎片|核心缺口|核心裂痕|核心裂纹|以太熔炉/.test(coreCrystal)
@@ -12671,6 +13927,7 @@
         name,
         work: profileWork,
         workId: profileWork,
+        isGuest: isGuestProfile,
         aliases: [...new Set([id, name, ...aliases].map(value => safeText(value).trim()).filter(Boolean))],
         gender: worldbookField(source, '性别'),
         hardDesireLocked,
@@ -12780,7 +14037,7 @@
     if (!characterProfileCache.size) prewarmEmbeddedCharacterProfiles();
     const normalizedKeys = keys.map(normalizeCharacterProfileKey).filter(Boolean);
     for (const normalized of normalizedKeys) {
-      if (/^(?:xb1|xb2|xb3|xbx|torna|fc|fr)-char-/.test(normalized) && characterProfileCache.has(normalized)) {
+      if (/^(?:xb1|xb2|xb3|xbx|torna|fc|fr|guest)-char-/.test(normalized) && characterProfileCache.has(normalized)) {
         return characterProfileCache.get(normalized);
       }
     }
@@ -12797,6 +14054,10 @@
     }
     for (const normalized of normalizedKeys) {
       if (characterProfileCache.has(normalized)) return characterProfileCache.get(normalized);
+    }
+    for (const rawKey of keys) {
+      const guestFallback = getGuestFallbackProfile(rawKey);
+      if (guestFallback) return guestFallback;
     }
     return null;
   }
@@ -13391,8 +14652,33 @@
             record.外观与衣着 = outfit;
             changed = true;
           }
-          const profile = characterProfileFor(id, record.显示名, record.名称);
-          if (!profile) return;
+          const baseProfile = characterProfileFor(id, record.显示名, record.名称);
+          if (!baseProfile) return;
+          const mGroup = findMultiFormGroup(id, state) || findMultiFormGroup(record.显示名, state);
+          const mActiveForm = mGroup && record.当前形态 ? findFormInGroup(mGroup, record.当前形态) : null;
+          const profile = mActiveForm
+            ? {
+              ...baseProfile,
+              name: mActiveForm.displayName,
+              combatPower: mActiveForm.combatPower || baseProfile.combatPower,
+              gender: mActiveForm.gender || baseProfile.gender,
+              body: {
+                ...(baseProfile.body || {}),
+                ...(mActiveForm.height ? { 身高: mActiveForm.height } : {}),
+                ...(mActiveForm.weight ? { 体重: mActiveForm.weight } : {}),
+                ...(mActiveForm.bodyMetrics ? { 躯体特征: mActiveForm.bodyMetrics } : {}),
+                ...(mActiveForm.coreCrystal ? { 核心水晶: mActiveForm.coreCrystal } : {}),
+              },
+              outfit: {
+                ...(baseProfile.outfit || {}),
+                ...(mActiveForm.appearance ? { 外貌: mActiveForm.appearance } : {}),
+                ...(mActiveForm.outfitTop ? { 上装: mActiveForm.outfitTop } : {}),
+                ...(mActiveForm.outfitBottom ? { 下装: mActiveForm.outfitBottom } : {}),
+                ...(mActiveForm.outfitAccessory ? { 饰品: mActiveForm.outfitAccessory } : {}),
+                ...(mActiveForm.outfitOther ? { 其他: mActiveForm.outfitOther } : {}),
+              },
+            }
+            : baseProfile;
           if (!hasUsefulGenderValue(record.性别) && hasUsefulGenderValue(profile.gender)) {
             record.性别 = safeText(profile.gender).trim();
             changed = true;
@@ -13700,7 +14986,41 @@
     return '顶替原著男主';
   }
 
+  function resolveMultiFormWorldbookBlocker(pairId, state) {
+    const cleanPair = safeText(pairId).trim();
+    if (!cleanPair) return '';
+    const roles = state?.角色状态 && typeof state.角色状态 === 'object' ? state.角色状态 : {};
+    for (const group of MULTI_FORM_GROUPS) {
+      const formEntry = group.forms.find(f => f.wbPairId === cleanPair)
+        || (group.roleId === cleanPair ? group.forms[0] : null);
+      if (!formEntry) continue;
+      const roleKey = resolveMultiFormRoleKey(state, group.roleId);
+      const rec = roleKey ? roles[roleKey] : null;
+      if (rec && rec.当前形态) {
+        const activeForm = resolveActiveFormForRecord(group, rec, roleKey);
+        if (activeForm && activeForm.wbPairId && activeForm.wbPairId !== cleanPair) {
+          if (!group.unifyStorageToPrimary && roles[cleanPair] && typeof roles[cleanPair] === 'object' && !roles[cleanPair].当前形态) {
+            continue;
+          }
+          return '非当前激活形态';
+        }
+      } else if (group.isGuest) {
+        const guestSel = getOpeningGuestSelectionsRaw(state)[group.roleId];
+        const prefForm = (guestSel?.initialForm && findFormInGroup(group, guestSel.initialForm))
+          || findFormInGroup(group, group.defaultFormId)
+          || group.forms[0];
+        if (prefForm && prefForm.wbPairId && prefForm.wbPairId !== cleanPair) {
+          return '非当前激活形态';
+        }
+      }
+    }
+    return '';
+  }
+
   function characterVisible(meta, state) {
+    if (meta.isGuest || meta.work === 'guest' || /^GUEST-CHAR-/i.test(safeText(meta.pairId))) {
+      return !isGuestDisabledInOpening(meta.pairId, state);
+    }
     const currentWorkId = resolveWorkId(state.世界?.作品ID || state.世界?.大版本);
     if (eraVariantBlocked(meta.pairId, currentWorkId)) return false;
     const crossWorkEnabled = state.控制?.跨作品启用 !== false;
@@ -13722,8 +15042,13 @@
   }
 
   function characterGroupBlocker(group, state) {
+    if (group.meta?.isGuest || group.meta?.work === 'guest' || /^GUEST-CHAR-/i.test(safeText(group.pairId))) {
+      if (isGuestDisabledInOpening(group.pairId, state)) return '开局未启用';
+    }
     const currentWorkId = resolveWorkId(state.世界?.作品ID || state.世界?.大版本);
     if (eraVariantBlocked(group.pairId, currentWorkId)) return '跨时代互斥';
+    const multiFormBlocker = resolveMultiFormWorldbookBlocker(group.pairId, state);
+    if (multiFormBlocker) return multiFormBlocker;
     if (!characterVisible(group.meta, state)) {
       if (isPlayOriginalMode(state)) {
         const playedId = resolvePlayedProtagonistId(state);
@@ -13738,11 +15063,13 @@
     const roles = state.角色状态;
     if (!roles || typeof roles !== 'object') return false;
     const profile = characterProfileFor(group.pairId, group.name);
+    const mfGroup = findMultiFormGroup(group.pairId, state) || findMultiFormGroup(group.name, state);
     const aliases = new Set([
       group.pairId,
       group.name,
       profile?.id,
       profile?.name,
+      ...(mfGroup?.isGuest ? [mfGroup.roleId, ...mfGroup.aliases] : []),
       ...(Array.isArray(profile?.aliases) ? profile.aliases : []),
     ].map(normalizeCharacterProfileKey).filter(Boolean));
     const records = Object.entries(roles)
@@ -13772,7 +15099,7 @@
       group.meta?.character,
       profile?.name,
       ...(Array.isArray(profile?.aliases) ? profile.aliases : []),
-    ].map(value => safeText(value).trim()).filter(value => value && !/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-/i.test(value)))];
+    ].map(value => safeText(value).trim()).filter(value => value && !/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-CHAR-/i.test(value)))];
     const recent = recentChatText(messages);
     let mentioned = false;
     let recentIndex = -1;
@@ -14275,8 +15602,12 @@
         return {
           group,
           present: characterPresenceForGroup(group, state),
-          sameWork: resolveWorkId(group.meta.work) === currentWorkId
-            || Boolean(WORK_NATIVE_SHARED_CHARACTERS[currentWorkId]?.has(group.pairId)),
+          sameWork: Boolean(
+            group.meta?.isGuest
+            || group.meta?.work === 'guest'
+            || resolveWorkId(group.meta.work) === currentWorkId
+            || WORK_NATIVE_SHARED_CHARACTERS[currentWorkId]?.has(group.pairId),
+          ),
           ...recentActivity,
         };
       })
@@ -16043,7 +17374,8 @@
         latestStat = slot.stat_data;
         const c1 = normalizeCommittedMvuState(latestStat);
         const c2 = reconcilePendingClimaxEvents(latestStat, null, { settleReceipts: false });
-        if (c1 || c2) {
+        const c3 = syncAiDrivenFormChanges(latestStat, null, { source: 'reconcile-live-stat' });
+        if (c1 || c2 || c3) {
           anyChanged = true;
           context?.saveChatDebounced?.();
         }
@@ -16055,7 +17387,8 @@
     if (chatStat && typeof chatStat === 'object' && chatStat !== latestStat && hasMeaningfulStatusState(chatStat)) {
       const c1 = normalizeCommittedMvuState(chatStat);
       const c2 = reconcilePendingClimaxEvents(chatStat, null, { settleReceipts: false });
-      if (c1 || c2) {
+      const c3 = syncAiDrivenFormChanges(chatStat, null, { source: 'reconcile-chat-stat' });
+      if (c1 || c2 || c3) {
         anyChanged = true;
         context?.saveMetadataDebounced?.();
         context?.saveChatDebounced?.();
@@ -16089,6 +17422,7 @@
       let settledSync = false;
       if (liveStat) {
         reconcilePendingClimaxEvents(liveStat, prevStat, { settleReceipts: true });
+        syncAiDrivenFormChanges(liveStat, prevStat, { source: 'mvu-update-ended', commitIfNeeded: true });
         settledSync = true;
       }
       if (isFloorDeferred) {
@@ -16390,8 +17724,15 @@
         }
         return [...unique.values()];
       },
-      getCharacterVisual: (id, name) => characterVisualFor(id, name),
+      getCharacterVisual: (id, name, formId = '') => characterVisualFor(id, name, formId),
       setStatusImage,
+      switchCharacterForm,
+      getCharacterFormState,
+      getGuestRegistry,
+      getOpeningGuestSelections,
+      equipCoreChipToCharacter,
+      giftDessertToCharacter,
+      setCharacterPresence,
       getActiveWorldbookEntries: async () => {
         try {
           const entries = await readWorldbookCached(false);

@@ -8,6 +8,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
 const CONSOLE_JS_PATH = path.join(ROOT, 'src/scripts/02-XBW_Console.js');
+const OPENING_JS_PATH = path.join(ROOT, 'src/scripts/01-XBW_Opening.js');
 const STATUS_HTML_PATH = path.join(ROOT, 'src/regex/01-status-ui.html');
 
 // Minimal CSS selector matcher supporting tags, #id, .class, [attr], [attr="v"], :not(...) and descendant chains.
@@ -223,10 +224,26 @@ function createMockEnvironment() {
     }
     get firstChild() { return this.childNodes[0] || null; }
     get lastChild() { return this.childNodes[this.childNodes.length - 1] || null; }
+    get isConnected() {
+      let cur = this;
+      while (cur.parentNode) cur = cur.parentNode;
+      return cur.nodeType === 9;
+    }
     get nextSibling() {
       if (!this.parentNode) return null;
       const idx = this.parentNode.childNodes.indexOf(this);
       return idx >= 0 ? (this.parentNode.childNodes[idx + 1] || null) : null;
+    }
+    replaceWith(...nodes) {
+      if (!this.parentNode) return;
+      const parent = this.parentNode;
+      const idx = parent.childNodes.indexOf(this);
+      if (idx < 0) return;
+      nodes.forEach(n => {
+        const node = typeof n === 'string' ? new MockText(n) : n;
+        if (node) parent.insertBefore(node, this);
+      });
+      parent.removeChild(this);
     }
     appendChild(node) {
       if (!node) return node;
@@ -392,6 +409,10 @@ function createMockEnvironment() {
     }
     get id() { return this.attributes.id || ''; }
     set id(v) { this.attributes.id = String(v); }
+    get name() { return this.attributes.name || ''; }
+    set name(v) { this.attributes.name = String(v ?? ''); }
+    get type() { return this.attributes.type || ''; }
+    set type(v) { this.attributes.type = String(v ?? ''); }
     get className() { return this.attributes.class || ''; }
     set className(v) { this.attributes.class = String(v); }
     get hidden() { return this.hasAttribute('hidden'); }
@@ -676,6 +697,16 @@ function createMockEnvironment() {
     { uid: 402, comment: '[本体][XB3][角色·略]XB3-CHAR-TAION_泰恩', keys: ['泰恩', 'XB3-CHAR-TAION'], content: '泰恩缩略档案', enabled: true, insertion_order: 17 },
     { uid: 501, comment: '[本体][XB2][角色·详]XB2-CHAR-HOMURA_焰', keys: ['焰', 'XB2-CHAR-HOMURA'], content: '焰详细档案', enabled: false, insertion_order: 18 },
     { uid: 502, comment: '[本体][XB2][角色·略]XB2-CHAR-HOMURA_焰', keys: ['焰', 'XB2-CHAR-HOMURA'], content: '焰缩略档案', enabled: false, insertion_order: 19 },
+    { uid: 5, comment: '[本体][XB2][角色·详]XB2-CHAR-PYRA-001_焰', keys: ['XB2-CHAR-PYRA-001', '焰'], content: '人物ID: XB2-CHAR-PYRA-001\n作品ID: xb2\n显示名: 焰', enabled: true, insertion_order: 401 },
+    { uid: 104, comment: '[本体][XB2][角色·略]XB2-CHAR-PYRA-001_焰', keys: ['XB2-CHAR-PYRA-001', '焰'], content: '人物ID: XB2-CHAR-PYRA-001\n作品ID: xb2\n显示名: 焰', enabled: false, insertion_order: 401 },
+    { uid: 21, comment: '[本体][XB2][角色·详]XB2-CHAR-MYTHRA-001_光', keys: ['XB2-CHAR-MYTHRA-001', '光'], content: '人物ID: XB2-CHAR-MYTHRA-001\n作品ID: xb2\n显示名: 光', enabled: false, insertion_order: 403 },
+    { uid: 120, comment: '[本体][XB2][角色·略]XB2-CHAR-MYTHRA-001_光', keys: ['XB2-CHAR-MYTHRA-001', '光'], content: '人物ID: XB2-CHAR-MYTHRA-001\n作品ID: xb2\n显示名: 光', enabled: true, insertion_order: 403 },
+    { uid: 51, comment: '[本体][XB2][角色·详]XB2-CHAR-PNEUMA-001_佩涅玛', keys: ['XB2-CHAR-PNEUMA-001', '佩涅玛'], content: '人物ID: XB2-CHAR-PNEUMA-001\n作品ID: xb2\n显示名: 佩涅玛', enabled: false, insertion_order: 407 },
+    { uid: 150, comment: '[本体][XB2][角色·略]XB2-CHAR-PNEUMA-001_佩涅玛', keys: ['XB2-CHAR-PNEUMA-001', '佩涅玛'], content: '人物ID: XB2-CHAR-PNEUMA-001\n作品ID: xb2\n显示名: 佩涅玛', enabled: true, insertion_order: 407 },
+    { uid: 1365, comment: '[异域][角色][详版]流浪骑士·卡提希娅', keys: ['卡提希娅', '流浪骑士'], content: '人物ID: GUEST-CHAR-CARTETHYIA-001\n作品ID: guest\n显示名: 卡提希娅', enabled: false, insertion_order: 420 },
+    { uid: 1367, comment: '[异域][角色][略版]流浪骑士·卡提希娅', keys: ['卡提希娅', '流浪骑士'], content: '人物ID: GUEST-CHAR-CARTETHYIA-001\n作品ID: guest\n显示名: 卡提希娅', enabled: false, insertion_order: 421 },
+    { uid: 1366, comment: '[异域][角色][详版]风潮之王·芙露德莉斯', keys: ['芙露德莉斯', '风潮之王'], content: '人物ID: GUEST-CHAR-FLEURDELYS-001\n作品ID: guest\n显示名: 芙露德莉斯', enabled: false, insertion_order: 422 },
+    { uid: 1368, comment: '[异域][角色][略版]风潮之王·芙露德莉斯', keys: ['芙露德莉斯', '风潮之王'], content: '人物ID: GUEST-CHAR-FLEURDELYS-001\n作品ID: guest\n显示名: 芙露德莉斯', enabled: false, insertion_order: 423 },
     { uid: 1364, comment: '[本体][交互][mvu_plot]快捷行动选项', keys: [], content: 'quick options prompt', enabled: true, insertion_order: 1002 },
   ];
 
@@ -718,6 +749,15 @@ function createMockEnvironment() {
     USER_MESSAGE_RENDERED: 'USER_MESSAGE_RENDERED',
   };
 
+  function syncChatMvuVariables(nextStat) {
+    chatMetadata.variables.stat_data = nextStat;
+    for (const msg of chat) {
+      if (msg && Array.isArray(msg.variables)) {
+        msg.variables = [{ stat_data: nextStat }];
+      }
+    }
+  }
+
   const mvuMock = {
     events: {
       VARIABLE_INITIALIZED: 'MVU_INIT',
@@ -728,16 +768,14 @@ function createMockEnvironment() {
     },
     async replaceMvuData(next) {
       statData = next.stat_data;
-      chatMetadata.variables.stat_data = statData;
-      if (chat[1]) chat[1].variables = [{ stat_data: statData }];
+      syncChatMvuVariables(statData);
       return { stat_data: statData };
     },
     async updateMvuData(fn) {
       const box = { stat_data: structuredClone(statData) };
       await fn(box);
       statData = box.stat_data;
-      chatMetadata.variables.stat_data = statData;
-      if (chat[1]) chat[1].variables = [{ stat_data: statData }];
+      syncChatMvuVariables(statData);
       return { stat_data: statData };
     },
   };
@@ -754,10 +792,12 @@ function createMockEnvironment() {
     HTMLElement: MockElement,
     Event: MockEvent,
     CustomEvent: MockEvent,
+    Promise,
     MutationObserver: MockMutationObserver,
     localStorage,
     setTimeout,
     clearTimeout,
+    confirm: () => true,
     tavern_events: tavernEvents,
     Mvu: mvuMock,
     URL: MockURL,
@@ -799,6 +839,11 @@ function createMockEnvironment() {
         characters: [{ avatar: 'xbw.png', name: 'XenobladeWorld' }],
         saveMetadataDebounced() {},
         saveChatDebounced() {},
+        saveChat: async () => {},
+        saveWorldInfo: async () => {},
+        updateWorldInfoList: async () => {},
+        convertCharacterBook: b => b,
+        createWorldBook: async () => {},
         setExtensionPrompt(id, text, pos, depth) {
           extPromptsMap.set(id, { text, pos, depth });
         },
@@ -854,9 +899,18 @@ function createMockEnvironment() {
       if (!eventHandlers.has(name)) eventHandlers.set(name, []);
       eventHandlers.get(name).push(fn);
     },
-    getCharData: () => ({ avatar: 'xbw.png', name: 'XenobladeWorld' }),
+    getCharData: () => ({
+      avatar: 'xbw.png',
+      name: 'XenobladeWorld',
+      data: { character_book: { name: 'XenobladeWorld', entries: worldbookEntries } },
+    }),
     getCharWorldbookNames: () => ({ primary: 'XenobladeWorld' }),
     getWorldbookNames: () => ['XenobladeWorld'],
+    rebindCharWorldbooks: async () => {},
+    createWorldbook: async () => {},
+    createOrReplaceWorldbook: async () => {},
+    waitGlobalInitialized: async () => {},
+    Promise,
     getButtonEvent: name => `script_btn:${name}`,
     appendInexistentScriptButtons: specs => {
       for (const spec of specs || []) {
@@ -901,8 +955,7 @@ function createMockEnvironment() {
     getStatData: () => statData,
     setStatData: next => {
       statData = next;
-      chatMetadata.variables.stat_data = next;
-      if (chat[1]) chat[1].variables = [{ stat_data: next }];
+      syncChatMvuVariables(next);
     },
     getWorldbookEntries: () => worldbookEntries,
     setWorldbookEntries: next => { worldbookEntries = next; },
@@ -1314,7 +1367,286 @@ async function run() {
   assert.equal(customRoot.querySelectorAll('[data-xbw-micro-edit="location"]').length, 1, 'Custom-prefixed chat floor must have EXACTLY 1 location pencil');
   assert.equal(customRoot.querySelector('[data-field="location"]')?.textContent, '古拉领-托里格镇-商业街', 'Duplicate Gormott/Torigoth aliases are stripped cleanly');
 
-  console.log('[test-console-ui] All 11 test suites passed!');
+  // 12. v0.20.0 Guest Registry, ◈ Currency Icon & Status UI Markup Check
+  const statusHtmlText = fs.readFileSync(STATUS_HTML_PATH, 'utf8');
+  assert.ok(statusHtmlText.includes('data-field="formSwitchSlot"'), '01-status-ui.html includes formSwitchSlot');
+  assert.ok(statusHtmlText.includes('data-field="equippedChipBadge"'), '01-status-ui.html includes equippedChipBadge');
+  assert.ok(statusHtmlText.includes('data-field="equippedChipActionBadge"'), '01-status-ui.html includes equippedChipActionBadge');
+  assert.equal(api.CURRENCY_CATALOG.find(c => c.id === '信用点')?.icon, '◈', 'Currency icon replaced 🪙 with compatible ◈');
+
+  const guestReg = env.host.__XBW_GUEST_REGISTRY__;
+  assert.ok(guestReg && guestReg['GUEST-CHAR-CARTETHYIA-001'], 'HOST.__XBW_GUEST_REGISTRY__ exported with Cartethyia pilot');
+  assert.deepEqual(api.getGuestRegistry(), guestReg, 'api.getGuestRegistry() matches HOST.__XBW_GUEST_REGISTRY__');
+  const cartForms = guestReg['GUEST-CHAR-CARTETHYIA-001'].forms;
+  assert.equal(cartForms.cartethyia.avatarUrl, 'https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp');
+  assert.equal(cartForms.fleurdelys.avatarUrl, 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp');
+  assert.equal(cartForms.fleurdelys.portraitUrl, 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp');
+  assert.equal(cartForms.fleurdelys.combatPower, 'T1- 区域改写级');
+
+  // 13. Dual-Form (卡提希娅 ⇄ 芙露德莉斯) & Tri-Form (焰 ⇄ 光 ⇄ 佩涅玛) Engine + Zero-Decay Lock + WB + xbw:form-changed
+  const multiState = structuredClone(env.getStatData());
+  multiState.世界.作品ID = 'xb2';
+  multiState.世界.章节号 = 2;
+  multiState.持有.背包['星海合金晶片'] = { 显示名: '星海合金晶片', 品质: '史诗', 类型: '素材', 数量: 2 };
+  multiState.持有.背包['黄金松饼'] = { 显示名: '黄金松饼', 品质: '稀有', 类型: '消耗品', 数量: 2 };
+  multiState.角色状态['GUEST-CHAR-CARTETHYIA-001'] = {
+    显示名: '卡提希娅',
+    当前形态: '卡提希娅',
+    可用形态: ['卡提希娅', '芙露德莉斯'],
+    身份标签: '流浪骑士',
+    当前在场: true,
+    好感度: 68,
+    _关系阶段: '暧昧心动',
+    信任度: 74,
+    _信任阶段: '深度信赖',
+    情欲度: 29,
+    _情欲阶段: '暗生情愫',
+    已知信息: { 风潮之约: '共同许下的风潮回忆' },
+    当前关系标签: { 并肩旅伴: true },
+    战力基准: 'T2 城市毁灭级·巅峰',
+    身体资料: { 身高: '146cm', 体重: '36kg' },
+    外观与衣着: {},
+  };
+  multiState.角色状态['XB2-CHAR-PYRA-001'] = {
+    显示名: '焰',
+    当前形态: '焰',
+    可用形态: ['焰', '光', '佩涅玛'],
+    身份标签: '天之圣杯·炎',
+    当前在场: true,
+    好感度: 82,
+    _关系阶段: '深情依赖',
+    信任度: 91,
+    _信任阶段: '生死相托',
+    情欲度: 44,
+    _情欲阶段: '情动渴望',
+    已知信息: { 乐园之约: '一起去乐园的约定' },
+    当前关系标签: { 天之圣杯伴侣: true },
+    战力基准: 'T2 城市毁灭级·巅峰',
+    身体资料: { 身高: '163cm', 体重: '55kg' },
+    外观与衣着: {},
+  };
+  // Legacy coexistence test: standalone Mythra record also present without 当前形态
+  multiState.角色状态['XB2-CHAR-MYTHRA-001'] = {
+    显示名: '光（旧存档独立）',
+    当前在场: false,
+    好感度: 55,
+    信任度: 60,
+    情欲度: 10,
+  };
+  env.setStatData(multiState);
+
+  const formEvents = [];
+  env.host.addEventListener('xbw:form-changed', ev => formEvents.push(ev.detail));
+
+  // Switch Cartethyia -> Fleurdelys
+  const fSwitchRes = await api.switchCharacterForm('GUEST-CHAR-CARTETHYIA-001', 'fleurdelys');
+  assert.equal(fSwitchRes.ok, true, 'switchCharacterForm Cartethyia -> Fleurdelys succeeds');
+  assert.equal(fSwitchRes.formId, 'fleurdelys');
+  assert.equal(fSwitchRes.displayName, '芙露德莉斯');
+  const afterFStat = env.getStatData().角色状态['GUEST-CHAR-CARTETHYIA-001'];
+  assert.equal(afterFStat.当前形态, '芙露德莉斯');
+  assert.equal(afterFStat.显示名, '芙露德莉斯');
+  assert.equal(afterFStat.身份标签, '风潮之王');
+  assert.equal(afterFStat.战力基准, 'T1- 区域改写级');
+  assert.equal(afterFStat.身体资料.身高, '224cm（可调168~224cm）');
+  // 100% Zero-decay check
+  assert.equal(afterFStat.好感度, 68, 'Affection 100% locked across form switch');
+  assert.equal(afterFStat.信任度, 74, 'Trust 100% locked across form switch');
+  assert.equal(afterFStat.情欲度, 29, 'Desire 100% locked across form switch');
+  assert.equal(afterFStat.已知信息.风潮之约, '共同许下的风潮回忆', 'Memories preserved across form switch');
+  assert.equal(afterFStat.当前关系标签.并肩旅伴, true, 'Relationship tags preserved across form switch');
+  // Worldbook check
+  let wbAfter = env.getWorldbookEntries();
+  assert.equal(wbAfter.find(e => e.uid === 1366).enabled, true, 'Fleurdelys pro WB (1366) enabled');
+  assert.equal(wbAfter.find(e => e.uid === 1365).enabled, false, 'Cartethyia pro WB (1365) disabled to prevent token bloat');
+  assert.equal(wbAfter.find(e => e.uid === 1367).enabled, false, 'Inactive Cartethyia lite WB (1367) disabled');
+  // CustomEvent xbw:form-changed check
+  assert.equal(formEvents.length >= 1, true, 'Dispatches xbw:form-changed event');
+  assert.equal(formEvents.at(-1).roleId, 'GUEST-CHAR-CARTETHYIA-001');
+  assert.equal(formEvents.at(-1).formId, 'fleurdelys');
+  assert.equal(formEvents.at(-1).avatarUrl, 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp');
+  assert.equal(formEvents.at(-1).portraitUrl, 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp');
+  assert.equal(formEvents.at(-1).accentColor, '#E0C070');
+
+  // Render on customRoot & test clickable 2-form capsule + swap button
+  customRoot.dataset.characterId = 'GUEST-CHAR-CARTETHYIA-001';
+  api.refreshStatusBars(env.getStatData(), { targetRoot: customRoot, forceRender: true });
+  assert.equal(customRoot.querySelector('[data-field="portrait"]')?.dataset?.xbwSource, 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp', 'Status portrait updated to Fleurdelys');
+  const cartPills = [...customRoot.querySelectorAll('[data-xbw-status-action="switch-form"]')];
+  assert.equal(cartPills.length, 2, 'Dual-form character renders 2 form pills');
+  const swapBtn = customRoot.querySelector('[data-xbw-status-action="toggle-form"]');
+  assert.ok(swapBtn, 'Dual-form capsule includes 1-click swap button');
+  swapBtn.click();
+  await wait(40);
+  assert.equal(env.getStatData().角色状态['GUEST-CHAR-CARTETHYIA-001'].当前形态, '卡提希娅', 'Swap button flips back to Cartethyia');
+  wbAfter = env.getWorldbookEntries();
+  assert.equal(wbAfter.find(e => e.uid === 1365).enabled, true, 'Cartethyia pro WB (1365) re-enabled on swap');
+  assert.equal(wbAfter.find(e => e.uid === 1366).enabled, false, 'Fleurdelys pro WB (1366) disabled on swap');
+
+  // Switch Pyra -> Mythra -> Pneuma (Tri-Form Verification + Legacy Save Coexistence)
+  customRoot.dataset.characterId = 'XB2-CHAR-PYRA-001';
+  api.refreshStatusBars(env.getStatData(), { targetRoot: customRoot, forceRender: true });
+  const aegisPills = [...customRoot.querySelectorAll('[data-xbw-status-action="switch-form"]')];
+  assert.equal(aegisPills.length, 3, 'Tri-form Aegis renders 3 compact form pills (焰/光/佩涅玛)');
+
+  const pyraToMythra = await api.switchCharacterForm('XB2-CHAR-PYRA-001', 'mythra');
+  assert.equal(pyraToMythra.ok, true);
+  assert.equal(env.getStatData().角色状态['XB2-CHAR-PYRA-001'].显示名, '光');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 21).enabled, true, 'Mythra pro (21) enabled');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 5).enabled, false, 'Pyra pro (5) disabled');
+
+  const mythraToPneuma = await api.switchCharacterForm('XB2-CHAR-PYRA-001', 'pneuma');
+  assert.equal(mythraToPneuma.ok, true);
+  const pneumaStat = env.getStatData().角色状态['XB2-CHAR-PYRA-001'];
+  assert.equal(pneumaStat.当前形态, '佩涅玛');
+  assert.equal(pneumaStat.显示名, '佩涅玛');
+  assert.equal(pneumaStat.战力基准, 'T1 文明覆灭级·巅峰');
+  assert.equal(pneumaStat.好感度, 82, 'Pyra/Mythra/Pneuma affection 100% locked');
+  assert.equal(pneumaStat.信任度, 91, 'Pyra/Mythra/Pneuma trust 100% locked');
+  assert.equal(pneumaStat.情欲度, 44, 'Pyra/Mythra/Pneuma desire 100% locked');
+  assert.equal(pneumaStat.已知信息.乐园之约, '一起去乐园的约定', 'Memories preserved across tri-form switch');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 51).enabled, true, 'Pneuma pro (51) enabled');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 21).enabled, false, 'Mythra pro (21) disabled');
+  assert.equal(env.getStatData().角色状态['XB2-CHAR-MYTHRA-001'].好感度, 55, 'Legacy standalone Mythra record preserved untouched');
+
+  // 14. AI <UpdateVariable> Reverse Sync (当前形态 modified externally)
+  const prevSnapshot = structuredClone(env.getStatData());
+  const aiUpdated = structuredClone(prevSnapshot);
+  aiUpdated.角色状态['GUEST-CHAR-CARTETHYIA-001'].当前形态 = '芙露德莉斯';
+  env.setStatData(aiUpdated);
+  const evCountBeforeAi = formEvents.length;
+  env.emitEvent(env.mvuMock.events.VARIABLE_UPDATE_ENDED, { stat_data: aiUpdated }, { stat_data: prevSnapshot });
+  await wait(60);
+  assert.equal(env.getStatData().角色状态['GUEST-CHAR-CARTETHYIA-001'].显示名, '芙露德莉斯', 'AI reverse sync updates displayName');
+  assert.equal(env.getStatData().角色状态['GUEST-CHAR-CARTETHYIA-001'].身体资料.身高, '224cm（可调168~224cm）', 'AI reverse sync updates height');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1366).enabled, true, 'AI reverse sync activates Fleurdelys WB (1366)');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1365).enabled, false, 'AI reverse sync deactivates Cartethyia WB (1365)');
+  assert.ok(formEvents.length > evCountBeforeAi && formEvents.at(-1).formId === 'fleurdelys', 'AI reverse sync dispatches xbw:form-changed');
+
+  // 15. Cultivation + Presence Cap (3) + Prototype Pollution Bridges
+  assert.equal((await api.switchCharacterForm('__proto__', 'fleurdelys')).ok, false, 'switchCharacterForm rejects __proto__');
+  assert.equal((await api.equipCoreChipToCharacter('GUEST-CHAR-CARTETHYIA-001', 'constructor', 'atk')).ok, false, 'equipCoreChipToCharacter rejects constructor');
+  assert.equal((await api.giftDessertToCharacter('__proto__', '黄金松饼', 5, 5)).ok, false, 'giftDessertToCharacter rejects __proto__');
+  assert.equal((await api.setCharacterPresence('$evil', true, 3)).ok, false, 'setCharacterPresence rejects $-prefixed key');
+
+  const chipRes = await api.equipCoreChipToCharacter('GUEST-CHAR-CARTETHYIA-001', '星海合金晶片', '攻击+18%');
+  assert.equal(chipRes.ok, true, 'equipCoreChipToCharacter succeeds atomically');
+  assert.equal(chipRes.remainingQuantity, 1, 'Deducts 1 chip from player inventory');
+  assert.equal(env.getStatData().角色状态['GUEST-CHAR-CARTETHYIA-001'].已装配晶片, '星海合金晶片（攻击+18%）');
+  customRoot.dataset.characterId = 'GUEST-CHAR-CARTETHYIA-001';
+  api.refreshStatusBars(env.getStatData(), { targetRoot: customRoot, forceRender: true });
+  const chipStatusBadge = customRoot.querySelector('[data-field="equippedChipBadge"]');
+  const chipActionBadge = customRoot.querySelector('[data-field="equippedChipActionBadge"]');
+  assert.equal(chipStatusBadge?.hidden, false, 'Status view shows equippedChipBadge');
+  assert.equal(chipActionBadge?.hidden, false, 'Actions/Profile view shows equippedChipActionBadge');
+  assert.ok(chipStatusBadge?.textContent.includes('星海合金晶片（攻击+18%）'));
+
+  const giftRes = await api.giftDessertToCharacter('GUEST-CHAR-CARTETHYIA-001', '黄金松饼', 50, 40);
+  assert.equal(giftRes.ok, true);
+  assert.equal(giftRes.remainingQuantity, 1, 'Deducts 1 dessert from player inventory');
+  assert.equal(giftRes.affection, 100, 'Affection clamps at 100');
+  assert.equal(giftRes.trust, 100, 'Trust clamps at 100');
+
+  // Current in-scene count in statData: ensure exactly 3 active (MIO, CARTETHYIA, PYRA) & standby (SENA, EUNIE), then test 4th blocked
+  await api.setCharacterPresence('XB3-CHAR-SENA', false);
+  await api.setCharacterPresence('XB3-CHAR-EUNIE', false);
+  await api.setCharacterPresence('XB3-CHAR-MIO', true);
+  await api.setCharacterPresence('GUEST-CHAR-CARTETHYIA-001', true);
+  await api.setCharacterPresence('XB2-CHAR-PYRA-001', true);
+  const blockedPresence = await api.setCharacterPresence('XB3-CHAR-EUNIE', true, 3);
+  assert.equal(blockedPresence.ok, false, 'setCharacterPresence enforces maxSummoned = 3 cap');
+  await api.setCharacterPresence('XB2-CHAR-PYRA-001', false, 3);
+  const allowedPresence = await api.setCharacterPresence('XB3-CHAR-EUNIE', true, 3);
+  assert.equal(allowedPresence.ok, true, 'setCharacterPresence allows 3rd active member after moving one to standby');
+
+  // 16. 01-XBW_Opening.js Guest Integration (3 Modes: starter / pool_only / disabled + chatMetadata + getOpeningGuestSelections)
+  // Unlock mock state & initialize clean floor-0 greeting mount so opening UI renders visibly
+  const openingRawStat = structuredClone(env.getStatData());
+  openingRawStat.元数据.身份锁定 = false;
+  delete openingRawStat.角色状态['GUEST-CHAR-CARTETHYIA-001'];
+  env.chat.splice(0, env.chat.length, {
+    is_user: false,
+    swipe_id: 0,
+    mes: '<span id="xbw-opening-mount" data-xbw-opening="1">正在加载角色创建界面…</span>',
+    variables: [{ stat_data: openingRawStat }],
+  });
+  env.setStatData(openingRawStat);
+  const openMountFloor = env.doc.createElement('div');
+  openMountFloor.className = 'mes';
+  openMountFloor.setAttribute('mesid', '0');
+  const openMesText = env.doc.createElement('div');
+  openMesText.className = 'mes_text';
+  const mountSpan = env.doc.createElement('span');
+  mountSpan.id = 'xbw-opening-mount';
+  mountSpan.dataset.xbwOpening = '1';
+  openMesText.append(mountSpan);
+  openMountFloor.append(openMesText);
+  env.chatWrap.prepend(openMountFloor);
+
+  const openingSrc = fs.readFileSync(OPENING_JS_PATH, 'utf8');
+  vm.runInContext(openingSrc, env.ctx, { filename: '01-XBW_Opening.js' });
+  await wait(80);
+  const openingApi = env.host.__XBW_OPENING__;
+  assert.ok(openingApi, 'HOST.__XBW_OPENING__ mounted in VM');
+  const guestCard = env.doc.querySelector('.xbw-guest-card[data-guest-id="GUEST-CHAR-CARTETHYIA-001"]');
+  assert.ok(guestCard, 'Opening renders guest selector card for Cartethyia/Fleurdelys');
+
+  // Test starter mode + Fleurdelys initial form via DOM interactions
+  const starterBtn = guestCard.querySelector('.xbw-guest-mode-btn[data-guest-mode="starter"]');
+  starterBtn.click();
+  const initialFormSel = guestCard.querySelector('[data-guest-initial-form="GUEST-CHAR-CARTETHYIA-001"]');
+  initialFormSel.value = 'fleurdelys';
+  initialFormSel.dispatchEvent(new env.ctx.Event('change', { bubbles: true }));
+  const nameIn = env.doc.querySelector('#xbw-opening-root [name="identity.name"]');
+  nameIn.value = '时空旅者';
+  env.doc.querySelector('#xbw-opening-root #xbw-confirm')?.click();
+  await wait(40);
+  assert.ok(env.doc.getElementById('send_textarea').value.includes('异域同行相遇引子'), 'Starter guest mode appends 7-work space-time rift encounter hook');
+  assert.equal(api.getOpeningGuestSelections()['GUEST-CHAR-CARTETHYIA-001'].mode, 'starter');
+  assert.equal(api.getOpeningGuestSelections()['GUEST-CHAR-CARTETHYIA-001'].initialForm, 'fleurdelys');
+
+  const parsedStarter = openingApi.parseOpeningMessage(env.doc.getElementById('send_textarea').value);
+  assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].mode, 'starter');
+  assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].initialForm, 'fleurdelys');
+
+  const initVarTarget = structuredClone(openingRawStat);
+  initVarTarget.元数据.身份锁定 = false;
+  openingApi.applyOpeningState(initVarTarget, parsedStarter, (...k) => api.getCharacterProfile(...k));
+  const starterGuestRecord = initVarTarget.角色状态['GUEST-CHAR-CARTETHYIA-001'];
+  assert.ok(starterGuestRecord, 'applyOpeningState seeds GUEST-CHAR-CARTETHYIA-001 in InitVar');
+  assert.equal(starterGuestRecord.当前形态, '芙露德莉斯');
+  assert.deepEqual([...starterGuestRecord.可用形态], ['卡提希娅', '芙露德莉斯']);
+  assert.equal(starterGuestRecord.好感度, 20);
+  assert.equal(starterGuestRecord.信任度, 30);
+  assert.equal(starterGuestRecord.当前在场, true);
+
+  await openingApi.applyOpeningGuestWorldbook(parsedStarter.guestSelections);
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1366).enabled, true, 'Starter Fleurdelys activates WB 1366');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1365).enabled, false, 'Starter Fleurdelys disables WB 1365');
+
+  // Verify pool_only mode keeps InitVar clean
+  const poolProfile = openingApi.blankProfile();
+  poolProfile.identity.name = '阿尔特斯行者';
+  poolProfile.guestSelections['GUEST-CHAR-CARTETHYIA-001'] = { mode: 'pool_only', initialForm: 'cartethyia' };
+  const poolInitVar = structuredClone(openingRawStat);
+  poolInitVar.元数据.身份锁定 = false;
+  openingApi.applyOpeningState(poolInitVar, openingApi.parseOpeningMessage(openingApi.buildOpeningText(poolProfile)));
+  assert.equal(poolInitVar.角色状态['GUEST-CHAR-CARTETHYIA-001'], undefined, 'pool_only does NOT pre-place Cartethyia into InitVar 角色状态');
+
+  // Verify disabled mode sets metadata and blocks guest WB on autoSwitchWorldbook
+  const disabledProfile = openingApi.blankProfile();
+  disabledProfile.identity.name = '纯正原著旅人';
+  disabledProfile.guestSelections['GUEST-CHAR-CARTETHYIA-001'] = { mode: 'disabled', initialForm: 'cartethyia' };
+  const disabledInitVar = structuredClone(openingRawStat);
+  disabledInitVar.元数据.身份锁定 = false;
+  openingApi.applyOpeningState(disabledInitVar, openingApi.parseOpeningMessage(openingApi.buildOpeningText(disabledProfile)));
+  assert.equal(api.getOpeningGuestSelections()['GUEST-CHAR-CARTETHYIA-001'].mode, 'disabled');
+  env.setStatData(disabledInitVar);
+  await api.autoSwitchWorldbook(true);
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1365).enabled, false);
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1366).enabled, false);
+
+  console.log('[test-console-ui] All 16 test suites passed!');
 }
 
 run().catch(err => {
