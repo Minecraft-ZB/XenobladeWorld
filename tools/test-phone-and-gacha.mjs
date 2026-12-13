@@ -3858,16 +3858,20 @@ async function runTests() {
     assert.ok(overlay.querySelector('.xbw-p-home-widget'), 'Home Screen must show world status widget');
     assert.equal(overlay.querySelector('.xbw-p-nav'), null, 'Home Screen must not render bottom nav');
     const defaultTiles = overlay.querySelectorAll('.xbw-p-app-tile');
-    assert.equal(defaultTiles.length, 6, 'Default Home Screen must show 6 core app icons while gacha is off');
-    assert.deepEqual(defaultTiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '壁纸', '连接']);
+    assert.equal(defaultTiles.length, 7, 'v3.0 Default Home Screen must show 7 symmetrical app icons while gacha defaults to ON');
+    assert.deepEqual(defaultTiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '同调', '壁纸', '连接']);
+    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), '7-icon Home Screen must apply .is-seven-apps symmetrical double-row class');
+    assert.equal(overlay.querySelector('.xbw-p-app-badge')?.textContent, '2', 'Messages app icon must show unread badge');
+
+    sb.phone.setGachaEnabled(false);
+    const tilesOff = overlay.querySelectorAll('.xbw-p-app-tile');
+    assert.equal(tilesOff.length, 6, 'Disabling gacha must hide 同调 and collapse cleanly to 6 core icons');
+    assert.deepEqual(tilesOff.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '壁纸', '连接']);
     assert.equal(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), null, '6-icon Home Screen must use clean 3x2 grid');
 
     sb.phone.setGachaEnabled(true);
     const tiles = overlay.querySelectorAll('.xbw-p-app-tile');
-    assert.equal(tiles.length, 7, 'Home Screen must show 7 app icons once gacha is enabled');
-    assert.deepEqual(tiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '同调', '壁纸', '连接']);
-    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), '7-icon Home Screen must apply .is-seven-apps symmetrical grid class');
-    assert.equal(overlay.querySelector('.xbw-p-app-badge')?.textContent, '2', 'Messages app icon must show unread badge');
+    assert.equal(tiles.length, 7, 'Re-enabling gacha must restore 7 symmetrical icons');
 
     // 2. Launch 壁纸 app -> lightweight Home gesture bar (.xbw-p-nav.is-home-bar) & top ⌂ 桌面 button -> click returns Home
     tiles.find(t => t.dataset.appId === 'wallpaper').click();
@@ -4001,11 +4005,9 @@ async function runTests() {
       { is_user: false, is_system: false, name: '叙述者', mes: '遇见尼娅' },
       { is_user: true, is_system: false, name: '雷克斯', mes: '打招呼', variables: [{ stat_data: sb.statData }] },
     ]; // 5 effective exploration floors
-    sb.phone.setGachaEnabled(true);
     sb.phone.openPhone('home');
     const overlay = sb.doc.getElementById('xbw-phone-overlay');
-    const gachaBadge = overlay.querySelector('.xbw-p-app-tile.is-app-gacha .xbw-p-app-badge.is-milestone');
-    assert.ok(gachaBadge && Number(gachaBadge.textContent) >= 5, 'Home 同调 icon must show unclaimed bounty badge');
+    assert.equal(overlay.querySelector('.xbw-p-app-tile.is-app-gacha .xbw-p-app-badge.is-milestone'), null, 'v3.0 removes annoying manual floor red-dot clutter');
 
     sb.phone.openPhone('gacha');
     assert.equal(overlay.querySelectorAll('button').some(b => b.textContent.includes('测试补给')), false, '+测试补给 must NOT appear on Gacha main screen');
@@ -4015,26 +4017,25 @@ async function runTests() {
     const crystalImg = overlay.querySelector('img.xbw-p-crystal-img');
     assert.ok(crystalImg && crystalImg.src === assets.crystals.rare);
 
-    // 3. Idempotent Play-to-Earn Milestone Bounties (immune to Swipe / affection fluctuation)
-    const msBefore = sb.phone.getUnclaimedMilestoneSummary();
-    // welcome(15) + 5 floors(10) + chapter xb2:2(10) + 4 existing NPCs meet(12) + meet Nia(3) + aff 30(4) + aff 50(6) = 60
-    assert.equal(msBefore.totalShards, 60);
-    // Simulate Swipe / drop affection -> re-scan -> must NOT create extra floors or duplicate milestones
+    // 3. v3.0 Automatic Idempotent Chapter & Affection 40/75/90 Milestones (immune to Swipe / affection fluctuation)
+    sb.emitEvent('message_received');
+    await new Promise(r => setTimeout(r, 15));
+    // Auto-credited: chapter xb2:2 (+10 shards + 稀有核心水晶) + Nia aff 40 (+6 shards + 普通核心水晶) => 10 + 16 = 26 shards
+    assert.equal(sb.phone.getLiveOriginShards(), 26, 'chapter advance & aff 40 must auto-credit into origin shards');
+    assert.equal(sb.statData.持有.硬通货.起源碎片, 26);
+    assert.ok((sb.statData.持有.背包['稀有核心水晶']?.数量 || 0) >= 1, 'chapter 2+ auto milestone must grant 稀有核心水晶');
+    // Simulate Swipe / drop affection -> re-scan -> must NOT double-pay milestones
     sb.emitEvent('message_swiped');
     sb.statData.角色状态['XB2-CHAR-NIA-001'].好感度 = 25;
     sb.emitEvent('message_received');
     sb.statData.角色状态['XB2-CHAR-NIA-001'].好感度 = 60;
     sb.emitEvent('message_received');
-    assert.equal(sb.phone.getUnclaimedMilestoneSummary().totalShards, 60, 'Swipe & affection dip/re-cross must stay idempotent');
-
-    const claimed = sb.phone.claimAllGachaMilestones();
-    assert.equal(claimed.ok, true);
-    assert.equal(claimed.totalShards, 60);
     await new Promise(r => setTimeout(r, 15));
-    assert.equal(sb.phone.getLiveOriginShards(), 70); // 10 starter + 60 claimed
-    assert.equal(sb.statData.持有.硬通货.起源碎片, 70);
-    assert.equal(sb.phone.getUnclaimedMilestoneSummary().count, 0, 'all milestones claimed -> 0 remaining');
-    assert.ok(sb.statData.持有.背包['勇气增幅器']?.数量 >= 3, 'claimed milestone boosters must sync into MVU 背包');
+    assert.equal(sb.phone.getLiveOriginShards(), 26, 'Swipe & affection dip/re-cross must stay strictly idempotent');
+    assert.equal(sb.phone.getUnclaimedMilestoneSummary().count, 0, 'v3.0 auto milestones leave 0 manual red-dot backlog');
+    // Top up shards to 70 for legacy ten-pull & 4-track test progression below
+    sb.statData.持有.硬通货.起源碎片 = 70;
+    sb.phone.syncInventoryFromMvu();
 
     // 4. Ten-Pull (90% Discount: common 9 / rare 27 / legendary 45 shards, >=1 High-Grade Guarantee & +5 Starlight Bonus)
     assert.equal(sb.phone.computeBatchShardCost('rare', 10), 27);
@@ -4453,9 +4454,9 @@ async function runTests() {
     cache.dispose();
   });
 
-  // 39. Default-off Core Resonance toggle (gachaEnabled = false), non-destructive opt-in/off, UI hiding, fallback & persistence
-  await check('ui.gachaFeatureToggleDefaultOffAndOptIn', () => {
-    // Legacy save lacking gachaEnabled field + pre-existing gacha data must default to OFF without losing saved data
+  // 39. Default-ON Core Resonance 3.0 toggle (gachaEnabled = true), non-destructive opt-out/on, UI hiding & persistence
+  await check('ui.gachaFeatureToggleDefaultOnAndNonDestructiveOff', () => {
+    // Legacy save lacking gachaEnabled field + pre-existing gacha data must default to ON in v3.0
     const legacyStorage = {
       'xenoblade-world:phone-api:v1': JSON.stringify({ mode: 'preset_main', inlineStoryCards: true }),
     };
@@ -4480,12 +4481,33 @@ async function runTests() {
         { is_user: false, is_system: false, name: '叙述者', mes: '抵达托里格镇' },
       ],
     });
-    assert.equal(sb.phone.isGachaEnabled(), false, 'gachaEnabled must default to false including legacy configs');
-    assert.equal(sb.phone.getApiSettings().gachaEnabled, false);
+    assert.equal(sb.phone.isGachaEnabled(), true, 'gachaEnabled must default to true in v3.0 including legacy configs');
+    assert.equal(sb.phone.getApiSettings().gachaEnabled, true);
 
-    // Home screen hides 同调 icon & 起源碎片 / 待领赏金 chips, laying out 5 remaining apps cleanly
+    // Home screen shows 7 symmetrical tiles (.is-seven-apps) and opens Gacha Altar directly
     sb.phone.openPhone('home');
     const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const tilesOn = overlay.querySelectorAll('.xbw-p-app-tile');
+    assert.equal(tilesOn.length, 7);
+    assert.deepEqual(tilesOn.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '同调', '壁纸', '连接']);
+    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'));
+    assert.ok(overlay.querySelector('.xbw-p-home-widget')?.textContent.includes('起源碎片'));
+
+    sb.phone.openPhone('gacha');
+    assert.ok(overlay.querySelector('.xbw-p-gacha-stage'), 'Gacha altar opens immediately by default');
+    assert.equal(overlay.querySelectorAll('.xbw-p-gacha-subtab').length, 4);
+
+    // Toggle OFF in 连接 settings -> immediately hides 同调 (collapsing to 6 symmetrical icons) & preserves gacha save intact
+    sb.phone.openPhone('settings');
+    const setText = overlay.textContent;
+    assert.ok(setText.includes('核心同调（抽卡功能）'));
+    const toggleBtn = overlay.querySelector('[data-setting-key="gachaEnabled"]');
+    assert.ok(toggleBtn && toggleBtn.textContent === '已开启');
+    toggleBtn.click();
+    assert.equal(sb.phone.isGachaEnabled(), false);
+    assert.equal(overlay.querySelector('[data-setting-key="gachaEnabled"]')?.textContent, '已关闭');
+
+    sb.phone.openPhone('home');
     const homeTilesOff = overlay.querySelectorAll('.xbw-p-app-tile');
     assert.equal(homeTilesOff.length, 6);
     assert.deepEqual(homeTilesOff.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '壁纸', '连接']);
@@ -4493,7 +4515,6 @@ async function runTests() {
     assert.equal(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), null);
     const homeWidgetText = overlay.querySelector('.xbw-p-home-widget')?.textContent || '';
     assert.equal(homeWidgetText.includes('起源碎片'), false, 'Home widget must hide 起源碎片 when gacha is off');
-    assert.equal(homeWidgetText.includes('待领赏金'), false, 'Home widget must hide 待领赏金 when gacha is off');
 
     // Empty Messages view hides 前往核心同调抽卡 button while keeping 前往通讯录添加联系人
     sb.phone.openPhone('messages');
@@ -4501,15 +4522,11 @@ async function runTests() {
     assert.equal(msgBtns.includes('前往通讯录添加联系人'), true);
     assert.equal(msgBtns.includes('前往核心同调抽卡'), false, 'Empty messages must hide 前往核心同调抽卡 when gacha is off');
 
-    // scanGachaMilestones & floating ball badge exclude gacha bounties while off
-    sb.emitEvent('message_received');
-    const msOff = sb.phone.scanGachaMilestones();
-    assert.equal(Object.keys(msOff.unlockedKeys || {}).length, 0, 'scanGachaMilestones must skip while gacha is off');
-    assert.equal(sb.phone.getUnclaimedMilestoneSummary().count, 0);
+    // Floating ball badge counts unread chats only while gacha is off
     sb.phone.closePhone();
     const ball = sb.doc.getElementById('xbw-phone-ball');
     const ballBadge = ball.querySelector('.xbw-p-ball-badge');
-    assert.equal(ballBadge.hidden, true, 'Floating ball badge must stay hidden when only milestones exist and gacha is off');
+    assert.equal(ballBadge.hidden, true);
     sb.ctx.chatMetadata.xbw_phone_state.chats['尼娅'] = {
       unread: 2,
       lastActive: Date.now(),
@@ -4532,51 +4549,21 @@ async function runTests() {
     assert.equal(sb.phone.getState().gacha.starlightCores, 35);
     assert.equal(sb.phone.getState().gacha.history.length, 1);
 
-    // Toggle ON in 连接 settings -> immediately enables 同调, milestone scanning & Core Resonance v2.0
-    sb.phone.openPhone('settings');
-    const setText = overlay.textContent;
-    assert.ok(setText.includes('核心同调（抽卡功能）'));
-    assert.ok(setText.includes('默认关闭；开启后在桌面显示「同调」应用并启用游玩赏金与星辉兑换'));
-    const toggleBtn = overlay.querySelector('[data-setting-key="gachaEnabled"]');
-    assert.ok(toggleBtn && toggleBtn.textContent === '已关闭');
-    toggleBtn.click();
-    assert.equal(sb.phone.isGachaEnabled(), true);
-    assert.equal(overlay.querySelector('[data-setting-key="gachaEnabled"]')?.textContent, '已开启');
-
-    sb.phone.openPhone('home');
-    const tilesOn = overlay.querySelectorAll('.xbw-p-app-tile');
-    assert.equal(tilesOn.length, 7);
-    assert.deepEqual(tilesOn.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '同调', '壁纸', '连接']);
-    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'));
-    assert.ok(overlay.querySelector('.xbw-p-home-widget')?.textContent.includes('起源碎片'));
-    assert.ok(sb.phone.getUnclaimedMilestoneSummary().count >= 3, 'Turning on gacha must immediately scan & unlock bounties');
-
-    sb.phone.openPhone('gacha');
-    assert.ok(overlay.querySelector('.xbw-p-gacha-stage'), 'Gacha altar opens immediately once enabled');
-    assert.equal(overlay.querySelectorAll('.xbw-p-gacha-subtab').length, 4);
-
-    // Persist gachaEnabled=true across reload, then turn OFF & back ON confirming zero data loss
+    // Persist gachaEnabled=false across reload, then turn back ON confirming full recovery with zero data loss
     const savedStorage = Object.fromEntries(sb.storageMap);
     const savedMeta = JSON.parse(JSON.stringify(sb.ctx.chatMetadata.xbw_phone_state));
     sb.phone.destroy();
 
     const sb2 = createPhoneSandbox({ initialStorage: savedStorage, initialPhoneMeta: savedMeta });
-    assert.equal(sb2.phone.isGachaEnabled(), true, 'gachaEnabled=true must persist across reload');
+    assert.equal(sb2.phone.isGachaEnabled(), false, 'gachaEnabled=false must persist across reload');
     sb2.phone.openPhone('settings');
-    const toggleBtn2 = sb2.doc.getElementById('xbw-phone-overlay').querySelector('[data-setting-key="gachaEnabled"]');
-    toggleBtn2.click();
-    assert.equal(sb2.phone.isGachaEnabled(), false);
-    // Turning OFF leaves all previously saved gacha data untouched
-    assert.deepEqual(sb2.phone.getState().gacha.ownedRareIds, ['XB2-BLADE-KOSMOS-001']);
-    assert.equal(sb2.phone.getState().gacha.starlightCores, 35);
-    assert.equal(sb2.phone.getState().gacha.history.length, 1);
-    // Re-enabling recovers full gacha with preserved data
     sb2.doc.getElementById('xbw-phone-overlay').querySelector('[data-setting-key="gachaEnabled"]').click();
     assert.equal(sb2.phone.isGachaEnabled(), true);
     sb2.phone.openPhone('gacha');
     assert.ok(sb2.doc.getElementById('xbw-phone-overlay').querySelector('.xbw-p-gacha-stage'));
     assert.deepEqual(sb2.phone.getState().gacha.ownedRareIds, ['XB2-BLADE-KOSMOS-001']);
     assert.equal(sb2.phone.getState().gacha.starlightCores, 35);
+    assert.equal(sb2.phone.getState().gacha.history.length, 1);
     sb2.phone.destroy();
   });
 
@@ -5025,10 +5012,10 @@ async function runTests() {
     sb.phone.destroy();
   });
 
-  // 48. v0.19.0 Guardrail: Gacha Core Resonance Preserved Intact & Default Off
-  await check('v0190.gachaIntactDefaultOffAndFullToggleV019Check', () => {
+  // 48. v0.20.0 Guardrail: Gacha Core Resonance 3.0 Preserved Intact, Default ON & 6/7 Symmetrical Toggle
+  await check('v0200.gachaIntactDefaultOnAndSymmetricalToggleCheck', () => {
     const sb = createPhoneSandbox();
-    assert.equal(sb.phone.isGachaEnabled(), false, 'gachaEnabled MUST remain false by default in v0.19.0');
+    assert.equal(sb.phone.isGachaEnabled(), true, 'gachaEnabled MUST default to true in v0.20.0');
     assert.ok(sb.phone.GACHA_UI_ASSETS.altarBg);
     assert.equal(Object.keys(sb.phone.GACHA_UI_ASSETS.crystals).length, 4);
     assert.equal(Object.keys(sb.phone.GACHA_UI_ASSETS.rewards).length, 9);
@@ -5036,8 +5023,6 @@ async function runTests() {
 
     sb.phone.openPhone('home');
     const overlay = sb.doc.getElementById('xbw-phone-overlay');
-    assert.equal(overlay.querySelectorAll('.xbw-p-app-tile').length, 6);
-    sb.phone.setGachaEnabled(true);
     assert.equal(overlay.querySelectorAll('.xbw-p-app-tile').length, 7);
     assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'));
     sb.phone.openPhone('gacha');
@@ -5045,10 +5030,14 @@ async function runTests() {
     sb.phone.setGachaEnabled(false);
     assert.equal(sb.phone.isGachaEnabled(), false);
     assert.equal(overlay.querySelectorAll('.xbw-p-app-tile').length, 6);
+    assert.equal(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), null);
+    sb.phone.setGachaEnabled(true);
+    assert.equal(overlay.querySelectorAll('.xbw-p-app-tile').length, 7);
+    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'));
     sb.phone.destroy();
   });
 
-  // 49. v0.19.0-fix: Mobile 390x844 & 360x800 Bottom-Right 42px Floating Ball, Edge Snap & Narrow Ergonomics
+  // 49. v0.19.0-fix -> v0.20.0: Mobile 390x844 & 360x800 Bottom-Right 42px Floating Ball, Edge Snap & Narrow Ergonomics
   await check('v0190fix.mobileSafeBottomRightBallAndNarrowErgonomics', () => {
     for (const vpCase of [
       { innerWidth: 390, innerHeight: 844, coarse: true },
@@ -5088,12 +5077,379 @@ async function runTests() {
       assert.ok(css.includes('textarea.xbw-p-input{min-height:44px;font-size:15px'), 'Mobile <=440px input must be >=44px tall and >=15px font');
       assert.ok(css.includes('@media (max-width:375px)') && css.includes('.xbw-p-sticker-tray{grid-template-columns:repeat(3'), 'Narrow <=375px CSS must refine 360x800 ergonomics');
       assert.ok(css.includes('overflow-x:hidden'), 'Shell & scroll containers must prevent horizontal overflow');
-      assert.equal(sb.phone.isGachaEnabled(), false, 'gachaEnabled guardrail must remain false by default');
+      assert.equal(sb.phone.isGachaEnabled(), true, 'gachaEnabled guardrail defaults to true in v0.20.0');
       sb.phone.destroy();
     }
   });
 
-  console.log(`\nALL ${results.length} PHONE & GACHA V0.19.0 TESTS PASSED.`);
+  // 50. v0.20.0 Gacha 3.0: 3 Pools, 7-Work Native Adaptation, Cartethyia/Fleurdelys 6 WebP Dual-Form Limited Pool & Opening Status
+  await check('v0200.gacha3ThreePoolsAdaptive7WorksAndGuestLimited', async () => {
+    const sb = createPhoneSandbox();
+    sb.ctx.chat.push({ is_user: false, is_system: false, name: '系统', mes: '世界展开', variables: [{ stat_data: sb.statData }] });
+    // 1. Validate all 6 Cartethyia / Fleurdelys verified pic.91qubaobao.com WebP URLs + zero duplicates across all 42 assets
+    const guestAssets = sb.phone.GUEST_GACHA_ASSETS;
+    const all6 = [
+      guestAssets.cartethyia.avatar,
+      ...guestAssets.cartethyia.portraits,
+      guestAssets.fleurdelys.avatar,
+      ...guestAssets.fleurdelys.portraits,
+    ];
+    assert.equal(all6.length, 6);
+    assert.ok(all6.every(u => /^https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp$/.test(u)), 'all 6 guest WebP URLs must match pic.91qubaobao.com');
+    assert.equal(new Set(all6).size, 6, 'all 6 guest WebP URLs must be unique');
+    assert.equal(guestAssets.cartethyia.wbProId, 1365);
+    assert.equal(guestAssets.cartethyia.wbLiteId, 1367);
+    assert.equal(guestAssets.fleurdelys.wbProId, 1366);
+    assert.equal(guestAssets.fleurdelys.wbLiteId, 1368);
+
+    // 2. Pool 1 adapts across all 7 works without forcing XB2 blades on non-XB2 worlds, while keeping voluntary 22-blade cross-pool
+    sb.statData.持有.硬通货.起源碎片 = 100;
+    for (const workVer of ['XB1', 'FC', 'XB3', 'XBX', 'FR']) {
+      sb.statData.世界.大版本 = workVer;
+      sb.phone.syncInventoryFromMvu();
+      const nat = sb.phone.rollSingleResonance({ crystalType: 'rare', poolMode: 'work_native', rng: () => 0.92 });
+      assert.equal(nat.ok, true);
+      assert.equal(nat.result.rewardKind === 'common_blade' || Boolean(nat.result.isCommonBlade), false, `${workVer} work_native must NOT force generic XB2 common blades`);
+      assert.ok(['work_equipment', 'adventure_token', 'core_chip', 'pouch_gift', 'booster_pack'].includes(nat.result.rewardKind));
+      // Voluntary cross-work entry still opens XB2 22 Rare Blades pool
+      const cross = sb.phone.rollSingleResonance({ crystalType: 'legendary', poolMode: 'alrest_blade', rng: () => 0.01 });
+      assert.equal(cross.ok, true);
+      assert.ok(cross.result.isRare && /^XB2-BLADE-/.test(cross.result.id), `${workVer} voluntary alrest_blade pool must still summon XB2 Rare Blades`);
+    }
+
+    // 3. Pool 2: 异域来客双形态限定 UP (Cartethyia <-> Fleurdelys UI preview switcher + dual-form single-pull unlock + starter breakthrough)
+    sb.statData.世界.大版本 = 'XB2';
+    sb.statData.持有.硬通货.起源碎片 = 120;
+    sb.phone.openPhone('gacha');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const guestTabBtn = overlay.querySelector('[data-pool-mode="guest_limited"]');
+    assert.ok(guestTabBtn, 'Gacha UI must render 3 pool tabs including guest_limited');
+    guestTabBtn.click();
+    assert.ok(overlay.querySelector('.xbw-p-guest-showcase'), 'guest_limited pool must render Cartethyia/Fleurdelys showcase banner');
+    const previewImg1 = overlay.querySelector('img.xbw-p-guest-portrait');
+    assert.equal(previewImg1?.src, guestAssets.cartethyia.portraits[0]);
+    const fleurPill = overlay.querySelector('[data-form-preview="fleurdelys"]');
+    assert.ok(fleurPill);
+    fleurPill.click();
+    assert.equal(overlay.querySelector('img.xbw-p-guest-portrait')?.src, guestAssets.fleurdelys.portraits[0], 'clicking Fleurdelys preview pill must switch showcase portrait');
+
+    // Roll Pool 2 UP -> unlocks single canonical ID GUEST-CHAR-CARTETHYIA-001 with all forms
+    const guestHit = sb.phone.rollSingleResonance({ crystalType: 'legendary', poolMode: 'guest_limited', rng: () => 0.01 });
+    assert.equal(guestHit.ok, true);
+    assert.equal(guestHit.result.id, 'GUEST-CHAR-CARTETHYIA-001');
+    assert.equal(guestHit.result.isGuest, true);
+    assert.equal(guestHit.result.multiForm, true);
+    assert.equal(guestHit.result.forms.length, 2);
+    assert.ok(sb.phone.getState().gacha.ownedGuestIds.includes('GUEST-CHAR-CARTETHYIA-001'));
+
+    // Pulling again when already owned (or chosen as opening 'starter') auto-converts to 共鸣突破 (+1 Lv / +35 星辉 / +1 史诗晶片) with ZERO duplicate character
+    const starBeforeBt = sb.phone.getState().gacha.starlightCores;
+    const guestBt = sb.phone.rollSingleResonance({ crystalType: 'legendary', poolMode: 'guest_limited', rng: () => 0.01 });
+    assert.equal(guestBt.ok, true);
+    assert.equal(guestBt.result.isGuestBreakthrough, true);
+    assert.equal(guestBt.result.breakthroughLevel, 1);
+    assert.equal(guestBt.result.starlightConverted, 35);
+    assert.ok(sb.phone.getState().gacha.starlightCores >= starBeforeBt + 35);
+    await new Promise(r => setTimeout(r, 15));
+    assert.ok(sb.statData.持有.背包[guestBt.result.bonusChipName]?.数量 >= 1, 'guest breakthrough must credit 史诗核心晶片 into MVU bag');
+
+    // 4. Opening 'starter' detection + 'disabled' safe dormancy without crystal/shard loss
+    sb.ctx.chatMetadata.xbw_opening_guests = { 'GUEST-CHAR-CARTETHYIA-001': { mode: 'disabled' } };
+    const sbDisabled = createPhoneSandbox({
+      initialChat: sb.ctx.chat,
+    });
+    sbDisabled.ctx.chatMetadata.xbw_opening_guests = { 'GUEST-CHAR-CARTETHYIA-001': { mode: 'disabled' } };
+    const shardsBeforeBlocked = sbDisabled.phone.getLiveOriginShards();
+    const blockedRes = sbDisabled.phone.rollSingleResonance({ crystalType: 'legendary', poolMode: 'guest_limited', rng: () => 0.01 });
+    assert.equal(blockedRes.ok, false);
+    assert.equal(blockedRes.disabled, true);
+    assert.equal(sbDisabled.phone.getLiveOriginShards(), shardsBeforeBlocked, 'disabled guest pool must NOT deduct shards or crystals');
+    sbDisabled.phone.openPhone('gacha');
+    sbDisabled.doc.getElementById('xbw-phone-overlay').querySelector('[data-pool-mode="guest_limited"]').click();
+    assert.ok(sbDisabled.doc.getElementById('xbw-phone-overlay').querySelector('.xbw-p-guest-disabled-note'), 'disabled guest must render gentle folded banner');
+    sbDisabled.phone.destroy();
+
+    // 5. Pool 3: 时空结缘池 returns authentic 结缘邂逅契机信物 + supports story_foreshadow vs ether_dm
+    delete sb.statData.角色状态['修尔克'];
+    delete sb.statData.角色状态['诺亚'];
+    const heroHit = sb.phone.rollSingleResonance({ crystalType: 'legendary', poolMode: 'origin_hero', rng: () => 0.01 });
+    assert.equal(heroHit.ok, true);
+    assert.equal(heroHit.result.isBondToken, true);
+    assert.equal(heroHit.result.rewardKind, 'bond_token');
+    assert.notEqual(heroHit.result.weapon, '原著专属武装', 'Pool 3 must NOT slap generic template weapon onto canon characters');
+    const depDm = await sb.phone.deployPullToStoryAndStatusBar(heroHit.result, { addAsFriend: true, deployMethod: 'ether_dm' });
+    assert.equal(depDm.ok, true);
+    assert.equal(depDm.deployMethod, 'ether_dm');
+    assert.equal(sb.statData.角色状态[heroHit.result.id].当前在场, false, 'bond DM recruitment defaults to off-scene standby');
+    assert.ok(sb.phone.getState().chats[heroHit.result.id]?.messages?.length >= 1, 'ether_dm mode must initialize greeting DM');
+    sb.phone.destroy();
+  });
+
+  // 51. v0.20.0 Closed Economy: Real Crystal Priority Deduction, Credit Shop, Bounty Completion Bonus & Auto Milestones
+  await check('v0200.realCrystalsCreditShopBountyBonusAndMilestones', async () => {
+    const sb = createPhoneSandbox();
+    sb.ctx.chatMetadata.variables = { stat_data: sb.statData };
+    sb.statData.持有.金钱 = 2000;
+    sb.statData.持有.硬通货.起源碎片 = 15;
+    sb.statData.持有.背包['稀有核心水晶'] = { 显示名: '稀有核心水晶', 数量: 2, 品质: '稀有', 类型: '消耗品', 位置: '随身' };
+    sb.phone.syncInventoryFromMvu();
+    assert.equal(sb.phone.getLiveCrystalStocks().rare, 2);
+
+    // 1. 5-pull with 稀有水晶 uses 2 real crystals FIRST + only 3*3=9 shards (15 -> 6)
+    const batch = sb.phone.rollResonanceBatch({ count: 5, crystalType: 'rare', rng: () => 0.99 });
+    assert.equal(batch.ok, true);
+    assert.equal(batch.realCrystalsUsed, 2, 'must prioritize real 稀有核心水晶 from bag first');
+    assert.equal(batch.shardCost, 9, 'remaining 3 pulls pay 3*3=9 起源碎片');
+    await new Promise(r => setTimeout(r, 15));
+    assert.equal(sb.phone.getLiveOriginShards(), 6);
+    assert.equal(sb.phone.getLiveCrystalStocks().rare, 0);
+    assert.equal(sb.statData.持有.背包['稀有核心水晶'], undefined, 'consumed real crystals must be removed from MVU bag');
+
+    // 2. Nopon Credit Shop limited crystal exchange + chapter limit refresh
+    const buy1 = await sb.phone.exchangeCreditsForCrystal('credit_rare_crystal');
+    assert.equal(buy1.ok, true);
+    assert.equal(buy1.boughtCount, 1);
+    assert.equal(sb.statData.持有.金钱, 1100);
+    await new Promise(r => setTimeout(r, 15));
+    assert.equal(sb.statData.持有.背包['稀有核心水晶']?.数量, 1);
+    const buyCommon = await sb.phone.exchangeCreditsForCrystal('credit_common_crystal');
+    assert.equal(buyCommon.ok, true);
+    assert.equal(sb.statData.持有.金钱, 800);
+    // Legendary costs 2200 > 800 -> rejected cleanly
+    const failBig = await sb.phone.exchangeCreditsForCrystal('credit_legendary_crystal');
+    assert.equal(failBig.ok, false);
+    assert.equal(failBig.insufficientCredits, true);
+
+    // 3. Bounty completion automatically awards real crystals & origin shards (no manual floor click loop)
+    sb.phone.ensureBountiesForActiveWork();
+    const pool = sb.phone.getState().bounties.pool;
+    const bTarget = pool[0];
+    await sb.phone.acceptBounty(bTarget.id);
+    const shardsBeforeBounty = sb.phone.getLiveOriginShards();
+    const expectedBonus = sb.phone.computeBountyGachaBonus(bTarget);
+    const bagQtyBeforeBounty = sb.statData.持有.背包[expectedBonus.crystalItem]?.数量 || 0;
+    const comp = await sb.phone.completeBounty(bTarget.id);
+    assert.equal(comp.ok, true);
+    assert.ok(comp.gachaBonus && comp.gachaBonus.shards >= 2, 'bounty completion must return gachaBonus crystals/shards');
+    await new Promise(r => setTimeout(r, 15));
+    assert.equal(sb.phone.getLiveOriginShards(), shardsBeforeBounty + comp.gachaBonus.shards);
+    assert.ok((sb.statData.持有.背包[comp.gachaBonus.crystalItem]?.数量 || 0) >= bagQtyBeforeBounty + comp.gachaBonus.crystalQty);
+
+    // 4. Chapter advance & affection 40/75/90 auto-credit milestones idempotently
+    sb.statData.世界.章节号 = 2;
+    sb.statData.角色状态['XB2-CHAR-NIA-001'] = { 显示名: '尼娅', 好感度: 92, 已知信息: { 属性: '水' } };
+    const beforeMsShards = sb.phone.getLiveOriginShards();
+    sb.emitEvent('message_received');
+    await new Promise(r => setTimeout(r, 15));
+    const afterMsShards = sb.phone.getLiveOriginShards();
+    // Chapter 2 (+10) + aff 40 (+6) + aff 75 (+10) + aff 90 (+15) = +41 shards
+    assert.equal(afterMsShards, beforeMsShards + 41, 'chapter 2 & aff 40/75/90 must auto-credit exact shard milestones');
+    sb.emitEvent('message_swiped');
+    sb.emitEvent('message_received');
+    assert.equal(sb.phone.getLiveOriginShards(), afterMsShards, 're-scanning after swipe must NEVER double pay milestones');
+    sb.phone.destroy();
+  });
+
+  // 52. v0.20.0 Pity & Math: Dynamic Luck, 40/80 Pity Ladder & Ten-Pull Zero-Dessert Guarantee
+  await check('v0200.dynamicLuck4080PityAndTenPullNoDessertGuarantee', () => {
+    const sb = createPhoneSandbox();
+    sb.ctx.chatMetadata.variables = { stat_data: sb.statData };
+    const luckChap1 = sb.phone.computeDynamicLuck();
+    assert.ok(luckChap1 >= 100 && luckChap1 !== 260, 'luck must scale dynamically rather than hardcoded 260');
+    sb.statData.世界.章节号 = 6;
+    sb.statData.角色状态['XB2-CHAR-PYRA-001'] = { 显示名: '焰', 生死状态: '存活' };
+    const luckChap6 = sb.phone.computeDynamicLuck();
+    assert.ok(luckChap6 > luckChap1, 'dynamic luck must increase with chapter progress and companions');
+
+    // 1. Ten-pull 10th-slot guarantee across all 3 pools NEVER drops pouch_gift desserts!
+    sb.statData.持有.硬通货.起源碎片 = 300;
+    for (const poolMode of ['work_native', 'guest_limited', 'origin_hero']) {
+      sb.statData.世界.大版本 = poolMode === 'work_native' ? 'XB1' : 'XB2';
+      sb.phone.syncInventoryFromMvu();
+      const b10 = sb.phone.rollResonanceBatch({
+        count: 10,
+        crystalType: 'common',
+        poolMode,
+        rng: () => 0.99, // worst-case RNG forcing slot 10 guarantee
+      });
+      assert.equal(b10.ok, true);
+      const slot10 = b10.results[9].result;
+      assert.notEqual(slot10.rewardKind, 'pouch_gift', `${poolMode} 10th guarantee slot must NEVER drop dessert (pouch_gift)`);
+      assert.equal(Boolean(slot10.isRare || slot10.isHighGradeItem || slot10.isDuplicateConversion), true);
+    }
+
+    // 2. 40 small pity & 80 hard pity verification
+    const st = sb.ctx.chatMetadata.xbw_phone_state;
+    st.gacha.pity40 = 39;
+    st.gacha.pity80 = 39;
+    st.gacha.pityPoints = 0;
+    sb.statData.世界.大版本 = 'XB2';
+    sb.phone.openPhone('gacha'); // reload state
+    const pity40Pull = sb.phone.rollSingleResonance({ crystalType: 'common', poolMode: 'work_native', rng: () => 0.99 });
+    assert.equal(pity40Pull.pity40Triggered, true, 'pull #40 must trigger 40-pull small pity');
+    assert.equal(pity40Pull.result.isRare, true);
+    assert.equal(sb.phone.getState().gacha.pity40, 0, '40 small pity resets pity40 to 0');
+    assert.equal(sb.phone.getState().gacha.pity80, 40, 'SR hit from 40 small pity preserves pity80 progress');
+
+    // Force pity80 = 79 on guest_limited -> pull #80 guarantees Featured Guest SSR and resets both pity80 & pity40
+    const st2 = sb.ctx.chatMetadata.xbw_phone_state;
+    st2.gacha.pity80 = 79;
+    st2.gacha.pity40 = 39;
+    sb.phone.openPhone('gacha');
+    const pity80Pull = sb.phone.rollSingleResonance({ crystalType: 'common', poolMode: 'guest_limited', rng: () => 0.99 });
+    assert.equal(pity80Pull.pity80Triggered, true, 'pull #80 must trigger 80-pull hard pity');
+    assert.equal(pity80Pull.result.id, 'GUEST-CHAR-CARTETHYIA-001');
+    assert.equal(sb.phone.getState().gacha.pity80, 0);
+    assert.equal(sb.phone.getState().gacha.pity40, 0);
+    sb.phone.destroy();
+  });
+
+  // 53. v0.20.0 Cultivation, Standby-First / Max-3 Presence Dispatch & 0008 5th-Person Awakening Queue Zero-Loss
+  await check('v0200.cultivationMax3PresenceAnd0008FifthPersonQueue', async () => {
+    const sync0008Src = fs.readFileSync(path.join(ROOT, 'src', 'worldbook', 'system', '0008_小手机与抽卡同步.md'), 'utf8');
+    const sb = createPhoneSandbox();
+    sb.ctx.chatMetadata.variables = { stat_data: sb.statData };
+    const blades = sb.phone.getRareBladePool();
+
+    // 1. Deploy 6 characters -> all default to 据点待命 (当前在场: false), leaving 0 status-bar bloat!
+    for (let i = 0; i < 6; i += 1) {
+      const b = blades[i];
+      sb.phone.getState().gacha.ownedRareIds.push(b.id);
+      const dep = await sb.phone.deployPullToStoryAndStatusBar({ ...b, isRare: true, crystalType: 'rare' });
+      assert.equal(dep.ok, true);
+      assert.equal(sb.statData.角色状态[b.id].当前在场, false, 'deployed pull must default to 据点待命 (当前在场: false)');
+    }
+    assert.equal(sb.phone.getSummonedCompanionCount(), 0);
+
+    // 2. Equip Core Chip & Gift Dessert directly consume MVU bag and mutate companion MVU stats + milestone
+    sb.statData.持有.背包['以太共振晶片'] = { 显示名: '以太共振晶片', 数量: 1, 品质: '史诗', 类型: '晶片', 标签: ['核心晶片'] };
+    sb.statData.持有.背包['蜜糖云海泡芙'] = { 显示名: '蜜糖云海泡芙', 数量: 2, 品质: '史诗', 类型: '消耗品', 标签: ['信赖甜点'] };
+    const equipRes = await sb.phone.equipCoreChipForCharacter(blades[0].id, '以太共振晶片');
+    assert.equal(equipRes.ok, true);
+    assert.equal(sb.statData.持有.背包['以太共振晶片'], undefined, 'equipped chip must be deducted from bag');
+    assert.ok(sb.statData.角色状态[blades[0].id].已知信息?.已装配核心晶片?.includes('以太共振晶片'));
+    assert.ok(sb.statData.角色状态[blades[0].id].已装配晶片?.includes('以太共振晶片'));
+
+    const shardsBeforeGift = sb.phone.getLiveOriginShards();
+    // 2 gifts push affection 15 -> 51 (crossing 40 milestone -> +6 origin shards + 普通核心水晶!)
+    const g1 = await sb.phone.giftDessertForCharacter(blades[0].id, '蜜糖云海泡芙');
+    const g2 = await sb.phone.giftDessertForCharacter(blades[0].id, '蜜糖云海泡芙');
+    assert.equal(g1.ok && g2.ok, true);
+    assert.equal(g2.nextAffection, 51);
+    await new Promise(r => setTimeout(r, 15));
+    assert.equal(sb.statData.持有.背包['蜜糖云海泡芙'], undefined, 'gifted desserts must be deducted from bag');
+    assert.ok(sb.phone.getLiveOriginShards() >= shardsBeforeGift + 6, 'gifting crossing 40 aff must auto-credit milestone');
+
+    // 3. Summoned presence dispatch allows max 3 in-scene companions, rejects 4th until one returns to 据点待命
+    for (let i = 0; i < 3; i += 1) {
+      const pRes = await sb.phone.setCompanionPresence(blades[i].id, true, 3);
+      assert.equal(pRes.ok, true);
+      assert.equal(sb.statData.角色状态[blades[i].id].当前在场, true);
+    }
+    assert.equal(sb.phone.getSummonedCompanionCount(), 3);
+    const p4Blocked = await sb.phone.setCompanionPresence(blades[3].id, true, 3);
+    assert.equal(p4Blocked.ok, false);
+    assert.equal(p4Blocked.limitReached, true, 'must reject 4th summoned companion when 3 are already in scene');
+    const stand1 = await sb.phone.setCompanionPresence(blades[0].id, false, 3);
+    assert.equal(stand1.ok, true);
+    const p4Allowed = await sb.phone.setCompanionPresence(blades[3].id, true, 3);
+    assert.equal(p4Allowed.ok, true);
+    assert.equal(sb.phone.getSummonedCompanionCount(), 3);
+
+    // 4. 0008 5th-person awakening queue zero-loss across 2 turns (6 queued: turn 1 consumes 1..4, keeps 5..6!)
+    assert.equal(sb.phone.getState().pendingAwakenings.length, 6);
+    sb.ctx.chat.push(
+      { is_user: true, is_system: false, name: '雷克斯', mes: '大家准备好了吗？' },
+      { is_user: false, is_system: false, name: '叙述者', mes: '光芒亮起。' },
+    );
+    sb.emitEvent('message_received'); // Floor 1
+    const afterFloor1 = sb.phone.getState().pendingAwakenings;
+    assert.equal(afterFloor1.filter(a => typeof a.injectedAtFloor === 'number').length, 4, 'only the first 4 (0008 slice(0,4)) may be stamped');
+    assert.equal(afterFloor1.slice(4).every(a => a.injectedAtFloor === undefined), true, '5th & 6th awakenings MUST stay unstamped');
+    const ejsTurn1 = renderLocalEjs(sync0008Src, sb.statData, sb.ctx);
+    assert.ok(ejsTurn1.includes(blades[0].id) && ejsTurn1.includes(blades[3].id));
+    assert.equal(ejsTurn1.includes(blades[4].id), false, 'Turn 1 0008 only injects 1..4');
+
+    // Advance to Turn 2 send -> commits 1..4, preserves 5 & 6!
+    sb.ctx.chat.push({ is_user: true, is_system: false, name: '雷克斯', mes: '继续唤醒剩下的伙伴！' });
+    sb.emitEvent('message_sent');
+    const remainingTurn2 = sb.phone.getState().pendingAwakenings;
+    assert.equal(remainingTurn2.length, 2, '5th & 6th awakenings MUST survive turn 1 settlement');
+    assert.deepEqual(remainingTurn2.map(a => a.id), [blades[4].id, blades[5].id]);
+    const ejsTurn2 = renderLocalEjs(sync0008Src, sb.statData, sb.ctx);
+    assert.ok(ejsTurn2.includes(blades[4].id) && ejsTurn2.includes(blades[5].id), 'Turn 2 0008 must now inject 5th & 6th');
+
+    // Turn 2 AI reply stamps 5..6, Turn 3 send retires cleanly -> 0 left
+    sb.ctx.chat.push({ is_user: false, is_system: false, name: '叙述者', mes: '剩下的两位也苏醒了。' });
+    sb.emitEvent('message_received');
+    sb.ctx.chat.push({ is_user: true, is_system: false, name: '雷克斯', mes: '太好了！' });
+    sb.emitEvent('message_sent');
+    assert.equal(sb.phone.getState().pendingAwakenings.length, 0, 'all 6 awakenings settled across 2 turns with ZERO loss');
+    sb.phone.destroy();
+  });
+
+  // 54. v0.20.0 Multi-Form Phone Sync (xbw:form-changed) & Single-Session Continuity + Gacha 3.0 CSS/Mobile Check
+  await check('v0200.multiFormSingleSessionSyncAndMobileGacha3Ergonomics', async () => {
+    const sb = createPhoneSandbox({ viewport: { innerWidth: 360, innerHeight: 800, coarse: true } });
+    sb.ctx.chatMetadata.variables = { stat_data: sb.statData };
+    sb.statData.角色状态['GUEST-CHAR-CARTETHYIA-001'] = {
+      显示名: '卡提希娅',
+      当前形态: 'cartethyia',
+      当前在场: true,
+      好感度: 45,
+      身份标签: '流浪骑士',
+      已知信息: { 来源: '异域双形态' },
+    };
+    sb.phone.addContact('GUEST-CHAR-CARTETHYIA-001', {
+      name: '卡提希娅',
+      initialMessage: '风潮正在低语，随时可以出发。',
+    });
+    sb.phone.openPhoneToChat('dm:GUEST-CHAR-CARTETHYIA-001');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    assert.ok(overlay.querySelector('.xbw-p-chat-head')?.textContent.includes('卡提希娅'));
+    const switchBtn = overlay.querySelector('.xbw-p-chat-head [data-action="switch-form"]');
+    assert.ok(switchBtn, '1-on-1 DM header must expose 切换形态 button for multi-form contacts');
+
+    // Emit external xbw:form-changed event (as 02-XBW_Console does) -> phone switches to Fleurdelys inside SAME single thread
+    const EvtCtor = sb.win.CustomEvent || CustomEvent;
+    sb.win.dispatchEvent(new EvtCtor('xbw:form-changed', {
+      detail: {
+        roleId: 'GUEST-CHAR-CARTETHYIA-001',
+        formId: 'fleurdelys',
+        displayName: '芙露德莉斯',
+        title: '风潮之王',
+        avatarUrl: 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp',
+        accentColor: '#E0C070',
+      },
+    }));
+    const contactsAfter = Object.keys(sb.phone.getState().contacts);
+    assert.deepEqual(contactsAfter, ['GUEST-CHAR-CARTETHYIA-001'], 'form switch must NOT split into two contacts');
+    assert.equal(sb.phone.getState().contacts['GUEST-CHAR-CARTETHYIA-001'].name, '芙露德莉斯');
+    assert.equal(sb.phone.getState().contacts['GUEST-CHAR-CARTETHYIA-001'].customAvatarUrl, 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp');
+    assert.equal(sb.phone.getState().chats['GUEST-CHAR-CARTETHYIA-001'].messages.length, 1, 'original chat messages must persist seamlessly');
+    assert.ok(overlay.querySelector('.xbw-p-chat-head')?.textContent.includes('芙露德莉斯'), 'chat header must update to 芙露德莉斯 immediately');
+
+    // Mainline <xbw_msg from="芙露德莉斯" to="玩家"> routes into the exact same single thread!
+    sb.ctx.chat.push({ is_user: false, is_system: false, mes: '<xbw_msg from="芙露德莉斯" to="玩家" time="12:30">不必多礼，站到我身侧即可。</xbw_msg>' });
+    sb.phone.reconcileMainlineMessages();
+    assert.equal(sb.phone.getState().chats['GUEST-CHAR-CARTETHYIA-001'].messages.length, 2, 'Fleurdelys mainline SMS must append to the unified single thread');
+    assert.equal(Object.keys(sb.phone.getState().contacts).length, 1);
+
+    // Clicking UI switch button switches back to Cartethyia
+    await sb.phone.switchCharacterForm('GUEST-CHAR-CARTETHYIA-001', 'cartethyia');
+    assert.equal(sb.phone.getState().contacts['GUEST-CHAR-CARTETHYIA-001'].name, '卡提希娅');
+
+    // Verify 3.0 Gacha narrow-screen CSS ergonomics (44px min hit area, hover guard)
+    const css = sb.doc.getElementById('xbw-phone-style')?.textContent || '';
+    const hoverStart = css.indexOf('@media (hover:hover){');
+    const hoverEnd = css.indexOf('\n}', hoverStart);
+    const stripped = css.slice(0, hoverStart) + css.slice(hoverEnd + 2);
+    assert.equal(/:hover\b/.test(stripped), false, 'All 3.0 :hover rules must live inside @media (hover:hover)');
+    assert.ok(css.includes('.xbw-p-pool-tab,#xbw-phone-overlay .xbw-p-wish-slot,#xbw-phone-overlay .xbw-p-form-pill{min-width:44px;min-height:44px}'));
+    sb.phone.destroy();
+  });
+
+  console.log(`\nALL ${results.length} PHONE & GACHA V0.20.0 TESTS PASSED.`);
 }
 
 runTests().catch(err => {
