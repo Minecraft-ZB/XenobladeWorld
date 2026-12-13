@@ -261,23 +261,24 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
 
   // System MVU entries, depth hierarchy (before_char / d=2 / d=1 / d=0), extra_model disabled & InitVar state
   const byId = new Map(entries.map(e => [e.id, e]));
-  const systemEntries = entries.filter(e => /^\[本体\]\[(?:变量|剧情)\]/.test(e.comment || ''));
+  const systemEntries = entries.filter(e => /^\[本体\]\[(?:变量|剧情|交互)\]/.test(e.comment || ''));
   const sysEnabledOk = manifest.worldbook.systemEnabledIds.every(id => byId.get(id)?.enabled === true);
   const initVarEntry = byId.get(manifest.worldbook.initVarId);
   const initVarDisabledOk = Boolean(initVarEntry && initVarEntry.enabled === false);
   const extraModelDisabledOk = Boolean(byId.get(1362)?.enabled === false && byId.get(1363)?.enabled === false);
+  const quickOpt1364Ok = byId.get(1364)?.comment === '[本体][交互][mvu_plot]快捷行动选项';
   const sysDepthsOk = Boolean(
     byId.get(1358)?.position === 'before_char'
     && [1359, 2, 3, 1360].every(id => byId.get(id)?.extensions?.depth === 2)
-    && [1, 1361, 1354, 1355, 1356, 1357, 1363].every(id => byId.get(id)?.extensions?.depth === 1)
+    && [1, 1361, 1354, 1355, 1356, 1357, 1363, 1364].every(id => byId.get(id)?.extensions?.depth === 1)
     && [0, 1362, 4].every(id => byId.get(id)?.extensions?.depth === 0),
   );
   const format0000Text = String(byId.get(0)?.content || '');
   const format0000DeltaNoNull = format0000Text.includes('delta') && /NEVER emit `null`/i.test(format0000Text);
   record(
     'worldbook.systemMvuStates',
-    Boolean(systemEntries.length === 15 && sysEnabledOk && initVarDisabledOk && extraModelDisabledOk && sysDepthsOk && format0000DeltaNoNull),
-    `sysCount=${systemEntries.length}, sysEnabledOk=${sysEnabledOk}, initVarDisabled=${initVarDisabledOk}, extraDisabled=${extraModelDisabledOk}, depthsOk=${sysDepthsOk}, format0000=${format0000DeltaNoNull}`,
+    Boolean(systemEntries.length === 16 && sysEnabledOk && initVarDisabledOk && extraModelDisabledOk && quickOpt1364Ok && sysDepthsOk && format0000DeltaNoNull),
+    `sysCount=${systemEntries.length}, sysEnabledOk=${sysEnabledOk}, initVarDisabled=${initVarDisabledOk}, extraDisabled=${extraModelDisabledOk}, quickOpt1364Ok=${quickOpt1364Ok}, depthsOk=${sysDepthsOk}, format0000=${format0000DeltaNoNull}`,
   );
 
   // Regex checks
@@ -313,7 +314,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     .every(r => r.disabled === false);
   record(
     'regex.integrity',
-    regexes.length === 13 && regexCompileErrors === 0 && statusRegexFlagsOk && antiClicheDefaultOffOk && nonOptionalEnabledOk,
+    regexes.length === 14 && regexCompileErrors === 0 && statusRegexFlagsOk && antiClicheDefaultOffOk && nonOptionalEnabledOk,
     `count=${regexes.length}, compileErrors=${regexCompileErrors}, statusFlagsOk=${statusRegexFlagsOk}, antiClicheOff=${antiClicheDefaultOffOk}, othersEnabled=${nonOptionalEnabledOk}`,
   );
 
@@ -451,8 +452,8 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     `chapters=${allChapters.length}, standaloneRail=${allStandaloneRail.length}, exits=${totalExitCount}, poolAnchors=${totalPoolAnchors}, jargonHits=${totalJargonHits}, works=${JSON.stringify(perWorkSummary)}`,
   );
 
-  // 7c-2. v0.18.0 621-entry XML+YAML structural integrity & secondary_keys coverage
-  const nonSysEntries = entries.filter(e => !/^\[本体\]\[(?:变量|剧情)\]/.test(e.comment || ''));
+  // 7c-2. v0.18.0 622-entry XML+YAML structural integrity & secondary_keys coverage
+  const nonSysEntries = entries.filter(e => !/^\[本体\]\[(?:变量|剧情|交互)\]/.test(e.comment || ''));
   const commentTagSpec = [
     { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·详\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/, tag: '角色档案_详' },
     { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·略\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/, tag: '角色档案_略' },
@@ -500,7 +501,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
   }
   record(
     'worldbook.v018XmlYamlAndSecondaryKeys',
-    entries.length === 621
+    entries.length === 622
       && nonSysEntries.length === 606
       && badCommentCount === 0
       && badXmlCount === 0
@@ -508,7 +509,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && rulesTotal === 39
       && rulesWithSecondary === 39
       && chaptersConstUnselective === 67,
-    `total=${entries.length}/621, works=${nonSysEntries.length}/606, badComment=${badCommentCount}, badXml=${badXmlCount}, badYaml=${badYamlNullCount}, rulesSec=${rulesWithSecondary}/${rulesTotal}, chaptersConst=${chaptersConstUnselective}/67`,
+    `total=${entries.length}/622, works=${nonSysEntries.length}/606, badComment=${badCommentCount}, badXml=${badXmlCount}, badYaml=${badYamlNullCount}, rulesSec=${rulesWithSecondary}/${rulesTotal}, chaptersConst=${chaptersConstUnselective}/67`,
   );
 
   const xb2Chars = entries.filter(e => (e.keys?.[0] || '').startsWith('XB2-CHAR-'));
@@ -824,6 +825,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     scriptButtonEnabled: consoleScript?.button?.enabled === true,
     hasPlotButton: hasVisibleButton(consoleButtons, '剧情控制台'),
     hasWorldbookButton: hasVisibleButton(consoleButtons, '世界书控制'),
+    hasQuickOptionsButton: hasVisibleButton(consoleButtons, '快捷选项'),
     registersNativeEvents: consoleText.includes('function registerTavernHelperButtons(')
       && consoleText.includes('getButtonEvent(')
       && consoleText.includes('function removeLegacyManualConsoleButtons(')

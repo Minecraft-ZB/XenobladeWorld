@@ -15909,11 +15909,19 @@
       left = clamp(saved.left, minLeft, maxLeft);
       top = clamp(saved.top, minTop, maxTop);
     } else if (vp.isCompact) {
-      // Bottom-right safe corner: clear top statusbar/dock buttons and reserve room for bottom composer & script buttons
-      const reserveBottom = vp.h >= 640 ? Math.round(clamp(vp.h * 0.19, 142, 164)) : 96;
-      const safeMinTop = Math.min(maxTop, vp.top + (vp.h >= 640 ? 220 : 56));
-      left = clamp(vp.left + vp.w - size - 12, minLeft, maxLeft);
-      top = clamp(vp.top + vp.h - size - reserveBottom, safeMinTop, maxTop);
+      // Bottom-right safe corner: anchor in empty right pocket above #send_textarea when ST composer is visible so statusbar tabs & script buttons stay 100% unobstructed
+      const taEl = DOC.getElementById('send_textarea');
+      const taRect = taEl?.getBoundingClientRect?.();
+      const hasComposerBelowChat = Boolean(taRect && taRect.height > 0 && taRect.top > vp.top + 220 && taRect.top <= vp.top + vp.h);
+      if (hasComposerBelowChat) {
+        left = clamp(vp.left + vp.w - size - 8, minLeft, maxLeft);
+        top = clamp(Math.floor(taRect.top) - size - 3, minTop, maxTop);
+      } else {
+        const reserveBottom = vp.h >= 640 ? Math.round(clamp(vp.h * 0.19, 142, 164)) : 96;
+        const safeMinTop = Math.min(maxTop, vp.top + (vp.h >= 640 ? 220 : 56));
+        left = clamp(vp.left + vp.w - size - 12, minLeft, maxLeft);
+        top = clamp(vp.top + vp.h - size - reserveBottom, safeMinTop, maxTop);
+      }
     } else {
       left = clamp(vp.left + vp.w - size - 20, minLeft, maxLeft);
       top = clamp(vp.top + vp.h - size - 112, minTop, maxTop);

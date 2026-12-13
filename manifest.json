@@ -27,7 +27,7 @@
   },
   "worldbook": {
     "boundName": "XenobladeWorld",
-    "systemEnabledIds": [0, 1, 2, 3, 1354, 1355, 1356, 1357, 1358, 1359, 1360, 1361],
+    "systemEnabledIds": [0, 1, 2, 3, 1354, 1355, 1356, 1357, 1358, 1359, 1360, 1361, 1364],
     "initVarId": 4
   },
   "guardrails": {
@@ -39,7 +39,7 @@
     },
     "statusBarRegexHtml": {
       "file": "src/regex/01-status-ui.html",
-      "sha256": "f9bf116b1c29d35ac3e1ecfb322d9845814e00980340ce1043e1d14d0b667528",
+      "sha256": "c709920ea008cbdfc1a78b874aafb0e412723c4b2405a087cdf6cbcf69cdeba1",
       "reason": "User-authorized v0.19.0 UI upgrade: SwipeFirewall, dual portrait crossfade, dock shortcuts, inline action options, floating capsule HUD, and micro-edit popovers."
     },
     "consoleStatusPaneMarkup": {
