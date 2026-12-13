@@ -988,7 +988,7 @@
   let customVisualConfig = {
     schemaVersion: 1,
     updatedAt: 0,
-    background: { items: [], scrim: 48, fit: 'cover' },
+    background: { items: [], scrim: 38, fit: 'cover' },
     characters: {},
   };
   let customVisualLocalIndex = {
@@ -1062,7 +1062,9 @@
   const TRANS_PROMPT_META_KEY = 'xbw_trans_prompt';
   const TRANS_PROMPT_STORAGE_PREFIX = 'xenoblade-world:trans-prompt:';
   const TRANS_PROMPT_INJECT_ID = 'xbw_trans_prompt';
-  let statusOptionsCollapsed = false;
+  const ACTION_OPTIONS_WB_UID = 1364;
+  const ACTION_OPTIONS_WB_COMMENT = '[本体][交互][mvu_plot]快捷行动选项';
+  let actionOptionsEnabled = true;
   let phoneUnreadListenerBound = false;
   let cachedPhoneUnreadCount = 0;
   let activeMicroEditCleanup = null;
@@ -1097,7 +1099,7 @@
       id: 'xb2', code: 'XB2', name: '异度之刃2', version: '异度之刃2 / 1.0',
       chapters: [
         ['第一章 相遇', '阿尔特斯·云海-阿祖尔达-巨神兽船腹-打捞平台-港口作业区'],
-        ['第二章 适性', '古尔莫特-古拉领-托里戈斯-城镇中心-旅店街-莫拉格追捕区'],
+        ['第二章 适性', '古拉领-托里格镇-城镇中心-旅店街-莫拉格追捕区'],
         ['第三章 我们自己的战争', '英维迪亚烈-尤拉雅腹中-加丰特-佣兵村落-村中心-凡萨·米玛港区'],
         ['第四章 天之圣杯', '莫尔·阿尔丹-阿尔巴·卡瓦尼奇-旧工业区-市中心-工业设施区'],
         ['第五章 主与仆', '雷斯弗利亚群岛-凡塞特村-临海聚居区-村中心-港湾栈道'],
@@ -1145,7 +1147,7 @@
         ['第一章 灭灾后的阿拉斯', '阿拉斯·伊拉王国-伊拉王国森林-边境林道-灭灾后营地-救援集结点'],
         ['第二章 劳拉与真', '阿拉斯·伊拉王国-费尔特利村-村中心-居民区-劳拉与真居所'],
         ['第三章 阿德尔与光', '阿拉斯·伊拉王国-阿莱塔-王都近郊-训练场-阿德尔与光会合地'],
-        ['第四章 托里戈斯追查', '古尔莫特-古拉领-托里戈斯-城镇中心-追查路线'],
+        ['第四章 托里戈斯追查', '古拉领-托里格镇-城镇中心-追查路线'],
         ['第五章 伊拉保卫战', '阿拉斯·伊拉王国-伊拉首都-奥雷斯科-王宫区-防卫中枢'],
         ['第六章 巨神兽觉醒', '伊拉巨神兽-体内子宫-核心通道-巨神兽觉醒区-共振中枢'],
         ['第七章 奥雷斯科毁灭', '阿拉斯·伊拉王国-翱翔之台-高台遗迹-奥雷斯科观测区-毁灭避难所'],
@@ -1322,10 +1324,11 @@
     .xbw-status-root *,.custom-xbw-status-root *{box-sizing:border-box;text-shadow:none!important}
     .xbw-status-root button,.xbw-status-root [role="button"],.custom-xbw-status-root button,.custom-xbw-status-root [role="button"]{user-select:none!important;-webkit-user-select:none!important}
     .xbw-status-scroll,.custom-xbw-status-scroll{position:relative;z-index:2;min-width:0;min-height:0;flex:1 1 auto}
-    .xbw-status-portrait-stage,.custom-xbw-status-portrait-stage{position:absolute;inset:0;z-index:1;display:none;overflow:hidden;pointer-events:none;background:linear-gradient(180deg,rgba(7,7,11,.02),rgba(7,7,11,.48))}
+    .xbw-status-portrait-stage,.custom-xbw-status-portrait-stage{position:absolute;inset:0;z-index:1;display:none;overflow:hidden;pointer-events:none;background:transparent}
     .xbw-status-root.has-portrait>.xbw-status-portrait-stage,.xbw-status-root.has-portrait>.custom-xbw-status-portrait-stage,.custom-xbw-status-root.has-portrait>.xbw-status-portrait-stage,.custom-xbw-status-root.has-portrait>.custom-xbw-status-portrait-stage,.custom-xbw-status-root.custom-has-portrait>.xbw-status-portrait-stage,.custom-xbw-status-root.custom-has-portrait>.custom-xbw-status-portrait-stage{display:block}
-    .xbw-status-portrait-image,.custom-xbw-status-portrait-image{display:block;width:100%;height:100%;object-fit:contain;object-position:center top;opacity:1;filter:saturate(1) contrast(1.02)}
-    .xbw-status-portrait-scrim,.custom-xbw-status-portrait-scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,11,.8) 0%,rgba(7,7,11,.2) 34%,rgba(7,7,11,.08) 62%,rgba(7,7,11,.7) 100%),linear-gradient(180deg,rgba(7,7,11,.02) 0%,rgba(7,7,11,.1) 54%,rgba(7,7,11,.72) 100%)}
+    .xbw-status-portrait-image[hidden],.custom-xbw-status-portrait-image[hidden]{display:none!important}
+    .xbw-status-portrait-image,.custom-xbw-status-portrait-image{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 4%;opacity:1;filter:saturate(1.03) contrast(1.03)}
+    .xbw-status-portrait-scrim,.custom-xbw-status-portrait-scrim{position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(90deg,rgba(7,7,11,.38) 0%,rgba(7,7,11,.14) 36%,rgba(7,7,11,.08) 64%,rgba(7,7,11,.36) 100%),linear-gradient(180deg,rgba(7,7,11,.04) 0%,rgba(7,7,11,.12) 56%,rgba(7,7,11,.42) 100%)}
     .xbw-status-ui-toggle,.custom-xbw-status-ui-toggle{position:relative;top:auto;right:auto;z-index:3;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 8px;border:1px solid rgba(137,126,154,.72);border-radius:5px;background:rgba(15,13,20,.72);color:#f4ecfa;font:800 10px/1.1 inherit;cursor:pointer;backdrop-filter:blur(7px);box-shadow:0 4px 14px rgba(0,0,0,.22)}
     .xbw-status-ui-toggle:hover,.custom-xbw-status-ui-toggle:hover{border-color:#d5a8e8;background:rgba(40,29,49,.84)}
     .xbw-status-ui-toggle:focus-visible,.custom-xbw-status-ui-toggle:focus-visible{outline:2px solid #e9c6ff;outline-offset:2px}
@@ -1337,12 +1340,13 @@
     .xbw-status-avatar-image,.custom-xbw-status-avatar-image{position:absolute;inset:0;z-index:2;display:block;width:100%;height:100%;object-fit:cover;object-position:center top;image-rendering:auto;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:translateZ(0)}
     .xbw-status-avatar-frame:not(.has-image)>.xbw-status-avatar-image,.custom-xbw-status-avatar-frame:not(.custom-has-image):not(.has-image)>.custom-xbw-status-avatar-image{display:none}
     .xbw-status-avatar-frame>.xbw-status-monogram,.custom-xbw-status-avatar-frame>.custom-xbw-status-monogram{position:relative;z-index:1}
-    .xbw-status-root img.xbw-img-pending,.custom-xbw-status-root img.xbw-img-pending,.xbw-img-pending{opacity:0!important;transition:none!important}
+    .xbw-status-root img.xbw-img-pending,.xbw-status-root img.custom-xbw-img-pending,.custom-xbw-status-root img.xbw-img-pending,.custom-xbw-status-root img.custom-xbw-img-pending,.custom-xbw-img-pending{opacity:0!important;transition:none!important}
+    .xbw-img-pending{opacity:0!important;transition:none!important}
     .xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-topbar,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-topbar,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-player-rail,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-player-rail,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-relation-rail,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-relation-rail,.xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-footer,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-footer{background:rgba(10,9,14,.54);backdrop-filter:blur(8px)}
     .xbw-status-root.has-portrait .xbw-status-scroll>.xbw-status-panes,.custom-xbw-status-root.has-portrait .custom-xbw-status-scroll>.custom-xbw-status-panes{background:rgba(7,7,11,.12)}
     .xbw-status-root.has-portrait .xbw-status-pane,.custom-xbw-status-root.has-portrait .custom-xbw-status-pane{background:rgba(7,7,11,.18)}
     .xbw-status-root.has-portrait .xbw-status-status-content,.custom-xbw-status-root.has-portrait .custom-xbw-status-status-content{display:grid;gap:10px;min-width:0}
-    .xbw-status-root.has-portrait .xbw-status-status-content>* ,.custom-xbw-status-root.has-portrait .custom-xbw-status-status-content>*{background:rgba(15,13,20,.38);backdrop-filter:blur(8px);box-shadow:0 10px 26px rgba(0,0,0,.14)}
+    .xbw-status-root.has-portrait .xbw-status-status-content>* ,.custom-xbw-status-root.has-portrait .custom-xbw-status-status-content>*{background:rgba(15,13,20,.38);backdrop-filter:blur(4px);box-shadow:0 10px 26px rgba(0,0,0,.14)}
     .xbw-status-root.has-portrait .xbw-status-section,.custom-xbw-status-root.has-portrait .custom-xbw-status-section{background:rgba(17,15,23,.42)}
     .xbw-status-root.has-portrait .xbw-status-metric,.custom-xbw-status-root.has-portrait .custom-xbw-status-metric{background:rgba(18,16,24,.4)}
     .xbw-status-root.has-portrait .xbw-status-badge,.custom-xbw-status-root.has-portrait .custom-xbw-status-badge{background:rgba(20,18,27,.42)}
@@ -1440,7 +1444,7 @@
     .xbw-status-plot-value,.custom-xbw-status-plot-value{display:grid;gap:4px;min-width:0}
     .xbw-status-plot-value small,.custom-xbw-status-plot-value small{color:#c9c0d2;font-size:11px;line-height:1.55;overflow-wrap:anywhere}
     .xbw-status-plot-value small:empty,.custom-xbw-status-plot-value small:empty{display:none}
-    .xbw-status-footer,.custom-xbw-status-footer{display:grid;grid-template-columns:repeat(var(--xbw-status-tab-count,5),minmax(0,1fr));border-top:1px solid var(--xbw-line);background:#0c0e14}
+    .xbw-status-footer,.custom-xbw-status-footer{display:grid;grid-template-columns:repeat(var(--xbw-status-tab-count,4),minmax(0,1fr));border-top:1px solid var(--xbw-line);background:#0c0e14}
     .xbw-status-tab,.custom-xbw-status-tab{appearance:none;display:grid;place-items:center;gap:2px;min-height:57px;border:0;border-top:2px solid transparent;border-right:1px solid #252833;background:transparent;color:#9298a6;font:700 11px/1.1 inherit;cursor:pointer}
     .xbw-status-tab:last-child,.custom-xbw-status-tab:last-child{border-right:0}
     .xbw-status-tab:hover,.custom-xbw-status-tab:hover{background:#171923;color:#e6e9ef}
@@ -1497,10 +1501,10 @@
     .xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-list-row,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-list-row{background:rgba(16,15,21,.34)}
     .xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-badge,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-badge{background:rgba(23,21,30,.42)}
     .xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-footer{background:rgba(11,10,16,.6)}
-    @media(max-width:720px){.xbw-status-root,.custom-xbw-status-root{margin:8px 0;border-radius:0}.xbw-status-topbar,.custom-xbw-status-topbar{align-items:flex-start;flex-direction:column}.xbw-status-world-meta,.custom-xbw-status-world-meta{width:100%}.xbw-status-time,.custom-xbw-status-time{flex:1;overflow:hidden;text-overflow:ellipsis}.xbw-status-body-grid,.custom-xbw-status-body-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.xbw-status-detail-grid,.custom-xbw-status-detail-grid{grid-template-columns:1fr}.xbw-status-detail:nth-child(odd),.custom-xbw-status-detail:nth-child(odd){border-right:0}.xbw-status-current,.custom-xbw-status-current{grid-template-columns:46px minmax(0,1fr);}.xbw-status-monogram,.custom-xbw-status-monogram{width:46px;height:56px;font-size:18px}.xbw-status-affection,.custom-xbw-status-affection{grid-column:2;justify-items:start}.xbw-status-kv,.custom-xbw-status-kv{grid-template-columns:88px minmax(0,1fr)}}
-    @media(max-width:720px){.xbw-status-root[data-xbw-layout="v3"] .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-current{grid-template-columns:62px minmax(0,1fr);min-height:96px;padding:12px}.xbw-status-root[data-xbw-layout="v3"] .xbw-status-monogram,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-monogram{width:62px;height:72px;font-size:22px}.xbw-status-root[data-xbw-layout="v3"] [data-field="name"].xbw-status-name,.custom-xbw-status-root[data-xbw-layout="v3"] [data-field="name"].custom-xbw-status-name{font-size:24px}.xbw-status-root[data-xbw-layout="v3"] .xbw-status-affection,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-affection{grid-column:2;justify-items:start;padding:5px 8px}.xbw-status-root[data-xbw-layout="v3"] .xbw-status-body-grid,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-body-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.xbw-status-root[data-xbw-layout="v3"] .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-metric{border-radius:4px}.xbw-status-root[data-xbw-layout="v3"] .xbw-status-metric+ .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-metric+ .custom-xbw-status-metric{margin-left:0}}
-@media(max-width:720px){.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]),.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]){max-height:min(82vh,760px);max-height:min(82dvh,760px)}.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"])>.xbw-status-scroll,.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"])>.custom-xbw-status-scroll{max-height:min(82vh,760px);max-height:min(82dvh,760px)}.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"])>.xbw-status-scroll::-webkit-scrollbar,.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"])>.custom-xbw-status-scroll::-webkit-scrollbar{width:7px}}
-@media(max-width:720px){.xbw-status-root[data-xbw-layout="v3"],.custom-xbw-status-root[data-xbw-layout="v3"]{--xbw-status-expanded-h:min(82vh,760px);--xbw-status-expanded-h:min(82dvh,760px)}.xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.custom-xbw-status-topbar{flex-direction:row;align-items:center;gap:8px;padding:8px 10px}.xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.xbw-status-topbar .xbw-status-world-meta,.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.custom-xbw-status-topbar .custom-xbw-status-world-meta{width:auto;min-width:0;flex:1 1 auto}.xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.xbw-status-topbar .xbw-status-quick-actions,.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.custom-xbw-status-topbar .custom-xbw-status-quick-actions{flex:0 0 auto;flex-wrap:nowrap}}
+    @media(max-width:720px){.xbw-status-root,.custom-xbw-status-root{margin:8px 0;border-radius:0}.xbw-status-topbar,.custom-xbw-status-topbar{align-items:flex-start;flex-direction:column;gap:8px;padding:8px 10px}.xbw-status-world-meta,.custom-xbw-status-world-meta{width:100%}.xbw-status-time,.custom-xbw-status-time{flex:1;overflow:hidden;text-overflow:ellipsis}.xbw-status-body-grid,.custom-xbw-status-body-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.xbw-status-detail-grid,.custom-xbw-status-detail-grid{grid-template-columns:1fr}.xbw-status-detail:nth-child(odd),.custom-xbw-status-detail:nth-child(odd){border-right:0}.xbw-status-current,.custom-xbw-status-current{grid-template-columns:54px minmax(0,1fr);}.xbw-status-monogram,.custom-xbw-status-monogram{width:54px;height:66px;font-size:19px}.xbw-status-affection,.custom-xbw-status-affection{grid-column:2;justify-items:start}.xbw-status-kv,.custom-xbw-status-kv{grid-template-columns:88px minmax(0,1fr)}}
+    @media(max-width:720px){.xbw-status-root[data-xbw-layout="v3"] .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-current{grid-template-columns:58px minmax(0,1fr);min-height:86px;padding:10px 11px;gap:10px}.xbw-status-root[data-xbw-layout="v3"] .xbw-status-monogram,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-monogram{width:58px;height:68px;font-size:21px}.xbw-status-root[data-xbw-layout="v3"] [data-field="name"].xbw-status-name,.custom-xbw-status-root[data-xbw-layout="v3"] [data-field="name"].custom-xbw-status-name{font-size:21px}.xbw-status-root[data-xbw-layout="v3"] .xbw-status-affection,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-affection{grid-column:2;justify-items:start;padding:4px 8px}.xbw-status-root[data-xbw-layout="v3"] .xbw-status-body-grid,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-body-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.xbw-status-root[data-xbw-layout="v3"] .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-metric{border-radius:4px}.xbw-status-root[data-xbw-layout="v3"] .xbw-status-metric+ .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-metric+ .custom-xbw-status-metric{margin-left:0}}
+@media(max-width:720px){.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]),.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]){max-height:min(68vh,560px);max-height:min(68dvh,560px)}.xbw-status-root[data-xbw-layout="v3"][data-xbw-custom-height="true"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]),.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-custom-height="true"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]){height:min(var(--xbw-portrait-height,560px),68dvh);max-height:min(68dvh,560px)}.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"])>.xbw-status-scroll,.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"])>.custom-xbw-status-scroll{max-height:none}.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"])>.xbw-status-scroll::-webkit-scrollbar,.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"])>.custom-xbw-status-scroll::-webkit-scrollbar{width:6px}}
+@media(max-width:720px){.xbw-status-root[data-xbw-layout="v3"],.custom-xbw-status-root[data-xbw-layout="v3"]{--xbw-status-expanded-h:min(68vh,560px);--xbw-status-expanded-h:min(68dvh,560px)}.xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.custom-xbw-status-topbar{flex-direction:row;align-items:center;gap:8px;padding:8px 10px}.xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.xbw-status-topbar .xbw-status-world-meta,.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.custom-xbw-status-topbar .custom-xbw-status-world-meta{width:auto;min-width:0;flex:1 1 auto}.xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.xbw-status-topbar .xbw-status-quick-actions,.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]>.custom-xbw-status-topbar .custom-xbw-status-quick-actions{flex:0 0 auto;flex-wrap:nowrap}}
 @media(prefers-reduced-motion:reduce){.xbw-status-root[data-xbw-layout="v3"],.custom-xbw-status-root[data-xbw-layout="v3"],.xbw-status-root[data-xbw-layout="v3"]>.xbw-status-scroll,.custom-xbw-status-root[data-xbw-layout="v3"]>.custom-xbw-status-scroll{transition:none!important}}
 .xbw-status-shell{--xbw-status-expanded-h:min(86vh,860px);--xbw-status-expanded-h:min(86dvh,860px);--xbw-status-collapsed-h:110px;position:relative;width:100%;max-width:1240px;height:var(--xbw-status-collapsed-h);margin:10px auto;overflow:visible;transition:height .24s ease}
 .xbw-status-shell[data-xbw-collapsed="false"]{height:var(--xbw-status-expanded-h)}
@@ -1508,7 +1512,7 @@
 .xbw-status-shell>.xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"],.xbw-status-shell>.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="true"]{height:var(--xbw-status-collapsed-h,110px);min-height:0;margin:0}
 .xbw-status-shell>.xbw-status-root[data-xbw-layout="v3"]>.xbw-status-portrait-stage,.xbw-status-shell>.xbw-status-root[data-xbw-layout="v3"]>.custom-xbw-status-portrait-stage,.xbw-status-shell>.custom-xbw-status-root[data-xbw-layout="v3"]>.xbw-status-portrait-stage,.xbw-status-shell>.custom-xbw-status-root[data-xbw-layout="v3"]>.custom-xbw-status-portrait-stage{top:var(--xbw-status-topbar-height,46px);right:0;bottom:0;left:0;height:auto}
 .xbw-status-shell>.xbw-status-root[data-xbw-layout="v3"][data-ui-visible="false"]>.xbw-status-portrait-stage,.xbw-status-shell>.xbw-status-root[data-xbw-layout="v3"][data-ui-visible="false"]>.custom-xbw-status-portrait-stage,.xbw-status-shell>.custom-xbw-status-root[data-xbw-layout="v3"][data-ui-visible="false"]>.xbw-status-portrait-stage,.xbw-status-shell>.custom-xbw-status-root[data-xbw-layout="v3"][data-ui-visible="false"]>.custom-xbw-status-portrait-stage{top:0}
-@media(max-width:720px){.xbw-status-shell{--xbw-status-expanded-h:min(82vh,760px);--xbw-status-expanded-h:min(82dvh,760px);margin:8px 0}}
+@media(max-width:720px){.xbw-status-shell{--xbw-status-expanded-h:min(68vh,560px);--xbw-status-expanded-h:min(68dvh,560px);margin:8px 0}.xbw-status-shell[data-xbw-custom-height="true"]{--xbw-status-expanded-h:min(var(--xbw-portrait-height,560px),68dvh)}}
 @media(max-width:720px){.xbw-console-modal{width:96vw;max-height:92vh}.xbw-stat-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.xbw-stat-wide{grid-column:span 2}.xbw-console-controls{grid-template-columns:1fr}.xbw-worldbook-filters{grid-template-columns:1fr}.xbw-worldbook-row{grid-template-columns:30px minmax(0,1fr)}.xbw-worldbook-current{grid-column:2;justify-self:start}.xbw-pair-actions{grid-column:2;justify-self:start;flex-wrap:wrap;max-width:100%}.xbw-pair-actions .xbw-console-button{min-height:38px}.xbw-console-button{min-height:42px}}
 .xbw-status-bg-stage,.custom-xbw-status-bg-stage{position:absolute;inset:0;z-index:0;display:none;overflow:hidden;pointer-events:none;background:#09090f}
 .xbw-status-root.has-custom-bg>.xbw-status-bg-stage,.xbw-status-root.has-custom-bg>.custom-xbw-status-bg-stage,.custom-xbw-status-root.has-custom-bg>.xbw-status-bg-stage,.custom-xbw-status-root.has-custom-bg>.custom-xbw-status-bg-stage,.custom-xbw-status-root.custom-has-custom-bg>.xbw-status-bg-stage,.custom-xbw-status-root.custom-has-custom-bg>.custom-xbw-status-bg-stage{display:block}
@@ -1610,7 +1614,7 @@
 @media(max-width:720px){#xbw-console-overlay .xbw-console-modal{width:96vw;max-height:92vh;border-radius:11px}#xbw-console-overlay .xbw-console-header{padding:14px 15px 12px}#xbw-console-overlay .xbw-console-body{padding:12px 14px 16px}#xbw-console-overlay .xbw-vis-hero{grid-template-columns:1fr}#xbw-console-overlay .xbw-vis-hero-filters{grid-template-columns:1fr}#xbw-console-overlay .xbw-vis-columns{grid-template-columns:1fr}#xbw-console-overlay .xbw-vis-grid,#xbw-console-overlay .xbw-vis-grid.is-wide{grid-template-columns:repeat(2,minmax(0,1fr))}#xbw-console-overlay .xbw-vis-slider-row{grid-template-columns:1fr}#xbw-console-overlay .xbw-vis-input-row{flex-wrap:wrap}#xbw-console-overlay .xbw-vis-input-row>.xbw-console-button{width:100%}}
 .xbw-status-shell[data-xbw-collapsed="false"][data-ui-visible="false"]{height:var(--xbw-status-hidden-ui-h,var(--xbw-status-expanded-h))}
 .xbw-status-shell>.xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="false"][data-ui-visible="false"],.xbw-status-shell>.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-collapsed="false"][data-ui-visible="false"]{height:var(--xbw-status-hidden-ui-h,var(--xbw-status-expanded-h));min-height:0!important}
-.xbw-status-root[data-ui-visible="false"] .xbw-status-portrait-image,.custom-xbw-status-root[data-ui-visible="false"] .custom-xbw-status-portrait-image{object-position:center center}
+.xbw-status-root[data-ui-visible="false"] .xbw-status-portrait-image,.custom-xbw-status-root[data-ui-visible="false"] .custom-xbw-status-portrait-image{object-fit:contain;object-position:center center}
 .xbw-status-root[data-ui-visible="false"]>.xbw-status-portrait-stage,.xbw-status-root[data-ui-visible="false"]>.custom-xbw-status-portrait-stage,.custom-xbw-status-root[data-ui-visible="false"]>.xbw-status-portrait-stage,.custom-xbw-status-root[data-ui-visible="false"]>.custom-xbw-status-portrait-stage,.xbw-status-root[data-ui-visible="false"]>.xbw-status-bg-stage,.xbw-status-root[data-ui-visible="false"]>.custom-xbw-status-bg-stage,.custom-xbw-status-root[data-ui-visible="false"]>.xbw-status-bg-stage,.custom-xbw-status-root[data-ui-visible="false"]>.custom-xbw-status-bg-stage{pointer-events:auto;cursor:zoom-in}
 .xbw-status-avatar-frame.has-image,.custom-xbw-status-avatar-frame.has-image,.custom-xbw-status-avatar-frame.custom-has-image{cursor:zoom-in;transition:border-color .16s ease,box-shadow .16s ease,transform .14s ease}
 .xbw-status-avatar-frame.has-image:hover,.custom-xbw-status-avatar-frame.has-image:hover,.custom-xbw-status-avatar-frame.custom-has-image:hover{border-color:#d8b4fe;box-shadow:0 0 0 2px rgba(192,132,252,.28)}
@@ -1844,20 +1848,20 @@
 .xbw-status-root[data-xbw-layout="v3"] .xbw-inv-row.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-inv-row.is-active{border-left-color:var(--xbw-work-accent);background:linear-gradient(90deg, rgba(232, 207, 151, .14) 0%, rgba(127, 227, 224, .06) 100%)}
 .xbw-status-root[data-xbw-layout="v3"] .xbw-inv-subfilter.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-inv-subfilter.is-active{border-bottom-color:var(--xbw-work-accent)}
 .xbw-status-root[data-xbw-layout="v3"] .xbw-inv-sec-title,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-inv-sec-title{color:var(--xbw-gold)}
-.xbw-status-root[data-xbw-layout="v3"] .xbw-status-portrait-scrim,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-portrait-scrim{box-shadow:inset 0 0 120px 24px rgba(5, 4, 8, .6), inset 0 -90px 120px -60px var(--xbw-work-glow)}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-topbar,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-topbar{background:linear-gradient(180deg, rgba(24, 21, 32, .72) 0%, rgba(10, 9, 15, .6) 100%)}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-player-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-player-rail,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-relation-rail,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-player-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-player-rail,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-relation-rail,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-pane[data-xbw-pane="status"] > .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-pane[data-xbw-pane="status"] > .custom-xbw-status-relation-rail,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-pane[data-xbw-pane="status"] > .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-pane[data-xbw-pane="status"] > .custom-xbw-status-relation-rail{background:rgba(17, 16, 23, .56)}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-subtabs,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-subtabs{background:rgba(11, 10, 16, .62)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-portrait-scrim,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-portrait-scrim{box-shadow:inset 0 0 64px 8px rgba(5, 4, 8, .2), inset 0 -64px 80px -48px var(--xbw-work-glow)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-topbar,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-topbar{background:linear-gradient(180deg, rgba(22, 19, 30, .72) 0%, rgba(10, 9, 15, .6) 100%)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-player-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-player-rail,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-relation-rail,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-player-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-player-rail,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-relation-rail,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-pane[data-xbw-pane="status"] > .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-pane[data-xbw-pane="status"] > .custom-xbw-status-relation-rail,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-pane[data-xbw-pane="status"] > .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-pane[data-xbw-pane="status"] > .custom-xbw-status-relation-rail{background:rgba(17, 16, 23, .54)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-subtabs,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-subtabs{background:rgba(11, 10, 16, .6)}
 .xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-status-content > .custom-xbw-status-role-view,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-status-content > .custom-xbw-status-role-view,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-status-content > .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-status-content > .custom-xbw-status-subtabs,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-status-content > .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-status-content > .custom-xbw-status-subtabs{backdrop-filter:none;-webkit-backdrop-filter:none}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-status-content > .custom-xbw-status-role-view,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-status-content > .custom-xbw-status-role-view{background:transparent;box-shadow:none}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-status-content > .custom-xbw-status-role-view,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-status-content > .custom-xbw-status-role-view{background:transparent!important;box-shadow:none}
 .xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-chip,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-chip,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-chip,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-chip{background:rgba(23, 21, 30, .54)}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-pane,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-pane,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-pane,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-pane{background:rgba(7, 7, 11, .16)}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-current,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-current{background:linear-gradient(135deg, rgba(33, 25, 38, .54) 0%, rgba(21, 19, 28, .36) 48%, rgba(14, 13, 20, .3) 100%)}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-metric,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-metric{background:rgba(21, 19, 28, .38)}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-section,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-section{background:linear-gradient(180deg, rgba(34, 30, 42, .46) 0%, rgba(20, 18, 26, .34) 100%)}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-list-row,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-list-row,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-list-row,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-list-row{background:rgba(16, 15, 21, .4)}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-badge,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-badge,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-badge,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-badge{background:rgba(23, 21, 30, .46)}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-footer,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-footer{background:linear-gradient(180deg, rgba(14, 12, 20, .68) 0%, rgba(8, 7, 12, .74) 100%)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-pane,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-pane,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-pane,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-pane{background:rgba(7, 7, 11, .14)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-current,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-current{background:linear-gradient(135deg, rgba(31, 24, 38, .54) 0%, rgba(19, 17, 26, .42) 52%, rgba(13, 12, 19, .36) 100%)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-metric,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-metric{background:rgba(20, 18, 28, .44)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-section,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-section{background:linear-gradient(180deg, rgba(28, 24, 38, .48) 0%, rgba(18, 16, 24, .38) 100%)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-list-row,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-list-row,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-list-row,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-list-row{background:rgba(16, 15, 21, .44)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-badge,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-badge,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-badge,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-badge{background:rgba(23, 21, 30, .48)}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-footer,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-footer{background:linear-gradient(180deg, rgba(14, 12, 20, .7) 0%, rgba(8, 7, 12, .78) 100%)}
 .xbw-status-root[data-xbw-layout="v3"] .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-footer{border-top-color:var(--xbw-gold-line);background:linear-gradient(180deg, #0c0b11 0%, #08070c 100%);box-shadow:inset 0 2px 7px rgba(0, 0, 0, .6), inset 0 1px 0 rgba(255, 240, 214, .05)}
 .xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab{position:relative;border-top-color:transparent;background:linear-gradient(180deg, rgba(255, 255, 255, .018) 0%, rgba(0, 0, 0, .1) 100%);transition:color .18s ease, background .18s ease, box-shadow .18s ease, transform .18s ease}
 .xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab:hover,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab:hover{color:#f1e5c9;background:linear-gradient(180deg, rgba(232, 207, 151, .065) 0%, rgba(0, 0, 0, .08) 100%)}
@@ -1903,8 +1907,10 @@
 .xbw-status-root[data-xbw-layout="v3"] .xbw-status-section h4,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-section h4{padding-left:20px}
 .xbw-status-root[data-xbw-layout="v3"] .xbw-status-section h4::before,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-section h4::before{left:9px}
 .xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab.is-active{transform:none}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-topbar,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-topbar,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-footer,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-footer{background:rgba(11, 10, 16, .84);backdrop-filter:none;-webkit-backdrop-filter:none}
-.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-section,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-section{background:rgba(16, 14, 23, .76);backdrop-filter:none;-webkit-backdrop-filter:none}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-topbar,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-topbar,.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-footer,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-footer{background:rgba(11, 10, 16, .68);backdrop-filter:none;-webkit-backdrop-filter:none}
+.xbw-status-root[data-xbw-layout="v3"].has-portrait .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-portrait .custom-xbw-status-section{background:rgba(15, 13, 22, .48);backdrop-filter:none;-webkit-backdrop-filter:none}
+.xbw-status-portrait-image,.custom-xbw-status-portrait-image{object-position:50% 10%}
+.xbw-status-root[data-xbw-layout="v3"].has-custom-bg:not(.has-portrait) .xbw-status-section,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg:not(.has-portrait) .custom-xbw-status-section{background:rgba(16, 14, 23, .62);backdrop-filter:none;-webkit-backdrop-filter:none}
 .xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-current,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-metric,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-metric,.xbw-status-root[data-xbw-layout="v3"].has-custom-bg .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"].has-custom-bg .custom-xbw-status-relation-rail{backdrop-filter:none;-webkit-backdrop-filter:none}
 #xbw-console-overlay .xbw-console-brand{gap:10px}
 #xbw-console-overlay .xbw-console-emblem{width:40px;height:40px}
@@ -1919,10 +1925,10 @@
 @keyframes xbwPopoverPop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
 @keyframes xbwBadgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
 .xbw-status-portrait-image,.custom-xbw-status-portrait-image{transition:opacity .26s ease;will-change:opacity}
-.xbw-status-portrait-image.char-portrait-layer-prev,.custom-xbw-status-portrait-image.char-portrait-layer-prev{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:1}
-.xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out,.custom-xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out{opacity:0;animation:xbwPortraitFadeOut .26s ease forwards}
-.xbw-status-portrait-image.char-portrait-layer,.custom-xbw-status-portrait-image.char-portrait-layer{position:relative;z-index:1}
-.xbw-status-portrait-image.char-portrait-layer.is-crossfade-in,.custom-xbw-status-portrait-image.char-portrait-layer.is-crossfade-in{animation:xbwPortraitFadeIn .24s ease}
+.xbw-status-portrait-image.char-portrait-layer-prev,.xbw-status-portrait-image.custom-char-portrait-layer-prev,.custom-xbw-status-portrait-image.char-portrait-layer-prev,.custom-xbw-status-portrait-image.custom-char-portrait-layer-prev{position:absolute;inset:0;z-index:1;pointer-events:none;opacity:1}
+.xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out,.xbw-status-portrait-image.custom-char-portrait-layer-prev.is-fading-out,.custom-xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out,.custom-xbw-status-portrait-image.custom-char-portrait-layer-prev.is-fading-out{opacity:0;animation:xbwPortraitFadeOut .26s ease forwards}
+.xbw-status-portrait-image.char-portrait-layer,.xbw-status-portrait-image.custom-char-portrait-layer,.custom-xbw-status-portrait-image.char-portrait-layer,.custom-xbw-status-portrait-image.custom-char-portrait-layer{position:absolute;inset:0;z-index:2}
+.xbw-status-portrait-image.char-portrait-layer.is-crossfade-in,.xbw-status-portrait-image.custom-char-portrait-layer.is-crossfade-in,.custom-xbw-status-portrait-image.char-portrait-layer.is-crossfade-in,.custom-xbw-status-portrait-image.custom-char-portrait-layer.is-crossfade-in{animation:xbwPortraitFadeIn .24s ease}
 .xbw-status-shell[data-xbw-custom-height="true"],.xbw-status-root[data-xbw-custom-height="true"],.custom-xbw-status-root[data-xbw-custom-height="true"]{--xbw-status-expanded-h:var(--xbw-portrait-height,min(86dvh,860px))}
 .xbw-status-root[data-xbw-layout="v3"][data-xbw-custom-height="true"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]),.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-custom-height="true"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]){height:var(--xbw-portrait-height);max-height:none}
 .xbw-status-time-wrap,.custom-xbw-status-time-wrap{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
@@ -1936,19 +1942,23 @@
 .xbw-status-root[data-xbw-historical="true"] .xbw-micro-edit-btn,.custom-xbw-status-root[data-xbw-historical="true"] .xbw-micro-edit-btn,.xbw-status-root[data-xbw-historical="true"] .xbw-log-del-btn{display:none!important}
 .xbw-log-item-head,.custom-xbw-log-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .xbw-log-del-btn,.custom-xbw-log-del-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;min-height:22px;padding:2px 6px;border:1px solid rgba(251,113,133,.36);border-radius:5px;background:rgba(88,18,38,.45);color:#fecdd3;font:700 10.5px/1 inherit;cursor:pointer}
-.xbw-status-options-card,.custom-xbw-status-options-card{margin:0 12px 12px;border:1px solid rgba(232,207,151,.22);border-radius:8px;background:linear-gradient(180deg,rgba(26,23,36,.92) 0%,rgba(14,13,20,.96) 100%);overflow:hidden}
-.xbw-status-options-card[hidden],.custom-xbw-status-options-card[hidden]{display:none!important}
-.xbw-status-options-head,.custom-xbw-status-options-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid rgba(232,207,151,.14);background:rgba(20,18,28,.88)}
-.xbw-status-options-toggle,.custom-xbw-status-options-toggle{appearance:none;display:inline-flex;align-items:center;gap:6px;padding:3px 6px;border:0;border-radius:6px;background:transparent;color:#f6e7c8;font:700 12.5px/1.2 inherit;cursor:pointer}
-.xbw-status-options-count,.custom-xbw-status-options-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:rgba(192,132,252,.22);color:#e9d5ff;font-size:10.5px;font-weight:800}
-.xbw-status-options-hint,.custom-xbw-status-options-hint{color:#9ca3af;font-size:10.5px}
-.xbw-status-options-body,.custom-xbw-status-options-body{display:grid;gap:6px;padding:8px 10px}
-.xbw-status-options-body[hidden],.custom-xbw-status-options-body[hidden]{display:none!important}
-.xbw-opt-row,.custom-xbw-opt-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid rgba(232,207,151,.14);border-radius:7px;background:rgba(15,14,22,.84)}
-.xbw-opt-text,.custom-xbw-opt-text{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.42;color:#f1eef8;overflow-wrap:anywhere}
-.xbw-opt-actions,.custom-xbw-opt-actions{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto}
-.xbw-opt-btn,.custom-xbw-opt-btn{appearance:none;min-height:28px;padding:4px 9px;border:1px solid rgba(192,132,252,.36);border-radius:6px;background:rgba(36,24,52,.78);color:#f3e8ff;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
-.xbw-opt-btn.is-send,.custom-xbw-opt-btn.is-send{border-color:rgba(61,220,151,.5);background:linear-gradient(135deg,#115e4b 0%,#0f766e 100%);color:#ecfdf5}
+.xbw-status-footer-aux,.custom-xbw-status-footer-aux{position:relative;z-index:4;flex:0 0 auto;display:flex;align-items:center;justify-content:flex-end;gap:6px;padding:5px 10px;border-top:1px solid rgba(232,207,151,.14);background:rgba(11,10,16,.62)}
+.xbw-status-footer-aux[hidden],.custom-xbw-status-footer-aux[hidden]{display:none!important}
+.xbw-status-root[data-xbw-collapsed="true"] .xbw-status-footer-aux,.xbw-status-root[data-xbw-collapsed="true"] .custom-xbw-status-footer-aux,.custom-xbw-status-root[data-xbw-collapsed="true"] .custom-xbw-status-footer-aux,.xbw-status-root[data-ui-visible="false"] .xbw-status-footer-aux,.custom-xbw-status-root[data-ui-visible="false"] .custom-xbw-status-footer-aux{display:none!important}
+.xbw-status-options-pill,.custom-xbw-status-options-pill{position:relative;appearance:none;display:inline-flex;align-items:center;gap:6px;min-height:30px;padding:4px 11px;border:1px solid rgba(232,207,151,.34);border-radius:999px;background:linear-gradient(135deg,rgba(44,29,58,.92) 0%,rgba(22,19,32,.92) 100%);color:#fbf3e2;font:700 11.5px/1.1 inherit;cursor:pointer;white-space:nowrap}
+.xbw-status-options-pill[hidden],.custom-xbw-status-options-pill[hidden]{display:none!important}
+.xbw-status-options-pill .xbw-status-options-count,.custom-xbw-status-options-pill .custom-xbw-status-options-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:rgba(192,132,252,.28);color:#f3e8ff;font-size:10.5px;font-weight:800;font-variant-numeric:tabular-nums}
+.xbw-opt-drawer-list{display:grid;gap:8px}
+.xbw-opt-card{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;padding:10px 12px;border:1px solid rgba(232,207,151,.18);border-radius:10px;background:rgba(15,14,22,.88)}
+.xbw-opt-card-main{display:flex;align-items:flex-start;gap:9px;min-width:0;flex:1 1 auto}
+.xbw-opt-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-width:24px;border-radius:999px;border:1px solid rgba(192,132,252,.42);background:rgba(52,32,74,.78);color:#f3e8ff;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
+.xbw-opt-text,.custom-xbw-opt-text{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.45;color:#f5f2fb;overflow-wrap:anywhere}
+.xbw-opt-actions,.custom-xbw-opt-actions{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
+.xbw-opt-btn,.custom-xbw-opt-btn{appearance:none;min-height:36px;padding:6px 12px;border:1px solid rgba(192,132,252,.4);border-radius:8px;background:rgba(36,24,52,.84);color:#f3e8ff;font:700 12px/1.2 inherit;cursor:pointer;white-space:nowrap}
+.xbw-opt-btn.is-send,.custom-xbw-opt-btn.is-send{border-color:rgba(61,220,151,.55);background:linear-gradient(135deg,#115e4b 0%,#0f766e 100%);color:#ecfdf5}
+#xbw-console-overlay.is-options-drawer .xbw-console-modal{width:min(620px,95vw)}
+#xbw-console-overlay .xbw-opt-drawer-status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:9px 12px;border:1px solid rgba(139,130,170,.24);border-radius:10px;background:rgba(14,15,24,.88)}
+#xbw-console-overlay .xbw-opt-drawer-disabled{display:grid;gap:10px;justify-items:start;padding:14px;border:1px dashed rgba(251,191,36,.42);border-radius:10px;background:rgba(36,26,12,.45);color:#fde68a;font-size:13px;line-height:1.55}
 #xbw-statusbar-float{position:fixed;left:16px;bottom:18px;z-index:2147482950;width:min(340px,calc(100vw - 16px));border:1px solid rgba(232,207,151,.36);border-radius:12px;background:rgba(14,13,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5f1f8;box-shadow:0 16px 40px rgba(0,0,0,.58);font:12.5px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;touch-action:none}
 #xbw-statusbar-float *{box-sizing:border-box;text-shadow:none!important}
 #xbw-statusbar-float.is-collapsed{width:auto;max-width:calc(100vw - 16px);border-radius:999px}
@@ -1995,6 +2005,7 @@
 @media (hover:hover){
 .xbw-micro-edit-btn:hover,.custom-xbw-micro-edit-btn:hover{border-color:var(--xbw-work-accent,#e8cf97);background:rgba(52,38,72,.9);color:#fff}
 .xbw-help-btn:hover,.custom-xbw-help-btn:hover{border-color:#7dd3fc;background:rgba(16,52,78,.9);color:#fff}
+.xbw-status-options-pill:hover,.custom-xbw-status-options-pill:hover{border-color:var(--xbw-work-accent,#e8cf97);color:#fff}
 .xbw-opt-btn:hover,.custom-xbw-opt-btn:hover{border-color:#d8b4fe;background:rgba(66,38,98,.92);color:#fff}
 .xbw-opt-btn.is-send:hover,.custom-xbw-opt-btn.is-send:hover{border-color:#3ddc97;background:linear-gradient(135deg,#157a60 0%,#148f85 100%);color:#fff}
 #xbw-statusbar-float .xbw-float-btn:hover,#xbw-wb-float-monitor .xbw-float-btn:hover{border-color:var(--xbw-work-accent,#e8cf97);color:#fff}
@@ -2004,29 +2015,38 @@
 .xbw-console-overlay,.xbw-status-ui-toggle,.custom-xbw-status-ui-toggle,.xbw-status-root.has-portrait .xbw-status-scroll>*,.xbw-status-root.has-portrait .xbw-status-status-content>*,.xbw-status-root.has-custom-bg .xbw-status-topbar,.xbw-status-root.has-custom-bg .xbw-status-relation-rail,.xbw-status-root.has-custom-bg .xbw-status-current,.xbw-status-root.has-custom-bg .xbw-status-metric,.xbw-status-root.has-custom-bg .xbw-status-section,.xbw-status-root.has-custom-bg .xbw-status-footer,#xbw-image-lightbox,#xbw-image-lightbox .xbw-lb-nav,#xbw-statusbar-float,#xbw-wb-float-monitor,#xbw-micro-edit-popover,#xbw-help-popover,#xbw-console-overlay .xbw-vis-tag,#xbw-console-overlay .xbw-vis-bg-preview-hud{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
 .xbw-console-overlay{background:rgba(5,6,12,.9)}
 #xbw-statusbar-float,#xbw-wb-float-monitor,#xbw-micro-edit-popover,#xbw-help-popover{background:rgba(13,12,20,.97)}
-.xbw-status-root.has-portrait .xbw-status-status-content>*,.xbw-status-root.has-custom-bg .xbw-status-section{background:rgba(15,14,22,.88)}
+.xbw-status-root.has-portrait .xbw-status-status-content > .xbw-status-role-view,.custom-xbw-status-root.has-portrait .custom-xbw-status-status-content > .custom-xbw-status-role-view{background:transparent!important}
+.xbw-status-root.has-portrait .xbw-status-current,.xbw-status-root.has-portrait .xbw-status-section,.xbw-status-root.has-portrait .xbw-status-metric,.custom-xbw-status-root.has-portrait .custom-xbw-status-current,.custom-xbw-status-root.has-portrait .custom-xbw-status-section,.custom-xbw-status-root.has-portrait .custom-xbw-status-metric{background:rgba(16,14,24,.5)}
+.xbw-status-root.has-custom-bg:not(.has-portrait) .xbw-status-section,.custom-xbw-status-root.has-custom-bg:not(.has-portrait) .custom-xbw-status-section{background:rgba(15,14,22,.64)}
 .xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar .xbw-status-quick-button:hover,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab:hover{transform:none}
 }
 @media (max-width:560px){
 #xbw-console-overlay{align-items:flex-end;padding:0}
-#xbw-console-overlay .xbw-console-modal{width:100vw;max-width:100vw;max-height:88dvh;border-radius:16px 16px 0 0;border-bottom:0;animation:xbwSheetSlideUp .22s cubic-bezier(.22,1,.36,1)}
+#xbw-console-overlay .xbw-console-modal{width:100vw;max-width:100vw;max-height:84dvh;padding-bottom:max(8px,env(safe-area-inset-bottom,0px));border-radius:16px 16px 0 0;border-bottom:0;animation:xbwSheetSlideUp .22s cubic-bezier(.22,1,.36,1)}
 }
 @media (max-width:440px){
-.xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar{padding:8px}
-.xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
-.xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions .xbw-status-quick-button,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions .custom-xbw-status-quick-button{min-width:44px;min-height:44px;padding:6px 4px;font-size:11px;justify-content:center}
-.xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions [data-xbw-status-action="toggle-ui"],.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions [data-xbw-status-action="toggle-ui"]{grid-column:span 2;padding:6px 6px;font-size:10.5px}
+.xbw-status-root[data-xbw-layout="v3"],.custom-xbw-status-root[data-xbw-layout="v3"],.xbw-status-shell{--xbw-status-expanded-h:min(65vh,520px);--xbw-status-expanded-h:min(65dvh,520px)}
+.xbw-status-root[data-xbw-layout="v3"][data-xbw-custom-height="true"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]),.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-custom-height="true"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]){height:min(var(--xbw-portrait-height,520px),65dvh);max-height:min(65dvh,520px)}
+.xbw-status-shell[data-xbw-custom-height="true"]{--xbw-status-expanded-h:min(var(--xbw-portrait-height,520px),65dvh)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar{padding:8px 9px;gap:7px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-location,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-location{font-size:13px;line-height:1.38}
+.xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions{display:flex;align-items:stretch;gap:5px;width:100%}
+.xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions .xbw-status-quick-button,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions .custom-xbw-status-quick-button{flex:1 1 0;min-width:44px;min-height:44px;padding:4px 3px;font-size:10.5px;white-space:nowrap;justify-content:center}
 .xbw-status-root[data-xbw-collapsed="true"] .xbw-status-quick-actions .xbw-status-quick-button,.custom-xbw-status-root[data-xbw-collapsed="true"] .custom-xbw-status-quick-actions .custom-xbw-status-quick-button{min-width:44px;min-height:44px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-footer,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-footer{padding-bottom:max(0px,env(safe-area-inset-bottom,0px))}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab{min-height:54px;padding:5px 4px;font-size:11.5px}
+.xbw-status-role,.custom-xbw-status-role,.xbw-status-metric span,.custom-xbw-status-metric span,.xbw-status-detail span,.custom-xbw-status-detail span,.xbw-status-kv span,.custom-xbw-status-kv span{font-size:11px}
+.xbw-status-detail strong,.custom-xbw-status-detail strong,.xbw-status-kv strong,.custom-xbw-status-kv strong,.xbw-status-quote,.custom-xbw-status-quote{font-size:13px}
 .xbw-status-chip,.custom-xbw-status-chip,.xbw-status-subtab,.custom-xbw-status-subtab,.xbw-opt-btn,.custom-xbw-opt-btn,#xbw-console-overlay .xbw-console-button,#xbw-console-overlay .xbw-console-close,#xbw-statusbar-float .xbw-float-btn,#xbw-console-overlay .xbw-wb-star-btn{min-width:44px;min-height:44px}
+.xbw-status-options-pill::after,.custom-xbw-status-options-pill::after{content:'';position:absolute;inset:-7px 0}
 .xbw-micro-edit-btn,.custom-xbw-micro-edit-btn,.xbw-help-btn,.custom-xbw-help-btn{position:relative;min-width:24px;min-height:24px;width:24px;height:24px;padding:0}
 .xbw-micro-edit-btn::after,.custom-xbw-micro-edit-btn::after,.xbw-help-btn::after,.custom-xbw-help-btn::after{content:'';position:absolute;inset:-10px}
 .xbw-log-del-btn,.custom-xbw-log-del-btn{min-width:44px;min-height:44px;width:auto;height:auto;padding:4px 8px}
-.xbw-opt-row,.custom-xbw-opt-row{flex-direction:column;align-items:stretch}
+.xbw-opt-card{flex-direction:column;align-items:stretch}
 .xbw-opt-actions,.custom-xbw-opt-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
-.xbw-status-options-card,.custom-xbw-status-options-card{margin:0 8px 10px}
 }
 @media (prefers-reduced-motion:reduce){
-.xbw-status-portrait-image,.custom-xbw-status-portrait-image,.xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out,.xbw-status-portrait-image.char-portrait-layer.is-crossfade-in,.xbw-status-dock-badge,#xbw-console-overlay .xbw-console-modal,#xbw-micro-edit-popover,#xbw-help-popover{animation:none!important;transition:none!important}
+.xbw-status-portrait-image,.custom-xbw-status-portrait-image,.xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out,.xbw-status-portrait-image.custom-char-portrait-layer-prev.is-fading-out,.custom-xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out,.custom-xbw-status-portrait-image.custom-char-portrait-layer-prev.is-fading-out,.xbw-status-portrait-image.char-portrait-layer.is-crossfade-in,.xbw-status-portrait-image.custom-char-portrait-layer.is-crossfade-in,.custom-xbw-status-portrait-image.char-portrait-layer.is-crossfade-in,.custom-xbw-status-portrait-image.custom-char-portrait-layer.is-crossfade-in,.xbw-status-dock-badge,#xbw-console-overlay .xbw-console-modal,#xbw-micro-edit-popover,#xbw-help-popover{animation:none!important;transition:none!important}
 }
 `;
 
@@ -2796,6 +2816,7 @@
         : null;
       const rawSticky = Number(parsed.wbStickyTurns);
       wbStickyTurns = Number.isFinite(rawSticky) ? Math.max(0, Math.min(5, Math.round(rawSticky))) : 2;
+      actionOptionsEnabled = parsed.actionOptionsEnabled !== false;
     } catch {
       autoEnabled = true;
       consolePortraitHeight = 0;
@@ -2805,6 +2826,7 @@
       wbMonitorEnabled = false;
       wbMonitorPos = null;
       wbStickyTurns = 2;
+      actionOptionsEnabled = true;
     }
   }
 
@@ -2819,6 +2841,7 @@
         wbMonitorEnabled,
         wbMonitorPos,
         wbStickyTurns,
+        actionOptionsEnabled,
       }));
     } catch {}
   }
@@ -3578,13 +3601,46 @@
       .filter((part, index, list) => part !== list[index - 1]);
   }
 
-  function normalizeLocationPath(value, reference = '', fallback = '未记录地点') {
-    const referenceLayers = splitLocationPath(reference);
-    let layers = splitLocationPath(value);
-    if (!layers.length || layers.every(layer => /^(?:当前地点|当前场景|附近|室内|室外|未知地点|未记录地点|初始地点)$/.test(layer))) {
-      layers = referenceLayers;
+  function dedupeLocationLayers(layers) {
+    const cleaned = [];
+    const textAll = layers.join('|');
+    const hasGormottCn = /古拉领|古拉/.test(textAll);
+    const hasTorigothCn = /托里格/.test(textAll);
+    const seen = new Set();
+    for (const rawPart of layers) {
+      let part = statusText(rawPart, '').trim();
+      if (!part) continue;
+      if (/^古尔?莫特$/.test(part)) {
+        if (hasGormottCn) continue;
+        part = '古拉领';
+      } else if (/^托里戈斯$/.test(part)) {
+        if (hasTorigothCn) continue;
+        part = '托里格镇';
+      }
+      if (part === '古拉' && cleaned.some(item => item === '古拉领')) continue;
+      if (part === '古拉领') {
+        const idx = cleaned.indexOf('古拉');
+        if (idx >= 0) cleaned.splice(idx, 1);
+      }
+      if (part === '托里格' && cleaned.some(item => item === '托里格镇')) continue;
+      if (part === '托里格镇') {
+        const idx = cleaned.indexOf('托里格');
+        if (idx >= 0) cleaned.splice(idx, 1);
+      }
+      if (seen.has(part)) continue;
+      seen.add(part);
+      cleaned.push(part);
     }
-    if (layers.length < 4 && referenceLayers.length) {
+    return cleaned;
+  }
+
+  function normalizeLocationPath(value, reference = '', fallback = '未记录地点') {
+    const referenceLayers = dedupeLocationLayers(splitLocationPath(reference));
+    let layers = dedupeLocationLayers(splitLocationPath(value));
+    if (!layers.length || layers.every(layer => /^(?:当前地点|当前场景|附近|室内|室外|未知地点|未记录地点|初始地点)$/.test(layer))) {
+      layers = [...referenceLayers];
+    }
+    if (layers.length < 2 && referenceLayers.length) {
       let matchedIndex = -1;
       for (let index = referenceLayers.length - 1; index >= 0; index -= 1) {
         const referenceLayer = referenceLayers[index];
@@ -3599,17 +3655,18 @@
       }
       const prefix = matchedIndex >= 0
         ? referenceLayers.slice(0, matchedIndex)
-        : referenceLayers.slice(0, Math.max(0, Math.min(referenceLayers.length, 4 - layers.length)));
-      const suffixLength = matchedIndex >= 0
-        ? Math.max(0, 4 - prefix.length - layers.length)
-        : 0;
-      const suffix = matchedIndex >= 0
-        ? referenceLayers.slice(matchedIndex + 1, matchedIndex + 1 + suffixLength)
-        : [];
-      layers = [...prefix, ...layers, ...suffix]
-        .filter((layer, index, list) => layer && layer !== list[index - 1]);
+        : referenceLayers.slice(0, Math.max(0, Math.min(2, referenceLayers.length - layers.length)));
+      layers = dedupeLocationLayers([...prefix, ...layers]);
+    } else if (layers.length >= 2 && layers.length < 4 && referenceLayers.length) {
+      const firstLayer = layers[0];
+      const matchedIndex = referenceLayers.findIndex(ref =>
+        ref === firstLayer || ref.startsWith(firstLayer) || firstLayer.startsWith(ref)
+      );
+      if (matchedIndex > 0) {
+        layers = dedupeLocationLayers([...referenceLayers.slice(0, matchedIndex), ...layers]);
+      }
     }
-    if (layers.length > 8) layers = [...layers.slice(0, 4), ...layers.slice(-4)];
+    if (layers.length > 6) layers = [...layers.slice(0, 3), ...layers.slice(-3)];
     return layers.join('-') || fallback;
   }
 
@@ -4810,9 +4867,7 @@
               <span>终端</span>
               <span class="xbw-status-dock-badge" data-field="phoneUnreadBadge" hidden>0</span>
             </button>
-            <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="open-plot" aria-label="打开剧情控制台" title="打开剧情控制台">剧情台</button>
-            <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="open-worldbook" aria-label="打开世界书控制" title="打开世界书控制">世界书</button>
-            <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="toggle-float" aria-pressed="false" aria-label="切换悬浮迷你胶囊" title="切换悬浮迷你胶囊 HUD">悬浮</button>
+            <button type="button" class="xbw-status-quick-button xbw-status-visual-entry" data-xbw-status-action="open-visuals" aria-label="自定义头像、立绘与状态栏背景" title="自定义头像、角色立绘与状态栏背景（图床链接跨设备同步）">自定义图</button>
             <button type="button" class="xbw-status-quick-button xbw-status-ui-toggle" data-xbw-status-action="toggle-ui" aria-pressed="false" aria-label="隐藏状态栏界面，仅查看角色立绘">
               <span>UI</span>
               <span data-field="uiToggleLabel">隐藏界面</span>
@@ -4868,17 +4923,12 @@
           </section>
         </section>
       </div>
-      <section class="xbw-status-options-card" data-field="actionOptionsCard" data-swipe-ignore="true" hidden>
-        <div class="xbw-status-options-head">
-          <button type="button" class="xbw-status-options-toggle" data-xbw-status-action="toggle-options-card" aria-expanded="true">
-            <span>⚡ 快捷行动选项</span>
-            <span class="xbw-status-options-count" data-field="actionOptionsCount">0</span>
-            <span class="xbw-status-options-chevron" aria-hidden="true">▴</span>
-          </button>
-          <span class="xbw-status-options-hint">采集自最新回复</span>
-        </div>
-        <div class="xbw-status-options-body" data-field="actionOptionsList"></div>
-      </section>
+      </div>
+      <div class="xbw-status-footer-aux" data-field="optionsPillWrap" hidden>
+        <button type="button" class="xbw-status-options-pill" data-xbw-status-action="open-options-drawer" hidden>
+          <span>⚡ 选项</span>
+          <span class="xbw-status-options-count" data-field="actionOptionsCount">0</span>
+        </button>
       </div>
       <nav class="xbw-status-footer" style="--xbw-status-tab-count:${STATUS_TABS.length}" aria-label="状态栏分区">
         ${STATUS_TABS.map(([id, icon, label]) => `
@@ -5136,27 +5186,12 @@
             createStatusEl('span', '', { text: '终端' }),
             createStatusEl('span', 'xbw-status-dock-badge', { 'data-field': 'phoneUnreadBadge', hidden: true, text: '0' }),
           ]),
-          createStatusEl('button', 'xbw-status-quick-button xbw-status-dock-btn', {
+          createStatusEl('button', 'xbw-status-quick-button xbw-status-visual-entry', {
             type: 'button',
-            'data-xbw-status-action': 'open-plot',
-            'aria-label': '打开剧情控制台',
-            title: '打开剧情控制台',
-            text: '剧情台',
-          }),
-          createStatusEl('button', 'xbw-status-quick-button xbw-status-dock-btn', {
-            type: 'button',
-            'data-xbw-status-action': 'open-worldbook',
-            'aria-label': '打开世界书控制',
-            title: '打开世界书控制',
-            text: '世界书',
-          }),
-          createStatusEl('button', 'xbw-status-quick-button xbw-status-dock-btn', {
-            type: 'button',
-            'data-xbw-status-action': 'toggle-float',
-            'aria-pressed': floatHudEnabled ? 'true' : 'false',
-            'aria-label': '切换悬浮迷你胶囊',
-            title: '切换悬浮迷你胶囊 HUD',
-            text: '悬浮',
+            'data-xbw-status-action': 'open-visuals',
+            'aria-label': '自定义头像、立绘与状态栏背景',
+            title: '自定义头像、角色立绘与状态栏背景（图床链接跨设备同步）',
+            text: '自定义图',
           }),
           createStatusEl('button', 'xbw-status-quick-button xbw-status-ui-toggle', {
             type: 'button',
@@ -5288,18 +5323,6 @@
       createStatusSection('世界线变化', createStatusEl('div', 'xbw-status-list', { 'data-field': 'worldlineChanges' })),
     ]);
 
-    const optionsCard = createStatusEl('section', 'xbw-status-options-card', { 'data-field': 'actionOptionsCard', 'data-swipe-ignore': 'true', hidden: true }, [
-      createStatusEl('div', 'xbw-status-options-head', null, [
-        createStatusEl('button', 'xbw-status-options-toggle', { type: 'button', 'data-xbw-status-action': 'toggle-options-card', 'aria-expanded': 'true' }, [
-          createStatusEl('span', '', { text: '⚡ 快捷行动选项' }),
-          createStatusEl('span', 'xbw-status-options-count', { 'data-field': 'actionOptionsCount', text: '0' }),
-          createStatusEl('span', 'xbw-status-options-chevron', { 'aria-hidden': 'true', text: '▴' }),
-        ]),
-        createStatusEl('span', 'xbw-status-options-hint', { text: '采集自最新回复' }),
-      ]),
-      createStatusEl('div', 'xbw-status-options-body', { 'data-field': 'actionOptionsList' }),
-    ]);
-
     const scroll = createStatusEl('div', 'xbw-status-scroll', null, [
       createStatusEl('div', 'xbw-status-panes', null, [
         createStatusEl('section', 'xbw-status-pane', { 'data-xbw-pane': 'player', hidden: true }, [playerContent]),
@@ -5312,7 +5335,13 @@
         createStatusEl('section', 'xbw-status-pane', { 'data-xbw-pane': 'inventory', hidden: true }),
         storyPane,
       ]),
-      optionsCard,
+    ]);
+
+    const optionsPillWrap = createStatusEl('div', 'xbw-status-footer-aux', { 'data-field': 'optionsPillWrap', hidden: true }, [
+      createStatusEl('button', 'xbw-status-options-pill', { type: 'button', 'data-xbw-status-action': 'open-options-drawer', hidden: true }, [
+        createStatusEl('span', '', { text: '⚡ 选项' }),
+        createStatusEl('span', 'xbw-status-options-count', { 'data-field': 'actionOptionsCount', text: '0' }),
+      ]),
     ]);
 
     const footer = createStatusEl('nav', 'xbw-status-footer', { 'aria-label': '状态栏分区' }, STATUS_TABS.map(([id, icon, label]) => createStatusEl('button', `xbw-status-tab${id === 'status' ? ' is-active' : ''}`, {
@@ -5325,7 +5354,7 @@
     ])));
     footer.style?.setProperty?.('--xbw-status-tab-count', String(STATUS_TABS.length));
 
-    frag.append(portraitStage, uiRestoreBtn, topbar, scroll, footer);
+    frag.append(portraitStage, uiRestoreBtn, topbar, scroll, optionsPillWrap, footer);
     return frag;
   }
 
@@ -5363,7 +5392,7 @@
     return {
       schemaVersion: 1,
       updatedAt: 0,
-      background: { items: [], scrim: 48, fit: 'cover' },
+      background: { items: [], scrim: 38, fit: 'cover' },
       characters: {},
     };
   }
@@ -6639,7 +6668,7 @@
     const prevLayer = stage?.querySelector?.('.char-portrait-layer-prev, [data-field="portraitPrev"]');
     if (!prevLayer) return false;
     const prevSrc = node.currentSrc || node.getAttribute?.('src') || '';
-    if (!prevSrc || node.hidden || node.classList?.contains?.('xbw-img-pending')) {
+    if (!prevSrc || node.hidden || node.classList?.contains?.('xbw-img-pending') || node.classList?.contains?.('custom-xbw-img-pending')) {
       clearPortraitPrevLayer(node);
       return false;
     }
@@ -6674,7 +6703,7 @@
       clearPortraitPrevLayer(node);
       statusImgSeq += 1;
       node.dataset.xbwImgToken = String(statusImgSeq);
-      node.classList?.remove?.('xbw-img-pending', 'is-crossfade-in');
+      node.classList?.remove?.('xbw-img-pending', 'custom-xbw-img-pending', 'is-crossfade-in');
       delete node.dataset.xbwActiveCand;
       node.hidden = true;
       node.alt = '';
@@ -6697,6 +6726,7 @@
       node.dataset.xbwSource === url
       && node.getAttribute('src') === targetSrc
       && !node.classList?.contains?.('xbw-img-pending')
+      && !node.classList?.contains?.('custom-xbw-img-pending')
       && !node.hidden
     ) {
       node.alt = alt;
@@ -6724,7 +6754,7 @@
     };
 
     if (isHot) {
-      node.classList?.remove?.('xbw-img-pending');
+      node.classList?.remove?.('xbw-img-pending', 'custom-xbw-img-pending');
       if (node.getAttribute('src') !== targetSrc) node.src = targetSrc;
       pulseCrossfadeIn();
       return true;
@@ -6744,7 +6774,7 @@
       const finish = () => {
         if (node.dataset.xbwImgToken !== token || node.dataset.xbwSource !== url) return;
         mediaCache.markWarm(next);
-        node.classList?.remove?.('xbw-img-pending');
+        node.classList?.remove?.('xbw-img-pending', 'custom-xbw-img-pending');
         pulseCrossfadeIn();
         const ownerRoot = node.closest?.(STATUS_ROOT_SELECTOR);
         if (ownerRoot && (node.dataset.field === 'portrait' || node.dataset.field === 'bgImage')) {
@@ -6823,9 +6853,9 @@
     if (!root) return;
     for (const node of [root, ...root.querySelectorAll('[class]')]) {
       for (const className of [...node.classList]) {
-        if (className.startsWith('custom-xbw-')) {
+        if (className.startsWith('custom-')) {
           node.classList.add(className.slice('custom-'.length));
-        } else if (className.startsWith('xbw-')) {
+        } else if (className.startsWith('xbw-') || className.startsWith('char-')) {
           node.classList.add(`custom-${className}`);
         }
       }
@@ -6834,14 +6864,16 @@
 
   function ensureCustomVisualStatusNodes(root) {
     if (!root) return;
+    mirrorStatusClassVariants(root);
     applySwipeFirewall(root);
     const portraitStage = root.querySelector('[data-field="portraitStage"]');
     if (portraitStage) {
       const portraitImg = portraitStage.querySelector('[data-field="portrait"]');
       if (portraitImg) {
         portraitImg.classList.add('char-portrait-layer');
-        if (!portraitStage.querySelector('.char-portrait-layer-prev, [data-field="portraitPrev"]')) {
-          const prevImg = DOC.createElement('img');
+        let prevImg = portraitStage.querySelector('.char-portrait-layer-prev, [data-field="portraitPrev"]');
+        if (!prevImg) {
+          prevImg = DOC.createElement('img');
           prevImg.className = 'xbw-status-portrait-image char-portrait-layer-prev';
           prevImg.dataset.field = 'portraitPrev';
           prevImg.alt = '';
@@ -6849,6 +6881,8 @@
           prevImg.referrerPolicy = 'no-referrer';
           prevImg.hidden = true;
           portraitStage.insertBefore(prevImg, portraitImg);
+        } else {
+          prevImg.classList.add('xbw-status-portrait-image', 'char-portrait-layer-prev');
         }
       }
     }
@@ -6879,84 +6913,101 @@
     }
     ensureWorkEmblemNode(root);
 
+    const dedupeExtraButtons = (container, selector) => {
+      if (!container) return;
+      const matches = [...container.querySelectorAll(selector)];
+      matches.slice(1).forEach(extra => extra.remove());
+    };
+
     const locWrap = root.querySelector('.xbw-status-location-wrap, .custom-xbw-status-location-wrap');
-    if (locWrap && !locWrap.querySelector('[data-xbw-micro-edit="location"]')) {
-      const locEditBtn = DOC.createElement('button');
-      locEditBtn.type = 'button';
-      locEditBtn.className = 'xbw-micro-edit-btn';
-      locEditBtn.dataset.xbwMicroEdit = 'location';
-      locEditBtn.title = '编辑当前地点';
-      locEditBtn.setAttribute('aria-label', '编辑当前地点');
-      locEditBtn.textContent = '✎';
-      locWrap.append(locEditBtn);
+    if (locWrap) {
+      if (!locWrap.querySelector('[data-xbw-micro-edit="location"]')) {
+        const locEditBtn = DOC.createElement('button');
+        locEditBtn.type = 'button';
+        locEditBtn.className = 'xbw-micro-edit-btn';
+        locEditBtn.dataset.xbwMicroEdit = 'location';
+        locEditBtn.title = '编辑当前地点';
+        locEditBtn.setAttribute('aria-label', '编辑当前地点');
+        locEditBtn.textContent = '✎';
+        locWrap.append(locEditBtn);
+      }
+      dedupeExtraButtons(locWrap, '[data-xbw-micro-edit="location"]');
     }
     const worldMeta = root.querySelector('.xbw-status-world-meta, .custom-xbw-status-world-meta');
     if (worldMeta) {
       const timeEl = worldMeta.querySelector('[data-field="time"]');
-      if (timeEl && !timeEl.closest('.xbw-status-time-wrap')) {
+      if (timeEl && !timeEl.closest('.xbw-status-time-wrap, .custom-xbw-status-time-wrap')) {
         const timeWrap = DOC.createElement('span');
         timeWrap.className = 'xbw-status-time-wrap';
         timeEl.parentNode?.insertBefore(timeWrap, timeEl);
         timeWrap.append(timeEl);
       }
-      const timeWrap = worldMeta.querySelector('.xbw-status-time-wrap');
-      if (timeWrap && !timeWrap.querySelector('[data-xbw-micro-edit="time"]')) {
-        const timeEditBtn = DOC.createElement('button');
-        timeEditBtn.type = 'button';
-        timeEditBtn.className = 'xbw-micro-edit-btn';
-        timeEditBtn.dataset.xbwMicroEdit = 'time';
-        timeEditBtn.title = '编辑当前时间';
-        timeEditBtn.setAttribute('aria-label', '编辑当前时间');
-        timeEditBtn.textContent = '✎';
-        timeWrap.append(timeEditBtn);
+      const timeWrap = worldMeta.querySelector('.xbw-status-time-wrap, .custom-xbw-status-time-wrap');
+      if (timeWrap && timeEl) {
+        const nestedWraps = [...worldMeta.querySelectorAll('.xbw-status-time-wrap, .custom-xbw-status-time-wrap')];
+        nestedWraps.slice(1).forEach(extraWrap => {
+          if (extraWrap.contains(timeEl)) {
+            timeWrap.append(timeEl);
+          }
+          extraWrap.remove();
+        });
+        if (!timeWrap.querySelector('[data-xbw-micro-edit="time"]')) {
+          const timeEditBtn = DOC.createElement('button');
+          timeEditBtn.type = 'button';
+          timeEditBtn.className = 'xbw-micro-edit-btn';
+          timeEditBtn.dataset.xbwMicroEdit = 'time';
+          timeEditBtn.title = '编辑当前时间';
+          timeEditBtn.setAttribute('aria-label', '编辑当前时间');
+          timeEditBtn.textContent = '✎';
+          timeWrap.append(timeEditBtn);
+        }
+        dedupeExtraButtons(worldMeta, '[data-xbw-micro-edit="time"]');
       }
     }
 
     const affectionBox = root.querySelector('[data-xbw-pane="status"] .xbw-status-affection, [data-xbw-pane="status"] .custom-xbw-status-affection');
-    if (affectionBox && !affectionBox.querySelector('[data-xbw-micro-edit="affection"]')) {
-      const labelSpan = affectionBox.querySelector('span:first-child');
-      const head = DOC.createElement('div');
-      head.className = 'xbw-status-affection-head';
-      if (labelSpan && !labelSpan.classList.contains('xbw-status-affection-stage')) {
-        head.append(labelSpan);
-      } else {
-        const s = DOC.createElement('span');
-        s.textContent = '好感度';
-        head.append(s);
+    if (affectionBox) {
+      if (!affectionBox.querySelector('[data-xbw-micro-edit="affection"]')) {
+        const labelSpan = affectionBox.querySelector('span:first-child');
+        const head = DOC.createElement('div');
+        head.className = 'xbw-status-affection-head';
+        if (labelSpan && !labelSpan.classList.contains('xbw-status-affection-stage') && !labelSpan.classList.contains('custom-xbw-status-affection-stage')) {
+          head.append(labelSpan);
+        } else {
+          const s = DOC.createElement('span');
+          s.textContent = '好感度';
+          head.append(s);
+        }
+        const affEditBtn = DOC.createElement('button');
+        affEditBtn.type = 'button';
+        affEditBtn.className = 'xbw-micro-edit-btn';
+        affEditBtn.dataset.xbwMicroEdit = 'affection';
+        affEditBtn.title = '调整好感度';
+        affEditBtn.setAttribute('aria-label', '调整好感度');
+        affEditBtn.textContent = '✎';
+        const helpBtn = DOC.createElement('button');
+        helpBtn.type = 'button';
+        helpBtn.className = 'xbw-help-btn';
+        helpBtn.dataset.xbwHelp = 'micro-edit';
+        helpBtn.title = '什么是原地轻编辑？';
+        helpBtn.setAttribute('aria-label', '原地轻编辑说明');
+        helpBtn.textContent = '?';
+        head.append(affEditBtn, helpBtn);
+        affectionBox.insertBefore(head, affectionBox.firstChild);
       }
-      const affEditBtn = DOC.createElement('button');
-      affEditBtn.type = 'button';
-      affEditBtn.className = 'xbw-micro-edit-btn';
-      affEditBtn.dataset.xbwMicroEdit = 'affection';
-      affEditBtn.title = '调整好感度';
-      affEditBtn.setAttribute('aria-label', '调整好感度');
-      affEditBtn.textContent = '✎';
-      const helpBtn = DOC.createElement('button');
-      helpBtn.type = 'button';
-      helpBtn.className = 'xbw-help-btn';
-      helpBtn.dataset.xbwHelp = 'micro-edit';
-      helpBtn.title = '什么是原地轻编辑？';
-      helpBtn.setAttribute('aria-label', '原地轻编辑说明');
-      helpBtn.textContent = '?';
-      head.append(affEditBtn, helpBtn);
-      affectionBox.insertBefore(head, affectionBox.firstChild);
+      dedupeExtraButtons(affectionBox, '[data-xbw-micro-edit="affection"]');
+      dedupeExtraButtons(affectionBox, '[data-xbw-help="micro-edit"]');
     }
 
     const quickActions = root.querySelector('.xbw-status-quick-actions, .custom-xbw-status-quick-actions');
     if (quickActions) {
       applySwipeFirewall(quickActions, { alwaysStopTouchMove: true });
-      const uiToggleBtn = quickActions.querySelector('[data-xbw-status-action="toggle-ui"]');
-      const collapseBtn = quickActions.querySelector('[data-xbw-status-action="toggle-collapse"]');
-      const anchorBeforeVisuals = uiToggleBtn || collapseBtn;
-      const insertQuickBtn = btnNode => {
-        const visualBtn = quickActions.querySelector('[data-xbw-status-action="open-visuals"]');
-        const anchor = visualBtn || anchorBeforeVisuals;
-        if (anchor) quickActions.insertBefore(btnNode, anchor);
-        else quickActions.append(btnNode);
-      };
+      // Remove legacy crowded topbar buttons (plot/worldbook/float moved into console & script menu)
+      quickActions.querySelectorAll('[data-xbw-status-action="open-plot"], [data-xbw-status-action="open-worldbook"], [data-xbw-status-action="toggle-float"]').forEach(el => el.remove());
 
-      if (!quickActions.querySelector('[data-xbw-status-action="open-phone"]')) {
-        const phoneBtn = DOC.createElement('button');
+      let phoneBtn = quickActions.querySelector('[data-xbw-status-action="open-phone"]');
+      if (!phoneBtn) {
+        phoneBtn = DOC.createElement('button');
         phoneBtn.type = 'button';
         phoneBtn.className = 'xbw-status-quick-button xbw-status-dock-btn';
         phoneBtn.dataset.xbwStatusAction = 'open-phone';
@@ -6970,76 +7021,27 @@
         badge.hidden = true;
         badge.textContent = '0';
         phoneBtn.append(labelSpan, badge);
-        insertQuickBtn(phoneBtn);
-      }
-      if (!quickActions.querySelector('[data-xbw-status-action="open-plot"]')) {
-        const plotBtn = DOC.createElement('button');
-        plotBtn.type = 'button';
-        plotBtn.className = 'xbw-status-quick-button xbw-status-dock-btn';
-        plotBtn.dataset.xbwStatusAction = 'open-plot';
-        plotBtn.setAttribute('aria-label', '打开剧情控制台');
-        plotBtn.title = '打开剧情控制台';
-        plotBtn.textContent = '剧情台';
-        insertQuickBtn(plotBtn);
-      }
-      if (!quickActions.querySelector('[data-xbw-status-action="open-worldbook"]')) {
-        const wbBtn = DOC.createElement('button');
-        wbBtn.type = 'button';
-        wbBtn.className = 'xbw-status-quick-button xbw-status-dock-btn';
-        wbBtn.dataset.xbwStatusAction = 'open-worldbook';
-        wbBtn.setAttribute('aria-label', '打开世界书控制');
-        wbBtn.title = '打开世界书控制';
-        wbBtn.textContent = '世界书';
-        insertQuickBtn(wbBtn);
-      }
-      if (!quickActions.querySelector('[data-xbw-status-action="toggle-float"]')) {
-        const floatBtn = DOC.createElement('button');
-        floatBtn.type = 'button';
-        floatBtn.className = 'xbw-status-quick-button xbw-status-dock-btn';
-        floatBtn.dataset.xbwStatusAction = 'toggle-float';
-        floatBtn.setAttribute('aria-pressed', floatHudEnabled ? 'true' : 'false');
-        floatBtn.setAttribute('aria-label', '切换悬浮迷你胶囊');
-        floatBtn.title = '切换悬浮迷你胶囊 HUD';
-        floatBtn.textContent = '悬浮';
-        insertQuickBtn(floatBtn);
-      } else {
-        const floatBtn = quickActions.querySelector('[data-xbw-status-action="toggle-float"]');
-        floatBtn?.classList?.toggle('is-active', floatHudEnabled);
-        floatBtn?.setAttribute?.('aria-pressed', floatHudEnabled ? 'true' : 'false');
       }
 
-      let btn = quickActions.querySelector('[data-xbw-status-action="open-visuals"]');
-      if (!btn) {
-        btn = DOC.createElement('button');
-        btn.type = 'button';
-        btn.className = 'xbw-status-quick-button xbw-status-visual-entry';
-        btn.dataset.xbwStatusAction = 'open-visuals';
-        btn.setAttribute('aria-label', '自定义头像、立绘与状态栏背景');
-        btn.title = '自定义头像、角色立绘与状态栏背景（图床链接跨设备同步）';
-        btn.textContent = '自定义图';
-        if (anchorBeforeVisuals) quickActions.insertBefore(btn, anchorBeforeVisuals);
-        else quickActions.append(btn);
+      let visualBtn = quickActions.querySelector('[data-xbw-status-action="open-visuals"]');
+      if (!visualBtn) {
+        visualBtn = DOC.createElement('button');
+        visualBtn.type = 'button';
+        visualBtn.className = 'xbw-status-quick-button xbw-status-visual-entry';
+        visualBtn.dataset.xbwStatusAction = 'open-visuals';
+        visualBtn.setAttribute('aria-label', '自定义头像、立绘与状态栏背景');
+        visualBtn.title = '自定义头像、角色立绘与状态栏背景（图床链接跨设备同步）';
+        visualBtn.textContent = '自定义图';
       }
-      if (uiToggleBtn && collapseBtn) {
-        quickActions.append(collapseBtn);
-      }
+
+      const uiToggleBtn = quickActions.querySelector('[data-xbw-status-action="toggle-ui"]');
+      const collapseBtn = quickActions.querySelector('[data-xbw-status-action="toggle-collapse"]');
+      const ordered = [phoneBtn, visualBtn, uiToggleBtn, collapseBtn].filter(Boolean);
+      ordered.forEach(node => quickActions.append(node));
     }
 
-    const scroll = root.querySelector('.xbw-status-scroll, .custom-xbw-status-scroll');
-    if (scroll && !scroll.querySelector('[data-field="actionOptionsCard"]')) {
-      const card = createStatusEl('section', 'xbw-status-options-card', { 'data-field': 'actionOptionsCard', 'data-swipe-ignore': 'true', hidden: true }, [
-        createStatusEl('div', 'xbw-status-options-head', null, [
-          createStatusEl('button', 'xbw-status-options-toggle', { type: 'button', 'data-xbw-status-action': 'toggle-options-card', 'aria-expanded': 'true' }, [
-            createStatusEl('span', '', { text: '⚡ 快捷行动选项' }),
-            createStatusEl('span', 'xbw-status-options-count', { 'data-field': 'actionOptionsCount', text: '0' }),
-            createStatusEl('span', 'xbw-status-options-chevron', { 'aria-hidden': 'true', text: '▴' }),
-          ]),
-          createStatusEl('span', 'xbw-status-options-hint', { text: '采集自最新回复' }),
-        ]),
-        createStatusEl('div', 'xbw-status-options-body', { 'data-field': 'actionOptionsList' }),
-      ]);
-      scroll.append(card);
-    }
+    // Remove legacy mid-statusbar inline options card & replace with lightweight bottom-right pill
+    root.querySelectorAll('[data-field="actionOptionsCard"]').forEach(el => el.remove());
 
     const panes = root.querySelector('.xbw-status-panes, .custom-xbw-status-panes');
     if (panes && !panes.querySelector('[data-xbw-pane="inventory"]')) {
@@ -7053,6 +7055,15 @@
     }
     const footer = root.querySelector('.xbw-status-footer, .custom-xbw-status-footer');
     if (footer) {
+      if (!root.querySelector('[data-field="optionsPillWrap"]')) {
+        const pillWrap = createStatusEl('div', 'xbw-status-footer-aux', { 'data-field': 'optionsPillWrap', hidden: true }, [
+          createStatusEl('button', 'xbw-status-options-pill', { type: 'button', 'data-xbw-status-action': 'open-options-drawer', hidden: true }, [
+            createStatusEl('span', '', { text: '⚡ 选项' }),
+            createStatusEl('span', 'xbw-status-options-count', { 'data-field': 'actionOptionsCount', text: '0' }),
+          ]),
+        ]);
+        footer.parentNode?.insertBefore(pillWrap, footer);
+      }
       applySwipeFirewall(footer, { alwaysStopTouchMove: true });
       if (!footer.querySelector('[data-xbw-tab="inventory"]')) {
         const invTab = DOC.createElement('button');
@@ -7381,9 +7392,23 @@
       results.push({ id: `opt_${results.length + 1}`, index: results.length + 1, text });
     };
 
-    const selMatch = cleaned.match(/<(selection|options)\b[^>]*>([\s\S]*?)<\/\1>/i);
-    if (selMatch) {
-      const inner = selMatch[2];
+    const xbwOptMatches = [...cleaned.matchAll(/<xbw_options\b[^>]*>([\s\S]*?)<\/xbw_options>/gi)];
+    if (xbwOptMatches.length) {
+      const inner = xbwOptMatches.at(-1)[1];
+      const tagMatches = [...inner.matchAll(/<(?:option|item|choice)\b[^>]*>([\s\S]*?)<\/(?:option|item|choice)>/gi)];
+      if (tagMatches.length) {
+        tagMatches.forEach(m => pushOpt(m[1]));
+      } else {
+        inner.split(/\r?\n/).forEach(line => {
+          if (line.trim()) pushOpt(line);
+        });
+      }
+      return results.slice(0, 8);
+    }
+
+    const selMatches = [...cleaned.matchAll(/<(selection|options)\b[^>]*>([\s\S]*?)<\/\1>/gi)];
+    if (selMatches.length) {
+      const inner = selMatches.at(-1)[2];
       const tagMatches = [...inner.matchAll(/<(?:option|item|choice)\b[^>]*>([\s\S]*?)<\/(?:option|item|choice)>/gi)];
       if (tagMatches.length) {
         tagMatches.forEach(m => pushOpt(m[1]));
@@ -7455,60 +7480,213 @@
     return safeText(lastDom?.textContent || '');
   }
 
-  function renderActionOptionsCard(root, latestCtx = null, { isHistorical = false } = {}) {
-    const card = root?.querySelector?.('[data-field="actionOptionsCard"]');
-    if (!card) return;
-    if (isHistorical) {
-      card.hidden = true;
+  function matchesQuickOptionsWorldbookEntry(entry) {
+    if (!entry || typeof entry !== 'object') return false;
+    const uid = Number(entry.uid ?? entry.id);
+    if (Number.isFinite(uid) && uid === ACTION_OPTIONS_WB_UID) return true;
+    const title = entryName(entry);
+    if (title === ACTION_OPTIONS_WB_COMMENT) return true;
+    return safeText(entry.comment || entry.name).includes('快捷行动选项');
+  }
+
+  function findQuickOptionsWorldbookEntry(entries = null) {
+    const list = Array.isArray(entries) ? entries : readEmbeddedWorldbookEntries();
+    return list.find(entry => matchesQuickOptionsWorldbookEntry(entry)) || null;
+  }
+
+  function refreshActionOptionsPills(latestCtx = null) {
+    $$(DOC, STATUS_ROOT_SELECTOR).forEach(root => {
+      const isHistorical = root.dataset.xbwHistorical === 'true';
+      renderActionOptionsPill(root, latestCtx, { isHistorical });
+    });
+  }
+
+  async function syncActionOptionsStateFromWorldbook(entries = null) {
+    try {
+      let sourceEntries = Array.isArray(entries) ? entries : null;
+      if (!sourceEntries) {
+        const wbName = await resolveWorldbookName();
+        if (wbName && typeof getWorldbook === 'function') {
+          sourceEntries = await readWorldbookCached(wbName, false);
+        }
+      }
+      const match = findQuickOptionsWorldbookEntry(sourceEntries);
+      if (match && typeof match.enabled === 'boolean' && match.enabled !== actionOptionsEnabled) {
+        actionOptionsEnabled = match.enabled;
+        saveConsoleSettings();
+        refreshActionOptionsPills();
+      }
+      return actionOptionsEnabled;
+    } catch {
+      return actionOptionsEnabled;
+    }
+  }
+
+  async function setActionOptionsEnabled(nextEnabled = !actionOptionsEnabled, { syncWorldbook = true } = {}) {
+    const target = Boolean(nextEnabled);
+    actionOptionsEnabled = target;
+    saveConsoleSettings();
+    refreshActionOptionsPills();
+    let syncedWorldbook = false;
+    if (syncWorldbook) {
+      try {
+        const wbName = await resolveWorldbookName();
+        if (wbName && typeof updateWorldbookWith === 'function') {
+          await updateWorldbookWith(wbName, current => {
+            if (!Array.isArray(current)) return current;
+            let touched = false;
+            const mapped = current.map(entry => {
+              if (!matchesQuickOptionsWorldbookEntry(entry)) return entry;
+              touched = true;
+              return entry.enabled === target ? entry : { ...entry, enabled: target };
+            });
+            return touched ? mapped : current;
+          });
+          invalidateWorldbookCache();
+          syncedWorldbook = true;
+        }
+      } catch (error) {
+        console.warn('[Xenoblade world] Failed to sync quick action options worldbook state', error);
+      }
+    }
+    return { ok: true, enabled: actionOptionsEnabled, syncedWorldbook };
+  }
+
+  function renderActionOptionsPill(root, latestCtx = null, { isHistorical = false } = {}) {
+    const wrap = root?.querySelector?.('[data-field="optionsPillWrap"]');
+    const pillBtn = root?.querySelector?.('[data-xbw-status-action="open-options-drawer"]');
+    const countEl = root?.querySelector?.('[data-field="actionOptionsCount"]');
+    if (!wrap || !pillBtn) return;
+    if (isHistorical || !actionOptionsEnabled) {
+      wrap.hidden = true;
+      pillBtn.hidden = true;
+      if (countEl) countEl.textContent = '0';
       return;
     }
     const rawText = resolveLatestAssistantReplyText(latestCtx);
     const options = parseActionOptionsFromText(rawText);
-    const countEl = card.querySelector('[data-field="actionOptionsCount"]');
-    const listEl = card.querySelector('[data-field="actionOptionsList"]');
-    const toggleBtn = card.querySelector('[data-xbw-status-action="toggle-options-card"]');
-    const chev = toggleBtn?.querySelector('.xbw-status-options-chevron');
     if (countEl) countEl.textContent = String(options.length);
-    if (!options.length) {
-      card.hidden = true;
-      if (listEl) listEl.replaceChildren();
-      return;
-    }
-    card.hidden = false;
-    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', statusOptionsCollapsed ? 'false' : 'true');
-    if (chev) chev.textContent = statusOptionsCollapsed ? '▾' : '▴';
-    if (listEl) {
-      listEl.hidden = statusOptionsCollapsed;
-      const sig = options.map(o => o.text).join('\u001e');
-      if (listEl.dataset.xbwOptsSig !== sig) {
-        listEl.dataset.xbwOptsSig = sig;
-        listEl.replaceChildren();
-        options.forEach(opt => {
-          const row = DOC.createElement('div');
-          row.className = 'xbw-opt-row custom-xbw-opt-row';
-          const textEl = DOC.createElement('span');
-          textEl.className = 'xbw-opt-text custom-xbw-opt-text';
-          textEl.textContent = `${opt.index}. ${opt.text}`;
-          const acts = DOC.createElement('div');
-          acts.className = 'xbw-opt-actions custom-xbw-opt-actions';
-          const fillBtn = DOC.createElement('button');
-          fillBtn.type = 'button';
-          fillBtn.className = 'xbw-opt-btn custom-xbw-opt-btn';
-          fillBtn.dataset.xbwOptionAction = 'fill';
-          fillBtn.dataset.optionText = opt.text;
-          fillBtn.textContent = '填入输入框';
-          const sendBtn = DOC.createElement('button');
-          sendBtn.type = 'button';
-          sendBtn.className = 'xbw-opt-btn custom-xbw-opt-btn is-send';
-          sendBtn.dataset.xbwOptionAction = 'send';
-          sendBtn.dataset.optionText = opt.text;
-          sendBtn.textContent = '直接发送';
-          acts.append(fillBtn, sendBtn);
-          row.append(textEl, acts);
-          listEl.append(row);
-        });
-      }
-    }
+    const show = options.length > 0;
+    wrap.hidden = !show;
+    pillBtn.hidden = !show;
+    pillBtn.setAttribute('aria-label', show ? `打开快捷行动选项（${options.length} 项）` : '打开快捷行动选项');
+  }
+
+  function openActionOptionsDrawer({ latestCtx = null } = {}) {
+    const overlay = openOverlay(
+      '⚡ 快捷行动选项',
+      '从最新 AI 回复自动解析行动建议；点击「填入输入框」或「直接发送」。',
+      body => {
+        const renderDrawerBody = () => {
+          body.replaceChildren();
+          const statusRow = DOC.createElement('div');
+          statusRow.className = 'xbw-opt-drawer-status';
+          const statusLeft = DOC.createElement('div');
+          statusLeft.className = 'xbw-vis-pill-group';
+          const badge = DOC.createElement('span');
+          badge.className = `xbw-vis-pill ${actionOptionsEnabled ? 'is-sync' : 'is-local'}`;
+          badge.textContent = actionOptionsEnabled
+            ? `世界书联动：${ACTION_OPTIONS_WB_COMMENT}（已开启）`
+            : `世界书联动：${ACTION_OPTIONS_WB_COMMENT}（已关闭）`;
+          statusLeft.append(badge);
+
+          const toggleBtn = makeButton(
+            actionOptionsEnabled ? '快捷行动选项：ON' : '快捷行动选项：OFF',
+            'toggle-action-options',
+            actionOptionsEnabled ? 'xbw-primary' : 'xbw-secondary',
+          );
+          toggleBtn.setAttribute('aria-pressed', actionOptionsEnabled ? 'true' : 'false');
+          toggleBtn.addEventListener('click', async () => {
+            toggleBtn.disabled = true;
+            await setActionOptionsEnabled(!actionOptionsEnabled);
+            renderDrawerBody();
+          });
+          statusRow.append(statusLeft, toggleBtn);
+          body.append(statusRow);
+
+          if (!actionOptionsEnabled) {
+            const notice = DOC.createElement('div');
+            notice.className = 'xbw-opt-drawer-disabled';
+            const msg = DOC.createElement('div');
+            msg.textContent = `当前已关闭「快捷行动选项」，并同步停用了世界书条目 ${ACTION_OPTIONS_WB_COMMENT}，AI 下轮将不再附带选项标签以节省 Token。`;
+            const enableBtn = makeButton('⚡ 重新开启快捷行动选项', 'enable-action-options', 'xbw-primary');
+            enableBtn.addEventListener('click', async () => {
+              enableBtn.disabled = true;
+              await setActionOptionsEnabled(true);
+              renderDrawerBody();
+            });
+            notice.append(msg, enableBtn);
+            body.append(notice);
+            return;
+          }
+
+          const rawText = resolveLatestAssistantReplyText(latestCtx);
+          const options = parseActionOptionsFromText(rawText);
+          if (!options.length) {
+            const empty = DOC.createElement('div');
+            empty.className = 'xbw-vis-empty';
+            empty.textContent = '最新 AI 回复中暂未检测到 <xbw_options> 或编号行动选项；生成新剧情后点击酒馆底部「快捷选项」按钮即可随时呼出。';
+            body.append(empty);
+            return;
+          }
+
+          const list = DOC.createElement('div');
+          list.className = 'xbw-opt-drawer-list';
+          options.forEach(opt => {
+            const card = DOC.createElement('div');
+            card.className = 'xbw-opt-card';
+            const main = DOC.createElement('div');
+            main.className = 'xbw-opt-card-main';
+            const num = DOC.createElement('span');
+            num.className = 'xbw-opt-num';
+            num.textContent = String(opt.index);
+            const textEl = DOC.createElement('span');
+            textEl.className = 'xbw-opt-text';
+            textEl.textContent = opt.text;
+            main.append(num, textEl);
+
+            const acts = DOC.createElement('div');
+            acts.className = 'xbw-opt-actions';
+            const fillBtn = DOC.createElement('button');
+            fillBtn.type = 'button';
+            fillBtn.className = 'xbw-opt-btn';
+            fillBtn.dataset.xbwOptionAction = 'fill';
+            fillBtn.textContent = '填入输入框';
+            fillBtn.addEventListener('click', () => {
+              const res = injectOptionToChatInput(opt.text, { autoSend: false });
+              if (res?.ok) {
+                HOST.toastr?.success?.('已填入酒馆输入栏');
+                closeOverlay();
+              }
+            });
+
+            const sendBtn = DOC.createElement('button');
+            sendBtn.type = 'button';
+            sendBtn.className = 'xbw-opt-btn is-send';
+            sendBtn.dataset.xbwOptionAction = 'send';
+            sendBtn.textContent = '直接发送';
+            sendBtn.addEventListener('click', () => {
+              const res = injectOptionToChatInput(opt.text, { autoSend: true });
+              if (res?.ok) closeOverlay();
+            });
+
+            acts.append(fillBtn, sendBtn);
+            card.append(main, acts);
+            list.append(card);
+          });
+          body.append(list);
+        };
+
+        renderDrawerBody();
+        syncActionOptionsStateFromWorldbook().then(() => {
+          if (DOC.getElementById(OVERLAY_ID)?.classList.contains('is-options-drawer')) {
+            renderDrawerBody();
+          }
+        }).catch(() => {});
+      },
+    );
+    overlay?.classList?.add?.('is-options-drawer');
+    return overlay;
   }
 
   // Package D4: Micro-Edit & Inline Help Popovers (MVU Schema v3 Atomic Writeback)
@@ -7865,26 +8043,11 @@
         });
         return;
       }
-      const optActionBtn = event.target.closest?.('[data-xbw-option-action]');
-      if (optActionBtn && root.contains(optActionBtn)) {
+      const optDrawerBtn = event.target.closest?.('[data-xbw-status-action="open-options-drawer"]');
+      if (optDrawerBtn && root.contains(optDrawerBtn)) {
         event.preventDefault();
         event.stopPropagation();
-        const optText = optActionBtn.dataset.optionText || '';
-        const mode = optActionBtn.dataset.xbwOptionAction || 'fill';
-        injectOptionToChatInput(optText, { autoSend: mode === 'send' });
-        return;
-      }
-      const toggleOptsCardBtn = event.target.closest?.('[data-xbw-status-action="toggle-options-card"]');
-      if (toggleOptsCardBtn && root.contains(toggleOptsCardBtn)) {
-        event.preventDefault();
-        event.stopPropagation();
-        statusOptionsCollapsed = !statusOptionsCollapsed;
-        const card = root.querySelector('[data-field="actionOptionsCard"]');
-        const listEl = card?.querySelector('[data-field="actionOptionsList"]');
-        const chev = toggleOptsCardBtn.querySelector('.xbw-status-options-chevron');
-        toggleOptsCardBtn.setAttribute('aria-expanded', statusOptionsCollapsed ? 'false' : 'true');
-        if (chev) chev.textContent = statusOptionsCollapsed ? '▾' : '▴';
-        if (listEl) listEl.hidden = statusOptionsCollapsed;
+        openActionOptionsDrawer();
         return;
       }
       const dockPhoneBtn = event.target.closest?.('[data-xbw-status-action="open-phone"]');
@@ -7892,27 +8055,6 @@
         event.preventDefault();
         event.stopPropagation();
         openPhonePanelSafely();
-        return;
-      }
-      const dockPlotBtn = event.target.closest?.('[data-xbw-status-action="open-plot"]');
-      if (dockPlotBtn && root.contains(dockPlotBtn)) {
-        event.preventDefault();
-        event.stopPropagation();
-        openPlotConsole();
-        return;
-      }
-      const dockWbBtn = event.target.closest?.('[data-xbw-status-action="open-worldbook"]');
-      if (dockWbBtn && root.contains(dockWbBtn)) {
-        event.preventDefault();
-        event.stopPropagation();
-        openWorldbookConsole();
-        return;
-      }
-      const dockFloatBtn = event.target.closest?.('[data-xbw-status-action="toggle-float"]');
-      if (dockFloatBtn && root.contains(dockFloatBtn)) {
-        event.preventDefault();
-        event.stopPropagation();
-        toggleFloatingStatusHud();
         return;
       }
       const bagFilterBtn = event.target.closest?.('[data-xbw-bag-filter]');
@@ -8248,7 +8390,7 @@
     'visualSwitches',
     'thoughtSection',
     'combatSection',
-    'actionOptionsCard',
+    'optionsPillWrap',
   ]);
 
   const STATUS_DYNAMIC_CONTAINER_FIELDS = new Set([
@@ -8266,7 +8408,6 @@
     'abilityList',
     'actionItems',
     'inventoryMasterDetailBody',
-    'actionOptionsList',
   ]);
 
   function clearStatusFieldCollection(scope, { leafDefaults = {}, skipFields = null } = {}) {
@@ -8392,7 +8533,8 @@
       || !root.querySelector('[data-xbw-tab="inventory"]')
       || !root.querySelector('.char-portrait-layer-prev')
       || !root.querySelector('[data-xbw-status-action="open-phone"]')
-      || !root.querySelector('[data-field="actionOptionsCard"]')
+      || !root.querySelector('[data-field="optionsPillWrap"]')
+      || Boolean(root.querySelector('[data-field="actionOptionsCard"], .xbw-status-quick-actions [data-xbw-status-action="open-plot"], .xbw-status-quick-actions [data-xbw-status-action="open-worldbook"], .xbw-status-quick-actions [data-xbw-status-action="toggle-float"]'))
     ) {
       ensureCustomVisualStatusNodes(root);
       mirrorStatusClassVariants(root);
@@ -10347,8 +10489,10 @@
       skipFields: new Set(['uiToggleLabel', 'phoneUnreadBadge', 'actionOptionsCount']),
     });
     clearPortraitPrevLayer(root.querySelector('[data-field="portraitStage"]'));
-    const optionsCard = root.querySelector('[data-field="actionOptionsCard"]');
-    if (optionsCard) optionsCard.hidden = true;
+    const optionsWrap = root.querySelector('[data-field="optionsPillWrap"]');
+    if (optionsWrap) optionsWrap.hidden = true;
+    const optionsPill = root.querySelector('[data-xbw-status-action="open-options-drawer"]');
+    if (optionsPill) optionsPill.hidden = true;
     const invPane = root.querySelector('[data-xbw-pane="inventory"]');
     if (invPane) {
       invPane.replaceChildren();
@@ -10665,7 +10809,7 @@
         const renderSig = `h:${expectedHistoricalAttr}|f:${floorSwipeKey}|${stateSig}|t:${activeTab}|rs:${activeRoleSubtab}|c:${selectedId}|b:${viewState.bagFilter}|o:${viewState.inventoryOwnerId}|st:${viewState.invSubtab}|tf:${viewState.invTypeFilter}|sk:${viewState.invSelectedKey}|sq:${viewState.invSearch}|sr:${viewState.starredItems.size}|u:${viewState.uiVisible ? 1 : 0}|k:${viewState.collapsed ? 1 : 0}`;
         if (!forceRender && root.dataset.xbwRenderSig === renderSig) {
           delete root.dataset.xbwStale;
-          if (!isHistorical) renderActionOptionsCard(root, latestCtx, { isHistorical: false });
+          if (!isHistorical) renderActionOptionsPill(root, latestCtx, { isHistorical: false });
           syncPhoneUnreadBadges(root);
           applyPortraitHeightToRoots(root);
           return;
@@ -10716,7 +10860,7 @@
           viewState,
           isHistorical,
         });
-        renderActionOptionsCard(root, latestCtx, { isHistorical });
+        renderActionOptionsPill(root, latestCtx, { isHistorical });
         applyPortraitHeightToRoots(root);
         syncStatusUiHiddenHeight(root);
       });
@@ -14495,6 +14639,7 @@
     return [
       ['plot', '剧情控制台', openPlotConsole],
       ['worldbook', '世界书控制', openWorldbookConsole],
+      ['options', '快捷选项', () => openActionOptionsDrawer()],
     ];
   }
 
@@ -15619,7 +15764,19 @@
               toggleWorldbookMonitor(!wbMonitorEnabled);
               renderBody();
             });
-            toggleRow.append(floatBtn, wbMonBtn);
+            const actionsOptBtn = makeButton(
+              actionOptionsEnabled ? '快捷行动选项：ON' : '快捷行动选项：OFF',
+              'settings-action-options',
+              actionOptionsEnabled ? 'xbw-primary' : 'xbw-secondary',
+            );
+            actionsOptBtn.dataset.xbwActionOptionsToggle = '1';
+            actionsOptBtn.setAttribute('aria-pressed', actionOptionsEnabled ? 'true' : 'false');
+            actionsOptBtn.addEventListener('click', async () => {
+              actionsOptBtn.disabled = true;
+              await setActionOptionsEnabled(!actionOptionsEnabled);
+              renderBody();
+            });
+            toggleRow.append(floatBtn, wbMonBtn, actionsOptBtn);
 
             const progressWrap = DOC.createElement('div');
             progressWrap.className = 'xbw-vis-progress-wrap';
@@ -15782,6 +15939,12 @@
         return '';
       }, [], '打开 Xenoblade world 自定义头像、立绘与状态栏背景管理');
     }
+    if (!parser?.commands?.['xbw-options']) {
+      context.registerSlashCommand('xbw-options', async () => {
+        openActionOptionsDrawer();
+        return '';
+      }, [], '打开 Xenoblade world 快捷行动选项抽屉');
+    }
   }
 
   async function waitForMvu() {
@@ -15914,6 +16077,10 @@
       openWorldbookConsole();
       return { ok: true, tab: 'worldbook' };
     }
+    if (clean === 'options') {
+      openActionOptionsDrawer();
+      return { ok: true, tab: 'options' };
+    }
     if (clean === 'settings' || clean === 'visuals' || clean === 'character' || clean === 'background' || clean === 'backup') {
       const initialTab = clean === 'visuals' ? 'character' : clean;
       openVisualsConsole({ initialTab });
@@ -15940,6 +16107,7 @@
     installMvuHostBridge();
     installMvuLifecycleListeners();
     await ensureBoundWorldbook();
+    await syncActionOptionsStateFromWorldbook();
     await refreshCharacterProfiles(true);
     refreshStatusBars();
     applyPortraitHeightToRoots();
@@ -16104,6 +16272,11 @@
       syncPhoneUnreadBadges,
       parseActionOptionsFromText,
       injectOptionToChatInput,
+      openActionOptionsDrawer,
+      setActionOptionsEnabled,
+      getActionOptionsEnabled: () => actionOptionsEnabled,
+      findQuickOptionsWorldbookEntry,
+      syncActionOptionsStateFromWorldbook,
       setPermanentPro,
       loadWorldbookCtrlState,
       getWorldbookControllerState: () => loadWorldbookCtrlState(),

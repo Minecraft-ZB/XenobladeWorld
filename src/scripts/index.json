@@ -100,7 +100,7 @@
     {
       "contentFile": "02-XBW_Console.js",
       "contentEol": "lf",
-      "contentSha256": "b18e5f16b5b265f4d8a095b74fc974263499ec3aa923edd0189df93ea98b295b",
+      "contentSha256": "a8e55995a0700afc91aedc7055e0d9739fcfb591ee5755849eda6b3472c311ab",
       "keyOrder": [
         "type",
         "enabled",
@@ -127,6 +127,10 @@
             },
             {
               "name": "世界书控制",
+              "visible": true
+            },
+            {
+              "name": "快捷选项",
               "visible": true
             }
           ]

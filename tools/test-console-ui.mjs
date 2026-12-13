@@ -676,7 +676,11 @@ function createMockEnvironment() {
     { uid: 402, comment: '[本体][XB3][角色·略]XB3-CHAR-TAION_泰恩', keys: ['泰恩', 'XB3-CHAR-TAION'], content: '泰恩缩略档案', enabled: true, insertion_order: 17 },
     { uid: 501, comment: '[本体][XB2][角色·详]XB2-CHAR-HOMURA_焰', keys: ['焰', 'XB2-CHAR-HOMURA'], content: '焰详细档案', enabled: false, insertion_order: 18 },
     { uid: 502, comment: '[本体][XB2][角色·略]XB2-CHAR-HOMURA_焰', keys: ['焰', 'XB2-CHAR-HOMURA'], content: '焰缩略档案', enabled: false, insertion_order: 19 },
+    { uid: 1364, comment: '[本体][交互][mvu_plot]快捷行动选项', keys: [], content: 'quick options prompt', enabled: true, insertion_order: 1002 },
   ];
+
+  const registeredScriptButtons = [];
+  const registeredSlashCommands = {};
 
   const chat = [
     { is_user: true, mes: '准备出发吧。' },
@@ -798,6 +802,10 @@ function createMockEnvironment() {
         setExtensionPrompt(id, text, pos, depth) {
           extPromptsMap.set(id, { text, pos, depth });
         },
+        SlashCommandParser: { commands: registeredSlashCommands },
+        registerSlashCommand(name, cb) {
+          registeredSlashCommands[name] = cb;
+        },
         extensionSettings: {},
       }),
     },
@@ -848,6 +856,15 @@ function createMockEnvironment() {
     },
     getCharData: () => ({ avatar: 'xbw.png', name: 'XenobladeWorld' }),
     getCharWorldbookNames: () => ({ primary: 'XenobladeWorld' }),
+    getWorldbookNames: () => ['XenobladeWorld'],
+    getButtonEvent: name => `script_btn:${name}`,
+    appendInexistentScriptButtons: specs => {
+      for (const spec of specs || []) {
+        if (!registeredScriptButtons.some(b => b.name === spec.name)) {
+          registeredScriptButtons.push(spec);
+        }
+      }
+    },
     getWorldbook: async () => structuredClone(worldbookEntries),
     updateWorldbookWith: async (_name, fn) => {
       worldbookEntries = fn(structuredClone(worldbookEntries));
@@ -898,6 +915,8 @@ function createMockEnvironment() {
     emitEvent,
     tavernEvents,
     mvuMock,
+    registeredScriptButtons,
+    registeredSlashCommands,
   };
 }
 
@@ -906,6 +925,8 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
 async function run() {
   const html = fs.readFileSync(STATUS_HTML_PATH, 'utf8');
   const code = fs.readFileSync(CONSOLE_JS_PATH, 'utf8');
+  const scriptsIndex = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/scripts/index.json'), 'utf8'));
+  const consoleScriptMeta = scriptsIndex.scripts.find(e => e.contentFile === '02-XBW_Console.js');
 
   // 1. Static HTML/CSS/Safety Assertions
   assert.ok(!/\.innerHTML\s*=|\.outerHTML\s*=|insertAdjacentHTML/.test(code), '02-XBW_Console.js must have zero innerHTML/outerHTML writes');
@@ -913,8 +934,13 @@ async function run() {
   assert.ok(html.includes('data-swipe-ignore="true"'), '01-status-ui.html must include data-swipe-ignore="true"');
   assert.ok(html.includes('char-portrait-layer-prev') && html.includes('char-portrait-layer'), '01-status-ui.html must include dual-layer portrait nodes');
   assert.ok(html.includes('data-xbw-status-action="open-phone"') && html.includes('data-field="phoneUnreadBadge"'), '01-status-ui.html must include Dock phone button + unread badge');
-  assert.ok(html.includes('data-field="actionOptionsCard"'), '01-status-ui.html must include inline actionOptionsCard');
+  assert.ok(!html.includes('data-xbw-status-action="open-plot"') && !html.includes('data-xbw-status-action="open-worldbook"') && !html.includes('data-xbw-status-action="toggle-float"'), '01-status-ui.html topbar must NOT include cluttered plot/worldbook/float buttons');
+  assert.ok(!html.includes('data-field="actionOptionsCard"'), '01-status-ui.html must NOT embed mid-statusbar inline actionOptionsCard');
+  assert.ok(html.includes('data-xbw-status-action="open-options-drawer"'), '01-status-ui.html must include lightweight bottom options drawer pill');
+  assert.ok(consoleScriptMeta?.entry?.button?.buttons?.some(b => b.name === '快捷选项' && b.visible === true), 'src/scripts/index.json must declare visible 快捷选项 script button');
   assert.ok(html.includes('data-xbw-micro-edit="location"') && html.includes('data-xbw-micro-edit="time"') && html.includes('data-xbw-micro-edit="affection"'), '01-status-ui.html must include micro-edit triggers');
+  assert.ok(code.includes('.xbw-status-portrait-image[hidden]') && code.includes('display:none!important'), 'Portrait CSS must enforce display:none!important on [hidden]');
+  assert.ok(code.includes('.char-portrait-layer-prev') && code.includes('.char-portrait-layer') && !code.includes('xbw-status-portrait-image.char-portrait-layer{position:relative'), 'Both portrait layers must use position:absolute');
   assert.ok(code.includes('@media (hover:hover)') && code.includes('@media (hover:none) and (pointer:coarse)') && code.includes('@media (max-width:560px)') && code.includes('@media (max-width:440px)') && code.includes('prefers-reduced-motion'), '02-XBW_Console.js must include full mobile & reduced-motion media queries');
 
   const env = createMockEnvironment();
@@ -1021,16 +1047,50 @@ async function run() {
   api.toggleFloatingStatusHud(false);
   assert.equal(env.doc.getElementById('xbw-statusbar-float'), null, 'Float HUD unmounts when toggled OFF');
 
-  // 6. Inline Action Options Extraction + XSS Defense + Input Fill/Send
-  const opts = api.parseActionOptionsFromText('叙事正文\n<selection>\n1. 深入遗迹\n2. 联系同伴\n3. <script>alert(1)</script>测试XSS\n</selection>');
-  assert.equal(opts.length, 3, 'Extracts 3 options from <selection>');
-  const optListEl = statusRoot.querySelector('[data-field="actionOptionsList"]');
-  assert.ok(optListEl && optListEl.querySelectorAll('.xbw-opt-row').length === 3, 'Renders 3 inline option rows');
-  assert.equal(optListEl.querySelectorAll('img, script').length, 0, 'XSS payload must not create executable DOM elements');
-  const sendOptBtn = optListEl.querySelector('[data-xbw-option-action="send"]');
+  // 6. Quick Action Options Drawer (<xbw_options> + <selection>) + XSS Defense + Worldbook Sync
+  const optsXbw = api.parseActionOptionsFromText('叙事正文\n<xbw_options>\n1. 调查古老石碑\n2. 和焰商讨路线\n3. <script>alert(1)</script>测试XSS\n</xbw_options>');
+  assert.equal(optsXbw.length, 3, 'Extracts 3 options from <xbw_options>');
+  assert.equal(optsXbw[0].text, '调查古老石碑');
+  const optsSel = api.parseActionOptionsFromText('叙事正文\n<selection>\n1. 深入遗迹\n2. 联系同伴\n</selection>');
+  assert.equal(optsSel.length, 2, 'Remains backward-compatible with <selection>');
+
+  // Verify lightweight bottom pill is shown when enabled & options exist
+  const optsPill = statusRoot.querySelector('[data-xbw-status-action="open-options-drawer"]');
+  assert.ok(optsPill && !optsPill.hidden, 'Conditional options pill is visible when enabled and options exist');
+  assert.equal(statusRoot.querySelector('[data-field="actionOptionsCard"]'), null, 'Legacy inline actionOptionsCard must not exist');
+
+  // Trigger via TavernHelper script button '快捷选项'
+  assert.ok(env.registeredScriptButtons.some(b => b.name === '快捷选项'), 'registerTavernHelperButtons registers 快捷选项');
+  assert.equal(typeof env.registeredSlashCommands['xbw-options'], 'function', 'Slash command /xbw-options registered');
+  env.emitEvent('script_btn:快捷选项');
+  await wait(30);
+  const drawerOverlay = env.doc.getElementById('xbw-console-overlay');
+  assert.ok(drawerOverlay && drawerOverlay.classList.contains('is-options-drawer'), 'Clicking 快捷选项 opens bottom-sheet drawer');
+  assert.equal(drawerOverlay.querySelectorAll('.xbw-opt-card').length, 3, 'Drawer renders 3 option cards');
+  assert.equal(drawerOverlay.querySelector('.xbw-opt-drawer-list').querySelectorAll('img, script').length, 0, 'XSS payload must not create executable DOM elements');
+
+  // Toggle OFF in drawer -> syncs worldbook uid 1364 enabled=false & hides bottom pill
+  const drawerToggle = [...drawerOverlay.querySelectorAll('button')].find(b => b.dataset.action === 'toggle-action-options');
+  assert.ok(drawerToggle, 'Drawer exposes real toggle switch');
+  drawerToggle.click();
+  await wait(30);
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1364).enabled, false, 'Disabling options disables [本体][交互][mvu_plot]快捷行动选项 in worldbook');
+  assert.equal(optsPill.hidden, true, 'Disabling options hides lightweight bottom pill');
+  assert.ok(drawerOverlay.querySelector('.xbw-opt-drawer-disabled'), 'Disabled drawer renders guidance + 1-click re-enable button');
+
+  // Re-enable from disabled banner -> restores worldbook & shows pill
+  const reenableBtn = [...drawerOverlay.querySelectorAll('button')].find(b => b.dataset.action === 'enable-action-options');
+  reenableBtn.click();
+  await wait(30);
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1364).enabled, true, 'Re-enabling options restores worldbook entry');
+  assert.equal(optsPill.hidden, false, 'Re-enabling restores lightweight bottom pill');
+
+  // Direct send from drawer
+  const sendOptBtn = drawerOverlay.querySelector('[data-xbw-option-action="send"]');
   sendOptBtn.click();
   assert.equal(env.sendArea.value, '侦查前方谷地', 'Option fills #send_textarea');
   assert.equal(env.getSendBtnClicks(), 1, 'Direct send clicks #send_but');
+  assert.equal(env.doc.getElementById('xbw-console-overlay'), null, 'Drawer closes after selecting option');
 
   // 7. isFloorDeferred Steady-State Lock & Timeout Failsafe
   env.emitEvent(env.tavernEvents.GENERATION_STARTED);
@@ -1160,7 +1220,51 @@ async function run() {
   locEditBtn.click();
   assert.ok(env.doc.getElementById('xbw-micro-edit-popover'), 'Clicking pencil opens #xbw-micro-edit-popover');
 
-  console.log('[test-console-ui] All 10 test suites passed!');
+  // 11. #223 Fixes: Topbar Declutter (<=4 buttons), Custom-Prefix Pencil Dedupe & Location Alias Cleanup
+  const topbarQuickBtns = [...floor2.textDiv.querySelectorAll('.xbw-status-quick-actions > button')];
+  assert.ok(topbarQuickBtns.length <= 4, `Topbar quick actions must have <=4 buttons (got ${topbarQuickBtns.length})`);
+  assert.equal(floor2.textDiv.querySelector('[data-xbw-status-action="open-plot"]'), null, 'Topbar removes 剧情台');
+  assert.equal(floor2.textDiv.querySelector('[data-xbw-status-action="open-worldbook"]'), null, 'Topbar removes 世界书');
+  assert.equal(floor2.textDiv.querySelector('[data-xbw-status-action="toggle-float"]'), null, 'Topbar removes 悬浮');
+
+  // Simulate SillyTavern custom- prefixed status DOM with duplicate legacy time wrap / pencils
+  const customFloor = env.appendAiMessageDom(3, false);
+  const customRoot = env.doc.createElement('div');
+  customRoot.className = 'custom-xbw-status-root';
+  customRoot.dataset.xbwLayout = 'v3';
+  const customTop = env.doc.createElement('div');
+  customTop.className = 'custom-xbw-status-topbar';
+  const customMeta = env.doc.createElement('div');
+  customMeta.className = 'custom-xbw-status-world-meta';
+  const customTimeWrap = env.doc.createElement('span');
+  customTimeWrap.className = 'custom-xbw-status-time-wrap';
+  const customTime = env.doc.createElement('span');
+  customTime.className = 'custom-xbw-status-time';
+  customTime.dataset.field = 'time';
+  const customPencil = env.doc.createElement('button');
+  customPencil.type = 'button';
+  customPencil.className = 'custom-xbw-micro-edit-btn';
+  customPencil.dataset.xbwMicroEdit = 'time';
+  customPencil.textContent = '✎';
+  customTimeWrap.append(customTime, customPencil);
+  customMeta.append(customTimeWrap);
+  customTop.append(customMeta);
+  customRoot.append(customTop);
+  customFloor.textDiv.append(customRoot);
+  env.chat.push({ is_user: false, swipe_id: 0, mes: '切至托里格\n<xbw_options>\n1. 前往商业街\n</xbw_options>', variables: [{ stat_data: env.getStatData() }] });
+
+  // Also test location redundant prefix cleanup before refreshing
+  const locState = structuredClone(env.getStatData());
+  locState.世界.作品ID = 'xb2';
+  locState.世界.章节号 = 2;
+  locState.世界.地点 = { 显示名: '古尔莫特-古拉领-托里戈斯-古拉-托里格镇-商业街', id: 'xb2-ch2-street' };
+  env.setStatData(locState);
+  api.refreshStatusBars(locState, { force: true });
+  assert.equal(customRoot.querySelectorAll('[data-xbw-micro-edit="time"]').length, 1, 'Custom-prefixed chat floor must have EXACTLY 1 time pencil');
+  assert.equal(customRoot.querySelectorAll('[data-xbw-micro-edit="location"]').length, 1, 'Custom-prefixed chat floor must have EXACTLY 1 location pencil');
+  assert.equal(customRoot.querySelector('[data-field="location"]')?.textContent, '古拉领-托里格镇-商业街', 'Duplicate Gormott/Torigoth aliases are stripped cleanly');
+
+  console.log('[test-console-ui] All 11 test suites passed!');
 }
 
 run().catch(err => {
