@@ -1024,6 +1024,49 @@
   const statusViewByChat = new Map();
   const statusVisualIndex = new Map();
   const STATUS_BOUND_ROOTS = new WeakSet();
+  const SWIPE_FIREWALL_BOUND = new WeakSet();
+  const UNSAFE_OBJECT_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
+  const isSafeObjectKey = key => {
+    const text = String(key ?? '').trim();
+    return Boolean(text && !text.startsWith('$') && !UNSAFE_OBJECT_KEYS.has(text));
+  };
+
+  let consolePortraitHeight = 0; // 0 = auto, or 190..760 px
+  let floatHudEnabled = false;
+  let floatHudCollapsed = false;
+  let floatHudPos = null;
+  let wbMonitorEnabled = false;
+  let wbMonitorPos = null;
+  let wbStickyTurns = 2;
+
+  let isFloorDeferred = false;
+  let floorDeferGenEnded = false;
+  let floorDeferMvuUpdated = false;
+  let floorDeferStartedAt = 0;
+  let floorDeferPendingDom = false;
+  let floorDeferPendingStat = null;
+  let floorDeferTurnArmed = false;
+  let floorDeferHardTimer = null;
+  let floorDeferGraceTimer = null;
+  let floorDeferHardTimeoutMs = 90000;
+  let floorDeferPostGenGraceMs = 2500;
+
+  const FLOAT_HUD_ID = 'xbw-statusbar-float';
+  const WB_MONITOR_ID = 'xbw-wb-float-monitor';
+  const MICRO_EDIT_POPOVER_ID = 'xbw-micro-edit-popover';
+  const HELP_POPOVER_ID = 'xbw-help-popover';
+  const WB_CTRL_META_KEY = 'xbw_worldbook_ctrl';
+  const WB_CTRL_STORAGE_PREFIX = 'xenoblade-world:wb-ctrl:';
+  const PLOT_BACKUP_META_KEY = 'xbw_plot_backup';
+  const PLOT_BACKUP_STORAGE_PREFIX = 'xenoblade-world:plot-backup:';
+  const TRANS_PROMPT_META_KEY = 'xbw_trans_prompt';
+  const TRANS_PROMPT_STORAGE_PREFIX = 'xenoblade-world:trans-prompt:';
+  const TRANS_PROMPT_INJECT_ID = 'xbw_trans_prompt';
+  let statusOptionsCollapsed = false;
+  let phoneUnreadListenerBound = false;
+  let cachedPhoneUnreadCount = 0;
+  let activeMicroEditCleanup = null;
+  let activeHelpCleanup = null;
 
   const WORKS = Object.freeze({
     xb1: {
@@ -1869,6 +1912,115 @@
 @media (prefers-reduced-motion:reduce){.xbw-status-root[data-xbw-layout="v3"] .xbw-status-quick-button,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-quick-button,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-chip,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-chip,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab::before,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab::before,.xbw-status-collapse-chevron,.custom-xbw-status-collapse-chevron,.xbw-status-subtab,.custom-xbw-status-subtab{transition:none}
 .xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar .xbw-status-quick-button:hover,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar .custom-xbw-status-quick-button:hover,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab.is-active,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-tab.is-active{transform:none}
 }
+/* v0.19.0 Package A / B / D */
+@keyframes xbwPortraitFadeIn{from{opacity:0;transform:scale(1.015)}to{opacity:1;transform:scale(1)}}
+@keyframes xbwPortraitFadeOut{from{opacity:1}to{opacity:0}}
+@keyframes xbwSheetSlideUp{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+@keyframes xbwPopoverPop{from{opacity:0;transform:translateY(6px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes xbwBadgePulse{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+.xbw-status-portrait-image,.custom-xbw-status-portrait-image{transition:opacity .26s ease;will-change:opacity}
+.xbw-status-portrait-image.char-portrait-layer-prev,.custom-xbw-status-portrait-image.char-portrait-layer-prev{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:1}
+.xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out,.custom-xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out{opacity:0;animation:xbwPortraitFadeOut .26s ease forwards}
+.xbw-status-portrait-image.char-portrait-layer,.custom-xbw-status-portrait-image.char-portrait-layer{position:relative;z-index:1}
+.xbw-status-portrait-image.char-portrait-layer.is-crossfade-in,.custom-xbw-status-portrait-image.char-portrait-layer.is-crossfade-in{animation:xbwPortraitFadeIn .24s ease}
+.xbw-status-shell[data-xbw-custom-height="true"],.xbw-status-root[data-xbw-custom-height="true"],.custom-xbw-status-root[data-xbw-custom-height="true"]{--xbw-status-expanded-h:var(--xbw-portrait-height,min(86dvh,860px))}
+.xbw-status-root[data-xbw-layout="v3"][data-xbw-custom-height="true"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]),.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-custom-height="true"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]){height:var(--xbw-portrait-height);max-height:none}
+.xbw-status-time-wrap,.custom-xbw-status-time-wrap{display:inline-flex;align-items:center;gap:4px;min-width:0;max-width:100%}
+.xbw-status-dock-btn,.custom-xbw-status-dock-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.xbw-status-dock-btn.is-active,.custom-xbw-status-dock-btn.is-active{border-color:var(--xbw-work-accent,#e8cf97);background:linear-gradient(180deg,#342840 0%,#1f1828 100%);color:#fffaf0}
+.xbw-status-dock-badge,.custom-xbw-status-dock-badge{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#e11d48;color:#fff;font-size:10px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums;animation:xbwBadgePulse 2.2s ease infinite}
+.xbw-status-dock-badge[hidden],.custom-xbw-status-dock-badge[hidden]{display:none!important}
+.xbw-status-affection-head,.custom-xbw-status-affection-head{display:inline-flex;align-items:center;gap:4px}
+.xbw-micro-edit-btn,.custom-xbw-micro-edit-btn,.xbw-help-btn,.custom-xbw-help-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;min-height:20px;padding:0;margin:0;border:1px solid rgba(232,207,151,.28);border-radius:999px;background:rgba(24,21,34,.82);color:#e9d5ff;font:700 10.5px/1 inherit;cursor:pointer;flex:0 0 auto;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.xbw-help-btn,.custom-xbw-help-btn{border-color:rgba(125,211,252,.36);color:#bae6fd}
+.xbw-status-root[data-xbw-historical="true"] .xbw-micro-edit-btn,.custom-xbw-status-root[data-xbw-historical="true"] .xbw-micro-edit-btn,.xbw-status-root[data-xbw-historical="true"] .xbw-log-del-btn{display:none!important}
+.xbw-log-item-head,.custom-xbw-log-item-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.xbw-log-del-btn,.custom-xbw-log-del-btn{appearance:none;display:inline-flex;align-items:center;justify-content:center;min-width:22px;min-height:22px;padding:2px 6px;border:1px solid rgba(251,113,133,.36);border-radius:5px;background:rgba(88,18,38,.45);color:#fecdd3;font:700 10.5px/1 inherit;cursor:pointer}
+.xbw-status-options-card,.custom-xbw-status-options-card{margin:0 12px 12px;border:1px solid rgba(232,207,151,.22);border-radius:8px;background:linear-gradient(180deg,rgba(26,23,36,.92) 0%,rgba(14,13,20,.96) 100%);overflow:hidden}
+.xbw-status-options-card[hidden],.custom-xbw-status-options-card[hidden]{display:none!important}
+.xbw-status-options-head,.custom-xbw-status-options-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;border-bottom:1px solid rgba(232,207,151,.14);background:rgba(20,18,28,.88)}
+.xbw-status-options-toggle,.custom-xbw-status-options-toggle{appearance:none;display:inline-flex;align-items:center;gap:6px;padding:3px 6px;border:0;border-radius:6px;background:transparent;color:#f6e7c8;font:700 12.5px/1.2 inherit;cursor:pointer}
+.xbw-status-options-count,.custom-xbw-status-options-count{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:rgba(192,132,252,.22);color:#e9d5ff;font-size:10.5px;font-weight:800}
+.xbw-status-options-hint,.custom-xbw-status-options-hint{color:#9ca3af;font-size:10.5px}
+.xbw-status-options-body,.custom-xbw-status-options-body{display:grid;gap:6px;padding:8px 10px}
+.xbw-status-options-body[hidden],.custom-xbw-status-options-body[hidden]{display:none!important}
+.xbw-opt-row,.custom-xbw-opt-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 9px;border:1px solid rgba(232,207,151,.14);border-radius:7px;background:rgba(15,14,22,.84)}
+.xbw-opt-text,.custom-xbw-opt-text{flex:1 1 auto;min-width:0;font-size:12px;line-height:1.42;color:#f1eef8;overflow-wrap:anywhere}
+.xbw-opt-actions,.custom-xbw-opt-actions{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto}
+.xbw-opt-btn,.custom-xbw-opt-btn{appearance:none;min-height:28px;padding:4px 9px;border:1px solid rgba(192,132,252,.36);border-radius:6px;background:rgba(36,24,52,.78);color:#f3e8ff;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
+.xbw-opt-btn.is-send,.custom-xbw-opt-btn.is-send{border-color:rgba(61,220,151,.5);background:linear-gradient(135deg,#115e4b 0%,#0f766e 100%);color:#ecfdf5}
+#xbw-statusbar-float{position:fixed;left:16px;bottom:18px;z-index:2147482950;width:min(340px,calc(100vw - 16px));border:1px solid rgba(232,207,151,.36);border-radius:12px;background:rgba(14,13,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5f1f8;box-shadow:0 16px 40px rgba(0,0,0,.58);font:12.5px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;touch-action:none}
+#xbw-statusbar-float *{box-sizing:border-box;text-shadow:none!important}
+#xbw-statusbar-float.is-collapsed{width:auto;max-width:calc(100vw - 16px);border-radius:999px}
+#xbw-statusbar-float .xbw-float-drag-handle{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 10px;background:linear-gradient(180deg,rgba(35,30,46,.95),rgba(18,16,26,.95));border-bottom:1px solid rgba(232,207,151,.18);cursor:grab;user-select:none}
+#xbw-statusbar-float.is-collapsed .xbw-float-drag-handle{border-bottom:0;padding:6px 12px}
+#xbw-statusbar-float .xbw-float-title{display:inline-flex;align-items:center;gap:6px;min-width:0;font-weight:700;color:#fbf3e2}
+#xbw-statusbar-float .xbw-float-title span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#xbw-statusbar-float .xbw-float-dot{width:8px;height:8px;border-radius:50%;background:var(--xbw-work-accent,#3ddc97);box-shadow:0 0 8px var(--xbw-work-glow,rgba(61,220,151,.4));flex:0 0 auto}
+#xbw-statusbar-float .xbw-float-body{display:grid;gap:6px;padding:8px 10px}
+#xbw-statusbar-float.is-collapsed .xbw-float-body{display:none}
+#xbw-statusbar-float .xbw-float-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:#cbd5e1}
+#xbw-statusbar-float .xbw-float-party{font-size:11.5px;color:#e9d5ff;overflow-wrap:anywhere}
+#xbw-statusbar-float .xbw-float-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+#xbw-statusbar-float .xbw-float-btn{appearance:none;min-height:26px;padding:3px 8px;border:1px solid rgba(232,207,151,.28);border-radius:6px;background:rgba(28,24,38,.88);color:#f3e8ff;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
+#xbw-wb-float-monitor{position:fixed;right:16px;bottom:18px;z-index:2147482960;width:min(350px,calc(100vw - 16px));border:1px solid rgba(61,220,151,.36);border-radius:12px;background:rgba(12,14,22,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#eef2ff;box-shadow:0 18px 46px rgba(0,0,0,.62);font:12.5px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
+#xbw-wb-float-monitor *{box-sizing:border-box;text-shadow:none!important}
+#xbw-wb-float-monitor .xbw-wb-mon-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(61,220,151,.2);background:linear-gradient(180deg,rgba(16,38,34,.92),rgba(12,14,22,.95));cursor:grab;user-select:none}
+#xbw-wb-float-monitor .xbw-wb-mon-body{display:grid;gap:7px;padding:9px 10px}
+#xbw-wb-float-monitor .xbw-wb-mon-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#xbw-wb-float-monitor .xbw-wb-mon-stat{padding:6px 8px;border:1px solid rgba(139,130,170,.22);border-radius:7px;background:rgba(20,22,34,.84)}
+#xbw-wb-float-monitor .xbw-wb-mon-stat span{display:block;font-size:10.5px;color:#9da5bc}
+#xbw-wb-float-monitor .xbw-wb-mon-stat strong{display:block;font-size:13px;color:#a7f3d0;font-variant-numeric:tabular-nums}
+#xbw-wb-float-monitor .xbw-wb-mon-chips{display:flex;flex-wrap:wrap;gap:5px;max-height:120px;overflow-y:auto}
+#xbw-wb-float-monitor .xbw-wb-mon-chip{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:999px;border:1px solid rgba(61,220,151,.34);background:rgba(14,48,38,.72);color:#d1fae5;font-size:11px}
+#xbw-wb-float-monitor .xbw-wb-mon-chip.is-perm{border-color:rgba(251,191,36,.5);background:rgba(56,36,12,.8);color:#fde68a}
+#xbw-wb-float-monitor .xbw-wb-mon-chip.is-sticky{border-color:rgba(192,132,252,.45);background:rgba(46,24,68,.75);color:#e9d5ff}
+#xbw-console-overlay .xbw-wb-star-btn{appearance:none;min-height:30px;padding:4px 8px;border:1px solid rgba(251,191,36,.32);border-radius:6px;background:rgba(24,20,14,.78);color:#cbd5e1;font:700 12px/1 inherit;cursor:pointer}
+#xbw-console-overlay .xbw-wb-star-btn.is-starred{border-color:#fbbf24;background:rgba(120,53,15,.72);color:#fde047}
+#xbw-console-overlay .xbw-plot-undo-banner,#xbw-console-overlay .xbw-plot-trans-banner{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:10px;border:1px solid rgba(251,191,36,.48);background:linear-gradient(135deg,rgba(54,36,14,.84),rgba(24,20,34,.9));color:#fef3c7}
+#xbw-console-overlay .xbw-plot-trans-banner{border-color:rgba(56,189,248,.46);background:linear-gradient(135deg,rgba(12,42,64,.84),rgba(18,22,36,.9));color:#e0f2fe}
+#xbw-console-overlay .xbw-vis-progress-wrap{display:grid;gap:6px;padding:10px 12px;border:1px solid rgba(139,130,170,.24);border-radius:10px;background:#0c0e17}
+#xbw-console-overlay #xbw-portrait-cache-progress{width:100%;height:10px;border-radius:999px;accent-color:#3ddc97;background:#1b1e2e}
+.xbw-status-log-head,.custom-xbw-status-log-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#xbw-wb-float-monitor .xbw-wb-mon-list{font-size:11.5px;color:#cbd5e1;line-height:1.4}
+#xbw-micro-edit-popover,#xbw-help-popover{position:fixed;z-index:2147483060;width:min(320px,calc(100vw - 20px));padding:12px;border:1px solid rgba(232,207,151,.36);border-radius:11px;background:rgba(15,14,22,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5f1f8;box-shadow:0 18px 48px rgba(0,0,0,.68);font:12.5px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;animation:xbwPopoverPop .16s ease}
+#xbw-micro-edit-popover *,#xbw-help-popover *{box-sizing:border-box;text-shadow:none!important}
+#xbw-micro-edit-popover .xbw-me-title,#xbw-help-popover .xbw-me-title{font-weight:800;color:#f6e7c8;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
+#xbw-micro-edit-popover input{width:100%;min-height:36px;padding:7px 10px;border:1px solid rgba(138,174,224,.34);border-radius:8px;background:#0b0d15;color:#f5f1f8;font:13px/1.3 inherit;margin-bottom:8px}
+#xbw-micro-edit-popover .xbw-me-actions{display:flex;justify-content:flex-end;gap:6px}
+@media (hover:hover){
+.xbw-micro-edit-btn:hover,.custom-xbw-micro-edit-btn:hover{border-color:var(--xbw-work-accent,#e8cf97);background:rgba(52,38,72,.9);color:#fff}
+.xbw-help-btn:hover,.custom-xbw-help-btn:hover{border-color:#7dd3fc;background:rgba(16,52,78,.9);color:#fff}
+.xbw-opt-btn:hover,.custom-xbw-opt-btn:hover{border-color:#d8b4fe;background:rgba(66,38,98,.92);color:#fff}
+.xbw-opt-btn.is-send:hover,.custom-xbw-opt-btn.is-send:hover{border-color:#3ddc97;background:linear-gradient(135deg,#157a60 0%,#148f85 100%);color:#fff}
+#xbw-statusbar-float .xbw-float-btn:hover{border-color:var(--xbw-work-accent,#e8cf97);color:#fff}
+#xbw-console-overlay .xbw-wb-star-btn:hover{border-color:#fbbf24;color:#fde68a}
+}
+@media (hover:none) and (pointer:coarse){
+.xbw-console-overlay,.xbw-status-ui-toggle,.custom-xbw-status-ui-toggle,.xbw-status-root.has-portrait .xbw-status-scroll>*,.xbw-status-root.has-portrait .xbw-status-status-content>*,.xbw-status-root.has-custom-bg .xbw-status-topbar,.xbw-status-root.has-custom-bg .xbw-status-relation-rail,.xbw-status-root.has-custom-bg .xbw-status-current,.xbw-status-root.has-custom-bg .xbw-status-metric,.xbw-status-root.has-custom-bg .xbw-status-section,.xbw-status-root.has-custom-bg .xbw-status-footer,#xbw-image-lightbox,#xbw-image-lightbox .xbw-lb-nav,#xbw-statusbar-float,#xbw-wb-float-monitor,#xbw-micro-edit-popover,#xbw-help-popover,#xbw-console-overlay .xbw-vis-tag,#xbw-console-overlay .xbw-vis-bg-preview-hud{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.xbw-console-overlay{background:rgba(5,6,12,.9)}
+#xbw-statusbar-float,#xbw-wb-float-monitor,#xbw-micro-edit-popover,#xbw-help-popover{background:rgba(13,12,20,.97)}
+.xbw-status-root.has-portrait .xbw-status-status-content>*,.xbw-status-root.has-custom-bg .xbw-status-section{background:rgba(15,14,22,.88)}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar .xbw-status-quick-button:hover,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-tab:hover{transform:none}
+}
+@media (max-width:560px){
+#xbw-console-overlay{align-items:flex-end;padding:0}
+#xbw-console-overlay .xbw-console-modal{width:100vw;max-width:100vw;max-height:88dvh;border-radius:16px 16px 0 0;border-bottom:0;animation:xbwSheetSlideUp .22s cubic-bezier(.22,1,.36,1)}
+}
+@media (max-width:440px){
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar{padding:8px}
+.xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
+.xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions .xbw-status-quick-button,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions .custom-xbw-status-quick-button{min-width:44px;min-height:44px;padding:6px 4px;font-size:11px;justify-content:center}
+.xbw-status-root[data-xbw-collapsed="true"] .xbw-status-quick-actions .xbw-status-quick-button,.custom-xbw-status-root[data-xbw-collapsed="true"] .custom-xbw-status-quick-actions .custom-xbw-status-quick-button{min-width:44px;min-height:44px}
+.xbw-status-chip,.custom-xbw-status-chip,.xbw-status-subtab,.custom-xbw-status-subtab,.xbw-opt-btn,.custom-xbw-opt-btn,#xbw-console-overlay .xbw-console-button,#xbw-console-overlay .xbw-console-close,#xbw-statusbar-float .xbw-float-btn,#xbw-console-overlay .xbw-wb-star-btn{min-width:44px;min-height:44px}
+.xbw-micro-edit-btn,.custom-xbw-micro-edit-btn,.xbw-help-btn,.custom-xbw-help-btn,.xbw-log-del-btn,.custom-xbw-log-del-btn{min-width:44px;min-height:44px;width:auto;height:auto;padding:4px 8px}
+.xbw-opt-row,.custom-xbw-opt-row{flex-direction:column;align-items:stretch}
+.xbw-opt-actions,.custom-xbw-opt-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+.xbw-status-options-card,.custom-xbw-status-options-card{margin:0 8px 10px}
+}
+@media (prefers-reduced-motion:reduce){
+.xbw-status-portrait-image,.custom-xbw-status-portrait-image,.xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out,.xbw-status-portrait-image.char-portrait-layer.is-crossfade-in,.xbw-status-dock-badge,#xbw-console-overlay .xbw-console-modal,#xbw-micro-edit-popover,#xbw-help-popover{animation:none!important;transition:none!important}
+}
 `;
 
   const safeText = value => String(value ?? '');
@@ -2602,17 +2754,66 @@
     }
   }
 
+  function clampPortraitHeightValue(val) {
+    const num = Number(val);
+    if (!Number.isFinite(num) || num <= 0) return 0;
+    return Math.max(190, Math.min(760, Math.round(num)));
+  }
+
+  function applyPortraitHeightToRoots() {
+    const h = clampPortraitHeightValue(consolePortraitHeight);
+    $$(DOC, `${STATUS_ROOT_SELECTOR}, .xbw-status-shell`).forEach(el => {
+      if (h > 0) {
+        el.dataset.xbwCustomHeight = 'true';
+        el.style?.setProperty?.('--xbw-portrait-height', `${h}px`);
+      } else {
+        delete el.dataset.xbwCustomHeight;
+        el.style?.removeProperty?.('--xbw-portrait-height');
+      }
+    });
+  }
+
   function loadConsoleSettings() {
     try {
       const parsed = JSON.parse(HOST.localStorage.getItem(SETTINGS_KEY) || '{}');
       autoEnabled = parsed.autoEnabled !== false;
+      consolePortraitHeight = clampPortraitHeightValue(parsed.portraitHeight);
+      floatHudEnabled = parsed.floatHudEnabled === true;
+      floatHudCollapsed = parsed.floatHudCollapsed === true;
+      floatHudPos = parsed.floatHudPos && Number.isFinite(Number(parsed.floatHudPos.x)) && Number.isFinite(Number(parsed.floatHudPos.y))
+        ? { x: Math.round(Number(parsed.floatHudPos.x)), y: Math.round(Number(parsed.floatHudPos.y)) }
+        : null;
+      wbMonitorEnabled = parsed.wbMonitorEnabled === true;
+      wbMonitorPos = parsed.wbMonitorPos && Number.isFinite(Number(parsed.wbMonitorPos.x)) && Number.isFinite(Number(parsed.wbMonitorPos.y))
+        ? { x: Math.round(Number(parsed.wbMonitorPos.x)), y: Math.round(Number(parsed.wbMonitorPos.y)) }
+        : null;
+      const rawSticky = Number(parsed.wbStickyTurns);
+      wbStickyTurns = Number.isFinite(rawSticky) ? Math.max(0, Math.min(5, Math.round(rawSticky))) : 2;
     } catch {
       autoEnabled = true;
+      consolePortraitHeight = 0;
+      floatHudEnabled = false;
+      floatHudCollapsed = false;
+      floatHudPos = null;
+      wbMonitorEnabled = false;
+      wbMonitorPos = null;
+      wbStickyTurns = 2;
     }
   }
 
   function saveConsoleSettings() {
-    HOST.localStorage.setItem(SETTINGS_KEY, JSON.stringify({ autoEnabled }));
+    try {
+      HOST.localStorage.setItem(SETTINGS_KEY, JSON.stringify({
+        autoEnabled,
+        portraitHeight: consolePortraitHeight,
+        floatHudEnabled,
+        floatHudCollapsed,
+        floatHudPos,
+        wbMonitorEnabled,
+        wbMonitorPos,
+        wbStickyTurns,
+      }));
+    } catch {}
   }
 
   function ensureCardRegexAllowed() {
@@ -2749,7 +2950,86 @@
 
   let overlayKeydownHandler = null;
 
+  function applySwipeFirewall(target, { alwaysStopTouchMove = false } = {}) {
+    if (!target) return target;
+    target.setAttribute?.('data-swipe-ignore', 'true');
+    target.setAttribute?.('data-swipe-threshold', '999999');
+    if (SWIPE_FIREWALL_BOUND.has(target) || typeof target.addEventListener !== 'function') return target;
+    SWIPE_FIREWALL_BOUND.add(target);
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+    let sawHorizontal = false;
+    const readPoint = ev => {
+      const t = ev?.touches?.[0] || ev?.changedTouches?.[0] || ev;
+      return { x: Number(t?.clientX) || 0, y: Number(t?.clientY) || 0 };
+    };
+    const isProtectedSubtarget = el => Boolean(
+      alwaysStopTouchMove
+      || el?.closest?.('.xbw-status-rail-items, .custom-xbw-status-rail-items, input[type="range"], .xbw-console-modal, #xbw-statusbar-float, #xbw-wb-float-monitor, .xbw-status-options-card, #xbw-micro-edit-popover, #xbw-help-popover'),
+    );
+    const onStart = ev => {
+      const pt = readPoint(ev);
+      startX = pt.x;
+      startY = pt.y;
+      tracking = true;
+      sawHorizontal = false;
+      if (isProtectedSubtarget(ev?.target)) {
+        ev?.stopPropagation?.();
+      }
+    };
+    const onMove = ev => {
+      if (!tracking && !isProtectedSubtarget(ev?.target)) return;
+      const pt = readPoint(ev);
+      const dx = Math.abs(pt.x - startX);
+      const dy = Math.abs(pt.y - startY);
+      const horizontal = dx > 4 && dx >= dy;
+      if (horizontal) sawHorizontal = true;
+      if (isProtectedSubtarget(ev?.target) || horizontal) {
+        ev?.stopPropagation?.();
+      }
+    };
+    const onEnd = ev => {
+      if (tracking && (sawHorizontal || isProtectedSubtarget(ev?.target))) {
+        ev?.stopPropagation?.();
+      }
+      tracking = false;
+      sawHorizontal = false;
+    };
+    const stopSwipeEvent = ev => {
+      ev?.stopPropagation?.();
+    };
+    target.addEventListener('touchstart', onStart, { passive: true });
+    target.addEventListener('touchmove', onMove, { passive: true });
+    target.addEventListener('touchend', onEnd, { passive: true });
+    target.addEventListener('pointerdown', onStart, { passive: true });
+    target.addEventListener('pointermove', onMove, { passive: true });
+    target.addEventListener('pointerup', onEnd, { passive: true });
+    ['swipeleft', 'swiperight', 'swiped-left', 'swiped-right'].forEach(evName => {
+      target.addEventListener(evName, stopSwipeEvent);
+    });
+    return target;
+  }
+
+  function closeMicroEditPopover() {
+    if (typeof activeMicroEditCleanup === 'function') {
+      try { activeMicroEditCleanup(); } catch {}
+      activeMicroEditCleanup = null;
+    }
+    DOC.getElementById(MICRO_EDIT_POPOVER_ID)?.remove();
+  }
+
+  function closeHelpPopover() {
+    if (typeof activeHelpCleanup === 'function') {
+      try { activeHelpCleanup(); } catch {}
+      activeHelpCleanup = null;
+    }
+    DOC.getElementById(HELP_POPOVER_ID)?.remove();
+  }
+
   function closeOverlay() {
+    closeMicroEditPopover();
+    closeHelpPopover();
     if (overlayKeydownHandler) {
       DOC.removeEventListener('keydown', overlayKeydownHandler);
       overlayKeydownHandler = null;
@@ -2763,6 +3043,7 @@
     const overlay = DOC.createElement('div');
     overlay.id = OVERLAY_ID;
     overlay.className = 'xbw-console-overlay';
+    applySwipeFirewall(overlay, { alwaysStopTouchMove: true });
     const activeState = lastKnownStatusState() || currentState();
     const workId = applyWorkThemeTokens(overlay, resolveUiWorkId(activeState?.世界));
 
@@ -2771,6 +3052,7 @@
     modal.setAttribute('role', 'dialog');
     modal.setAttribute('aria-modal', 'true');
     modal.setAttribute('aria-label', safeText(title));
+    applySwipeFirewall(modal, { alwaysStopTouchMove: true });
 
     const header = DOC.createElement('header');
     header.className = 'xbw-console-header';
@@ -3894,7 +4176,11 @@
 
   function ensurePlayerHoldingsObj(st) {
     st.持有 ??= {};
-    if (st.持有.金钱 === undefined || st.持有.金钱 === null) st.持有.金钱 = 1500;
+    if (st.持有.金钱 === undefined || st.持有.金钱 === null) {
+      st.持有.金钱 = typeof st.持有.货币 === 'number' && Number.isFinite(st.持有.货币)
+        ? Math.max(0, Math.round(st.持有.货币))
+        : 1500;
+    }
     st.持有.硬通货 ??= {};
     if (st.持有.硬通货.诺彭金币 === undefined) st.持有.硬通货.诺彭金币 = 0;
     if (st.持有.硬通货.以太结晶 === undefined) st.持有.硬通货.以太结晶 = 0;
@@ -4001,6 +4287,54 @@
 
   async function adjustCharacterMoney(opts = {}) {
     return adjustCharacterCurrency({ ...opts, currencyId: opts.currencyId || '信用点' });
+  }
+
+  /** Atomically adjust player MVU currency (信用点/金钱 or 硬通货), clamped >= 0. */
+  async function adjustPlayerCurrency(deltaOrOpts, reasonArg = '', extraOpts = null) {
+    const opts = deltaOrOpts && typeof deltaOrOpts === 'object' && !Array.isArray(deltaOrOpts)
+      ? deltaOrOpts
+      : { delta: deltaOrOpts, reason: reasonArg, ...(extraOpts && typeof extraOpts === 'object' ? extraOpts : {}) };
+    const rawDelta = Number(opts.delta);
+    const amt = Number.isFinite(rawDelta) ? Math.trunc(rawDelta) : 0;
+    const currencyId = normalizeCurrencyId(opts.currencyId || opts.currency || '信用点');
+    const reason = safeText(opts.reason ?? opts.summary ?? '').trim().slice(0, 120);
+    if (!isSafeObjectKey(currencyId)) {
+      return { ok: false, before: 0, after: 0, delta: 0, reason: '币种无效' };
+    }
+    if (!amt) {
+      const cur = getCharacterCurrency(PLAYER_CHARACTER_ID, currencyId);
+      return { ok: false, before: cur, after: cur, delta: 0, currencyId, balance: cur, reason: '数量无效' };
+    }
+    const res = await adjustCharacterCurrency({
+      roleId: PLAYER_CHARACTER_ID,
+      currencyId,
+      delta: amt,
+      summary: reason,
+      gameTime: safeText(opts.gameTime).trim(),
+      allowClamp: true,
+    });
+    if (!res?.ok) {
+      const cur = Number.isFinite(Number(res?.balance)) ? Number(res.balance) : 0;
+      return {
+        ok: false,
+        before: Number.isFinite(Number(res?.prevBalance)) ? Number(res.prevBalance) : cur,
+        after: cur,
+        delta: 0,
+        currencyId,
+        balance: cur,
+        reason: safeText(res?.reason || '调整货币失败'),
+      };
+    }
+    const before = Number(res.prevBalance) || 0;
+    const after = Number(res.balance) || 0;
+    return {
+      ok: true,
+      before,
+      after,
+      delta: after - before,
+      currencyId,
+      balance: after,
+    };
   }
 
   async function transferCurrencyBetweenCharacters({
@@ -4354,7 +4688,11 @@
             <div class="xbw-status-subtitle" data-field="characterSubtitle">身份、阵营与所在地点</div>
           </div>
           <div class="xbw-status-affection">
-            <span>好感度</span>
+            <div class="xbw-status-affection-head">
+              <span>好感度</span>
+              <button type="button" class="xbw-micro-edit-btn" data-xbw-micro-edit="affection" title="调整好感度" aria-label="调整好感度">✎</button>
+              <button type="button" class="xbw-help-btn" data-xbw-help="micro-edit" title="什么是原地轻编辑？" aria-label="原地轻编辑说明">?</button>
+            </div>
             <strong data-field="characterAffection">--</strong>
             <span class="xbw-status-affection-stage" data-field="characterRelationshipStage">阶段未记录</span>
           </div>
@@ -4439,7 +4777,8 @@
   function statusBarMarkup() {
     return `
       <div class="xbw-status-portrait-stage" data-field="portraitStage" aria-hidden="true">
-        <img class="xbw-status-portrait-image" data-field="portrait" alt="" decoding="async" referrerpolicy="no-referrer">
+        <img class="xbw-status-portrait-image char-portrait-layer-prev" data-field="portraitPrev" alt="" decoding="async" referrerpolicy="no-referrer" hidden>
+        <img class="xbw-status-portrait-image char-portrait-layer" data-field="portrait" alt="" decoding="async" referrerpolicy="no-referrer">
         <span class="xbw-status-portrait-scrim"></span>
       </div>
       <button type="button" class="xbw-status-quick-button xbw-status-ui-toggle xbw-status-ui-restore" data-xbw-status-action="toggle-ui" aria-pressed="false" aria-label="显示状态栏界面">
@@ -4451,11 +4790,22 @@
           <span class="xbw-status-emblem" data-field="workEmblem" aria-hidden="true"><img class="xbw-status-emblem-image" data-field="workEmblemImg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" hidden></span>
           <span class="xbw-status-pin">●</span>
           <strong class="xbw-status-location" data-field="location">未记录地点</strong>
+          <button type="button" class="xbw-micro-edit-btn" data-xbw-micro-edit="location" title="编辑当前地点" aria-label="编辑当前地点">✎</button>
         </div>
         <div class="xbw-status-world-meta">
-          <span class="xbw-status-time" data-field="time">时间未知</span>
+          <span class="xbw-status-time-wrap">
+            <span class="xbw-status-time" data-field="time">时间未知</span>
+            <button type="button" class="xbw-micro-edit-btn" data-xbw-micro-edit="time" title="编辑当前时间" aria-label="编辑当前时间">✎</button>
+          </span>
           <span class="xbw-status-mode" data-field="mode">主线</span>
           <div class="xbw-status-quick-actions" aria-label="快捷修改">
+            <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="open-phone" aria-label="打开以太终端（小手机）" title="打开以太终端（小手机）">
+              <span>终端</span>
+              <span class="xbw-status-dock-badge" data-field="phoneUnreadBadge" hidden>0</span>
+            </button>
+            <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="open-plot" aria-label="打开剧情控制台" title="打开剧情控制台">剧情台</button>
+            <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="open-worldbook" aria-label="打开世界书控制" title="打开世界书控制">世界书</button>
+            <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="toggle-float" aria-pressed="false" aria-label="切换悬浮迷你胶囊" title="切换悬浮迷你胶囊 HUD">悬浮</button>
             <button type="button" class="xbw-status-quick-button xbw-status-ui-toggle" data-xbw-status-action="toggle-ui" aria-pressed="false" aria-label="隐藏状态栏界面，仅查看角色立绘">
               <span>UI</span>
               <span data-field="uiToggleLabel">隐藏界面</span>
@@ -4474,7 +4824,7 @@
         </section>
         <section class="xbw-status-pane" data-xbw-pane="status">
           <div class="xbw-status-relation-rail">
-            <div class="xbw-status-rail-items" data-field="relationRail"></div>
+            <div class="xbw-status-rail-items" data-field="relationRail" data-swipe-ignore="true"></div>
           </div>
           ${characterStatusPaneMarkup()}
         </section>
@@ -4511,6 +4861,17 @@
           </section>
         </section>
       </div>
+      <section class="xbw-status-options-card" data-field="actionOptionsCard" data-swipe-ignore="true" hidden>
+        <div class="xbw-status-options-head">
+          <button type="button" class="xbw-status-options-toggle" data-xbw-status-action="toggle-options-card" aria-expanded="true">
+            <span>⚡ 快捷行动选项</span>
+            <span class="xbw-status-options-count" data-field="actionOptionsCount">0</span>
+            <span class="xbw-status-options-chevron" aria-hidden="true">▴</span>
+          </button>
+          <span class="xbw-status-options-hint">采集自最新回复</span>
+        </div>
+        <div class="xbw-status-options-body" data-field="actionOptionsList"></div>
+      </section>
       </div>
       <nav class="xbw-status-footer" style="--xbw-status-tab-count:${STATUS_TABS.length}" aria-label="状态栏分区">
         ${STATUS_TABS.map(([id, icon, label]) => `
@@ -4698,7 +5059,11 @@
     const nodes = [frame, infoCol];
     if (withAffection) {
       nodes.push(createStatusEl('div', 'xbw-status-affection', null, [
-        createStatusEl('span', '', { text: '好感度' }),
+        createStatusEl('div', 'xbw-status-affection-head', null, [
+          createStatusEl('span', '', { text: '好感度' }),
+          createStatusEl('button', 'xbw-micro-edit-btn', { type: 'button', 'data-xbw-micro-edit': 'affection', title: '调整好感度', 'aria-label': '调整好感度', text: '✎' }),
+          createStatusEl('button', 'xbw-help-btn', { type: 'button', 'data-xbw-help': 'micro-edit', title: '什么是原地轻编辑？', 'aria-label': '原地轻编辑说明', text: '?' }),
+        ]),
         createStatusEl('strong', '', { 'data-field': 'characterAffection', text: '--' }),
         createStatusEl('span', 'xbw-status-affection-stage', { 'data-field': 'characterRelationshipStage', text: '阶段未记录' }),
       ]));
@@ -4717,7 +5082,8 @@
     ];
 
     const portraitStage = createStatusEl('div', 'xbw-status-portrait-stage', { 'data-field': 'portraitStage', 'aria-hidden': 'true' }, [
-      createStatusEl('img', 'xbw-status-portrait-image', { 'data-field': 'portrait', alt: '', decoding: 'async', referrerpolicy: 'no-referrer' }),
+      createStatusEl('img', 'xbw-status-portrait-image char-portrait-layer-prev', { 'data-field': 'portraitPrev', alt: '', decoding: 'async', referrerpolicy: 'no-referrer', hidden: true }),
+      createStatusEl('img', 'xbw-status-portrait-image char-portrait-layer', { 'data-field': 'portrait', alt: '', decoding: 'async', referrerpolicy: 'no-referrer' }),
       createStatusEl('span', 'xbw-status-portrait-scrim'),
     ]);
 
@@ -4745,11 +5111,46 @@
         ]),
         createStatusEl('span', 'xbw-status-pin', { text: '●' }),
         createStatusEl('strong', 'xbw-status-location', { 'data-field': 'location', text: '未记录地点' }),
+        createStatusEl('button', 'xbw-micro-edit-btn', { type: 'button', 'data-xbw-micro-edit': 'location', title: '编辑当前地点', 'aria-label': '编辑当前地点', text: '✎' }),
       ]),
       createStatusEl('div', 'xbw-status-world-meta', null, [
-        createStatusEl('span', 'xbw-status-time', { 'data-field': 'time', text: '时间未知' }),
+        createStatusEl('span', 'xbw-status-time-wrap', null, [
+          createStatusEl('span', 'xbw-status-time', { 'data-field': 'time', text: '时间未知' }),
+          createStatusEl('button', 'xbw-micro-edit-btn', { type: 'button', 'data-xbw-micro-edit': 'time', title: '编辑当前时间', 'aria-label': '编辑当前时间', text: '✎' }),
+        ]),
         createStatusEl('span', 'xbw-status-mode', { 'data-field': 'mode', text: '主线' }),
         createStatusEl('div', 'xbw-status-quick-actions', { 'aria-label': '快捷修改' }, [
+          createStatusEl('button', 'xbw-status-quick-button xbw-status-dock-btn', {
+            type: 'button',
+            'data-xbw-status-action': 'open-phone',
+            'aria-label': '打开以太终端（小手机）',
+            title: '打开以太终端（小手机）',
+          }, [
+            createStatusEl('span', '', { text: '终端' }),
+            createStatusEl('span', 'xbw-status-dock-badge', { 'data-field': 'phoneUnreadBadge', hidden: true, text: '0' }),
+          ]),
+          createStatusEl('button', 'xbw-status-quick-button xbw-status-dock-btn', {
+            type: 'button',
+            'data-xbw-status-action': 'open-plot',
+            'aria-label': '打开剧情控制台',
+            title: '打开剧情控制台',
+            text: '剧情台',
+          }),
+          createStatusEl('button', 'xbw-status-quick-button xbw-status-dock-btn', {
+            type: 'button',
+            'data-xbw-status-action': 'open-worldbook',
+            'aria-label': '打开世界书控制',
+            title: '打开世界书控制',
+            text: '世界书',
+          }),
+          createStatusEl('button', 'xbw-status-quick-button xbw-status-dock-btn', {
+            type: 'button',
+            'data-xbw-status-action': 'toggle-float',
+            'aria-pressed': floatHudEnabled ? 'true' : 'false',
+            'aria-label': '切换悬浮迷你胶囊',
+            title: '切换悬浮迷你胶囊 HUD',
+            text: '悬浮',
+          }),
           createStatusEl('button', 'xbw-status-quick-button xbw-status-ui-toggle', {
             type: 'button',
             'data-xbw-status-action': 'toggle-ui',
@@ -4880,18 +5281,31 @@
       createStatusSection('世界线变化', createStatusEl('div', 'xbw-status-list', { 'data-field': 'worldlineChanges' })),
     ]);
 
+    const optionsCard = createStatusEl('section', 'xbw-status-options-card', { 'data-field': 'actionOptionsCard', 'data-swipe-ignore': 'true', hidden: true }, [
+      createStatusEl('div', 'xbw-status-options-head', null, [
+        createStatusEl('button', 'xbw-status-options-toggle', { type: 'button', 'data-xbw-status-action': 'toggle-options-card', 'aria-expanded': 'true' }, [
+          createStatusEl('span', '', { text: '⚡ 快捷行动选项' }),
+          createStatusEl('span', 'xbw-status-options-count', { 'data-field': 'actionOptionsCount', text: '0' }),
+          createStatusEl('span', 'xbw-status-options-chevron', { 'aria-hidden': 'true', text: '▴' }),
+        ]),
+        createStatusEl('span', 'xbw-status-options-hint', { text: '采集自最新回复' }),
+      ]),
+      createStatusEl('div', 'xbw-status-options-body', { 'data-field': 'actionOptionsList' }),
+    ]);
+
     const scroll = createStatusEl('div', 'xbw-status-scroll', null, [
       createStatusEl('div', 'xbw-status-panes', null, [
         createStatusEl('section', 'xbw-status-pane', { 'data-xbw-pane': 'player', hidden: true }, [playerContent]),
         createStatusEl('section', 'xbw-status-pane', { 'data-xbw-pane': 'status' }, [
           createStatusEl('div', 'xbw-status-relation-rail', null, [
-            createStatusEl('div', 'xbw-status-rail-items', { 'data-field': 'relationRail' }),
+            createStatusEl('div', 'xbw-status-rail-items', { 'data-field': 'relationRail', 'data-swipe-ignore': 'true' }),
           ]),
           statusContent,
         ]),
         createStatusEl('section', 'xbw-status-pane', { 'data-xbw-pane': 'inventory', hidden: true }),
         storyPane,
       ]),
+      optionsCard,
     ]);
 
     const footer = createStatusEl('nav', 'xbw-status-footer', { 'aria-label': '状态栏分区' }, STATUS_TABS.map(([id, icon, label]) => createStatusEl('button', `xbw-status-tab${id === 'status' ? ' is-active' : ''}`, {
@@ -5610,6 +6024,7 @@
     lb.setAttribute('role', 'dialog');
     lb.setAttribute('aria-modal', 'true');
     lb.setAttribute('aria-label', title);
+    applySwipeFirewall(lb, { alwaysStopTouchMove: true });
 
     const bar = DOC.createElement('div');
     bar.className = 'xbw-lb-bar';
@@ -6199,6 +6614,47 @@
     return { url, candidates };
   }
 
+  function clearPortraitPrevLayer(node) {
+    const stage = node?.dataset?.field === 'portrait'
+      ? node.closest?.('[data-field="portraitStage"]')
+      : null;
+    const prevLayer = stage?.querySelector?.('.char-portrait-layer-prev, [data-field="portraitPrev"]');
+    if (!prevLayer) return;
+    delete prevLayer.dataset.xbwPrevToken;
+    prevLayer.classList?.remove?.('is-fading-out');
+    prevLayer.hidden = true;
+    prevLayer.removeAttribute('src');
+  }
+
+  function triggerPortraitCrossfade(node, token) {
+    if (node?.dataset?.field !== 'portrait') return false;
+    const stage = node.closest?.('[data-field="portraitStage"]');
+    const prevLayer = stage?.querySelector?.('.char-portrait-layer-prev, [data-field="portraitPrev"]');
+    if (!prevLayer) return false;
+    const prevSrc = node.currentSrc || node.getAttribute?.('src') || '';
+    if (!prevSrc || node.hidden || node.classList?.contains?.('xbw-img-pending')) {
+      clearPortraitPrevLayer(node);
+      return false;
+    }
+    prevLayer.dataset.xbwPrevToken = token;
+    prevLayer.classList?.remove?.('is-fading-out');
+    if (prevLayer.getAttribute('src') !== prevSrc) prevLayer.src = prevSrc;
+    prevLayer.hidden = false;
+    prevLayer.classList?.add?.('is-fading-out');
+    const clearFn = () => {
+      if (prevLayer.dataset.xbwPrevToken !== token) return;
+      prevLayer.classList?.remove?.('is-fading-out');
+      prevLayer.hidden = true;
+      prevLayer.removeAttribute('src');
+    };
+    if (typeof HOST.setTimeout === 'function') {
+      HOST.setTimeout(clearFn, 280);
+    } else {
+      clearFn();
+    }
+    return true;
+  }
+
   function setStatusImage(node, source, alt) {
     if (!node) return false;
     const isAvatar = node.dataset?.field === 'avatar'
@@ -6208,9 +6664,10 @@
     const failed = getActiveStatusFailedSet(node);
     const next = candidates.find(candidate => !failed.has(candidate)) || '';
     if (!next) {
+      clearPortraitPrevLayer(node);
       statusImgSeq += 1;
       node.dataset.xbwImgToken = String(statusImgSeq);
-      node.classList?.remove?.('xbw-img-pending');
+      node.classList?.remove?.('xbw-img-pending', 'is-crossfade-in');
       delete node.dataset.xbwActiveCand;
       node.hidden = true;
       node.alt = '';
@@ -6241,15 +6698,28 @@
 
     statusImgSeq += 1;
     const token = String(statusImgSeq);
+    const didCrossfade = node.dataset.xbwSource !== url && triggerPortraitCrossfade(node, token);
     node.dataset.xbwImgToken = token;
     node.dataset.xbwSource = url;
     node.dataset.xbwActiveCand = next;
     node.alt = alt;
     node.hidden = false;
 
+    const pulseCrossfadeIn = () => {
+      if (!didCrossfade || node.dataset?.field !== 'portrait') return;
+      node.classList?.remove?.('is-crossfade-in');
+      node.classList?.add?.('is-crossfade-in');
+      if (typeof HOST.setTimeout === 'function') {
+        HOST.setTimeout(() => {
+          if (node.dataset.xbwImgToken === token) node.classList?.remove?.('is-crossfade-in');
+        }, 280);
+      }
+    };
+
     if (isHot) {
       node.classList?.remove?.('xbw-img-pending');
       if (node.getAttribute('src') !== targetSrc) node.src = targetSrc;
+      pulseCrossfadeIn();
       return true;
     }
 
@@ -6268,6 +6738,7 @@
         if (node.dataset.xbwImgToken !== token || node.dataset.xbwSource !== url) return;
         mediaCache.markWarm(next);
         node.classList?.remove?.('xbw-img-pending');
+        pulseCrossfadeIn();
         const ownerRoot = node.closest?.(STATUS_ROOT_SELECTOR);
         if (ownerRoot && (node.dataset.field === 'portrait' || node.dataset.field === 'bgImage')) {
           syncStatusUiHiddenHeight(ownerRoot);
@@ -6292,6 +6763,7 @@
       finish();
     }).catch(() => {
       if (node.dataset.xbwImgToken !== token || node.dataset.xbwSource !== url) return;
+      clearPortraitPrevLayer(node);
       mediaCache.evict(next);
       recordStatusFailedUrl(node, next);
       setStatusImage(node, source, alt);
@@ -6355,6 +6827,27 @@
 
   function ensureCustomVisualStatusNodes(root) {
     if (!root) return;
+    applySwipeFirewall(root);
+    const portraitStage = root.querySelector('[data-field="portraitStage"]');
+    if (portraitStage) {
+      const portraitImg = portraitStage.querySelector('[data-field="portrait"]');
+      if (portraitImg) {
+        portraitImg.classList.add('char-portrait-layer');
+        if (!portraitStage.querySelector('.char-portrait-layer-prev, [data-field="portraitPrev"]')) {
+          const prevImg = DOC.createElement('img');
+          prevImg.className = 'xbw-status-portrait-image char-portrait-layer-prev';
+          prevImg.dataset.field = 'portraitPrev';
+          prevImg.alt = '';
+          prevImg.decoding = 'async';
+          prevImg.referrerPolicy = 'no-referrer';
+          prevImg.hidden = true;
+          portraitStage.insertBefore(prevImg, portraitImg);
+        }
+      }
+    }
+    const rail = root.querySelector('[data-field="relationRail"]');
+    if (rail) applySwipeFirewall(rail, { alwaysStopTouchMove: true });
+
     let bgStage = root.querySelector('[data-field="bgStage"]');
     if (!bgStage || !bgStage.querySelector('[data-field="bgImage"]') || !bgStage.querySelector('[data-field="bgScrim"]')) {
       if (!bgStage) {
@@ -6378,11 +6871,137 @@
       bgStage.append(bgImg, bgScrim);
     }
     ensureWorkEmblemNode(root);
+
+    const locWrap = root.querySelector('.xbw-status-location-wrap, .custom-xbw-status-location-wrap');
+    if (locWrap && !locWrap.querySelector('[data-xbw-micro-edit="location"]')) {
+      const locEditBtn = DOC.createElement('button');
+      locEditBtn.type = 'button';
+      locEditBtn.className = 'xbw-micro-edit-btn';
+      locEditBtn.dataset.xbwMicroEdit = 'location';
+      locEditBtn.title = '编辑当前地点';
+      locEditBtn.setAttribute('aria-label', '编辑当前地点');
+      locEditBtn.textContent = '✎';
+      locWrap.append(locEditBtn);
+    }
+    const worldMeta = root.querySelector('.xbw-status-world-meta, .custom-xbw-status-world-meta');
+    if (worldMeta) {
+      const timeEl = worldMeta.querySelector('[data-field="time"]');
+      if (timeEl && !timeEl.closest('.xbw-status-time-wrap')) {
+        const timeWrap = DOC.createElement('span');
+        timeWrap.className = 'xbw-status-time-wrap';
+        timeEl.parentNode?.insertBefore(timeWrap, timeEl);
+        timeWrap.append(timeEl);
+      }
+      const timeWrap = worldMeta.querySelector('.xbw-status-time-wrap');
+      if (timeWrap && !timeWrap.querySelector('[data-xbw-micro-edit="time"]')) {
+        const timeEditBtn = DOC.createElement('button');
+        timeEditBtn.type = 'button';
+        timeEditBtn.className = 'xbw-micro-edit-btn';
+        timeEditBtn.dataset.xbwMicroEdit = 'time';
+        timeEditBtn.title = '编辑当前时间';
+        timeEditBtn.setAttribute('aria-label', '编辑当前时间');
+        timeEditBtn.textContent = '✎';
+        timeWrap.append(timeEditBtn);
+      }
+    }
+
+    const affectionBox = root.querySelector('[data-xbw-pane="status"] .xbw-status-affection, [data-xbw-pane="status"] .custom-xbw-status-affection');
+    if (affectionBox && !affectionBox.querySelector('[data-xbw-micro-edit="affection"]')) {
+      const labelSpan = affectionBox.querySelector('span:first-child');
+      const head = DOC.createElement('div');
+      head.className = 'xbw-status-affection-head';
+      if (labelSpan && !labelSpan.classList.contains('xbw-status-affection-stage')) {
+        head.append(labelSpan);
+      } else {
+        const s = DOC.createElement('span');
+        s.textContent = '好感度';
+        head.append(s);
+      }
+      const affEditBtn = DOC.createElement('button');
+      affEditBtn.type = 'button';
+      affEditBtn.className = 'xbw-micro-edit-btn';
+      affEditBtn.dataset.xbwMicroEdit = 'affection';
+      affEditBtn.title = '调整好感度';
+      affEditBtn.setAttribute('aria-label', '调整好感度');
+      affEditBtn.textContent = '✎';
+      const helpBtn = DOC.createElement('button');
+      helpBtn.type = 'button';
+      helpBtn.className = 'xbw-help-btn';
+      helpBtn.dataset.xbwHelp = 'micro-edit';
+      helpBtn.title = '什么是原地轻编辑？';
+      helpBtn.setAttribute('aria-label', '原地轻编辑说明');
+      helpBtn.textContent = '?';
+      head.append(affEditBtn, helpBtn);
+      affectionBox.insertBefore(head, affectionBox.firstChild);
+    }
+
     const quickActions = root.querySelector('.xbw-status-quick-actions, .custom-xbw-status-quick-actions');
     if (quickActions) {
-      let btn = quickActions.querySelector('[data-xbw-status-action="open-visuals"]');
+      applySwipeFirewall(quickActions, { alwaysStopTouchMove: true });
       const uiToggleBtn = quickActions.querySelector('[data-xbw-status-action="toggle-ui"]');
       const collapseBtn = quickActions.querySelector('[data-xbw-status-action="toggle-collapse"]');
+      const anchorBeforeVisuals = uiToggleBtn || collapseBtn;
+      const insertQuickBtn = btnNode => {
+        const visualBtn = quickActions.querySelector('[data-xbw-status-action="open-visuals"]');
+        const anchor = visualBtn || anchorBeforeVisuals;
+        if (anchor) quickActions.insertBefore(btnNode, anchor);
+        else quickActions.append(btnNode);
+      };
+
+      if (!quickActions.querySelector('[data-xbw-status-action="open-phone"]')) {
+        const phoneBtn = DOC.createElement('button');
+        phoneBtn.type = 'button';
+        phoneBtn.className = 'xbw-status-quick-button xbw-status-dock-btn';
+        phoneBtn.dataset.xbwStatusAction = 'open-phone';
+        phoneBtn.setAttribute('aria-label', '打开以太终端（小手机）');
+        phoneBtn.title = '打开以太终端（小手机）';
+        const labelSpan = DOC.createElement('span');
+        labelSpan.textContent = '终端';
+        const badge = DOC.createElement('span');
+        badge.className = 'xbw-status-dock-badge';
+        badge.dataset.field = 'phoneUnreadBadge';
+        badge.hidden = true;
+        badge.textContent = '0';
+        phoneBtn.append(labelSpan, badge);
+        insertQuickBtn(phoneBtn);
+      }
+      if (!quickActions.querySelector('[data-xbw-status-action="open-plot"]')) {
+        const plotBtn = DOC.createElement('button');
+        plotBtn.type = 'button';
+        plotBtn.className = 'xbw-status-quick-button xbw-status-dock-btn';
+        plotBtn.dataset.xbwStatusAction = 'open-plot';
+        plotBtn.setAttribute('aria-label', '打开剧情控制台');
+        plotBtn.title = '打开剧情控制台';
+        plotBtn.textContent = '剧情台';
+        insertQuickBtn(plotBtn);
+      }
+      if (!quickActions.querySelector('[data-xbw-status-action="open-worldbook"]')) {
+        const wbBtn = DOC.createElement('button');
+        wbBtn.type = 'button';
+        wbBtn.className = 'xbw-status-quick-button xbw-status-dock-btn';
+        wbBtn.dataset.xbwStatusAction = 'open-worldbook';
+        wbBtn.setAttribute('aria-label', '打开世界书控制');
+        wbBtn.title = '打开世界书控制';
+        wbBtn.textContent = '世界书';
+        insertQuickBtn(wbBtn);
+      }
+      if (!quickActions.querySelector('[data-xbw-status-action="toggle-float"]')) {
+        const floatBtn = DOC.createElement('button');
+        floatBtn.type = 'button';
+        floatBtn.className = 'xbw-status-quick-button xbw-status-dock-btn';
+        floatBtn.dataset.xbwStatusAction = 'toggle-float';
+        floatBtn.setAttribute('aria-pressed', floatHudEnabled ? 'true' : 'false');
+        floatBtn.setAttribute('aria-label', '切换悬浮迷你胶囊');
+        floatBtn.title = '切换悬浮迷你胶囊 HUD';
+        floatBtn.textContent = '悬浮';
+        insertQuickBtn(floatBtn);
+      } else {
+        const floatBtn = quickActions.querySelector('[data-xbw-status-action="toggle-float"]');
+        floatBtn?.classList?.toggle('is-active', floatHudEnabled);
+        floatBtn?.setAttribute?.('aria-pressed', floatHudEnabled ? 'true' : 'false');
+      }
+
+      let btn = quickActions.querySelector('[data-xbw-status-action="open-visuals"]');
       if (!btn) {
         btn = DOC.createElement('button');
         btn.type = 'button';
@@ -6391,14 +7010,30 @@
         btn.setAttribute('aria-label', '自定义头像、立绘与状态栏背景');
         btn.title = '自定义头像、角色立绘与状态栏背景（图床链接跨设备同步）';
         btn.textContent = '自定义图';
-        const anchorBtn = uiToggleBtn || collapseBtn;
-        if (anchorBtn) quickActions.insertBefore(btn, anchorBtn);
+        if (anchorBeforeVisuals) quickActions.insertBefore(btn, anchorBeforeVisuals);
         else quickActions.append(btn);
       }
       if (uiToggleBtn && collapseBtn) {
         quickActions.append(collapseBtn);
       }
     }
+
+    const scroll = root.querySelector('.xbw-status-scroll, .custom-xbw-status-scroll');
+    if (scroll && !scroll.querySelector('[data-field="actionOptionsCard"]')) {
+      const card = createStatusEl('section', 'xbw-status-options-card', { 'data-field': 'actionOptionsCard', 'data-swipe-ignore': 'true', hidden: true }, [
+        createStatusEl('div', 'xbw-status-options-head', null, [
+          createStatusEl('button', 'xbw-status-options-toggle', { type: 'button', 'data-xbw-status-action': 'toggle-options-card', 'aria-expanded': 'true' }, [
+            createStatusEl('span', '', { text: '⚡ 快捷行动选项' }),
+            createStatusEl('span', 'xbw-status-options-count', { 'data-field': 'actionOptionsCount', text: '0' }),
+            createStatusEl('span', 'xbw-status-options-chevron', { 'aria-hidden': 'true', text: '▴' }),
+          ]),
+          createStatusEl('span', 'xbw-status-options-hint', { text: '采集自最新回复' }),
+        ]),
+        createStatusEl('div', 'xbw-status-options-body', { 'data-field': 'actionOptionsList' }),
+      ]);
+      scroll.append(card);
+    }
+
     const panes = root.querySelector('.xbw-status-panes, .custom-xbw-status-panes');
     if (panes && !panes.querySelector('[data-xbw-pane="inventory"]')) {
       const invPane = DOC.createElement('section');
@@ -6411,6 +7046,7 @@
     }
     const footer = root.querySelector('.xbw-status-footer, .custom-xbw-status-footer');
     if (footer) {
+      applySwipeFirewall(footer, { alwaysStopTouchMove: true });
       if (!footer.querySelector('[data-xbw-tab="inventory"]')) {
         const invTab = DOC.createElement('button');
         invTab.type = 'button';
@@ -6430,14 +7066,846 @@
       const tabCount = footer.querySelectorAll('[data-xbw-tab]').length;
       if (tabCount > 0) footer.style?.setProperty?.('--xbw-status-tab-count', String(tabCount));
     }
+    syncPhoneUnreadBadges();
+    applyPortraitHeightToRoots();
+  }
+
+  function readPhoneUnreadCount() {
+    try {
+      const fn = HOST.__XBW_PHONE__?.getUnreadCount;
+      if (typeof fn === 'function') {
+        const count = Number(fn());
+        if (Number.isFinite(count) && count >= 0) {
+          cachedPhoneUnreadCount = Math.trunc(count);
+          return cachedPhoneUnreadCount;
+        }
+      }
+    } catch {}
+    return Math.max(0, Math.trunc(Number(cachedPhoneUnreadCount) || 0));
+  }
+
+  function syncPhoneUnreadBadges(explicitCount = null) {
+    if (explicitCount !== null && explicitCount !== undefined && Number.isFinite(Number(explicitCount))) {
+      cachedPhoneUnreadCount = Math.max(0, Math.trunc(Number(explicitCount)));
+    }
+    const count = explicitCount !== null && explicitCount !== undefined
+      ? cachedPhoneUnreadCount
+      : readPhoneUnreadCount();
+    const label = count > 99 ? '99+' : String(count);
+    $$(DOC, '[data-field="phoneUnreadBadge"]').forEach(badge => {
+      badge.textContent = label;
+      badge.hidden = count <= 0;
+    });
+    const floatBadge = DOC.querySelector(`#${FLOAT_HUD_ID} [data-field="floatPhoneUnread"]`);
+    if (floatBadge) {
+      floatBadge.textContent = label;
+      floatBadge.hidden = count <= 0;
+    }
+    return count;
+  }
+
+  function installPhoneUnreadListener() {
+    if (phoneUnreadListenerBound) return;
+    phoneUnreadListenerBound = true;
+    const handler = ev => {
+      const nextCount = Number(ev?.detail?.count);
+      if (Number.isFinite(nextCount) && nextCount >= 0) {
+        syncPhoneUnreadBadges(nextCount);
+      } else {
+        syncPhoneUnreadBadges();
+      }
+    };
+    try { HOST.addEventListener?.('xbw:phone-unread', handler); } catch {}
+    try {
+      if (DOC !== HOST.document) DOC.addEventListener?.('xbw:phone-unread', handler);
+    } catch {}
+  }
+
+  function clampPositionToViewport(el, rawX, rawY) {
+    const vw = Math.max(320, Number(HOST.innerWidth || globalThis.innerWidth || 1280));
+    const vh = Math.max(320, Number(HOST.innerHeight || globalThis.innerHeight || 800));
+    const rect = typeof el?.getBoundingClientRect === 'function' ? el.getBoundingClientRect() : null;
+    const w = Math.max(120, Math.min(vw - 16, Math.round(rect?.width || 320)));
+    const h = Math.max(44, Math.min(vh - 16, Math.round(rect?.height || 140)));
+    const x = Math.max(8, Math.min(vw - w - 8, Math.round(Number(rawX) || 16)));
+    const y = Math.max(8, Math.min(vh - h - 8, Math.round(Number(rawY) || 18)));
+    return { x, y };
+  }
+
+  function makeDraggableWithinViewport(container, handle, onCommitPos) {
+    if (!container || !handle) return;
+    applySwipeFirewall(container, { alwaysStopTouchMove: true });
+    let dragging = false;
+    let moved = false;
+    let startClientX = 0;
+    let startClientY = 0;
+    let startLeft = 0;
+    let startTop = 0;
+
+    const readXY = ev => {
+      const t = ev?.touches?.[0] || ev?.changedTouches?.[0] || ev;
+      return { x: Number(t?.clientX) || 0, y: Number(t?.clientY) || 0 };
+    };
+
+    const onMove = ev => {
+      if (!dragging) return;
+      const pt = readXY(ev);
+      const dx = pt.x - startClientX;
+      const dy = pt.y - startClientY;
+      if (!moved && Math.abs(dx) + Math.abs(dy) < 4) return;
+      moved = true;
+      ev?.preventDefault?.();
+      ev?.stopPropagation?.();
+      const clamped = clampPositionToViewport(container, startLeft + dx, startTop + dy);
+      container.style.left = `${clamped.x}px`;
+      container.style.top = `${clamped.y}px`;
+      container.style.right = 'auto';
+      container.style.bottom = 'auto';
+    };
+
+    const onUp = () => {
+      if (!dragging) return;
+      dragging = false;
+      try {
+        DOC.removeEventListener('mousemove', onMove);
+        DOC.removeEventListener('mouseup', onUp);
+        DOC.removeEventListener('touchmove', onMove);
+        DOC.removeEventListener('touchend', onUp);
+        DOC.removeEventListener('pointermove', onMove);
+        DOC.removeEventListener('pointerup', onUp);
+      } catch {}
+      if (moved) {
+        const left = parseInt(container.style.left, 10);
+        const top = parseInt(container.style.top, 10);
+        if (Number.isFinite(left) && Number.isFinite(top)) {
+          onCommitPos?.(clampPositionToViewport(container, left, top));
+        }
+      }
+    };
+
+    const onDown = ev => {
+      if (ev?.target?.closest?.('button, input, select, a')) return;
+      const pt = readXY(ev);
+      const rect = typeof container.getBoundingClientRect === 'function' ? container.getBoundingClientRect() : null;
+      startLeft = Number.isFinite(parseInt(container.style.left, 10))
+        ? parseInt(container.style.left, 10)
+        : Math.round(rect?.left || 16);
+      startTop = Number.isFinite(parseInt(container.style.top, 10))
+        ? parseInt(container.style.top, 10)
+        : Math.round(rect?.top || 16);
+      startClientX = pt.x;
+      startClientY = pt.y;
+      dragging = true;
+      moved = false;
+      ev?.stopPropagation?.();
+      DOC.addEventListener('mousemove', onMove);
+      DOC.addEventListener('mouseup', onUp);
+      DOC.addEventListener('touchmove', onMove, { passive: false });
+      DOC.addEventListener('touchend', onUp);
+      DOC.addEventListener('pointermove', onMove);
+      DOC.addEventListener('pointerup', onUp);
+    };
+
+    handle.addEventListener('mousedown', onDown);
+    handle.addEventListener('touchstart', onDown, { passive: true });
+    handle.addEventListener('pointerdown', onDown);
+  }
+
+  function renderFloatingStatusHud(overrideState = null) {
+    if (!floatHudEnabled) {
+      DOC.getElementById(FLOAT_HUD_ID)?.remove();
+      $$(DOC, '[data-xbw-status-action="toggle-float"]').forEach(btn => {
+        btn.classList.remove('is-active');
+        btn.setAttribute('aria-pressed', 'false');
+      });
+      return null;
+    }
+    ensureStyles();
+    const state = overrideState || lastKnownStatusState() || currentState();
+    const world = state?.世界 ?? {};
+    const workId = resolveUiWorkId(world);
+    const locText = resolveWorldLocation(world, '未记录地点');
+    const timeText = normalizeStoryTime(world.时间点, '时间未知');
+    const models = buildCharacterModels(state).filter(c => !c.isPlayer);
+    const presentNames = models.filter(c => c.presence).map(c => c.name);
+    const unread = readPhoneUnreadCount();
+
+    let hud = DOC.getElementById(FLOAT_HUD_ID);
+    if (!hud) {
+      hud = DOC.createElement('aside');
+      hud.id = FLOAT_HUD_ID;
+      hud.className = 'xbw-float-hud';
+      hud.setAttribute('aria-label', '极简悬浮状态胶囊');
+      DOC.body.append(hud);
+    }
+    applyWorkThemeTokens(hud, workId);
+    hud.classList.toggle('is-collapsed', floatHudCollapsed);
+    hud.replaceChildren();
+
+    const handle = DOC.createElement('div');
+    handle.className = 'xbw-float-drag-handle';
+    const titleWrap = DOC.createElement('div');
+    titleWrap.className = 'xbw-float-title';
+    const dot = DOC.createElement('span');
+    dot.className = 'xbw-float-dot';
+    const locSpan = DOC.createElement('span');
+    locSpan.textContent = locText;
+    titleWrap.append(dot, locSpan);
+
+    const headBtns = DOC.createElement('div');
+    headBtns.className = 'xbw-float-actions';
+    const collapseBtn = DOC.createElement('button');
+    collapseBtn.type = 'button';
+    collapseBtn.className = 'xbw-float-btn';
+    collapseBtn.textContent = floatHudCollapsed ? '展开' : '收折';
+    collapseBtn.addEventListener('click', () => {
+      floatHudCollapsed = !floatHudCollapsed;
+      saveConsoleSettings();
+      renderFloatingStatusHud(state);
+    });
+    const closeBtn = DOC.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'xbw-float-btn';
+    closeBtn.setAttribute('aria-label', '关闭悬浮胶囊');
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', () => toggleFloatingStatusHud(false));
+    headBtns.append(collapseBtn, closeBtn);
+    handle.append(titleWrap, headBtns);
+
+    const body = DOC.createElement('div');
+    body.className = 'xbw-float-body';
+    const meta = DOC.createElement('div');
+    meta.className = 'xbw-float-meta';
+    const tEl = DOC.createElement('span');
+    tEl.textContent = timeText;
+    const mEl = DOC.createElement('span');
+    mEl.textContent = `${workConfig(workId).name} · ${statusText(world.模式, '主线')}`;
+    meta.append(tEl, mEl);
+
+    const party = DOC.createElement('div');
+    party.className = 'xbw-float-party';
+    party.textContent = presentNames.length ? `在场：${presentNames.join(' · ')}` : '当前无在场同伴';
+
+    const actions = DOC.createElement('div');
+    actions.className = 'xbw-float-actions';
+    const phoneBtn = DOC.createElement('button');
+    phoneBtn.type = 'button';
+    phoneBtn.className = 'xbw-float-btn';
+    const phoneLabel = DOC.createElement('span');
+    phoneLabel.textContent = '终端';
+    const phoneBadge = DOC.createElement('span');
+    phoneBadge.className = 'xbw-status-dock-badge';
+    phoneBadge.dataset.field = 'floatPhoneUnread';
+    phoneBadge.textContent = unread > 99 ? '99+' : String(unread);
+    phoneBadge.hidden = unread <= 0;
+    phoneBtn.append(phoneLabel, phoneBadge);
+    phoneBtn.addEventListener('click', () => openPhonePanelSafely());
+
+    const plotBtn = DOC.createElement('button');
+    plotBtn.type = 'button';
+    plotBtn.className = 'xbw-float-btn';
+    plotBtn.textContent = '剧情台';
+    plotBtn.addEventListener('click', () => openPlotConsole());
+
+    const wbBtn = DOC.createElement('button');
+    wbBtn.type = 'button';
+    wbBtn.className = 'xbw-float-btn';
+    wbBtn.textContent = '世界书';
+    wbBtn.addEventListener('click', () => openWorldbookConsole());
+
+    actions.append(phoneBtn, plotBtn, wbBtn);
+    body.append(meta, party, actions);
+    hud.append(handle, body);
+
+    if (floatHudPos) {
+      const clamped = clampPositionToViewport(hud, floatHudPos.x, floatHudPos.y);
+      hud.style.left = `${clamped.x}px`;
+      hud.style.top = `${clamped.y}px`;
+      hud.style.right = 'auto';
+      hud.style.bottom = 'auto';
+    }
+    makeDraggableWithinViewport(hud, handle, pos => {
+      floatHudPos = pos;
+      saveConsoleSettings();
+    });
+    $$(DOC, '[data-xbw-status-action="toggle-float"]').forEach(btn => {
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-pressed', 'true');
+    });
+    return hud;
+  }
+
+  function toggleFloatingStatusHud(nextEnabled = !floatHudEnabled) {
+    floatHudEnabled = Boolean(nextEnabled);
+    saveConsoleSettings();
+    renderFloatingStatusHud();
+    return floatHudEnabled;
+  }
+
+  function openPhonePanelSafely() {
+    if (typeof HOST.__XBW_PHONE__?.openPhone === 'function') {
+      HOST.__XBW_PHONE__.openPhone();
+      return true;
+    }
+    HOST.toastr?.info?.('以太通讯终端（小手机）尚未加载完成，请稍候片刻重试。');
+    return false;
+  }
+
+  // Package B: Inline Action Options Parser & Renderer
+  function parseActionOptionsFromText(rawText) {
+    const cleaned = safeText(rawText)
+      .replace(/```[\s\S]*?```/g, '\n')
+      .replace(/<(UpdateVariable|update|thinking|think|aegis_whisper|monado_vision|xbw_msg|xbw_cg|xbw_forum_seed)[^>]*>[\s\S]*?<\/\1>/gi, '\n')
+      .replace(/<(?:xbw_bounty_done|xbw_call|StatusPlaceHolderImpl)[^>]*\/?>/gi, '\n');
+
+    const normalizeOptLine = line => safeText(line)
+      .replace(/^\s*(?:\[\d+\]|（\d+）|\(\d+\)|\d+[.、)）:：\]]|[①②③④⑤⑥⑦⑧⑨⑩]|[-*•]|选项\s*\d+[：:.\s]*)\s*/u, '')
+      .replace(/\*\*/g, '')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 180);
+
+    const results = [];
+    const seen = new Set();
+    const pushOpt = raw => {
+      const text = normalizeOptLine(raw);
+      if (!text || text.length < 2 || seen.has(text)) return;
+      seen.add(text);
+      results.push({ id: `opt_${results.length + 1}`, index: results.length + 1, text });
+    };
+
+    const selMatch = cleaned.match(/<(selection|options)\b[^>]*>([\s\S]*?)<\/\1>/i);
+    if (selMatch) {
+      const inner = selMatch[2];
+      const tagMatches = [...inner.matchAll(/<(?:option|item|choice)\b[^>]*>([\s\S]*?)<\/(?:option|item|choice)>/gi)];
+      if (tagMatches.length) {
+        tagMatches.forEach(m => pushOpt(m[1]));
+      } else {
+        inner.split(/\r?\n/).forEach(line => {
+          if (line.trim()) pushOpt(line);
+        });
+      }
+      return results.slice(0, 8);
+    }
+
+    const lines = cleaned.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+    const tail = lines.slice(-18);
+    const numberedRe = /^(?:\[\d+\]|（\d+）|\(\d+\)|\d+[.、)）]|①|②|③|④|⑤|⑥|⑦|⑧|选项\s*\d+[：:])\s*\S+/u;
+    let bestRun = [];
+    let currentRun = [];
+    for (const line of tail) {
+      if (numberedRe.test(line)) {
+        currentRun.push(line);
+      } else if (currentRun.length > 0) {
+        if (currentRun.length >= 2) bestRun = currentRun;
+        currentRun = [];
+      }
+    }
+    if (currentRun.length >= 2) bestRun = currentRun;
+    bestRun.forEach(line => pushOpt(line));
+    return results.slice(0, 8);
+  }
+
+  function injectOptionToChatInput(optionText, { autoSend = false } = {}) {
+    const clean = safeText(optionText).trim();
+    if (!clean) return { ok: false, reason: '选项内容为空' };
+    const inputEl = DOC.querySelector('#send_textarea');
+    if (!inputEl) {
+      HOST.toastr?.warning?.('未找到酒馆输入栏（#send_textarea）。');
+      return { ok: false, reason: '未找到输入栏' };
+    }
+    inputEl.value = clean;
+    try {
+      inputEl.dispatchEvent(new HOST.Event('input', { bubbles: true }));
+      inputEl.dispatchEvent(new HOST.Event('change', { bubbles: true }));
+    } catch {}
+    inputEl.focus?.();
+    if (autoSend) {
+      const sendBtn = DOC.querySelector('#send_but');
+      if (sendBtn && !sendBtn.disabled) {
+        sendBtn.click();
+      } else if (typeof liveContext()?.generate === 'function') {
+        liveContext().generate();
+      } else if (typeof triggerSlash === 'function') {
+        triggerSlash('/send ' + clean);
+      }
+    }
+    return { ok: true, sent: Boolean(autoSend) };
+  }
+
+  function resolveLatestAssistantReplyText(latestCtx = null) {
+    const messages = Array.isArray(latestCtx?.messages)
+      ? latestCtx.messages
+      : (Array.isArray(liveContext()?.chat) ? liveContext().chat : []);
+    for (let i = messages.length - 1; i >= 0; i -= 1) {
+      const msg = messages[i];
+      if (!msg || msg.is_system || msg.is_user) continue;
+      if (typeof msg.mes === 'string' && msg.mes.trim()) return msg.mes;
+      if (typeof msg.message === 'string' && msg.message.trim()) return msg.message;
+    }
+    const domReplies = $$(DOC, '.mes[is_user="false"] .mes_text');
+    const lastDom = domReplies.at(-1);
+    return safeText(lastDom?.textContent || '');
+  }
+
+  function renderActionOptionsCard(root, latestCtx = null, { isHistorical = false } = {}) {
+    const card = root?.querySelector?.('[data-field="actionOptionsCard"]');
+    if (!card) return;
+    if (isHistorical) {
+      card.hidden = true;
+      return;
+    }
+    const rawText = resolveLatestAssistantReplyText(latestCtx);
+    const options = parseActionOptionsFromText(rawText);
+    const countEl = card.querySelector('[data-field="actionOptionsCount"]');
+    const listEl = card.querySelector('[data-field="actionOptionsList"]');
+    const toggleBtn = card.querySelector('[data-xbw-status-action="toggle-options-card"]');
+    const chev = toggleBtn?.querySelector('.xbw-status-options-chevron');
+    if (countEl) countEl.textContent = String(options.length);
+    if (!options.length) {
+      card.hidden = true;
+      if (listEl) listEl.replaceChildren();
+      return;
+    }
+    card.hidden = false;
+    if (toggleBtn) toggleBtn.setAttribute('aria-expanded', statusOptionsCollapsed ? 'false' : 'true');
+    if (chev) chev.textContent = statusOptionsCollapsed ? '▾' : '▴';
+    if (listEl) {
+      listEl.hidden = statusOptionsCollapsed;
+      const sig = options.map(o => o.text).join('\u001e');
+      if (listEl.dataset.xbwOptsSig !== sig) {
+        listEl.dataset.xbwOptsSig = sig;
+        listEl.replaceChildren();
+        options.forEach(opt => {
+          const row = DOC.createElement('div');
+          row.className = 'xbw-opt-row custom-xbw-opt-row';
+          const textEl = DOC.createElement('span');
+          textEl.className = 'xbw-opt-text custom-xbw-opt-text';
+          textEl.textContent = `${opt.index}. ${opt.text}`;
+          const acts = DOC.createElement('div');
+          acts.className = 'xbw-opt-actions custom-xbw-opt-actions';
+          const fillBtn = DOC.createElement('button');
+          fillBtn.type = 'button';
+          fillBtn.className = 'xbw-opt-btn custom-xbw-opt-btn';
+          fillBtn.dataset.xbwOptionAction = 'fill';
+          fillBtn.dataset.optionText = opt.text;
+          fillBtn.textContent = '填入输入框';
+          const sendBtn = DOC.createElement('button');
+          sendBtn.type = 'button';
+          sendBtn.className = 'xbw-opt-btn custom-xbw-opt-btn is-send';
+          sendBtn.dataset.xbwOptionAction = 'send';
+          sendBtn.dataset.optionText = opt.text;
+          sendBtn.textContent = '直接发送';
+          acts.append(fillBtn, sendBtn);
+          row.append(textEl, acts);
+          listEl.append(row);
+        });
+      }
+    }
+  }
+
+  // Package D4: Micro-Edit & Inline Help Popovers (MVU Schema v3 Atomic Writeback)
+  const HELP_TOPIC_COPY = Object.freeze({
+    'micro-edit': {
+      title: '原地轻编辑说明',
+      text: '点击字段旁的 ✎ 可直接修正当前最新楼层的 MVU 存档数值（地点、时间、货币、好感度、信任度或删除错漏日志）。所有改动均经过 Schema v3 范围校验与原子回写，不会额外消耗 AI 回复或生成新楼层。历史楼层状态栏为只读快照。',
+    },
+    'trans-prompt': {
+      title: '跨章平滑过渡窗（_trans_prompt）',
+      text: '执行推进或跨章/跨作跳转后，系统会自动向提示词注入 2–3 轮过渡上下文提示，让 AI 自然承接前文余韵并切入新舞台；倒计时归零后自动熄灭，不占长期 Token。',
+    },
+    'wb-sticky': {
+      title: '⭐ 永久 Pro 与离场粘性队列',
+      text: '⭐ 永久 Pro 角色始终保留详细版档案且不占「自动详细上限」名额；未加星的角色短暂离场时，会在粘性队列缓冲若干回合后再降级为缩略版，防止角色瞬间丢失人设细节。',
+    },
+  });
+
+  function positionPopoverNearAnchor(popover, anchorEl) {
+    const vw = Math.max(320, Number(HOST.innerWidth || globalThis.innerWidth || 1280));
+    const vh = Math.max(320, Number(HOST.innerHeight || globalThis.innerHeight || 800));
+    const rect = typeof anchorEl?.getBoundingClientRect === 'function' ? anchorEl.getBoundingClientRect() : null;
+    const rawX = rect ? rect.left : Math.round((vw - 300) / 2);
+    const rawY = rect ? rect.bottom + 6 : Math.round(vh * 0.35);
+    const x = Math.max(10, Math.min(vw - 330, Math.round(rawX)));
+    const y = Math.max(10, Math.min(vh - 190, Math.round(rawY)));
+    popover.style.left = `${x}px`;
+    popover.style.top = `${y}px`;
+  }
+
+  function openHelpPopover(topicKey, anchorEl = null) {
+    ensureStyles();
+    closeHelpPopover();
+    const info = HELP_TOPIC_COPY[topicKey] || HELP_TOPIC_COPY['micro-edit'];
+    const pop = DOC.createElement('div');
+    pop.id = HELP_POPOVER_ID;
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', info.title);
+    applySwipeFirewall(pop, { alwaysStopTouchMove: true });
+
+    const title = DOC.createElement('div');
+    title.className = 'xbw-me-title';
+    const tSpan = DOC.createElement('span');
+    tSpan.textContent = info.title;
+    const closeBtn = DOC.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'xbw-micro-edit-btn';
+    closeBtn.setAttribute('aria-label', '关闭说明');
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', closeHelpPopover);
+    title.append(tSpan, closeBtn);
+
+    const body = DOC.createElement('div');
+    body.textContent = info.text;
+    pop.append(title, body);
+    DOC.body.append(pop);
+    positionPopoverNearAnchor(pop, anchorEl);
+
+    const onDocDown = ev => {
+      if (!pop.contains(ev.target) && ev.target !== anchorEl) closeHelpPopover();
+    };
+    const onKey = ev => {
+      if (ev.key === 'Escape') closeHelpPopover();
+    };
+    DOC.addEventListener('pointerdown', onDocDown);
+    DOC.addEventListener('keydown', onKey);
+    activeHelpCleanup = () => {
+      DOC.removeEventListener('pointerdown', onDocDown);
+      DOC.removeEventListener('keydown', onKey);
+    };
+    return pop;
+  }
+
+  async function microEditWorldField(field, nextValue) {
+    const clean = safeText(nextValue).trim();
+    if (field === 'location') {
+      if (!clean || clean.length > 140) return { ok: false, reason: '地点名称不能为空且需在 140 字以内' };
+      const res = await commitMvuChanges(data => {
+        if (!data?.stat_data) return false;
+        data.stat_data.世界 ??= {};
+        data.stat_data.世界.地点 ??= { id: '', 显示名: '' };
+        data.stat_data.世界.地点.显示名 = clean;
+        if (data.stat_data.身份 && typeof data.stat_data.身份 === 'object') {
+          data.stat_data.身份.所在地点 = clean;
+        }
+        return true;
+      }, { source: 'micro-edit-location' });
+      if (res?.data?.stat_data) {
+        lastStatusState = null;
+        statusStateByChat.delete(currentChatKey());
+        clearCharacterModelsCache();
+        renderStatusBars(res.data.stat_data, { replaceCache: true, forceRender: true });
+      }
+      return { ok: true, field, value: clean };
+    }
+    if (field === 'time') {
+      if (!clean || clean.length > 64) return { ok: false, reason: '时间文本无效' };
+      const normalized = normalizeStoryTime(clean, '');
+      if (!normalized) return { ok: false, reason: '请按 YYYY-MM-DD HH:mm 格式输入有效时间（如 0001-01-06 09:45）' };
+      const res = await commitMvuChanges(data => {
+        if (!data?.stat_data) return false;
+        data.stat_data.世界 ??= {};
+        data.stat_data.世界.时间点 = normalized;
+        return true;
+      }, { source: 'micro-edit-time' });
+      if (res?.data?.stat_data) {
+        lastStatusState = null;
+        statusStateByChat.delete(currentChatKey());
+        clearCharacterModelsCache();
+        renderStatusBars(res.data.stat_data, { replaceCache: true, forceRender: true });
+      }
+      return { ok: true, field, value: normalized };
+    }
+    return { ok: false, reason: '不支持的字段' };
+  }
+
+  async function microEditPlayerCurrency(currencyId = '信用点', nextAmount = 0) {
+    const curId = normalizeCurrencyId(currencyId);
+    const num = Number(nextAmount);
+    if (!Number.isFinite(num)) return { ok: false, reason: '金额必须为有效数字' };
+    const safeTarget = Math.max(0, Math.min(999999999, Math.round(num)));
+    let before = 0;
+    const res = await commitMvuChanges(data => {
+      if (!data?.stat_data) return false;
+      const holdings = ensurePlayerHoldingsObj(data.stat_data);
+      before = getCharacterCurrency(PLAYER_CHARACTER_ID, curId, data.stat_data);
+      if (curId === '信用点') holdings.金钱 = safeTarget;
+      else holdings.硬通货[curId] = safeTarget;
+      return true;
+    }, { source: 'micro-edit-currency' });
+    if (res?.data?.stat_data) {
+      lastStatusState = null;
+      statusStateByChat.delete(currentChatKey());
+      clearCharacterModelsCache();
+      renderStatusBars(res.data.stat_data, { replaceCache: true, forceRender: true });
+    }
+    return { ok: true, currencyId: curId, before, after: safeTarget };
+  }
+
+  async function microEditCharacterMetric(roleId, metric, nextValue) {
+    if (!isSafeObjectKey(roleId)) return { ok: false, reason: '角色键名无效' };
+    const num = Number(nextValue);
+    if (!Number.isFinite(num)) return { ok: false, reason: '数值无效' };
+    if (metric !== 'affection' && metric !== 'trust') return { ok: false, reason: '不支持的指标' };
+    let appliedValue = 0;
+    let stageName = '';
+    const res = await commitMvuChanges(data => {
+      if (!data?.stat_data) return false;
+      const key = resolveStatRoleKey(data.stat_data, roleId);
+      const rec = data.stat_data.角色状态?.[key];
+      if (!rec || typeof rec !== 'object') return false;
+      if (metric === 'affection') {
+        appliedValue = normalizeAffection(num);
+        const stage = affectionStageFor(appliedValue);
+        stageName = stage.name;
+        rec.好感度 = appliedValue;
+        rec._关系阶段 = stageName;
+        rec.当前态度 = normalizePlayerAttitude(rec.当前态度, stage.attitude);
+      } else {
+        appliedValue = normalizeTrust(num);
+        stageName = trustStageFor(appliedValue).name;
+        rec.信任度 = appliedValue;
+        rec._信任阶段 = stageName;
+      }
+      return true;
+    }, { source: `micro-edit-${metric}` });
+    if (!res?.data?.stat_data) return { ok: false, reason: '未找到角色记录' };
+    lastStatusState = null;
+    statusStateByChat.delete(currentChatKey());
+    clearCharacterModelsCache();
+    renderStatusBars(res.data.stat_data, { replaceCache: true, forceRender: true });
+    return { ok: true, roleId, metric, value: appliedValue, stage: stageName };
+  }
+
+  async function deleteCharacterSexLogEntry(roleId, logId) {
+    if (!isSafeObjectKey(roleId) || !isSafeObjectKey(logId)) return { ok: false, reason: '日志标识无效' };
+    let deleted = false;
+    const res = await commitMvuChanges(data => {
+      if (!data?.stat_data) return false;
+      const key = resolveStatRoleKey(data.stat_data, roleId);
+      const rec = data.stat_data.角色状态?.[key];
+      if (!rec || typeof rec !== 'object' || !rec.性爱日志 || typeof rec.性爱日志 !== 'object') return false;
+      if (!Object.prototype.hasOwnProperty.call(rec.性爱日志, logId)) return false;
+      delete rec.性爱日志[logId];
+      deleted = true;
+      if (rec.私密档案 && typeof rec.私密档案 === 'object') {
+        const sum = Object.values(rec.性爱日志).reduce((acc, item) => acc + normalizedClimaxCount(item?.高潮次数), 0);
+        rec.私密档案._总高潮次数 = sum;
+      }
+      return true;
+    }, { source: 'micro-edit-delete-log' });
+    if (!deleted) return { ok: false, reason: '未找到该条日志' };
+    if (res?.data?.stat_data) {
+      lastStatusState = null;
+      statusStateByChat.delete(currentChatKey());
+      clearCharacterModelsCache();
+      renderStatusBars(res.data.stat_data, { replaceCache: true, forceRender: true });
+    }
+    return { ok: true, roleId, logId };
+  }
+
+  function openMicroEditPopover(kind, anchorEl, contextInfo = {}) {
+    ensureStyles();
+    closeMicroEditPopover();
+    const liveNow = currentState();
+    const state = hasMeaningfulStatusState(liveNow) ? liveNow : (lastKnownStatusState() || liveNow);
+    const pop = DOC.createElement('div');
+    pop.id = MICRO_EDIT_POPOVER_ID;
+    pop.setAttribute('role', 'dialog');
+    pop.setAttribute('aria-label', '原地轻编辑');
+    applySwipeFirewall(pop, { alwaysStopTouchMove: true });
+
+    const title = DOC.createElement('div');
+    title.className = 'xbw-me-title';
+    const titleSpan = DOC.createElement('span');
+    const helpBtn = DOC.createElement('button');
+    helpBtn.type = 'button';
+    helpBtn.className = 'xbw-help-btn';
+    helpBtn.textContent = '?';
+    helpBtn.setAttribute('aria-label', '查看轻编辑说明');
+    helpBtn.addEventListener('click', ev => {
+      ev.stopPropagation();
+      openHelpPopover('micro-edit', helpBtn);
+    });
+    title.append(titleSpan, helpBtn);
+
+    const input = DOC.createElement('input');
+    input.type = 'text';
+    let onSubmit = null;
+
+    if (kind === 'location') {
+      titleSpan.textContent = '修正当前地点';
+      input.value = resolveWorldLocation(state?.世界, '');
+      input.placeholder = '输入当前所在地点';
+      onSubmit = () => microEditWorldField('location', input.value);
+    } else if (kind === 'time') {
+      titleSpan.textContent = '修正当前时间（YYYY-MM-DD HH:mm）';
+      input.value = normalizeStoryTime(state?.世界?.时间点, '');
+      input.placeholder = '例如 0001-01-02 18:30';
+      onSubmit = () => microEditWorldField('time', input.value);
+    } else if (kind === 'currency') {
+      const currencyId = normalizeCurrencyId(contextInfo.currencyId || '信用点');
+      titleSpan.textContent = `调整玩家 ${currencyId}`;
+      input.type = 'number';
+      input.min = '0';
+      input.value = String(getCharacterCurrency(PLAYER_CHARACTER_ID, currencyId, state));
+      onSubmit = () => microEditPlayerCurrency(currencyId, input.value);
+    } else if (kind === 'affection' || kind === 'trust') {
+      const roleId = safeText(contextInfo.roleId).trim();
+      const models = buildCharacterModels(state);
+      const targetChar = models.find(c => !c.isPlayer && c.id === roleId);
+      if (!targetChar) return null;
+      titleSpan.textContent = kind === 'affection'
+        ? `调整 ${targetChar.name} 好感度 (-100~100)`
+        : `调整 ${targetChar.name} 信任度 (0~100)`;
+      input.type = 'number';
+      input.min = kind === 'affection' ? '-100' : '0';
+      input.max = '100';
+      input.value = String(kind === 'affection' ? targetChar.affection : targetChar.trust);
+      onSubmit = () => microEditCharacterMetric(targetChar.id, kind, input.value);
+    } else {
+      return null;
+    }
+
+    const acts = DOC.createElement('div');
+    acts.className = 'xbw-me-actions';
+    const cancelBtn = makeButton('取消', 'me-cancel', 'xbw-secondary');
+    const saveBtn = makeButton('保存', 'me-save', 'xbw-primary');
+    cancelBtn.addEventListener('click', closeMicroEditPopover);
+    const submit = async () => {
+      saveBtn.disabled = true;
+      try {
+        const res = await onSubmit();
+        if (res?.ok) {
+          closeMicroEditPopover();
+          HOST.toastr?.success?.('已原子回写 MVU 存档。');
+        } else {
+          HOST.toastr?.warning?.(res?.reason || '修改未生效');
+        }
+      } catch (err) {
+        HOST.toastr?.error?.(`回写失败：${safeText(err?.message || err)}`);
+      } finally {
+        saveBtn.disabled = false;
+      }
+    };
+    saveBtn.addEventListener('click', submit);
+    input.addEventListener('keydown', ev => {
+      if (ev.key === 'Enter') {
+        ev.preventDefault();
+        submit();
+      } else if (ev.key === 'Escape') {
+        ev.preventDefault();
+        closeMicroEditPopover();
+      }
+    });
+    acts.append(cancelBtn, saveBtn);
+    pop.append(title, input, acts);
+    DOC.body.append(pop);
+    positionPopoverNearAnchor(pop, anchorEl);
+    input.focus?.();
+    input.select?.();
+
+    const onDocDown = ev => {
+      const helpEl = DOC.getElementById(HELP_POPOVER_ID);
+      if (!pop.contains(ev.target) && !helpEl?.contains(ev.target) && ev.target !== anchorEl) {
+        closeMicroEditPopover();
+      }
+    };
+    DOC.addEventListener('pointerdown', onDocDown);
+    activeMicroEditCleanup = () => {
+      DOC.removeEventListener('pointerdown', onDocDown);
+    };
+    return pop;
   }
 
   function bindStatusInteractions(root) {
     if (STATUS_BOUND_ROOTS.has(root)) return;
     STATUS_BOUND_ROOTS.add(root);
+    applySwipeFirewall(root);
     root.addEventListener('click', event => {
       const isHistorical = isHistoricalStatusRoot(root);
       const viewState = getRootViewState(root, isHistorical);
+      const helpTrigger = event.target.closest?.('[data-xbw-help]');
+      if (helpTrigger && root.contains(helpTrigger)) {
+        event.preventDefault();
+        event.stopPropagation();
+        openHelpPopover(helpTrigger.dataset.xbwHelp || 'micro-edit', helpTrigger);
+        return;
+      }
+      const microEditTrigger = event.target.closest?.('[data-xbw-micro-edit]');
+      if (microEditTrigger && root.contains(microEditTrigger)) {
+        event.preventDefault();
+        event.stopPropagation();
+        if (isHistorical) {
+          notifyHistoricalStatusReadonly();
+          return;
+        }
+        const kind = microEditTrigger.dataset.xbwMicroEdit || '';
+        if (kind === 'delete-log') {
+          const roleId = microEditTrigger.dataset.roleId || root.dataset.characterId || '';
+          const logId = microEditTrigger.dataset.logId || '';
+          if (roleId && logId) {
+            deleteCharacterSexLogEntry(roleId, logId).then(res => {
+              if (res?.ok) HOST.toastr?.success?.('已删除该条日志并重算统计。');
+            }).catch(() => {});
+          }
+          return;
+        }
+        openMicroEditPopover(kind, microEditTrigger, {
+          roleId: microEditTrigger.dataset.roleId || root.dataset.characterId || '',
+          currencyId: microEditTrigger.dataset.currencyId || '信用点',
+        });
+        return;
+      }
+      const optActionBtn = event.target.closest?.('[data-xbw-option-action]');
+      if (optActionBtn && root.contains(optActionBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        const optText = optActionBtn.dataset.optionText || '';
+        const mode = optActionBtn.dataset.xbwOptionAction || 'fill';
+        injectOptionToChatInput(optText, { autoSend: mode === 'send' });
+        return;
+      }
+      const toggleOptsCardBtn = event.target.closest?.('[data-xbw-status-action="toggle-options-card"]');
+      if (toggleOptsCardBtn && root.contains(toggleOptsCardBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        statusOptionsCollapsed = !statusOptionsCollapsed;
+        const card = root.querySelector('[data-field="actionOptionsCard"]');
+        const listEl = card?.querySelector('[data-field="actionOptionsList"]');
+        const chev = toggleOptsCardBtn.querySelector('.xbw-status-options-chevron');
+        toggleOptsCardBtn.setAttribute('aria-expanded', statusOptionsCollapsed ? 'false' : 'true');
+        if (chev) chev.textContent = statusOptionsCollapsed ? '▾' : '▴';
+        if (listEl) listEl.hidden = statusOptionsCollapsed;
+        return;
+      }
+      const dockPhoneBtn = event.target.closest?.('[data-xbw-status-action="open-phone"]');
+      if (dockPhoneBtn && root.contains(dockPhoneBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        openPhonePanelSafely();
+        return;
+      }
+      const dockPlotBtn = event.target.closest?.('[data-xbw-status-action="open-plot"]');
+      if (dockPlotBtn && root.contains(dockPlotBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        openPlotConsole();
+        return;
+      }
+      const dockWbBtn = event.target.closest?.('[data-xbw-status-action="open-worldbook"]');
+      if (dockWbBtn && root.contains(dockWbBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        openWorldbookConsole();
+        return;
+      }
+      const dockFloatBtn = event.target.closest?.('[data-xbw-status-action="toggle-float"]');
+      if (dockFloatBtn && root.contains(dockFloatBtn)) {
+        event.preventDefault();
+        event.stopPropagation();
+        toggleFloatingStatusHud();
+        return;
+      }
       const bagFilterBtn = event.target.closest?.('[data-xbw-bag-filter]');
       if (bagFilterBtn && root.contains(bagFilterBtn)) {
         event.preventDefault();
@@ -6751,6 +8219,7 @@
         if (!hasBackdrop) setStatusUiVisible(root, true);
       }
       if (image.dataset.field === 'portrait') {
+        clearPortraitPrevLayer(image.closest('[data-field="portraitStage"]'));
         root.classList.remove('has-portrait', 'custom-has-portrait');
         const hasBackdrop = root.classList.contains('has-custom-bg');
         setStatusUiToggleVisibility(root, hasBackdrop);
@@ -6770,6 +8239,7 @@
     'visualSwitches',
     'thoughtSection',
     'combatSection',
+    'actionOptionsCard',
   ]);
 
   const STATUS_DYNAMIC_CONTAINER_FIELDS = new Set([
@@ -6787,6 +8257,7 @@
     'abilityList',
     'actionItems',
     'inventoryMasterDetailBody',
+    'actionOptionsList',
   ]);
 
   function clearStatusFieldCollection(scope, { leafDefaults = {}, skipFields = null } = {}) {
@@ -6893,6 +8364,10 @@
       }
       ensureCustomVisualStatusNodes(root);
       mirrorStatusClassVariants(root);
+      applySwipeFirewall(root);
+      applyPortraitHeightToRoots(root);
+      installPhoneUnreadListener();
+      syncPhoneUnreadBadges(root);
       bindStatusInteractions(root);
       root.dataset.xbwHydrated = 'v3';
       setStatusUiVisible(root, desiredUiVisible);
@@ -6906,11 +8381,18 @@
       || !root.querySelector('[data-field="workEmblem"] [data-field="workEmblemImg"]')
       || !root.querySelector('[data-xbw-pane="inventory"]')
       || !root.querySelector('[data-xbw-tab="inventory"]')
+      || !root.querySelector('.char-portrait-layer-prev')
+      || !root.querySelector('[data-xbw-status-action="open-phone"]')
+      || !root.querySelector('[data-field="actionOptionsCard"]')
     ) {
       ensureCustomVisualStatusNodes(root);
       mirrorStatusClassVariants(root);
       delete root.dataset.xbwRenderSig;
     }
+    applySwipeFirewall(root);
+    applyPortraitHeightToRoots(root);
+    installPhoneUnreadListener();
+    syncPhoneUnreadBadges(root);
     if (root.dataset.uiVisible !== wantUi) setStatusUiVisible(root, desiredUiVisible);
     if (root.dataset.xbwCollapsed !== wantCollapsed) setStatusCollapsed(root, desiredCollapsed);
   }
@@ -7423,10 +8905,12 @@
     return Number.isFinite(count) ? Math.max(0, Math.trunc(count)) : 0;
   }
 
-  function renderStatusLogs(root, logs, storedClimaxTotal = 0) {
+  function renderStatusLogs(root, logs, storedClimaxTotal = 0, options = null) {
     const summary = root.querySelector('[data-field="sexLogSummary"]');
     const container = root.querySelector('[data-field="sexLogs"]');
     if (!container && !summary) return;
+    const characterId = safeText(options?.characterId || '').trim();
+    const isHistorical = options?.isHistorical === true;
     container?.replaceChildren();
     const entries = Object.entries(logs ?? {})
       .map(([id, entry]) => ({ id, ...(entry ?? {}) }))
@@ -7445,14 +8929,29 @@
     entries.forEach(entry => {
       const item = DOC.createElement('div');
       item.className = 'xbw-status-log-item';
+      const head = DOC.createElement('div');
+      head.className = 'xbw-status-log-head';
       const title = DOC.createElement('strong');
       const climaxCount = normalizedClimaxCount(entry.高潮次数);
       title.textContent = `${statusText(entry.时间, '未记录时间')} · 高潮 ${climaxCount} 次`;
+      head.append(title);
+      if (!isHistorical && characterId && entry.id) {
+        const delBtn = DOC.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className = 'xbw-log-del-btn custom-xbw-log-del-btn';
+        delBtn.dataset.xbwMicroEdit = 'delete-log';
+        delBtn.dataset.roleId = characterId;
+        delBtn.dataset.logId = String(entry.id);
+        delBtn.title = '删除此条错漏日志';
+        delBtn.setAttribute('aria-label', '删除此条性爱日志');
+        delBtn.textContent = '✕';
+        head.append(delBtn);
+      }
       const content = DOC.createElement('p');
       content.textContent = `内容：${statusText(entry.内容, '未记录内容')}`;
       const result = DOC.createElement('p');
       result.textContent = `结果：${statusText(entry.结果, '未记录结果')}`;
-      item.append(title, content, result);
+      item.append(head, content, result);
       container.append(item);
     });
   }
@@ -7574,11 +9073,12 @@
       renderWalletAndBackpackWidget(playerHoldingsEl, character, state, {
         showLedger: false,
         bagFilter: modelOptions.bagFilter,
+        isHistorical: modelOptions.isHistorical === true,
       });
     }
   }
 
-  function buildCompactWalletStrip(character, { showTransfer = true, showOpenFull = false } = {}) {
+  function buildCompactWalletStrip(character, { showTransfer = true, showOpenFull = false, isHistorical = false } = {}) {
     const wallet = character?.wallet || { 信用点: normalizeMoneyAmount(character?.money, 0), 诺彭金币: 0, 以太结晶: 0, 起源碎片: character?.isPlayer ? 10 : 0 };
     const strip = DOC.createElement('div');
     strip.className = 'xbw-inv-wallet-inline custom-xbw-inv-wallet-inline';
@@ -7595,6 +9095,18 @@
         : `${cur.icon} ${cur.short} ${formatCompactNumber(val)}`;
       strip.append(chip);
     });
+    if (character?.isPlayer && !isHistorical) {
+      const editCashBtn = DOC.createElement('button');
+      editCashBtn.type = 'button';
+      editCashBtn.className = 'xbw-micro-edit-btn custom-xbw-micro-edit-btn';
+      editCashBtn.dataset.xbwMicroEdit = 'currency';
+      editCashBtn.dataset.currencyId = '信用点';
+      editCashBtn.dataset.roleId = character.id;
+      editCashBtn.title = '原地轻编辑玩家信用点';
+      editCashBtn.setAttribute('aria-label', '修正玩家信用点');
+      editCashBtn.textContent = '✎';
+      strip.append(editCashBtn);
+    }
     if (showTransfer && !character?.isPlayer) {
       const txBtn = DOC.createElement('button');
       txBtn.type = 'button';
@@ -7631,7 +9143,8 @@
     const wallet = character.wallet || getCharacterWallet(character.id, state);
     const rawFilter = options?.bagFilter ?? statusBagFilter;
     const filter = INVENTORY_CATEGORIES.includes(rawFilter) ? rawFilter : 'all';
-    const sig = `${character.id}|w:${wallet.信用点},${wallet.诺彭金币},${wallet.以太结晶},${wallet.起源碎片}|f:${filter}|a:${(inv.assets || []).length}|${inv.all.map(r => `${r.category}:${r.name}:${r.quality}:${r.qtyBadge}:${r.detail}`).join('\u001e')}`;
+    const isHistorical = options?.isHistorical === true;
+    const sig = `${character.id}|hist:${isHistorical ? 1 : 0}|w:${wallet.信用点},${wallet.诺彭金币},${wallet.以太结晶},${wallet.起源碎片}|f:${filter}|a:${(inv.assets || []).length}|${inv.all.map(r => `${r.category}:${r.name}:${r.quality}:${r.qtyBadge}:${r.detail}`).join('\u001e')}`;
     if (container.dataset.xbwBagSig === sig) return;
     container.dataset.xbwBagSig = sig;
     delete container.dataset.xbwListSig;
@@ -7666,7 +9179,7 @@
       btn.append(txt, cnt);
       tabsRow.append(btn);
     });
-    topBar.append(tabsRow, buildCompactWalletStrip(character, { showTransfer: true, showOpenFull: true }));
+    topBar.append(tabsRow, buildCompactWalletStrip(character, { showTransfer: true, showOpenFull: true, isHistorical }));
     wrap.append(topBar);
 
     const visibleRows = filter === 'all' ? inv.all : (inv[filter] || []);
@@ -8057,7 +9570,7 @@
         btn.textContent = `${ico} ${lbl} ${cnt}`;
         subTabs.append(btn);
       });
-      topBar.append(subTabs, buildCompactWalletStrip(owner, { showTransfer: true, showOpenFull: false }));
+      topBar.append(subTabs, buildCompactWalletStrip(owner, { showTransfer: true, showOpenFull: false, isHistorical }));
 
       const searchWrap = DOC.createElement('div');
       searchWrap.className = 'xbw-inv-search-wrap custom-xbw-inv-search-wrap';
@@ -8142,6 +9655,17 @@
         val.className = 'xbw-status-td-value custom-xbw-status-td-value';
         val.dataset.xbwMetricValue = kind;
         head.append(labelGroup, val);
+        if (kind === 'trust') {
+          const editTrustBtn = DOC.createElement('button');
+          editTrustBtn.type = 'button';
+          editTrustBtn.className = 'xbw-micro-edit-btn custom-xbw-micro-edit-btn';
+          editTrustBtn.dataset.xbwMicroEdit = 'trust';
+          editTrustBtn.dataset.xbwTrustEdit = '1';
+          editTrustBtn.title = '原地轻编辑信任度';
+          editTrustBtn.setAttribute('aria-label', '轻编辑信任度');
+          editTrustBtn.textContent = '✎';
+          head.append(editTrustBtn);
+        }
         if (kind === 'desire') {
           const toggleBtn = DOC.createElement('button');
           toggleBtn.type = 'button';
@@ -8186,9 +9710,14 @@
     const trustVal = strip.querySelector('[data-xbw-metric-value="trust"]');
     const trustStageEl = strip.querySelector('[data-xbw-metric-stage="trust"]');
     const trustFill = strip.querySelector('[data-xbw-metric-fill="trust"]');
+    const trustEditBtn = strip.querySelector('[data-xbw-trust-edit]');
     if (trustVal) trustVal.textContent = String(trust);
     if (trustStageEl) trustStageEl.textContent = trustStage;
     if (trustFill) trustFill.style.width = `${trust}%`;
+    if (trustEditBtn) {
+      trustEditBtn.dataset.roleId = character.id;
+      trustEditBtn.hidden = isHistorical || character.isPlayer;
+    }
 
     const desireCard = strip.querySelector('[data-xbw-metric="desire"]');
     if (!desireCard) return;
@@ -8325,6 +9854,11 @@
     }
     const affection = pane.querySelector('[data-field="characterAffection"]');
     if (affection) affection.textContent = character.isPlayer ? '--' : String(character.affection);
+    const affectionEditBtn = pane.querySelector('[data-xbw-micro-edit="affection"]');
+    if (affectionEditBtn) {
+      affectionEditBtn.dataset.roleId = character.id;
+      affectionEditBtn.hidden = isHistorical || character.isPlayer;
+    }
     const relationshipStage = pane.querySelector('[data-field="characterRelationshipStage"]');
     if (relationshipStage) {
       relationshipStage.textContent = character.isPlayer
@@ -8373,11 +9907,20 @@
       renderWalletAndBackpackWidget(carriedEl, character, state, {
         showLedger: false,
         bagFilter: modelOptions.bagFilter,
+        isHistorical,
       });
     }
     set('sexExperience', character.privateProfile?.性爱经验);
     set('persistentMarks', normalizePersistentMarks(character.privateProfile?.持久痕迹), '');
-    renderStatusLogs(pane, character.sexLogs, character.privateProfile?._总高潮次数);
+    renderStatusLogs(pane, character.sexLogs, character.privateProfile?._总高潮次数, {
+      characterId: character.id,
+      isHistorical,
+    });
+    if (!isHistorical) {
+      $$(root, '[data-xbw-micro-edit="location"], [data-xbw-micro-edit="time"]').forEach(btn => { btn.hidden = false; });
+    } else {
+      $$(root, '[data-xbw-micro-edit="location"], [data-xbw-micro-edit="time"]').forEach(btn => { btn.hidden = true; });
+    }
 
     setRoot('version', world.小版本);
     setRoot('chapter', `${world.章节号 || '--'} · ${world.章节名 || '--'}`);
@@ -8517,7 +10060,117 @@
     );
   }
 
+  function clearFloorDeferTimers() {
+    if (floorDeferHardTimer) {
+      try { HOST.clearTimeout(floorDeferHardTimer); } catch {}
+      floorDeferHardTimer = null;
+    }
+    if (floorDeferGraceTimer) {
+      try { HOST.clearTimeout(floorDeferGraceTimer); } catch {}
+      floorDeferGraceTimer = null;
+    }
+  }
+
+  function advanceTurnDecayHooks() {
+    if (typeof tickTransPromptTurn === 'function') {
+      try { tickTransPromptTurn(); } catch {}
+    }
+    if (typeof tickWorldbookStickyQueue === 'function') {
+      try { tickWorldbookStickyQueue(); } catch {}
+    }
+  }
+
+  function releaseFloorDefer({ reason = 'manual', flush = true } = {}) {
+    clearFloorDeferTimers();
+    const hadDeferred = isFloorDeferred || floorDeferPendingDom || Boolean(floorDeferPendingStat);
+    const pendingStat = floorDeferPendingStat;
+    const shouldTickTurn = floorDeferTurnArmed && reason !== 'chat-changed' && reason !== 'unload' && reason !== 'generation-stopped';
+    isFloorDeferred = false;
+    floorDeferGenEnded = false;
+    floorDeferMvuUpdated = false;
+    floorDeferPendingDom = false;
+    floorDeferPendingStat = null;
+    floorDeferTurnArmed = false;
+    floorDeferStartedAt = 0;
+    if (shouldTickTurn) advanceTurnDecayHooks();
+    if (flush && hadDeferred) {
+      renderStatusBars(pendingStat || null, { replaceCache: true, bypassDefer: true });
+      scheduleStatusRefresh([120], null, { replaceCache: Boolean(pendingStat), bypassDefer: true });
+    }
+    return { released: hadDeferred, reason };
+  }
+
+  function beginFloorDefer(options = null) {
+    if (options && Number.isFinite(Number(options.hardTimeoutMs)) && Number(options.hardTimeoutMs) >= 10) {
+      floorDeferHardTimeoutMs = Math.trunc(Number(options.hardTimeoutMs));
+    }
+    if (options && Number.isFinite(Number(options.postGenGraceMs)) && Number(options.postGenGraceMs) >= 5) {
+      floorDeferPostGenGraceMs = Math.trunc(Number(options.postGenGraceMs));
+    }
+    clearFloorDeferTimers();
+    isFloorDeferred = true;
+    floorDeferGenEnded = false;
+    floorDeferMvuUpdated = false;
+    floorDeferStartedAt = Date.now();
+    floorDeferPendingDom = false;
+    floorDeferPendingStat = null;
+    floorDeferTurnArmed = true;
+    floorDeferHardTimer = HOST.setTimeout(() => {
+      releaseFloorDefer({ reason: 'hard-timeout', flush: true });
+    }, floorDeferHardTimeoutMs);
+    return getFloorDeferState();
+  }
+
+  function markFloorDeferGenEnded() {
+    if (!isFloorDeferred) {
+      if (floorDeferTurnArmed) {
+        floorDeferTurnArmed = false;
+        advanceTurnDecayHooks();
+      }
+      return getFloorDeferState();
+    }
+    floorDeferGenEnded = true;
+    if (floorDeferMvuUpdated) {
+      releaseFloorDefer({ reason: 'gen-and-mvu-settled', flush: true });
+      return getFloorDeferState();
+    }
+    if (floorDeferGraceTimer) {
+      try { HOST.clearTimeout(floorDeferGraceTimer); } catch {}
+    }
+    floorDeferGraceTimer = HOST.setTimeout(() => {
+      releaseFloorDefer({ reason: 'post-gen-grace', flush: true });
+    }, floorDeferPostGenGraceMs);
+    return getFloorDeferState();
+  }
+
+  function markFloorDeferMvuUpdated(liveStat = null) {
+    if (liveStat && typeof liveStat === 'object') floorDeferPendingStat = liveStat;
+    if (!isFloorDeferred) return false;
+    floorDeferMvuUpdated = true;
+    if (floorDeferGenEnded) {
+      releaseFloorDefer({ reason: 'mvu-after-gen', flush: true });
+      return true;
+    }
+    return false;
+  }
+
+  function getFloorDeferState() {
+    return {
+      isFloorDeferred,
+      floorDeferGenEnded,
+      floorDeferMvuUpdated,
+      floorDeferPendingDom,
+      floorDeferStartedAt,
+      hardTimeoutMs: floorDeferHardTimeoutMs,
+      postGenGraceMs: floorDeferPostGenGraceMs,
+    };
+  }
+
   function ensureStatusBarInLatestReply() {
+    if (isFloorDeferred) {
+      floorDeferPendingDom = true;
+      return;
+    }
     const replies = $$(DOC, '.mes[is_user="false"] .mes_text');
     const latest = replies.at(-1);
     if (!latest) return;
@@ -8682,13 +10335,17 @@
         time: '时间未知',
         monogram: '?',
       },
-      skipFields: new Set(['uiToggleLabel']),
+      skipFields: new Set(['uiToggleLabel', 'phoneUnreadBadge', 'actionOptionsCount']),
     });
+    clearPortraitPrevLayer(root.querySelector('[data-field="portraitStage"]'));
+    const optionsCard = root.querySelector('[data-field="actionOptionsCard"]');
+    if (optionsCard) optionsCard.hidden = true;
     const invPane = root.querySelector('[data-xbw-pane="inventory"]');
     if (invPane) {
       invPane.replaceChildren();
       delete invPane.dataset.xbwInvShellSig;
     }
+    syncPhoneUnreadBadges(root);
     root.classList.remove('has-portrait', 'custom-has-portrait', 'has-custom-bg', 'custom-has-custom-bg');
     applyStatusWorkTheme(root, 'hub');
     setStatusUiToggleVisibility(root, false);
@@ -8913,6 +10570,11 @@
     const targetRoot = options?.targetRoot ?? null;
     const forceRender = options?.forceRender === true;
     const replaceCache = options?.replaceCache === true;
+    const bypassDefer = options?.bypassDefer === true || forceRender || Boolean(targetRoot);
+    if (isFloorDeferred && !bypassDefer) {
+      floorDeferPendingDom = true;
+      return;
+    }
     isRenderingStatusBars = true;
     try {
       if (!targetRoot) ensureStatusBarInLatestReply();
@@ -8994,6 +10656,9 @@
         const renderSig = `h:${expectedHistoricalAttr}|f:${floorSwipeKey}|${stateSig}|t:${activeTab}|rs:${activeRoleSubtab}|c:${selectedId}|b:${viewState.bagFilter}|o:${viewState.inventoryOwnerId}|st:${viewState.invSubtab}|tf:${viewState.invTypeFilter}|sk:${viewState.invSelectedKey}|sq:${viewState.invSearch}|sr:${viewState.starredItems.size}|u:${viewState.uiVisible ? 1 : 0}|k:${viewState.collapsed ? 1 : 0}`;
         if (!forceRender && root.dataset.xbwRenderSig === renderSig) {
           delete root.dataset.xbwStale;
+          if (!isHistorical) renderActionOptionsCard(root, latestCtx, { isHistorical: false });
+          syncPhoneUnreadBadges(root);
+          applyPortraitHeightToRoots(root);
           return;
         }
         root.dataset.xbwRenderSig = renderSig;
@@ -9042,8 +10707,15 @@
           viewState,
           isHistorical,
         });
+        renderActionOptionsCard(root, latestCtx, { isHistorical });
+        applyPortraitHeightToRoots(root);
         syncStatusUiHiddenHeight(root);
       });
+      syncPhoneUnreadBadges();
+      if (floatHudEnabled) renderFloatingStatusHud(latestCtx.latestState);
+      if (wbMonitorEnabled && typeof renderWorldbookFloatMonitor === 'function') {
+        renderWorldbookFloatMonitor(latestCtx.latestState);
+      }
       if (prewarmChars) scheduleStatusMediaPrewarm(prewarmChars);
     } finally {
       isRenderingStatusBars = false;
@@ -9070,6 +10742,11 @@
       const invoke = () => {
         statusRafId = null;
         if (epoch !== statusChatEpoch) return;
+        if (isFloorDeferred && !options?.targetRoot && !options?.forceRender && !options?.bypassDefer) {
+          floorDeferPendingDom = true;
+          statusRefreshTimer = null;
+          return;
+        }
         refreshStatusBars(overrideState, options);
         if (index + 1 < queue.length) {
           statusRefreshTimer = HOST.setTimeout(() => run(index + 1), queue[index + 1]);
@@ -9101,6 +10778,10 @@
     const targetNode = DOC.getElementById('chat') || DOC.body;
     statusDomObserver = new HOST.MutationObserver(records => {
       if (isRenderingStatusBars) return;
+      if (isFloorDeferred) {
+        floorDeferPendingDom = true;
+        return;
+      }
       let needsRefresh = false;
       for (let i = 0; i < records.length && !needsRefresh; i += 1) {
         const record = records[i];
@@ -9147,14 +10828,375 @@
     HOST.addEventListener('luker:regex-runtime-scripts-changed', regexChangeRecoveryHandler);
   }
 
+  function plotBackupStorageKey() {
+    return `${PLOT_BACKUP_STORAGE_PREFIX}${currentChatKey()}`;
+  }
+
+  function transPromptStorageKey() {
+    return `${TRANS_PROMPT_STORAGE_PREFIX}${currentChatKey()}`;
+  }
+
+  function loadPlotBackupContext() {
+    const ctx = liveContext();
+    const meta = ctx?.chatMetadata ?? ctx?.chat_metadata;
+    let raw = null;
+    if (meta && meta[PLOT_BACKUP_META_KEY] && typeof meta[PLOT_BACKUP_META_KEY] === 'object') {
+      raw = meta[PLOT_BACKUP_META_KEY];
+    } else {
+      try {
+        const text = HOST.localStorage?.getItem?.(plotBackupStorageKey());
+        if (text) raw = JSON.parse(text);
+      } catch {}
+    }
+    if (!raw || typeof raw !== 'object' || !raw.world || !raw.plot) return null;
+    return raw;
+  }
+
+  function savePlotBackupContext(snapshot) {
+    const ctx = liveContext();
+    const meta = ctx?.chatMetadata ?? ctx?.chat_metadata;
+    if (snapshot) {
+      if (meta && typeof meta === 'object') {
+        meta[PLOT_BACKUP_META_KEY] = snapshot;
+        try { ctx?.saveMetadataDebounced?.(); } catch {}
+      }
+      try { HOST.localStorage?.setItem?.(plotBackupStorageKey(), JSON.stringify(snapshot)); } catch {}
+    } else {
+      if (meta && typeof meta === 'object') {
+        delete meta[PLOT_BACKUP_META_KEY];
+        try { ctx?.saveMetadataDebounced?.(); } catch {}
+      }
+      try { HOST.localStorage?.removeItem?.(plotBackupStorageKey()); } catch {}
+    }
+    return snapshot;
+  }
+
+  function clearPlotBackupContext() {
+    savePlotBackupContext(null);
+  }
+
+  function createPlotBackupSnapshot(state) {
+    const world = state?.世界 ?? {};
+    const plot = state?.剧情状态 ?? {};
+    const control = state?.控制 ?? {};
+    const workId = resolveWorkId(world.作品ID || world.大版本);
+    const chapter = Math.max(1, Math.min(chapterCount(workId), Number(world.章节号) || 1));
+    const snapshot = {
+      savedAt: Date.now(),
+      workId,
+      workName: workConfig(workId).name,
+      chapter,
+      chapterTitle: statusText(world.章节名, chapterName(workId, chapter)),
+      world: cloneStatusState(world),
+      plot: cloneStatusState(plot),
+      control: {
+        跨作品启用: control.跨作品启用 !== false,
+        自由探索模式: control.自由探索模式 === true,
+        后日谈模式: control.后日谈模式 === true,
+      },
+      wbCtrl: loadWorldbookCtrlState(),
+    };
+    return savePlotBackupContext(snapshot);
+  }
+
+  function loadTransPromptState() {
+    const ctx = liveContext();
+    const meta = ctx?.chatMetadata ?? ctx?.chat_metadata;
+    let raw = null;
+    if (meta && meta[TRANS_PROMPT_META_KEY] && typeof meta[TRANS_PROMPT_META_KEY] === 'object') {
+      raw = meta[TRANS_PROMPT_META_KEY];
+    } else {
+      try {
+        const text = HOST.localStorage?.getItem?.(transPromptStorageKey());
+        if (text) raw = JSON.parse(text);
+      } catch {}
+    }
+    if (!raw || typeof raw !== 'object' || Number(raw.remainingTurns) <= 0 || !safeText(raw.content).trim()) {
+      return null;
+    }
+    return raw;
+  }
+
+  function saveTransPromptState(nextState) {
+    const ctx = liveContext();
+    const meta = ctx?.chatMetadata ?? ctx?.chat_metadata;
+    if (nextState && Number(nextState.remainingTurns) > 0) {
+      if (meta && typeof meta === 'object') {
+        meta[TRANS_PROMPT_META_KEY] = nextState;
+        try { ctx?.saveMetadataDebounced?.(); } catch {}
+      }
+      try { HOST.localStorage?.setItem?.(transPromptStorageKey(), JSON.stringify(nextState)); } catch {}
+    } else {
+      if (meta && typeof meta === 'object') {
+        delete meta[TRANS_PROMPT_META_KEY];
+        try { ctx?.saveMetadataDebounced?.(); } catch {}
+      }
+      try { HOST.localStorage?.removeItem?.(transPromptStorageKey()); } catch {}
+    }
+    return nextState;
+  }
+
+  function resolvePromptInjectApi() {
+    const inj = typeof injectPrompts === 'function' ? injectPrompts : HOST.TavernHelper?.injectPrompts;
+    const uninj = typeof uninjectPrompts === 'function' ? uninjectPrompts : HOST.TavernHelper?.uninjectPrompts;
+    const ctx = liveContext();
+    return {
+      inject: typeof inj === 'function' ? inj : null,
+      uninject: typeof uninj === 'function' ? uninj : null,
+      setExtensionPrompt: typeof ctx?.setExtensionPrompt === 'function' ? ctx.setExtensionPrompt.bind(ctx) : null,
+    };
+  }
+
+  function syncTransPromptInjection(overrideState = undefined) {
+    const tp = overrideState === undefined ? loadTransPromptState() : overrideState;
+    const api = resolvePromptInjectApi();
+    if (tp && Number(tp.remainingTurns) > 0 && safeText(tp.content).trim()) {
+      const text = `${safeText(tp.content).trim()}（过渡倒计时：剩余 ${tp.remainingTurns} 轮）`;
+      if (api.inject) {
+        try {
+          api.inject([{
+            id: TRANS_PROMPT_INJECT_ID,
+            position: 'in_chat',
+            depth: 1,
+            role: 'system',
+            content: text,
+            should_scan: false,
+          }]);
+        } catch {}
+      }
+      if (api.setExtensionPrompt) {
+        try { api.setExtensionPrompt(TRANS_PROMPT_INJECT_ID, text, 1, 1); } catch {}
+      }
+      return { active: true, remainingTurns: Number(tp.remainingTurns), content: text };
+    }
+    if (api.uninject) {
+      try { api.uninject([TRANS_PROMPT_INJECT_ID]); } catch {}
+    }
+    if (api.setExtensionPrompt) {
+      try { api.setExtensionPrompt(TRANS_PROMPT_INJECT_ID, '', 1, 0); } catch {}
+    }
+    return { active: false, remainingTurns: 0, content: '' };
+  }
+
+  function activateTransPrompt({ fromWorkName, fromChapter, fromChapterTitle, toWorkName, toChapter, toChapterTitle, turns = 3 }) {
+    const safeTurns = Math.max(2, Math.min(3, Math.trunc(Number(turns) || 3)));
+    const fromLabel = `${fromWorkName}·第${fromChapter}章（${fromChapterTitle}）`;
+    const toLabel = `${toWorkName}·第${toChapter}章（${toChapterTitle}）`;
+    const nextState = {
+      fromLabel,
+      toLabel,
+      remainingTurns: safeTurns,
+      content: `[系统过渡提示 · _trans_prompt] 剧情刚从「${fromLabel}」切换/推进至「${toLabel}」。请在接下来 2–3 轮内自然承接前情余韵，平滑交代地点转换、随行同伴立场与时间流逝，避免生硬断点；倒计时结束后恢复正常叙事。`,
+      createdAt: Date.now(),
+    };
+    saveTransPromptState(nextState);
+    return syncTransPromptInjection(nextState);
+  }
+
+  function tickTransPromptTurn() {
+    const tp = loadTransPromptState();
+    if (!tp) {
+      syncTransPromptInjection(null);
+      return { active: false, remainingTurns: 0, expired: false };
+    }
+    const nextTurns = Math.max(0, Math.trunc(Number(tp.remainingTurns) || 0) - 1);
+    if (nextTurns <= 0) {
+      saveTransPromptState(null);
+      syncTransPromptInjection(null);
+      return { active: false, remainingTurns: 0, expired: true };
+    }
+    const updated = { ...tp, remainingTurns: nextTurns };
+    saveTransPromptState(updated);
+    syncTransPromptInjection(updated);
+    return { active: true, remainingTurns: nextTurns, expired: false };
+  }
+
+  function getPlotSafetyState() {
+    const backup = loadPlotBackupContext();
+    const trans = loadTransPromptState();
+    return {
+      hasBackup: Boolean(backup),
+      backup: backup ? {
+        savedAt: backup.savedAt,
+        workId: backup.workId,
+        workName: backup.workName,
+        chapter: backup.chapter,
+        chapterTitle: backup.chapterTitle,
+      } : null,
+      transPrompt: trans ? {
+        active: true,
+        remainingTurns: Number(trans.remainingTurns) || 0,
+        fromLabel: trans.fromLabel || '',
+        toLabel: trans.toLabel || '',
+        content: trans.content || '',
+      } : { active: false, remainingTurns: 0 },
+    };
+  }
+
+  async function undoLastPlotJump() {
+    const backup = loadPlotBackupContext();
+    if (!backup) return { ok: false, reason: '当前没有可撤销的跳转安全备份。' };
+    await updateMvu(data => {
+      if (backup.world && typeof backup.world === 'object') {
+        data.stat_data.世界 = cloneStatusState(backup.world);
+      }
+      if (backup.plot && typeof backup.plot === 'object') {
+        data.stat_data.剧情状态 = cloneStatusState(backup.plot);
+      }
+      data.stat_data.控制 ??= {};
+      if (backup.control && typeof backup.control === 'object') {
+        if (backup.control.跨作品启用 !== undefined) data.stat_data.控制.跨作品启用 = backup.control.跨作品启用;
+        if (backup.control.自由探索模式 !== undefined) data.stat_data.控制.自由探索模式 = backup.control.自由探索模式;
+        if (backup.control.后日谈模式 !== undefined) data.stat_data.控制.后日谈模式 = backup.control.后日谈模式;
+      }
+    }, { source: 'undo-plot-jump' });
+    if (backup.wbCtrl) saveWorldbookCtrlState(backup.wbCtrl);
+    saveTransPromptState(null);
+    syncTransPromptInjection(null);
+    clearPlotBackupContext();
+    try { await autoSwitchWorldbook(true); } catch {}
+    lastStatusState = null;
+    statusStateByChat.delete(currentChatKey());
+    clearCharacterModelsCache();
+    refreshStatusBars(null, { replaceCache: true, forceRender: true });
+    return {
+      ok: true,
+      restoredWorkId: backup.workId,
+      restoredChapter: backup.chapter,
+      restoredTitle: backup.chapterTitle,
+    };
+  }
+
+  async function performPlotJump({ targetWorkId, targetChapter, eventText = '', nodeText = '', nextText = '' } = {}) {
+    const state = currentState();
+    const world = state.世界 ?? {};
+    const currentWorkId = resolveWorkId(world.作品ID || world.大版本);
+    const currentChapter = Math.max(1, Math.min(chapterCount(currentWorkId), Number(world.章节号) || 1));
+    const resolvedWork = resolveWorkId(targetWorkId || currentWorkId);
+    const resolvedChapter = Math.max(1, Math.min(chapterCount(resolvedWork), Math.trunc(Number(targetChapter) || 1)));
+    const sameWork = resolvedWork === currentWorkId;
+    if (sameWork && resolvedChapter < currentChapter) {
+      return { ok: false, reason: '同一作品内只允许向前修正，不能跳回较早章节。' };
+    }
+    const targetConfig = workConfig(resolvedWork);
+    const targetChapterName = chapterName(resolvedWork, resolvedChapter);
+    const prefix = targetConfig.code;
+    const defaultEvent = storyId(prefix, resolvedChapter, 'E01');
+    const defaultNode = isSandboxChapterWork(resolvedWork)
+      ? `第 ${resolvedChapter} 章开局阶段`
+      : storyId(prefix, resolvedChapter, 'N01');
+
+    const backup = createPlotBackupSnapshot(state);
+    await updateMvu(data => {
+      const nextWorld = data.stat_data.世界;
+      const nextPlot = data.stat_data.剧情状态;
+      const previousEvent = safeText(nextPlot.当前事件);
+      const previousNode = safeText(nextPlot.当前节点);
+      nextWorld.作品ID = resolvedWork;
+      nextWorld.大版本 = targetConfig.name;
+      nextWorld.小版本 = targetConfig.version;
+      nextWorld.章节号 = resolvedChapter;
+      nextWorld.章节名 = targetChapterName;
+      nextWorld.地点 = {
+        id: `${prefix.toLowerCase()}-chapter-${String(resolvedChapter).padStart(2, '0')}`,
+        显示名: chapterDefaultLocation(resolvedWork, resolvedChapter),
+      };
+      data.stat_data.控制 ??= {};
+      data.stat_data.控制.跨作品启用 = true;
+      if (sameWork) {
+        nextPlot.上一事件 = previousEvent || nextPlot.上一事件 || '';
+        nextPlot.上一节点 = previousNode || nextPlot.上一节点 || '';
+      } else {
+        nextPlot.上一事件 = '';
+        nextPlot.上一节点 = '';
+      }
+      nextPlot.当前事件 = safeText(eventText).trim() || defaultEvent;
+      nextPlot.当前节点 = safeText(nodeText).trim() || defaultNode;
+      nextPlot.下一节点 = safeText(nextText).trim();
+      nextPlot.长期目标 = `推进第 ${resolvedChapter} 章：${targetChapterName}`;
+      nextPlot.章节可推进 = false;
+      nextPlot.章节推进依据 = '';
+      const nextExit = resolveChapterExitCondition(data.stat_data);
+      if (nextExit) nextPlot.终止条件 = nextExit;
+    }, { source: 'plot-jump' });
+    activateTransPrompt({
+      fromWorkName: backup.workName,
+      fromChapter: backup.chapter,
+      fromChapterTitle: backup.chapterTitle,
+      toWorkName: targetConfig.name,
+      toChapter: resolvedChapter,
+      toChapterTitle: targetChapterName,
+      turns: 3,
+    });
+    try { await autoSwitchWorldbook(true); } catch {}
+    lastStatusState = null;
+    statusStateByChat.delete(currentChatKey());
+    clearCharacterModelsCache();
+    refreshStatusBars(null, { replaceCache: true, forceRender: true });
+    return { ok: true, sameWork, workId: resolvedWork, chapter: resolvedChapter, chapterTitle: targetChapterName };
+  }
+
+  async function advancePlotChapter() {
+    const state = currentState();
+    const world = state.世界 ?? {};
+    const currentWorkId = resolveWorkId(world.作品ID || world.大版本);
+    const currentChapter = Math.max(1, Math.min(chapterCount(currentWorkId), Number(world.章节号) || 1));
+    const totalChapters = chapterCount(currentWorkId);
+    const chapterNo = Math.min(totalChapters, currentChapter + 1);
+    if (chapterNo === currentChapter) {
+      return { ok: false, reason: '当前作品已经到达最后一章。' };
+    }
+    const title = chapterName(currentWorkId, chapterNo);
+    const prefix = workConfig(currentWorkId).code;
+    const backup = createPlotBackupSnapshot(state);
+    await updateMvu(data => {
+      data.stat_data.世界.章节号 = chapterNo;
+      data.stat_data.世界.章节名 = title;
+      data.stat_data.世界.地点 = {
+        id: `${prefix.toLowerCase()}-chapter-${String(chapterNo).padStart(2, '0')}`,
+        显示名: chapterDefaultLocation(currentWorkId, chapterNo),
+      };
+      data.stat_data.剧情状态.长期目标 = `推进第 ${chapterNo} 章：${title}`;
+      data.stat_data.剧情状态.上一节点 = data.stat_data.剧情状态.当前节点 || '';
+      data.stat_data.剧情状态.当前节点 = isSandboxChapterWork(currentWorkId)
+        ? `第 ${chapterNo} 章开局阶段`
+        : storyId(prefix, chapterNo, 'N01');
+      data.stat_data.剧情状态.下一节点 = isSandboxChapterWork(currentWorkId)
+        ? storyId(prefix, chapterNo, 'E02')
+        : '';
+      data.stat_data.剧情状态.上一事件 = data.stat_data.剧情状态.当前事件 || '';
+      data.stat_data.剧情状态.当前事件 = storyId(prefix, chapterNo, 'E01');
+      data.stat_data.剧情状态.章节可推进 = false;
+      data.stat_data.剧情状态.章节推进依据 = '';
+      const nextExit = resolveChapterExitCondition(data.stat_data);
+      if (nextExit) data.stat_data.剧情状态.终止条件 = nextExit;
+    }, { source: 'plot-advance' });
+    activateTransPrompt({
+      fromWorkName: backup.workName,
+      fromChapter: backup.chapter,
+      fromChapterTitle: backup.chapterTitle,
+      toWorkName: workConfig(currentWorkId).name,
+      toChapter: chapterNo,
+      toChapterTitle: title,
+      turns: 3,
+    });
+    try { await autoSwitchWorldbook(true); } catch {}
+    lastStatusState = null;
+    statusStateByChat.delete(currentChatKey());
+    clearCharacterModelsCache();
+    refreshStatusBars(null, { replaceCache: true, forceRender: true });
+    return { ok: true, workId: currentWorkId, chapter: chapterNo, chapterTitle: title };
+  }
+
   function openPlotConsole() {
-    openOverlay('剧情控制台', '可在同一作品内向前推进，也可确认后切换作品；切换不保留回退点。', body => {
+    openOverlay('剧情控制台', '跳转前自动保存 _backupContext 安全备份（可一键撤销），并注入 3 轮平滑过渡提示窗。', body => {
       const state = currentState();
       const world = state.世界 ?? {};
       const plot = state.剧情状态 ?? {};
       const control = state.控制 ?? {};
       const currentWorkId = resolveWorkId(world.作品ID || world.大版本);
       const currentChapter = Math.max(1, Math.min(chapterCount(currentWorkId), Number(world.章节号) || 1));
+      const safety = getPlotSafetyState();
       const summary = DOC.createElement('div');
       summary.className = 'xbw-stat-grid';
       summary.append(
@@ -9167,6 +11209,63 @@
         statCard('世界线', worldlineModeLabel(state)),
         statCard('跨作品', state.控制?.跨作品启用 === false ? '关闭' : '开启'),
       );
+
+      if (safety.hasBackup) {
+        const undoBanner = DOC.createElement('div');
+        undoBanner.className = 'xbw-plot-undo-banner';
+        const info = DOC.createElement('div');
+        const infoStrong = DOC.createElement('strong');
+        infoStrong.textContent = `安全备份可撤销：${safety.backup.workName} · 第 ${safety.backup.chapter} 章`;
+        const infoSub = DOC.createElement('small');
+        infoSub.textContent = `${safety.backup.chapterTitle}（恢复跳转前世界线、章节与世界书控制快照）`;
+        info.append(infoStrong, infoSub);
+        const btnWrap = DOC.createElement('div');
+        btnWrap.style.display = 'flex';
+        btnWrap.style.gap = '6px';
+        btnWrap.style.alignItems = 'center';
+        const helpBtn = DOC.createElement('button');
+        helpBtn.type = 'button';
+        helpBtn.className = 'xbw-help-btn';
+        helpBtn.textContent = '?';
+        helpBtn.setAttribute('aria-label', '说明：安全备份与过渡窗');
+        helpBtn.addEventListener('click', ev => {
+          ev.stopPropagation();
+          openHelpPopover('trans-prompt', helpBtn);
+        });
+        const undoBtn = makeButton('一键撤销上次跳转', 'undo-jump', 'xbw-primary');
+        undoBtn.addEventListener('click', async () => {
+          if (!await confirmAction('撤销上次跳转', `确认将状态回退至「${safety.backup.workName} · 第 ${safety.backup.chapter} 章」并撤回过渡提示窗？`)) return;
+          const res = await undoLastPlotJump();
+          if (res?.ok) {
+            HOST.toastr?.success?.(`已回退至 ${res.restoredTitle}`);
+            openPlotConsole();
+          } else {
+            HOST.toastr?.warning?.(res?.reason || '撤销失败');
+          }
+        });
+        btnWrap.append(helpBtn, undoBtn);
+        undoBanner.append(info, btnWrap);
+        body.append(undoBanner);
+      }
+
+      if (safety.transPrompt.active) {
+        const transBanner = DOC.createElement('div');
+        transBanner.className = 'xbw-plot-trans-banner';
+        const tInfo = DOC.createElement('div');
+        const tStrong = DOC.createElement('strong');
+        tStrong.textContent = `✨ 平滑过渡提示窗（_trans_prompt）激活中 · 剩余 ${safety.transPrompt.remainingTurns} 轮`;
+        const tSub = DOC.createElement('small');
+        tSub.textContent = `${safety.transPrompt.fromLabel} → ${safety.transPrompt.toLabel}`;
+        tInfo.append(tStrong, tSub);
+        const clearTransBtn = makeButton('立即结束过渡', 'clear-trans', 'xbw-secondary');
+        clearTransBtn.addEventListener('click', () => {
+          saveTransPromptState(null);
+          syncTransPromptInjection(null);
+          openPlotConsole();
+        });
+        transBanner.append(tInfo, clearTransBtn);
+        body.append(transBanner);
+      }
 
       const detail = DOC.createElement('div');
       detail.className = 'xbw-console-panel';
@@ -9235,50 +11334,22 @@
         const targetConfig = workConfig(targetWorkId);
         const targetChapterName = chapterName(targetWorkId, targetChapter);
         const confirmation = sameWork
-          ? `将章节从 ${currentChapter} 修正到 ${targetChapter}：${targetChapterName}？此操作不生成撤销点。`
-          : `从“${workConfig(currentWorkId).name}”切换到“${targetConfig.name}”第 ${targetChapter} 章：${targetChapterName}？切换后只保留已经发生的历史，不提供回退。`;
+          ? `将章节从 ${currentChapter} 修正到 ${targetChapter}：${targetChapterName}？跳转前会自动保存可撤销快照并注入 3 轮平滑过渡提示。`
+          : `从“${workConfig(currentWorkId).name}”切换到“${targetConfig.name}”第 ${targetChapter} 章：${targetChapterName}？跳转前会自动保存可撤销快照并注入 3 轮平滑过渡提示。`;
         if (!await confirmAction(sameWork ? '确认强制跳转' : '确认跨作品跳转', confirmation)) return;
-        const prefix = targetConfig.code;
-        const defaultEvent = storyId(prefix, targetChapter, 'E01');
-        const defaultNode = isSandboxChapterWork(targetWorkId)
-          ? `第 ${targetChapter} 章开局阶段`
-          : storyId(prefix, targetChapter, 'N01');
-        await updateMvu(data => {
-          const nextWorld = data.stat_data.世界;
-          const nextPlot = data.stat_data.剧情状态;
-          const previousEvent = safeText(nextPlot.当前事件);
-          const previousNode = safeText(nextPlot.当前节点);
-          nextWorld.作品ID = targetWorkId;
-          nextWorld.大版本 = targetConfig.name;
-          nextWorld.小版本 = targetConfig.version;
-          nextWorld.章节号 = targetChapter;
-          nextWorld.章节名 = targetChapterName;
-          nextWorld.地点 = {
-            id: `${prefix.toLowerCase()}-chapter-${String(targetChapter).padStart(2, '0')}`,
-            显示名: chapterDefaultLocation(targetWorkId, targetChapter),
-          };
-          data.stat_data.控制 ??= {};
-          data.stat_data.控制.跨作品启用 = true;
-          if (sameWork) {
-            nextPlot.上一事件 = previousEvent || nextPlot.上一事件 || '';
-            nextPlot.上一节点 = previousNode || nextPlot.上一节点 || '';
-          } else {
-            nextPlot.上一事件 = '';
-            nextPlot.上一节点 = '';
-          }
-          nextPlot.当前事件 = eventInput.value.trim() || defaultEvent;
-          nextPlot.当前节点 = nodeInput.value.trim() || defaultNode;
-          nextPlot.下一节点 = nextInput.value.trim();
-          nextPlot.长期目标 = `推进第 ${targetChapter} 章：${targetChapterName}`;
-          nextPlot.章节可推进 = false;
-          nextPlot.章节推进依据 = '';
-          const nextExit = resolveChapterExitCondition(data.stat_data);
-          if (nextExit) nextPlot.终止条件 = nextExit;
+        const res = await performPlotJump({
+          targetWorkId,
+          targetChapter,
+          eventText: eventInput.value,
+          nodeText: nodeInput.value,
+          nextText: nextInput.value,
         });
-        await autoSwitchWorldbook(true);
-        refreshStatusBars(null, { replaceCache: true, forceRender: true });
+        if (!res?.ok) {
+          HOST.toastr?.warning?.(res?.reason || '跳转失败');
+          return;
+        }
         closeOverlay();
-        HOST.toastr?.success?.(sameWork ? '剧情状态已向前修正。' : '已切换作品并重设当前作品路由。');
+        HOST.toastr?.success?.(sameWork ? '剧情已修正（已保存撤销快照并激活 3 轮过渡窗）。' : '已切换作品（已保存撤销快照并激活 3 轮过渡窗）。');
       });
 
       const advance = makeButton('推进至下一章', 'advance', isChapterReadyToAdvance(state) ? 'xbw-primary' : '');
@@ -9290,33 +11361,14 @@
           return;
         }
         const title = chapterName(currentWorkId, chapterNo);
-        if (!await confirmAction('确认推进章节', `推进至第 ${chapterNo} 章：${title}？`)) return;
-        const prefix = workConfig(currentWorkId).code;
-        await updateMvu(data => {
-          data.stat_data.世界.章节号 = chapterNo;
-          data.stat_data.世界.章节名 = title;
-          data.stat_data.世界.地点 = {
-            id: `${prefix.toLowerCase()}-chapter-${String(chapterNo).padStart(2, '0')}`,
-            显示名: chapterDefaultLocation(currentWorkId, chapterNo),
-          };
-          data.stat_data.剧情状态.长期目标 = `推进第 ${chapterNo} 章：${title}`;
-          data.stat_data.剧情状态.上一节点 = data.stat_data.剧情状态.当前节点 || '';
-          data.stat_data.剧情状态.当前节点 = isSandboxChapterWork(currentWorkId)
-            ? `第 ${chapterNo} 章开局阶段`
-            : storyId(prefix, chapterNo, 'N01');
-          data.stat_data.剧情状态.下一节点 = isSandboxChapterWork(currentWorkId)
-            ? storyId(prefix, chapterNo, 'E02')
-            : '';
-          data.stat_data.剧情状态.上一事件 = data.stat_data.剧情状态.当前事件 || '';
-          data.stat_data.剧情状态.当前事件 = storyId(prefix, chapterNo, 'E01');
-          data.stat_data.剧情状态.章节可推进 = false;
-          data.stat_data.剧情状态.章节推进依据 = '';
-          const nextExit = resolveChapterExitCondition(data.stat_data);
-          if (nextExit) data.stat_data.剧情状态.终止条件 = nextExit;
-        });
-        await autoSwitchWorldbook(true);
-        refreshStatusBars(null, { replaceCache: true, forceRender: true });
+        if (!await confirmAction('确认推进章节', `推进至第 ${chapterNo} 章：${title}？（将生成撤销快照并开启 3 轮平滑过渡窗）`)) return;
+        const res = await advancePlotChapter();
+        if (!res?.ok) {
+          HOST.toastr?.warning?.(res?.reason || '推进失败');
+          return;
+        }
         closeOverlay();
+        HOST.toastr?.success?.(`已推进至第 ${chapterNo} 章（已开启 3 轮平滑过渡窗）。`);
       });
 
       const free = makeButton(control.自由探索模式 ? '关闭自由探索' : '开启自由探索', 'free');
@@ -11519,21 +13571,400 @@
     };
   }
 
-  function worldbookManualMode(group, overrides = {}, fixed = {}) {
+  let cachedWorldbookGroups = [];
+  let lastWorldbookTokenReport = {
+    totalEntries: 0,
+    activeEntries: 0,
+    estimatedTokens: 0,
+    totalTokens: 0,
+    permanentProIds: [],
+    permanentProNames: [],
+    activeProNames: [],
+    stickyNames: [],
+    stickyQueue: {},
+  };
+
+  function defaultWorldbookCtrlState() {
+    return { permanentProIds: [], stickyQueue: Object.create(null) };
+  }
+
+  function sanitizeWorldbookCtrlState(raw) {
+    const perm = [];
+    const permSeen = new Set();
+    if (Array.isArray(raw?.permanentProIds)) {
+      raw.permanentProIds.forEach(id => {
+        const clean = safeText(id).trim();
+        if (isSafeObjectKey(clean) && !permSeen.has(clean)) {
+          permSeen.add(clean);
+          perm.push(clean);
+        }
+      });
+    }
+    const queue = Object.create(null);
+    if (raw?.stickyQueue && typeof raw.stickyQueue === 'object' && !Array.isArray(raw.stickyQueue)) {
+      Object.entries(raw.stickyQueue).forEach(([pairId, info]) => {
+        if (!isSafeObjectKey(pairId) || !info || typeof info !== 'object') return;
+        const left = Math.max(0, Math.min(20, Math.trunc(Number(info.remainingTurns) || 0)));
+        if (left <= 0) return;
+        queue[pairId] = {
+          remainingTurns: left,
+          score: Number.isFinite(Number(info.score)) ? Number(info.score) : 0,
+          workId: safeText(info.workId).trim(),
+          updatedAt: Number.isFinite(Number(info.updatedAt)) ? Number(info.updatedAt) : Date.now(),
+        };
+      });
+    }
+    return { permanentProIds: perm, stickyQueue: queue };
+  }
+
+  function worldbookCtrlStorageKey() {
+    return `${WB_CTRL_STORAGE_PREFIX}${currentChatKey()}`;
+  }
+
+  function loadWorldbookCtrlState() {
+    const ctx = liveContext();
+    const meta = ctx?.chatMetadata ?? ctx?.chat_metadata;
+    if (meta && meta[WB_CTRL_META_KEY] && typeof meta[WB_CTRL_META_KEY] === 'object') {
+      return sanitizeWorldbookCtrlState(meta[WB_CTRL_META_KEY]);
+    }
+    try {
+      const raw = HOST.localStorage?.getItem?.(worldbookCtrlStorageKey());
+      if (raw) return sanitizeWorldbookCtrlState(JSON.parse(raw));
+    } catch {}
+    return defaultWorldbookCtrlState();
+  }
+
+  function saveWorldbookCtrlState(nextState) {
+    const clean = sanitizeWorldbookCtrlState(nextState);
+    const plainQueue = {};
+    Object.entries(clean.stickyQueue).forEach(([k, v]) => {
+      if (isSafeObjectKey(k)) plainQueue[k] = v;
+    });
+    const payload = { permanentProIds: clean.permanentProIds, stickyQueue: plainQueue };
+    const ctx = liveContext();
+    const meta = ctx?.chatMetadata ?? ctx?.chat_metadata;
+    if (meta && typeof meta === 'object') {
+      meta[WB_CTRL_META_KEY] = payload;
+      try { ctx?.saveMetadataDebounced?.(); } catch {}
+    }
+    try {
+      HOST.localStorage?.setItem?.(worldbookCtrlStorageKey(), JSON.stringify(payload));
+    } catch {}
+    return clean;
+  }
+
+  async function setPermanentPro(pairId, enabled = true) {
+    const cleanId = safeText(pairId).trim();
+    if (!isSafeObjectKey(cleanId)) return { ok: false, reason: '无效角色标识' };
+    const ctrl = loadWorldbookCtrlState();
+    const set = new Set(ctrl.permanentProIds);
+    if (enabled) {
+      set.add(cleanId);
+    } else {
+      set.delete(cleanId);
+    }
+    const nextQueue = Object.create(null);
+    Object.entries(ctrl.stickyQueue).forEach(([k, v]) => {
+      if (k !== cleanId || !enabled) nextQueue[k] = v;
+    });
+    const saved = saveWorldbookCtrlState({ permanentProIds: [...set], stickyQueue: nextQueue });
+    if (enabled) {
+      try {
+        await updateMvu(data => {
+          const ov = data?.stat_data?.控制?.世界书条目覆盖;
+          if (ov && ov[cleanId] === '强制关') delete ov[cleanId];
+        });
+      } catch {}
+    }
+    try {
+      await autoSwitchWorldbook(true);
+    } catch {}
+    if (wbMonitorEnabled) renderWorldbookFloatMonitor();
+    return { ok: true, permanentProIds: saved.permanentProIds };
+  }
+
+  function estimateEntryTokens(entry) {
+    const keysStr = Array.isArray(entry?.keys) ? entry.keys.join(' ') : safeText(entry?.keys);
+    const text = `${safeText(entry?.comment)} ${keysStr} ${safeText(entry?.content)}`;
+    let cjk = 0;
+    let nonCjk = 0;
+    for (let i = 0; i < text.length; i += 1) {
+      const code = text.charCodeAt(i);
+      if (
+        (code >= 0x4E00 && code <= 0x9FFF)
+        || (code >= 0x3400 && code <= 0x4DBF)
+        || (code >= 0x3000 && code <= 0x30FF)
+      ) {
+        cjk += 1;
+      } else if (code > 32) {
+        nonCjk += 1;
+      }
+    }
+    return Math.max(0, Math.ceil(cjk * 1.5 + nonCjk * 0.35));
+  }
+
+  function computeWorldbookTokenReport(entries = [], ctrlOverride = null, groupsOverride = null) {
+    const list = Array.isArray(entries) ? entries : [];
+    const ctrl = ctrlOverride || loadWorldbookCtrlState();
+    const groups = Array.isArray(groupsOverride) ? groupsOverride : (list.length ? buildWorldbookGroups(list) : cachedWorldbookGroups);
+    const permSet = new Set(ctrl.permanentProIds || []);
+    let activeEntries = 0;
+    let estimatedTokens = 0;
+    let totalTokens = 0;
+    list.forEach(entry => {
+      const tokens = estimateEntryTokens(entry);
+      totalTokens += tokens;
+      if (entry?.enabled) {
+        activeEntries += 1;
+        estimatedTokens += tokens;
+      }
+    });
+    const permanentProNames = [];
+    const activeProNames = [];
+    const stickyNames = [];
+    groups.forEach(group => {
+      const isPerm = permSet.has(group.pairId);
+      const isProActive = Boolean(group.detail?.enabled) || isPerm;
+      if (isPerm) permanentProNames.push(group.name || group.pairId);
+      if (isProActive) activeProNames.push(group.name || group.pairId);
+      const sticky = ctrl.stickyQueue?.[group.pairId];
+      if (!isPerm && sticky && Number(sticky.remainingTurns) > 0) {
+        stickyNames.push(`${group.name || group.pairId}(${sticky.remainingTurns}轮)`);
+      }
+    });
+    const report = {
+      totalEntries: list.length,
+      activeEntries,
+      estimatedTokens,
+      totalTokens,
+      permanentProIds: [...permSet],
+      permanentProNames,
+      activeProNames,
+      stickyNames,
+      stickyQueue: ctrl.stickyQueue || {},
+    };
+    lastWorldbookTokenReport = report;
+    return report;
+  }
+
+  function groupMatchesWork(group, workId) {
+    if (!workId) return true;
+    const rawWork = safeText(group?.meta?.work || entryMeta(group?.detail || group?.entries?.[0]).work).trim();
+    if (!rawWork) return true;
+    return resolveWorkId(rawWork) === workId || Boolean(WORK_NATIVE_SHARED_CHARACTERS[workId]?.has(group.pairId));
+  }
+
+  function tickWorldbookStickyQueue() {
+    const ctrl = loadWorldbookCtrlState();
+    const queue = ctrl.stickyQueue && typeof ctrl.stickyQueue === 'object' ? ctrl.stickyQueue : {};
+    const entries = Object.entries(queue);
+    if (!entries.length) return { changed: false, remaining: {} };
+    const liveNow = currentState();
+    const state = hasMeaningfulStatusState(liveNow) ? liveNow : (lastKnownStatusState() || liveNow);
+    const roles = state?.角色状态 ?? {};
+    const groupById = new Map(cachedWorldbookGroups.map(g => [g.pairId, g]));
+    const nextQueue = Object.create(null);
+    let changed = false;
+    entries.forEach(([pairId, item]) => {
+      if (!isSafeObjectKey(pairId) || !item || typeof item !== 'object') {
+        changed = true;
+        return;
+      }
+      const group = groupById.get(pairId);
+      const presentNow = group
+        ? characterPresenceForGroup(group, state)
+        : Object.entries(roles).some(([id, rec]) => (
+          rec && typeof rec === 'object' && rec.当前在场 === true && (
+            normalizeCharacterProfileKey(id) === normalizeCharacterProfileKey(pairId)
+            || normalizeCharacterProfileKey(rec.显示名) === normalizeCharacterProfileKey(pairId)
+            || normalizeCharacterProfileKey(rec.名称) === normalizeCharacterProfileKey(pairId)
+          )
+        ));
+      if (presentNow) {
+        const refreshed = Math.max(0, Math.trunc(Number(wbStickyTurns) || 0));
+        if (refreshed > 0) {
+          nextQueue[pairId] = { ...item, remainingTurns: refreshed, updatedAt: Date.now() };
+          if (item.remainingTurns !== refreshed) changed = true;
+        } else {
+          changed = true;
+        }
+      } else {
+        const nextLeft = Math.max(0, Math.trunc(Number(item.remainingTurns) || 0) - 1);
+        changed = true;
+        if (nextLeft > 0) {
+          nextQueue[pairId] = { ...item, remainingTurns: nextLeft };
+        }
+      }
+    });
+    if (changed) {
+      saveWorldbookCtrlState({ permanentProIds: ctrl.permanentProIds, stickyQueue: nextQueue });
+      if (wbMonitorEnabled) renderWorldbookFloatMonitor(state);
+    }
+    return { changed, remaining: nextQueue };
+  }
+
+  function renderWorldbookFloatMonitor(overrideState = null) {
+    const existing = DOC.getElementById(WB_MONITOR_ID);
+    if (!wbMonitorEnabled) {
+      existing?.remove();
+      $$(DOC, '[data-xbw-wb-monitor-toggle]').forEach(btn => {
+        btn.setAttribute('aria-pressed', 'false');
+      });
+      return null;
+    }
+    ensureStyles();
+    const state = overrideState || lastKnownStatusState() || currentState();
+    const report = lastWorldbookTokenReport;
+    const monitor = existing || DOC.createElement('section');
+    monitor.id = WB_MONITOR_ID;
+    monitor.setAttribute('role', 'region');
+    monitor.setAttribute('aria-label', '世界书 Token 实时监控');
+    applySwipeFirewall(monitor, { alwaysStopTouchMove: true });
+    if (!existing) DOC.body.append(monitor);
+    monitor.replaceChildren();
+
+    const handle = DOC.createElement('div');
+    handle.className = 'xbw-wb-mon-head';
+    const title = DOC.createElement('strong');
+    title.textContent = '📚 世界书监控';
+    const headBtns = DOC.createElement('div');
+    headBtns.className = 'xbw-float-head-btns';
+    const openWbBtn = DOC.createElement('button');
+    openWbBtn.type = 'button';
+    openWbBtn.className = 'xbw-float-btn';
+    openWbBtn.textContent = '控制台';
+    openWbBtn.addEventListener('click', () => openWorldbookConsole());
+    const closeBtn = DOC.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'xbw-float-btn';
+    closeBtn.setAttribute('aria-label', '关闭世界书监控');
+    closeBtn.textContent = '×';
+    closeBtn.addEventListener('click', () => toggleWorldbookMonitor(false));
+    headBtns.append(openWbBtn, closeBtn);
+    handle.append(title, headBtns);
+
+    const bodyWrap = DOC.createElement('div');
+    bodyWrap.className = 'xbw-wb-mon-body';
+    const grid = DOC.createElement('div');
+    grid.className = 'xbw-wb-mon-stats';
+    [
+      ['激活条目', `${report.activeEntries}/${report.totalEntries}`],
+      ['估算 Token', `${report.estimatedTokens.toLocaleString('en-US')}`],
+      ['全书估算', `${report.totalTokens.toLocaleString('en-US')}`],
+      ['粘性保留', `${wbStickyTurns} 轮`],
+    ].forEach(([k, v]) => {
+      const card = DOC.createElement('div');
+      card.className = 'xbw-wb-mon-stat';
+      const lbl = DOC.createElement('span');
+      lbl.textContent = k;
+      const val = DOC.createElement('strong');
+      val.textContent = v;
+      card.append(lbl, val);
+      grid.append(card);
+    });
+
+    const proList = DOC.createElement('div');
+    proList.className = 'xbw-wb-mon-chips';
+    if (report.activeProNames.length) {
+      const permNameSet = new Set(report.permanentProNames || []);
+      report.activeProNames.forEach(name => {
+        const chip = DOC.createElement('span');
+        chip.className = `xbw-wb-mon-chip${permNameSet.has(name) ? ' is-perm' : ''}`;
+        chip.textContent = permNameSet.has(name) ? `⭐ ${name}` : name;
+        proList.append(chip);
+      });
+    } else {
+      const empty = DOC.createElement('span');
+      empty.className = 'xbw-wb-mon-list';
+      empty.textContent = 'char-pro: 暂无展开详细角色';
+      proList.append(empty);
+    }
+    bodyWrap.append(grid, proList);
+
+    if (report.stickyNames.length) {
+      const stickyChips = DOC.createElement('div');
+      stickyChips.className = 'xbw-wb-mon-chips';
+      report.stickyNames.forEach(label => {
+        const chip = DOC.createElement('span');
+        chip.className = 'xbw-wb-mon-chip is-sticky';
+        chip.textContent = `⏳ ${label}`;
+        stickyChips.append(chip);
+      });
+      bodyWrap.append(stickyChips);
+    }
+    monitor.append(handle, bodyWrap);
+
+    if (wbMonitorPos) {
+      const clamped = clampPositionToViewport(monitor, wbMonitorPos.x, wbMonitorPos.y);
+      monitor.style.left = `${clamped.x}px`;
+      monitor.style.top = `${clamped.y}px`;
+      monitor.style.right = 'auto';
+      monitor.style.bottom = 'auto';
+    }
+    makeDraggableWithinViewport(monitor, handle, pos => {
+      wbMonitorPos = pos;
+      saveConsoleSettings();
+    });
+    $$(DOC, '[data-xbw-wb-monitor-toggle]').forEach(btn => {
+      btn.setAttribute('aria-pressed', 'true');
+    });
+
+    // Asynchronously refresh live token metrics from bound worldbook if stale/zero
+    if (report.totalEntries === 0) {
+      resolveWorldbookName().then(wbName => {
+        if (!wbName || !wbMonitorEnabled) return;
+        return readWorldbookCached(wbName, false).then(wbEntries => {
+          if (!wbMonitorEnabled || !Array.isArray(wbEntries)) return;
+          computeWorldbookTokenReport(wbEntries, loadWorldbookCtrlState(), buildWorldbookGroups(wbEntries));
+          if (DOC.getElementById(WB_MONITOR_ID)) renderWorldbookFloatMonitor(state);
+        });
+      }).catch(() => {});
+    }
+    return monitor;
+  }
+
+  function toggleWorldbookMonitor(nextEnabled = !wbMonitorEnabled) {
+    wbMonitorEnabled = Boolean(nextEnabled);
+    saveConsoleSettings();
+    renderWorldbookFloatMonitor();
+    return wbMonitorEnabled;
+  }
+
+  function worldbookManualMode(group, overrides = {}, fixed = {}, ctrlState = null) {
+    const ctrl = ctrlState || loadWorldbookCtrlState();
     const override = overrides?.[group.pairId];
-    if (override === '强制开' || override === '强制关') return override;
+    if (override === '强制关') return '强制关';
+    if (ctrl?.permanentProIds?.includes(group.pairId)) return '永久Pro';
+    if (override === '强制开') return '强制开';
     const legacyFixed = Boolean(fixed?.[group.pairId])
       || (group.entries ?? []).some(entry => Boolean(fixed?.[entry.uid]));
     return legacyFixed ? '强制开' : '自动';
   }
 
-  function selectWorldbookAutoDetailedPairs(candidates, manualModes, limit) {
-    return new Set(
-      candidates
-        .filter(item => manualModes.get(item.group.pairId) === '自动')
-        .slice(0, limit)
-        .map(item => item.group.pairId),
-    );
+  function selectWorldbookAutoDetailedPairs(candidates, manualModes, limit, ctrlState = null, permanentProSet = null) {
+    const permSet = permanentProSet instanceof Set
+      ? permanentProSet
+      : new Set(ctrlState?.permanentProIds || []);
+    const stickyQueue = ctrlState?.stickyQueue && typeof ctrlState.stickyQueue === 'object'
+      ? ctrlState.stickyQueue
+      : {};
+    const eligible = candidates.filter(item => (
+      manualModes.get(item.group.pairId) === '自动' && !permSet.has(item.group.pairId)
+    ));
+    const inScene = eligible.filter(item => item.present === true);
+    const chosen = inScene.slice(0, limit);
+    if (chosen.length < limit) {
+      const chosenIds = new Set(chosen.map(item => item.group.pairId));
+      const stickyOffScene = eligible
+        .filter(item => !chosenIds.has(item.group.pairId) && Number(stickyQueue[item.group.pairId]?.remainingTurns || 0) > 0)
+        .sort((left, right) => (
+          Number(right.sameWork) - Number(left.sameWork)
+          || Number(stickyQueue[right.group.pairId]?.remainingTurns || 0) - Number(stickyQueue[left.group.pairId]?.remainingTurns || 0)
+          || compareWorldbookCandidates(left, right)
+        ));
+      chosen.push(...stickyOffScene.slice(0, limit - chosen.length));
+    }
+    return new Set(chosen.map(item => item.group.pairId));
   }
 
   function compareWorldbookCandidates(left, right) {
@@ -11547,17 +13978,19 @@
       || right.recentIndex - left.recentIndex;
   }
 
-  function worldbookGroupDisplayRank(group, state, overrides = {}, fixed = {}) {
-    if (worldbookManualMode(group, overrides, fixed) === '强制开') return -1;
+  function worldbookGroupDisplayRank(group, state, overrides = {}, fixed = {}, ctrlState = null) {
+    const mode = worldbookManualMode(group, overrides, fixed, ctrlState);
+    if (mode === '永久Pro') return -2;
+    if (mode === '强制开') return -1;
     if (characterGroupBlocker(group, state)) return 3;
     if (group.detail?.enabled) return 0;
     if (group.brief?.enabled) return 1;
     return 2;
   }
 
-  function sortWorldbookGroupsForDisplay(groups, state, overrides = {}, fixed = {}) {
+  function sortWorldbookGroupsForDisplay(groups, state, overrides = {}, fixed = {}, ctrlState = null) {
     return [...groups].sort((left, right) => (
-      worldbookGroupDisplayRank(left, state, overrides, fixed) - worldbookGroupDisplayRank(right, state, overrides, fixed)
+      worldbookGroupDisplayRank(left, state, overrides, fixed, ctrlState) - worldbookGroupDisplayRank(right, state, overrides, fixed, ctrlState)
       || Number(right.meta?.priority || 0) - Number(left.meta?.priority || 0)
       || left.name.localeCompare(right.name, 'zh-CN')
       || left.pairId.localeCompare(right.pairId, 'en')
@@ -11572,6 +14005,8 @@
     const limit = Math.max(1, Math.min(8, Number(control.详细角色上限) || 3));
     const overrides = control.世界书条目覆盖 ?? {};
     const fixed = control.手动固定详细角色 ?? {};
+    const ctrlState = loadWorldbookCtrlState();
+    const permSet = new Set(ctrlState.permanentProIds || []);
     const name = await resolveWorldbookName();
     if (!name) {
       worldbookSwitchStats.skipped += 1;
@@ -11579,12 +14014,13 @@
     }
     const entries = await readWorldbookCached(name, force);
     const groups = buildWorldbookGroups(entries);
+    cachedWorldbookGroups = groups;
     const recentMessages = recentChatMessages();
     const currentWorkId = resolveWorkId(state.世界?.作品ID || state.世界?.大版本);
     const groupVisible = group => !characterGroupBlocker(group, state);
     const manualModes = new Map(groups.map(group => [
       group.pairId,
-      worldbookManualMode(group, overrides, fixed),
+      worldbookManualMode(group, overrides, fixed, ctrlState),
     ]));
     const candidates = groups
       .filter(group => groupVisible(group) && manualModes.get(group.pairId) === '自动')
@@ -11599,20 +14035,49 @@
         };
       })
       .sort(compareWorldbookCandidates);
-    const selected = selectWorldbookAutoDetailedPairs(candidates, manualModes, limit);
+    const selected = selectWorldbookAutoDetailedPairs(candidates, manualModes, limit, ctrlState, permSet);
+    const candidateById = new Map(candidates.map(c => [c.group.pairId, c]));
+    const nextStickyQueue = Object.create(null);
+    let stickyChanged = false;
+    const stickyLimit = Math.max(0, Math.min(5, Math.trunc(Number(wbStickyTurns) || 0)));
+    if (stickyLimit > 0) {
+      selected.forEach(pairId => {
+        if (permSet.has(pairId)) return;
+        const cand = candidateById.get(pairId);
+        if (!cand) return;
+        if (cand.present) {
+          nextStickyQueue[pairId] = {
+            remainingTurns: stickyLimit,
+            score: Number(cand.group.meta?.priority || 0),
+            workId: currentWorkId,
+            updatedAt: Date.now(),
+          };
+          if (ctrlState.stickyQueue?.[pairId]?.remainingTurns !== stickyLimit) stickyChanged = true;
+        } else if (ctrlState.stickyQueue?.[pairId]) {
+          nextStickyQueue[pairId] = ctrlState.stickyQueue[pairId];
+        }
+      });
+    }
+    if (Object.keys(ctrlState.stickyQueue || {}).length !== Object.keys(nextStickyQueue).length) {
+      stickyChanged = true;
+    }
+    const latestCtrlState = stickyChanged
+      ? saveWorldbookCtrlState({ permanentProIds: ctrlState.permanentProIds, stickyQueue: nextStickyQueue })
+      : ctrlState;
+
     const managedUids = new Set(groups.flatMap(group => group.entries.map(entry => entry.uid)));
     const desired = new Map();
     groups.forEach(group => {
       const manualMode = manualModes.get(group.pairId);
       const visible = groupVisible(group);
-      const detail = manualMode === '强制开'
+      const detail = manualMode === '强制开' || manualMode === '永久Pro'
         ? true
         : manualMode === '强制关'
         ? false
         : visible && selected.has(group.pairId);
       group.entries.forEach(entry => {
         const detailed = pairVariant(entry) === 'detailed';
-        const enabled = manualMode === '强制开'
+        const enabled = (manualMode === '强制开' || manualMode === '永久Pro')
           ? detailed
           : manualMode === '强制关'
           ? visible && !detailed
@@ -11626,6 +14091,14 @@
       managedUids.add(entry.uid);
       desired.set(entry.uid, storyEntryVisible(meta, state));
     });
+    const projectedEntries = entries.map(entry => (
+      managedUids.has(entry.uid) && desired.has(entry.uid)
+        ? { ...entry, enabled: desired.get(entry.uid) }
+        : entry
+    ));
+    computeWorldbookTokenReport(projectedEntries, latestCtrlState, buildWorldbookGroups(projectedEntries));
+    if (wbMonitorEnabled) renderWorldbookFloatMonitor(state);
+
     const needsUpdate = entries.some(entry => (
       managedUids.has(entry.uid)
       && desired.has(entry.uid)
@@ -11699,12 +14172,23 @@
       }
       const entries = await readWorldbookCached(name, true);
       const groups = buildWorldbookGroups(entries);
+      cachedWorldbookGroups = groups;
       const control = state.控制 ?? {};
       const overrides = control.世界书条目覆盖 ?? {};
       const fixed = control.手动固定详细角色 ?? {};
-      const orderedGroups = sortWorldbookGroupsForDisplay(groups, state, overrides, fixed);
+      const ctrlState = loadWorldbookCtrlState();
+      const permSet = new Set(ctrlState.permanentProIds || []);
+      const orderedGroups = sortWorldbookGroupsForDisplay(groups, state, overrides, fixed, ctrlState);
+      const currentWorkId = resolveWorkId(state.世界?.作品ID || state.世界?.大版本);
+      const currentWorkTitle = workConfig(currentWorkId)?.name || currentWorkId || '当前作品';
+      const rawScopedGroups = orderedGroups.filter(group => groupMatchesWork(group, currentWorkId));
+      const scopedGroups = rawScopedGroups.length ? rawScopedGroups : orderedGroups;
       const limit = Math.max(1, Math.min(8, Number(control.详细角色上限) || 3));
-      const manualDetailCount = groups.filter(group => worldbookManualMode(group, overrides, fixed) === '强制开').length;
+      const manualDetailCount = groups.filter(group => {
+        const m = worldbookManualMode(group, overrides, fixed, ctrlState);
+        return m === '强制开' || m === '永久Pro';
+      }).length;
+      const tokenReport = computeWorldbookTokenReport(entries, ctrlState, groups);
       let query = '';
 
       body.replaceChildren();
@@ -11717,12 +14201,23 @@
         await autoSwitchWorldbook(true);
         openWorldbookConsole();
       });
+      const monitorBtn = makeButton(
+        wbMonitorEnabled ? 'Token监控：ON' : 'Token监控：OFF',
+        'wb-monitor',
+        wbMonitorEnabled ? 'xbw-primary' : 'xbw-secondary',
+      );
+      monitorBtn.dataset.xbwWbMonitorToggle = '1';
+      monitorBtn.setAttribute('aria-pressed', wbMonitorEnabled ? 'true' : 'false');
+      monitorBtn.addEventListener('click', () => {
+        toggleWorldbookMonitor();
+        openWorldbookConsole();
+      });
       const refresh = makeButton('刷新', 'refresh');
       refresh.addEventListener('click', () => openWorldbookConsole());
       const worldName = DOC.createElement('div');
       worldName.className = 'xbw-worldbook-name';
       worldName.textContent = `当前绑定世界书：${name}`;
-      toolbar.append(autoButton, refresh, worldName);
+      toolbar.append(autoButton, monitorBtn, refresh, worldName);
 
       const search = DOC.createElement('input');
       search.className = 'xbw-search';
@@ -11746,28 +14241,29 @@
 
       const modeRow = DOC.createElement('div');
       modeRow.className = 'xbw-mode-row';
-      const allAuto = makeButton('全部自动', 'all-auto');
-      const allPro = makeButton('全部详细版', 'all-pro', 'xbw-pro');
-      const allLite = makeButton('全部缩略版', 'all-lite', 'xbw-lite');
-      const setAllPairOverrides = async value => {
+      const allAuto = makeButton(`本作全部自动 (${scopedGroups.length})`, 'all-auto');
+      const allPro = makeButton(`本作全部 Pro`, 'all-pro', 'xbw-pro');
+      const allLite = makeButton(`本作全部 Lite`, 'all-lite', 'xbw-lite');
+      const setScopedPairOverrides = async value => {
         await updateMvu(data => {
-          orderedGroups.forEach(group => {
+          scopedGroups.forEach(group => {
+            if (value !== '强制关' && permSet.has(group.pairId)) return;
             setWorldbookManualState(data, group, value ?? '自动');
           });
         });
         await autoSwitchWorldbook(true);
       };
       allAuto.addEventListener('click', async () => {
-        await setAllPairOverrides(null);
+        await setScopedPairOverrides(null);
         openWorldbookConsole();
       });
       allPro.addEventListener('click', async () => {
-        if (!await confirmAction('全部详细版', '这可能显著增加上下文长度。确认切换所有已登记角色？')) return;
-        await setAllPairOverrides('强制开');
+        if (!await confirmAction('本作全部 Pro', `仅切换「${currentWorkTitle}」共 ${scopedGroups.length} 名角色为详细版，可能增加上下文长度。确认？`)) return;
+        await setScopedPairOverrides('强制开');
         openWorldbookConsole();
       });
       allLite.addEventListener('click', async () => {
-        await setAllPairOverrides('强制关');
+        await setScopedPairOverrides('强制关');
         openWorldbookConsole();
       });
       modeRow.append(allAuto, allPro, allLite);
@@ -11791,7 +14287,32 @@
         await autoSwitchWorldbook(true);
         openWorldbookConsole();
       });
-      limitWrap.append(limitLabel, limitInput);
+      const stickyLabel = DOC.createElement('span');
+      stickyLabel.textContent = `离场粘性缓冲：${wbStickyTurns} 轮`;
+      const stickyInput = DOC.createElement('input');
+      stickyInput.type = 'range';
+      stickyInput.min = '0';
+      stickyInput.max = '5';
+      stickyInput.value = String(wbStickyTurns);
+      stickyInput.addEventListener('input', () => {
+        stickyLabel.textContent = `离场粘性缓冲：${stickyInput.value} 轮`;
+      });
+      stickyInput.addEventListener('change', async () => {
+        wbStickyTurns = Math.max(0, Math.min(5, Math.trunc(Number(stickyInput.value) || 0)));
+        saveConsoleSettings();
+        await autoSwitchWorldbook(true);
+        openWorldbookConsole();
+      });
+      const stickyHelpBtn = DOC.createElement('button');
+      stickyHelpBtn.type = 'button';
+      stickyHelpBtn.className = 'xbw-help-btn';
+      stickyHelpBtn.textContent = '?';
+      stickyHelpBtn.setAttribute('aria-label', '说明：永久 Pro 与离场粘性队列');
+      stickyHelpBtn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        openHelpPopover('wb-sticky', stickyHelpBtn);
+      });
+      limitWrap.append(limitLabel, limitInput, stickyLabel, stickyInput, stickyHelpBtn);
 
       const list = DOC.createElement('div');
       list.className = 'xbw-worldbook-list';
@@ -11819,19 +14340,23 @@
             row.className = 'xbw-worldbook-row';
             const icon = DOC.createElement('span');
             icon.className = 'xbw-worldbook-icon';
-            icon.textContent = '◇';
+            icon.textContent = permSet.has(group.pairId) ? '⭐' : '◇';
             const label = DOC.createElement('div');
             label.className = 'xbw-worldbook-label';
             const title = DOC.createElement('strong');
             title.textContent = group.name;
+            const stickyInfo = ctrlState.stickyQueue?.[group.pairId];
             const meta = DOC.createElement('small');
-            meta.textContent = `${group.category} · ${group.entries.length} 条`;
+            meta.textContent = stickyInfo && Number(stickyInfo.remainingTurns) > 0 && !permSet.has(group.pairId)
+              ? `${group.category} · ${group.entries.length} 条 · 粘性保留 ${stickyInfo.remainingTurns} 轮`
+              : `${group.category} · ${group.entries.length} 条`;
             label.append(title, meta);
             const actions = DOC.createElement('div');
             actions.className = 'xbw-pair-actions';
-            const stateValue = worldbookManualMode(group, overrides, fixed);
+            const isPermanent = permSet.has(group.pairId);
+            const stateValue = worldbookManualMode(group, overrides, fixed, ctrlState);
             const blocker = characterGroupBlocker(group, state);
-            const detailEnabled = stateValue === '强制开' || (!blocker && Boolean(detail?.enabled));
+            const detailEnabled = stateValue === '强制开' || stateValue === '永久Pro' || (!blocker && Boolean(detail?.enabled));
             const briefEnabled = !blocker && Boolean(brief?.enabled);
             const effectiveVariant = detailEnabled
               ? 'detailed'
@@ -11847,12 +14372,14 @@
               : briefEnabled
               ? '缩略'
               : '未启用';
-            const modeLabel = stateValue === '自动' ? '自动' : '固定';
+            const modeLabel = stateValue === '永久Pro' ? '⭐永久Pro' : (stateValue === '自动' ? '自动' : '固定');
             const current = DOC.createElement('span');
             current.className = `xbw-worldbook-current xbw-state-${effectiveVariant}`;
             current.dataset.pairId = group.pairId;
             current.textContent = `${modeLabel}｜${effectiveLabel}`;
-            current.title = stateValue === '强制开'
+            current.title = stateValue === '永久Pro'
+              ? '⭐ 永久 Pro：始终展开详细版，不占自动详细上限，不受批量全部自动覆盖。'
+              : stateValue === '强制开'
               ? '手动固定为详细版：不占自动详细上限，自动脚本不会关闭该条目。'
               : stateValue === '强制关'
               ? '手动固定为缩略版：不参与自动详细名额竞争，自动脚本不会改写为详细版。'
@@ -11861,6 +14388,13 @@
               : stateValue === '自动'
               ? '当前由自动模式决定实际使用详细版或缩略版。'
               : `当前保留了手动固定设置，实际生效：${effectiveLabel}。`;
+            const starBtn = makeButton(isPermanent ? '⭐永久Pro' : '☆设永久Pro', 'perm-pro', isPermanent ? 'xbw-wb-star-btn is-starred' : 'xbw-wb-star-btn');
+            starBtn.setAttribute('aria-pressed', String(isPermanent));
+            starBtn.title = '切换 ⭐ 永久 Pro（不占自动详细上限）';
+            starBtn.addEventListener('click', async () => {
+              await setPermanentPro(group.pairId, !isPermanent);
+              openWorldbookConsole();
+            });
             const auto = makeButton('自动', 'auto', stateValue === '自动' ? 'is-active' : '');
             const pro = makeButton('详细', 'pro', stateValue === '强制开' ? 'is-active' : '');
             const lite = makeButton('缩略', 'lite', stateValue === '强制关' ? 'is-active' : '');
@@ -11881,7 +14415,7 @@
               await setPairOverride(group, '强制关');
               openWorldbookConsole();
             });
-            actions.append(auto, pro, lite);
+            actions.append(starBtn, auto, pro, lite);
             row.append(icon, label, current, actions);
             list.append(row);
           });
@@ -11898,10 +14432,10 @@
       const summary = DOC.createElement('div');
       summary.className = 'xbw-worldbook-summary';
       [
-        ['角色组', groups.length],
-        ['世界书条目', entries.length],
-        ['自动详细上限', limit],
-        ['手动详细', manualDetailCount],
+        ['激活/总条目', `${tokenReport.activeEntries}/${tokenReport.totalEntries}`],
+        ['估算 Token', tokenReport.estimatedTokens.toLocaleString('en-US')],
+        ['自动上限', limit],
+        ['⭐永久Pro / 手动', `${permSet.size} / ${manualDetailCount}`],
       ].forEach(([label, value]) => {
         const metric = DOC.createElement('span');
         metric.className = 'xbw-worldbook-metric';
@@ -12017,6 +14551,12 @@
         try { HOST.clearTimeout(profileRefreshTimer); } catch {}
         profileRefreshTimer = null;
       }
+      clearFloorDeferTimers();
+      releaseFloorDefer({ reason: 'unload', flush: false });
+      closeMicroEditPopover();
+      closeHelpPopover();
+      DOC.getElementById(FLOAT_HUD_ID)?.remove?.();
+      DOC.getElementById(WB_MONITOR_ID)?.remove?.();
       if (statusLayoutResizeHandler && typeof HOST.removeEventListener === 'function') {
         try { HOST.removeEventListener('resize', statusLayoutResizeHandler); } catch {}
         if (HOST[STATUS_LAYOUT_RESIZE_KEY] === statusLayoutResizeHandler) {
@@ -12125,11 +14665,68 @@
     }
   }
 
+  async function prewarmPartyPortraits({ onProgress = null, state = null } = {}) {
+    const activeState = state || lastKnownStatusState() || currentState();
+    const characters = activeState ? buildCharacterModels(activeState) : [];
+    const urls = [];
+    const seen = new Set();
+    for (const ch of characters) {
+      const pools = [
+        ...(ch?.visual?.portraits || []).map(src => ({ src, isAvatar: false })),
+        ...(ch?.visual?.avatars || []).map(src => ({ src, isAvatar: true })),
+      ];
+      for (const item of pools) {
+        const cand = buildStatusImageCandidates(item.src, item.isAvatar).candidates[0] || '';
+        if (
+          cand
+          && (cand.startsWith('https://') || cand.startsWith('http://'))
+          && !/^https:\/\/static\.wikia\.nocookie\.net\//i.test(cand)
+          && !seen.has(cand)
+        ) {
+          seen.add(cand);
+          urls.push(cand);
+        }
+      }
+    }
+    const total = urls.length;
+    if (typeof onProgress === 'function') onProgress({ done: 0, total, failed: 0, completed: total === 0 });
+    if (!total) return { total: 0, done: 0, okCount: 0, failed: 0 };
+    let done = 0;
+    let okCount = 0;
+    let failed = 0;
+    let cursor = 0;
+    const worker = async () => {
+      while (cursor < urls.length) {
+        const url = urls[cursor];
+        cursor += 1;
+        try {
+          const resolved = await mediaCache.resolve(url, { allowFallback: true });
+          if (resolved) {
+            mediaCache.markWarm(url);
+            okCount += 1;
+          } else {
+            failed += 1;
+          }
+        } catch {
+          failed += 1;
+        }
+        done += 1;
+        if (typeof onProgress === 'function') {
+          onProgress({ done, total, failed, okCount, completed: done >= total });
+        }
+      }
+    };
+    const concurrency = Math.min(3, urls.length);
+    await Promise.all(Array.from({ length: concurrency }, () => worker()));
+    return { total, done, okCount, failed };
+  }
+
   async function openVisualsConsole(options = {}) {
     await syncCustomVisualConfigFromHost({ mirrorIfNewer: false });
     await preloadCustomVisualLocalBlobs();
-    const state = lastKnownStatusState() || currentState();
-    let activeTab = ['character', 'background', 'backup'].includes(options.initialTab)
+    const liveNow = currentState();
+    const state = hasMeaningfulStatusState(liveNow) ? liveNow : (lastKnownStatusState() || liveNow);
+    let activeTab = ['character', 'background', 'backup', 'settings'].includes(options.initialTab)
       ? options.initialTab
       : 'character';
     let selectedTargetKey = canonicalVisualCharKey(
@@ -12190,6 +14787,7 @@
           [
             ['character', '角色头像与立绘'],
             ['background', '状态栏背景'],
+            ['settings', '显示与缓存'],
             ['backup', '备份与重置'],
           ].forEach(([tabId, label]) => {
             const isActive = activeTab === tabId;
@@ -12877,6 +15475,161 @@
             return;
           }
 
+          if (activeTab === 'settings') {
+            const visualSettingsSec = DOC.createElement('div');
+            visualSettingsSec.className = 'xbw-vis-section';
+            const vsHead = DOC.createElement('div');
+            vsHead.className = 'xbw-vis-section-head';
+            const vsH4 = DOC.createElement('h4');
+            vsH4.textContent = '状态栏立绘高度与背景暗度';
+            const vsCount = DOC.createElement('span');
+            vsCount.className = 'xbw-vis-count';
+            vsCount.textContent = '实时生效';
+            vsHead.append(vsH4, vsCount);
+
+            // Portrait height slider (190..760px)
+            const heightRow = DOC.createElement('div');
+            heightRow.className = 'xbw-vis-slider-row';
+            const heightLabel = DOC.createElement('span');
+            const effectiveHeight = consolePortraitHeight > 0 ? consolePortraitHeight : 380;
+            heightLabel.textContent = consolePortraitHeight > 0
+              ? `立绘高度 ${consolePortraitHeight}px`
+              : '立绘高度 自适应';
+            const heightInput = DOC.createElement('input');
+            heightInput.type = 'range';
+            heightInput.min = '190';
+            heightInput.max = '760';
+            heightInput.step = '10';
+            heightInput.value = String(effectiveHeight);
+            heightInput.setAttribute('aria-label', '状态栏立绘高度');
+            applySwipeFirewall(heightInput);
+            heightInput.addEventListener('input', () => {
+              const clamped = clampPortraitHeightValue(heightInput.value);
+              consolePortraitHeight = clamped;
+              heightLabel.textContent = `立绘高度 ${clamped}px`;
+              applyPortraitHeightToRoots();
+            });
+            heightInput.addEventListener('change', () => {
+              saveConsoleSettings();
+              setFeedback(`状态栏立绘高度已设定为 ${consolePortraitHeight}px。`, 'ok');
+            });
+            const autoHeightBtn = makeButton('自适应', 'reset-portrait-height', 'xbw-secondary');
+            autoHeightBtn.addEventListener('click', () => {
+              consolePortraitHeight = 0;
+              applyPortraitHeightToRoots();
+              saveConsoleSettings();
+              heightLabel.textContent = '立绘高度 自适应';
+              setFeedback('已恢复立绘自适应高度。', 'ok');
+            });
+            heightRow.append(heightLabel, heightInput, autoHeightBtn);
+
+            // Background scrim slider (0..85%)
+            const currentScrim = Number.isFinite(Number(customVisualConfig.background?.scrim))
+              ? Math.max(0, Math.min(85, Math.trunc(Number(customVisualConfig.background.scrim))))
+              : 48;
+            const scrimRow = DOC.createElement('div');
+            scrimRow.className = 'xbw-vis-slider-row';
+            const scrimLabel = DOC.createElement('span');
+            scrimLabel.textContent = `背景遮罩暗度 ${currentScrim}%`;
+            const scrimInput = DOC.createElement('input');
+            scrimInput.type = 'range';
+            scrimInput.min = '0';
+            scrimInput.max = '85';
+            scrimInput.step = '1';
+            scrimInput.value = String(currentScrim);
+            scrimInput.setAttribute('aria-label', '背景遮罩暗度');
+            applySwipeFirewall(scrimInput);
+            scrimInput.addEventListener('input', () => {
+              const val = Math.max(0, Math.min(85, Number(scrimInput.value) || 0));
+              scrimLabel.textContent = `背景遮罩暗度 ${val}%`;
+              customVisualConfig.background.scrim = val;
+              $$(DOC, STATUS_ROOT_SELECTOR).forEach(root => {
+                root.style.setProperty('--xbw-status-bg-scrim', (val / 100).toFixed(2));
+              });
+            });
+            scrimInput.addEventListener('change', async () => {
+              const next = cloneStatusState(customVisualConfig) || createEmptyCustomVisualConfig();
+              next.background.scrim = Math.max(0, Math.min(85, Number(scrimInput.value) || 0));
+              await saveCustomVisualConfig(next);
+            });
+            scrimRow.append(scrimLabel, scrimInput);
+            visualSettingsSec.append(vsHead, heightRow, scrimRow);
+
+            // Floating HUD & Monitor Quick Toggles + Prewarm Progress Bar
+            const cacheSec = DOC.createElement('div');
+            cacheSec.className = 'xbw-vis-section';
+            const cHead = DOC.createElement('div');
+            cHead.className = 'xbw-vis-section-head';
+            const cH4 = DOC.createElement('h4');
+            cH4.textContent = '悬浮 HUD 与全队立绘预缓存';
+            cHead.append(cH4);
+
+            const toggleRow = DOC.createElement('div');
+            toggleRow.className = 'xbw-vis-input-row';
+            const floatBtn = makeButton(
+              floatHudEnabled ? '悬浮胶囊 HUD：ON' : '悬浮胶囊 HUD：OFF',
+              'settings-float-hud',
+              floatHudEnabled ? 'xbw-primary' : 'xbw-secondary',
+            );
+            floatBtn.addEventListener('click', () => {
+              toggleFloatingStatusHud(!floatHudEnabled);
+              renderBody();
+            });
+            const wbMonBtn = makeButton(
+              wbMonitorEnabled ? '世界书 Token 监控：ON' : '世界书 Token 监控：OFF',
+              'settings-wb-monitor',
+              wbMonitorEnabled ? 'xbw-primary' : 'xbw-secondary',
+            );
+            wbMonBtn.dataset.xbwWbMonitorToggle = '1';
+            wbMonBtn.addEventListener('click', () => {
+              toggleWorldbookMonitor(!wbMonitorEnabled);
+              renderBody();
+            });
+            toggleRow.append(floatBtn, wbMonBtn);
+
+            const progressWrap = DOC.createElement('div');
+            progressWrap.className = 'xbw-vis-progress-wrap';
+            const prewarmRow = DOC.createElement('div');
+            prewarmRow.className = 'xbw-vis-input-row';
+            const prewarmBtn = makeButton('⚡ 一键预缓全队立绘', 'prewarm-portraits', 'xbw-primary');
+            const progressText = DOC.createElement('span');
+            progressText.className = 'xbw-vis-count';
+            progressText.textContent = '就绪（跳过无 CORS 图源以防报错）';
+            prewarmRow.append(prewarmBtn, progressText);
+
+            const progressBar = DOC.createElement('progress');
+            progressBar.id = 'xbw-portrait-cache-progress';
+            progressBar.max = 100;
+            progressBar.value = 0;
+
+            prewarmBtn.addEventListener('click', async () => {
+              prewarmBtn.disabled = true;
+              progressBar.value = 0;
+              const result = await prewarmPartyPortraits({
+                state,
+                onProgress: ({ done, total, failed }) => {
+                  progressBar.max = Math.max(1, total);
+                  progressBar.value = done;
+                  progressText.textContent = total
+                    ? `预热中 ${done} / ${total}${failed ? `（跳过/失败 ${failed}）` : ''}`
+                    : '暂无可预热的图源';
+                },
+              });
+              prewarmBtn.disabled = false;
+              if (!result.total) {
+                setFeedback('当前角色没有需要预热的外链图像。', 'info');
+              } else {
+                progressText.textContent = `预热完成 ${result.okCount} / ${result.total}${result.failed ? `（跳过 ${result.failed}）` : ''}`;
+                HOST.toastr?.success?.(`全队立绘/头像预缓存完成：${result.okCount}/${result.total}`);
+              }
+            });
+
+            progressWrap.append(prewarmRow, progressBar);
+            cacheSec.append(cHead, toggleRow, progressWrap);
+            body.append(visualSettingsSec, cacheSec);
+            return;
+          }
+
           // Tab 3: Backup & Reset
           const backupSec = DOC.createElement('div');
           backupSec.className = 'xbw-vis-section';
@@ -13073,7 +15826,11 @@
         reconcilePendingClimaxEvents(liveStat, prevStat, { settleReceipts: true });
         settledSync = true;
       }
-      refreshStatusBars(liveStat, { replaceCache: true });
+      if (isFloorDeferred) {
+        markFloorDeferMvuUpdated(liveStat);
+      } else {
+        refreshStatusBars(liveStat, { replaceCache: true });
+      }
       HOST.setTimeout(() => {
         refreshCharacterProfiles(false, {
           forceTimestamp: true,
@@ -13085,6 +15842,50 @@
       }, 120);
     });
     return true;
+  }
+
+  function getActiveContext() {
+    const state = lastKnownStatusState() || currentState() || {};
+    const world = state.世界 ?? {};
+    const workId = resolveWorkId(world.作品ID || world.大版本);
+    const workName = workConfig(workId)?.name || statusText(world.大版本, '');
+    const chapterId = Math.max(1, Math.min(chapterCount(workId), Number(world.章节号) || 1));
+    const chapterTitle = statusText(world.章节名, chapterName(workId, chapterId));
+    const location = resolveWorldLocation(world, '未记录地点');
+    const timeText = normalizeStoryTime(world.时间点, '时间未知');
+    const models = hasMeaningfulStatusState(state) ? (buildCharacterModels(state) || []) : [];
+    const inSceneNames = models
+      .filter(c => !c.isPlayer && c.presence === true)
+      .map(c => safeText(c.name).trim())
+      .filter(Boolean);
+    return {
+      workId,
+      workName,
+      chapterId,
+      chapterTitle,
+      location,
+      timeText,
+      inSceneNames,
+    };
+  }
+
+  function openPanel(tab = 'plot') {
+    const clean = safeText(tab).trim().toLowerCase();
+    if (!isSafeObjectKey(clean)) return { ok: false, reason: '无效面板标识' };
+    if (clean === 'plot') {
+      openPlotConsole();
+      return { ok: true, tab: 'plot' };
+    }
+    if (clean === 'worldbook') {
+      openWorldbookConsole();
+      return { ok: true, tab: 'worldbook' };
+    }
+    if (clean === 'settings' || clean === 'visuals' || clean === 'character' || clean === 'background' || clean === 'backup') {
+      const initialTab = clean === 'visuals' ? 'character' : clean;
+      openVisualsConsole({ initialTab });
+      return { ok: true, tab: initialTab };
+    }
+    return { ok: false, reason: `未知面板：${clean}` };
   }
 
   async function boot() {
@@ -13107,6 +15908,12 @@
     await ensureBoundWorldbook();
     await refreshCharacterProfiles(true);
     refreshStatusBars();
+    applyPortraitHeightToRoots();
+    installPhoneUnreadListener();
+    syncPhoneUnreadBadges();
+    syncTransPromptInjection();
+    if (floatHudEnabled) renderFloatingStatusHud();
+    if (wbMonitorEnabled) renderWorldbookFloatMonitor();
     scheduleProfileRefresh([600], false);
     const tavernEvents = globalThis.tavern_events ?? HOST.tavern_events ?? null;
     if (typeof eventOn === 'function' && tavernEvents) {
@@ -13134,6 +15941,9 @@
         autoSwitchDebounceTimer = null;
         if (profileRefreshTimer) HOST.clearTimeout(profileRefreshTimer);
         profileRefreshTimer = null;
+        releaseFloorDefer({ reason: 'chat-changed', flush: false });
+        closeMicroEditPopover();
+        closeHelpPopover();
         lastStatusState = null;
         clearCharacterModelsCache();
         historicalRootUiState = new WeakMap();
@@ -13145,6 +15955,10 @@
           $$(DOC, STATUS_ROOT_SELECTOR).forEach(root => resetStatusRoot(root, { isHistorical: false }));
         }
         syncCustomVisualConfigFromHost({ mirrorIfNewer: true }).finally(() => refreshStatusBars());
+        syncTransPromptInjection();
+        syncPhoneUnreadBadges();
+        if (floatHudEnabled) renderFloatingStatusHud();
+        if (wbMonitorEnabled) renderWorldbookFloatMonitor();
         scheduleProfileRefresh([0, 400], true);
         scheduleStatusRefresh([0, 350, 1200]);
         registerTavernHelperButtons();
@@ -13183,7 +15997,17 @@
         scheduleStatusRefresh([0, 150], null, { replaceCache: true, forceRender });
       };
       if (tavernEvents.GENERATION_AFTER_COMMANDS) eventOn(tavernEvents.GENERATION_AFTER_COMMANDS, onPreGenReconcile);
-      if (tavernEvents.GENERATION_STARTED) eventOn(tavernEvents.GENERATION_STARTED, onPreGenReconcile);
+      if (tavernEvents.GENERATION_STARTED) {
+        eventOn(tavernEvents.GENERATION_STARTED, () => {
+          onPreGenReconcile();
+          beginFloorDefer();
+        });
+      }
+      if (tavernEvents.GENERATION_STOPPED) {
+        eventOn(tavernEvents.GENERATION_STOPPED, () => {
+          releaseFloorDefer({ reason: 'generation-stopped', flush: true });
+        });
+      }
       eventOn(tavernEvents.CHARACTER_MESSAGE_RENDERED, () => scheduleStatusRefresh([0, 150]));
       eventOn(tavernEvents.MESSAGE_UPDATED, mesId => refreshFloorOrLatest(mesId, { reconcile: true }));
       if (tavernEvents.MESSAGE_SWIPED) {
@@ -13205,13 +16029,19 @@
         scheduleStatusRefresh([120]);
       });
       eventOn(tavernEvents.USER_MESSAGE_RENDERED, () => scheduleStatusRefresh([120]));
-      eventOn(tavernEvents.GENERATION_ENDED, () => scheduleAutoSwitchWorldbook(false, 500));
+      eventOn(tavernEvents.GENERATION_ENDED, () => {
+        markFloorDeferGenEnded();
+        scheduleAutoSwitchWorldbook(false, 500);
+      });
     }
     HOST.__XBW_CONSOLE__ = {
-      revision: 'v0.18.0-babel-r1-20261210',
+      revision: 'v0.19.0-wave1-20261213',
       openPlotConsole,
       openWorldbookConsole,
       openVisualsConsole,
+      openPanel,
+      getActiveContext,
+      adjustPlayerCurrency,
       CURRENCY_CATALOG,
       parseWorldbookStarterLoadout,
       getCurrencyUnit,
@@ -13229,6 +16059,45 @@
       buildPlayerInventoryBuckets,
       buildNpcInventoryBuckets,
       buildRealEstateAssets,
+      applySwipeFirewall,
+      getFloorDeferState,
+      beginFloorDefer,
+      markFloorDeferGenEnded,
+      markFloorDeferMvuUpdated,
+      releaseFloorDefer,
+      toggleFloatingStatusHud,
+      renderFloatingStatusHud,
+      syncPhoneUnreadBadges,
+      parseActionOptionsFromText,
+      injectOptionToChatInput,
+      setPermanentPro,
+      loadWorldbookCtrlState,
+      getWorldbookControllerState: () => loadWorldbookCtrlState(),
+      tickWorldbookStickyQueue,
+      selectWorldbookAutoDetailedPairs,
+      computeWorldbookTokenReport,
+      estimateEntryTokens,
+      toggleWorldbookMonitor,
+      renderWorldbookFloatMonitor,
+      performPlotJump,
+      advancePlotChapter,
+      undoLastPlotJump,
+      getPlotSafetyState,
+      tickTransPromptTurn,
+      syncTransPromptInjection,
+      microEditWorldField,
+      microEditPlayerCurrency,
+      microEditCharacterMetric,
+      deleteCharacterSexLogEntry,
+      prewarmPartyPortraits,
+      applyPortraitHeightToRoots,
+      setPortraitHeight: height => {
+        const numeric = Number(height);
+        consolePortraitHeight = Number.isFinite(numeric) && numeric > 0 ? clampPortraitHeightValue(numeric) : 0;
+        applyPortraitHeightToRoots();
+        saveConsoleSettings();
+        return consolePortraitHeight;
+      },
       getCustomVisualConfig: () => cloneStatusState(customVisualConfig),
       syncCustomVisualConfigFromHost,
       autoSwitchWorldbook,

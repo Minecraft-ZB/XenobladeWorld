@@ -1,6 +1,7 @@
-<div class="xbw-status-root" data-xbw-layout="v3" data-active-tab="status" data-role-subtab="status">
+<div class="xbw-status-root" data-xbw-layout="v3" data-active-tab="status" data-role-subtab="status" data-swipe-ignore="true">
   <div class="xbw-status-portrait-stage" data-field="portraitStage" aria-hidden="true">
-    <img class="xbw-status-portrait-image" data-field="portrait" alt="" decoding="async" referrerpolicy="no-referrer">
+    <img class="xbw-status-portrait-image char-portrait-layer-prev" data-field="portraitPrev" alt="" decoding="async" referrerpolicy="no-referrer" hidden>
+    <img class="xbw-status-portrait-image char-portrait-layer" data-field="portrait" alt="" decoding="async" referrerpolicy="no-referrer">
     <span class="xbw-status-portrait-scrim"></span>
   </div>
   <button type="button" class="xbw-status-quick-button xbw-status-ui-toggle xbw-status-ui-restore" data-xbw-status-action="toggle-ui" aria-pressed="false" aria-label="显示状态栏界面">
@@ -12,11 +13,22 @@
       <span class="xbw-status-emblem" data-field="workEmblem" aria-hidden="true"><img class="xbw-status-emblem-image" data-field="workEmblemImg" alt="" loading="lazy" decoding="async" referrerpolicy="no-referrer" hidden></span>
       <span class="xbw-status-pin">●</span>
       <strong class="xbw-status-location" data-field="location">未记录地点</strong>
+      <button type="button" class="xbw-micro-edit-btn" data-xbw-micro-edit="location" title="编辑当前地点" aria-label="编辑当前地点">✎</button>
     </div>
     <div class="xbw-status-world-meta">
-      <span class="xbw-status-time" data-field="time">时间未知</span>
+      <span class="xbw-status-time-wrap">
+        <span class="xbw-status-time" data-field="time">时间未知</span>
+        <button type="button" class="xbw-micro-edit-btn" data-xbw-micro-edit="time" title="编辑当前时间" aria-label="编辑当前时间">✎</button>
+      </span>
       <span class="xbw-status-mode" data-field="mode">主线</span>
       <div class="xbw-status-quick-actions" aria-label="快捷修改">
+        <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="open-phone" aria-label="打开以太终端（小手机）" title="打开以太终端（小手机）">
+          <span>终端</span>
+          <span class="xbw-status-dock-badge" data-field="phoneUnreadBadge" hidden>0</span>
+        </button>
+        <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="open-plot" aria-label="打开剧情控制台" title="打开剧情控制台">剧情台</button>
+        <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="open-worldbook" aria-label="打开世界书控制" title="打开世界书控制">世界书</button>
+        <button type="button" class="xbw-status-quick-button xbw-status-dock-btn" data-xbw-status-action="toggle-float" aria-pressed="false" aria-label="切换悬浮迷你胶囊" title="切换悬浮迷你胶囊 HUD">悬浮</button>
         <button type="button" class="xbw-status-quick-button xbw-status-ui-toggle" data-xbw-status-action="toggle-ui" aria-pressed="false" aria-label="隐藏状态栏界面，仅查看角色立绘">
           <span>UI</span>
           <span data-field="uiToggleLabel">隐藏界面</span>
@@ -86,7 +98,7 @@
       </section>
       <section class="xbw-status-pane" data-xbw-pane="status">
         <div class="xbw-status-relation-rail">
-          <div class="xbw-status-rail-items" data-field="relationRail"></div>
+          <div class="xbw-status-rail-items" data-field="relationRail" data-swipe-ignore="true"></div>
         </div>
         <div class="xbw-status-status-content" data-field="statusContent">
           <div class="xbw-status-current">
@@ -107,7 +119,11 @@
               <div class="xbw-status-subtitle" data-field="characterSubtitle">身份、阵营与所在地点</div>
             </div>
             <div class="xbw-status-affection">
-              <span>好感度</span>
+              <div class="xbw-status-affection-head">
+                <span>好感度</span>
+                <button type="button" class="xbw-micro-edit-btn" data-xbw-micro-edit="affection" title="调整好感度" aria-label="调整好感度">✎</button>
+                <button type="button" class="xbw-help-btn" data-xbw-help="micro-edit" title="什么是原地轻编辑？" aria-label="原地轻编辑说明">?</button>
+              </div>
               <strong data-field="characterAffection">--</strong>
               <span class="xbw-status-affection-stage" data-field="characterRelationshipStage">阶段未记录</span>
             </div>
@@ -220,6 +236,17 @@
         </section>
       </section>
     </div>
+    <section class="xbw-status-options-card" data-field="actionOptionsCard" data-swipe-ignore="true" hidden>
+      <div class="xbw-status-options-head">
+        <button type="button" class="xbw-status-options-toggle" data-xbw-status-action="toggle-options-card" aria-expanded="true">
+          <span>⚡ 快捷行动选项</span>
+          <span class="xbw-status-options-count" data-field="actionOptionsCount">0</span>
+          <span class="xbw-status-options-chevron" aria-hidden="true">▴</span>
+        </button>
+        <span class="xbw-status-options-hint">采集自最新回复</span>
+      </div>
+      <div class="xbw-status-options-body" data-field="actionOptionsList"></div>
+    </section>
   </div>
   <nav class="xbw-status-footer" style="--xbw-status-tab-count:4" aria-label="状态栏分区">
     <button type="button" class="xbw-status-tab" data-xbw-tab="player" aria-selected="false"><span class="xbw-status-tab-icon">◈</span><span>主角</span></button>
