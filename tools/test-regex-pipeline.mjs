@@ -135,7 +135,7 @@ const bySlug = new Map(scripts.map(s => [s.slug, s]));
 check('index.schemaCountAndLegacyImmutability', () => {
   assert.equal(regexIndex.schemaVersion, 1);
   assert.equal(regexIndex.count, scripts.length);
-  assert.equal(scripts.length, 13);
+  assert.equal(scripts.length, 14);
 
   const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
   const seenSlugs = new Set();
@@ -196,8 +196,8 @@ check('security.zeroJsPureCssAndMobileAudit', () => {
     let payload = item.entry.replaceString ?? '';
     if (item.replaceStringFile) {
       const raw = fs.readFileSync(path.join(ROOT, 'src', 'regex', item.replaceStringFile), 'utf8');
-      assert.equal(raw.includes('\r\n'), false, `new HTML must use LF on disk: ${item.replaceStringFile}`);
-      payload = raw;
+      payload = restoreEol(raw, item.replaceStringEol);
+      assert.equal(sha256Text(payload), item.replaceStringSha256, `LF SHA-256 mismatch in security audit: ${item.replaceStringFile}`);
       assert.ok(payload.includes('prefers-reduced-motion'), `missing prefers-reduced-motion in ${item.replaceStringFile}`);
       assert.ok(payload.includes('max-width:440px'), `missing 440px mobile breakpoint in ${item.replaceStringFile}`);
       assert.equal(/\n\s*\n/.test(payload), false, `no blank lines inside HTML/CSS template: ${item.replaceStringFile}`);
@@ -221,16 +221,38 @@ check('security.zeroJsPureCssAndMobileAudit', () => {
   assert.ok(html10.includes(':checked + .xbw-cg-head'));
   assert.ok(html10.includes(':checked ~ .xbw-cg-body'));
   assert.equal(/\bid=|\bfor=/i.test(html10), false, '10 must not hardcode id/for attributes');
+
+  const html13 = fs.readFileSync(path.join(ROOT, 'src', 'regex', '13-quick-options-render.html'), 'utf8');
+  assert.ok(html13.includes('type="checkbox"'));
+  assert.ok(html13.includes(':checked + .xbw-qopt-pill'));
+  assert.ok(html13.includes(':checked ~ .xbw-qopt-body'));
+  assert.equal(/\bid=|\bfor=/i.test(html13), false, '13 must not hardcode id/for attributes');
 });
 
 // 3. Card assembly verification
-check('build.assembleCardIncludesAll13RegexScripts', () => {
+check('build.assembleCardIncludesAll14RegexScriptsAnd622WorldbookEntries', () => {
   const card = assembleCardFromSource(path.join(ROOT, 'src'));
   const assembledRegexes = card.data?.extensions?.regex_scripts || [];
-  assert.equal(assembledRegexes.length, 13);
+  assert.equal(assembledRegexes.length, 14);
   assert.equal(assembledRegexes[6].id, bySlug.get('06-aegis-whisper-render').entry.id);
   assert.ok(assembledRegexes[6].replaceString.includes('xbw-whisper-wrap'));
   assert.equal(assembledRegexes[11].disabled, true);
+  assert.equal(assembledRegexes[13].id, bySlug.get('13-quick-options-render').entry.id);
+  assert.ok(assembledRegexes[13].replaceString.includes('xbw-qopt-wrap'));
+
+  const entries = card.data?.character_book?.entries || [];
+  assert.equal(entries.length, 622);
+  const uniqueIds = new Set(entries.map(e => e.id));
+  assert.equal(uniqueIds.size, 622, 'worldbook entry IDs must stay globally unique');
+  const qoptEntry = entries.find(e => e.id === 1364);
+  assert.ok(qoptEntry, 'entry id=1364 must be assembled into card');
+  assert.equal(qoptEntry.comment, '[本体][交互][mvu_plot]快捷行动选项');
+  assert.equal(qoptEntry.constant, true);
+  assert.equal(qoptEntry.enabled, true);
+  assert.equal(qoptEntry.position, 'after_char');
+  assert.equal(qoptEntry.extensions?.position, 4);
+  assert.equal(qoptEntry.extensions?.depth, 1);
+  assert.equal(qoptEntry.insertion_order, 1002);
 });
 
 // 4. 06-aegis-whisper-render & alias <monado_vision>
@@ -268,10 +290,12 @@ check('pipeline.07HidePastControlTagsByDepth', () => {
     '<monado_vision speaker="修尔克" mood="急迫">快躲开左侧！</monado_vision>',
     '<xbw_bounty_done id="XB2-B03" title="古拉打捞物资护送"/>',
     '<xbw_forum_seed topic="商业街传闻">托里格镇出现稀有核心水晶商人。</xbw_forum_seed>',
+    '<xbw_options>\n1. 检查古拉打捞品\n2. 询问尼娅意见\n</xbw_options>',
     '<selection>\n1. 前往商业街查看\n2. 原地扎营\n</selection>',
   ].join('\n');
 
   const promptD0 = runRegexPipeline(scripts, sample, { stage: 'prompt', depth: 0 });
+  assert.ok(promptD0.includes('<xbw_options>'));
   assert.ok(promptD0.includes('<selection>'));
   assert.ok(promptD0.includes('<aegis_whisper'));
   assert.ok(promptD0.includes('<monado_vision'));
@@ -281,6 +305,8 @@ check('pipeline.07HidePastControlTagsByDepth', () => {
   for (const d of [1, 2, 7]) {
     const promptPast = runRegexPipeline(scripts, sample, { stage: 'prompt', depth: d });
     assert.ok(promptPast.includes('正文中段叙事内容保留。'));
+    assert.equal(promptPast.includes('<xbw_options'), false, `xbw_options leaked at depth=${d}`);
+    assert.equal(promptPast.includes('检查古拉打捞品'), false, `xbw_options body leaked at depth=${d}`);
     assert.equal(promptPast.includes('<selection'), false, `selection leaked at depth=${d}`);
     assert.equal(promptPast.includes('前往商业街查看'), false, `selection body leaked at depth=${d}`);
     assert.equal(promptPast.includes('<aegis_whisper'), false, `whisper leaked at depth=${d}`);
@@ -290,11 +316,13 @@ check('pipeline.07HidePastControlTagsByDepth', () => {
     assert.equal(promptPast.includes('稀有核心水晶商人'), false, `forum_seed body leaked at depth=${d}`);
   }
 
-  // Player display at depth=1 still renders whisper & bounty ribbon
+  // Player display at depth=1 still renders whisper, bounty ribbon & quick-options capsule
   const displayD1 = runRegexPipeline(scripts, sample, { stage: 'display', depth: 1 });
   assert.ok(displayD1.includes('xbw-whisper-wrap'));
   assert.ok(displayD1.includes('xbw-bounty-ribbon'));
   assert.ok(displayD1.includes('古拉打捞物资护送'));
+  assert.ok(displayD1.includes('xbw-qopt-wrap'));
+  assert.ok(displayD1.includes('检查古拉打捞品'));
   assert.ok(displayD1.includes('前往商业街查看'));
 });
 
@@ -488,6 +516,60 @@ check('worldbook.0003And0008OptionalTagContracts', () => {
   assert.ok(active0008.includes('<xbw_msg'));
   assert.ok(active0008.includes('<xbw_call'));
   assert.equal(/鸣潮|瑝珑/.test(wb0008), false);
+});
+
+// 11. 13-quick-options-render, 0015_快捷行动选项.md & all-14-regex ReDoS <50ms stress benchmark
+check('pipeline.13QuickOptions0015AndAllRegexRedos', () => {
+  const sysIdx = JSON.parse(fs.readFileSync(path.join(ROOT, 'src', 'worldbook', 'system', '_index.json'), 'utf8'));
+  assert.equal(sysIdx.count, 16);
+  assert.equal(sysIdx.entries.length, 16);
+  const item0015 = sysIdx.entries.find(e => e.id === 1364);
+  assert.ok(item0015, '0015 missing from system/_index.json');
+  const md0015Raw = fs.readFileSync(path.join(ROOT, 'src', 'worldbook', 'system', '0015_快捷行动选项.md'), 'utf8');
+  const md0015 = restoreEol(md0015Raw, item0015.contentEol);
+  assert.equal(sha256Text(md0015), item0015.contentSha256);
+  assert.ok(md0015.includes('<xbw_options>'));
+  assert.ok(md0015.includes('</xbw_options>'));
+
+  const sample = [
+    '篝火噼啪作响，焰把热汤递了过来。',
+    '<xbw_options>',
+    '1. 接过热汤道谢，顺势坐在焰身旁',
+    '2. 先检查周边警戒结界再休息',
+    '3. 询问尼娅今天打捞收获的零件',
+    '</xbw_options>',
+    '<selection>',
+    '1. 兼容旧标签选项一',
+    '2. 兼容旧标签选项二',
+    '</selection>',
+  ].join('\n');
+
+  const displayOut = runRegexPipeline(scripts, sample, { stage: 'display', depth: 0 });
+  assert.ok(displayOut.includes('data-xbw-qopt="xbw_options"'));
+  assert.ok(displayOut.includes('data-xbw-qopt="selection"'));
+  assert.ok(displayOut.includes('快捷行动选项已就绪'));
+  assert.ok(displayOut.includes('接过热汤道谢，顺势坐在焰身旁'));
+  assert.ok(displayOut.includes('兼容旧标签选项一'));
+  assert.equal(/<\/?(?:xbw_options|selection)\b/i.test(displayOut), false);
+
+  // Full ReDoS stress benchmark across all 14 regexes (<50ms each, <50ms total)
+  const stressCases = [
+    `<div ${'"a"'.repeat(250)} no_close 空气仿佛凝固。`,
+    `<xbw_options ${'"a"'.repeat(250)} no_close`,
+    `<selection ${"'b'".repeat(250)} no_close`,
+    `${'<xbw_options>1. 行动 '.repeat(100)}`,
+    `<xbw_options ${Array.from({ length: 100 }, (_, i) => `data-k${i}="${i}"`).join(' ')}>`,
+    `<aegis_whisper ${'"x"'.repeat(250)} speaker="焰"`,
+  ];
+  for (const item of scripts) {
+    const re = compileRegex(item.entry.findRegex);
+    const t0 = performance.now();
+    for (const s of stressCases) {
+      s.replace(re, item.entry.replaceString || '$1');
+    }
+    const elapsedMs = performance.now() - t0;
+    assert.ok(elapsedMs < 50, `ReDoS stress limit exceeded on ${item.slug}: ${elapsedMs.toFixed(2)}ms`);
+  }
 });
 
 const failed = results.filter(r => !r.ok);

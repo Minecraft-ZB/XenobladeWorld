@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "count": 13,
+  "count": 14,
   "scripts": [
     {
       "slug": "00-hide-status",
@@ -290,7 +290,7 @@
       "entry": {
         "id": "9051eff6-5241-4366-8973-0eac96d6b948",
         "scriptName": "[不发送]对AI隐藏过往楼层选项与控制标签",
-        "findRegex": "/[ \\t]*<(selection|aegis_whisper|monado_vision|xbw_bounty_done|xbw_forum_seed)\\b(?:\"[^\"]*\"|'[^']*'|[^'\">])*?(?:\\/>|>[\\s\\S]*?<\\/\\1\\s*>)[ \\t]*(?:\\r?\\n)?/gi",
+        "findRegex": "/[ \\t]*<(xbw_options|selection|aegis_whisper|monado_vision|xbw_bounty_done|xbw_forum_seed)\\b(?:\"[^\"\\r\\n]*\"|'[^'\\r\\n]*'|[^'\">\\r\\n])*?(?:\\/>|>[\\s\\S]{0,8000}?<\\/\\1\\s*>)[ \\t]*(?:\\r?\\n)?/gi",
         "replaceString": "",
         "trimStrings": [],
         "placement": [
@@ -480,6 +480,43 @@
         "scriptName": "[隐藏]前台隐藏见闻坛联动标签",
         "findRegex": "/[ \\t]*<xbw_forum_seed\\b(?:\"[^\"]*\"|'[^']*'|[^'\">])*?(?:\\/>|>[\\s\\S]*?<\\/xbw_forum_seed\\s*>)[ \\t]*(?:\\r?\\n)?/gi",
         "replaceString": "",
+        "trimStrings": [],
+        "placement": [
+          2
+        ],
+        "disabled": false,
+        "markdownOnly": true,
+        "promptOnly": false,
+        "runOnEdit": true,
+        "substituteRegex": 0,
+        "minDepth": null,
+        "maxDepth": null
+      }
+    },
+    {
+      "slug": "13-quick-options-render",
+      "keyOrder": [
+        "id",
+        "scriptName",
+        "findRegex",
+        "replaceString",
+        "trimStrings",
+        "placement",
+        "disabled",
+        "markdownOnly",
+        "promptOnly",
+        "runOnEdit",
+        "substituteRegex",
+        "minDepth",
+        "maxDepth"
+      ],
+      "replaceStringFile": "13-quick-options-render.html",
+      "replaceStringEol": "lf",
+      "replaceStringSha256": "543bd613c702804f75f8c5ec11b5f8c9a63bc0b104dcda1e5614f66f1896859f",
+      "entry": {
+        "id": "d439e0c5-6ce4-454c-a630-160df92e8196",
+        "scriptName": "[演出]快捷行动选项默认折叠胶囊",
+        "findRegex": "/<(?<tag>xbw_options|selection)\\b(?:\"[^\"\\r\\n]*\"|'[^'\\r\\n]*'|[^\"'>\\r\\n])*>\\s*(?<body>\\S[\\s\\S]{0,3999}?)\\s*<\\/\\k<tag>\\s*>/gi",
         "trimStrings": [],
         "placement": [
           2
