@@ -1954,10 +1954,13 @@
 .xbw-opt-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;min-width:24px;border-radius:999px;border:1px solid rgba(192,132,252,.42);background:rgba(52,32,74,.78);color:#f3e8ff;font-size:11.5px;font-weight:800;font-variant-numeric:tabular-nums;margin-top:1px}
 .xbw-opt-text,.custom-xbw-opt-text{flex:1 1 auto;min-width:0;font-size:13px;line-height:1.45;color:#f5f2fb;overflow-wrap:anywhere}
 .xbw-opt-actions,.custom-xbw-opt-actions{display:inline-flex;align-items:center;gap:6px;flex:0 0 auto}
-.xbw-opt-btn,.custom-xbw-opt-btn{appearance:none;min-height:36px;padding:6px 12px;border:1px solid rgba(192,132,252,.4);border-radius:8px;background:rgba(36,24,52,.84);color:#f3e8ff;font:700 12px/1.2 inherit;cursor:pointer;white-space:nowrap}
+.xbw-opt-btn,.custom-xbw-opt-btn{appearance:none;min-height:36px;padding:6px 12px;border:1px solid rgba(192,132,252,.4);border-radius:8px;background:rgba(36,24,52,.84);color:#f3e8ff;font:700 12px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,background .15s ease,color .15s ease}
+.xbw-opt-btn.is-appended,.custom-xbw-opt-btn.is-appended{border-color:rgba(125,211,252,.65);background:rgba(14,58,84,.88);color:#e0f2fe}
 .xbw-opt-btn.is-send,.custom-xbw-opt-btn.is-send{border-color:rgba(61,220,151,.55);background:linear-gradient(135deg,#115e4b 0%,#0f766e 100%);color:#ecfdf5}
 #xbw-console-overlay.is-options-drawer .xbw-console-modal{width:min(620px,95vw)}
 #xbw-console-overlay .xbw-opt-drawer-status{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;min-width:0;max-width:100%;padding:9px 12px;border:1px solid rgba(139,130,170,.24);border-radius:10px;background:rgba(14,15,24,.88)}
+#xbw-console-overlay .xbw-opt-drawer-feedback{padding:8px 12px;border-radius:9px;border:1px solid rgba(61,220,151,.42);background:rgba(13,42,32,.84);color:#bbf7d0;font-size:12px;line-height:1.4}
+#xbw-console-overlay .xbw-opt-drawer-feedback[hidden]{display:none}
 #xbw-console-overlay .xbw-opt-drawer-disabled{display:grid;gap:10px;justify-items:start;padding:14px;border:1px dashed rgba(251,191,36,.42);border-radius:10px;background:rgba(36,26,12,.45);color:#fde68a;font-size:13px;line-height:1.55}
 #xbw-statusbar-float{position:fixed;left:16px;bottom:18px;z-index:2147482950;width:min(340px,calc(100vw - 16px));border:1px solid rgba(232,207,151,.36);border-radius:12px;background:rgba(14,13,20,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5f1f8;box-shadow:0 16px 40px rgba(0,0,0,.58);font:12.5px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden;touch-action:none}
 #xbw-statusbar-float *{box-sizing:border-box;text-shadow:none!important}
@@ -7441,9 +7444,49 @@
     return results.slice(0, 8);
   }
 
+  function appendToComposerInput(optionText, inputSelector = '#send_textarea') {
+    const clean = safeText(optionText).trim();
+    if (!clean) return { ok: false, reason: '选项内容为空' };
+    const inputEl = DOC.querySelector(inputSelector) || DOC.querySelector('#send_textarea');
+    if (!inputEl) {
+      HOST.toastr?.warning?.('未找到酒馆输入栏（#send_textarea）。');
+      return { ok: false, reason: '未找到输入栏' };
+    }
+    const existing = safeText(inputEl.value);
+    const hasContent = existing.trim().length > 0;
+    const endsWithNewline = existing.endsWith('\n') || existing.endsWith('\r');
+    const nextValue = !hasContent
+      ? clean
+      : (endsWithNewline ? `${existing}${clean}` : `${existing}\n${clean}`);
+    inputEl.value = nextValue;
+    try {
+      inputEl.dispatchEvent(new HOST.Event('input', { bubbles: true }));
+      inputEl.dispatchEvent(new HOST.Event('change', { bubbles: true }));
+    } catch {}
+    try {
+      inputEl.focus?.();
+      if (typeof inputEl.setSelectionRange === 'function') {
+        inputEl.setSelectionRange(nextValue.length, nextValue.length);
+      }
+      if (typeof inputEl.scrollHeight === 'number') {
+        inputEl.scrollTop = inputEl.scrollHeight;
+      }
+    } catch {}
+    return {
+      ok: true,
+      value: nextValue,
+      appended: hasContent,
+      lineCount: nextValue.split(/\r?\n/).filter(line => line.trim()).length,
+    };
+  }
+
   function injectOptionToChatInput(optionText, { autoSend = false } = {}) {
     const clean = safeText(optionText).trim();
     if (!clean) return { ok: false, reason: '选项内容为空' };
+    if (!autoSend) {
+      const res = appendToComposerInput(clean);
+      return res.ok ? { ...res, sent: false } : res;
+    }
     const inputEl = DOC.querySelector('#send_textarea');
     if (!inputEl) {
       HOST.toastr?.warning?.('未找到酒馆输入栏（#send_textarea）。');
@@ -7455,17 +7498,15 @@
       inputEl.dispatchEvent(new HOST.Event('change', { bubbles: true }));
     } catch {}
     inputEl.focus?.();
-    if (autoSend) {
-      const sendBtn = DOC.querySelector('#send_but');
-      if (sendBtn && !sendBtn.disabled) {
-        sendBtn.click();
-      } else if (typeof liveContext()?.generate === 'function') {
-        liveContext().generate();
-      } else if (typeof triggerSlash === 'function') {
-        triggerSlash('/send ' + clean);
-      }
+    const sendBtn = DOC.querySelector('#send_but');
+    if (sendBtn && !sendBtn.disabled) {
+      sendBtn.click();
+    } else if (typeof liveContext()?.generate === 'function') {
+      liveContext().generate();
+    } else if (typeof triggerSlash === 'function') {
+      triggerSlash('/send ' + clean);
     }
-    return { ok: true, sent: Boolean(autoSend) };
+    return { ok: true, sent: true };
   }
 
   function resolveLatestAssistantReplyText(latestCtx = null) {
@@ -7578,7 +7619,7 @@
   function openActionOptionsDrawer({ latestCtx = null } = {}) {
     const overlay = openOverlay(
       '⚡ 快捷行动选项',
-      '从最新 AI 回复自动解析行动建议；点击「填入输入框」或「直接发送」。',
+      '点击「填入输入框」保留原内容并换行追加，支持多条累计；点击「直接发送」立即提交本条。',
       body => {
         const renderDrawerBody = () => {
           body.replaceChildren();
@@ -7606,6 +7647,12 @@
           });
           statusRow.append(statusLeft, toggleBtn);
           body.append(statusRow);
+
+          const feedbackBanner = DOC.createElement('div');
+          feedbackBanner.className = 'xbw-opt-drawer-feedback';
+          feedbackBanner.dataset.field = 'drawerFeedback';
+          feedbackBanner.hidden = true;
+          body.append(feedbackBanner);
 
           if (!actionOptionsEnabled) {
             const notice = DOC.createElement('div');
@@ -7655,11 +7702,29 @@
             fillBtn.className = 'xbw-opt-btn';
             fillBtn.dataset.xbwOptionAction = 'fill';
             fillBtn.textContent = '填入输入框';
+            let resetLabelTimer = null;
             fillBtn.addEventListener('click', () => {
-              const res = injectOptionToChatInput(opt.text, { autoSend: false });
+              const res = appendToComposerInput(opt.text);
               if (res?.ok) {
-                HOST.toastr?.success?.('已填入酒馆输入栏');
-                closeOverlay();
+                const msg = res.appended
+                  ? `已换行追加到输入框（当前共 ${res.lineCount} 条，可继续点选累计）`
+                  : `已填入输入框（当前共 ${res.lineCount} 条，可继续点选累计）`;
+                HOST.toastr?.success?.(msg);
+                feedbackBanner.textContent = msg;
+                feedbackBanner.hidden = false;
+                fillBtn.classList.add('is-appended');
+                fillBtn.textContent = '✓ 已追加';
+                if (resetLabelTimer) {
+                  try { HOST.clearTimeout?.(resetLabelTimer); } catch {}
+                }
+                if (typeof HOST.setTimeout === 'function') {
+                  resetLabelTimer = HOST.setTimeout(() => {
+                    if (fillBtn.isConnected !== false) {
+                      fillBtn.classList.remove('is-appended');
+                      fillBtn.textContent = '填入输入框';
+                    }
+                  }, 1100);
+                }
               }
             });
 
@@ -16274,6 +16339,7 @@
       renderFloatingStatusHud,
       syncPhoneUnreadBadges,
       parseActionOptionsFromText,
+      appendToComposerInput,
       injectOptionToChatInput,
       openActionOptionsDrawer,
       setActionOptionsEnabled,

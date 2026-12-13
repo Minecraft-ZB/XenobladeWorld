@@ -1085,12 +1085,62 @@ async function run() {
   assert.equal(env.getWorldbookEntries().find(e => e.uid === 1364).enabled, true, 'Re-enabling options restores worldbook entry');
   assert.equal(optsPill.hidden, false, 'Re-enabling restores lightweight bottom pill');
 
-  // Direct send from drawer
-  const sendOptBtn = drawerOverlay.querySelector('[data-xbw-option-action="send"]');
+  // Cumulative append-to-composer scenarios (empty, non-empty without \n, non-empty with \n, multi-click accumulation + drawer stays open + close preserves draft)
+  let composerInputEvents = 0;
+  let composerChangeEvents = 0;
+  let lastSelectionRange = null;
+  env.sendArea.addEventListener('input', () => { composerInputEvents += 1; });
+  env.sendArea.addEventListener('change', () => { composerChangeEvents += 1; });
+  Object.defineProperty(env.sendArea, 'scrollHeight', { value: 240, configurable: true });
+  env.sendArea.scrollTop = 0;
+  env.sendArea.setSelectionRange = (s, e) => { lastSelectionRange = [s, e]; };
+
+  // (1) Empty or whitespace-only -> no leading newline
+  env.sendArea.value = '   \n  ';
+  const fillBtns = [...drawerOverlay.querySelectorAll('[data-xbw-option-action="fill"]')];
+  assert.ok(fillBtns.length >= 2, 'Drawer renders fill buttons for cumulative selection');
+  fillBtns[0].click();
+  assert.equal(env.sendArea.value, '侦查前方谷地', 'Whitespace-only input gets replaced cleanly without leading newline');
+  assert.ok(env.doc.getElementById('xbw-console-overlay'), 'Drawer remains open after clicking 填入输入框 for multi-select');
+  assert.ok(fillBtns[0].textContent.includes('已追加'), 'Button displays lightweight appended feedback state');
+  assert.equal(composerInputEvents, 1, 'input event dispatched');
+  assert.equal(composerChangeEvents, 1, 'change event dispatched');
+  assert.deepEqual(lastSelectionRange, ['侦查前方谷地'.length, '侦查前方谷地'.length], 'Cursor positioned at end of input');
+  assert.equal(env.sendArea.scrollTop, 240, 'Textarea scrolled to bottom');
+  const feedbackEl = drawerOverlay.querySelector('[data-field="drawerFeedback"]');
+  assert.ok(feedbackEl && !feedbackEl.hidden && feedbackEl.textContent.includes('继续点选累计'), 'Drawer shows cumulative feedback banner');
+
+  // (4) Multi-click second option accumulates with \n while preserving first line
+  fillBtns[1].click();
+  assert.equal(env.sendArea.value, '侦查前方谷地\n和弥央确认补给', 'Second click appends on new line without clearing previous text');
+
+  // (2) Existing handwritten draft without trailing \n -> keeps exact draft + single \n + option
+  env.sendArea.value = '我先观察四周环境';
+  const r2 = api.appendToComposerInput('检查周围的以太醚柱');
+  assert.equal(r2.ok, true);
+  assert.equal(env.sendArea.value, '我先观察四周环境\n检查周围的以太醚柱', 'Preserves existing handwritten text and adds a single newline');
+
+  // (3) Existing draft already ending with \n -> does NOT stack duplicate blank lines
+  env.sendArea.value = '我先观察四周环境\n';
+  const r3 = api.appendToComposerInput('顺便检查补给');
+  assert.equal(r3.ok, true);
+  assert.equal(env.sendArea.value, '我先观察四周环境\n顺便检查补给', 'Does not stack duplicate blank lines when input already ends with newline');
+
+  // Closing drawer never clears or modifies accumulated input text
+  drawerOverlay.querySelector('[data-action="close"]')?.click();
+  assert.equal(env.doc.getElementById('xbw-console-overlay'), null, 'Closing drawer dismisses overlay');
+  assert.equal(env.sendArea.value, '我先观察四周环境\n顺便检查补给', 'Closing drawer must preserve accumulated composer content');
+
+  // Re-open and test direct send
+  env.emitEvent('script_btn:快捷选项');
+  await wait(30);
+  const drawerOverlay2 = env.doc.getElementById('xbw-console-overlay');
+  env.sendArea.value = '';
+  const sendOptBtn = drawerOverlay2.querySelector('[data-xbw-option-action="send"]');
   sendOptBtn.click();
-  assert.equal(env.sendArea.value, '侦查前方谷地', 'Option fills #send_textarea');
+  assert.equal(env.sendArea.value, '侦查前方谷地', 'Direct send sets option in #send_textarea');
   assert.equal(env.getSendBtnClicks(), 1, 'Direct send clicks #send_but');
-  assert.equal(env.doc.getElementById('xbw-console-overlay'), null, 'Drawer closes after selecting option');
+  assert.equal(env.doc.getElementById('xbw-console-overlay'), null, 'Drawer closes after direct send');
 
   // 7. isFloorDeferred Steady-State Lock & Timeout Failsafe
   env.emitEvent(env.tavernEvents.GENERATION_STARTED);
