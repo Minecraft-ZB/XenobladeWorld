@@ -294,6 +294,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     }
   }
   const statusRegex = regexes.find(r => r.scriptName === '状态栏界面');
+  const antiClicheRegex = regexes.find(r => /^\[杀八股\]/.test(r.scriptName || ''));
   const statusRegexFlagsOk = Boolean(
     statusRegex
     && statusRegex.disabled === false
@@ -302,10 +303,18 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     && Array.isArray(statusRegex.placement)
     && statusRegex.placement.includes(2),
   );
+  const antiClicheDefaultOffOk = Boolean(
+    antiClicheRegex
+    && antiClicheRegex.disabled === true
+    && antiClicheRegex.maxDepth === 6,
+  );
+  const nonOptionalEnabledOk = regexes
+    .filter(r => r !== antiClicheRegex)
+    .every(r => r.disabled === false);
   record(
     'regex.integrity',
-    regexes.length === 6 && regexCompileErrors === 0 && statusRegexFlagsOk,
-    `count=${regexes.length}, compileErrors=${regexCompileErrors}, statusFlagsOk=${statusRegexFlagsOk}`,
+    regexes.length === 13 && regexCompileErrors === 0 && statusRegexFlagsOk && antiClicheDefaultOffOk && nonOptionalEnabledOk,
+    `count=${regexes.length}, compileErrors=${regexCompileErrors}, statusFlagsOk=${statusRegexFlagsOk}, antiClicheOff=${antiClicheDefaultOffOk}, othersEnabled=${nonOptionalEnabledOk}`,
   );
 
   // 7. Version & schema consistency across all 5 version sites and 4 schema sites
@@ -645,9 +654,9 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     if (pro) {
       const c = String(pro.content || '');
       const stageIdx = c.indexOf('阶段差异表:');
-      const outfitIdx = c.indexOf('外貌与核心水晶:');
+      const outfitIdx = Math.max(c.indexOf('外貌描写:'), c.indexOf('外貌与核心水晶:'));
       const interIdx = c.indexOf('交互与状态修正:');
-      if (stageIdx > 0 && stageIdx > outfitIdx && (interIdx < 0 || stageIdx < interIdx) && /阶段与适用窗口[：:]/.test(c)) {
+      if (stageIdx > 0 && outfitIdx > 0 && stageIdx > outfitIdx && (interIdx < 0 || stageIdx < interIdx) && /阶段与适用窗口[：:]/.test(c)) {
         classBProOk += 1;
       }
       const stageSlice = stageIdx > 0 ? c.slice(stageIdx, interIdx > stageIdx ? interIdx : undefined) : '';
@@ -693,6 +702,74 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     'characters.conciseCoreCrystalAndNoLoop',
     allProChars.length === 110 && coreFieldIssues.length === 0 && consoleAntiLoopGuards,
     `proCount=${allProChars.length}, coreFieldIssues=${coreFieldIssues.length}${coreFieldIssues.length ? ` [${coreFieldIssues.slice(0, 5).join(', ')}]` : ''}, consoleAntiLoopGuards=${consoleAntiLoopGuards}`,
+  );
+
+  // 7g-2. v0.19.0 Pack E 11-section char-pro & 6-section char-lite YAML structure + console parser support
+  const requiredProSections = [
+    '基本信息',
+    '背景故事',
+    '外貌描写',
+    '穿着',
+    '身体数据',
+    '情感与亲密偏好',
+    '性格特征',
+    '人际关系与对话示例',
+    '目标动机',
+    '战斗能力',
+    '个人物品',
+  ];
+  const requiredLiteSections = [
+    '基本信息',
+    '外貌与核心特征',
+    '性格速写',
+    '战斗与立场',
+    '对话口吻',
+  ];
+  const allLiteChars = entries.filter(e => (
+    /\[角色·略\]/.test(e.comment || '')
+    && /^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-/.test(e.keys?.[0] || '')
+  ));
+  const packEProIssues = [];
+  for (const e of allProChars) {
+    const id = e.keys?.[0] || String(e.id);
+    const body = String(e.content || '').replace(/\r\n?/g, '\n');
+    for (const sec of requiredProSections) {
+      if (!new RegExp(`^  ${sec}[：:]`, 'm').test(body)) {
+        packEProIssues.push(`${id}:missing-${sec}`);
+      }
+    }
+    if (!body.includes('主导/核心') || !body.includes('次要/表象') || !body.includes('本质/内核')) {
+      packEProIssues.push(`${id}:missing-3layer-traits`);
+    }
+    if (!/^[ \t]+行为模式[：:]/m.test(body) || !/^[ \t]+对话示例[：:]/m.test(body)) {
+      packEProIssues.push(`${id}:missing-behavior-or-dialogue`);
+    }
+    if (/catbox\.moe|TODO|待补充/.test(body)) {
+      packEProIssues.push(`${id}:forbidden-placeholder`);
+    }
+  }
+  const packELiteIssues = [];
+  for (const e of allLiteChars) {
+    const id = e.keys?.[0] || String(e.id);
+    const body = String(e.content || '').replace(/\r\n?/g, '\n');
+    for (const sec of requiredLiteSections) {
+      if (!new RegExp(`^${sec}[：:]`, 'm').test(body)) {
+        packELiteIssues.push(`${id}:missing-${sec}`);
+      }
+    }
+  }
+  const consoleParsesPackE = consoleText.includes("worldbookSection(source, '战斗能力')")
+    && consoleText.includes("worldbookField(source, '与<user>的动态关系')")
+    && consoleText.includes("worldbookField(source, '短期目标')")
+    && consoleText.includes("worldbookSection(content, '外貌描写')");
+  record(
+    'characters.v019ElevenSectionSchema',
+    allProChars.length === 110
+      && allLiteChars.length === 110
+      && packEProIssues.length === 0
+      && packELiteIssues.length === 0
+      && consoleParsesPackE,
+    `pro=${allProChars.length}/110, lite=${allLiteChars.length}/110, proIssues=${packEProIssues.length}${packEProIssues.length ? ` [${packEProIssues.slice(0, 5).join(', ')}]` : ''}, liteIssues=${packELiteIssues.length}, consoleParsesPackE=${consoleParsesPackE}`,
   );
 
   // 7h. Custom visuals (avatar, portrait, status-bar background) & cross-device URL sync guardrails

@@ -1250,9 +1250,9 @@
 #xbw-console-overlay .xbw-console-header h3{font-size:19px;font-weight:700;line-height:1.25;color:#f8f5ff;letter-spacing:.2px}
 #xbw-console-overlay .xbw-console-header p{margin-top:5px;color:#9da5bc;font-size:12px;line-height:1.45}
 #xbw-console-overlay .xbw-console-kicker{font-size:10px;letter-spacing:2px;color:#3ddc97;font-weight:800;margin-bottom:3px}
-#xbw-console-overlay .xbw-console-close{appearance:none;width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:1px solid rgba(148,136,184,.32);border-radius:9px;background:rgba(28,26,40,.85);color:#dcd6ee;font-size:20px;line-height:1;cursor:pointer;margin:0;padding:0;transition:border-color .16s ease,background .16s ease,color .16s ease}
-#xbw-console-overlay .xbw-console-close:hover{border-color:#c084fc;background:rgba(58,38,82,.85);color:#fff}
-#xbw-console-overlay .xbw-console-close:focus-visible{outline:2px solid #c084fc;outline-offset:2px}
+#xbw-console-overlay .xbw-console-close,#xbw-wb-float-monitor .xbw-console-close,#xbw-micro-edit-popover .xbw-console-close,#xbw-help-popover .xbw-console-close{appearance:none;width:34px;height:34px;flex:0 0 auto;display:grid;place-items:center;border:1px solid rgba(148,136,184,.32);border-radius:9px;background:rgba(28,26,40,.85);color:#dcd6ee;font-size:20px;line-height:1;cursor:pointer;margin:0;padding:0;transition:border-color .16s ease,background .16s ease,color .16s ease}
+#xbw-console-overlay .xbw-console-close:hover,#xbw-wb-float-monitor .xbw-console-close:hover,#xbw-micro-edit-popover .xbw-console-close:hover,#xbw-help-popover .xbw-console-close:hover{border-color:#c084fc;background:rgba(58,38,82,.85);color:#fff}
+#xbw-console-overlay .xbw-console-close:focus-visible,#xbw-wb-float-monitor .xbw-console-close:focus-visible,#xbw-micro-edit-popover .xbw-console-close:focus-visible,#xbw-help-popover .xbw-console-close:focus-visible{outline:2px solid #c084fc;outline-offset:2px}
 #xbw-console-overlay .xbw-console-body{display:grid;gap:14px;padding:16px 20px 20px;overflow:auto;min-height:0;scrollbar-width:thin;scrollbar-color:#4c4363 transparent}
 #xbw-console-overlay .xbw-console-body::-webkit-scrollbar{width:7px}
 #xbw-console-overlay .xbw-console-body::-webkit-scrollbar-thumb{border-radius:999px;background:#4c4363}
@@ -1272,16 +1272,16 @@
 #xbw-console-overlay .xbw-console-modal select{background-image:linear-gradient(45deg,transparent 50%,#a89ec4 50%),linear-gradient(135deg,#a89ec4 50%,transparent 50%);background-position:calc(100% - 16px) 50%,calc(100% - 11px) 50%;background-size:5px 5px,5px 5px;background-repeat:no-repeat;padding-right:30px;cursor:pointer}
 #xbw-console-overlay .xbw-console-modal select option,#xbw-console-overlay .xbw-console-modal select optgroup{background:#121420;color:#eef0f8}
 #xbw-console-overlay .xbw-console-modal input:focus,#xbw-console-overlay .xbw-console-modal select:focus,#xbw-console-overlay .xbw-console-modal textarea:focus{border-color:#c084fc!important;box-shadow:0 0 0 3px rgba(192,132,252,.18)!important;background:#0e101b!important}
-#xbw-console-overlay .xbw-console-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;margin:0;border:1px solid rgba(148,136,184,.3);border-radius:8px;background:#1b1d2c;color:#e7e2f5;padding:7px 13px;font:700 12.5px/1.2 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .16s ease,background .16s ease,color .16s ease,transform .12s ease}
-#xbw-console-overlay .xbw-console-button:hover{border-color:#a887d8;background:#26233a;color:#ffffff}
-#xbw-console-overlay .xbw-console-button:focus-visible{outline:2px solid #c084fc;outline-offset:2px}
-#xbw-console-overlay .xbw-console-button:disabled{opacity:.45;cursor:not-allowed}
-#xbw-console-overlay .xbw-console-button.xbw-primary{border-color:rgba(61,220,151,.55);background:linear-gradient(135deg,#115e4b 0%,#0f766e 100%);color:#ecfdf5;box-shadow:0 4px 14px rgba(16,185,129,.18)}
-#xbw-console-overlay .xbw-console-button.xbw-primary:hover{border-color:#3ddc97;background:linear-gradient(135deg,#157a60 0%,#148f85 100%);color:#fff}
-#xbw-console-overlay .xbw-console-button.xbw-secondary{border-color:rgba(139,130,170,.28);background:#161826;color:#d6d2ea}
-#xbw-console-overlay .xbw-console-button.xbw-secondary:hover{border-color:#c084fc;background:#241d36;color:#fff}
-#xbw-console-overlay .xbw-console-button.xbw-danger{border-color:rgba(251,113,133,.45);background:rgba(136,19,55,.55);color:#ffe4e6}
-#xbw-console-overlay .xbw-console-button.xbw-danger:hover{border-color:#fb7185;background:rgba(159,18,57,.78);color:#fff}
+#xbw-console-overlay .xbw-console-button,#xbw-micro-edit-popover .xbw-console-button,#xbw-help-popover .xbw-console-button,#xbw-wb-float-monitor .xbw-console-button,#xbw-statusbar-float .xbw-console-button{appearance:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;margin:0;border:1px solid rgba(148,136,184,.3);border-radius:8px;background:#1b1d2c;color:#e7e2f5;padding:7px 13px;font:700 12.5px/1.2 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;cursor:pointer;white-space:nowrap;transition:border-color .16s ease,background .16s ease,color .16s ease,transform .12s ease}
+#xbw-console-overlay .xbw-console-button:hover,#xbw-micro-edit-popover .xbw-console-button:hover,#xbw-help-popover .xbw-console-button:hover,#xbw-wb-float-monitor .xbw-console-button:hover,#xbw-statusbar-float .xbw-console-button:hover{border-color:#a887d8;background:#26233a;color:#ffffff}
+#xbw-console-overlay .xbw-console-button:focus-visible,#xbw-micro-edit-popover .xbw-console-button:focus-visible,#xbw-help-popover .xbw-console-button:focus-visible,#xbw-wb-float-monitor .xbw-console-button:focus-visible,#xbw-statusbar-float .xbw-console-button:focus-visible{outline:2px solid #c084fc;outline-offset:2px}
+#xbw-console-overlay .xbw-console-button:disabled,#xbw-micro-edit-popover .xbw-console-button:disabled,#xbw-help-popover .xbw-console-button:disabled,#xbw-wb-float-monitor .xbw-console-button:disabled,#xbw-statusbar-float .xbw-console-button:disabled{opacity:.45;cursor:not-allowed}
+#xbw-console-overlay .xbw-console-button.xbw-primary,#xbw-micro-edit-popover .xbw-console-button.xbw-primary,#xbw-help-popover .xbw-console-button.xbw-primary,#xbw-wb-float-monitor .xbw-console-button.xbw-primary,#xbw-statusbar-float .xbw-console-button.xbw-primary{border-color:rgba(61,220,151,.55);background:linear-gradient(135deg,#115e4b 0%,#0f766e 100%);color:#ecfdf5;box-shadow:0 4px 14px rgba(16,185,129,.18)}
+#xbw-console-overlay .xbw-console-button.xbw-primary:hover,#xbw-micro-edit-popover .xbw-console-button.xbw-primary:hover,#xbw-help-popover .xbw-console-button.xbw-primary:hover,#xbw-wb-float-monitor .xbw-console-button.xbw-primary:hover,#xbw-statusbar-float .xbw-console-button.xbw-primary:hover{border-color:#3ddc97;background:linear-gradient(135deg,#157a60 0%,#148f85 100%);color:#fff}
+#xbw-console-overlay .xbw-console-button.xbw-secondary,#xbw-micro-edit-popover .xbw-console-button.xbw-secondary,#xbw-help-popover .xbw-console-button.xbw-secondary,#xbw-wb-float-monitor .xbw-console-button.xbw-secondary,#xbw-statusbar-float .xbw-console-button.xbw-secondary{border-color:rgba(139,130,170,.28);background:#161826;color:#d6d2ea}
+#xbw-console-overlay .xbw-console-button.xbw-secondary:hover,#xbw-micro-edit-popover .xbw-console-button.xbw-secondary:hover,#xbw-help-popover .xbw-console-button.xbw-secondary:hover,#xbw-wb-float-monitor .xbw-console-button.xbw-secondary:hover,#xbw-statusbar-float .xbw-console-button.xbw-secondary:hover{border-color:#c084fc;background:#241d36;color:#fff}
+#xbw-console-overlay .xbw-console-button.xbw-danger,#xbw-micro-edit-popover .xbw-console-button.xbw-danger,#xbw-help-popover .xbw-console-button.xbw-danger,#xbw-wb-float-monitor .xbw-console-button.xbw-danger,#xbw-statusbar-float .xbw-console-button.xbw-danger{border-color:rgba(251,113,133,.45);background:rgba(136,19,55,.55);color:#ffe4e6}
+#xbw-console-overlay .xbw-console-button.xbw-danger:hover,#xbw-micro-edit-popover .xbw-console-button.xbw-danger:hover,#xbw-help-popover .xbw-console-button.xbw-danger:hover,#xbw-wb-float-monitor .xbw-console-button.xbw-danger:hover,#xbw-statusbar-float .xbw-console-button.xbw-danger:hover{border-color:#fb7185;background:rgba(159,18,57,.78);color:#fff}
 #xbw-console-overlay .xbw-console-toolbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
 #xbw-console-overlay .xbw-worldbook-name{flex:1 1 220px;color:#9ea6be;font-size:12px;overflow-wrap:anywhere}
 #xbw-console-overlay .xbw-mode-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:4px;border:1px solid rgba(139,130,170,.24);border-radius:10px;background:#090b12}
@@ -1962,7 +1962,8 @@
 #xbw-statusbar-float .xbw-float-meta{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11.5px;color:#cbd5e1}
 #xbw-statusbar-float .xbw-float-party{font-size:11.5px;color:#e9d5ff;overflow-wrap:anywhere}
 #xbw-statusbar-float .xbw-float-actions{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
-#xbw-statusbar-float .xbw-float-btn{appearance:none;min-height:26px;padding:3px 8px;border:1px solid rgba(232,207,151,.28);border-radius:6px;background:rgba(28,24,38,.88);color:#f3e8ff;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
+#xbw-statusbar-float .xbw-float-btn,#xbw-wb-float-monitor .xbw-float-btn{appearance:none;min-height:26px;padding:3px 8px;border:1px solid rgba(232,207,151,.28);border-radius:6px;background:rgba(28,24,38,.88);color:#f3e8ff;font:700 11px/1.2 inherit;cursor:pointer;white-space:nowrap}
+#xbw-wb-float-monitor .xbw-float-head-btns{display:flex;align-items:center;gap:5px;flex:0 0 auto}
 #xbw-wb-float-monitor{position:fixed;right:16px;bottom:18px;z-index:2147482960;width:min(350px,calc(100vw - 16px));border:1px solid rgba(61,220,151,.36);border-radius:12px;background:rgba(12,14,22,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#eef2ff;box-shadow:0 18px 46px rgba(0,0,0,.62);font:12.5px/1.4 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;overflow:hidden}
 #xbw-wb-float-monitor *{box-sizing:border-box;text-shadow:none!important}
 #xbw-wb-float-monitor .xbw-wb-mon-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-bottom:1px solid rgba(61,220,151,.2);background:linear-gradient(180deg,rgba(16,38,34,.92),rgba(12,14,22,.95));cursor:grab;user-select:none}
@@ -1983,17 +1984,20 @@
 #xbw-console-overlay #xbw-portrait-cache-progress{width:100%;height:10px;border-radius:999px;accent-color:#3ddc97;background:#1b1e2e}
 .xbw-status-log-head,.custom-xbw-status-log-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
 #xbw-wb-float-monitor .xbw-wb-mon-list{font-size:11.5px;color:#cbd5e1;line-height:1.4}
+#xbw-wb-float-monitor .xbw-console-button{min-height:26px;padding:3px 9px;font-size:11px;border-radius:6px}
+#xbw-wb-float-monitor .xbw-console-close{width:26px;height:26px;font-size:16px;border-radius:7px}
 #xbw-micro-edit-popover,#xbw-help-popover{position:fixed;z-index:2147483060;width:min(320px,calc(100vw - 20px));padding:12px;border:1px solid rgba(232,207,151,.36);border-radius:11px;background:rgba(15,14,22,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#f5f1f8;box-shadow:0 18px 48px rgba(0,0,0,.68);font:12.5px/1.45 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;animation:xbwPopoverPop .16s ease}
 #xbw-micro-edit-popover *,#xbw-help-popover *{box-sizing:border-box;text-shadow:none!important}
 #xbw-micro-edit-popover .xbw-me-title,#xbw-help-popover .xbw-me-title{font-weight:800;color:#f6e7c8;margin-bottom:6px;display:flex;align-items:center;justify-content:space-between;gap:8px}
 #xbw-micro-edit-popover input{width:100%;min-height:36px;padding:7px 10px;border:1px solid rgba(138,174,224,.34);border-radius:8px;background:#0b0d15;color:#f5f1f8;font:13px/1.3 inherit;margin-bottom:8px}
 #xbw-micro-edit-popover .xbw-me-actions{display:flex;justify-content:flex-end;gap:6px}
+#xbw-micro-edit-popover .xbw-console-button,#xbw-help-popover .xbw-console-button{min-height:32px;padding:5px 12px;font-size:12px}
 @media (hover:hover){
 .xbw-micro-edit-btn:hover,.custom-xbw-micro-edit-btn:hover{border-color:var(--xbw-work-accent,#e8cf97);background:rgba(52,38,72,.9);color:#fff}
 .xbw-help-btn:hover,.custom-xbw-help-btn:hover{border-color:#7dd3fc;background:rgba(16,52,78,.9);color:#fff}
 .xbw-opt-btn:hover,.custom-xbw-opt-btn:hover{border-color:#d8b4fe;background:rgba(66,38,98,.92);color:#fff}
 .xbw-opt-btn.is-send:hover,.custom-xbw-opt-btn.is-send:hover{border-color:#3ddc97;background:linear-gradient(135deg,#157a60 0%,#148f85 100%);color:#fff}
-#xbw-statusbar-float .xbw-float-btn:hover{border-color:var(--xbw-work-accent,#e8cf97);color:#fff}
+#xbw-statusbar-float .xbw-float-btn:hover,#xbw-wb-float-monitor .xbw-float-btn:hover{border-color:var(--xbw-work-accent,#e8cf97);color:#fff}
 #xbw-console-overlay .xbw-wb-star-btn:hover{border-color:#fbbf24;color:#fde68a}
 }
 @media (hover:none) and (pointer:coarse){
@@ -2013,7 +2017,9 @@
 .xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions .xbw-status-quick-button,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions .custom-xbw-status-quick-button{min-width:44px;min-height:44px;padding:6px 4px;font-size:11px;justify-content:center}
 .xbw-status-root[data-xbw-collapsed="true"] .xbw-status-quick-actions .xbw-status-quick-button,.custom-xbw-status-root[data-xbw-collapsed="true"] .custom-xbw-status-quick-actions .custom-xbw-status-quick-button{min-width:44px;min-height:44px}
 .xbw-status-chip,.custom-xbw-status-chip,.xbw-status-subtab,.custom-xbw-status-subtab,.xbw-opt-btn,.custom-xbw-opt-btn,#xbw-console-overlay .xbw-console-button,#xbw-console-overlay .xbw-console-close,#xbw-statusbar-float .xbw-float-btn,#xbw-console-overlay .xbw-wb-star-btn{min-width:44px;min-height:44px}
-.xbw-micro-edit-btn,.custom-xbw-micro-edit-btn,.xbw-help-btn,.custom-xbw-help-btn,.xbw-log-del-btn,.custom-xbw-log-del-btn{min-width:44px;min-height:44px;width:auto;height:auto;padding:4px 8px}
+.xbw-micro-edit-btn,.custom-xbw-micro-edit-btn,.xbw-help-btn,.custom-xbw-help-btn{position:relative;min-width:24px;min-height:24px;width:24px;height:24px;padding:0}
+.xbw-micro-edit-btn::after,.custom-xbw-micro-edit-btn::after,.xbw-help-btn::after,.custom-xbw-help-btn::after{content:'';position:absolute;inset:-10px}
+.xbw-log-del-btn,.custom-xbw-log-del-btn{min-width:44px;min-height:44px;width:auto;height:auto;padding:4px 8px}
 .xbw-opt-row,.custom-xbw-opt-row{flex-direction:column;align-items:stretch}
 .xbw-opt-actions,.custom-xbw-opt-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
 .xbw-status-options-card,.custom-xbw-status-options-card{margin:0 8px 10px}
@@ -2031,7 +2037,7 @@
 
   function createFallbackStatData() {
     const data = {
-      元数据: { schema版本: 3, 卡版本: '0.18.0', 身份锁定: false, 最后更新: '' },
+      元数据: { schema版本: 3, 卡版本: '0.19.0', 身份锁定: false, 最后更新: '' },
       身份: {
         姓名: '',
         性别与代词: '男',
@@ -7535,6 +7541,7 @@
   function openHelpPopover(topicKey, anchorEl = null) {
     ensureStyles();
     closeHelpPopover();
+    if (!anchorEl?.closest?.('#' + MICRO_EDIT_POPOVER_ID)) closeMicroEditPopover();
     const info = HELP_TOPIC_COPY[topicKey] || HELP_TOPIC_COPY['micro-edit'];
     const pop = DOC.createElement('div');
     pop.id = HELP_POPOVER_ID;
@@ -7706,6 +7713,7 @@
   function openMicroEditPopover(kind, anchorEl, contextInfo = {}) {
     ensureStyles();
     closeMicroEditPopover();
+    closeHelpPopover();
     const liveNow = currentState();
     const state = hasMeaningfulStatusState(liveNow) ? liveNow : (lastKnownStatusState() || liveNow);
     const pop = DOC.createElement('div');
@@ -12227,9 +12235,10 @@
       上装: stripConditionalOutfit(worldbookField(content, '上装')),
       下装: stripConditionalOutfit(worldbookField(content, '下装')),
       饰品: stripConditionalOutfit(worldbookField(content, '饰品')),
-      其他: stripConditionalOutfit(worldbookField(content, '其他')),
+      其他: stripConditionalOutfit(worldbookField(content, '其他') || worldbookField(content, '随身物')),
     };
     const coreSource = worldbookSection(content, '核心水晶')
+      || worldbookSection(content, '外貌描写')
       || worldbookSection(content, '外貌与核心水晶')
       || worldbookSection(content, '外貌核心特征')
       || worldbookSection(content, '核心特征与身体标记');
@@ -12238,7 +12247,12 @@
       ...worldbookLines(worldbookSection(content, '声音举止与姿态')),
       ...worldbookLines(worldbookSection(content, '声音、举止与姿态')),
       ...worldbookLines(worldbookSection(content, '发型与面容')).filter(line => behaviorPattern.test(line)),
+      ...worldbookLines(worldbookSection(content, '行为模式')),
     ];
+    if (!behaviorLines.length) {
+      const voiceStyle = worldbookField(content, '语言风格');
+      if (voiceStyle) behaviorLines.push(voiceStyle);
+    }
     const explicitCore = worldbookField(content, '核心水晶');
     const fallbackCoreLine = worldbookLines(coreSource)[0] || '';
     const fallbackCore = fallbackCoreLine
@@ -12253,10 +12267,20 @@
 
   function worldbookAbilityEntries(content) {
     const entries = {};
-    worldbookLines(content).forEach((paragraph, index) => {
+    let idx = 0;
+    worldbookLines(content).forEach(paragraph => {
+      if (/^[^：:\n]+[：:]\s*$/.test(paragraph)) return;
+      idx += 1;
       const match = paragraph.match(/^\s*[-*]?\s*([^：:\n]{1,24})[：:]\s*([\s\S]+)$/);
-      const name = match ? unquoteYamlScalar(match[1].trim()) : `资料${index + 1}`;
-      const description = match ? unquoteYamlScalar(match[2].trim()) : paragraph;
+      const parenMatch = !match
+        ? paragraph.match(/^\s*[-*]?\s*([^（()）\n]{1,28})\s*[（(]([\s\S]+)[）)]\s*$/)
+        : null;
+      const name = match
+        ? unquoteYamlScalar(match[1].trim())
+        : (parenMatch ? unquoteYamlScalar(parenMatch[1].trim()) : `资料${idx}`);
+      const description = match
+        ? unquoteYamlScalar(match[2].trim())
+        : (parenMatch ? unquoteYamlScalar(parenMatch[2].trim()) : paragraph);
       if (name && description) entries[name] = { 说明: description };
     });
     return entries;
@@ -12362,18 +12386,27 @@
       const briefPoints = worldbookSection(source, '当前要点');
       const identity = worldbookField(source, '当前身份')
         || worldbookParagraphs(worldbookSection(source, '当前身份'))[0]
+        || worldbookField(source, '角色定位')
+        || worldbookField(source, '种族与身份')
         || worldbookField(briefPoints, '身份');
       const outfitProfile = worldbookOutfitProfile(source);
       const relationship = worldbookParagraphs(worldbookSection(source, '关系与互动抓手'))[0]
         || worldbookLines(worldbookSection(source, '人际牵绊'))[0]
+        || worldbookField(source, '与<user>的动态关系')
+        || worldbookLines(worldbookSection(source, '原作羁绊'))[0]
         || worldbookField(briefPoints, '关系抓手');
       const goal = worldbookField(source, '喜欢与日常倾向')
         || worldbookParagraphs(worldbookSection(source, '目标、恐惧与人物代价'))[0]
+        || worldbookField(source, '短期目标')
+        || worldbookField(source, '长期目标')
+        || worldbookLines(worldbookSection(source, '目标动机'))[0]
         || worldbookLines(worldbookSection(source, '个人喜好'))[0]
         || worldbookLines(worldbookSection(source, '性格特点'))[0]
         || worldbookField(briefPoints, '眼前动机');
       const abilityEntries = worldbookAbilityEntries(
-        worldbookSection(source, '能力与现实限制') || worldbookSection(source, '能力与武器'),
+        worldbookSection(source, '能力与现实限制')
+          || worldbookSection(source, '能力与武器')
+          || worldbookSection(source, '战斗能力'),
       );
       const groupName = worldbookField(source, '人物分组') || safeText(meta.group || meta.category).trim();
       const affinityRaw = worldbookField(source, '御刃者契合度');

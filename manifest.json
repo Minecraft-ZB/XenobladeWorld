@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "xenoblade-world",
   "cardName": "XenobladeWorld",
-  "cardVersion": "0.18.0",
+  "cardVersion": "0.19.0",
   "schemaVersionTarget": 3,
   "primaryCardType": "mvu_zod",
   "capabilities": [
@@ -23,7 +23,7 @@
   "packaging": {
     "includeChara": true,
     "includeCcv3": true,
-    "artifactBasename": "XenobladeWorld-v0.18.0"
+    "artifactBasename": "XenobladeWorld-v0.19.0"
   },
   "worldbook": {
     "boundName": "XenobladeWorld",
@@ -39,15 +39,15 @@
     },
     "statusBarRegexHtml": {
       "file": "src/regex/01-status-ui.html",
-      "sha256": "f8d55a03352a8466a4e5fa7e6bcbf539d056e7e70c07752eba4c1d3b91eda242",
-      "reason": "User-authorized v0.18.0 UI upgrade: workEmblem slot, collapse button/chevron placement, and 4-tab role center."
+      "sha256": "f9bf116b1c29d35ac3e1ecfb322d9845814e00980340ce1043e1d14d0b667528",
+      "reason": "User-authorized v0.19.0 UI upgrade: SwipeFirewall, dual portrait crossfade, dock shortcuts, inline action options, floating capsule HUD, and micro-edit popovers."
     },
     "consoleStatusPaneMarkup": {
       "file": "src/scripts/02-XBW_Console.js",
       "startMarker": "  function playerStatusPaneMarkup() {",
       "endMarker": "  function characterVisualFor(",
-      "sha256": "7dec038ecc8d7301d4ca2c938ca328ca652b17c91fbfbbae0eaade4fa7aecaa1",
-      "reason": "User-authorized v0.18.0 UI upgrade: 4-tab layout with role subviews and collapse chevron in XBW_Console."
+      "sha256": "83e966fe239c8cacff8fde201ed4a46949ab3680f3cfb60551b4cea6a49836d0",
+      "reason": "User-authorized v0.19.0 UI upgrade: affection micro-edit pencil and inline help triggers in XBW_Console."
     }
   },
   "runtimeDependencies": [

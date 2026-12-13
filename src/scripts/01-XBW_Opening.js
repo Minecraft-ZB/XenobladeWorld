@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.18.0';
+  const BUILD = '0.19.0';
   const MOUNT_ID = 'xbw-opening-mount';
   const MOUNT_SELECTOR = `#${MOUNT_ID}`;
   const OPENING_START = '[XBW_OPENING]';

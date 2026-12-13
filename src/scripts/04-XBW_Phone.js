@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.18.0';
+  const BUILD = '0.19.0';
   const FLOATING_BALL_ID = 'xbw-phone-ball';
   const TOOL_UNWRAP_STATE_KEY = '__XBW_PHONE_TOOLCALL_UNWRAP_STATE__';
   const PHONE_REQ_MARKER = '[XBW_PHONE_REQ]';
@@ -1579,7 +1579,7 @@
 #${OVERLAY_ID} .xbw-p-wall-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
 #${OVERLAY_ID} .xbw-p-wall-scrim{position:absolute;inset:0;background:#070b14;opacity:0;pointer-events:none}
 #${OVERLAY_ID} .xbw-p-wall-layer:not(.has-image) .xbw-p-wall-scrim{display:none}
-#${OVERLAY_ID} .xbw-p-shell.is-home-screen .xbw-p-statusbar,#${OVERLAY_ID} .xbw-p-shell.is-home-screen .xbw-p-body,#${OVERLAY_ID} .xbw-p-shell.is-home-screen .xbw-p-toast{position:relative;z-index:1}
+#${OVERLAY_ID} .xbw-p-shell.is-home-screen .xbw-p-statusbar,#${OVERLAY_ID} .xbw-p-shell.is-home-screen .xbw-p-body{position:relative;z-index:1}
 #${OVERLAY_ID} .xbw-p-shell.has-home-wall .xbw-p-statusbar{background:rgba(10,15,28,.62);backdrop-filter:blur(12px);border-bottom-color:rgba(255,255,255,.14)}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-shell.has-home-wall .xbw-p-statusbar{background:rgba(255,255,255,.76);border-bottom-color:rgba(15,23,42,.12)}
 #${OVERLAY_ID} .xbw-p-icon-btn.is-home-btn{min-width:0;min-height:28px;padding:0 8px;border-radius:9px;font-size:11.5px}
