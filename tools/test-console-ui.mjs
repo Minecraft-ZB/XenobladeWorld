@@ -1468,17 +1468,16 @@ async function run() {
   assert.equal(formEvents.at(-1).portraitUrl, 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp');
   assert.equal(formEvents.at(-1).accentColor, '#E0C070');
 
-  // Render on customRoot & test clickable 2-form capsule + swap button
+  // Render on customRoot & test clickable 2-form capsule (no redundant ⇄ button)
   customRoot.dataset.characterId = 'GUEST-CHAR-CARTETHYIA-001';
   api.refreshStatusBars(env.getStatData(), { targetRoot: customRoot, forceRender: true });
   assert.equal(customRoot.querySelector('[data-field="portrait"]')?.dataset?.xbwSource, 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp', 'Status portrait updated to Fleurdelys');
   const cartPills = [...customRoot.querySelectorAll('[data-xbw-status-action="switch-form"]')];
   assert.equal(cartPills.length, 2, 'Dual-form character renders 2 form pills');
-  const swapBtn = customRoot.querySelector('[data-xbw-status-action="toggle-form"]');
-  assert.ok(swapBtn, 'Dual-form capsule includes 1-click swap button');
-  swapBtn.click();
+  assert.equal(customRoot.querySelector('[data-xbw-status-action="toggle-form"]'), null, 'Dual-form capsule omits redundant ⇄ swap button');
+  cartPills[0].click();
   await wait(40);
-  assert.equal(env.getStatData().角色状态['GUEST-CHAR-CARTETHYIA-001'].当前形态, '卡提希娅', 'Swap button flips back to Cartethyia');
+  assert.equal(env.getStatData().角色状态['GUEST-CHAR-CARTETHYIA-001'].当前形态, '卡提希娅', 'Form pill flips back to Cartethyia');
   wbAfter = env.getWorldbookEntries();
   assert.equal(wbAfter.find(e => e.uid === 1365).enabled, true, 'Cartethyia pro WB (1365) re-enabled on swap');
   assert.equal(wbAfter.find(e => e.uid === 1366).enabled, false, 'Fleurdelys pro WB (1366) disabled on swap');

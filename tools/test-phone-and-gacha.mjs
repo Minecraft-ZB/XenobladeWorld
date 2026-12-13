@@ -5452,6 +5452,31 @@ async function runTests() {
     await sb.phone.switchCharacterForm('GUEST-CHAR-CARTETHYIA-001', 'cartethyia');
     assert.equal(sb.phone.getState().contacts['GUEST-CHAR-CARTETHYIA-001'].name, '卡提希娅');
 
+    // Verify active form combatPower fallback when __XBW_GUEST_REGISTRY__ omits `power` and sets only `combatPower`
+    sb.win.__XBW_GUEST_REGISTRY__ = {
+      'GUEST-CHAR-CARTETHYIA-001': {
+        id: 'GUEST-CHAR-CARTETHYIA-001',
+        name: '卡提希娅',
+        workId: 'guest',
+        defaultFormId: 'cartethyia',
+        forms: {
+          cartethyia: { formId: 'cartethyia', displayName: '卡提希娅', title: '流浪骑士', combatPower: 'T2 城市毁灭级·巅峰', height: '146cm', accentColor: '#8FC7E8' },
+          fleurdelys: { formId: 'fleurdelys', displayName: '芙露德莉斯', title: '风潮之王', combatPower: 'T1- 区域改写级', height: '224cm（可调168~224cm）', accentColor: '#E0C070' },
+        },
+      },
+    };
+    sb.statData.持有.背包['史诗核心水晶'] = { 显示名: '史诗核心水晶', 数量: 1, 品质: '史诗', 类型: '消耗品', 位置: '随身' };
+    sb.phone.syncInventoryFromMvu();
+    const rolledGuest = sb.phone.rollSingleResonance({ crystalType: 'legendary', poolMode: 'guest_limited', rng: () => 0.01 });
+    assert.equal(rolledGuest.ok, true);
+    await sb.phone.switchCharacterForm('GUEST-CHAR-CARTETHYIA-001', 'fleurdelys');
+    sb.phone.openPhone('gacha');
+    const gachaOv = sb.doc.getElementById('xbw-phone-overlay');
+    gachaOv.querySelector('[data-subtab="codex"]').click();
+    const guestCodexText = gachaOv.textContent || '';
+    assert.ok(guestCodexText.includes('T1- 区域改写级'), 'Codex must display Fleurdelys T1- combat power when active');
+    assert.ok(!/芙露德莉斯[\s\S]{0,80}T2 城市毁灭级·巅峰/.test(guestCodexText), 'Fleurdelys active card must NOT leak Cartethyia T2 combat power');
+
     // Verify 3.0 Gacha narrow-screen CSS ergonomics (44px min hit area, hover guard)
     const css = sb.doc.getElementById('xbw-phone-style')?.textContent || '';
     const hoverStart = css.indexOf('@media (hover:hover){');

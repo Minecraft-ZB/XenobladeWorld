@@ -116,16 +116,17 @@
           avatars: CARTETHYIA_VISUAL_ASSETS.avatars,
           portraitUrl: 'https://pic.91qubaobao.com/i/dcd2bHXcfA3x.webp',
           portraits: CARTETHYIA_VISUAL_ASSETS.portraits,
+          power: 'T2 城市毁灭级·巅峰',
           combatPower: 'T2 城市毁灭级·巅峰',
           height: '146cm',
           weight: '36kg',
-          bodyMetrics: '娇小灵动的白发少女体态，146cm / 36kg，肩侧留有浅青风潮剑印',
-          coreCrystal: '异界共鸣印记（非以太核心水晶）',
-          appearance: '柔顺银白齐肩短发，水蓝明澈双眸，额戴黑金棘叶桂冠，身姿娇小却极力维持端庄仪态',
-          outfitTop: '蓝白银镶边流浪骑士轻甲短袍，颈间缀微型蓝宝石饰链',
-          outfitBottom: '白色百褶短裙配海军蓝系带与轻甲护腿长袜',
-          outfitAccessory: '黑金棘叶小桂冠、三权短剑虚影佩饰',
-          outfitOther: '身周常伴细腻微风与青羽光尘，偏爱甜点与街头漫步',
+          bodyMetrics: '146cm娇小轻盈却练出利落肩背线的成年剑士体态，腰肢窄细，浅金长发带两缕浅青挑染',
+          coreCrystal: '无天然核心水晶（异域共鸣者，共鸣源为风潮与三权印记）',
+          appearance: '146cm娇小轻盈，浅金长发直垂过腰并带两缕浅青挑染，湛蓝澄澈双眸，头顶悬微光荆棘冠环',
+          outfitTop: '白青灰紧身骑士短上衣，外覆洗白却整洁的过膝旧斗篷',
+          outfitBottom: '同套白青骑士短裙与贴身衬裤，足踏深色长途防滑旅人长靴',
+          outfitAccessory: '头顶微光荆棘冠环、胸前鸢尾银扣、腰悬神权/人权/异权三柄迅刀',
+          outfitOther: '斗篷内侧携褪色旧木剑与刻名旧铜币，左掌心留有剑形旧疤',
           intro: '平时努力摆出成熟骑士威严、实则偷偷惦记甜点的娇小少女骑士。',
           phoneToneHint: '语气礼貌认真，被戳中娇小身高或甜点喜好时会微红着脸急着辩解。',
         }),
@@ -145,16 +146,17 @@
           avatars: FLEURDELYS_VISUAL_ASSETS.avatars,
           portraitUrl: 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp',
           portraits: FLEURDELYS_VISUAL_ASSETS.portraits,
+          power: 'T1- 区域改写级',
           combatPower: 'T1- 区域改写级',
           height: '224cm（可调168~224cm）',
-          weight: '64kg（随体态自适应均衡）',
-          bodyMetrics: '高挑神圣的风潮圣女体态，224cm（可调168~224cm），比例修长匀称',
-          coreCrystal: '高维风潮圣痕（非以太核心水晶）',
-          appearance: '如瀑银白长发披垂及膝，凛冽海蓝双眸，周身环绕风潮与金耀光尘的高挑圣女',
-          outfitTop: '象牙白与流金圣殿长袍，敞肩银饰甲片配束腰金纹护腕',
-          outfitBottom: '半透轻纱高开叉长裙摆，赤足缀金环踝链',
-          outfitAccessory: '重瓣黑金荆棘光环皇冠、悬浮大剑“看潮怒风哮之刃”',
-          outfitOther: '掌控高阶风压与空间干涉力，可随时自由收敛身高或换回少女姿态',
+          weight: '130kg',
+          bodyMetrics: '224cm高挑圣女剑姬体型（可随风潮微调至168~224cm），比例修长匀称，130kg',
+          coreCrystal: '无天然核心水晶（异域共鸣者，双神性容器与风潮纹路代核）',
+          appearance: '224cm极高挑圣女身姿，浅金长发及踝半透明飘拂，湛蓝双瞳泛潮汐弧光，头顶鸢尾荆棘冠冕配三重光环',
+          outfitTop: '白与青金交织的圣殿礼装上衣，修长肩线随风潮自行舒展',
+          outfitBottom: '开衩圣殿长裙下摆配白青长筒战靴，外披自带低沉潮声的垂地潮汐披风',
+          outfitAccessory: '不可夺取的鸢尾荆棘冠冕、圣女金青臂环、悬停身侧缓慢旋转的三芒剑阵（三权剑·鸢尾）',
+          outfitOther: '身周流转细青风潮纹路，随时凝聚看潮怒风哮之刃，左掌心留有同源剑疤',
           intro: '自风潮漩涡苏醒的昔日圣女，举手投足自带压迫感，战力直逼 T1- 区域改写级。',
           phoneToneHint: '从容威仪而略带古风叹息的圣女口吻，话语背后藏着对同行的默然守护。',
         }),
@@ -2173,7 +2175,7 @@
 .xbw-status-root[data-xbw-layout="v3"],.custom-xbw-status-root[data-xbw-layout="v3"]{contain:layout style}
 .xbw-status-form-bar,.custom-xbw-status-form-bar{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;min-width:0;max-width:100%}
 .xbw-status-form-bar[hidden],.custom-xbw-status-form-bar[hidden]{display:none!important}
-.xbw-form-capsule,.custom-xbw-form-capsule{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;max-width:100%;padding:3px 5px;border:1px solid rgba(192,132,252,.34);border-radius:999px;background:rgba(16,15,24,.84)}
+.xbw-form-capsule,.custom-xbw-form-capsule{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px;max-width:100%;padding:3px 5px;border:1px solid rgba(192,132,252,.34);border-radius:14px;background:rgba(16,15,24,.84)}
 .xbw-form-tag,.custom-xbw-form-tag{padding:0 4px 0 5px;font-size:10.5px;font-weight:700;color:#b9b2c8;white-space:nowrap}
 .xbw-form-pill,.custom-xbw-form-pill{appearance:none;position:relative;display:inline-flex;align-items:center;gap:5px;min-height:26px;padding:3px 10px;border:1px solid rgba(139,130,170,.24);border-radius:999px;background:rgba(24,22,34,.84);color:#d8d5e8;font:700 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:border-color .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease}
 .xbw-form-pill::before,.custom-xbw-form-pill::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--xbw-form-accent,#c084fc);opacity:.55;flex:0 0 auto}
@@ -2183,9 +2185,10 @@
 .xbw-form-swap-btn,.custom-xbw-form-swap-btn{appearance:none;position:relative;display:inline-flex;align-items:center;justify-content:center;gap:3px;min-width:26px;min-height:26px;padding:2px 8px;border:1px dashed rgba(224,192,112,.45);border-radius:999px;background:rgba(36,28,20,.72);color:#fde68a;font:700 11px/1 inherit;cursor:pointer;white-space:nowrap}
 .xbw-form-swap-btn:hover,.custom-xbw-form-swap-btn:hover{border-color:#fde68a;background:rgba(66,46,20,.88);color:#fff}
 .xbw-status-chip-badge,.custom-xbw-status-chip-badge{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:7px 11px;border:1px solid rgba(56,189,248,.42);border-radius:6px;background:linear-gradient(135deg,rgba(12,38,58,.72),rgba(22,20,34,.86));color:#bae6fd;font-size:12px;font-weight:700;line-height:1.4;overflow-wrap:anywhere}
+.xbw-status-role-view > .xbw-status-chip-badge,.custom-xbw-status-role-view > .custom-xbw-status-chip-badge{order:-1}
 .xbw-status-chip-badge[hidden],.custom-xbw-status-chip-badge[hidden]{display:none!important}
 .xbw-status-chip-tag,.custom-xbw-status-chip-tag{padding:1px 7px;border:1px solid rgba(56,189,248,.48);border-radius:999px;background:rgba(14,116,144,.32);color:#e0f2fe;font-size:10.5px;font-weight:800;white-space:nowrap}
-@media(max-width:720px){.xbw-form-capsule,.custom-xbw-form-capsule{gap:4px;padding:3px 4px;border-radius:10px}.xbw-form-pill,.custom-xbw-form-pill,.xbw-form-swap-btn,.custom-xbw-form-swap-btn{min-height:28px;padding:4px 9px;font-size:11px}.xbw-form-pill::after,.custom-xbw-form-pill::after,.xbw-form-swap-btn::after,.custom-xbw-form-swap-btn::after{content:'';position:absolute;inset:-6px -2px}.xbw-status-chip-badge,.custom-xbw-status-chip-badge{padding:6px 9px;font-size:11.5px}}
+@media(max-width:720px){.xbw-form-capsule,.custom-xbw-form-capsule{gap:4px;padding:3px 4px;border-radius:14px}.xbw-form-pill,.custom-xbw-form-pill,.xbw-form-swap-btn,.custom-xbw-form-swap-btn{min-height:28px;padding:4px 9px;font-size:11px}.xbw-form-pill::after,.custom-xbw-form-pill::after,.xbw-form-swap-btn::after,.custom-xbw-form-swap-btn::after{content:'';position:absolute;inset:-6px -2px}.xbw-status-chip-badge,.custom-xbw-status-chip-badge{padding:6px 9px;font-size:11.5px}}
 .xbw-status-td-strip,.custom-xbw-status-td-strip{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;min-width:0}
 .xbw-status-td-strip.is-trust-only,.custom-xbw-status-td-strip.is-trust-only{grid-template-columns:minmax(0,1fr)}
 .xbw-status-td-strip[hidden],.custom-xbw-status-td-strip[hidden]{display:none!important}
@@ -2559,7 +2562,9 @@
 .xbw-status-root[data-xbw-layout="v3"],.custom-xbw-status-root[data-xbw-layout="v3"],.xbw-status-shell{--xbw-status-expanded-h:min(65vh,520px);--xbw-status-expanded-h:min(65dvh,520px)}
 .xbw-status-root[data-xbw-layout="v3"][data-xbw-custom-height="true"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]),.custom-xbw-status-root[data-xbw-layout="v3"][data-xbw-custom-height="true"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"]){height:min(var(--xbw-portrait-height,520px),65dvh);max-height:min(65dvh,520px)}
 .xbw-status-shell[data-xbw-custom-height="true"]{--xbw-status-expanded-h:min(var(--xbw-portrait-height,520px),65dvh)}
-.xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar{padding:8px 9px;gap:7px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar{padding:7px 9px;gap:6px}
+.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"])>.xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]):not([data-ui-visible="false"])>.custom-xbw-status-topbar{padding:7px 9px 6px;gap:5px}
+.xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]) .xbw-status-world-meta,.custom-xbw-status-root[data-xbw-layout="v3"]:not([data-xbw-collapsed="true"]) .custom-xbw-status-world-meta{padding-top:5px;gap:5px 7px}
 .xbw-status-root[data-xbw-layout="v3"] .xbw-status-location,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-location{font-size:13px;line-height:1.38}
 .xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions{display:flex;align-items:stretch;gap:5px;width:100%}
 .xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions .xbw-status-quick-button,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions .custom-xbw-status-quick-button{flex:1 1 0;min-width:0;min-height:44px;padding:4px 3px;font-size:10.5px;white-space:nowrap;justify-content:center}
@@ -2578,6 +2583,29 @@
 .xbw-log-del-btn,.custom-xbw-log-del-btn{min-width:44px;min-height:44px;width:auto;height:auto;padding:4px 8px}
 .xbw-opt-card{flex-direction:column;align-items:stretch}
 .xbw-opt-actions,.custom-xbw-opt-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-pane,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-pane,.xbw-status-root[data-xbw-layout="v3"] .xbw-status-status-content,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-status-content,.xbw-status-role-view,.custom-xbw-status-role-view{gap:5px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-pane,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-pane{padding:5px 8px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-relation-rail,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-relation-rail{padding:3px 6px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-chip,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-chip{position:relative;min-height:28px;padding:3px 8px;font-size:11px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-chip::after,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-chip::after{content:'';position:absolute;inset:-6px 0}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-current,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-current{grid-template-columns:46px minmax(0,1fr);gap:3px 7px;min-height:0;padding:5px 8px;align-items:center}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-monogram,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-monogram{width:46px;height:50px;font-size:16px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-current>div:not([class]),.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-current>div:not([class]){display:contents}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-name-row,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-name-row{grid-column:2;grid-row:1;align-self:center;gap:2px 4px}
+.xbw-status-root[data-xbw-layout="v3"] [data-field="name"].xbw-status-name,.custom-xbw-status-root[data-xbw-layout="v3"] [data-field="name"].custom-xbw-status-name,.xbw-status-root[data-xbw-layout="v3"] [data-field="name"] .xbw-status-name,.custom-xbw-status-root[data-xbw-layout="v3"] [data-field="name"] .custom-xbw-status-name{font-size:16px;line-height:1.15}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-role,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-role{padding:1px 5px;font-size:9.5px;line-height:1.25}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-visual-button,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-visual-button{min-height:20px;padding:1px 6px;font-size:9.5px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-subtitle,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-subtitle{grid-column:1/-1;margin-top:0;font-size:11px;line-height:1.25;-webkit-line-clamp:1}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-form-bar,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-form-bar{grid-column:1/-1;margin-top:0}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-form-capsule,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-form-capsule{flex-wrap:nowrap;max-width:100%;overflow-x:auto;scrollbar-width:none;gap:3px;padding:2px 4px;border-radius:14px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-form-tag,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-form-tag{padding:0 2px;font-size:10px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-form-pill,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-form-pill{flex:0 0 auto;min-height:24px;padding:3px 7px;gap:4px;font-size:10.5px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-affection,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-affection{grid-column:1/-1;margin-top:0;padding:2px 8px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-subtabs,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-subtabs{padding:2px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-subtab,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-subtab{position:relative;min-height:24px;padding:2px 6px;font-size:11px}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-subtab::after,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-subtab::after{content:'';position:absolute;inset:-8px 0}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-chip-badge,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-chip-badge{flex-wrap:nowrap;align-items:flex-start;gap:6px;padding:4px 8px;font-size:10.5px;line-height:1.25}
+.xbw-status-root[data-xbw-layout="v3"] .xbw-status-chip-tag,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-chip-tag{flex:0 0 auto;margin-top:1px;font-size:10px;padding:1px 6px}
 }
 @media (prefers-reduced-motion:reduce){
 .xbw-status-portrait-image,.custom-xbw-status-portrait-image,.xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out,.xbw-status-portrait-image.custom-char-portrait-layer-prev.is-fading-out,.custom-xbw-status-portrait-image.char-portrait-layer-prev.is-fading-out,.custom-xbw-status-portrait-image.custom-char-portrait-layer-prev.is-fading-out,.xbw-status-portrait-image.char-portrait-layer.is-crossfade-in,.xbw-status-portrait-image.custom-char-portrait-layer.is-crossfade-in,.custom-xbw-status-portrait-image.char-portrait-layer.is-crossfade-in,.custom-xbw-status-portrait-image.custom-char-portrait-layer.is-crossfade-in,.xbw-status-dock-badge,#xbw-console-overlay .xbw-console-modal,#xbw-micro-edit-popover,#xbw-help-popover{animation:none!important;transition:none!important}
@@ -11194,21 +11222,6 @@
       pill.textContent = form.displayName;
       capsule.append(pill);
     });
-    if (isDual && !isHistorical) {
-      const otherForm = mf.forms.find(f => f.formId !== mf.activeFormId) || mf.forms[0];
-      if (otherForm) {
-        const swapBtn = DOC.createElement('button');
-        swapBtn.type = 'button';
-        swapBtn.className = 'xbw-form-swap-btn custom-xbw-form-swap-btn';
-        swapBtn.dataset.xbwStatusAction = 'toggle-form';
-        swapBtn.dataset.roleId = mf.storageKey || character.id;
-        swapBtn.dataset.formId = otherForm.formId;
-        swapBtn.title = `一键切换为 ${otherForm.displayName}`;
-        swapBtn.setAttribute('aria-label', `一键切换形态为 ${otherForm.displayName}`);
-        swapBtn.textContent = '⇄';
-        capsule.append(swapBtn);
-      }
-    }
     slot.replaceChildren(capsule);
   }
 

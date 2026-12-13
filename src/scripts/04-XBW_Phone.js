@@ -179,7 +179,7 @@
           wbProId: 1365,
           wbLiteId: 1367,
           identity: '异域双形态旅人 · 流浪骑士（卡提希娅）',
-          appearance: '银白长发配蓝瞳、头戴小巧金色荆棘环冠、身着轻盈蓝白骑士束腰裙甲的娇小少女骑士。',
+          appearance: '146cm娇小轻盈，浅金过腰长发带两缕浅青挑染、湛蓝双眸，头悬微光荆棘冠环，着白青骑士服与过膝旧斗篷。',
           persona: '清醒坚韧、重诺守礼、略带漂泊骑士的拘谨与温和幽默感，与人亲近后会流露俏皮真实的一面。',
           voice: '清澈沉稳、礼貌克制、偶有自嘲与对未知世界风物的好奇。',
           greeting: '时空的风潮将我带到这里……我是流浪骑士卡提希娅。若你不介意，请允许我以这柄剑回应你的呼唤。',
@@ -196,7 +196,7 @@
           wbProId: 1366,
           wbLiteId: 1368,
           identity: '异域双形态旅人 · 风潮之王（芙露德莉斯）',
-          appearance: '身姿修长高挑（224cm，可收敛至168cm）、银白长发随飓风流泻、金色威严冠冕与鎏金白蓝祭礼长裙的女王之姿。',
+          appearance: '身高224cm极高挑圣女身姿（可收敛至168cm），浅金长发及踝半透明飘拂，鸢尾荆棘冠冕配三重光环，着白青金圣殿礼装与潮汐披风。',
           persona: '威严从容、气场压倒全场却绝非冷酷暴君，对认可之人极度护短而深情，与卡提希娅记忆和情感完全同源。',
           voice: '低沉华贵、字字笃定从容，带有俯瞰风潮与裁决强敌的女王韵味，面对信赖之人语气会悄然放柔。',
           greeting: '风潮听从吾之号令。不必畏惧这副姿态——无论称呼我为芙露德莉斯还是卡提希娅，站在你身侧的意志始终如一。',
@@ -4020,7 +4020,7 @@
         name: safeText(f.name || f.displayName || fid).trim(),
         title: safeText(f.title || f.label || '').trim(),
         accentColor: safeText(f.accentColor || f.accent || '#8FC7E8').trim(),
-        power: safeText(f.power || raw.power || 'T2 城市毁灭级·巅峰').trim(),
+        power: safeText(f.power || f.combatPower || raw.power || raw.combatPower || 'T2 城市毁灭级·巅峰').trim(),
         height: safeText(f.height || '').trim(),
         avatarUrl: sanitizeAssetUrl(f.avatarUrl || f.avatar || ''),
         portraitUrls: portraitList.map(u => sanitizeAssetUrl(u)).filter(Boolean),
@@ -4161,7 +4161,7 @@
         portraitUrl: sanitizeAssetUrl((Array.isArray(f.portraitUrls) ? f.portraitUrls[0] : '') || f.portraitUrl || ''),
         persona: safeText(f.persona || '').trim(),
         voice: safeText(f.voice || '').trim(),
-        power: safeText(f.power || '').trim(),
+        power: safeText(f.power || f.combatPower || '').trim(),
       };
     });
 
