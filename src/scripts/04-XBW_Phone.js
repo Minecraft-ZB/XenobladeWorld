@@ -1272,7 +1272,7 @@
 #${OVERLAY_ID}[data-theme="light"]{--xp-bg:#f5f6fa;--xp-shell-bg:#f5f6fa;--xp-head-bg:#ffffff;--xp-head-solid:#ffffff;--xp-card-bg:#ffffff;--xp-card-border:rgba(200,206,218,.8);--xp-text:#2d3748;--xp-sub:#64748b;--xp-input-bg:#f7f8fb;--xp-input-border:rgba(186,196,212,.85);--xp-btn-bg:#ffffff;--xp-btn-text:#2d3748;--xp-bubble-in:#ffffff;--xp-bubble-in-bd:rgba(220,224,232,.95);--xp-bubble-in-tx:#2d3748;--xp-bubble-out:#e6f2ff;--xp-bubble-out-bd:#bae3ff;--xp-bubble-out-tx:#2b6cb0;--xp-divider-bg:rgba(100,116,139,.13);--xp-quote-tx:rgba(30,41,59,.55);--xp-quote-ln:rgba(49,130,206,.45);--xp-nav-bg:#ffffff;--xp-composer-bg:#ffffff;color:#2d3748}
 #${OVERLAY_ID}[hidden]{display:none!important}
 #${OVERLAY_ID} *, #${OVERLAY_ID} *::before, #${OVERLAY_ID} *::after{box-sizing:border-box}
-#${OVERLAY_ID} .xbw-p-shell{width:min(440px,calc(100% - 4px));max-width:100%;height:min(820px,calc(100% - 4px));max-height:100%;display:flex;flex-direction:column;background:var(--xp-shell-bg);border:1px solid rgba(52,211,153,.32);border-radius:24px;box-shadow:0 24px 64px rgba(0,0,0,.68),0 0 0 1px rgba(255,255,255,.06) inset;overflow:hidden;position:relative;color:var(--xp-text);margin:0}
+#${OVERLAY_ID} .xbw-p-shell{width:min(440px,calc(100% - 4px));max-width:100%;height:min(820px,calc(100% - 4px));max-height:100%;display:flex;flex-direction:column;background:var(--xp-shell-bg);border:1px solid rgba(52,211,153,.32);border-radius:24px;box-shadow:0 24px 64px rgba(0,0,0,.68),0 0 0 1px rgba(255,255,255,.06) inset;overflow:hidden;overflow-x:hidden;position:relative;color:var(--xp-text);margin:0}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-shell{border-color:rgba(186,196,212,.9);box-shadow:0 18px 48px rgba(15,23,42,.22)}
 #${OVERLAY_ID} .xbw-p-shell.is-poke-shake{animation:xbwPokeShake .4s ease-in-out}
 @keyframes xbwPokeShake{0%,100%{transform:translateX(0)}15%,45%,75%{transform:translateX(-5px)}30%,60%,90%{transform:translateX(5px)}}
@@ -1305,7 +1305,7 @@
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-btn.is-secondary{background:var(--xp-input-bg);border-color:var(--xp-input-border);color:var(--xp-text)}
 #${OVERLAY_ID} .xbw-p-btn:disabled{opacity:.48;cursor:not-allowed}
 #${OVERLAY_ID} .xbw-p-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
-#${OVERLAY_ID} .xbw-p-scroll{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.35) transparent}
+#${OVERLAY_ID} .xbw-p-scroll{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;padding:12px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.35) transparent}
 #${OVERLAY_ID} .xbw-p-scroll.is-flush{padding:0;gap:0}
 #${OVERLAY_ID} .xbw-p-flush-bar{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;background:var(--xp-head-solid);border-bottom:1px solid var(--xp-card-border)}
 #${OVERLAY_ID} .xbw-p-flush-sec{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:7px 14px;font-size:12px;font-weight:700;color:var(--xp-sub);background:rgba(148,163,184,.07);border-top:1px solid var(--xp-card-border);border-bottom:1px solid var(--xp-card-border)}
@@ -1328,7 +1328,7 @@
 #${OVERLAY_ID} .xbw-p-row-wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 #${OVERLAY_ID} .xbw-p-sec-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--xp-text);padding:2px 2px 0}
 #${OVERLAY_ID} .xbw-p-muted{font-size:12px;color:var(--xp-sub);line-height:1.45}
-#${OVERLAY_ID} .xbw-p-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-btn-text);white-space:nowrap}
+#${OVERLAY_ID} .xbw-p-pill{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:3px 9px;border-radius:999px;font-size:11px;font-weight:600;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-btn-text);white-space:normal;word-break:keep-all;overflow-wrap:break-word;line-height:1.35}
 #${OVERLAY_ID} .xbw-p-pill.is-ok{border-color:rgba(52,211,153,.45);background:rgba(16,185,129,.16);color:#6ee7b7}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-pill.is-ok{color:#047857}
 #${OVERLAY_ID} .xbw-p-pill.is-warn{border-color:rgba(251,191,36,.45);background:rgba(245,158,11,.16);color:#fde68a}
@@ -1471,13 +1471,18 @@
 #${OVERLAY_ID} .xbw-p-toast.is-err{background:rgba(127,29,29,.95);border-color:rgba(248,113,113,.65);color:#fee2e2}
 
 /* Optional Draggable Floating Ball + Side Notification Bubble */
-#${FLOATING_BALL_ID}{position:fixed;z-index:2147482800;width:52px;height:52px;margin:0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;background:rgba(15,23,42,.92);border:1.5px solid rgba(52,211,153,.62);box-shadow:0 6px 20px rgba(0,0,0,.42);color:#6ee7b7;transition:transform .16s ease,box-shadow .2s ease;box-sizing:border-box}
-#${FLOATING_BALL_ID}.is-compact{width:46px;height:46px}
+#${FLOATING_BALL_ID}{position:fixed;z-index:2147482800;width:52px;height:52px;margin:0;border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none;background:rgba(15,23,42,.92);border:1.5px solid rgba(52,211,153,.62);box-shadow:0 6px 20px rgba(0,0,0,.42);color:#6ee7b7;transition:opacity .18s ease,transform .16s ease,box-shadow .2s ease;box-sizing:border-box}
+#${FLOATING_BALL_ID}.is-compact{width:42px;height:42px;opacity:.62;background:rgba(15,23,42,.78);border-color:rgba(52,211,153,.48);box-shadow:0 4px 14px rgba(0,0,0,.32)}
 #${FLOATING_BALL_ID}[hidden]{display:none!important}
 #${FLOATING_BALL_ID}[data-theme="light"]{background:rgba(255,255,255,.94);border-color:rgba(74,158,255,.6);color:#2b6cb0;box-shadow:0 6px 20px rgba(15,23,42,.18)}
+#${FLOATING_BALL_ID}.is-compact[data-theme="light"]{background:rgba(255,255,255,.82);border-color:rgba(74,158,255,.48);box-shadow:0 4px 14px rgba(15,23,42,.16)}
+#${FLOATING_BALL_ID}.is-compact.is-active,#${FLOATING_BALL_ID}.is-compact:active,#${FLOATING_BALL_ID}.is-compact.is-busy,#${FLOATING_BALL_ID}.is-compact.has-unread,#${FLOATING_BALL_ID}.is-compact.has-notify{opacity:1;border-color:rgba(52,211,153,.88);box-shadow:0 8px 22px rgba(52,211,153,.36);transform:scale(1.04)}
+#${FLOATING_BALL_ID}.is-compact[data-theme="light"].is-active,#${FLOATING_BALL_ID}.is-compact[data-theme="light"]:active,#${FLOATING_BALL_ID}.is-compact[data-theme="light"].has-unread,#${FLOATING_BALL_ID}.is-compact[data-theme="light"].has-notify{opacity:1;border-color:rgba(74,158,255,.85);box-shadow:0 8px 22px rgba(49,130,206,.28)}
 #${FLOATING_BALL_ID}.is-busy .xbw-p-ball-core{animation:xbwBallPulse 1.1s ease-in-out infinite}
 @keyframes xbwBallPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.9)}}
 #${FLOATING_BALL_ID} .xbw-p-ball-core{width:28px;height:28px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#${FLOATING_BALL_ID}.is-compact .xbw-p-ball-core{width:21px;height:21px}
+#${FLOATING_BALL_ID}.is-compact .xbw-p-ball-core svg{width:20px;height:20px}
 #${FLOATING_BALL_ID} .xbw-p-ball-badge{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;font-weight:700;line-height:18px;text-align:center;box-shadow:0 2px 6px rgba(0,0,0,.3);pointer-events:none}
 #${FLOATING_BALL_ID} .xbw-p-ball-notify{position:absolute;top:50%;transform:translateY(-50%);width:220px;max-width:min(244px,62vw);padding:8px 10px;border-radius:12px;background:rgba(20,25,35,.96);color:#f1f5f9;border:1px solid rgba(52,211,153,.35);box-shadow:0 10px 28px rgba(0,0,0,.45);display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;z-index:5}
 #${FLOATING_BALL_ID}[data-theme="light"] .xbw-p-ball-notify{background:rgba(255,255,255,.97);color:#1e293b;border-color:rgba(148,163,184,.45);box-shadow:0 10px 26px rgba(15,23,42,.16)}
@@ -1739,17 +1744,72 @@
   #${OVERLAY_ID} .xbw-p-compare-btn{display:none!important}
 }
 @media (max-width:560px){
-  #${OVERLAY_ID} .xbw-p-modal-sheet{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;margin:0!important;max-height:76vh;overflow-y:auto;border-radius:18px 18px 0 0!important;z-index:20;box-shadow:0 -10px 32px rgba(0,0,0,.6)!important;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+  #${OVERLAY_ID} .xbw-p-modal-sheet{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;margin:0!important;max-height:76vh;overflow-y:auto;border-radius:18px 18px 0 0!important;z-index:20;box-shadow:0 -10px 32px rgba(0,0,0,.6)!important;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 }
 @media (max-width:440px){
+  #${OVERLAY_ID} .xbw-p-statusbar{padding:calc(10px + env(safe-area-inset-top,0px)) 10px 9px;gap:6px}
+  #${OVERLAY_ID} .xbw-p-sb-left{gap:6px}
+  #${OVERLAY_ID} .xbw-p-title{font-size:13.5px}
+  #${OVERLAY_ID} .xbw-p-sub{font-size:11px}
+  #${OVERLAY_ID} .xbw-p-scroll{padding:11px 10px calc(16px + env(safe-area-inset-bottom,0px));gap:11px}
+  #${OVERLAY_ID} .xbw-p-home-scroll{padding:14px 12px calc(18px + env(safe-area-inset-bottom,0px));gap:16px}
+  #${OVERLAY_ID} .xbw-p-home-widget{padding:14px;border-radius:18px;gap:11px}
+  #${OVERLAY_ID} .xbw-p-home-clock{font-size:20px}
+  #${OVERLAY_ID} .xbw-p-app-grid{gap:18px 10px;padding:8px 2px}
+  #${OVERLAY_ID} .xbw-p-app-icon{width:60px;height:60px;border-radius:18px}
+  #${OVERLAY_ID} .xbw-p-app-label{font-size:12.5px}
+  #${OVERLAY_ID} .xbw-p-home-footer{padding:10px 12px;margin-bottom:env(safe-area-inset-bottom,0px)}
+  #${OVERLAY_ID} .xbw-p-card{padding:12px;gap:9px}
+  #${OVERLAY_ID} .xbw-p-card .xbw-p-item-name{white-space:normal;overflow-wrap:break-word;line-height:1.38}
+  #${OVERLAY_ID} .xbw-p-post-body{font-size:14px;line-height:1.6}
+  #${OVERLAY_ID} .xbw-p-muted{font-size:12.5px;line-height:1.5}
+  #${OVERLAY_ID} .xbw-p-row{flex-wrap:wrap;row-gap:7px}
+  #${OVERLAY_ID} .xbw-p-row > span,#${OVERLAY_ID} .xbw-p-row > .xbw-p-muted,#${OVERLAY_ID} .xbw-p-row > .xbw-p-toggle-meta{flex:1 1 160px;min-width:0}
+  #${OVERLAY_ID} .xbw-p-inline-row{flex-wrap:wrap;gap:7px}
+  #${OVERLAY_ID} .xbw-p-inline-row input,#${OVERLAY_ID} .xbw-p-inline-row select{flex:1 1 170px;min-width:0}
+  #${OVERLAY_ID} input[type="text"],#${OVERLAY_ID} input[type="password"],#${OVERLAY_ID} input[type="number"],#${OVERLAY_ID} select,#${OVERLAY_ID} textarea{min-height:44px;font-size:14px}
+  #${OVERLAY_ID} .xbw-p-wall-slider-row{min-height:44px;gap:8px}
+  #${OVERLAY_ID} .xbw-p-wall-range{height:36px}
+  #${OVERLAY_ID} .xbw-p-flush-bar{flex-wrap:wrap;gap:7px;padding:9px 10px}
+  #${OVERLAY_ID} .xbw-p-flush-search{padding:9px 10px;gap:6px}
+  #${OVERLAY_ID} .xbw-p-flush-search select{width:96px!important}
+  #${OVERLAY_ID} .xbw-p-inline-drawer{padding:10px 12px 12px 12px}
+  #${OVERLAY_ID} .xbw-p-chat-head{flex-direction:column;align-items:stretch;gap:7px;padding:8px 10px}
+  #${OVERLAY_ID} .xbw-p-chat-head-main{flex:none;width:100%;gap:8px}
+  #${OVERLAY_ID} .xbw-p-chat-head-acts{width:100%;margin-left:0;gap:6px;flex-wrap:wrap}
+  #${OVERLAY_ID} .xbw-p-chat-head-acts .xbw-p-icon-btn{flex:1 1 auto;min-width:48px;padding:0 8px}
+  #${OVERLAY_ID} .xbw-p-chat-msgs{padding:12px 10px;gap:12px}
+  #${OVERLAY_ID} .xbw-p-msg-col{max-width:84%}
+  #${OVERLAY_ID} .xbw-p-msg-sender{font-size:11.5px}
+  #${OVERLAY_ID} .xbw-p-bubble{font-size:14.5px;line-height:1.55;padding:10px 13px}
+  #${OVERLAY_ID} .xbw-p-composer{padding:9px 10px calc(14px + env(safe-area-inset-bottom,0px));gap:8px}
+  #${OVERLAY_ID} textarea.xbw-p-input{min-height:44px;font-size:15px;line-height:1.4;padding:10px 14px;border-radius:22px}
+  #${OVERLAY_ID} .xbw-p-sticker-tray{max-height:220px;gap:7px}
+  #${OVERLAY_ID} .xbw-p-forum-drawer{padding:10px 10px calc(14px + env(safe-area-inset-bottom,0px));gap:8px}
+  #${OVERLAY_ID} .xbw-p-nav.is-home-bar{padding:7px 12px calc(12px + env(safe-area-inset-bottom,0px))}
   #${OVERLAY_ID} .xbw-p-icon-btn,#${OVERLAY_ID} .xbw-p-btn,#${OVERLAY_ID} .xbw-p-tab,#${OVERLAY_ID} .xbw-p-gacha-subtab,#${OVERLAY_ID} .xbw-p-bounty-tab,#${OVERLAY_ID} .xbw-p-forum-mode-btn,.xbw-p-transfer-btn{min-width:44px;min-height:44px}
   #${OVERLAY_ID} .xbw-p-home-pill,#${OVERLAY_ID} .xbw-p-plus-tile,#${OVERLAY_ID} .xbw-p-choice,#${OVERLAY_ID} .xbw-p-step-btn{min-width:44px;min-height:44px}
+  #${OVERLAY_ID} .xbw-p-home-pill{min-width:96px;padding:6px 26px}
   #${OVERLAY_ID} .xbw-p-msg-act{min-height:36px;padding:4px 8px}
   #${OVERLAY_ID} .xbw-p-row-actions{flex-wrap:wrap}
 }
+@media (max-width:375px){
+  #${OVERLAY_ID} .xbw-p-app-icon{width:54px;height:54px;border-radius:16px}
+  #${OVERLAY_ID} .xbw-p-app-grid{gap:14px 8px}
+  #${OVERLAY_ID} .xbw-p-home-clock{font-size:18px}
+  #${OVERLAY_ID} .xbw-p-msg-col{max-width:86%}
+  #${OVERLAY_ID} .xbw-p-bubble{font-size:14px;padding:9px 12px}
+  #${OVERLAY_ID} .xbw-p-sticker-tray{grid-template-columns:repeat(3,minmax(0,1fr))}
+  #${OVERLAY_ID} .xbw-p-bounty-subtabs{gap:4px}
+  #${OVERLAY_ID} .xbw-p-bounty-tab{font-size:11.5px;padding:6px 4px}
+  #${OVERLAY_ID} .xbw-p-grid-3{gap:5px}
+  .xbw-p-transfer-card{width:224px;max-width:100%}
+  .xbw-p-transfer-actions{flex-wrap:wrap;gap:5px}
+  .xbw-p-transfer-btn{font-size:11.5px;padding:4px 6px}
+}
 @media (prefers-reduced-motion:reduce){
   #${OVERLAY_ID} .xbw-p-crystal-orb.is-pulsing,#${OVERLAY_ID} .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-crystal-wrap.is-pulsing .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-shell.is-poke-shake,#${OVERLAY_ID} .xbw-p-msg.is-jump-highlight,#${FLOATING_BALL_ID}.is-busy .xbw-p-ball-core,#${OVERLAY_ID} .xbw-p-moment-card,#${OVERLAY_ID} .xbw-p-body > .xbw-p-scroll{animation:none!important}
-  #${OVERLAY_ID} .xbw-p-sticker-pick,#${OVERLAY_ID} .xbw-p-sticker-pick svg,#${OVERLAY_ID} .xbw-p-sticker-pick img,#${OVERLAY_ID} .xbw-p-sticker-card svg,#${OVERLAY_ID} .xbw-p-sticker-card img,.xbw-inline-sms-card .xbw-p-sticker-card svg,.xbw-inline-sms-card .xbw-p-sticker-card img,.xbw-log-shell .xbw-p-sticker-card svg,.xbw-log-shell .xbw-p-sticker-card img,#${OVERLAY_ID} .xbw-p-app-tile,#${OVERLAY_ID} .xbw-p-app-icon{transition:none!important;transform:none!important}
+  #${OVERLAY_ID} .xbw-p-sticker-pick,#${OVERLAY_ID} .xbw-p-sticker-pick svg,#${OVERLAY_ID} .xbw-p-sticker-pick img,#${OVERLAY_ID} .xbw-p-sticker-card svg,#${OVERLAY_ID} .xbw-p-sticker-card img,.xbw-inline-sms-card .xbw-p-sticker-card svg,.xbw-inline-sms-card .xbw-p-sticker-card img,.xbw-log-shell .xbw-p-sticker-card svg,.xbw-log-shell .xbw-p-sticker-card img,#${OVERLAY_ID} .xbw-p-app-tile,#${OVERLAY_ID} .xbw-p-app-icon,#${FLOATING_BALL_ID}{transition:none!important;transform:none!important}
 }
 `;
 
@@ -15837,7 +15897,7 @@
     if (!ball || phonePrefs.floatingBallEnabled === false) return null;
     const vp = getViewportMetrics();
     ball.classList.toggle('is-compact', vp.isCompact);
-    const size = vp.isCompact ? 46 : 52;
+    const size = vp.isCompact ? 42 : 52;
     const minLeft = vp.left + 8;
     const maxLeft = Math.max(minLeft, vp.left + vp.w - size - 8);
     const minTop = vp.top + 8;
@@ -15849,8 +15909,11 @@
       left = clamp(saved.left, minLeft, maxLeft);
       top = clamp(saved.top, minTop, maxTop);
     } else if (vp.isCompact) {
+      // Bottom-right safe corner: clear top statusbar/dock buttons and reserve room for bottom composer & script buttons
+      const reserveBottom = vp.h >= 640 ? Math.round(clamp(vp.h * 0.19, 142, 164)) : 96;
+      const safeMinTop = Math.min(maxTop, vp.top + (vp.h >= 640 ? 220 : 56));
       left = clamp(vp.left + vp.w - size - 12, minLeft, maxLeft);
-      top = clamp(vp.top + Math.max(56, Math.round(vp.h * 0.16)), minTop, Math.max(minTop, vp.top + vp.h - size - 96));
+      top = clamp(vp.top + vp.h - size - reserveBottom, safeMinTop, maxTop);
     } else {
       left = clamp(vp.left + vp.w - size - 20, minLeft, maxLeft);
       top = clamp(vp.top + vp.h - size - 112, minTop, maxTop);
@@ -15899,6 +15962,7 @@
         const p = ev.touches ? ev.touches[0] : ev;
         if (!p) return;
         const rect = ball.getBoundingClientRect ? ball.getBoundingClientRect() : { left: 20, top: 64 };
+        ball.classList.add('is-active');
         dragging = true;
         moved = false;
         startX = p.clientX;
@@ -15918,7 +15982,7 @@
           try { ev.preventDefault(); } catch {}
         }
         const vp = getViewportMetrics();
-        const size = vp.isCompact ? 46 : 52;
+        const size = vp.isCompact ? 42 : 52;
         const minLeft = vp.left + 8;
         const maxLeft = Math.max(minLeft, vp.left + vp.w - size - 8);
         const minTop = vp.top + 8;
@@ -15933,6 +15997,7 @@
       const onUp = ev => {
         if (ev?.type === 'mouseup' && Date.now() - lastTouchTs < 650) return;
         if (ev?.type === 'touchend') lastTouchTs = Date.now();
+        ball.classList.remove('is-active');
         if (!dragging) return;
         dragging = false;
         if (moved) {
@@ -15940,7 +16005,16 @@
           const top = parseFloat(ball.style.top);
           if (Number.isFinite(left) && Number.isFinite(top)) {
             const vp = getViewportMetrics();
-            const pos = { left: Math.round(left), top: Math.round(top) };
+            const size = vp.isCompact ? 42 : 52;
+            const minLeft = vp.left + 8;
+            const maxLeft = Math.max(minLeft, vp.left + vp.w - size - 8);
+            const minTop = vp.top + 8;
+            const maxTop = Math.max(minTop, vp.top + vp.h - size - 8);
+            const edgeMargin = vp.isCompact ? 12 : 16;
+            const snapLeft = (left - vp.left + size * 0.5) < (vp.w * 0.5)
+              ? Math.min(maxLeft, vp.left + edgeMargin)
+              : Math.max(minLeft, vp.left + vp.w - size - edgeMargin);
+            const pos = { left: Math.round(snapLeft), top: Math.round(clamp(top, minTop, maxTop)) };
             savePhonePrefs(vp.isCompact
               ? { ...phonePrefs, ballPosMobile: pos }
               : { ...phonePrefs, ballPos: pos, ballPosDesktop: pos });
@@ -15985,6 +16059,8 @@
     ball.classList.toggle('is-busy', Boolean(uiState.busyLabel));
     const badge = ball.querySelector('.xbw-p-ball-badge');
     const unread = totalUnreadCount();
+    ball.classList.toggle('has-unread', unread > 0);
+    ball.classList.toggle('has-notify', Boolean(floatingNotifyState && !uiState.open));
     if (badge) {
       if (unread > 0) {
         badge.textContent = unread > 99 ? '99+' : String(unread);

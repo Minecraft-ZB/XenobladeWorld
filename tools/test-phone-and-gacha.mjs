@@ -5048,6 +5048,51 @@ async function runTests() {
     sb.phone.destroy();
   });
 
+  // 49. v0.19.0-fix: Mobile 390x844 & 360x800 Bottom-Right 42px Floating Ball, Edge Snap & Narrow Ergonomics
+  await check('v0190fix.mobileSafeBottomRightBallAndNarrowErgonomics', () => {
+    for (const vpCase of [
+      { innerWidth: 390, innerHeight: 844, coarse: true },
+      { innerWidth: 360, innerHeight: 800, coarse: true },
+    ]) {
+      const sb = createPhoneSandbox({ viewport: vpCase });
+      const ball = sb.doc.getElementById('xbw-phone-ball');
+      assert.ok(ball && ball.classList.contains('is-compact'), `Mobile ${vpCase.innerWidth}x${vpCase.innerHeight} ball must have .is-compact`);
+      const pos = sb.phone.syncFloatingBallPosition(ball);
+      assert.equal(pos.size, 42, 'Compact mobile ball size must be 42px');
+      assert.equal(pos.left, vpCase.innerWidth - 42 - 12, 'Default mobile ball must hug right safe edge');
+      assert.ok(pos.top >= 220, `Mobile default ball top (${pos.top}) must stay far below top statusbar buttons`);
+      assert.ok(pos.top + pos.size <= vpCase.innerHeight - 140, `Mobile default ball bottom (${pos.top + pos.size}) must stay clear above bottom composer/script bar`);
+
+      // Drag left half -> highlight while dragging, snap cleanly to left safe edge on release
+      ball.dispatchEvent({ type: 'touchstart', touches: [{ clientX: pos.left + 10, clientY: pos.top + 10 }], stopPropagation() {}, preventDefault() {} });
+      assert.equal(ball.classList.contains('is-active'), true, 'Ball must highlight (.is-active) during touch/drag');
+      sb.doc.dispatchEvent({ type: 'touchmove', touches: [{ clientX: 60, clientY: 360 }], cancelable: true, stopPropagation() {}, preventDefault() {} });
+      sb.doc.dispatchEvent({ type: 'touchend', changedTouches: [{ clientX: 60, clientY: 360 }], stopPropagation() {}, preventDefault() {} });
+      assert.equal(ball.classList.contains('is-active'), false, 'Ball must clear .is-active after drag end');
+      assert.equal(parseFloat(ball.style.left), 12, 'Ball dragged to left half must auto-snap cleanly to left safe margin');
+      assert.ok(parseFloat(ball.style.top) >= 8 && parseFloat(ball.style.top) <= vpCase.innerHeight - 42 - 8, 'Snapped top must remain inside viewport bounds');
+
+      // Unread count highlights ball immediately
+      sb.phone.closePhone();
+      sb.ctx.chat.push({ is_user: false, is_system: false, mes: '<xbw_msg from="尼娅" to="玩家" time="11:00">港湾风好大！</xbw_msg>' });
+      sb.phone.reconcileMainlineMessages();
+      sb.phone.updateFloatingBallUi();
+      assert.equal(ball.classList.contains('has-unread'), true, 'Ball must brighten (.has-unread) when unread count > 0');
+
+      // Verify CSS rules for 42px ball, 14px+ mobile chat text, 2-row chat header, safe-area padding & 360px layout
+      sb.phone.openPhone('home');
+      const css = sb.doc.getElementById('xbw-phone-style')?.textContent || '';
+      assert.ok(css.includes('.is-compact{width:42px;height:42px;opacity:.62'), 'CSS must style compact ball at 42x42 with gentle idle opacity');
+      assert.ok(css.includes('.xbw-p-chat-head{flex-direction:column'), 'Mobile <=440px must stack chat head into readable non-crushed rows');
+      assert.ok(css.includes('.xbw-p-bubble{font-size:14.5px'), 'Mobile <=440px chat bubble font-size must be >=14px');
+      assert.ok(css.includes('textarea.xbw-p-input{min-height:44px;font-size:15px'), 'Mobile <=440px input must be >=44px tall and >=15px font');
+      assert.ok(css.includes('@media (max-width:375px)') && css.includes('.xbw-p-sticker-tray{grid-template-columns:repeat(3'), 'Narrow <=375px CSS must refine 360x800 ergonomics');
+      assert.ok(css.includes('overflow-x:hidden'), 'Shell & scroll containers must prevent horizontal overflow');
+      assert.equal(sb.phone.isGachaEnabled(), false, 'gachaEnabled guardrail must remain false by default');
+      sb.phone.destroy();
+    }
+  });
+
   console.log(`\nALL ${results.length} PHONE & GACHA V0.19.0 TESTS PASSED.`);
 }
 
