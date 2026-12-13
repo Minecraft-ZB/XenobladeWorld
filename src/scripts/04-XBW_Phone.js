@@ -1193,11 +1193,11 @@
     xb2: [
       {
         id: 'mom-seed-xb2-1', roleId: 'XB2-CHAR-TORA-001', authorName: '托拉', workId: 'xb2',
-        location: '托里格镇·寅的工坊', time: '10分钟前',
+        location: '托里格镇·托拉的工坊', time: '10分钟前',
         text: '刚给花调试完新一代以太出力回路莫！顺便把打捞工具袋也清点了一遍，随时可以出发干活莫！',
-        photo: { place: '寅的工坊', desc: '工作台上摆满发光零件与小诺彭扳手' },
-        likers: ['花', '雷克斯'], likeCount: 6,
-        comments: [{ id: 'mc-seed-xb2-1', author: '雷克斯', roleId: 'XB2-CHAR-REX-001', text: '不愧是托拉！回头也帮我看看钩爪的缆绳吧。' }],
+        photo: { place: '托拉的工坊', desc: '工作台上摆满发光零件与小诺彭扳手' },
+        likers: ['花', '莱克斯'], likeCount: 6,
+        comments: [{ id: 'mc-seed-xb2-1', author: '莱克斯', roleId: 'XB2-CHAR-REX-001', text: '不愧是托拉！回头也帮我看看钩爪的缆绳吧。' }],
       },
       {
         id: 'mom-seed-xb2-2', roleId: 'XB2-CHAR-MORAG-001', authorName: '梅勒芙', workId: 'xb2',

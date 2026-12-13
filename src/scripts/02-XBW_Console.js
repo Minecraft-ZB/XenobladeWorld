@@ -2015,6 +2015,7 @@
 .xbw-status-root[data-xbw-layout="v3"] .xbw-status-topbar,.custom-xbw-status-root[data-xbw-layout="v3"] .custom-xbw-status-topbar{padding:8px}
 .xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;width:100%}
 .xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions .xbw-status-quick-button,.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions .custom-xbw-status-quick-button{min-width:44px;min-height:44px;padding:6px 4px;font-size:11px;justify-content:center}
+.xbw-status-root:not([data-xbw-collapsed="true"]) .xbw-status-quick-actions [data-xbw-status-action="toggle-ui"],.custom-xbw-status-root:not([data-xbw-collapsed="true"]) .custom-xbw-status-quick-actions [data-xbw-status-action="toggle-ui"]{grid-column:span 2;padding:6px 6px;font-size:10.5px}
 .xbw-status-root[data-xbw-collapsed="true"] .xbw-status-quick-actions .xbw-status-quick-button,.custom-xbw-status-root[data-xbw-collapsed="true"] .custom-xbw-status-quick-actions .custom-xbw-status-quick-button{min-width:44px;min-height:44px}
 .xbw-status-chip,.custom-xbw-status-chip,.xbw-status-subtab,.custom-xbw-status-subtab,.xbw-opt-btn,.custom-xbw-opt-btn,#xbw-console-overlay .xbw-console-button,#xbw-console-overlay .xbw-console-close,#xbw-statusbar-float .xbw-float-btn,#xbw-console-overlay .xbw-wb-star-btn{min-width:44px;min-height:44px}
 .xbw-micro-edit-btn,.custom-xbw-micro-edit-btn,.xbw-help-btn,.custom-xbw-help-btn{position:relative;min-width:24px;min-height:24px;width:24px;height:24px;padding:0}
@@ -11226,7 +11227,7 @@
         infoStrong.textContent = `安全备份可撤销：${safety.backup.workName} · 第 ${safety.backup.chapter} 章`;
         const infoSub = DOC.createElement('small');
         infoSub.textContent = `${safety.backup.chapterTitle}（恢复跳转前世界线、章节与世界书控制快照）`;
-        info.append(infoStrong, infoSub);
+        info.append(infoStrong, ' · ', infoSub);
         const btnWrap = DOC.createElement('div');
         btnWrap.style.display = 'flex';
         btnWrap.style.gap = '6px';
@@ -11264,7 +11265,7 @@
         tStrong.textContent = `✨ 平滑过渡提示窗（_trans_prompt）激活中 · 剩余 ${safety.transPrompt.remainingTurns} 轮`;
         const tSub = DOC.createElement('small');
         tSub.textContent = `${safety.transPrompt.fromLabel} → ${safety.transPrompt.toLabel}`;
-        tInfo.append(tStrong, tSub);
+        tInfo.append(tStrong, ' · ', tSub);
         const clearTransBtn = makeButton('立即结束过渡', 'clear-trans', 'xbw-secondary');
         clearTransBtn.addEventListener('click', () => {
           saveTransPromptState(null);

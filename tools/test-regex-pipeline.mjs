@@ -427,6 +427,17 @@ check('pipeline.11AntiClicheProseDefaultOffAndSafeWhenEnabled', () => {
   // Depth 7 (> maxDepth 6): 11 must NOT run
   const promptD7 = runRegexPipeline(scripts, rawText, { stage: 'prompt', depth: 7, enableIds });
   assert.ok(promptD7.includes('她微不可察地点了点头。'));
+
+  // ReDoS regression guard: unclosed tags with many quoted attributes must complete in linear time (<50ms)
+  const unclosedQuotes100 = `<div ${'"a"'.repeat(100)} no_close 空气仿佛凝固。`;
+  const streaming18Attrs = `<div ${Array.from({ length: 18 }, (_, i) => `data-p${i}="${i}"`).join(' ')} data-tail="18" 空气仿佛凝固。`;
+  const redosStart = Date.now();
+  const outUnclosed = runRegexPipeline([cleaner], unclosedQuotes100, { stage: 'display', depth: 0, enableIds });
+  const outStreaming = runRegexPipeline([cleaner], streaming18Attrs, { stage: 'display', depth: 0, enableIds });
+  const redosElapsedMs = Date.now() - redosStart;
+  assert.ok(redosElapsedMs < 50, `11-anti-cliche-prose ReDoS regression: took ${redosElapsedMs}ms`);
+  assert.ok(outUnclosed.includes('<div "a"'));
+  assert.ok(outStreaming.includes('data-p0="0"'));
 });
 
 // 10. System worldbook protocol checks (0003 & 0008)
