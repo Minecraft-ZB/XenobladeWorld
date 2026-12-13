@@ -22,6 +22,19 @@ const 布尔值 = z.preprocess(value => {
   return false;
 }, z.boolean());
 
+const 可选文本值 = z.preprocess(
+  value => (value === null || value === undefined ? '' : String(value).trim()),
+  z.string(),
+);
+const 可选形态列表 = z.preprocess(
+  value => {
+    if (value === null || value === undefined || value === '') return [];
+    const list = Array.isArray(value) ? value : String(value).split(/[、,，/|]/);
+    return [...new Set(list.map(item => String(item ?? '').trim()).filter(Boolean))];
+  },
+  z.array(z.string()),
+);
+
 const AFFECTION_STAGES = Object.freeze([
   Object.freeze({
     min: -100,
@@ -399,6 +412,9 @@ const 角色状态Schema = z.object({
   显示名: z.string().prefault(''),
   性别: z.string().prefault(''),
   身份标签: z.string().prefault(''),
+  当前形态: 可选文本值.prefault(''),
+  可用形态: 可选形态列表.prefault([]),
+  已装配晶片: 可选文本值.prefault(''),
   阵营: z.string().prefault(''),
   战力基准: z.string().transform(value => normalizeCombatTier(value)).prefault('T6 无战力级·巅峰'),
   战力折损: z.coerce.number().transform(value => _.clamp(Math.trunc(value || 0), 0, 31)).prefault(0),
