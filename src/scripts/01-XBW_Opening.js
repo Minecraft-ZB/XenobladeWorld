@@ -39,6 +39,112 @@
     }),
   });
 
+  const DEFAULT_GUEST_REGISTRY = Object.freeze({
+    'GUEST-CHAR-CARTETHYIA-001': Object.freeze({
+      id: 'GUEST-CHAR-CARTETHYIA-001',
+      roleId: 'GUEST-CHAR-CARTETHYIA-001',
+      name: '卡提希娅',
+      fullName: '卡提希娅 / 芙露德莉斯',
+      originWork: '异域来客 · 风潮双形态',
+      rarity: 'SSR',
+      tags: Object.freeze(['异域来客', '双形态', 'SSR']),
+      defaultFormId: 'cartethyia',
+      summary: '坠入异度时空裂缝的流浪骑士。体内共栖娇小少女「卡提希娅」与风潮圣女「芙露德莉斯」双形态，切形态时好感、信任与记忆完全互通。',
+      starterDefaults: Object.freeze({
+        affection: 20,
+        trust: 30,
+        desire: 0,
+        presence: true,
+      }),
+      forms: Object.freeze({
+        cartethyia: Object.freeze({
+          formId: 'cartethyia',
+          label: '卡提希娅',
+          displayName: '卡提希娅',
+          shortLabel: '卡提希娅',
+          title: '流浪骑士',
+          roles: Object.freeze(['异域来客', '流浪骑士']),
+          gender: '女',
+          accentColor: '#8FC7E8',
+          wbProId: 1365,
+          wbLiteId: 1367,
+          wbPairId: 'GUEST-CHAR-CARTETHYIA-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/dcd2bHXcfA3x.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/dcd2bHXcfA3x.webp',
+            'https://pic.91qubaobao.com/i/4RrkV9jxQJR2.webp',
+          ]),
+          combatPower: 'T2 城市毁灭级·巅峰',
+          height: '146cm',
+          weight: '36kg',
+          bodyMetrics: '娇小灵动的白发少女体态，146cm / 36kg，肩侧留有浅青风潮剑印',
+          coreCrystal: '异界共鸣印记（非以太核心水晶）',
+          appearance: '柔顺银白齐肩短发，水蓝明澈双眸，额戴黑金棘叶桂冠，身姿娇小却极力维持端庄仪态',
+          outfitTop: '蓝白银镶边流浪骑士轻甲短袍，颈间缀微型蓝宝石饰链',
+          outfitBottom: '白色百褶短裙配海军蓝系带与轻甲护腿长袜',
+          outfitAccessory: '黑金棘叶小桂冠、三权短剑虚影佩饰',
+          outfitOther: '身周常伴细腻微风与青羽光尘，偏爱甜点与街头漫步',
+          intro: '146cm｜T2 巅峰。表面强装端庄威严、实则贪吃甜点的娇小流浪骑士。',
+        }),
+        fleurdelys: Object.freeze({
+          formId: 'fleurdelys',
+          label: '芙露德莉斯',
+          displayName: '芙露德莉斯',
+          shortLabel: '芙露德莉斯',
+          title: '风潮之王',
+          roles: Object.freeze(['异域来客', '风潮之王']),
+          gender: '女',
+          accentColor: '#E0C070',
+          wbProId: 1366,
+          wbLiteId: 1368,
+          wbPairId: 'GUEST-CHAR-FLEURDELYS-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp',
+            'https://pic.91qubaobao.com/i/i2xzxa0lwK0f.webp',
+          ]),
+          combatPower: 'T1- 区域改写级',
+          height: '224cm（可调168~224cm）',
+          weight: '64kg（随体态自适应均衡）',
+          bodyMetrics: '高挑神圣的风潮圣女体态，224cm（可调168~224cm），比例修长匀称',
+          coreCrystal: '高维风潮圣痕（非以太核心水晶）',
+          appearance: '如瀑银白长发披垂及膝，凛冽海蓝双眸，周身环绕风潮与金耀光尘的高挑圣女',
+          outfitTop: '象牙白与流金圣殿长袍，敞肩银饰甲片配束腰金纹护腕',
+          outfitBottom: '半透轻纱高开叉长裙摆，赤足缀金环踝链',
+          outfitAccessory: '重瓣黑金荆棘光环皇冠、悬浮大剑“看潮怒风哮之刃”',
+          outfitOther: '掌控高阶风压与空间干涉力，可随时自由收敛身高或换回少女姿态',
+          intro: '224cm（可调）｜T1- 区域改写级。自风潮漩涡显现的圣女姿态，沉稳威严。',
+        }),
+      }),
+    }),
+  });
+
+  function getGuestRegistryMap() {
+    const hostReg = HOST.__XBW_GUEST_REGISTRY__;
+    if (hostReg && typeof hostReg === 'object' && Object.keys(hostReg).length) {
+      return hostReg;
+    }
+    try { HOST.__XBW_GUEST_REGISTRY__ = DEFAULT_GUEST_REGISTRY; } catch {}
+    return DEFAULT_GUEST_REGISTRY;
+  }
+
+  const GUEST_MODES = Object.freeze(['starter', 'pool_only', 'disabled']);
+  const GUEST_CHAT_META_KEY = 'xbw_opening_guest_v1';
+
+  const GUEST_RIFT_HOOKS = Object.freeze({
+    xb1: '近旁巨神界的以太气流突然泛起异样涡旋，一道跨界时空裂缝短暂敞开——异域骑士正自风潮涟漪中稳住身形，目光落向你所在之地。',
+    xb2: '高空云海边缘无端卷起青金风潮，微小的时空裂缝在近处一闪而逝，来自异世界的骑士带着残余风压踏入阿尔特斯。',
+    xb3: '艾欧尼翁黑白交织的微雾之间裂开一道静谧的异界时空缝隙，未刻有命火印记的异域来客伴随风潮降临在附近。',
+    xbx: '终端雷达短暂掠过未知频段，白鲸之外的米拉空域打开了一道异界时空裂缝，异域来客随之落地并与你产生初遇交汇。',
+    torna: '古王国伊拉天际掠过一丝不属于阿鲁斯的清越风潮，转瞬即逝的时空裂缝在近旁合拢，异域骑士随之现身。',
+    fc: '巨神之肩漂浮的以太薄雾忽地向两侧排开，一道细微的异界时空裂缝悄然浮现，风潮中的异域来客恰好落在视野之内。',
+    fr: '起源融合的频谱边缘荡开一圈清澈涟漪，一道异界时空裂缝在近前凝实又散去，来自远方的风潮骑士就此步入此地。',
+  });
+
   const WORKS = Object.freeze({
     xb1: {
       id: 'xb1', code: 'XB1', name: '异度之刃1', version: '异度之刃1 决定版 / 1.0',
@@ -408,6 +514,30 @@
 @media (prefers-reduced-motion:reduce){#xbw-opening-root *,#xbw-opening-root *::before,#xbw-opening-root *::after{transition:none!important;animation:none!important}}
 @media(max-width:680px){#xbw-opening-root .xbw-work-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:4px 0 8px}#xbw-opening-root .xbw-work-card{aspect-ratio:16/11}#xbw-opening-root .xbw-work-card:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/6}#xbw-opening-root .xbw-wc-emblem{top:7px;left:8px;width:34px;height:34px}#xbw-opening-root .xbw-wc-badge{top:8px;right:8px;padding:1px 6px;font-size:10px}#xbw-opening-root .xbw-wc-text{left:9px;right:9px;bottom:7px}#xbw-opening-root .xbw-wc-name{font-size:13px}#xbw-opening-root .xbw-wc-region{display:none}#xbw-opening-root .xbw-hero-emblem{width:54px;height:54px}#xbw-opening-root .xbw-header{gap:12px}}
 @media(max-width:680px){#xbw-opening-root .xbw-header,#xbw-opening-root .xbw-footer{flex-direction:column;align-items:stretch;padding:16px}#xbw-opening-root .xbw-footer{position:static}#xbw-opening-root .xbw-dependency{padding:10px 14px}#xbw-opening-root .xbw-check{width:100%}#xbw-opening-root .xbw-body{padding:12px;gap:11px}#xbw-opening-root .xbw-section{padding:13px}#xbw-opening-root h2{font-size:19px}#xbw-opening-root .xbw-footer-actions .xbw-button{flex:1 1 auto}}
+#xbw-opening-root .xbw-guest-grid{grid-column:1/-1;display:grid;gap:12px;min-width:0}
+#xbw-opening-root .xbw-guest-card{--xbw-guest-accent:#8FC7E8;display:grid;gap:12px;padding:14px;border:1px solid rgba(143,199,232,.32);border-color:color-mix(in srgb,var(--xbw-guest-accent) 44%,rgba(255,255,255,.12));border-radius:13px;background:linear-gradient(145deg,rgba(19,24,38,.92) 0%,rgba(11,13,22,.96) 100%);min-width:0;transition:border-color .22s ease,box-shadow .22s ease}
+#xbw-opening-root .xbw-guest-head{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;min-width:0}
+#xbw-opening-root .xbw-guest-visuals{display:flex;gap:8px;align-items:center;flex:0 0 auto}
+#xbw-opening-root .xbw-guest-avatar,#xbw-opening-root .xbw-guest-portrait{border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#090b13;overflow:hidden;flex:0 0 auto}
+#xbw-opening-root .xbw-guest-avatar{width:64px;height:64px}
+#xbw-opening-root .xbw-guest-portrait{width:48px;height:64px}
+#xbw-opening-root .xbw-guest-avatar img,#xbw-opening-root .xbw-guest-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+#xbw-opening-root .xbw-guest-info{display:grid;gap:4px;min-width:0}
+#xbw-opening-root .xbw-guest-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#xbw-opening-root .xbw-guest-title-row strong{font-size:15.5px;color:#faf8ff}
+#xbw-opening-root .xbw-guest-pill-tag{padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:11px;font-weight:700;color:#dbe4ff;white-space:nowrap}
+#xbw-opening-root .xbw-guest-pill-tag.is-accent{border-color:var(--xbw-guest-accent);color:var(--xbw-guest-accent);background:rgba(15,23,42,.72)}
+#xbw-opening-root .xbw-guest-meta{font-size:12px;color:#a5adc7;line-height:1.45;overflow-wrap:anywhere}
+#xbw-opening-root .xbw-guest-form-toggle{display:inline-flex;gap:5px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(8,10,18,.82);flex-wrap:wrap}
+#xbw-opening-root .xbw-guest-form-btn{appearance:none;min-height:30px;padding:4px 11px;border:1px solid transparent;border-radius:999px;background:transparent;color:#b8c0da;font:700 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:border-color .16s ease,background .16s ease,color .16s ease}
+#xbw-opening-root .xbw-guest-form-btn.is-active{border-color:var(--xbw-guest-accent);background:rgba(30,41,66,.92);color:#fff}
+#xbw-opening-root .xbw-guest-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#xbw-opening-root .xbw-guest-mode-btn{appearance:none;display:grid;gap:3px;align-content:start;text-align:left;min-height:44px;padding:9px 11px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(9,11,19,.76);color:#d7dcef;font:inherit;cursor:pointer;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
+#xbw-opening-root .xbw-guest-mode-btn strong{font-size:12.5px;font-weight:800;color:#f5f3ff}
+#xbw-opening-root .xbw-guest-mode-btn small{font-size:11px;color:#939cb8;line-height:1.4}
+#xbw-opening-root .xbw-guest-mode-btn.is-active{border-color:var(--xbw-guest-accent);background:linear-gradient(145deg,rgba(25,36,56,.92),rgba(13,17,28,.96));box-shadow:0 0 0 1px var(--xbw-guest-accent)}
+#xbw-opening-root .xbw-guest-starter-row{display:grid;gap:6px;padding:10px 12px;border-radius:10px;border:1px dashed rgba(143,199,232,.36);background:rgba(12,18,30,.72)}
+@media(max-width:680px){#xbw-opening-root .xbw-guest-head{grid-template-columns:minmax(0,1fr)}#xbw-opening-root .xbw-guest-form-toggle{justify-self:start}#xbw-opening-root .xbw-guest-mode-grid{grid-template-columns:1fr}}
 `;
 
   let mvu = null;
@@ -1720,11 +1850,64 @@
       abilities: [],
       items: [],
       relationships: [],
+      guestSelections: defaultGuestSelections(),
       lastBuild: {
         structuredSummary: '',
         openingText: '',
       },
     };
+  }
+
+  function defaultGuestSelections() {
+    const reg = getGuestRegistryMap();
+    const out = {};
+    Object.values(reg).forEach(entry => {
+      if (!entry?.id) return;
+      out[entry.id] = {
+        mode: 'pool_only',
+        initialForm: entry.defaultFormId || Object.keys(entry.forms || {})[0] || 'cartethyia',
+      };
+    });
+    return out;
+  }
+
+  function normalizeGuestSelections(raw) {
+    const reg = getGuestRegistryMap();
+    const base = defaultGuestSelections();
+    const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
+    Object.keys(base).forEach(guestId => {
+      const entry = reg[guestId];
+      const item = src[guestId];
+      if (!item || typeof item !== 'object') return;
+      const mode = GUEST_MODES.includes(item.mode) ? item.mode : 'pool_only';
+      const validForms = Object.keys(entry?.forms || {});
+      const rawForm = safeText(item.initialForm).trim().toLowerCase();
+      const matchedForm = validForms.find(fid => (
+        fid.toLowerCase() === rawForm || safeText(entry.forms[fid]?.displayName).toLowerCase() === rawForm
+      ));
+      base[guestId] = {
+        mode,
+        initialForm: matchedForm || base[guestId].initialForm,
+      };
+    });
+    return base;
+  }
+
+  function persistOpeningGuestMetadata(selections) {
+    const normalized = normalizeGuestSelections(selections);
+    const context = liveContext();
+    const metadata = context?.chatMetadata ?? context?.chat_metadata;
+    if (metadata && typeof metadata === 'object') {
+      metadata[GUEST_CHAT_META_KEY] = normalized;
+      context?.saveMetadataDebounced?.();
+    }
+    return normalized;
+  }
+
+  function guestModeLabel(mode) {
+    if (mode === 'starter') return '开局同行';
+    if (mode === 'disabled') return '本局不启用';
+    return '仅入卡池与旅途邂逅';
   }
 
   function normalizeProfile(raw) {
@@ -1768,6 +1951,7 @@
       abilities: Array.isArray(raw.abilities) ? raw.abilities : [],
       items: Array.isArray(raw.items) ? raw.items : [],
       relationships: Array.isArray(raw.relationships) ? raw.relationships : [],
+      guestSelections: normalizeGuestSelections(raw.guestSelections),
       lastBuild: { ...base.lastBuild, ...(raw.lastBuild ?? {}) },
     };
   }
@@ -1973,6 +2157,167 @@
     return { originType, summary };
   }
 
+  function addGuestSection(sectionEl, onChange) {
+    const reg = getGuestRegistryMap();
+    const grid = uiEl('div', 'xbw-guest-grid');
+    grid.setAttribute('data-xbw-guest-grid', '1');
+    const controllers = new Map();
+
+    const modeMeta = [
+      ['starter', '开局同行', '写进初始变量并生成时空裂缝相遇引子'],
+      ['pool_only', '仅入卡池与旅途邂逅（推荐）', '不塞进开局，留待 3.0 抽卡或旅途偶遇'],
+      ['disabled', '本局不启用', '纯原汁原味异度开局，隐藏相关世界书与限定池'],
+    ];
+
+    Object.values(reg).forEach(entry => {
+      if (!entry?.id || !entry.forms) return;
+      const forms = Object.values(entry.forms);
+      if (!forms.length) return;
+      const defaultFormId = entry.defaultFormId || forms[0].formId;
+      let previewFormId = defaultFormId;
+      let selectedMode = 'pool_only';
+      let selectedStarterFormId = defaultFormId;
+
+      const card = uiEl('div', 'xbw-guest-card');
+      card.dataset.guestId = entry.id;
+
+      const head = uiEl('div', 'xbw-guest-head');
+      const visuals = uiEl('div', 'xbw-guest-visuals');
+      const avatarBox = uiEl('div', 'xbw-guest-avatar');
+      const avatarImg = buildUiImage('', { eager: true, once: false, onFail: img => { img.hidden = true; } });
+      avatarBox.append(avatarImg);
+      const portraitBox = uiEl('div', 'xbw-guest-portrait');
+      const portraitImg = buildUiImage('', { eager: true, once: false, onFail: img => { img.hidden = true; } });
+      portraitBox.append(portraitImg);
+      visuals.append(avatarBox, portraitBox);
+
+      const info = uiEl('div', 'xbw-guest-info');
+      const titleRow = uiEl('div', 'xbw-guest-title-row');
+      const nameStrong = uiEl('strong', '', entry.fullName || entry.name);
+      const titleTag = uiEl('span', 'xbw-guest-pill-tag is-accent', '');
+      const tierTag = uiEl('span', 'xbw-guest-pill-tag', '');
+      const heightTag = uiEl('span', 'xbw-guest-pill-tag', '');
+      titleRow.append(nameStrong, titleTag, tierTag, heightTag);
+      const metaP = uiEl('p', 'xbw-guest-meta', entry.summary || '');
+      const formIntroP = uiEl('p', 'xbw-guest-meta', '');
+      info.append(titleRow, metaP, formIntroP);
+
+      const formToggle = uiEl('div', 'xbw-guest-form-toggle');
+      formToggle.setAttribute('role', 'group');
+      formToggle.setAttribute('aria-label', `${entry.name} 双形态预览切换`);
+      const previewBtns = forms.map(f => {
+        const btn = DOC.createElement('button');
+        btn.type = 'button';
+        btn.className = 'xbw-guest-form-btn';
+        btn.dataset.guestPreviewForm = f.formId;
+        btn.textContent = f.displayName;
+        btn.addEventListener('click', () => {
+          previewFormId = f.formId;
+          syncCardUi();
+        });
+        formToggle.append(btn);
+        return btn;
+      });
+      head.append(visuals, info, formToggle);
+
+      const modeGrid = uiEl('div', 'xbw-guest-mode-grid');
+      modeGrid.setAttribute('role', 'radiogroup');
+      modeGrid.setAttribute('aria-label', `${entry.name} 登场模式`);
+      const modeBtns = modeMeta.map(([mVal, mLabel, mDesc]) => {
+        const btn = DOC.createElement('button');
+        btn.type = 'button';
+        btn.className = 'xbw-guest-mode-btn';
+        btn.dataset.guestMode = mVal;
+        btn.setAttribute('role', 'radio');
+        btn.append(uiEl('strong', '', mLabel), uiEl('small', '', mDesc));
+        btn.addEventListener('click', () => {
+          selectedMode = mVal;
+          syncCardUi();
+          onChange?.();
+        });
+        modeGrid.append(btn);
+        return btn;
+      });
+
+      const starterRow = uiEl('div', 'xbw-guest-starter-row');
+      starterRow.dataset.guestStarterRow = entry.id;
+      const initialSelect = createSelect(
+        `guest.${entry.id}.initialForm`,
+        forms.map(f => [f.formId, `${f.displayName}（${f.title} · ${f.combatPower}）`]),
+      );
+      initialSelect.dataset.guestInitialForm = entry.id;
+      initialSelect.addEventListener('change', () => {
+        selectedStarterFormId = initialSelect.value;
+        previewFormId = selectedStarterFormId;
+        syncCardUi();
+        onChange?.();
+      });
+      starterRow.append(makeField('开局初始形态（同行后仍可随时在状态栏与小手机自由互切，好感与记忆100%互通）', initialSelect));
+
+      const syncCardUi = () => {
+        const pf = entry.forms[previewFormId] || forms[0];
+        card.style.setProperty('--xbw-guest-accent', pf.accentColor || '#8FC7E8');
+        if (pf.avatarUrl) {
+          avatarImg.hidden = false;
+          avatarImg.src = pf.avatarUrl;
+          avatarImg.alt = `${pf.displayName}头像`;
+        }
+        if (pf.portraitUrl) {
+          portraitImg.hidden = false;
+          portraitImg.src = pf.portraitUrl;
+          portraitImg.alt = `${pf.displayName}立绘`;
+        }
+        nameStrong.textContent = `${pf.displayName}`;
+        titleTag.textContent = pf.title || '异域来客';
+        tierTag.textContent = pf.combatPower || '';
+        heightTag.textContent = pf.height || '';
+        formIntroP.textContent = pf.intro || '';
+        previewBtns.forEach(btn => {
+          const active = btn.dataset.guestPreviewForm === pf.formId;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        modeBtns.forEach(btn => {
+          const active = btn.dataset.guestMode === selectedMode;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+        starterRow.hidden = selectedMode !== 'starter';
+        if (initialSelect.value !== selectedStarterFormId) {
+          initialSelect.value = selectedStarterFormId;
+        }
+      };
+
+      syncCardUi();
+      card.append(head, modeGrid, starterRow);
+      grid.append(card);
+      controllers.set(entry.id, {
+        getState: () => ({ mode: selectedMode, initialForm: selectedStarterFormId }),
+        setState: val => {
+          const mode = GUEST_MODES.includes(val?.mode) ? val.mode : 'pool_only';
+          const fId = entry.forms[val?.initialForm] ? val.initialForm : defaultFormId;
+          selectedMode = mode;
+          selectedStarterFormId = fId;
+          previewFormId = fId;
+          syncCardUi();
+        },
+      });
+    });
+
+    sectionEl.append(grid);
+    return {
+      readAll: () => {
+        const out = {};
+        controllers.forEach((ctrl, id) => { out[id] = ctrl.getState(); });
+        return normalizeGuestSelections(out);
+      },
+      writeAll: selections => {
+        const norm = normalizeGuestSelections(selections);
+        controllers.forEach((ctrl, id) => { ctrl.setState(norm[id]); });
+      },
+    };
+  }
+
   function addOpeningFields(sceneSectionEl, workSectionEl = sceneSectionEl) {
     const work = createSelect('opening.work', WORK_OPTIONS);
     const chapter = createSelect('opening.chapter', []);
@@ -2169,6 +2514,21 @@
       })
       .join('\n') || '- 无预设关系';
     const openingTime = normalizeStoryTime(profile.opening.timePoint, profile.opening.chapter);
+    const guestSelections = normalizeGuestSelections(profile.guestSelections);
+    const guestReg = getGuestRegistryMap();
+    const guestLines = Object.entries(guestSelections).map(([guestId, sel]) => {
+      const entry = guestReg[guestId];
+      const formObj = entry?.forms?.[sel.initialForm];
+      return `- ${guestId} | mode=${sel.mode} | initialForm=${sel.initialForm} | ${entry?.name || guestId}（${guestModeLabel(sel.mode)}·${formObj?.displayName || sel.initialForm}）`;
+    }).join('\n') || '- 无异域来客配置';
+    const starterHooks = Object.entries(guestSelections)
+      .filter(([, sel]) => sel.mode === 'starter')
+      .map(([guestId, sel]) => {
+        const entry = guestReg[guestId];
+        const formObj = entry?.forms?.[sel.initialForm];
+        const baseHook = GUEST_RIFT_HOOKS[workId] || GUEST_RIFT_HOOKS.xb2;
+        return `【异域同行相遇引子】${baseHook}当前以「${formObj?.displayName || '卡提希娅'}（${formObj?.title || '流浪骑士'}）」姿态伴随在侧。`;
+      });
 
     return [
       OPENING_START,
@@ -2190,6 +2550,8 @@
       `来历补充：${profile.origin.summary || '未填写'}`,
       `初始地点：${profile.opening.location || '使用章节默认地点'}`,
       `初始时间点：${openingTime}`,
+      '异域来客：',
+      guestLines,
       '能力：',
       abilityText,
       '持有：',
@@ -2198,6 +2560,7 @@
       relationText,
       `自定义开局场景：${profile.opening.customScene || '使用章节默认开场'}`,
       OPENING_END,
+      ...starterHooks,
       '请根据上述设定，直接开始描写开场剧情。',
       '请聚焦于环境描写、角色登场以及主角的感官体验。',
       '如果前文没有特别要求，登场角色无论是谁，都应该穿着其默认装扮。',
@@ -2404,7 +2767,7 @@
     if (!body) return null;
 
     const fields = {};
-    const sections = { 能力: [], 持有: [], 关系: [] };
+    const sections = { 能力: [], 持有: [], 关系: [], 异域来客: [] };
     let currentSection = '';
     body.split('\n').forEach(rawLine => {
       const line = rawLine.trim();
@@ -2445,6 +2808,14 @@
       worldline.扮演原著主角ID = playableProtagonistByName(name, workId)?.id || '';
     }
 
+    const parsedGuests = {};
+    sections.异域来客.forEach(line => {
+      const m = line.match(/^\s*[-*]?\s*(GUEST-CHAR-[A-Z0-9-]+)\s*\|\s*mode=([a-z_]+)\s*\|\s*initialForm=([a-z0-9_-]+)/i);
+      if (m) {
+        parsedGuests[m[1].toUpperCase()] = { mode: m[2].toLowerCase(), initialForm: m[3].toLowerCase() };
+      }
+    });
+
     return {
       profileName: safeText(fields['档案名']).trim(),
       workId,
@@ -2471,6 +2842,7 @@
       abilities: sections.能力.map(parseAbility).filter(Boolean),
       items: sections.持有.map(parseItem).filter(Boolean),
       relationships: sections.关系.map(parseRelationship).filter(Boolean),
+      guestSelections: normalizeGuestSelections(parsedGuests),
     };
   }
 
@@ -2663,8 +3035,8 @@
 
     const extractRelationshipTarget = raw => {
       const text = safeText(raw).trim();
-      const idMatch = text.match(/[（(]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)[)）]/);
-      const stableId = idMatch?.[1] || (/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+$/.test(text) ? text : '');
+      const idMatch = text.match(/[（(]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-CHAR-[A-Z0-9-]+)[)）]/);
+      const stableId = idMatch?.[1] || (/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-CHAR-[A-Z0-9-]+$/.test(text) ? text : '');
       const displayName = idMatch ? text.replace(idMatch[0], '').trim() : (stableId ? '' : text);
       return { stableId, displayName, raw: text };
     };
@@ -2742,13 +3114,111 @@
           详细版优先: false,
         }];
       }));
+    const normalizedGuests = normalizeGuestSelections(opening.guestSelections);
+    statData.元数据.异域来客配置 = normalizedGuests;
+    persistOpeningGuestMetadata(normalizedGuests);
+
+    const guestReg = getGuestRegistryMap();
+    const starterGuestEntries = {};
+    Object.entries(normalizedGuests).forEach(([guestId, sel]) => {
+      if (sel.mode !== 'starter') return;
+      const entry = guestReg[guestId];
+      if (!entry?.forms) return;
+      const formsList = Object.values(entry.forms);
+      const formObj = entry.forms[sel.initialForm] || formsList[0];
+      if (!formObj) return;
+      const aff = entry.starterDefaults?.affection ?? 20;
+      const trust = entry.starterDefaults?.trust ?? 30;
+      const affStage = affectionStageFor(aff);
+      const trStage = trustStageFor(trust);
+      starterGuestEntries[guestId] = {
+        显示名: formObj.displayName,
+        当前形态: formObj.displayName,
+        可用形态: formsList.map(f => f.displayName),
+        身份标签: formObj.title || '异域来客',
+        性别: formObj.gender || '女',
+        当前在场: entry.starterDefaults?.presence !== false,
+        好感度: aff,
+        _关系阶段: affStage.name,
+        信任度: trust,
+        _信任阶段: trStage.name,
+        情欲度: entry.starterDefaults?.desire ?? 0,
+        _情欲阶段: '平静克制',
+        当前态度: affStage.attitude,
+        生死状态: '存活',
+        所在地点: opening.location || '',
+        战力基准: formObj.combatPower || 'T2 城市毁灭级·巅峰',
+        战力折损: 0,
+        _战斗力: formObj.combatPower || 'T2 城市毁灭级·巅峰',
+        御刃者契合度: '不适用',
+        身体资料: {
+          身高: formObj.height || '',
+          体重: formObj.weight || '',
+          躯体特征: formObj.bodyMetrics || '',
+          核心水晶: formObj.coreCrystal || '',
+        },
+        外观与衣着: {
+          外貌: formObj.appearance || '',
+          上装: formObj.outfitTop || '',
+          下装: formObj.outfitBottom || '',
+          饰品: formObj.outfitAccessory || '',
+          其他: formObj.outfitOther || '',
+        },
+        已知信息: {
+          异域相遇: `通过跨界时空裂缝降临当前世界线，当前呈「${formObj.displayName}」姿态同行`,
+        },
+        当前关系标签: { 异域同行: true },
+        详细版优先: true,
+      };
+    });
+
     const nextRoles = {
       ...(statData.角色状态 ?? {}),
       ...relationships,
+      ...starterGuestEntries,
     };
     delete nextRoles.__player__;
     statData.角色状态 = nextRoles;
     return true;
+  }
+
+  async function applyOpeningGuestWorldbook(guestSelections) {
+    const normalized = normalizeGuestSelections(guestSelections);
+    const reg = getGuestRegistryMap();
+    const enableUids = new Set();
+    const disableUids = new Set();
+    Object.entries(normalized).forEach(([guestId, sel]) => {
+      const entry = reg[guestId];
+      if (!entry?.forms) return;
+      Object.values(entry.forms).forEach(form => {
+        if (sel.mode === 'starter' && form.formId === sel.initialForm) {
+          if (form.wbProId) enableUids.add(Number(form.wbProId));
+          if (form.wbLiteId) disableUids.add(Number(form.wbLiteId));
+        } else {
+          if (form.wbProId) disableUids.add(Number(form.wbProId));
+          if (form.wbLiteId) disableUids.add(Number(form.wbLiteId));
+        }
+      });
+    });
+    if (!enableUids.size && !disableUids.size) return false;
+    if (typeof updateWorldbookWith !== 'function') return false;
+    try {
+      const boundName = (typeof getCharWorldbookNames === 'function' ? getCharWorldbookNames('current')?.primary : '')
+        || (typeof getWorldbookNames === 'function'
+          ? (getWorldbookNames().find(n => n === 'XenobladeWorld') || getWorldbookNames().find(n => /Xenoblade/i.test(n)) || '')
+          : '');
+      if (!boundName) return false;
+      await updateWorldbookWith(boundName, current => current.map(item => {
+        const uid = Number(item?.uid ?? item?.id);
+        if (enableUids.has(uid)) return { ...item, enabled: true };
+        if (disableUids.has(uid)) return { ...item, enabled: false };
+        return item;
+      }));
+      return true;
+    } catch (error) {
+      console.warn('[Xenoblade world] applyOpeningGuestWorldbook failed', error);
+      return false;
+    }
   }
 
   function hostChatMessages() {
@@ -2890,6 +3360,7 @@
       const changed = Boolean(result.changed);
       const state = result.data?.stat_data;
       if (changed || isIdentityLocked()) {
+        await applyOpeningGuestWorldbook(opening.guestSelections);
         hideOpeningUi();
         bridge.refreshStatusBars?.(state);
         refreshConsoleFromState(state);
@@ -3136,10 +3607,24 @@
       abilityList.replaceChildren(...profile.abilities.map(item => makeDynamicRow('ability', item)));
       itemList.replaceChildren(...profile.items.map(item => makeDynamicRow('item', item)));
       relationList.replaceChildren(...profile.relationships.map(item => makeDynamicRow('relationship', item)));
+      root._xbwGuestCtrl?.writeAll?.(profile.guestSelections);
       refreshIdentityFlow(root);
     } finally {
       delete root.dataset.loadingProfile;
     }
+  }
+
+  function readGuestSelectionsFromDom(root) {
+    if (root._xbwGuestCtrl) return root._xbwGuestCtrl.readAll();
+    const out = {};
+    $$(root, '.xbw-guest-card[data-guest-id]').forEach(card => {
+      const guestId = card.dataset.guestId;
+      if (!guestId) return;
+      const activeMode = card.querySelector('.xbw-guest-mode-btn.is-active')?.dataset?.guestMode || 'pool_only';
+      const initialForm = card.querySelector('[data-guest-initial-form]')?.value || 'cartethyia';
+      out[guestId] = { mode: activeMode, initialForm };
+    });
+    return normalizeGuestSelections(out);
   }
 
   function formToProfile(root, current) {
@@ -3199,6 +3684,7 @@
         ...item,
         present: inferOpeningRelationshipPresence(item),
       })),
+      guestSelections: readGuestSelectionsFromDom(root),
     });
   }
 
@@ -3420,6 +3906,9 @@
     }
     const identityControls = addIdentityFlow(identitySection);
     const limit = addLimitField(openingSection);
+    let scheduleDraftSaveRef = () => {};
+    const guestSection = section('异域来客与多形态伙伴', '客');
+    root._xbwGuestCtrl = addGuestSection(guestSection, () => scheduleDraftSaveRef());
     const basicSection = section('基本身份', '03');
     addBasicFields(basicSection);
     const originSection = section('身份来历', '04');
@@ -3427,7 +3916,7 @@
     const ability = addDynamicSection(body, '初始能力与限制（可选）', 'ability', '05');
     const items = addDynamicSection(body, '初始物品与装备（可选）', 'item', '06');
     const relationships = addDynamicSection(body, '初始关系与好感度（可选）', 'relationship', '07');
-    body.prepend(profileSection, identitySection, openingSection, basicSection, originSection, ability.sectionEl, items.sectionEl, relationships.sectionEl);
+    body.prepend(profileSection, identitySection, openingSection, guestSection, basicSection, originSection, ability.sectionEl, items.sectionEl, relationships.sectionEl);
 
     const settings = loadSettings();
     limit.value = settings.detailedCharacterLimit;
@@ -3466,6 +3955,7 @@
       if (draftTimer) HOST.clearTimeout(draftTimer);
       draftTimer = HOST.setTimeout(flushDraft, 150);
     };
+    scheduleDraftSaveRef = scheduleDraftSave;
 
     root.addEventListener('input', scheduleDraftSave);
     root.addEventListener('change', scheduleDraftSave);
@@ -3654,6 +4144,7 @@
       profile.lastBuild.structuredSummary = text.replace(/\n/g, '；').slice(0, 500);
       saveProfileStore(store);
       clearDraft(profile.profileId);
+      persistOpeningGuestMetadata(profile.guestSelections);
       const result = await injectOpening(text, root);
       $(root, '#xbw-status').textContent = result.ok
         ? '开场文本已注入输入栏。你可以继续修改，确认无误后点击发送。'
@@ -3848,6 +4339,10 @@
       loadProfileStore,
       loadSettings,
       blankProfile,
+      normalizeGuestSelections,
+      persistOpeningGuestMetadata,
+      applyOpeningGuestWorldbook,
+      getGuestRegistry: getGuestRegistryMap,
       refreshDependencies,
       open: async () => {
         openingClosed = false;
