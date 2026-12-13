@@ -490,6 +490,7 @@ function createPhoneSandbox({
   hostPresetManager = null,
   mutationObserverCtor = null,
   setupDom = null,
+  enableMediaCache = false,
 } = {}) {
   const { doc, MockElement, MockText } = createMockDom();
   if (typeof setupDom === 'function') setupDom(doc);
@@ -576,12 +577,18 @@ function createPhoneSandbox({
   const tavern_events = {
     CHAT_CHANGED: 'chat_changed',
     MESSAGE_RECEIVED: 'message_received',
+    GENERATION_STARTED: 'generation_started',
     GENERATION_ENDED: 'generation_ended',
+    GENERATION_STOPPED: 'generation_stopped',
     MESSAGE_SWIPED: 'message_swiped',
     MESSAGE_UPDATED: 'message_updated',
     MESSAGE_EDITED: 'message_edited',
     MESSAGE_DELETED: 'message_deleted',
   };
+
+  const injectedPromptsMap = new Map();
+  const injectHistory = [];
+  const uninjectHistory = [];
 
   const tavernHelperObj = {
     generateRaw: async opts => {
@@ -598,11 +605,57 @@ function createPhoneSandbox({
       llmCalls.push({ kind: 'generate', opts: normalized });
       return llmResponder(normalized);
     },
+    injectPrompts: async (prompts = [], opts = {}) => {
+      const list = Array.isArray(prompts) ? prompts : [];
+      injectHistory.push({ prompts: list, opts });
+      list.forEach(p => {
+        if (p?.id) injectedPromptsMap.set(p.id, p);
+      });
+    },
+    uninjectPrompts: async (ids = []) => {
+      const list = Array.isArray(ids) ? ids : [];
+      uninjectHistory.push(list);
+      list.forEach(id => injectedPromptsMap.delete(id));
+    },
     ...(typeof getModelList === 'function' ? { getModelList } : {}),
   };
 
   const vpListeners = new Map();
   const winListeners = new Map();
+  const dispatchedWinEvents = [];
+  let activeSelectionText = '';
+  let activeContextOverride = null;
+  const trackedTimeouts = [];
+  const wrappedSetTimeout = (fn, ms = 0, ...args) => {
+    const rec = { fn, ms: Number(ms) || 0, args, cleared: false, fired: false, realId: null };
+    const id = setTimeout(() => {
+      rec.fired = true;
+      if (!rec.cleared && typeof fn === 'function') fn(...args);
+    }, ms);
+    id?.unref?.();
+    rec.realId = id;
+    trackedTimeouts.push(rec);
+    return rec;
+  };
+  const wrappedClearTimeout = rec => {
+    if (rec && typeof rec === 'object' && 'realId' in rec) {
+      rec.cleared = true;
+      clearTimeout(rec.realId);
+    } else {
+      clearTimeout(rec);
+    }
+  };
+  const mediaCacheLog = [];
+  const mediaCacheObj = {
+    getSyncUrl: raw => {
+      const s = String(raw || '').trim();
+      if (!s) return '';
+      mediaCacheLog.push(s);
+      if (s.includes('pic.91qubaobao.com')) return `blob:https://xbw.cache/${encodeURIComponent(s.split('/').pop() || 'av')}`;
+      return '';
+    },
+    evict: () => {},
+  };
   const visualViewportObj = viewport?.visualViewport ? {
     width: viewport.visualViewport.width,
     height: viewport.visualViewport.height,
@@ -726,6 +779,38 @@ function createPhoneSandbox({
       transferMoneyBetweenCharacters: async opts => windowObj.__XBW_CONSOLE__.transferCurrencyBetweenCharacters({ ...(opts || {}), currencyId: '信用点' }),
       patchStatData: mutator => mutator(statData),
       commitMvuChanges: async mutator => { mutator(statData); return true; },
+      getActiveContext: () => activeContextOverride || {
+        workId: String(statData?.世界?.大版本 || 'XB2').toLowerCase(),
+        workName: String(statData?.世界?.大版本 || '异度神剑2'),
+        chapterId: Number(statData?.世界?.当前章节 || 2),
+        chapterTitle: `第${Number(statData?.世界?.当前章节 || 2)}章`,
+        location: String(statData?.世界?.地点 || '古拉·托里格镇'),
+        timeText: String(statData?.世界?.时间点 || '0001-01-02 18:30'),
+        inSceneNames: Object.values(statData?.角色状态 || {}).filter(r => r?.当前在场 === true && r?.显示名).map(r => r.显示名),
+      },
+      adjustPlayerCurrency: async (delta, reason = '') => (
+        windowObj.__XBW_CONSOLE__.adjustCharacterCurrency({ roleId: '__player__', currencyId: '信用点', delta, summary: reason })
+      ),
+      adjustPlayerInventoryItem: async (itemName, delta, meta = {}) => {
+        const cleanName = String(itemName || '').trim();
+        const d = Math.trunc(Number(delta) || 0);
+        statData.持有 ??= { 金钱: 1500, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 装备: {}, 背包: {}, 素材: {}, 资产: {}, _收支账本: [] };
+        statData.持有.背包 ??= {};
+        const cur = Number(statData.持有.背包[cleanName]?.数量 || 0);
+        const next = Math.max(0, cur + d);
+        if (next <= 0) delete statData.持有.背包[cleanName];
+        else {
+          statData.持有.背包[cleanName] = {
+            显示名: cleanName,
+            数量: next,
+            品质: meta.品质 || '稀有',
+            类型: meta.类型 || '道具',
+            描述: meta.描述 || '',
+            来源: meta.来源 || '',
+          };
+        }
+        return { ok: true, name: cleanName, quantity: next, delta: d };
+      },
       getAllCharacterProfiles: () => profiles || [
         { id: '尼娅', name: '尼娅', identity: '古拉少女剑士', faction: '主角一行', workId: 'xb2', avatarUrl: 'https://example.com/nia.png' },
         { id: '梅勒芙', name: '梅勒芙', identity: '斯佩比亚执政官', faction: '斯佩比亚帝国', workId: 'xb2' },
@@ -735,8 +820,22 @@ function createPhoneSandbox({
       getCharacterVisual: () => null,
       getActiveWorldbookEntries: async () => [{ comment: '古拉世界观', content: '托里格镇位于巨神兽古拉背上。' }],
     },
-    setTimeout,
-    clearTimeout,
+    ...(enableMediaCache ? { __XBW_MEDIA_CACHE__: mediaCacheObj } : {}),
+    CustomEvent: class MockCustomEvent {
+      constructor(type, init = {}) {
+        this.type = type;
+        this.detail = init?.detail;
+      }
+    },
+    getSelection: () => ({ toString: () => activeSelectionText }),
+    dispatchEvent: ev => {
+      dispatchedWinEvents.push(ev);
+      const arr = winListeners.get(ev?.type) || [];
+      arr.forEach(fn => fn(ev));
+      return true;
+    },
+    setTimeout: wrappedSetTimeout,
+    clearTimeout: wrappedClearTimeout,
     addEventListener: (t, fn) => {
       if (!winListeners.has(t)) winListeners.set(t, []);
       winListeners.get(t).push(fn);
@@ -773,9 +872,12 @@ function createPhoneSandbox({
     URLSearchParams,
     encodeURIComponent,
     decodeURIComponent,
-    setTimeout,
-    clearTimeout,
+    CustomEvent: windowObj.CustomEvent,
+    setTimeout: wrappedSetTimeout,
+    clearTimeout: wrappedClearTimeout,
     TavernHelper: tavernHelperObj,
+    injectPrompts: tavernHelperObj.injectPrompts,
+    uninjectPrompts: tavernHelperObj.uninjectPrompts,
     tavern_events,
     appendInexistentScriptButtons: btns => registeredButtons.push(...btns),
     eventOn: (evt, fn) => {
@@ -818,6 +920,23 @@ function createPhoneSandbox({
     eventsMap,
     llmCalls,
     toastrLog,
+    injectedPromptsMap,
+    injectHistory,
+    uninjectHistory,
+    dispatchedWinEvents,
+    mediaCacheLog,
+    trackedTimeouts,
+    setSelectionText: txt => { activeSelectionText = String(txt || ''); },
+    setActiveContext: c => { activeContextOverride = c; },
+    triggerTimeoutByMinMs: minMs => {
+      trackedTimeouts.forEach(rec => {
+        if (!rec.cleared && !rec.fired && rec.ms >= minMs) {
+          rec.fired = true;
+          clearTimeout(rec.realId);
+          rec.fn?.(...rec.args);
+        }
+      });
+    },
     setLlmResponder: fn => { llmResponder = fn; },
     emitEvent: (evt, ...args) => (eventsMap.get(evt) || []).forEach(fn => fn(...args)),
   };
@@ -3732,21 +3851,22 @@ async function runTests() {
     const rawSt = sb.ctx.chatMetadata.xbw_phone_state;
     rawSt.chats['尼娅'] = { unread: 2, lastActive: Date.now(), messages: [{ id: 'm1', sender: '尼娅', senderName: '尼娅', text: '在吗', time: '09:00', seqId: 1 }] };
 
-    // 1. Default openPhone() lands on Desktop Home Screen with widget + 5 core app icons (gacha off by default), then 6 once enabled
+    // 1. Default openPhone() lands on Desktop Home Screen with widget + 6 symmetric app icons (gacha off by default), then 7 once enabled
     sb.phone.openPhone();
     const overlay = sb.doc.getElementById('xbw-phone-overlay');
     assert.ok(overlay.querySelector('.xbw-p-shell.is-home-screen'), 'openPhone() must start on Desktop Home Screen');
     assert.ok(overlay.querySelector('.xbw-p-home-widget'), 'Home Screen must show world status widget');
     assert.equal(overlay.querySelector('.xbw-p-nav'), null, 'Home Screen must not render bottom nav');
     const defaultTiles = overlay.querySelectorAll('.xbw-p-app-tile');
-    assert.equal(defaultTiles.length, 5, 'Default Home Screen must show 5 core app icons while gacha is off');
-    assert.deepEqual(defaultTiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '壁纸', '连接']);
-    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-five-apps'), '5-icon Home Screen must apply .is-five-apps symmetrical grid class');
+    assert.equal(defaultTiles.length, 6, 'Default Home Screen must show 6 core app icons while gacha is off');
+    assert.deepEqual(defaultTiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '壁纸', '连接']);
+    assert.equal(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), null, '6-icon Home Screen must use clean 3x2 grid');
 
     sb.phone.setGachaEnabled(true);
     const tiles = overlay.querySelectorAll('.xbw-p-app-tile');
-    assert.equal(tiles.length, 6, 'Home Screen must show 6 app icons once gacha is enabled');
-    assert.deepEqual(tiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '同调', '壁纸', '连接']);
+    assert.equal(tiles.length, 7, 'Home Screen must show 7 app icons once gacha is enabled');
+    assert.deepEqual(tiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '同调', '壁纸', '连接']);
+    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), '7-icon Home Screen must apply .is-seven-apps symmetrical grid class');
     assert.equal(overlay.querySelector('.xbw-p-app-badge')?.textContent, '2', 'Messages app icon must show unread badge');
 
     // 2. Launch 壁纸 app -> lightweight Home gesture bar (.xbw-p-nav.is-home-bar) & top ⌂ 桌面 button -> click returns Home
@@ -4367,10 +4487,10 @@ async function runTests() {
     sb.phone.openPhone('home');
     const overlay = sb.doc.getElementById('xbw-phone-overlay');
     const homeTilesOff = overlay.querySelectorAll('.xbw-p-app-tile');
-    assert.equal(homeTilesOff.length, 5);
-    assert.deepEqual(homeTilesOff.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '壁纸', '连接']);
+    assert.equal(homeTilesOff.length, 6);
+    assert.deepEqual(homeTilesOff.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '壁纸', '连接']);
     assert.equal(overlay.querySelector('.xbw-p-app-tile.is-app-gacha'), null);
-    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-five-apps'));
+    assert.equal(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), null);
     const homeWidgetText = overlay.querySelector('.xbw-p-home-widget')?.textContent || '';
     assert.equal(homeWidgetText.includes('起源碎片'), false, 'Home widget must hide 起源碎片 when gacha is off');
     assert.equal(homeWidgetText.includes('待领赏金'), false, 'Home widget must hide 待领赏金 when gacha is off');
@@ -4425,9 +4545,9 @@ async function runTests() {
 
     sb.phone.openPhone('home');
     const tilesOn = overlay.querySelectorAll('.xbw-p-app-tile');
-    assert.equal(tilesOn.length, 6);
-    assert.deepEqual(tilesOn.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '同调', '壁纸', '连接']);
-    assert.equal(overlay.querySelector('.xbw-p-app-grid.is-five-apps'), null);
+    assert.equal(tilesOn.length, 7);
+    assert.deepEqual(tilesOn.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '同调', '壁纸', '连接']);
+    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'));
     assert.ok(overlay.querySelector('.xbw-p-home-widget')?.textContent.includes('起源碎片'));
     assert.ok(sb.phone.getUnclaimedMilestoneSummary().count >= 3, 'Turning on gacha must immediately scan & unlock bounties');
 
@@ -4460,7 +4580,475 @@ async function runTests() {
     sb2.phone.destroy();
   });
 
-  console.log(`\nALL ${results.length} PHONE & GACHA V0.18.0 TESTS PASSED.`);
+  // 40. v0.19.0 Package A: ESC Step-by-Step Stack & Desktop Floating Compare Mode
+  await check('v0190.escStackStepByStepAndFloatingCompareMode', () => {
+    const sb = createPhoneSandbox({ viewport: { innerWidth: 1280, innerHeight: 800, coarse: false } });
+    sb.phone.addContact('尼娅', { name: '尼娅' });
+    sb.phone.openPhoneToChat('dm:尼娅');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+
+    // Open chat wallpaper drawer + export modal to create deep stack
+    overlay.querySelector('[aria-label="设置聊天背景"]').click();
+    assert.ok(overlay.querySelector('.xbw-p-wall-editor'), 'chat wallpaper drawer must open');
+    const expBtn = overlay.querySelectorAll('button').find(b => b.textContent === '导出');
+    sb.phone.sendOrQueueUserMessages('dm:尼娅', '先看下导出的记录');
+    expBtn.click();
+    assert.ok(overlay.textContent.includes('标准 <xbw_log> 通讯记录导出'), 'export modal must open');
+
+    // Step 1: ESC -> closes modal, keeps drawer & chat
+    sb.doc.dispatchEvent({ type: 'keydown', key: 'Escape', preventDefault() {} });
+    assert.equal(overlay.textContent.includes('标准 <xbw_log> 通讯记录导出'), false, '1st ESC must close export modal');
+    assert.ok(overlay.querySelector('.xbw-p-wall-editor'), 'chat wallpaper drawer must still be open');
+
+    // Step 2: ESC -> closes chat wallpaper drawer, keeps chat
+    sb.doc.dispatchEvent({ type: 'keydown', key: 'Escape', preventDefault() {} });
+    assert.equal(overlay.querySelector('.xbw-p-wall-editor'), null, '2nd ESC must close chat wallpaper drawer');
+    assert.ok(overlay.querySelector('.xbw-p-chat-stage'), 'chat view must remain open');
+
+    // Step 3: ESC -> leaves conversation back to Messages inbox
+    sb.doc.dispatchEvent({ type: 'keydown', key: 'Escape', preventDefault() {} });
+    assert.equal(overlay.querySelector('.xbw-p-chat-stage'), null, '3rd ESC must return to Messages list');
+    assert.equal(overlay.querySelector('.xbw-p-shell.is-home-screen'), null, '3rd ESC stays in Messages app');
+
+    // Step 4: ESC -> returns from Messages app to Home Screen
+    sb.doc.dispatchEvent({ type: 'keydown', key: 'Escape', preventDefault() {} });
+    assert.ok(overlay.querySelector('.xbw-p-shell.is-home-screen'), '4th ESC must return to Desktop Home Screen');
+    assert.equal(overlay.hidden, false, '4th ESC keeps phone open on Home Screen');
+
+    // Step 5: ESC -> closes phone completely
+    sb.doc.dispatchEvent({ type: 'keydown', key: 'Escape', preventDefault() {} });
+    assert.equal(overlay.hidden, true, '5th ESC on Home Screen must close phone');
+
+    // Floating Compare Mode toggle in topbar & settings + non-modal backdrop guard
+    sb.phone.openPhone('settings');
+    assert.equal(sb.phone.isFloatingCompareMode(), false);
+    assert.equal(overlay.classList.contains('is-floating-compare'), false);
+    const cmpSettingBtn = overlay.querySelector('[data-setting-key="floatingCompareMode"]');
+    assert.ok(cmpSettingBtn && cmpSettingBtn.textContent === '已关闭');
+    cmpSettingBtn.click();
+    assert.equal(sb.phone.isFloatingCompareMode(), true);
+    assert.ok(overlay.classList.contains('is-floating-compare'), 'Desktop compare mode must apply .is-floating-compare');
+    assert.equal(overlay.getAttribute('aria-modal'), 'false', 'Floating compare mode must switch aria-modal="false"');
+
+    // Clicking overlay backdrop must NOT close phone while compare mode is active
+    overlay.dispatchEvent({ type: 'click', target: overlay, stopPropagation() {}, preventDefault() {} });
+    assert.equal(overlay.hidden, false, 'Clicking backdrop must NOT close phone in Floating Compare Mode');
+
+    // Topbar button toggles it back OFF cleanly, then clicking backdrop DOES close
+    const topCompareBtn = overlay.querySelector('[data-xbw-action="compare-toggle"]');
+    assert.ok(topCompareBtn);
+    topCompareBtn.click();
+    assert.equal(sb.phone.isFloatingCompareMode(), false);
+    assert.equal(overlay.classList.contains('is-floating-compare'), false);
+    overlay.dispatchEvent({ type: 'click', target: overlay, stopPropagation() {}, preventDefault() {} });
+    assert.equal(overlay.hidden, true, 'Standard modal mode closes on backdrop click');
+    sb.phone.destroy();
+
+    // Compact/mobile viewport keeps non-modal off even if setting was left true
+    const sbMob = createPhoneSandbox({ viewport: { innerWidth: 390, innerHeight: 844, coarse: true } });
+    sbMob.phone.setFloatingCompareMode(true);
+    sbMob.phone.openPhone('home');
+    const mobOverlay = sbMob.doc.getElementById('xbw-phone-overlay');
+    assert.equal(mobOverlay.classList.contains('is-floating-compare'), false, 'Compact mobile viewport must not use desktop floating compare overlay');
+    sbMob.phone.destroy();
+  });
+
+  // 41. v0.19.0 Package A: Text-Selection Swipe-Back Guard & Unread Event Bridge
+  await check('v0190.textSelectionBlocksSwipeBackAndUnreadBridge', () => {
+    const sb = createPhoneSandbox();
+    const unreadEvents = [];
+    sb.win.addEventListener('xbw:phone-unread', ev => unreadEvents.push(ev?.detail?.count));
+
+    sb.phone.addContact('尼娅', { name: '尼娅' });
+    sb.phone.openPhone('messages');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const ball = sb.doc.getElementById('xbw-phone-ball');
+    assert.equal(overlay.dataset.swipeIgnore, 'true', 'Overlay must set data-swipe-ignore="true"');
+    assert.equal(ball.dataset.swipeIgnore, 'true', 'Floating ball must set data-swipe-ignore="true"');
+
+    // Open DM, select text -> swipe-back must be blocked!
+    sb.phone.openPhoneToChat('dm:尼娅');
+    sb.setSelectionText('这段文字正在被长按复制');
+    assert.equal(sb.phone.hasActiveTextSelection(), true);
+    const blocked = sb.phone.handlePhoneSwipeBackGesture({ startX: 20, endX: 160, startY: 200, endY: 205 });
+    assert.equal(blocked, false, 'Swipe-back must be blocked while text is selected');
+    assert.ok(overlay.querySelector('.xbw-p-chat-stage'), 'Chat view must stay open when swipe-back is blocked by text selection');
+
+    // Clear selection -> real touch swipe-back steps back cleanly, and does NOT close at desktop home
+    sb.setSelectionText('');
+    overlay.dispatchEvent({ type: 'touchstart', touches: [{ clientX: 20, clientY: 200 }], stopPropagation() {}, preventDefault() {} });
+    overlay.dispatchEvent({ type: 'touchend', changedTouches: [{ clientX: 165, clientY: 210 }], stopPropagation() {}, preventDefault() {} });
+    assert.equal(overlay.querySelector('.xbw-p-chat-stage'), null, 'Touch swipe-back with empty selection must exit chat');
+    const toHome = sb.phone.handlePhoneSwipeBackGesture({ startX: 20, endX: 165, startY: 200, endY: 205 });
+    assert.equal(toHome, 'app:home');
+    const atHome = sb.phone.handlePhoneSwipeBackGesture({ startX: 20, endX: 165, startY: 200, endY: 205 });
+    assert.equal(atHome, false, 'Swipe-back on Desktop Home must not abruptly close phone');
+    assert.equal(overlay.hidden, false);
+
+    // Unread count & xbw:phone-unread event bridge via mainline incoming <xbw_msg>
+    sb.phone.closePhone();
+    sb.ctx.chat.push({
+      is_user: false,
+      is_system: false,
+      mes: '<xbw_msg from="尼娅" to="玩家" time="10:00">在吗，快来港湾看看！</xbw_msg>',
+    });
+    sb.phone.reconcileMainlineMessages();
+    assert.equal(sb.phone.getUnreadCount(), 1);
+    assert.equal(unreadEvents[unreadEvents.length - 1], 1, 'Must dispatch xbw:phone-unread with count=1');
+
+    sb.phone.openPhoneToChat('dm:尼娅');
+    assert.equal(sb.phone.getUnreadCount(), 0);
+    assert.equal(unreadEvents[unreadEvents.length - 1], 0, 'Must dispatch xbw:phone-unread with count=0 after reading chat');
+    sb.phone.destroy();
+  });
+
+  // 42. v0.19.0 Package A: AI Story Generation Operation Lock + Internal/DryRun Bypass + 90s Timeout
+  await check('v0190.aiGenerationLockAndSafeTimeoutFallback', async () => {
+    const sb = createPhoneSandbox();
+    sb.phone.addContact('尼娅', { name: '尼娅' });
+    sb.phone.sendOrQueueUserMessages('dm:尼娅', ['测试第一条', '测试第二条']);
+    sb.phone.openPhoneToChat('dm:尼娅');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+
+    // Internal phone LLM generation MUST NOT trigger story generation lock!
+    sb.setLlmResponder(async () => {
+      // Simulate TavernHelper firing generation_started internally while callPhoneLlm runs
+      sb.emitEvent('generation_started', 'normal', {}, false);
+      return '<sms>手机私聊回复</sms>';
+    });
+    await sb.phone.requestPrivateReply('尼娅', {});
+    assert.equal(sb.phone.isStoryGenerating(), false, 'Internal phone callPhoneLlm must NOT trigger story generation lock');
+
+    // dryRun or quiet generation_started must NOT trigger lock
+    sb.emitEvent('generation_started', 'normal', {}, true);
+    assert.equal(sb.phone.isStoryGenerating(), false, 'dryRun generation_started must not lock');
+    sb.emitEvent('generation_started', 'quiet', { quiet_prompt: true }, false);
+    assert.equal(sb.phone.isStoryGenerating(), false, 'quiet generation_started must not lock');
+
+    // Real story generation_started locks high-risk operations & displays banner
+    sb.emitEvent('generation_started', 'normal', {}, false);
+    assert.equal(sb.phone.isStoryGenerating(), true);
+    assert.ok(overlay.querySelector('.xbw-p-gen-lock-banner'), 'Must render generation lock banner');
+
+    const recallBlocked = sb.phone.recallLastUserTurn('dm:尼娅');
+    assert.equal(recallBlocked.ok, false);
+    assert.equal(recallBlocked.blocked, true, 'Recall must be blocked during story generation');
+
+    const delBlocked = sb.phone.batchDeleteThreadMessages('dm:尼娅', [sb.phone.getState().chats['尼娅'].messages[0].id]);
+    assert.equal(delBlocked.ok, false);
+    assert.equal(delBlocked.blocked, true, 'Batch delete must be blocked during story generation');
+
+    const txSendBlocked = await sb.phone.sendChatTransfer('dm:尼娅', { amount: 50, triggerAi: false });
+    assert.equal(txSendBlocked.ok, false);
+    assert.equal(txSendBlocked.blocked, true, 'Send transfer must be blocked during story generation');
+
+    // Accept bounty first after unlock, or test settle/abandon block during lock:
+    const settleBlocked = await sb.phone.settleChatTransfer('dm:尼娅', 'tx_any', 'accept');
+    assert.equal(settleBlocked.ok, false);
+    assert.equal(settleBlocked.blocked, true, 'Settle transfer must be blocked during story generation');
+
+    const abBlocked = sb.phone.abandonBounty('bty_xb2_cloud_salvage');
+    assert.equal(abBlocked.ok, false);
+    assert.equal(abBlocked.blocked, true, 'Abandon bounty must be blocked during story generation');
+
+    const compBlocked = await sb.phone.completeBounty('bty_xb2_cloud_salvage', { source: 'manual' });
+    assert.equal(compBlocked.ok, false);
+    assert.equal(compBlocked.blocked, true, 'Manual complete bounty must be blocked during story generation');
+
+    // generation_ended clears lock immediately
+    sb.emitEvent('generation_ended');
+    assert.equal(sb.phone.isStoryGenerating(), false);
+    assert.equal(overlay.querySelector('.xbw-p-gen-lock-banner'), null);
+
+    // generation_stopped clears lock & 90s safety timeout clears stuck lock
+    sb.emitEvent('generation_started', 'swipe', {}, false);
+    assert.equal(sb.phone.isStoryGenerating(), true);
+    sb.emitEvent('generation_stopped');
+    assert.equal(sb.phone.isStoryGenerating(), false);
+
+    sb.emitEvent('generation_started', 'normal', {}, false);
+    assert.equal(sb.phone.isStoryGenerating(), true);
+    sb.triggerTimeoutByMinMs(90000);
+    assert.equal(sb.phone.isStoryGenerating(), false, '90s safety timer must auto-release stuck generation lock');
+    sb.phone.destroy();
+  });
+
+  // 43. v0.19.0 Package A: Transfer Pending State, Ask Purpose & No Forced Refund
+  await check('v0190.transferPendingStateAskPurposeNoForceRefund', async () => {
+    const sb = createPhoneSandbox();
+    sb.phone.addContact('尼娅', { name: '尼娅' });
+    // AI sends a transfer to player without auto-settling, plus AI replies to outgoing transfer without {{accept_transfer}}/{{refund_transfer}}
+    sb.setLlmResponder(async () => '<sms>这笔钱是我刚领到的赏金分红，你先收下吧。</sms><transfer amount="180" note="巡逻分红"/>');
+    sb.phone.sendOrQueueUserMessages('dm:尼娅', '怎么突然转来资源呀？');
+    await sb.phone.requestPrivateReply('尼娅', {});
+
+    sb.phone.openPhoneToChat('dm:尼娅');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const askBtn = overlay.querySelector('[data-xbw-tx-action="ask"]');
+    const acceptBtn = overlay.querySelector('[data-xbw-tx-action="accept"]');
+    const refundBtn = overlay.querySelector('[data-xbw-tx-action="refund"]');
+    assert.ok(askBtn && acceptBtn && refundBtn, 'Pending transfer card must show accept, ask-purpose (追问用途), and refund buttons');
+
+    // Clicking 追问用途 when AI omits settlement markers (or outputs {{hold_transfer}}) keeps status='pending'!
+    sb.setLlmResponder(async () => '<sms>上次买药水和修补装备都是你垫付的嘛，这笔你先留着，不用客气！</sms>{{hold_transfer}}');
+    const txId = sb.phone.getState().chats['尼娅'].messages.find(m => m.type === 'transfer').id;
+    const askRes = await sb.phone.askTransferPurpose('dm:尼娅', txId, { triggerAi: true });
+    assert.equal(askRes.ok, true);
+    assert.equal(askRes.status, 'pending', 'Transfer MUST stay in pending state after asking purpose');
+    assert.equal(sb.statData.持有.金钱, 1500, 'Player balance must remain unchanged while transfer stays pending');
+
+    // Even outgoing transfer when AI replies WITHOUT markers stays pending (not forced to refund!)
+    sb.setLlmResponder(async () => '<sms>咦，突然给我转这么多干嘛，我先问清楚用途再收！</sms>');
+    const outRes = await sb.phone.sendChatTransfer('dm:尼娅', { amount: 120, note: '采买费用', triggerAi: true });
+    assert.equal(outRes.ok, true);
+    assert.equal(outRes.transfer.status, 'pending');
+    const refreshedOutMsg = sb.phone.getState().chats['尼娅'].messages.find(m => m.id === outRes.message.id);
+    assert.equal(refreshedOutMsg.transfer.status, 'pending', 'Outgoing transfer must NOT be forced to accept or refund if AI holds');
+
+    // Now player decides to accept the incoming 180 transfer after asking purpose
+    const finalAccept = await sb.phone.settleChatTransfer('dm:尼娅', txId, 'accept', { triggerAiReply: false });
+    assert.equal(finalAccept.ok, true);
+    assert.equal(finalAccept.status, 'accepted');
+    assert.equal(sb.statData.持有.金钱, 1560, '1500 - 120 outgoing + 180 accepted = 1560');
+    sb.phone.destroy();
+  });
+
+  // 44. v0.19.0 Package A: Mobile Ergonomics, Blur Downgrade, Hover Isolation & Reduced Motion CSS
+  await check('v0190.mobileErgonomicsBlurAndReducedMotionCss', () => {
+    const sb = createPhoneSandbox({ viewport: { innerWidth: 390, innerHeight: 844, coarse: true } });
+    sb.phone.openPhone('home');
+    const cssText = sb.doc.getElementById('xbw-phone-style')?.textContent || '';
+    assert.ok(cssText.includes('@media (hover:hover)'), 'CSS must wrap hover transitions inside @media (hover:hover)');
+    assert.ok(cssText.includes('@media (hover:none) and (pointer:coarse)'), 'CSS must include coarse-pointer rule');
+    assert.ok(cssText.includes('backdrop-filter:none'), 'Coarse pointer rule must downgrade backdrop-filter');
+    assert.ok(cssText.includes('@media (max-width:440px)') && cssText.includes('min-width:44px;min-height:44px'), 'Small screens must guarantee >=44x44px hit targets');
+    assert.ok(cssText.includes('@media (max-width:560px)') && cssText.includes('.xbw-p-modal-sheet'), '<=560px must support bottom sheet modal class');
+    assert.ok(cssText.includes('@media (prefers-reduced-motion:reduce)'), 'CSS must respect prefers-reduced-motion');
+
+    // Verify no bare :hover rules remain outside @media (hover:hover)
+    const cssWithoutHoverMedia = cssText.replace(/@media \(hover:hover\)\{[\s\S]*?\n\}/, '');
+    assert.equal(/:hover\b/.test(cssWithoutHoverMedia), false, 'All :hover rules must live strictly inside @media (hover:hover)');
+    sb.phone.destroy();
+  });
+
+  // 45. v0.19.0 Package C: 7-Work Bounties, Prompt Injection, <xbw_bounty_done/> MVU Idempotency & Custom Bounty
+  await check('v0190.all7WorkBountiesOutlineInjectionAndMvuIdempotency', async () => {
+    const sb = createPhoneSandbox();
+    const expectedWorks = [
+      ['xb1', '9号殖民地'],
+      ['xb2', '诺彭商会'],
+      ['xb3', '殖民地'],
+      ['xbx', 'BLADE'],
+      ['torna', '伊拉'],
+      ['fc', '巨神肩'],
+      ['fr', '解放者'],
+    ];
+    for (const [wId, marker] of expectedWorks) {
+      sb.setActiveContext({ workId: wId, workName: wId.toUpperCase(), chapterId: 2, chapterTitle: '第2章', location: '测试区域', timeText: '10:00', inSceneNames: [] });
+      const { bState, cfg } = sb.phone.ensureBountiesForActiveWork();
+      assert.ok(cfg.boardTitle.includes(marker) || bState.pool.some(b => JSON.stringify(b).includes(marker)), `Work ${wId} must load authentic bounties containing ${marker}`);
+      assert.ok(bState.pool.length >= 4, `Work ${wId} must provide rich bounty pool`);
+    }
+
+    // Switch to xb2, open Bounties UI, accept bty_xb2_cloud_salvage -> verify TavernHelper.injectPrompts
+    sb.setActiveContext({ workId: 'xb2', workName: 'XB2', chapterId: 2, chapterTitle: '第2章', location: '古拉·托里格镇', timeText: '12:00', inSceneNames: ['雷克斯'] });
+    sb.phone.openPhone('bounties');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const firstAcceptBtn = overlay.querySelector('[data-bounty-id="bty_xb2_cloud_salvage"] [data-xbw-bounty-action="accept"]');
+    assert.ok(firstAcceptBtn, 'Bounty card bty_xb2_cloud_salvage must show accept button');
+    firstAcceptBtn.click();
+
+    const activeBounty = sb.phone.getState().bounties.active[0];
+    assert.ok(activeBounty, 'Accepted bounty must move into active list');
+    const promptId = sb.phone.buildBountyPromptId(activeBounty.id);
+    assert.ok(sb.injectedPromptsMap.has(promptId), 'Accepting bounty must inject TavernHelper prompt');
+    const injectedContent = sb.injectedPromptsMap.get(promptId).content;
+    assert.ok(injectedContent.includes(`<xbw_bounty_done id="${activeBounty.id}"`), 'Injected prompt must specify completion tag');
+
+    // Abandon cleans up injected prompt and restores to pool
+    const abRes = sb.phone.abandonBounty(activeBounty.id);
+    assert.equal(abRes.ok, true);
+    assert.equal(sb.injectedPromptsMap.has(promptId), false, 'Abandoning bounty must uninject TavernHelper prompt');
+    assert.equal(sb.phone.getState().bounties.active.length, 0);
+
+    // Re-accept, then verify <think> decoy is ignored while real <xbw_bounty_done/> settles atomically
+    sb.phone.acceptBounty(activeBounty.id);
+    assert.ok(sb.injectedPromptsMap.has(promptId));
+
+    sb.ctx.chat.push({
+      is_user: false,
+      is_system: false,
+      swipe_id: 0,
+      mes: `<think>思考时提到例子 <xbw_bounty_done id="nonexistent_fake"/> 不应该触发</think>\n商会长清点了整箱古拉沉船零件，笑眯眯地把赏金袋推到桌上。<xbw_bounty_done id="${activeBounty.id}" title="${activeBounty.title}"/>`,
+    });
+    const goldBefore = sb.statData.持有.金钱;
+    const rec = sb.phone.reconcileMainlineBounties();
+    await Promise.all(rec.promises);
+
+    assert.equal(sb.statData.持有.金钱, goldBefore + activeBounty.rewardGold, 'MVU currency must increase by exact bounty rewardGold');
+    for (const ri of activeBounty.rewardItems) {
+      assert.equal(sb.statData.持有.背包[ri.name]?.数量, ri.qty, `MVU bag must receive ${ri.name} x${ri.qty}`);
+    }
+    assert.equal(sb.injectedPromptsMap.has(promptId), false, 'Completing bounty must uninject prompt');
+    const lockRec = sb.phone.getState().bounties.settledLocks[activeBounty.id];
+    assert.ok(lockRec && lockRec.receiptId, 'Settled lock must store unique receiptId');
+
+    // Swipe / re-reconcile MUST NOT double pay!
+    sb.ctx.chat[sb.ctx.chat.length - 1].swipe_id = 1;
+    sb.emitEvent('message_swiped');
+    const dupRec = sb.phone.reconcileMainlineBounties();
+    await Promise.all(dupRec.promises);
+    const dupDirect = await sb.phone.completeBounty(activeBounty.id, { source: 'tag', floorIdx: 0, swipeId: 1 });
+    assert.equal(dupDirect.duplicate, true, 'Duplicate completion on swipe must return duplicate=true');
+    assert.equal(sb.statData.持有.金钱, goldBefore + activeBounty.rewardGold, 'Swipe/re-reconcile MUST NEVER double pay gold');
+
+    // Custom bounty create + manual completion settlement
+    const customRes = sb.phone.createCustomBounty({
+      title: '替商会采购稀缺盐矿',
+      rewardGold: 260,
+      rewardItemName: '白银盐晶',
+      rewardItemQty: 3,
+      autoAccept: true,
+    });
+    assert.equal(customRes.ok, true);
+    const manualDone = await sb.phone.completeBounty(customRes.bounty.id, { source: 'manual' });
+    assert.equal(manualDone.ok, true);
+    assert.equal(sb.statData.持有.金钱, goldBefore + activeBounty.rewardGold + 260);
+    assert.equal(sb.statData.持有.背包['白银盐晶']?.数量, 3);
+    sb.phone.destroy();
+  });
+
+  // 46. v0.19.0 Package C: Forum 1-6 Slider, Wish Keywords & <xbw_forum_seed> Deduplication
+  await check('v0190.forumSlider1To6WishKeywordsAndForumSeedDedupe', async () => {
+    const sb = createPhoneSandbox();
+    let capturedPrompt = '';
+    sb.setLlmResponder(async opts => {
+      capturedPrompt = `${opts.system_prompt}\n${opts.user_input}`;
+      return JSON.stringify({
+        posts: [1, 2, 3, 4, 5, 6].map(n => ({
+          board: '接头暗号',
+          region: '古拉',
+          author: `路人${n}`,
+          title: `许愿热帖#${n}`,
+          body: `围绕古拉云海秘宝展开的第${n}条讨论。`,
+          likes: 5 + n,
+          comments: [],
+        })),
+      });
+    });
+
+    sb.phone.openPhone('forum');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const slider = overlay.querySelector('[data-xbw-forum-slider="count"]');
+    const wishIn = overlay.querySelector('[data-xbw-forum-wish="keywords"]');
+    assert.ok(slider && wishIn, 'Forum bottom drawer must render 1-6 slider and wish keyword input');
+
+    slider.value = '6';
+    slider.dispatchEvent({ type: 'input', target: slider });
+    wishIn.value = '古拉云海秘宝';
+    wishIn.dispatchEvent({ type: 'input', target: wishIn });
+
+    const refreshBtn = overlay.querySelectorAll('button').find(b => b.textContent === '按许愿刷帖');
+    refreshBtn.click();
+    await new Promise(r => setTimeout(r, 20));
+    assert.ok(capturedPrompt.includes('6 条'), 'LLM prompt must request exact 6 posts from slider');
+    assert.ok(capturedPrompt.includes('古拉云海秘宝'), 'LLM prompt must pass wish keywords');
+    const genTitles = sb.phone.getState().forum.posts.filter(p => p.title.startsWith('许愿热帖#'));
+    assert.equal(genTitles.length, 6, 'Must save all 6 generated forum posts');
+
+    // Reconcile <xbw_forum_seed> from mainline chat with deduplication
+    sb.ctx.chat.push({
+      is_user: false,
+      is_system: false,
+      mes: '<think><xbw_forum_seed topic="思维假帖">不应该收录</xbw_forum_seed></think>\n<xbw_forum_seed topic="幽界打捞船队失窃案" board="商队情报" region="阿伐利缇亚" author="情报屋">昨夜甲板仓库遭遇不明势力洗劫，商会悬赏缉凶。</xbw_forum_seed>',
+    });
+    const added1 = sb.phone.reconcileMainlineForumSeeds();
+    assert.equal(added1.length, 1, 'Must archive mainline <xbw_forum_seed> as forum post');
+    assert.equal(added1[0].fromStorySeed, true);
+    assert.equal(added1[0].title, '幽界打捞船队失窃案');
+
+    // Re-running reconcile (or duplicate seed on reload) MUST deduplicate via seenSeedHashes
+    const added2 = sb.phone.reconcileMainlineForumSeeds();
+    assert.equal(added2.length, 0, 'Duplicate reconcile must ignore already seen <xbw_forum_seed>');
+    assert.equal(sb.phone.getState().forum.posts.filter(p => p.title === '幽界打捞船队失窃案').length, 1);
+    sb.phone.destroy();
+  });
+
+  // 47. v0.19.0 Package C: Companion Moments (朋友圈) Likes, Comments, Presence & MediaCache Avatars
+  await check('v0190.companionMomentsFeedLikesCommentsPresenceAndMediaCache', async () => {
+    const sb = createPhoneSandbox({ enableMediaCache: true });
+    sb.phone.addContact('尼娅', { name: '尼娅' });
+    sb.phone.addContact('梅勒芙', { name: '梅勒芙' });
+
+    // Switch to moments via openPhone('moments')
+    sb.phone.openPhone('moments');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    assert.ok(overlay.querySelector('[data-forum-mode="moments"].is-active'), 'Moments tab must be active');
+    const imgs = overlay.querySelectorAll('.xbw-p-moment-card .xbw-p-avatar img');
+    assert.ok(imgs.length >= 1, 'Moments cards must render starter companion avatars');
+    assert.ok(imgs.some(img => String(img.src).startsWith('blob:https://xbw.cache/')), 'Moments avatars must reuse HOST.__XBW_MEDIA_CACHE__');
+    assert.ok(sb.mediaCacheLog.some(u => u.includes('pic.91qubaobao.com')), 'Starter moment avatars must resolve pic.91qubaobao.com URLs');
+
+    // Like toggle
+    const firstMomentId = sb.phone.getState().moments.items[0].id;
+    const beforeLikes = sb.phone.getState().moments.items[0].likeCount;
+    overlay.querySelector(`[data-moment-like="${firstMomentId}"]`).click();
+    assert.equal(sb.phone.getState().moments.items[0].likeCount, beforeLikes + 1);
+    assert.equal(sb.phone.getState().moments.items[0].playerLiked, true);
+
+    // Publish player moment + add comment with AI reply
+    const pub = sb.phone.publishPlayerMoment({ text: '托里格镇夕阳下的云海真美！', location: '古拉' });
+    assert.equal(pub.ok, true);
+    sb.setLlmResponder(async () => JSON.stringify({ comments: [{ author: '梅勒芙', roleId: '梅勒芙', text: '难得有这么安稳的傍晚。' }] }));
+    const cmtRes = await sb.phone.addMomentComment(pub.item.id, '大家晚饭想吃什么？', { triggerAi: true });
+    assert.equal(cmtRes.ok, true);
+    assert.equal(cmtRes.aiComments.length, 1);
+
+    // Presence-aware generateCompanionMoments prompt verification
+    let momentPrompt = '';
+    sb.setLlmResponder(async opts => {
+      momentPrompt = `${opts.system_prompt}\n${opts.user_input}`;
+      return JSON.stringify({
+        moments: [{
+          roleId: '梅勒芙',
+          authorName: '梅勒芙',
+          location: '古拉·托里格镇',
+          text: '刚清点完城门口的物资清单，稍后准备回旅店。',
+          likers: ['尼娅'],
+          comments: [],
+        }],
+      });
+    });
+    const genMoms = await sb.phone.generateCompanionMoments({ topic: '晚间休整' });
+    assert.equal(genMoms.length, 1);
+    assert.ok(momentPrompt.includes('在场') && momentPrompt.includes('不在场'), 'Moments generator must pass factual in-scene / off-scene presence to LLM');
+    sb.phone.destroy();
+  });
+
+  // 48. v0.19.0 Guardrail: Gacha Core Resonance Preserved Intact & Default Off
+  await check('v0190.gachaIntactDefaultOffAndFullToggleV019Check', () => {
+    const sb = createPhoneSandbox();
+    assert.equal(sb.phone.isGachaEnabled(), false, 'gachaEnabled MUST remain false by default in v0.19.0');
+    assert.ok(sb.phone.GACHA_UI_ASSETS.altarBg);
+    assert.equal(Object.keys(sb.phone.GACHA_UI_ASSETS.crystals).length, 4);
+    assert.equal(Object.keys(sb.phone.GACHA_UI_ASSETS.rewards).length, 9);
+    assert.equal(sb.phone.getRareBladePool().length, 22, 'All 22 Rare Blade WebP assets must remain intact');
+
+    sb.phone.openPhone('home');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    assert.equal(overlay.querySelectorAll('.xbw-p-app-tile').length, 6);
+    sb.phone.setGachaEnabled(true);
+    assert.equal(overlay.querySelectorAll('.xbw-p-app-tile').length, 7);
+    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'));
+    sb.phone.openPhone('gacha');
+    assert.ok(overlay.querySelector('.xbw-p-gacha-stage'));
+    sb.phone.setGachaEnabled(false);
+    assert.equal(sb.phone.isGachaEnabled(), false);
+    assert.equal(overlay.querySelectorAll('.xbw-p-app-tile').length, 6);
+    sb.phone.destroy();
+  });
+
+  console.log(`\nALL ${results.length} PHONE & GACHA V0.19.0 TESTS PASSED.`);
 }
 
 runTests().catch(err => {

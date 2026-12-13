@@ -728,11 +728,541 @@
   const PHONE_HOME_APPS = Object.freeze([
     Object.freeze({ id: 'messages', label: '消息', sub: '私聊·群聊', accent: 'is-app-msg' }),
     Object.freeze({ id: 'contacts', label: '通讯录', sub: '熟人·档案', accent: 'is-app-contact' }),
-    Object.freeze({ id: 'forum', label: '见闻坛', sub: '异度社区', accent: 'is-app-forum' }),
+    Object.freeze({ id: 'forum', label: '见闻坛', sub: '社区·动态', accent: 'is-app-forum' }),
+    Object.freeze({ id: 'bounties', label: '委托', sub: '商会·悬赏', accent: 'is-app-bounty' }),
     Object.freeze({ id: 'gacha', label: '同调', sub: '核心共鸣', accent: 'is-app-gacha' }),
     Object.freeze({ id: 'wallpaper', label: '壁纸', sub: '个性装扮', accent: 'is-app-wall' }),
     Object.freeze({ id: 'settings', label: '连接', sub: '外观·同步', accent: 'is-app-set' }),
   ]);
+
+  // =========================================================================
+  // 3B. 7-WORK BOUNTY POOLS & STARTER COMPANION MOMENTS
+  // =========================================================================
+  const BOUNTY_WORK_CONFIG = Object.freeze({
+    xb1: {
+      boardTitle: '巨神界 · 9号殖民地复兴委托板',
+      issuer: '9号殖民地防卫与复兴委员会',
+      pools: [
+        {
+          id: 'bty_xb1_c9_defense',
+          title: '9号殖民地防卫壁修补采购',
+          issuer: '商业区后勤主任',
+          location: '9号殖民地·商业区',
+          rank: 'C级·日常',
+          summary: '急需收集高纯度以太矿块与机神兵残片，巩固东侧防卫壁抵御夜间袭击。',
+          stages: ['阶段一：前往9号殖民地郊外矿点采集或向防卫队确认缺口', '阶段二：清理游荡魔物并回收3块以太矿石', '阶段三：送回商业区后勤处验收结算'],
+          rewardGold: 420,
+          rewardItems: [{ name: '纯净以太结晶块', qty: 2, quality: '稀有', type: '素材', desc: '用于9号殖民地防卫与装备强化的高纯度以太矿晶。' }],
+        },
+        {
+          id: 'bty_xb1_tephra_rescue',
+          title: '灰烬洞窟失联斥候搜救',
+          issuer: '防卫队巡逻班',
+          location: '灰烬洞窟·西侧',
+          rank: 'B级·救援',
+          summary: '一名年轻防卫队员在侦察蜘蛛巢穴附近失联，请求迅速定位并安全带回。',
+          stages: ['阶段一：向防卫队问清最后联络坐标并进入灰烬洞窟', '阶段二：避开或击退巢穴魔物找到受伤斥候', '阶段三：护送斥候返回殖民地医务室'],
+          rewardGold: 680,
+          rewardItems: [{ name: '防卫队应急治疗药', qty: 2, quality: '稀有', type: '消耗品', desc: '9号殖民地配发的战地恢复药剂。' }],
+        },
+        {
+          id: 'bty_xb1_bionis_leg',
+          title: '巨神脚难民商队护送',
+          issuer: '拉格埃尔桥旅团',
+          location: '巨神脚·拉格埃尔桥',
+          rank: 'B级·护卫',
+          summary: '从6号殖民地撤离的补给商队需穿越巨神脚平原，途中频遭狂暴牛兽袭扰。',
+          stages: ['阶段一：在拉格埃尔桥营地与商队领队汇合', '阶段二：清扫沿途埋伏魔物并排查以太雷暴风险', '阶段三：护送物资抵达9号殖民地南门'],
+          rewardGold: 850,
+          rewardItems: [{ name: '诺彭特制活力干粮', qty: 3, quality: '优良', type: '消耗品', desc: '长途行军必备的高热量压缩干粮。' }],
+        },
+        {
+          id: 'bty_xb1_ether_lamp',
+          title: '港湾以太灯柱夜间巡检',
+          issuer: '9号殖民地研究区',
+          location: '9号殖民地·研究区',
+          rank: 'C级·稳态',
+          summary: '协助调试港湾与居住区的以太灯柱阵列，排查近期偶发的能量回流异常。',
+          stages: ['阶段一：从研究区领取校准工具并检测3座以太灯柱', '阶段二：排除回路中的以太泥怪干扰', '阶段三：提交检修报告并领取技术津贴'],
+          rewardGold: 360,
+          rewardItems: [{ name: '精密以太调校器', qty: 1, quality: '稀有', type: '道具', desc: '武器开发室出品的便携电路校准具。' }],
+        },
+        {
+          id: 'bty_xb1_colony6_seed',
+          title: '6号殖民地复兴建材先遣运送',
+          issuer: '复兴先锋团',
+          location: '巨神脚·通往6号殖民地通道',
+          rank: 'A级·复兴',
+          summary: '为6号殖民地早期重建运送耐震合金架与农作种子，沿路或有强敌拦截。',
+          stages: ['阶段一：点验复兴建材货箱并规划行进路线', '阶段二：突破路障清除沿途机械残兵或凶暴巨兽', '阶段三：交付复兴先锋团并回传签收凭证'],
+          rewardGold: 1100,
+          rewardItems: [{ name: '巨神界高强度合金片', qty: 2, quality: '史诗', type: '素材', desc: '可用于防具锻造与殖民地复兴的珍贵金属。' }],
+        },
+      ],
+    },
+    xb2: {
+      boardTitle: '阿尔斯特 · 诺彭商会打捞与佣兵团委托',
+      issuer: '阿伐利缇亚诺彭商会 / 加尔德佣兵团',
+      pools: [
+        {
+          id: 'bty_xb2_cloud_salvage',
+          title: '古拉云海沉船打捞急单',
+          issuer: '阿伐利缇亚诺彭商会',
+          location: '古拉·托里格镇云海打捞点',
+          rank: 'B级·打捞',
+          summary: '商船在云海低潮期坠落一件密封宝箱，需熟练打捞员下潜回收并防备浮出魔物。',
+          stages: ['阶段一：在打捞点确认云海潮位并准备气瓶装备', '阶段二：潜入云海回收沉船宝箱并击退引来的海兽', '阶段三：带回商会柜台交验货单'],
+          rewardGold: 760,
+          rewardItems: [{ name: '黄金气瓶', qty: 2, quality: '稀有', type: '道具', desc: '诺彭商会高阶打捞装备，大幅提高宝箱打捞成色。' }],
+        },
+        {
+          id: 'bty_xb2_torigoth_escort',
+          title: '托里格镇诺彭药材商队护卫',
+          issuer: '莫莫诺彭商行',
+          location: '古拉·上层右半身大道',
+          rank: 'C级·护送',
+          summary: '最近八十级巨兽频频逼近主干道，小商队需雇佣可靠御刃者与异刃护送药材进镇。',
+          stages: ['阶段一：与商队负责人碰头核对货车清单', '阶段二：沿途避开暴躁巨兽巡逻带并驱逐狼群', '阶段三：安全送达托里格镇东门药铺'],
+          rewardGold: 520,
+          rewardItems: [{ name: '蜜糖云海泡芙', qty: 1, quality: '史诗', type: '消耗品', desc: '诺彭商会犒劳护卫队长的特制点心。' }],
+        },
+        {
+          id: 'bty_xb2_uraya_ore',
+          title: '英维迪亚萤光矿脉应急采集',
+          issuer: '弗雷斯贝鲁格佣兵团',
+          location: '英维迪亚·腹部矿层',
+          rank: 'B级·采集',
+          summary: '佣兵团铁匠铺急需夜光矿晶修补防具，需深入幽暗洞穴采集并带回样本。',
+          stages: ['阶段一：接领矿袋与采集坐标前往英维迪亚洞窟', '阶段二：突破守矿魔物封锁并采足高纯度矿晶', '阶段三：送回佣兵团后勤处核销结算'],
+          rewardGold: 820,
+          rewardItems: [{ name: '月光结晶晶片', qty: 1, quality: '稀有', type: '晶片', desc: '可装填在异刃武器上的精良核心晶片。' }],
+        },
+        {
+          id: 'bty_xb2_smuggle_check',
+          title: '斯佩比亚港口异常货柜稽查',
+          issuer: '帝国港务巡查局',
+          location: '斯佩比亚·阿尔巴·马格港口',
+          rank: 'A级·调查',
+          summary: '港口近期疑似混入来历不明的非法以太结晶箱，需协助调查幕后走私渠道。',
+          stages: ['阶段一：潜入或持证排查港口可疑货栈记录', '阶段二：拦截走私接头人并查扣违禁晶箱', '阶段三：向港务委托人提交证据清单'],
+          rewardGold: 1180,
+          rewardItems: [{ name: '以太共振晶片', qty: 1, quality: '史诗', type: '晶片', desc: '高纯度以太锻造晶片，帝国工坊珍藏货品。' }],
+        },
+        {
+          id: 'bty_xb2_nopon_cook',
+          title: '巨神兽菜谱试吃与食材搜集',
+          issuer: '波波诺彭美食协会',
+          location: '古拉·旅店广场',
+          rank: 'C级·日常',
+          summary: '诺彭名厨准备研发新品Cloud Sea烤鱼拼盘，征集新鲜香料与鲜鱼食材。',
+          stages: ['阶段一：与诺彭大厨确认今日试做菜单', '阶段二：搜集3份云海香草与新鲜海鱼', '阶段三：交回食材参与品鉴并领赏'],
+          rewardGold: 390,
+          rewardItems: [{ name: '熔岩香料烤鱼', qty: 2, quality: '稀有', type: '消耗品', desc: '咸香浓郁的招牌料理，很受同伴欢迎。' }],
+        },
+      ],
+    },
+    xb3: {
+      boardTitle: '艾欧尼翁 · 殖民地物资支援悬赏',
+      issuer: '都市互助联络处 / 诺彭行商队',
+      pools: [
+        {
+          id: 'bty_xb3_col4_supply',
+          title: '4号殖民地伤员医疗物资驰援',
+          issuer: '医疗班补给组',
+          location: '亚艾提亚·4号殖民地周边',
+          rank: 'B级·支援',
+          summary: '自由解放后的4号殖民地医药物资吃紧，急需护送一批急救绷带与净水剂前往营地。',
+          stages: ['阶段一：从诺彭商队接收医疗补给箱', '阶段二：绕开执政官侦察眼线并驱退沿途野兽', '阶段三：将物资完好送至4号殖民地医务帐篷'],
+          rewardGold: 780,
+          rewardItems: [{ name: '殖民地紧急救生包', qty: 2, quality: '稀有', type: '消耗品', desc: '配备全套止血与以太恢复药剂的战地包。' }],
+        },
+        {
+          id: 'bty_xb3_ferronis_core',
+          title: '废弃铁巨神核心拆解回收',
+          issuer: '都市工兵团',
+          location: '艾尔格斯草原废墟',
+          rank: 'A级·勘拆',
+          summary: '一具停止运转的铁巨神尚留有完整以太炉组件，需排查敌军残党后拆解回收。',
+          stages: ['阶段一：侦察废墟周边敌情与能量泄漏点', '阶段二：清除盘踞机械魔物并安全切断核心电路', '阶段三：把以太炉元件运回指定中继站'],
+          rewardGold: 1150,
+          rewardItems: [{ name: '高纯度浓缩以太缸', qty: 2, quality: '史诗', type: '素材', desc: '都市及解放殖民地最抢手的能源核心。' }],
+        },
+        {
+          id: 'bty_xb3_scout_rescue',
+          title: '迷途自由小队斥候搜救',
+          issuer: '莫妮卡互助网络',
+          location: '潘特拉斯峡谷雾区',
+          rank: 'B级·救援',
+          summary: '一支外出测绘的年轻小队在浓雾区发来断断续续求援信号，需前往接应。',
+          stages: ['阶段一：锁定求援信标最后位置并入雾搜索', '阶段二：击退围堵斥候的魔物群并包扎伤员', '阶段三：护送全员回到安全休息点'],
+          rewardGold: 740,
+          rewardItems: [{ name: '星露花茶', qty: 2, quality: '稀有', type: '消耗品', desc: '休息点夜谈时最受欢迎的温热饮品。' }],
+        },
+        {
+          id: 'bty_xb3_nopon_caravan',
+          title: '诺彭商队食材与零件换货护卫',
+          issuer: '行商诺彭波波',
+          location: '弗尼斯地区高地营地',
+          rank: 'C级·护卫',
+          summary: '诺彭商队沿高地运送锅具与粮草，一路碎石陡峭且常有窃食魔物出没。',
+          stages: ['阶段一：和高地营地的诺彭商队碰头出发', '阶段二：在休息点警戒并赶跑偷吃食材的魔物', '阶段三：顺利完成两座殖民地的物资交接'],
+          rewardGold: 460,
+          rewardItems: [{ name: '玛娜娜特制营养餐', qty: 2, quality: '稀有', type: '消耗品', desc: '能瞬间拉满小队士气的香喷喷野炊餐。' }],
+        },
+        {
+          id: 'bty_xb3_husk_sendoff',
+          title: '战区散落遗骸送行与名牌回收',
+          issuer: '殖民地联合追悼会',
+          location: '嘉登西亚·外海孤岛',
+          rank: 'B级·纪念',
+          summary: '请求护送送行者前往近期无主战场，为倒下士兵吹奏送行笛音并带回铭牌归档。',
+          stages: ['阶段一：抵达标注战区确认周边环境安全', '阶段二：驱离亵渎战场的腐食兽群并完成送行仪式', '阶段三：将身份铭牌交还联合联络处'],
+          rewardGold: 690,
+          rewardItems: [{ name: '安魂以太香晶', qty: 1, quality: '稀有', type: '道具', desc: '寄托追思的柔和发光矿晶。' }],
+        },
+      ],
+    },
+    xbx: {
+      boardTitle: '新洛杉矶 · BLADE 边境勘探委托',
+      issuer: 'NLA BLADE 任务控制中心',
+      pools: [
+        {
+          id: 'bty_xbx_probe_net',
+          title: '原初荒野北侧数据探针架设',
+          issuer: '开拓者分队（Pathfinder）',
+          location: '原初荒野·FN点位',
+          rank: 'B级·勘探',
+          summary: '扩大 FrontierNav 探测覆盖，需清除点位附近原生巨兽并稳定启动数据探针。',
+          stages: ['阶段一：前往原初荒野指定 FN 山脊点位', '阶段二：清理盘踞高台的原生凶兽并校准脉冲塔', '阶段三：回传探测网络绿灯信号给 NLA 总部'],
+          rewardGold: 880,
+          rewardItems: [{ name: 'G级研究型数据探针', qty: 1, quality: '稀有', type: '道具', desc: '可大幅提升荒野资源收益的 FrontierNav 模块。' }],
+        },
+        {
+          id: 'bty_xbx_whale_pod',
+          title: '白鲸号散落生命舱组件回收',
+          issuer: '回收者分队（Reclaimer）',
+          location: '夜光森·浅滩残骸带',
+          rank: 'A级·关键',
+          summary: '卫星捕捉到一枚白鲸号坠落货舱信号，疑有未受损的维护资料与补给箱。',
+          stages: ['阶段一：沿夜光森荧光河道追踪求救黑匣子', '阶段二：警戒外星侦察体并成功打开应急货舱', '阶段三：护送核心存储组件返回 NLA 机库'],
+          rewardGold: 1350,
+          rewardItems: [{ name: '白鲸号紧急备件包', qty: 2, quality: '史诗', type: '素材', desc: '机偶与义体维修不可或缺的地球原装精密零件。' }],
+        },
+        {
+          id: 'bty_xbx_skell_fuel',
+          title: '忘却溪谷机偶燃料应急补给',
+          issuer: '整备士机库班',
+          location: '忘却溪谷·中继站',
+          rank: 'B级·后勤',
+          summary: '前线巡逻小队的机偶能量告急，需护送高能米拉镍矿与燃料罐赶赴中继站。',
+          stages: ['阶段一：装载密封燃料罐并检查防电磁爆涂装', '阶段二：穿越忘却溪谷沙暴区躲避或击退袭扰者', '阶段三：交付前线整备士并确认机偶充能恢复'],
+          rewardGold: 790,
+          rewardItems: [{ name: '米拉高纯能源块', qty: 2, quality: '稀有', type: '消耗品', desc: '专供机偶或高耗能装备使用的便携电池。' }],
+        },
+        {
+          id: 'bty_xbx_xeno_sample',
+          title: '米拉原生植物与矿样联合采集',
+          issuer: 'NLA 生态研究院',
+          location: '原初荒野·东侧溪流',
+          rank: 'C级·科考',
+          summary: '研究异星毒素中和剂需要3份发光孢子样本，过程需尽量避免破坏当地生态。',
+          stages: ['阶段一：携带恒温采集箱前往原初荒野湿地区', '阶段二：采足荧光植物与水源样本并避开巨兽领地', '阶段三：送回 NLA 商业区研究所签收'],
+          rewardGold: 480,
+          rewardItems: [{ name: 'BLADE 标准抗毒血清', qty: 2, quality: '优良', type: '消耗品', desc: '有效应对米拉未知生物毒素的实用药剂。' }],
+        },
+        {
+          id: 'bty_xbx_nopon_trade',
+          title: 'NLA 商街诺彭行脚商护卫',
+          issuer: '玛·诺恩飞船商友会',
+          location: 'NLA 外围·东门检查站',
+          rank: 'C级·日常',
+          summary: '几名诺彭商人把比萨货车开出了安全区外拍照兜风，急需 BLADE 队员把他们护送回来。',
+          stages: ['阶段一：在 NLA 东门外找到抛锚的诺彭商车', '阶段二：赶走围观试探的原生小兽并修好拖车钩', '阶段三：把连车带诺彭安全带回 NLA 商业街'],
+          rewardGold: 430,
+          rewardItems: [{ name: 'NLA 豪华烤肉比萨', qty: 1, quality: '稀有', type: '消耗品', desc: '全队士气大涨的米拉风味热比萨。' }],
+        },
+      ],
+    },
+    torna: {
+      boardTitle: '伊拉王国 · 王都救援与佣兵悬赏',
+      issuer: '王都奥雷斯救援会 / 伊拉佣兵行会',
+      pools: [
+        {
+          id: 'bty_torna_village_aid',
+          title: '拉斯拉姆边境村落受灾救援',
+          issuer: '王都奥雷斯民防厅',
+          location: '拉斯拉姆地区·农庄废墟',
+          rank: 'B级·救援',
+          summary: '近期荒野凶兽受异常以太刺激频频袭村，急需佣兵前去疏散村民并抢救粮仓。',
+          stages: ['阶段一：快马赶往拉斯拉姆边境农庄确认受困人数', '阶段二：击退闯入村口的凶兽并组织村民撤离', '阶段三：将受损清点表与伤员护送至安全据点'],
+          rewardGold: 750,
+          rewardItems: [{ name: '伊拉王都救急草药箱', qty: 2, quality: '稀有', type: '消耗品', desc: '五百年前伊拉王国医官配制的精良外伤药箱。' }],
+        },
+        {
+          id: 'bty_torna_ardain_supply',
+          title: '莫尔·阿尔丹驻军补给线护送',
+          issuer: '帝国近卫军后勤官',
+          location: '阿莱塔地区·沿海驿道',
+          rank: 'B级·护送',
+          summary: '帝国军与伊拉王国联合防线急需转运锻造材料与寒冬被服，途中严防劫匪伏击。',
+          stages: ['阶段一：在阿莱塔港码头清点补给马车', '阶段二：识别并击破驿道峡口埋伏的佣兵叛党', '阶段三：顺利交付王都联合驻军营地'],
+          rewardGold: 890,
+          rewardItems: [{ name: '帝国制炼钢核心碎片', qty: 2, quality: '稀有', type: '素材', desc: '莫尔·阿尔丹兵工坊炼制的优良金属材料。' }],
+        },
+        {
+          id: 'bty_torna_archive_save',
+          title: '古伊拉修道院手抄文献抢救',
+          issuer: '奥雷斯学者院',
+          location: '伊拉巨神兽·上层山谷',
+          rank: 'A级·抢救',
+          summary: '山谷坍塌威胁着一座藏有古御刃者共鸣记录的修道院，需火速抢运典籍箱。',
+          stages: ['阶段一：抵达山谷修道院外围评估塌方路径', '阶段二：清开瓦砾护送学者取出密封典籍箱', '阶段三：返回奥雷斯学者院交割验收'],
+          rewardGold: 1080,
+          rewardItems: [{ name: '古伊拉以太秘卷', qty: 1, quality: '史诗', type: '道具', desc: '记录御刃者与异刃协作秘诀的珍贵手卷。' }],
+        },
+        {
+          id: 'bty_torna_camp_craft',
+          title: '营地护符手工材料寻访',
+          issuer: '伊拉佣兵旅伴',
+          location: '阿莱塔地区·溪谷',
+          rank: 'C级·日常',
+          summary: '为了给大家编织能稳定情绪的随身护符，需要几株干燥芳香草与光洁河卵石。',
+          stages: ['阶段一：沿阿莱塔溪畔搜寻指定香草与护符石', '阶段二：顺手驱离惊扰营地的夜间野兽', '阶段三：把材料交回营地伙伴手中'],
+          rewardGold: 410,
+          rewardItems: [{ name: '暖心编织护符', qty: 1, quality: '稀有', type: '道具', desc: '手感温润的手工护符，寄托着旅途平安的祝愿。' }],
+        },
+        {
+          id: 'bty_torna_beast_hunt',
+          title: '荒原暴走巨兽讨伐悬赏',
+          issuer: '伊拉佣兵行会',
+          location: '伊拉荒原·东侧断崖',
+          rank: 'A级·讨伐',
+          summary: '一头被黑雾激怒的巨型掠食兽盘踞商道已久，行会联合出资悬赏讨伐。',
+          stages: ['阶段一：追踪巨兽脚印并摸清其攻击习性', '阶段二：正面迎战并与同伴打出连锁破防', '阶段三：带回战利品角片回行会领赏'],
+          rewardGold: 1250,
+          rewardItems: [{ name: '太古核心晶片', qty: 1, quality: '稀有', type: '晶片', desc: '古代名匠打磨的实战核心晶片。' }],
+        },
+      ],
+    },
+    fc: {
+      boardTitle: '巨神肩 · 皇都复兴与测绘委托',
+      issuer: '格兰德尔复兴指挥部 / 诺彭测绘团',
+      pools: [
+        {
+          id: 'bty_fc_alcamoth_recon',
+          title: '旧皇都阿卡莫托高空测绘',
+          issuer: '海恩塔复兴先锋队',
+          location: '巨神肩·旧皇都外围栈道',
+          rank: 'B级·勘察',
+          summary: '绘制旧皇都安全降落与物资通道图，需避开受雾气侵蚀狂暴化的守卫兽。',
+          stages: ['阶段一：携带测绘仪登上巨神肩高台观景点', '阶段二：清除异常雾兽干扰完成三个坐标标定', '阶段三：送回格兰德尔指挥部更新地图'],
+          rewardGold: 820,
+          rewardItems: [{ name: '海恩塔精密星象仪', qty: 1, quality: '稀有', type: '道具', desc: '协助锁定旧皇都以太通道的古皇族仪器。' }],
+        },
+        {
+          id: 'bty_fc_ponspector_help',
+          title: '失散诺彭测绘员寻回与护送',
+          issuer: '诺彭测绘队长',
+          location: '巨神肩·遗迹森林',
+          rank: 'C级·救援',
+          summary: '一名贪吃浆果脱队的诺彭测绘员被困树冠平台，需护送其安全归队。',
+          stages: ['阶段一：顺着森林里散落的甜果核寻找诺彭踪迹', '阶段二：帮被吓哭的小诺彭赶跑围堵的飞行魔物', '阶段三：将其带回格兰德尔营地签收'],
+          rewardGold: 490,
+          rewardItems: [{ name: '巨神肩特产蜂蜜饼', qty: 2, quality: '优良', type: '消耗品', desc: '诺彭测绘团人手一份的香甜点心。' }],
+        },
+        {
+          id: 'bty_fc_water_fix',
+          title: '格兰德尔聚落供水以太泵修复',
+          issuer: '复兴工坊技师',
+          location: '格兰德尔·蓄水池高台',
+          rank: 'B级·基建',
+          summary: '聚落老旧供水泵损坏，需从近旁遗迹拆取兼容阀门并清理水藻堵塞。',
+          stages: ['阶段一：向工坊领取消融扳手与备用滤网', '阶段二：清扫水池边攻击性魔物并替换以太阀门', '阶段三：确认清水恢复供应后回营报喜'],
+          rewardGold: 640,
+          rewardItems: [{ name: '纯净以太结晶块', qty: 2, quality: '稀有', type: '素材', desc: '驱动皇都复兴设备的高稳态结晶。' }],
+        },
+        {
+          id: 'bty_fc_fog_clear',
+          title: '黑色雾气异常据点净化侦察',
+          issuer: '海恩塔联合警戒组',
+          location: '巨神肩·东侧裂谷',
+          rank: 'A级·危机',
+          summary: '裂谷深处监测到高浓度黑雾集聚，急需前去查明源头并驱散周边魔物。',
+          stages: ['阶段一：装配防雾护符潜入东侧裂谷边缘', '阶段二：击溃雾兽首领并记录裂缝频谱读数', '阶段三：平安撤回格兰德尔交接检测结果'],
+          rewardGold: 1120,
+          rewardItems: [{ name: '以太抗性护符', qty: 1, quality: '史诗', type: '道具', desc: '可显著减缓异常以太侵蚀的精细护具。' }],
+        },
+        {
+          id: 'bty_fc_relic_guard',
+          title: '旧皇室纪念徽章礼盒护送',
+          issuer: '皇室文化保存组',
+          location: '巨神肩·北门遗迹',
+          rank: 'C级·护送',
+          summary: '寻回并护送象征皇都希望的海恩塔石刻残片，鼓舞聚落居民信心。',
+          stages: ['阶段一：定位北门遗迹石龛中的封印箱', '阶段二：解除简易机关并防备偷袭魔物', '阶段三：带回聚落广场交予复兴代表'],
+          rewardGold: 560,
+          rewardItems: [{ name: '星夜安神花茶', qty: 2, quality: '稀有', type: '消耗品', desc: '皇族茶室同款配方，舒缓疲惫。' }],
+        },
+      ],
+    },
+    fr: {
+      boardTitle: '中央地区 · 解放者前哨补给悬赏',
+      issuer: '9号殖民地解放者指挥部',
+      pools: [
+        {
+          id: 'bty_fr_camp_supply',
+          title: '9号殖民地前哨战备粮草补给',
+          issuer: '解放者后勤官',
+          location: '中央地区·9号殖民地周边',
+          rank: 'B级·补给',
+          summary: '前哨收留了不少刚获救的民众与战士，急需补充肉类、净水与野炊燃料。',
+          stages: ['阶段一：领取物资需求表前往富饶林地猎取食材', '阶段二：警惕巡逻机甲兵与区域魔物并凑齐配额', '阶段三：送回9号殖民地营地大锅厨房交账'],
+          rewardGold: 740,
+          rewardItems: [{ name: '营地炖肉大份餐盒', qty: 2, quality: '稀有', type: '消耗品', desc: '热气腾腾的解放者营地名菜，恢复体力极快。' }],
+        },
+        {
+          id: 'bty_fr_rift_scan',
+          title: '碎裂高地以太裂隙波动记录',
+          issuer: '前哨工坊技术班',
+          location: '奥罗拉高地·碎裂边缘',
+          rank: 'A级·勘测',
+          summary: '记录高地异常时空波动读数，并趁势回收一批稀有的旧时代遗物零件。',
+          stages: ['阶段一：前往碎裂高地架设便携频谱仪', '阶段二：在波动高峰期挡住被吸引来的异化魔物', '阶段三：回收数据并送交前哨技术工坊'],
+          rewardGold: 1160,
+          rewardItems: [{ name: '星海合金晶片', qty: 1, quality: '史诗', type: '晶片', desc: '由遗迹精炼合金锻成的强力核心强化片。' }],
+        },
+        {
+          id: 'bty_fr_survivor_save',
+          title: '坠毁运输机幸存战士营救',
+          issuer: '解放者游击小队',
+          location: '黑山脉山麓峡谷',
+          rank: 'B级·救援',
+          summary: '侦测到一架迷失方向的运输载具发出紧急脉冲，需立刻前往山麓救出受困人员。',
+          stages: ['阶段一：追踪山麓脉冲信标确定坠落点', '阶段二：清理守在残骸周围的敌人并开辟撤离路', '阶段三：把幸存战士带回9号殖民地营地'],
+          rewardGold: 860,
+          rewardItems: [{ name: '解放者战地急救包', qty: 2, quality: '稀有', type: '消耗品', desc: '针对重伤与体力透支配置的实用救护包。' }],
+        },
+        {
+          id: 'bty_fr_forge_ore',
+          title: '营地锻造工坊黑曜矿石采购',
+          issuer: '前哨铁匠铺',
+          location: '中央湖畔矿洞',
+          rank: 'C级·采集',
+          summary: '为了给全队制作更耐用的防具与义肢维护零件，急需优质矿石一批。',
+          stages: ['阶段一：带好矿镐前往湖畔隐蔽矿脉', '阶段二：开采足额矿晶并避开水栖强敌', '阶段三：带回铁匠铺验货领赏'],
+          rewardGold: 480,
+          rewardItems: [{ name: '精炼黑曜锻钢', qty: 2, quality: '稀有', type: '素材', desc: '强化武器与防具的基础高级矿材。' }],
+        },
+        {
+          id: 'bty_fr_nopon_cache',
+          title: '埋藏的诺彭商会应急宝箱寻宝',
+          issuer: '自由诺彭杂货铺',
+          location: '中央地区·旧桥墩遗迹',
+          rank: 'C级·探索',
+          summary: '杂货铺老板提供了一张模糊的藏宝图，委托探索旧桥墩一带找回历史存货。',
+          stages: ['阶段一：对照藏宝图标记抵达旧桥墩遗迹', '阶段二：解开石碑方位谜题并击退守宝魔物', '阶段三：开启宝箱后回营分红结算'],
+          rewardGold: 620,
+          rewardItems: [{ name: '诺彭金币纪念章', qty: 1, quality: '稀有', type: '道具', desc: '闪闪发亮的诺彭商会古董纪念币。' }],
+        },
+      ],
+    },
+  });
+
+  const STARTER_AVATAR_FALLBACKS = Object.freeze({
+    'XB1-CHAR-SHULK-001': 'https://pic.91qubaobao.com/i/ntmhAY7uZHL1.webp',
+    'XB1-CHAR-FIORA-001': 'https://pic.91qubaobao.com/i/P80UmHZB993K.webp',
+    'XB1-CHAR-DUNBAN-001': 'https://pic.91qubaobao.com/i/VcXkuOx3huUZ.webp',
+    'XB2-CHAR-REX-001': 'https://pic.91qubaobao.com/i/s8YwgA84vXlS.webp',
+    'XB2-CHAR-TORA-001': 'https://pic.91qubaobao.com/i/YdbxNbQbVAsF.webp',
+    'XB2-CHAR-MORAG-001': 'https://pic.91qubaobao.com/i/jYP0rgcS8i5i.webp',
+    'XB2-CHAR-ZEKE-001': 'https://pic.91qubaobao.com/i/lkOzKh0rSxyc.webp',
+    'XB3-CHAR-NOAH-001': 'https://pic.91qubaobao.com/i/rH7tZzVGASoL.webp',
+    'XB3-CHAR-TAION-001': 'https://pic.91qubaobao.com/i/U4uFgEWh7b8L.webp',
+    'XB3-CHAR-RIKU-001': 'https://pic.91qubaobao.com/i/3R1e737WW0b2.webp',
+    'XBX-CHAR-ELMA-001': 'https://pic.91qubaobao.com/i/shSpnyraJn6B.webp',
+    'XBX-CHAR-LIN-001': 'https://pic.91qubaobao.com/i/Cn7Cf92E8QGx.webp',
+    'TORNA-CHAR-LORA-001': 'https://pic.91qubaobao.com/i/XhG3vR9UkUZ7.webp',
+    'TORNA-CHAR-ADDAM-001': 'https://pic.91qubaobao.com/i/DTxDInB1JSLV.webp',
+    'FC-CHAR-KINO-001': 'https://pic.91qubaobao.com/i/TBx7vIG0oJg2.webp',
+    'FC-CHAR-TYREA-001': 'https://pic.91qubaobao.com/i/u3us64XqfpOW.webp',
+    'FR-CHAR-MATTHEW-001': 'https://pic.91qubaobao.com/i/6yNHrzrWjI34.webp',
+    'FR-CHAR-NIKOL-001': 'https://pic.91qubaobao.com/i/nt9xmAXBVJri.webp',
+  });
+
+  const MOMENT_STARTER_BY_WORK = Object.freeze({
+    xb2: [
+      {
+        id: 'mom-seed-xb2-1', roleId: 'XB2-CHAR-TORA-001', authorName: '托拉', workId: 'xb2',
+        location: '托里格镇·寅的工坊', time: '10分钟前',
+        text: '刚给花调试完新一代以太出力回路莫！顺便把打捞工具袋也清点了一遍，随时可以出发干活莫！',
+        photo: { place: '寅的工坊', desc: '工作台上摆满发光零件与小诺彭扳手' },
+        likers: ['花', '雷克斯'], likeCount: 6,
+        comments: [{ id: 'mc-seed-xb2-1', author: '雷克斯', roleId: 'XB2-CHAR-REX-001', text: '不愧是托拉！回头也帮我看看钩爪的缆绳吧。' }],
+      },
+      {
+        id: 'mom-seed-xb2-2', roleId: 'XB2-CHAR-MORAG-001', authorName: '梅勒芙', workId: 'xb2',
+        location: '斯佩比亚帝都·巡防站', time: '1小时前',
+        text: '今日港务巡查比预想顺利。难得在休息间隙喝到一盏好茶，晚些时候还要核对商会航线简报。',
+        photo: null, likers: ['迦具土'], likeCount: 9, comments: [],
+      },
+    ],
+    xb1: [
+      {
+        id: 'mom-seed-xb1-1', roleId: 'XB1-CHAR-SHULK-001', authorName: '修尔克', workId: 'xb1',
+        location: '9号殖民地·武器开发室', time: '15分钟前',
+        text: '今天又在研究区拆解了几块机神兵装甲的残片，金属导流结构比上次测得的还要精密一些。',
+        photo: { place: '武器开发室', desc: '泛着蓝光的以太测绘仪与整齐的工具架' },
+        likers: ['菲奥伦', '莱茵'], likeCount: 7,
+        comments: [{ id: 'mc-seed-xb1-1', author: '丹邦', roleId: 'XB1-CHAR-DUNBAN-001', text: '别只顾着埋头看图纸，记得按时吃晚饭。' }],
+      },
+    ],
+    xb3: [
+      {
+        id: 'mom-seed-xb3-1', roleId: 'XB3-CHAR-NOAH-001', authorName: '诺亚', workId: 'xb3',
+        location: '亚艾提亚·野营地', time: '20分钟前',
+        text: '趁着休整时间擦拭了一遍笛子。风向还算平静，希望今晚营地里的大家都能睡个好觉。',
+        photo: { place: '高地野营地', desc: '篝火余烬旁静静放置的长笛与铁锅' },
+        likers: ['弥央', '优妮'], likeCount: 8,
+        comments: [{ id: 'mc-seed-xb3-1', author: '陆', roleId: 'XB3-CHAR-RIKU-001', text: '玛娜娜刚炖好一锅汤，趁热来盛莫。' }],
+      },
+    ],
+    xbx: [
+      {
+        id: 'mom-seed-xbx-1', roleId: 'XBX-CHAR-ELMA-001', authorName: '艾尔玛', workId: 'xbx',
+        location: 'NLA·BLADE指挥部', time: '18分钟前',
+        text: '原初荒野北侧的探针数据刚传回，整体波动稳定。出外勤前记得核对自己的补给和机偶状态。',
+        photo: null, likers: ['琳', '伊琳娜'], likeCount: 11,
+        comments: [{ id: 'mc-seed-xbx-1', author: '琳', roleId: 'XBX-CHAR-LIN-001', text: '了解！我刚烤完新一批应急营养点心，待会儿带去汇报室！' }],
+      },
+    ],
+    torna: [
+      {
+        id: 'mom-seed-torna-1', roleId: 'TORNA-CHAR-LORA-001', authorName: '劳拉', workId: 'torna',
+        location: '拉斯拉姆·营火旁', time: '25分钟前',
+        text: '趁天气晴好把大家的披风和手套缝补了一遍。只要大伙儿平安同行，再远的路也不觉得累。',
+        photo: { place: '拉斯拉姆草原', desc: '阳光斜照在针线盒与温热药草茶上' },
+        likers: ['阿德尔', '霞'], likeCount: 9, comments: [],
+      },
+    ],
+    fc: [
+      {
+        id: 'mom-seed-fc-1', roleId: 'FC-CHAR-KINO-001', authorName: '奇诺', workId: 'fc',
+        location: '巨神肩·格兰德尔', time: '12分钟前',
+        text: '今天帮复兴队搬运了三大筐工具莫！宁宁说晚饭有加餐，本勇者干劲满满莫！',
+        photo: null, likers: ['泰蕾娅'], likeCount: 6, comments: [],
+      },
+    ],
+    fr: [
+      {
+        id: 'mom-seed-fr-1', roleId: 'FR-CHAR-MATTHEW-001', authorName: '马修', workId: 'fr',
+        location: '9号殖民地营地', time: '8分钟前',
+        text: '今天锻炼完拳法肚子饿得咕咕叫，幸好营地大锅的炖豆子正好出锅，香透了！',
+        photo: { place: '解放者营地', desc: '冒着热气的铁锅炖菜与并排摆放的拳套' },
+        likers: ['尼科尔', 'A'], likeCount: 10,
+        comments: [{ id: 'mc-seed-fr-1', author: '尼科尔', roleId: 'FR-CHAR-NIKOL-001', text: '修好我的小背包零件后我也马上去吃！' }],
+      },
+    ],
+  });
 
   // =========================================================================
   // 4. SCOPED TERMINAL CSS (Dark Obsidian + Feixun Crisp Light + Media Cards)
@@ -757,8 +1287,11 @@
 #${OVERLAY_ID} .xbw-p-inline-row input,#${OVERLAY_ID} .xbw-p-inline-row select{flex:1;min-width:0}
 #${OVERLAY_ID} .xbw-p-inline-row button{flex:none;white-space:nowrap}
 #${OVERLAY_ID} .xbw-p-icon-btn{min-width:32px;min-height:32px;padding:0 9px;border-radius:10px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-btn-text);font-size:12px;font-weight:600;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;line-height:1;white-space:nowrap;flex-shrink:0}
+#${OVERLAY_ID}.is-floating-compare{background:transparent!important;pointer-events:none;align-items:flex-end;justify-content:flex-end;padding:16px 18px}
+#${OVERLAY_ID}.is-floating-compare .xbw-p-shell{pointer-events:auto;width:min(410px,calc(100vw - 24px));height:min(760px,calc(100vh - 32px));box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 1px rgba(52,211,153,.38)}
+#${OVERLAY_ID} .xbw-p-gen-lock-banner{flex:none;padding:6px 12px;background:rgba(245,158,11,.18);border-bottom:1px solid rgba(251,191,36,.42);color:#fde68a;font-size:11.5px;font-weight:700;display:flex;align-items:center;justify-content:space-between;gap:8px;line-height:1.35}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-gen-lock-banner{background:rgba(245,158,11,.16);color:#92400e;border-bottom-color:rgba(217,119,6,.35)}
 #${OVERLAY_ID} .xbw-p-icon-btn.is-compact-act{min-width:0;min-height:30px;padding:0 10px;border-radius:9px;font-size:12px}
-#${OVERLAY_ID} .xbw-p-icon-btn:hover{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.16)}
 #${OVERLAY_ID} .xbw-p-icon-btn.is-accent{border-color:rgba(52,211,153,.5);background:rgba(16,185,129,.2);color:#a7f3d0}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-icon-btn.is-accent{background:#3182ce;border-color:#2b6cb0;color:#ffffff}
 #${OVERLAY_ID} .xbw-p-icon-btn.is-gold{border-color:rgba(251,191,36,.5);background:rgba(245,158,11,.18);color:#fde68a}
@@ -768,11 +1301,8 @@
 #${OVERLAY_ID} .xbw-p-icon-btn:disabled{opacity:.48;cursor:not-allowed}
 #${OVERLAY_ID} .xbw-p-icon-btn.is-wrap{width:100%;max-width:100%;height:auto;min-height:36px;padding:8px 11px;justify-content:flex-start;text-align:left;white-space:normal;line-height:1.45;flex-shrink:1;box-sizing:border-box;overflow-wrap:anywhere}
 #${OVERLAY_ID} .xbw-p-btn{min-height:34px;max-width:100%;padding:7px 12px;border-radius:10px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-btn-text);font-size:12px;font-weight:600;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:5px;line-height:1.4;white-space:normal;text-align:center;box-sizing:border-box;transition:border-color .15s ease,background .15s ease,color .15s ease}
-#${OVERLAY_ID} .xbw-p-btn:hover{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.16);color:var(--xp-text)}
 #${OVERLAY_ID} .xbw-p-btn.is-secondary{border-color:var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-btn-text)}
-#${OVERLAY_ID} .xbw-p-btn.is-secondary:hover{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.16);color:var(--xp-text)}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-btn.is-secondary{background:var(--xp-input-bg);border-color:var(--xp-input-border);color:var(--xp-text)}
-#${OVERLAY_ID}[data-theme="light"] .xbw-p-btn.is-secondary:hover{border-color:#3182ce;background:#e6f2ff;color:#1e3a8a}
 #${OVERLAY_ID} .xbw-p-btn:disabled{opacity:.48;cursor:not-allowed}
 #${OVERLAY_ID} .xbw-p-body{flex:1;min-height:0;display:flex;flex-direction:column;overflow:hidden;position:relative}
 #${OVERLAY_ID} .xbw-p-scroll{flex:1;min-height:0;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:rgba(148,163,184,.35) transparent}
@@ -787,7 +1317,6 @@
 #${OVERLAY_ID} .xbw-p-flush-group{display:flex;flex-direction:column;width:100%}
 #${OVERLAY_ID} .xbw-p-nav{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:7px 8px calc(8px + env(safe-area-inset-bottom,0px));background:var(--xp-nav-bg);border-top:1px solid var(--xp-card-border)}
 #${OVERLAY_ID} .xbw-p-tab{position:relative;min-height:46px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--xp-sub);font-size:11px;font-weight:600;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:4px 2px}
-#${OVERLAY_ID} .xbw-p-tab:hover{color:var(--xp-text);background:rgba(128,138,152,.08)}
 #${OVERLAY_ID} .xbw-p-tab.is-active{color:#6ee7b7;background:rgba(16,185,129,.14);border-color:rgba(52,211,153,.36)}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-tab.is-active{color:#2b6cb0;background:#e6f2ff;border-color:#90cdf4}
 #${OVERLAY_ID} .xbw-p-tab-ico{font-size:15px;line-height:1}
@@ -822,14 +1351,10 @@
 #${OVERLAY_ID} .xbw-p-list-item{position:relative;width:100%;text-align:left;border:none;border-radius:0;background:transparent;padding:11px 14px;min-height:72px;display:flex;align-items:center;gap:12px;cursor:pointer;color:inherit;margin:0;transition:background .15s ease}
 #${OVERLAY_ID} .xbw-p-list-item::after{content:"";position:absolute;left:76px;right:0;bottom:0;height:1px;background:var(--xp-card-border);opacity:.65;pointer-events:none}
 #${OVERLAY_ID} .xbw-p-list-item:last-child::after{display:none}
-#${OVERLAY_ID} .xbw-p-list-item:hover{background:rgba(148,163,184,.10)}
-#${OVERLAY_ID}[data-theme="light"] .xbw-p-list-item:hover{background:rgba(15,23,42,.045)}
 #${OVERLAY_ID} .xbw-p-list-item.is-selected{background:rgba(16,185,129,.12)}
 #${OVERLAY_ID} .xbw-p-flat-row{position:relative;width:100%;padding:10px 14px;min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:10px;background:transparent;border:none;border-radius:0;min-width:0;transition:background .15s ease}
 #${OVERLAY_ID} .xbw-p-flat-row::after{content:"";position:absolute;left:76px;right:0;bottom:0;height:1px;background:var(--xp-card-border);opacity:.65;pointer-events:none}
 #${OVERLAY_ID} .xbw-p-flat-row:last-child::after{display:none}
-#${OVERLAY_ID} .xbw-p-flat-row:hover{background:rgba(148,163,184,.08)}
-#${OVERLAY_ID}[data-theme="light"] .xbw-p-flat-row:hover{background:rgba(15,23,42,.038)}
 #${OVERLAY_ID} .xbw-p-flat-row.is-highlight{background:rgba(16,185,129,.07)}
 #${OVERLAY_ID} .xbw-p-contact-left{flex:1;min-width:0;display:flex;align-items:center;gap:12px;overflow:hidden}
 #${OVERLAY_ID} .xbw-p-row-actions{flex:none;flex-shrink:0;display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap}
@@ -852,7 +1377,6 @@
 #${OVERLAY_ID} .xbw-p-chat-stage.has-chat-wall .xbw-p-chat-msgs>.xbw-p-muted{background:rgba(15,23,42,.64);color:#e2e8f0;padding:8px 10px;border-radius:10px}
 #${OVERLAY_ID} .xbw-p-time-divider,.xbw-log-shell .xbw-p-time-divider{display:flex;justify-content:center;margin:2px 0;user-select:none}
 #${OVERLAY_ID} .xbw-p-time-pill,.xbw-log-shell .xbw-p-time-pill{font-size:11px;color:var(--xp-sub);background:var(--xp-divider-bg);padding:2px 10px;border-radius:999px;cursor:pointer;border:none;font-family:inherit;line-height:1.4}
-#${OVERLAY_ID} .xbw-p-time-pill:hover,.xbw-log-shell .xbw-p-time-pill:hover{background:rgba(74,158,255,.18);color:var(--xp-text)}
 #${OVERLAY_ID} .xbw-p-poke-pill,.xbw-log-shell .xbw-p-poke-pill{display:flex;justify-content:center;margin:2px 0}
 #${OVERLAY_ID} .xbw-p-poke-pill span,.xbw-log-shell .xbw-p-poke-pill span{font-size:11px;color:var(--xp-sub);background:var(--xp-divider-bg);padding:3px 11px;border-radius:999px;text-align:center}
 #${OVERLAY_ID} .xbw-p-msg{display:flex;gap:8px;align-items:flex-start;max-width:100%;position:relative;padding:2px 4px;border-radius:10px}
@@ -869,10 +1393,7 @@
 #${OVERLAY_ID} .xbw-p-msg.is-user .xbw-p-msg-head{flex-direction:row-reverse}
 #${OVERLAY_ID} .xbw-p-msg-sender{font-size:11px;color:var(--xp-sub);padding:0 2px}
 #${OVERLAY_ID} .xbw-p-msg-actions{display:inline-flex;align-items:center;gap:4px;opacity:.72;transition:opacity .15s}
-#${OVERLAY_ID} .xbw-p-msg:hover .xbw-p-msg-actions{opacity:1}
 #${OVERLAY_ID} .xbw-p-msg-act{border:none;background:transparent;color:var(--xp-sub);font-size:10.5px;padding:1px 4px;border-radius:5px;cursor:pointer;font-family:inherit}
-#${OVERLAY_ID} .xbw-p-msg-act:hover{color:#4a9eff;background:rgba(74,158,255,.14)}
-#${OVERLAY_ID} .xbw-p-msg-act.is-del:hover{color:#f87171;background:rgba(239,68,68,.14)}
 #${OVERLAY_ID} .xbw-p-bubble{padding:9px 12px;border-radius:14px;background:var(--xp-bubble-in);border:1px solid var(--xp-bubble-in-bd);color:var(--xp-bubble-in-tx);font-size:13px;line-height:1.5;word-break:break-word;white-space:pre-wrap;display:flex;flex-wrap:wrap;align-items:center;gap:4px}
 #${OVERLAY_ID} .xbw-p-msg.is-user .xbw-p-bubble{background:var(--xp-bubble-out);border-color:var(--xp-bubble-out-bd);color:var(--xp-bubble-out-tx);border-top-right-radius:3px}
 #${OVERLAY_ID} .xbw-p-msg:not(.is-user) .xbw-p-bubble{border-top-left-radius:3px}
@@ -881,13 +1402,11 @@
 #${OVERLAY_ID} .xbw-p-quote,.xbw-log-shell .xbw-p-quote{margin-top:2px;max-width:100%;font-size:11px;line-height:1.4;color:var(--xp-quote-tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;background:transparent;border:none;font-family:inherit}
 #${OVERLAY_ID} .xbw-p-msg.is-user .xbw-p-quote,.xbw-log-row.is-user .xbw-p-quote{padding:1px 8px 1px 2px;border-right:2px solid var(--xp-quote-ln);text-align:right}
 #${OVERLAY_ID} .xbw-p-msg:not(.is-user) .xbw-p-quote,.xbw-log-row:not(.is-user) .xbw-p-quote{padding:1px 2px 1px 8px;border-left:2px solid var(--xp-quote-ln);text-align:left}
-#${OVERLAY_ID} .xbw-p-quote:hover{color:var(--xp-text)}
 #${OVERLAY_ID} .xbw-p-sticker-card,.xbw-inline-sms-card .xbw-p-sticker-card,.xbw-log-shell .xbw-p-sticker-card{width:auto;max-width:100%;padding:2px;border:none;background:transparent;display:inline-flex;flex-direction:column;align-items:center;gap:4px}
 #${OVERLAY_ID} .xbw-p-sticker-card.is-large,.xbw-inline-sms-card .xbw-p-sticker-card.is-large,.xbw-log-shell .xbw-p-sticker-card.is-large{padding:0}
 #${OVERLAY_ID} .xbw-p-sticker-card svg,#${OVERLAY_ID} .xbw-p-sticker-card img,.xbw-inline-sms-card .xbw-p-sticker-card svg,.xbw-inline-sms-card .xbw-p-sticker-card img,.xbw-log-shell .xbw-p-sticker-card svg,.xbw-log-shell .xbw-p-sticker-card img{width:92px;height:92px;max-width:100%;object-fit:contain;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.36));transition:transform .16s cubic-bezier(.22,1,.36,1),filter .16s ease}
 #${OVERLAY_ID} .xbw-p-sticker-card.is-large svg,#${OVERLAY_ID} .xbw-p-sticker-card.is-large img,.xbw-inline-sms-card .xbw-p-sticker-card.is-large svg,.xbw-inline-sms-card .xbw-p-sticker-card.is-large img,.xbw-log-shell .xbw-p-sticker-card.is-large svg,.xbw-log-shell .xbw-p-sticker-card.is-large img{width:108px;height:108px;max-width:100%}
 #${OVERLAY_ID} .xbw-p-sticker-card svg,.xbw-inline-sms-card .xbw-p-sticker-card svg,.xbw-log-shell .xbw-p-sticker-card svg{border-radius:12px}
-#${OVERLAY_ID} .xbw-p-sticker-card:hover svg,#${OVERLAY_ID} .xbw-p-sticker-card:hover img,.xbw-inline-sms-card .xbw-p-sticker-card:hover svg,.xbw-inline-sms-card .xbw-p-sticker-card:hover img,.xbw-log-shell .xbw-p-sticker-card:hover svg,.xbw-log-shell .xbw-p-sticker-card:hover img{transform:translateY(-2px) scale(1.05)}
 #${OVERLAY_ID} .xbw-p-sticker-inline,.xbw-inline-sms-card .xbw-p-sticker-inline,.xbw-log-shell .xbw-p-sticker-inline{display:inline-flex;align-items:center;gap:3px;vertical-align:middle}
 #${OVERLAY_ID} .xbw-p-sticker-inline svg,#${OVERLAY_ID} .xbw-p-sticker-inline img,.xbw-inline-sms-card .xbw-p-sticker-inline svg,.xbw-inline-sms-card .xbw-p-sticker-inline img,.xbw-log-shell .xbw-p-sticker-inline svg,.xbw-log-shell .xbw-p-sticker-inline img{width:28px;height:28px;object-fit:contain;display:block;filter:drop-shadow(0 1px 3px rgba(0,0,0,.28))}
 #${OVERLAY_ID} .xbw-p-sticker-inline svg,.xbw-inline-sms-card .xbw-p-sticker-inline svg,.xbw-log-shell .xbw-p-sticker-inline svg{border-radius:6px}
@@ -924,7 +1443,6 @@
 #${OVERLAY_ID} textarea.xbw-p-input::placeholder{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #${OVERLAY_ID} .xbw-p-plus-drawer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:8px 5px;border-radius:12px;background:var(--xp-card-bg);border:1px solid var(--xp-card-border)}
 #${OVERLAY_ID} .xbw-p-plus-tile{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 4px;border:none;border-radius:10px;background:transparent;color:var(--xp-text);cursor:pointer;font-size:11px;font-family:inherit}
-#${OVERLAY_ID} .xbw-p-plus-tile:hover{background:rgba(74,158,255,.12);color:#4a9eff}
 #${OVERLAY_ID} .xbw-p-plus-ico{width:38px;height:38px;border-radius:12px;background:var(--xp-input-bg);border:1px solid var(--xp-input-border);display:flex;align-items:center;justify-content:center;font-size:17px}
 #${OVERLAY_ID} .xbw-p-mini-sheet{padding:9px;border-radius:12px;background:var(--xp-card-bg);border:1px solid var(--xp-card-border);display:flex;flex-direction:column;gap:7px}
 #${OVERLAY_ID} .xbw-p-send-btn{position:relative}
@@ -932,10 +1450,8 @@
 #${OVERLAY_ID} .xbw-p-sticker-tray{max-height:196px;overflow-y:auto;padding:8px;border-radius:12px;background:var(--xp-input-bg);border:1px solid var(--xp-card-border);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 #${OVERLAY_ID} .xbw-p-sticker-pick{border:1px solid var(--xp-card-border);background:rgba(15,23,42,.36);border-radius:11px;padding:6px 4px 5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--xp-sub);font-size:10px;min-width:0;transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .15s ease,background-color .15s ease,color .15s ease}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-sticker-pick{background:rgba(248,250,252,.85)}
-#${OVERLAY_ID} .xbw-p-sticker-pick:hover{border-color:#34d399;background:rgba(16,185,129,.14);color:var(--xp-text);transform:translateY(-1px)}
 #${OVERLAY_ID} .xbw-p-sticker-pick:active{transform:scale(.96)}
 #${OVERLAY_ID} .xbw-p-sticker-pick svg,#${OVERLAY_ID} .xbw-p-sticker-pick img{width:50px;height:50px;object-fit:contain;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.3));transition:transform .16s cubic-bezier(.22,1,.36,1)}
-#${OVERLAY_ID} .xbw-p-sticker-pick:hover svg,#${OVERLAY_ID} .xbw-p-sticker-pick:hover img{transform:scale(1.1) translateY(-1px)}
 #${OVERLAY_ID} .xbw-p-sticker-pick svg{border-radius:8px}
 #${OVERLAY_ID} .xbw-p-sticker-pick span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #${OVERLAY_ID} .xbw-p-gacha-stage{border-radius:16px;padding:14px;border:1px solid rgba(56,189,248,.34);background:radial-gradient(circle at 50% 25%,rgba(56,189,248,.2),rgba(15,23,42,.95) 70%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:relative;overflow:hidden;color:#f1f5f9}
@@ -959,7 +1475,6 @@
 #${FLOATING_BALL_ID}.is-compact{width:46px;height:46px}
 #${FLOATING_BALL_ID}[hidden]{display:none!important}
 #${FLOATING_BALL_ID}[data-theme="light"]{background:rgba(255,255,255,.94);border-color:rgba(74,158,255,.6);color:#2b6cb0;box-shadow:0 6px 20px rgba(15,23,42,.18)}
-#${FLOATING_BALL_ID}:hover{transform:scale(1.06);box-shadow:0 8px 24px rgba(52,211,153,.35)}
 #${FLOATING_BALL_ID}.is-busy .xbw-p-ball-core{animation:xbwBallPulse 1.1s ease-in-out infinite}
 @keyframes xbwBallPulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.45;transform:scale(.9)}}
 #${FLOATING_BALL_ID} .xbw-p-ball-core{width:28px;height:28px;display:flex;align-items:center;justify-content:center;pointer-events:none}
@@ -982,7 +1497,6 @@
 .xbw-inline-sms-title{font-size:13.5px;font-weight:700;color:var(--xs-text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .xbw-inline-sms-sub{font-size:11px;color:var(--xs-sub)}
 .xbw-inline-sms-jump{flex-shrink:0;padding:4px 10px;border-radius:999px;border:1px solid rgba(74,158,255,.42);background:rgba(74,158,255,.12);color:#4a9eff;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit}
-.xbw-inline-sms-jump:hover{background:rgba(74,158,255,.22);border-color:rgba(74,158,255,.68)}
 .xbw-inline-sms-tag{flex-shrink:0;font-size:11px;color:var(--xs-sub);padding:2px 8px;border-radius:999px;border:1px solid var(--xs-border)}
 .xbw-inline-sms-body{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
 .xbw-inline-sms-stamp{align-self:center;font-size:10.5px;color:var(--xs-sub);background:rgba(128,138,152,.14);padding:1px 9px;border-radius:999px}
@@ -1012,7 +1526,6 @@
 .xbw-log-shell.is-collapsed .xbw-log-collapsed-preview{display:block}
 .xbw-log-actions{display:inline-flex;align-items:center;gap:5px;flex:none}
 .xbw-log-act-btn{width:26px;height:26px;border-radius:8px;border:1px solid var(--xp-border);background:transparent;color:var(--xp-sub);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:0}
-.xbw-log-act-btn:hover{color:#4a9eff;border-color:#4a9eff}
 .xbw-log-shell.is-collapsed .xbw-log-body-wrap{display:none}
 .xbw-log-tabs-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;overflow-x:auto;background:var(--xp-head-solid);border-bottom:1px solid var(--xp-border);scrollbar-width:thin}
 .xbw-log-tab{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;border:1px solid var(--xp-border);background:transparent;color:var(--xp-text);font-size:11.5px;font-weight:600;cursor:pointer;white-space:nowrap;font-family:inherit}
@@ -1047,11 +1560,8 @@
 .xbw-p-transfer-actions{display:flex;gap:6px;padding:7px 10px;background:rgba(15,23,42,.26);border-top:1px solid rgba(255,255,255,.16)}
 [data-theme="light"] .xbw-p-transfer-actions{background:#fff8f0;border-top-color:rgba(238,136,34,.22)}
 .xbw-p-transfer-btn{flex:1;min-height:28px;padding:4px 8px;border-radius:8px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.18);color:#ffffff;font:700 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:background .12s ease}
-.xbw-p-transfer-btn:hover{background:rgba(255,255,255,.32)}
 .xbw-p-transfer-btn.is-accept{background:#07c160;border-color:#07c160;color:#ffffff}
-.xbw-p-transfer-btn.is-accept:hover{background:#06ad56}
 [data-theme="light"] .xbw-p-transfer-btn:not(.is-accept){background:#ffffff;border-color:#d6b089;color:#8a521b}
-[data-theme="light"] .xbw-p-transfer-btn:not(.is-accept):hover{background:#fef3e6}
 #${OVERLAY_ID} .xbw-p-tx-cur-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #${OVERLAY_ID} .xbw-p-tx-cur-btn{min-height:32px;padding:5px 8px;border-radius:8px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-text);font:700 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:border-color .12s ease,background .12s ease}
 #${OVERLAY_ID} .xbw-p-tx-cur-btn.is-active{border-color:#f59e0b;background:rgba(245,158,11,.2);color:#fbbf24}
@@ -1061,11 +1571,9 @@
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-tx-bal-val{color:#b45309}
 #${OVERLAY_ID} .xbw-p-tx-quick-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #${OVERLAY_ID} .xbw-p-tx-quick-btn{min-height:32px;padding:5px 8px;border-radius:8px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-text);font:700 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums}
-#${OVERLAY_ID} .xbw-p-tx-quick-btn:hover{border-color:#f59e0b;color:#f59e0b}
 #${OVERLAY_ID} .xbw-p-gacha-shard-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.42);color:#7dd3fc;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-gacha-shard-pill{background:rgba(14,165,233,.12);border-color:rgba(14,165,233,.36);color:#0369a1}
 #${OVERLAY_ID} .xbw-p-icon-btn.is-transfer{background:linear-gradient(135deg,#fa9d3b,#ea7c16);border-color:#f59e0b;color:#ffffff}
-#${OVERLAY_ID} .xbw-p-icon-btn.is-transfer:hover{filter:brightness(1.06)}
 /* Smartphone OS Home Screen, Light Home Gesture Nav & Custom Wallpapers */
 #${OVERLAY_ID} .xbw-p-wall-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
 #${OVERLAY_ID} .xbw-p-wall-img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
@@ -1077,7 +1585,6 @@
 #${OVERLAY_ID} .xbw-p-icon-btn.is-home-btn{min-width:0;min-height:28px;padding:0 8px;border-radius:9px;font-size:11.5px}
 #${OVERLAY_ID} .xbw-p-nav.is-home-bar{display:flex;align-items:center;justify-content:center;padding:5px 12px calc(7px + env(safe-area-inset-bottom,0px));background:var(--xp-nav-bg);border-top:1px solid var(--xp-card-border)}
 #${OVERLAY_ID} .xbw-p-home-pill{display:inline-flex;flex-direction:column;align-items:center;gap:3px;padding:4px 24px;border:none;border-radius:999px;background:transparent;color:var(--xp-sub);cursor:pointer;font-family:inherit;transition:color .15s ease,background .15s ease}
-#${OVERLAY_ID} .xbw-p-home-pill:hover{color:var(--xp-text);background:rgba(148,163,184,.12)}
 #${OVERLAY_ID} .xbw-p-home-bar-line{width:68px;height:4px;border-radius:999px;background:currentColor;opacity:.58}
 #${OVERLAY_ID} .xbw-p-home-pill-label{font-size:10.5px;font-weight:600;line-height:1.1}
 #${OVERLAY_ID} .xbw-p-home-scroll{padding:14px 14px 16px;gap:16px}
@@ -1089,21 +1596,23 @@
 #${OVERLAY_ID} .xbw-p-home-loc{font-size:11.5px;color:var(--xp-sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #${OVERLAY_ID} .xbw-p-home-w-chips{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 #${OVERLAY_ID} .xbw-p-home-w-chips button.xbw-p-pill{cursor:pointer;font-family:inherit}
-#${OVERLAY_ID} .xbw-p-home-w-chips button.xbw-p-pill:hover{border-color:#34d399}
 #${OVERLAY_ID} .xbw-p-app-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;padding:6px 2px}
 #${OVERLAY_ID} .xbw-p-app-grid.is-five-apps{grid-template-columns:repeat(6,minmax(0,1fr))}
 #${OVERLAY_ID} .xbw-p-app-grid.is-five-apps .xbw-p-app-tile{grid-column:span 2}
 #${OVERLAY_ID} .xbw-p-app-grid.is-five-apps .xbw-p-app-tile:nth-child(4){grid-column:2/span 2}
 #${OVERLAY_ID} .xbw-p-app-grid.is-five-apps .xbw-p-app-tile:nth-child(5){grid-column:4/span 2}
+#${OVERLAY_ID} .xbw-p-app-grid.is-seven-apps{grid-template-columns:repeat(6,minmax(0,1fr))}
+#${OVERLAY_ID} .xbw-p-app-grid.is-seven-apps .xbw-p-app-tile{grid-column:span 2}
+#${OVERLAY_ID} .xbw-p-app-grid.is-seven-apps .xbw-p-app-tile:nth-child(7){grid-column:3/span 2}
 #${OVERLAY_ID} .xbw-p-toggle-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
 #${OVERLAY_ID} .xbw-p-toggle-title{font-size:12.5px;font-weight:700;color:var(--xp-text);line-height:1.35}
 #${OVERLAY_ID} .xbw-p-app-tile{border:none;background:transparent;padding:4px 2px;border-radius:14px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;font-family:inherit;transition:transform .16s cubic-bezier(.22,1,.36,1)}
 #${OVERLAY_ID} .xbw-p-app-icon{position:relative;width:58px;height:58px;border-radius:17px;display:flex;align-items:center;justify-content:center;color:#f8fafc;border:1px solid rgba(255,255,255,.22);box-shadow:0 10px 22px rgba(0,0,0,.34),inset 0 1px 0 rgba(255,255,255,.28);backdrop-filter:blur(10px);transition:transform .16s cubic-bezier(.22,1,.36,1),border-color .16s ease}
-#${OVERLAY_ID} .xbw-p-app-tile:hover .xbw-p-app-icon{transform:translateY(-2px) scale(1.04);border-color:rgba(52,211,153,.58)}
 #${OVERLAY_ID} .xbw-p-app-tile:active{transform:scale(.95)}
 #${OVERLAY_ID} .xbw-p-app-tile.is-app-msg .xbw-p-app-icon{background:linear-gradient(145deg,rgba(16,185,129,.86),rgba(5,150,105,.92))}
 #${OVERLAY_ID} .xbw-p-app-tile.is-app-contact .xbw-p-app-icon{background:linear-gradient(145deg,rgba(56,189,248,.84),rgba(37,99,235,.9))}
 #${OVERLAY_ID} .xbw-p-app-tile.is-app-forum .xbw-p-app-icon{background:linear-gradient(145deg,rgba(139,92,246,.84),rgba(79,70,229,.92))}
+#${OVERLAY_ID} .xbw-p-app-tile.is-app-bounty .xbw-p-app-icon{background:linear-gradient(145deg,rgba(249,115,22,.88),rgba(217,119,6,.94))}
 #${OVERLAY_ID} .xbw-p-app-tile.is-app-gacha .xbw-p-app-icon{background:linear-gradient(145deg,rgba(245,158,11,.86),rgba(217,119,6,.92))}
 #${OVERLAY_ID} .xbw-p-app-tile.is-app-wall .xbw-p-app-icon{background:linear-gradient(145deg,rgba(244,114,182,.84),rgba(219,39,119,.9))}
 #${OVERLAY_ID} .xbw-p-app-tile.is-app-set .xbw-p-app-icon{background:linear-gradient(145deg,rgba(71,85,105,.88),rgba(30,41,59,.94))}
@@ -1120,7 +1629,6 @@
 #${OVERLAY_ID} .xbw-p-wall-preview-sub{font-size:10.5px;color:rgba(226,232,240,.92);text-shadow:0 1px 3px rgba(0,0,0,.78)}
 #${OVERLAY_ID} .xbw-p-wall-presets{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #${OVERLAY_ID} .xbw-p-wall-preset{border:1px solid var(--xp-card-border);background:var(--xp-btn-bg);border-radius:10px;padding:4px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0;color:var(--xp-sub);font-size:10.5px;font-family:inherit;transition:border-color .15s ease,background .15s ease}
-#${OVERLAY_ID} .xbw-p-wall-preset:hover{border-color:rgba(52,211,153,.55)}
 #${OVERLAY_ID} .xbw-p-wall-preset.is-active{border-color:#34d399;background:rgba(16,185,129,.14);color:var(--xp-text)}
 #${OVERLAY_ID} .xbw-p-wall-thumb{width:100%;height:42px;border-radius:7px;overflow:hidden;display:block;background:linear-gradient(135deg,#0f172a 0%,#1e293b 55%,#064e3b 100%)}
 #${OVERLAY_ID} .xbw-p-wall-thumb img{width:100%;height:100%;object-fit:cover;display:block}
@@ -1166,8 +1674,81 @@
 #${OVERLAY_ID} .xbw-p-pull-btn{min-height:48px;padding:6px 5px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;line-height:1.2;text-align:center;white-space:normal}
 #${OVERLAY_ID} .xbw-p-pull-btn small{font-size:10px;opacity:.88;font-weight:600}
 #${OVERLAY_ID} .xbw-p-app-badge.is-milestone{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+/* v0.19.0 Bounties, Forum Bottom Drawer, Companion Moments, Transfer Pending Ask & Mobile Ergonomics */
+#${OVERLAY_ID} .xbw-p-forum-mode-tabs,#${OVERLAY_ID} .xbw-p-bounty-subtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#${OVERLAY_ID} .xbw-p-bounty-subtabs{grid-template-columns:repeat(3,minmax(0,1fr))}
+#${OVERLAY_ID} .xbw-p-forum-mode-btn,#${OVERLAY_ID} .xbw-p-bounty-tab{min-height:36px;padding:6px 8px;border-radius:10px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-sub);font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;font-family:inherit;white-space:nowrap}
+#${OVERLAY_ID} .xbw-p-forum-mode-btn.is-active,#${OVERLAY_ID} .xbw-p-bounty-tab.is-active{border-color:#34d399;background:rgba(16,185,129,.16);color:#a7f3d0}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-forum-mode-btn.is-active,#${OVERLAY_ID}[data-theme="light"] .xbw-p-bounty-tab.is-active{border-color:#2b6cb0;background:#e6f2ff;color:#1e40af}
+#${OVERLAY_ID} .xbw-p-forum-drawer{flex:none;padding:9px 12px;background:var(--xp-head-solid);border-top:1px solid var(--xp-card-border);display:flex;flex-direction:column;gap:7px}
+#${OVERLAY_ID} .xbw-p-forum-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;font-weight:700;color:var(--xp-text)}
+#${OVERLAY_ID} .xbw-p-bounty-stage-list{display:flex;flex-direction:column;gap:5px;padding-left:2px}
+#${OVERLAY_ID} .xbw-p-bounty-stage{font-size:12px;line-height:1.45;color:var(--xp-text);padding:5px 8px;border-radius:8px;background:var(--xp-input-bg);border-left:2.5px solid #f59e0b}
+#${OVERLAY_ID} .xbw-p-bounty-receipt{font-size:11px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;color:#6ee7b7;background:rgba(16,185,129,.12);border:1px solid rgba(52,211,153,.35);padding:5px 8px;border-radius:8px;word-break:break-all}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-bounty-receipt{color:#047857;background:rgba(16,185,129,.1)}
+#${OVERLAY_ID} .xbw-p-moment-card{background:var(--xp-card-bg);border:1px solid var(--xp-card-border);border-radius:14px;padding:11px 12px;display:flex;flex-direction:column;gap:8px;animation:xbwViewFadeIn .18s ease-out}
+#${OVERLAY_ID} .xbw-p-moment-head{display:flex;align-items:center;gap:10px;min-width:0}
+#${OVERLAY_ID} .xbw-p-moment-likes{padding:5px 8px;border-radius:8px;background:rgba(244,114,182,.09);border:1px solid rgba(244,114,182,.22);font-size:11.5px;color:var(--xp-text);line-height:1.4}
+.xbw-p-transfer-btn.is-ask{background:rgba(56,189,248,.22);border-color:rgba(125,211,252,.5);color:#ffffff}
+[data-theme="light"] .xbw-p-transfer-btn.is-ask{background:#eff6ff;border-color:#93c5fd;color:#1d4ed8}
+@keyframes xbwViewFadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+#${OVERLAY_ID} .xbw-p-body > .xbw-p-scroll{animation:xbwViewFadeIn .16s ease-out}
+@media (hover:hover){
+  #${OVERLAY_ID} .xbw-p-icon-btn:hover{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.16)}
+  #${OVERLAY_ID} .xbw-p-btn:hover,#${OVERLAY_ID} .xbw-p-btn.is-secondary:hover{border-color:rgba(52,211,153,.55);background:rgba(16,185,129,.16);color:var(--xp-text)}
+  #${OVERLAY_ID}[data-theme="light"] .xbw-p-btn.is-secondary:hover{border-color:#3182ce;background:#e6f2ff;color:#1e3a8a}
+  #${OVERLAY_ID} .xbw-p-tab:hover{color:var(--xp-text);background:rgba(128,138,152,.08)}
+  #${OVERLAY_ID} .xbw-p-list-item:hover{background:rgba(148,163,184,.10)}
+  #${OVERLAY_ID}[data-theme="light"] .xbw-p-list-item:hover{background:rgba(15,23,42,.045)}
+  #${OVERLAY_ID} .xbw-p-flat-row:hover{background:rgba(148,163,184,.08)}
+  #${OVERLAY_ID}[data-theme="light"] .xbw-p-flat-row:hover{background:rgba(15,23,42,.038)}
+  #${OVERLAY_ID} .xbw-p-time-pill:hover,.xbw-log-shell .xbw-p-time-pill:hover{background:rgba(74,158,255,.18);color:var(--xp-text)}
+  #${OVERLAY_ID} .xbw-p-msg:hover .xbw-p-msg-actions{opacity:1}
+  #${OVERLAY_ID} .xbw-p-msg-act:hover{color:#4a9eff;background:rgba(74,158,255,.14)}
+  #${OVERLAY_ID} .xbw-p-msg-act.is-del:hover{color:#f87171;background:rgba(239,68,68,.14)}
+  #${OVERLAY_ID} .xbw-p-quote:hover{color:var(--xp-text)}
+  #${OVERLAY_ID} .xbw-p-plus-tile:hover{background:rgba(74,158,255,.12);color:#4a9eff}
+  #${OVERLAY_ID} .xbw-p-app-tile:hover .xbw-p-app-icon{transform:translateY(-2px) scale(1.04);border-color:rgba(52,211,153,.58)}
+  #${OVERLAY_ID} .xbw-p-home-pill:hover{color:var(--xp-text);background:rgba(148,163,184,.12)}
+  #${OVERLAY_ID} .xbw-p-home-w-chips button.xbw-p-pill:hover{border-color:#34d399}
+  #${OVERLAY_ID} .xbw-p-wall-preset:hover{border-color:rgba(52,211,153,.55)}
+  #${OVERLAY_ID} .xbw-p-bounty-tab:hover,#${OVERLAY_ID} .xbw-p-forum-mode-btn:hover{border-color:rgba(52,211,153,.48);color:var(--xp-text)}
+  #${OVERLAY_ID} .xbw-p-sticker-pick:hover{border-color:#34d399;background:rgba(16,185,129,.14);color:var(--xp-text);transform:translateY(-1px)}
+  #${OVERLAY_ID} .xbw-p-sticker-pick:hover svg,#${OVERLAY_ID} .xbw-p-sticker-pick:hover img{transform:scale(1.1) translateY(-1px)}
+  #${OVERLAY_ID} .xbw-p-sticker-card:hover svg,#${OVERLAY_ID} .xbw-p-sticker-card:hover img,.xbw-inline-sms-card .xbw-p-sticker-card:hover svg,.xbw-inline-sms-card .xbw-p-sticker-card:hover img,.xbw-log-shell .xbw-p-sticker-card:hover svg,.xbw-log-shell .xbw-p-sticker-card:hover img{transform:translateY(-2px) scale(1.05)}
+  #${FLOATING_BALL_ID}:hover{transform:scale(1.06);box-shadow:0 8px 24px rgba(52,211,153,.35)}
+  .xbw-inline-sms-jump:hover{background:rgba(74,158,255,.22);border-color:rgba(74,158,255,.68)}
+  .xbw-log-act-btn:hover{color:#4a9eff;border-color:#4a9eff}
+  #${OVERLAY_ID} .xbw-p-tx-quick-btn:hover{border-color:#f59e0b;color:#f59e0b}
+  #${OVERLAY_ID} .xbw-p-icon-btn.is-transfer:hover{filter:brightness(1.06)}
+  .xbw-p-transfer-btn:hover{background:rgba(255,255,255,.32)}
+  .xbw-p-transfer-btn.is-accept:hover{background:#06ad56}
+  .xbw-p-transfer-btn.is-ask:hover{background:rgba(56,189,248,.34)}
+  [data-theme="light"] .xbw-p-transfer-btn:not(.is-accept):not(.is-ask):hover{background:#fef3e6}
+}
+@media (hover:none) and (pointer:coarse){
+  #${OVERLAY_ID} .xbw-p-shell.has-home-wall .xbw-p-statusbar{backdrop-filter:none;background:rgba(10,15,28,.90)}
+  #${OVERLAY_ID}[data-theme="light"] .xbw-p-shell.has-home-wall .xbw-p-statusbar{background:rgba(255,255,255,.94)}
+  #${OVERLAY_ID} .xbw-p-home-widget{backdrop-filter:none;background:rgba(15,23,42,.92)}
+  #${OVERLAY_ID}[data-theme="light"] .xbw-p-home-widget{background:rgba(255,255,255,.95)}
+  #${OVERLAY_ID} .xbw-p-home-footer{backdrop-filter:none;background:rgba(15,23,42,.90)}
+  #${OVERLAY_ID}[data-theme="light"] .xbw-p-home-footer{background:rgba(255,255,255,.95)}
+  #${OVERLAY_ID} .xbw-p-app-icon{backdrop-filter:none}
+}
+@media (max-width:768px){
+  #${OVERLAY_ID} .xbw-p-compare-btn{display:none!important}
+}
+@media (max-width:560px){
+  #${OVERLAY_ID} .xbw-p-modal-sheet{position:fixed!important;left:0!important;right:0!important;bottom:0!important;top:auto!important;margin:0!important;max-height:76vh;overflow-y:auto;border-radius:18px 18px 0 0!important;z-index:20;box-shadow:0 -10px 32px rgba(0,0,0,.6)!important;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:440px){
+  #${OVERLAY_ID} .xbw-p-icon-btn,#${OVERLAY_ID} .xbw-p-btn,#${OVERLAY_ID} .xbw-p-tab,#${OVERLAY_ID} .xbw-p-gacha-subtab,#${OVERLAY_ID} .xbw-p-bounty-tab,#${OVERLAY_ID} .xbw-p-forum-mode-btn,.xbw-p-transfer-btn{min-width:44px;min-height:44px}
+  #${OVERLAY_ID} .xbw-p-home-pill,#${OVERLAY_ID} .xbw-p-plus-tile,#${OVERLAY_ID} .xbw-p-choice,#${OVERLAY_ID} .xbw-p-step-btn{min-width:44px;min-height:44px}
+  #${OVERLAY_ID} .xbw-p-msg-act{min-height:36px;padding:4px 8px}
+  #${OVERLAY_ID} .xbw-p-row-actions{flex-wrap:wrap}
+}
 @media (prefers-reduced-motion:reduce){
-  #${OVERLAY_ID} .xbw-p-crystal-orb.is-pulsing,#${OVERLAY_ID} .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-crystal-wrap.is-pulsing .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-shell.is-poke-shake,#${OVERLAY_ID} .xbw-p-msg.is-jump-highlight,#${FLOATING_BALL_ID}.is-busy .xbw-p-ball-core{animation:none!important}
+  #${OVERLAY_ID} .xbw-p-crystal-orb.is-pulsing,#${OVERLAY_ID} .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-crystal-wrap.is-pulsing .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-shell.is-poke-shake,#${OVERLAY_ID} .xbw-p-msg.is-jump-highlight,#${FLOATING_BALL_ID}.is-busy .xbw-p-ball-core,#${OVERLAY_ID} .xbw-p-moment-card,#${OVERLAY_ID} .xbw-p-body > .xbw-p-scroll{animation:none!important}
   #${OVERLAY_ID} .xbw-p-sticker-pick,#${OVERLAY_ID} .xbw-p-sticker-pick svg,#${OVERLAY_ID} .xbw-p-sticker-pick img,#${OVERLAY_ID} .xbw-p-sticker-card svg,#${OVERLAY_ID} .xbw-p-sticker-card img,.xbw-inline-sms-card .xbw-p-sticker-card svg,.xbw-inline-sms-card .xbw-p-sticker-card img,.xbw-log-shell .xbw-p-sticker-card svg,.xbw-log-shell .xbw-p-sticker-card img,#${OVERLAY_ID} .xbw-p-app-tile,#${OVERLAY_ID} .xbw-p-app-icon{transition:none!important;transform:none!important}
 }
 `;
@@ -1221,6 +1802,7 @@
     return {
       theme: 'dark', // 'dark' | 'light'
       floatingBallEnabled: true,
+      floatingCompareMode: false,
       ballPos: null,
       ballPosDesktop: null,
       ballPosMobile: null,
@@ -1237,6 +1819,7 @@
         return {
           theme: parsed.theme === 'light' ? 'light' : 'dark',
           floatingBallEnabled: parsed.floatingBallEnabled !== false,
+          floatingCompareMode: parsed.floatingCompareMode === true,
           ballPos: legacyPos,
           ballPosDesktop: normalizeSavedBallPos(parsed.ballPosDesktop) || legacyPos,
           ballPosMobile: normalizeSavedBallPos(parsed.ballPosMobile),
@@ -1251,6 +1834,7 @@
     phonePrefs = { ...defaultPhonePrefs(), ...(next || {}) };
     phonePrefs.theme = phonePrefs.theme === 'light' ? 'light' : 'dark';
     phonePrefs.floatingBallEnabled = phonePrefs.floatingBallEnabled !== false;
+    phonePrefs.floatingCompareMode = phonePrefs.floatingCompareMode === true;
     phonePrefs.logDefaultCollapsed = phonePrefs.logDefaultCollapsed !== false;
     phonePrefs.ballPos = normalizeSavedBallPos(phonePrefs.ballPos);
     phonePrefs.ballPosDesktop = normalizeSavedBallPos(phonePrefs.ballPosDesktop);
@@ -1262,6 +1846,19 @@
       scheduleHostConfigSync();
     }
     return phonePrefs;
+  }
+
+  function isFloatingCompareMode() {
+    return Boolean(phonePrefs?.floatingCompareMode === true);
+  }
+
+  function setFloatingCompareMode(enabled) {
+    savePhonePrefs({ ...phonePrefs, floatingCompareMode: Boolean(enabled) });
+    if (uiState.open) {
+      syncOverlayViewport();
+      renderPhone();
+    }
+    return isFloatingCompareMode();
   }
 
   /** Validate Canvas-compressed raster image data URLs strictly (never SVG/HTML). */
@@ -2790,8 +3387,48 @@
     return Math.abs(hash) % SAVE_SEED_GROUPS.length;
   }
 
+  function cloneStarterBounties(workId = 'xb2') {
+    const cleanWork = BOUNTY_WORK_CONFIG[workId] ? workId : 'xb2';
+    const cfg = BOUNTY_WORK_CONFIG[cleanWork] || BOUNTY_WORK_CONFIG.xb2;
+    const pools = Array.isArray(cfg?.pools) ? cfg.pools : [];
+    return pools.map(item => ({
+      ...item,
+      workId: cleanWork,
+      status: 'available',
+      stages: Array.isArray(item.stages) ? [...item.stages] : [],
+      rewardItems: Array.isArray(item.rewardItems) ? item.rewardItems.map(it => ({ ...it })) : [],
+    }));
+  }
+
+  function createEmptyBountyState(workId = 'xb2') {
+    const cleanWork = BOUNTY_WORK_CONFIG[workId] ? workId : 'xb2';
+    return {
+      workId: cleanWork,
+      pool: cloneStarterBounties(cleanWork),
+      active: [],
+      completed: [],
+      settledLocks: {},
+      refreshSeed: 0,
+    };
+  }
+
+  function cloneStarterMoments(workId = 'xb2') {
+    const cleanWork = MOMENT_STARTER_BY_WORK[workId] ? workId : 'xb2';
+    const list = MOMENT_STARTER_BY_WORK[cleanWork] || MOMENT_STARTER_BY_WORK.xb2 || [];
+    return list.map(m => ({
+      ...m,
+      workId: cleanWork,
+      likers: Array.isArray(m.likers) ? [...m.likers] : [],
+      likeCount: Number.isFinite(Number(m.likeCount)) ? Math.max(0, Math.round(Number(m.likeCount))) : (Array.isArray(m.likers) ? m.likers.length : 0),
+      comments: Array.isArray(m.comments) ? m.comments.map(c => ({ ...c })) : [],
+      photo: m.photo ? { ...m.photo } : null,
+      playerLiked: Boolean(m.playerLiked),
+    }));
+  }
+
   function createEmptyPhoneState(workId = 'xb2') {
-    const cfg = FORUM_WORK_CONFIG[workId] || FORUM_WORK_CONFIG.xb2;
+    const cleanWork = FORUM_WORK_CONFIG[workId] ? workId : 'xb2';
+    const cfg = FORUM_WORK_CONFIG[cleanWork] || FORUM_WORK_CONFIG.xb2;
     return {
       schemaVersion: 2,
       syncToStoryEnabled: true,
@@ -2800,8 +3437,14 @@
       chats: {},
       groups: {},
       forum: {
-        workId,
+        workId: cleanWork,
         posts: (cfg.starterPosts || []).map(p => ({ ...p, comments: [...(p.comments || [])] })),
+        seenSeedHashes: [],
+      },
+      bounties: createEmptyBountyState(cleanWork),
+      moments: {
+        workId: cleanWork,
+        items: cloneStarterMoments(cleanWork),
       },
       gacha: {
         seedGroupIndex: hashSeedGroup(currentChatKey()),
@@ -2836,6 +3479,10 @@
   function normalizePhoneState(raw, workId) {
     const base = createEmptyPhoneState(workId);
     if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return base;
+    const rawBounty = raw.bounties && typeof raw.bounties === 'object' ? raw.bounties : null;
+    const bountyWork = rawBounty?.workId && BOUNTY_WORK_CONFIG[rawBounty.workId] ? rawBounty.workId : base.bounties.workId;
+    const rawMoments = raw.moments && typeof raw.moments === 'object' ? raw.moments : null;
+    const momentWork = rawMoments?.workId && MOMENT_STARTER_BY_WORK[rawMoments.workId] ? rawMoments.workId : base.moments.workId;
     const out = {
       ...base,
       ...raw,
@@ -2849,8 +3496,27 @@
         ? {
           workId: raw.forum.workId || workId,
           posts: Array.isArray(raw.forum.posts) && raw.forum.posts.length ? raw.forum.posts : base.forum.posts,
+          seenSeedHashes: Array.isArray(raw.forum.seenSeedHashes) ? [...new Set(raw.forum.seenSeedHashes)].slice(-160) : [],
         }
         : base.forum,
+      bounties: rawBounty
+        ? {
+          workId: bountyWork,
+          pool: Array.isArray(rawBounty.pool) ? rawBounty.pool.map(b => ({ ...b })) : cloneStarterBounties(bountyWork),
+          active: Array.isArray(rawBounty.active) ? rawBounty.active.map(b => ({ ...b })) : [],
+          completed: Array.isArray(rawBounty.completed) ? rawBounty.completed.slice(0, 60).map(b => ({ ...b })) : [],
+          settledLocks: rawBounty.settledLocks && typeof rawBounty.settledLocks === 'object' ? { ...rawBounty.settledLocks } : {},
+          refreshSeed: Number.isFinite(Number(rawBounty.refreshSeed)) ? Math.max(0, Math.round(Number(rawBounty.refreshSeed))) : 0,
+        }
+        : base.bounties,
+      moments: rawMoments
+        ? {
+          workId: momentWork,
+          items: Array.isArray(rawMoments.items) && rawMoments.items.length
+            ? rawMoments.items.map(m => ({ ...m }))
+            : cloneStarterMoments(momentWork),
+        }
+        : base.moments,
       gacha: {
         ...base.gacha,
         ...(raw.gacha && typeof raw.gacha === 'object' ? raw.gacha : {}),
@@ -2890,6 +3556,26 @@
   let promptPresetStore = loadPromptPresetStore();
   let lastLlmDebug = null;
   let phoneState = null;
+  let lastEmittedUnreadCount = -1;
+
+  function emitUnreadCountIfChanged() {
+    const count = totalUnreadCount();
+    if (count === lastEmittedUnreadCount) return count;
+    lastEmittedUnreadCount = count;
+    try {
+      const Ctor = HOST?.CustomEvent || globalThis?.CustomEvent || window?.CustomEvent;
+      const evt = typeof Ctor === 'function'
+        ? new Ctor('xbw:phone-unread', { detail: { count } })
+        : { type: 'xbw:phone-unread', detail: { count } };
+      HOST?.dispatchEvent?.(evt);
+    } catch {}
+    return count;
+  }
+
+  function getUnreadCount() {
+    if (!phoneState) loadPhoneState();
+    return totalUnreadCount();
+  }
 
   function loadPhoneState() {
     const workId = activeWorkId();
@@ -2902,6 +3588,7 @@
         phoneState.mainlineInlineEnabled = wantInline;
         savePhoneState();
       }
+      emitUnreadCountIfChanged();
       return phoneState;
     }
     try {
@@ -2909,10 +3596,12 @@
       if (localRaw) {
         phoneState = normalizePhoneState(JSON.parse(localRaw), workId);
         phoneState.mainlineInlineEnabled = apiSettings?.inlineStoryCards !== false;
+        emitUnreadCountIfChanged();
         return phoneState;
       }
     } catch {}
     phoneState = createEmptyPhoneState(workId);
+    emitUnreadCountIfChanged();
     return phoneState;
   }
 
@@ -2939,6 +3628,7 @@
     try {
       HOST.localStorage.setItem(`${CHAT_FALLBACK_STORAGE_PREFIX}${currentChatKey()}`, JSON.stringify(payload));
     } catch {}
+    emitUnreadCountIfChanged();
   }
 
   // =========================================================================
@@ -3072,6 +3762,8 @@
       || (cleanName ? RARE_BLADE_POOL.find(b => b.name === cleanName || b.en === cleanName) : null);
     if (rare?.avatar) return sanitizeAssetUrl(rare.avatar);
     if (/^XB2-BLADE-COMMON-/i.test(safeText(roleId))) return sanitizeAssetUrl(GACHA_UI_ASSETS.rewards.common_crest);
+    const starterAv = STARTER_AVATAR_FALLBACKS[safeText(roleId).trim().toUpperCase()] || STARTER_AVATAR_FALLBACKS[roleId];
+    if (starterAv) return sanitizeAssetUrl(starterAv);
     return '';
   }
 
@@ -3089,6 +3781,8 @@
     const rare = RARE_BLADE_BY_ID[roleId]
       || (cleanName ? RARE_BLADE_POOL.find(b => b.name === cleanName || b.en === cleanName) : null);
     if (rare?.avatar) rawList.push(rare.avatar);
+    const starterAv = STARTER_AVATAR_FALLBACKS[safeText(roleId).trim().toUpperCase()] || STARTER_AVATAR_FALLBACKS[roleId];
+    if (starterAv) rawList.push(starterAv);
     const out = [];
     const seen = new Set();
     rawList.forEach(u => {
@@ -4848,7 +5542,81 @@
     return { isGroup, targetId, thread, contact, group };
   }
 
+  let phoneInternalGenDepth = 0;
+  let storyGenerationTimer = null;
+  const STORY_GENERATION_LOCK_TIMEOUT_MS = 90000;
+  const storyGenerationLock = {
+    active: false,
+    startedAt: 0,
+    genType: '',
+    reason: '',
+  };
+
+  function isStoryGenerating() {
+    if (
+      storyGenerationLock.active
+      && storyGenerationLock.startedAt > 0
+      && (Date.now() - storyGenerationLock.startedAt) > (STORY_GENERATION_LOCK_TIMEOUT_MS + 1000)
+    ) {
+      setStoryGenerating(false, { reason: 'timeout_auto_clear', silent: true });
+    }
+    return Boolean(storyGenerationLock.active);
+  }
+
+  function getGenerationLockState() {
+    isStoryGenerating();
+    return { ...storyGenerationLock };
+  }
+
+  function setStoryGenerating(active, { genType = '', reason = '', silent = false } = {}) {
+    const next = Boolean(active);
+    const prev = Boolean(storyGenerationLock.active);
+    if (storyGenerationTimer) {
+      try { HOST.clearTimeout(storyGenerationTimer); } catch {}
+      storyGenerationTimer = null;
+    }
+    if (next) {
+      storyGenerationLock.active = true;
+      storyGenerationLock.startedAt = Date.now();
+      storyGenerationLock.genType = safeText(genType).trim();
+      storyGenerationLock.reason = safeText(reason).trim() || '主线剧情正在生成中';
+      try {
+        storyGenerationTimer = HOST.setTimeout(() => {
+          storyGenerationTimer = null;
+          if (storyGenerationLock.active) {
+            storyGenerationLock.active = false;
+            storyGenerationLock.startedAt = 0;
+            storyGenerationLock.genType = '';
+            storyGenerationLock.reason = '';
+            if (typeof refreshPhoneIfSafe === 'function') refreshPhoneIfSafe();
+          }
+        }, STORY_GENERATION_LOCK_TIMEOUT_MS);
+      } catch {}
+    } else {
+      storyGenerationLock.active = false;
+      storyGenerationLock.startedAt = 0;
+      storyGenerationLock.genType = '';
+      storyGenerationLock.reason = '';
+    }
+    if (!silent && prev !== next && typeof refreshPhoneIfSafe === 'function') {
+      refreshPhoneIfSafe();
+    }
+    return next;
+  }
+
+  function hasActiveTextSelection() {
+    try {
+      const fn = HOST?.getSelection || globalThis?.getSelection;
+      const sel = typeof fn === 'function' ? fn.call(HOST) : null;
+      return Boolean(sel && safeText(sel.toString()).trim());
+    } catch {}
+    return false;
+  }
+
   function recallLastUserTurn(chatKey, targetMsgId = '') {
+    if (isStoryGenerating()) {
+      return { ok: false, blocked: true, error: '主线生成期间已锁定撤回操作，请等待本轮生成结束。', removed: [], draftText: '' };
+    }
     const { thread } = resolveThreadByChatKey(chatKey);
     if (!thread || !Array.isArray(thread.messages) || !thread.messages.length) {
       return { ok: false, removed: [], draftText: '' };
@@ -4912,6 +5680,9 @@
   }
 
   function batchDeleteThreadMessages(chatKey, msgIds) {
+    if (isStoryGenerating()) {
+      return { ok: false, blocked: true, error: '主线生成期间已锁定批量删除操作，请等待本轮生成结束。', removedCount: 0 };
+    }
     const { thread } = resolveThreadByChatKey(chatKey);
     if (!thread || !Array.isArray(thread.messages)) return { ok: false, removedCount: 0 };
     const idSet = new Set(Array.isArray(msgIds) ? msgIds : []);
@@ -5016,6 +5787,9 @@
     note = '',
     triggerAi = true,
   } = {}) {
+    if (isStoryGenerating()) {
+      return { ok: false, blocked: true, error: '主线生成期间已锁定转账发起操作，请等待本轮生成结束。' };
+    }
     if (!phoneState) loadPhoneState();
     const { isGroup, targetId, thread, contact, group } = resolveThreadByChatKey(chatKey);
     if (!thread) return { ok: false, error: '未找到目标会话' };
@@ -5105,7 +5879,7 @@
       uiState.busyLabel = isGroup ? `${toName} 查看转账中…` : `${toName} 正在查看转账…`;
       if (uiState.open) renderPhone();
       try {
-        const hint = `${playerName} 刚刚向「${toName}」转账了 ${cleanAmt} ${unit}${cleanNote ? `（备注：${cleanNote}）` : ''}。你必须同时做到：① 输出 1~2 条 <sms>...</sms> 角色第一人称口语回复（表达收下后的感谢/吐槽或婉拒退还的理由）；② 在最后一行附 {{accept_transfer}}（收下）或 {{refund_transfer}}（退还）。严禁只发标记不说话！`;
+        const hint = `${playerName} 刚刚向「${toName}」转账了 ${cleanAmt} ${unit}${cleanNote ? `（备注：${cleanNote}）` : ''}。请输出 1~2 条 <sms>...</sms> 角色第一人称口语回复：若确定收下可在末尾附 {{accept_transfer}}，若确定退还可在末尾附 {{refund_transfer}}；若想先问清用途或让对方再想想，可不附结算标记或附 {{hold_transfer}}，使转账停留在「待确认」状态。`;
         if (isGroup) await requestGroupReplies(targetId, { targetMemberIds: [toId], promptHint: hint });
         else await requestPrivateReply(toId, { batchHint: hint });
       } catch (err) {
@@ -5125,7 +5899,58 @@
     };
   }
 
+  async function askTransferPurpose(chatKey, msgOrTxId, { triggerAi = true } = {}) {
+    if (!phoneState) loadPhoneState();
+    const { isGroup, targetId, thread } = resolveThreadByChatKey(chatKey);
+    if (!thread || !Array.isArray(thread.messages)) {
+      return { ok: false, error: '未找到会话记录' };
+    }
+    const msg = thread.messages.find(m => m && (m.id === msgOrTxId || m.transfer?.id === msgOrTxId));
+    if (!msg || msg.type !== 'transfer' || !msg.transfer) {
+      return { ok: false, error: '未找到该笔转账记录' };
+    }
+    const tx = msg.transfer;
+    if (tx.status !== 'pending') {
+      return { ok: false, error: '该笔转账已完成结算，无需再追问用途', alreadySettled: true };
+    }
+    const stat = getLiveStatData();
+    const unit = tx.unit || normalizePhoneCurrency(tx.currencyId || getPhoneCurrencyUnit(stat));
+    const isOutgoing = tx.fromId === '__player__';
+    const peerId = isOutgoing ? tx.toId : tx.fromId;
+    const peerName = isOutgoing ? (tx.toName || peerId) : (tx.fromName || peerId);
+    const questionText = isOutgoing
+      ? `刚转过去的 ${tx.amount} ${unit}${tx.note ? `（${tx.note}）` : ''} 你先看着安排，方便说说打算怎么用吗？`
+      : `这笔 ${tx.amount} ${unit} 转账${tx.note ? `（${tx.note}）` : ''}具体是什么用途呀？我先问清楚再决定收下还是退回。`;
+
+    sendOrQueueUserMessages(chatKey, [{ text: questionText }], { quiet: false });
+    if (uiState.open) renderPhone();
+
+    let aiReplyResult = null;
+    if (triggerAi && !uiState.busyLabel && peerId && peerId !== '__player__') {
+      uiState.busyLabel = `${peerName} 回复用途中…`;
+      if (uiState.open) renderPhone();
+      try {
+        const purposeHint = `玩家正在追问这笔「待确认」转账（${tx.amount} ${unit}${tx.note ? `，备注：${tx.note}` : ''}）的来意与用途。请以「${peerName}」第一人称口语自然说明这笔钱的具体来意，不要强制催促或代为退还，并保持该笔转账继续处于「待确认」状态（可附 {{hold_transfer}}）。`;
+        if (isGroup && targetId) {
+          aiReplyResult = await requestGroupReplies(targetId, { targetMemberIds: [peerId], promptHint: purposeHint });
+        } else {
+          aiReplyResult = await requestPrivateReply(peerId, { batchHint: purposeHint });
+        }
+      } catch (err) {
+        showToast(`已发出追问（当前处于待确认状态），对方回复暂不可用：${err?.message || err}`, true);
+      } finally {
+        uiState.busyLabel = '';
+        if (uiState.open) renderPhone();
+      }
+    }
+    return { ok: true, status: tx.status, transfer: { ...tx }, aiReply: aiReplyResult };
+  }
+
   async function settleChatTransfer(chatKey, msgOrTxId, action = 'accept', { silentToast = false, triggerAiReply = false } = {}) {
+    if (isStoryGenerating()) {
+      if (!silentToast) showToast('主线生成期间已锁定转账确认与退还操作，请等待本轮生成结束。', true);
+      return { ok: false, blocked: true, error: '主线生成期间已锁定转账确认操作' };
+    }
     if (!phoneState) loadPhoneState();
     const { isGroup, targetId, thread } = resolveThreadByChatKey(chatKey);
     if (!thread || !Array.isArray(thread.messages)) {
@@ -6545,6 +7370,7 @@
       lastLlmDebug = debugRec;
     };
 
+    phoneInternalGenDepth += 1;
     try {
       // Mode 1: Custom secondary API (OpenAI-compatible fetch when advanced tools/extra_body set; otherwise TH custom_api -> fetch fallback)
       if (mode === 'custom_api') {
@@ -6689,6 +7515,8 @@
     } catch (err) {
       recordDebug('', err?.message || String(err));
       throw err;
+    } finally {
+      phoneInternalGenDepth = Math.max(0, phoneInternalGenDepth - 1);
     }
   }
 
@@ -6785,7 +7613,8 @@
 
     const acceptTransfer = /\{\{accept_transfer\}\}/i.test(cleaned);
     const refundTransfer = /\{\{refund_transfer\}\}/i.test(cleaned);
-    cleaned = cleaned.replace(/\{\{(?:accept_transfer|refund_transfer)\}\}/gi, '').trim();
+    const holdTransfer = /\{\{(?:hold_transfer|pending_transfer)\}\}/i.test(cleaned) && !acceptTransfer && !refundTransfer;
+    cleaned = cleaned.replace(/\{\{(?:accept_transfer|refund_transfer|hold_transfer|pending_transfer)\}\}/gi, '').trim();
 
     const unit = getPhoneCurrencyUnit();
     const items = [];
@@ -6877,7 +7706,7 @@
       }
     }
 
-    return { items: items.slice(0, 4), hasPoke, acceptTransfer, refundTransfer, elapsedMinutes, storySummary, usedPlainFallback };
+    return { items: items.slice(0, 4), hasPoke, acceptTransfer, refundTransfer, holdTransfer, elapsedMinutes, storySummary, usedPlainFallback };
   }
 
   function extractMentionedMembers(text, members) {
@@ -6992,7 +7821,15 @@
     const pendingOutgoingTx = [...(chat.messages || [])].reverse().find(
       m => m?.type === 'transfer' && m.transfer?.status === 'pending' && m.transfer?.fromId === '__player__',
     );
-    const walletLine = `当前资金状态：玩家资产 ${formatWalletBriefForPrompt(playerWallet)}，「${contact.name}」资产 ${formatWalletBriefForPrompt(npcWallet)}。${pendingOutgoingTx ? `【待处理转账】玩家刚刚给你转账 ${pendingOutgoingTx.transfer.amount} ${pendingOutgoingTx.transfer.unit || currencyUnit}${pendingOutgoingTx.transfer.note ? `（备注：${pendingOutgoingTx.transfer.note}）` : ''}。你必须先输出 1~2 条 <sms>...</sms> 角色第一人称口语回复（说明收下或拒收退还的态度），再在末尾二选一附 {{accept_transfer}}（收下）或 {{refund_transfer}}（婉拒退还）。严禁只发标记不回复消息！` : ''}`;
+    const pendingIncomingTx = [...(chat.messages || [])].reverse().find(
+      m => m?.type === 'transfer' && m.transfer?.status === 'pending' && m.transfer?.fromId !== '__player__',
+    );
+    const pendingTxNote = pendingOutgoingTx
+      ? `【待确认转账】玩家向你转账 ${pendingOutgoingTx.transfer.amount} ${pendingOutgoingTx.transfer.unit || currencyUnit}${pendingOutgoingTx.transfer.note ? `（备注：${pendingOutgoingTx.transfer.note}）` : ''}。请先输出 1~2 条 <sms>...</sms> 口语回复：若确定收下可在末尾附 {{accept_transfer}}，若确定退还可在末尾附 {{refund_transfer}}；若想先追问用途或暂不立即表态，可不附标记或附 {{hold_transfer}}，让转账停留在「待确认」状态。`
+      : (pendingIncomingTx
+        ? `【己方已发出·待确认转账】你之前转给玩家的 ${pendingIncomingTx.transfer.amount} ${pendingIncomingTx.transfer.unit || currencyUnit}${pendingIncomingTx.transfer.note ? `（备注：${pendingIncomingTx.transfer.note}）` : ''} 正处于「待确认」状态。请自然回答玩家关心的用途或去向，不要强制要求对方立刻收下或退回。`
+        : '');
+    const walletLine = `当前资金状态：玩家资产 ${formatWalletBriefForPrompt(playerWallet)}，「${contact.name}」资产 ${formatWalletBriefForPrompt(npcWallet)}。${pendingTxNote}`;
 
     const charProfileBlock = [
       `当前扮演角色：「${contact.name}」（${prof?.identity || contact.identity}）`,
@@ -7008,7 +7845,7 @@
       '- 纯表情包大图（低频点缀）：<emoji>[sticker:标签名]</emoji>',
       '- 氛围照片卡（仅语境自然需要展示眼前景色/食物/物件时使用，最多1张）：<photo place="可选地点">12~35字具体画面描述</photo>',
       '- 位置卡（仅询问在哪或约定碰头时使用）：<location>具体地点名称</location>',
-      '- 转账卡（仅角色主动发钱/分红/还钱/赠予硬通货时使用）：<transfer currency="信用点|诺彭金币|以太结晶|起源碎片" amount="整数金额" note="简短备注"/>（省略 currency 时默认为信用点）；回应玩家待收转账时必须先写 <sms>口语回应</sms>，再在末尾附 {{accept_transfer}}（收下）或 {{refund_transfer}}（退还）。',
+      '- 转账卡（仅角色主动发钱/分红/还钱/赠予硬通货时使用）：<transfer currency="信用点|诺彭金币|以太结晶|起源碎片" amount="整数金额" note="简短备注"/>（省略 currency 时默认为信用点）；回应待收转账时先写 <sms>口语回应</sms>，决定结算时末尾可附 {{accept_transfer}} 或 {{refund_transfer}}，若先追问用途可附 {{hold_transfer}} 或保持待确认。',
       '- 如需反戳玩家可在结尾附 {{poke}}；如需推进1~3分钟附 <elapsed>2</elapsed>；若含影响主线的约定/情报附 <summary>1句话概括</summary>（纯闲聊则不写）。',
       '- 严禁直接把第三人称心理分析、章节地点总结或“以xx口吻打招呼发短信”等旁白构思输出为正文。',
     ].join('\n');
@@ -7119,7 +7956,7 @@
     }
 
     let settledTxDecision = '';
-    if (pendingOutgoingTx && (parsed.acceptTransfer || parsed.refundTransfer)) {
+    if (pendingOutgoingTx && !parsed.holdTransfer && (parsed.acceptTransfer || parsed.refundTransfer)) {
       settledTxDecision = parsed.refundTransfer && !parsed.acceptTransfer ? 'refund' : 'accept';
       await settleChatTransfer(`dm:${roleId}`, pendingOutgoingTx.id, settledTxDecision, { silentToast: true, triggerAiReply: false });
     }
@@ -7253,7 +8090,7 @@
       ? `\n请优先让以下成员开口接话：${priorityMembers.map(m => m.name).join('、')}。`
       : '';
     const txHint = pendingGroupTx
-      ? `\n【待处理转账】玩家刚在群里向「${pendingGroupTx.transfer.toName}」转账 ${pendingGroupTx.transfer.amount} ${pendingGroupTx.transfer.unit || currencyUnit}${pendingGroupTx.transfer.note ? `（备注：${pendingGroupTx.transfer.note}）` : ''}。收款角色必须先发 1~2 条 <sms from="${pendingGroupTx.transfer.toName}">口语回应</sms>，再在末尾附 {{accept_transfer}}（收下）或 {{refund_transfer}}（退还）。`
+      ? `\n【待确认转账】玩家在群里向「${pendingGroupTx.transfer.toName}」转账 ${pendingGroupTx.transfer.amount} ${pendingGroupTx.transfer.unit || currencyUnit}${pendingGroupTx.transfer.note ? `（备注：${pendingGroupTx.transfer.note}）` : ''}。收款角色先发 1~2 条 <sms from="${pendingGroupTx.transfer.toName}">口语回应</sms>；决定当场收下附 {{accept_transfer}}，决定退还附 {{refund_transfer}}，若先追问用途可附 {{hold_transfer}} 或保持待确认状态。`
       : '';
 
     const groupProfileBlock = [
@@ -7266,7 +8103,7 @@
       '【群聊多气泡回复格式（必须严格使用 XML 标签，每条一行并显式标注 from="成员名"）】：',
       '- <sms from="成员名">简短口语消息（可选 [引用:#编号] 前缀）</sms>',
       '- <emoji from="成员名">[sticker:标签名]</emoji> / <photo from="成员名" place="可选">画面描述</photo> / <location from="成员名">地名</location> / <transfer from="成员名" currency="信用点|诺彭金币|以太结晶|起源碎片" amount="整数" note="备注"/>',
-      '- 回应玩家待收转账时末尾附 {{accept_transfer}} 或 {{refund_transfer}}；如有会影响主线行动或约定的群内共识，末尾附 <summary>1句话总结</summary>',
+      '- 回应玩家待收转账时，确定收下/退还可在末尾附 {{accept_transfer}} 或 {{refund_transfer}}，想先追问用途可附 {{hold_transfer}}；如有会影响主线行动或约定的群内共识，末尾附 <summary>1句话总结</summary>',
       '- 严禁输出第三人称旁白、性格分析或替玩家发言。',
     ].join('\n');
     const groupTaskPrompt = isDice
@@ -7344,7 +8181,7 @@
     if (parsed.elapsedMinutes > 0) msgTime = advanceXbwGameTime(msgTime, parsed.elapsedMinutes);
 
     let grpSettledDecision = '';
-    if (pendingGroupTx && (parsed.acceptTransfer || parsed.refundTransfer)) {
+    if (pendingGroupTx && !parsed.holdTransfer && (parsed.acceptTransfer || parsed.refundTransfer)) {
       grpSettledDecision = parsed.refundTransfer && !parsed.acceptTransfer ? 'refund' : 'accept';
       await settleChatTransfer(`group:${groupId}`, pendingGroupTx.id, grpSettledDecision, { silentToast: true, triggerAiReply: false });
     }
@@ -7530,35 +8367,40 @@
     return out;
   }
 
-  async function generateForumPosts({ query = '', board = '全部' } = {}) {
+  async function generateForumPosts({ query = '', board = '全部', count = null, wishKeywords = '' } = {}) {
     if (!phoneState) loadPhoneState();
     const stat = getLiveStatData();
     const workId = activeWorkId(stat);
     const cfg = FORUM_WORK_CONFIG[workId] || FORUM_WORK_CONFIG.xb2;
+    const postCount = clamp(Math.round(Number(count ?? uiState.forumPostCount ?? 3) || 3), 1, 6);
+    const wishText = safeText(wishKeywords || uiState.forumWishKeywords || '').trim();
     const worldCtx = await buildWorldAndStoryContext();
     const commenters = eligibleForumCommenters(stat).slice(0, 8);
     const commenterHint = commenters.length
       ? `以下已结识角色按背景拥有本论坛评论权限（可在部分帖子下自然客串 1 条评论，用其马甲名并填 roleId；禁止未列出或受限角色发评）：\n${commenters.map(c => `- ${c.name}（roleId:${c.id}｜网名:${c.handle}｜风格:${c.style}）`).join('\n')}`
       : '当前尚无已结识的有论坛权限角色，评论由当地居民/冒险者/诺彭路人发表即可。';
 
+    const wishPromptPart = wishText
+      ? `\n玩家想看的话题 / 许愿关键词：「${wishText}」（请优先围绕这些想看的题材、传闻或日常展开帖子内容与讨论）。`
+      : '';
     const systemPrompt = [
       `你是《异度之刃》世界观下的本地情报论坛「${cfg.title}」内容生成器。`,
       worldCtx,
       commenterHint,
-      `请生成 3 条真实鲜活、符合当前作品与章节的地区见闻/生活/委托/传闻帖子（板块从：${cfg.boards.filter(b => b !== '全部').join('、')} 中选；严禁剧透未到达章节；杜绝AI套话）。`,
+      `请生成 ${postCount} 条真实鲜活、符合当前作品与章节的地区见闻/生活/委托/传闻帖子（板块从：${cfg.boards.filter(b => b !== '全部').join('、')} 中选；严禁剧透未到达章节；杜绝AI套话）。${wishPromptPart}`,
       '严格返回 JSON 对象：{"posts":[{"board":"板块","region":"地区名","author":"发帖路人名","title":"帖子标题","body":"帖子正文(60-140字)","likes":12,"comments":[{"author":"网名","roleId":"如为熟人填稳定ID否则留空","text":"简短评论"}]}]}',
     ].join('\n');
 
     const userPrompt = query
-      ? `玩家正在论坛查询关于「${query}」的各地见闻${board !== '全部' ? `（限定板块：${board}）` : ''}，请生成 3 条强相关的最新帖子与评论。`
-      : `请刷新「${board === '全部' ? '全站综合' : board}」的最新 3 条各地见闻帖（尽量呼应近期主线经历的地区与风声）。`;
+      ? `玩家正在论坛查询关于「${query}」的各地见闻${board !== '全部' ? `（限定板块：${board}）` : ''}${wishText ? `，并许愿想看「${wishText}」` : ''}，请生成 ${postCount} 条强相关的最新帖子与评论。`
+      : `请刷新「${board === '全部' ? '全站综合' : board}」的最新 ${postCount} 条各地见闻帖（尽量呼应近期主线经历的地区与风声${wishText ? `，并紧扣许愿关键词「${wishText}」` : ''}）。`;
 
-    const raw = await callPhoneLlm({ systemPrompt, userPrompt, temperature: 0.85 });
+    const raw = await callPhoneLlm({ systemPrompt, userPrompt, temperature: 0.85, taskKind: 'forum' });
     const parsed = extractJsonBlock(raw);
     const rawPosts = Array.isArray(parsed?.posts) ? parsed.posts : [];
     if (!rawPosts.length) throw new Error('论坛模型返回格式未能解析出帖子，请重试。');
 
-    const newPosts = rawPosts.slice(0, 4).map(p => ({
+    const newPosts = rawPosts.slice(0, postCount).map(p => ({
       id: uid('post'),
       board: safeText(p.board || (board !== '全部' ? board : cfg.boards[1])).trim(),
       region: safeText(p.region || '当地').trim(),
@@ -7579,7 +8421,7 @@
     })).filter(p => p.title && p.body);
 
     phoneState.forum.workId = workId;
-    phoneState.forum.posts = [...newPosts, ...(phoneState.forum.posts || [])].slice(0, 30);
+    phoneState.forum.posts = [...newPosts, ...(phoneState.forum.posts || [])].slice(0, 36);
     savePhoneState();
     return newPosts;
   }
@@ -7616,6 +8458,857 @@
       post.comments.push(entry);
       added.push(entry);
     }
+    savePhoneState();
+    return added;
+  }
+
+  // =========================================================================
+  // 9B. 7-WORK NOPON / COLONY BOUNTIES + TAVERNHELPER PROMPT + MVU SETTLEMENT
+  // =========================================================================
+  const injectedBountyPromptIds = new Set();
+  const inFlightBountySettlements = new Set();
+
+  function getPhoneActiveContext() {
+    const stat = getLiveStatData();
+    let bridged = null;
+    try {
+      const fn = consoleBridge()?.getActiveContext;
+      if (typeof fn === 'function') bridged = fn();
+    } catch {}
+    const rawWork = safeText(bridged?.workId || activeWorkId(stat)).trim().toLowerCase() || 'xb2';
+    const workId = BOUNTY_WORK_CONFIG[rawWork] ? rawWork : (WORK_SHORT_LABELS[rawWork] ? rawWork : 'xb2');
+    const workName = safeText(bridged?.workName || stat?.世界?.大版本 || WORK_SHORT_LABELS[workId] || workId.toUpperCase()).trim();
+    const chapterId = bridged?.chapterId ?? stat?.世界?.章节 ?? activeChapter(stat);
+    const chapterTitle = safeText(bridged?.chapterTitle || stat?.世界?.章节名 || `第${activeChapter(stat)}章`).trim();
+    const location = safeText(
+      bridged?.location
+      || stat?.世界?.地点?.显示名
+      || stat?.世界?.当前区域
+      || stat?.世界?.当前地点
+      || stat?.世界?.位置
+      || '',
+    ).trim();
+    const timeText = safeText(bridged?.timeText || stat?.世界?.时间点 || currentGameTimeLabel(stat)).trim();
+    const inSceneNames = Array.isArray(bridged?.inSceneNames)
+      ? bridged.inSceneNames.filter(Boolean).map(n => safeText(n).trim()).filter(Boolean)
+      : Object.values(stat?.角色状态 || {})
+        .filter(r => r && typeof r === 'object' && r.当前在场 === true && r.显示名)
+        .map(r => safeText(r.显示名).trim())
+        .filter(Boolean);
+    return { workId, workName, chapterId, chapterTitle, location, timeText, inSceneNames };
+  }
+
+  function ensureBountiesForActiveWork() {
+    if (!phoneState) loadPhoneState();
+    const ctx = getPhoneActiveContext();
+    const bState = phoneState.bounties && typeof phoneState.bounties === 'object'
+      ? phoneState.bounties
+      : createEmptyBountyState(ctx.workId);
+    phoneState.bounties = bState;
+    if (!bState.settledLocks || typeof bState.settledLocks !== 'object') bState.settledLocks = {};
+    if (!Array.isArray(bState.active)) bState.active = [];
+    if (!Array.isArray(bState.completed)) bState.completed = [];
+    const activeOrDoneIds = new Set([
+      ...bState.active.map(b => b?.id),
+      ...bState.completed.map(b => b?.id),
+      ...Object.keys(bState.settledLocks || {}),
+    ].filter(Boolean));
+    if (bState.workId !== ctx.workId || !Array.isArray(bState.pool) || !bState.pool.length) {
+      bState.workId = ctx.workId;
+      bState.pool = cloneStarterBounties(ctx.workId).filter(b => !activeOrDoneIds.has(b.id));
+      savePhoneState();
+    }
+    return { ctx, bState, cfg: BOUNTY_WORK_CONFIG[ctx.workId] || BOUNTY_WORK_CONFIG.xb2 };
+  }
+
+  function buildBountyPromptId(bountyId) {
+    return `xbw_bounty_outline_${safeText(bountyId).replace(/[^a-zA-Z0-9_-]/g, '_')}`;
+  }
+
+  function buildBountyOutlinePrompt(bounty) {
+    const unit = getPhoneCurrencyUnit();
+    const stages = Array.isArray(bounty?.stages) && bounty.stages.length
+      ? bounty.stages
+      : ['阶段一：勘察委托现场与收集情报', '阶段二：处理核心目标或排除障碍', '阶段三：回传验收并交付委托'];
+    const stageLines = stages.map((s, idx) => `  ${idx + 1}. ${safeText(s).trim()}`).join('\n');
+    const itemSummary = (Array.isArray(bounty?.rewardItems) ? bounty.rewardItems : [])
+      .filter(it => it?.name && Number(it.qty) > 0)
+      .map(it => `${it.name}×${Math.trunc(Number(it.qty))}`)
+      .join('、');
+    const rewardSummary = [
+      Number(bounty?.rewardGold) > 0 ? `${Math.round(Number(bounty.rewardGold))} ${unit}` : '',
+      itemSummary,
+    ].filter(Boolean).join(' + ') || '商会荣誉记功';
+    const cleanTitle = safeText(bounty?.title).replace(/"/g, '').trim();
+    return [
+      `【当前生效的商会/殖民地委托大纲 · id="${bounty.id}"】`,
+      `委托：${cleanTitle}（发布方：${bounty.issuer || '诺彭商会'}｜地点：${bounty.location || '当前区域'}｜级别：${bounty.rank || '委托'}）`,
+      `简述：${safeText(bounty.summary || cleanTitle).trim()}`,
+      '多阶段幕后大纲（请在后续正文中顺其自然推进，勿生硬跳过或强迫当楼完成）：',
+      stageLines,
+      `约定报酬（将由终端原子结算入账，正文及变量指令切勿重复发钱发物品）：${rewardSummary}`,
+      `【完成信号】仅当上述所有阶段在剧情里真正完成并交付验收时，在当楼末尾输出隐藏控制标签：<xbw_bounty_done id="${bounty.id}" title="${cleanTitle}"/>；未彻底完成前禁止输出。`,
+    ].join('\n');
+  }
+
+  function resolvePromptInjectionFns() {
+    const th = helperHost();
+    const injectFn = typeof injectPrompts === 'function' ? injectPrompts : th?.injectPrompts;
+    const uninjectFn = typeof uninjectPrompts === 'function' ? uninjectPrompts : th?.uninjectPrompts;
+    const extFn = typeof setExtensionPrompt === 'function' ? setExtensionPrompt : th?.setExtensionPrompt;
+    return { injectFn, uninjectFn, extFn };
+  }
+
+  function uninjectBountyOutlinePrompt(bountyOrId) {
+    const rawId = typeof bountyOrId === 'string' ? bountyOrId : bountyOrId?.id;
+    const cleanRaw = safeText(rawId).trim();
+    if (!cleanRaw) return false;
+    const promptId = cleanRaw.startsWith('xbw_bounty_outline_') ? cleanRaw : buildBountyPromptId(cleanRaw);
+    const { uninjectFn, extFn } = resolvePromptInjectionFns();
+    try {
+      if (typeof uninjectFn === 'function') {
+        Promise.resolve(uninjectFn([promptId])).catch(() => {});
+      } else if (typeof extFn === 'function') {
+        extFn(promptId, '', 1, 1);
+      }
+    } catch {}
+    injectedBountyPromptIds.delete(promptId);
+    return true;
+  }
+
+  function injectBountyOutlinePrompt(bounty) {
+    if (!bounty || !bounty.id) return false;
+    const promptId = buildBountyPromptId(bounty.id);
+    const content = buildBountyOutlinePrompt(bounty);
+    const { injectFn, uninjectFn, extFn } = resolvePromptInjectionFns();
+    try {
+      if (typeof uninjectFn === 'function') {
+        Promise.resolve(uninjectFn([promptId])).catch(() => {});
+      }
+      if (typeof injectFn === 'function') {
+        Promise.resolve(injectFn([
+          {
+            id: promptId,
+            position: 'in_chat',
+            depth: 1,
+            role: 'system',
+            content,
+            should_scan: false,
+          },
+        ], { once: false })).catch(() => {});
+      } else if (typeof extFn === 'function') {
+        extFn(promptId, content, 1, 1);
+      }
+    } catch {}
+    injectedBountyPromptIds.add(promptId);
+    bounty.promptId = promptId;
+    return true;
+  }
+
+  function uninjectAllTrackedBountyPrompts() {
+    const ids = [...injectedBountyPromptIds];
+    if (!ids.length) return 0;
+    const { uninjectFn, extFn } = resolvePromptInjectionFns();
+    try {
+      if (typeof uninjectFn === 'function') {
+        Promise.resolve(uninjectFn(ids)).catch(() => {});
+      } else if (typeof extFn === 'function') {
+        ids.forEach(pid => extFn(pid, '', 1, 1));
+      }
+    } catch {}
+    injectedBountyPromptIds.clear();
+    return ids.length;
+  }
+
+  function syncActiveBountyPrompts() {
+    if (!phoneState) loadPhoneState();
+    const active = Array.isArray(phoneState?.bounties?.active) ? phoneState.bounties.active : [];
+    const activePromptSet = new Set(active.filter(b => b?.id).map(b => buildBountyPromptId(b.id)));
+    for (const stalePid of [...injectedBountyPromptIds]) {
+      if (!activePromptSet.has(stalePid)) uninjectBountyOutlinePrompt(stalePid);
+    }
+    active.forEach(b => {
+      if (b?.id && !phoneState?.bounties?.settledLocks?.[b.id]) {
+        injectBountyOutlinePrompt(b);
+      }
+    });
+  }
+
+  async function refreshBountyPool({ useAi = false } = {}) {
+    const { ctx, bState, cfg } = ensureBountiesForActiveWork();
+    const activeOrDoneIds = new Set([
+      ...bState.active.map(b => b?.id),
+      ...bState.completed.map(b => b?.id),
+      ...Object.keys(bState.settledLocks || {}),
+    ].filter(Boolean));
+    const customSaved = (bState.pool || []).filter(b => b?.isCustom && !activeOrDoneIds.has(b.id));
+
+    if (useAi) {
+      const worldCtx = await buildWorldAndStoryContext();
+      const systemPrompt = [
+        `你是《异度之刃》当前作品「${ctx.workName}」的委托公告板「${cfg.boardTitle}」生成器。`,
+        worldCtx,
+        `当前区域：${ctx.location || '当前推进地点'}；在场人物：${ctx.inSceneNames.join('、') || '暂无记录'}。`,
+        '请生成 3 条非常贴合当前作品风格、不剧透未到达章节的商会/殖民地委托或悬赏任务（包含清晰 3 阶段大纲与合理报酬）。',
+        '严格返回 JSON 对象：{"bounties":[{"title":"委托标题","issuer":"发布人/机构","location":"目标地点","rank":"C级·采集|B级·救援|A级·讨伐","summary":"委托描述(40-90字)","stages":["阶段一：...","阶段二：...","阶段三：..."],"rewardGold":500,"rewardItems":[{"name":"道具名","qty":1,"quality":"稀有","type":"道具","desc":"简短说明"}]}]}',
+      ].join('\n');
+      const userPrompt = `请为「${ctx.workName} · ${ctx.chapterTitle}」刷新 3 条最新委托。`;
+      const raw = await callPhoneLlm({ systemPrompt, userPrompt, temperature: 0.8, taskKind: 'bounties' });
+      const parsed = extractJsonBlock(raw);
+      const list = Array.isArray(parsed?.bounties) ? parsed.bounties : [];
+      if (!list.length) throw new Error('委托板返回格式未能解析，请重试。');
+      const generated = list.slice(0, 4).map(item => ({
+        id: uid(`bty_${ctx.workId}`),
+        workId: ctx.workId,
+        status: 'available',
+        title: safeText(item.title || '紧急委托').trim().slice(0, 48),
+        issuer: safeText(item.issuer || cfg.issuer).trim().slice(0, 36),
+        location: safeText(item.location || ctx.location || '边境').trim().slice(0, 48),
+        rank: safeText(item.rank || 'C级·委托').trim().slice(0, 24),
+        summary: safeText(item.summary || '').trim().slice(0, 180),
+        stages: (Array.isArray(item.stages) && item.stages.length ? item.stages : ['查明事态并前往现场', '完成核心交涉或讨伐', '回传凭证结算'])
+          .slice(0, 4)
+          .map(s => safeText(s).trim())
+          .filter(Boolean),
+        rewardGold: clamp(Math.round(Number(item.rewardGold) || 400), 50, 99999),
+        rewardItems: (Array.isArray(item.rewardItems) ? item.rewardItems : []).slice(0, 2).map(ri => ({
+          name: safeText(ri?.name).trim().slice(0, 32),
+          qty: clamp(Math.round(Number(ri?.qty) || 1), 1, 20),
+          quality: safeText(ri?.quality || '稀有').trim(),
+          type: safeText(ri?.type || '道具').trim(),
+          desc: safeText(ri?.desc || '商会验收发放的委托报酬物品。').trim(),
+        })).filter(ri => ri.name),
+      })).filter(b => b.title);
+      bState.pool = [...customSaved, ...generated];
+      bState.refreshSeed = Number(bState.refreshSeed || 0) + 1;
+      savePhoneState();
+      return bState.pool;
+    }
+
+    const baseList = cloneStarterBounties(ctx.workId).filter(b => !activeOrDoneIds.has(b.id));
+    bState.refreshSeed = Number(bState.refreshSeed || 0) + 1;
+    const rot = baseList.length ? (bState.refreshSeed % baseList.length) : 0;
+    const rotated = rot > 0 ? [...baseList.slice(rot), ...baseList.slice(0, rot)] : baseList;
+    bState.pool = [...customSaved, ...rotated];
+    savePhoneState();
+    return bState.pool;
+  }
+
+  function createCustomBounty({
+    title = '',
+    issuer = '',
+    location = '',
+    rank = '自由·自主悬赏',
+    summary = '',
+    rewardGold = 350,
+    rewardItemName = '',
+    rewardItemQty = 1,
+    stages = null,
+    autoAccept = false,
+  } = {}) {
+    const cleanTitle = safeText(title).trim();
+    if (!cleanTitle) return { ok: false, error: '请填写委托或悬赏标题。' };
+    const { ctx, bState } = ensureBountiesForActiveWork();
+    const cleanItem = safeText(rewardItemName).trim();
+    const cleanStages = Array.isArray(stages) && stages.length
+      ? stages.map(s => safeText(s).trim()).filter(Boolean)
+      : [
+        `阶段一：前往「${safeText(location || ctx.location || '目标地点').trim()}」确认悬赏线索`,
+        `阶段二：完成「${cleanTitle}」核心行动目标`,
+        '阶段三：核验成果并回传终端结算报酬',
+      ];
+    const bounty = {
+      id: uid('bty_custom'),
+      workId: ctx.workId,
+      status: 'available',
+      isCustom: true,
+      title: cleanTitle.slice(0, 60),
+      issuer: safeText(issuer || '玩家自主悬赏').trim().slice(0, 36),
+      location: safeText(location || ctx.location || '当前推进区域').trim().slice(0, 48),
+      rank: safeText(rank || '自由·自主悬赏').trim().slice(0, 24),
+      summary: safeText(summary || `自主发布的地区悬赏：${cleanTitle}`).trim().slice(0, 220),
+      stages: cleanStages,
+      rewardGold: clamp(Math.round(Number(rewardGold) || 0), 0, 999999),
+      rewardItems: cleanItem
+        ? [{
+          name: cleanItem.slice(0, 36),
+          qty: clamp(Math.round(Number(rewardItemQty) || 1), 1, 99),
+          quality: '稀有',
+          type: '道具',
+          desc: `完成悬赏「${cleanTitle}」的约定报酬物资。`,
+        }]
+        : [],
+      createdAt: ctx.timeText || currentGameTimeLabel(),
+    };
+    bState.pool.unshift(bounty);
+    savePhoneState();
+    if (autoAccept) {
+      return acceptBounty(bounty.id);
+    }
+    return { ok: true, bounty };
+  }
+
+  function acceptBounty(bountyId) {
+    const cleanId = safeText(bountyId).trim();
+    if (!cleanId) return { ok: false, error: '无效的委托 ID' };
+    const { ctx, bState } = ensureBountiesForActiveWork();
+    if (bState.settledLocks?.[cleanId]) {
+      return { ok: false, error: '该委托已完成并结算过，不能重复接取。', alreadySettled: true };
+    }
+    if ((bState.active || []).some(b => b?.id === cleanId)) {
+      return { ok: false, error: '该委托已在承接列表进行中。' };
+    }
+    const idx = (bState.pool || []).findIndex(b => b?.id === cleanId);
+    const sourceBounty = idx >= 0
+      ? bState.pool.splice(idx, 1)[0]
+      : cloneStarterBounties(ctx.workId).find(b => b.id === cleanId);
+    if (!sourceBounty) {
+      return { ok: false, error: '委托池中未找到该委托。' };
+    }
+    const activeEntry = {
+      ...sourceBounty,
+      status: 'active',
+      acceptedAt: ctx.timeText || currentGameTimeLabel(),
+      promptId: buildBountyPromptId(sourceBounty.id),
+    };
+    bState.active.unshift(activeEntry);
+    injectBountyOutlinePrompt(activeEntry);
+    savePhoneState();
+    return { ok: true, bounty: activeEntry, promptId: activeEntry.promptId };
+  }
+
+  function abandonBounty(bountyId) {
+    if (isStoryGenerating()) {
+      return { ok: false, blocked: true, error: '主线生成期间已锁定放弃委托操作，请等待本轮生成结束。' };
+    }
+    const cleanId = safeText(bountyId).trim();
+    const { bState } = ensureBountiesForActiveWork();
+    const idx = (bState.active || []).findIndex(b => b?.id === cleanId);
+    if (idx < 0) return { ok: false, error: '未找到进行中的该委托。' };
+    const [removed] = bState.active.splice(idx, 1);
+    uninjectBountyOutlinePrompt(cleanId);
+    const restored = { ...removed, status: 'available' };
+    delete restored.promptId;
+    if (!(bState.pool || []).some(b => b?.id === cleanId)) {
+      bState.pool.unshift(restored);
+    }
+    savePhoneState();
+    return { ok: true, bounty: restored };
+  }
+
+  async function adjustPlayerGoldForBounty(gold, reason) {
+    const amount = Math.round(Number(gold) || 0);
+    if (amount <= 0) return { ok: true, skipped: true, delta: 0 };
+    const bridge = consoleBridge();
+    const stat = getLiveStatData();
+    const unit = getPhoneCurrencyUnit(stat);
+    const gTime = currentGameTimeLabel(stat);
+    if (typeof bridge?.adjustPlayerCurrency === 'function') {
+      const res = await bridge.adjustPlayerCurrency(amount, reason);
+      if (!res || res.ok !== false) return { ok: true, method: 'adjustPlayerCurrency', result: res };
+    }
+    if (typeof bridge?.adjustCharacterCurrency === 'function') {
+      const res = await bridge.adjustCharacterCurrency({
+        roleId: '__player__',
+        currencyId: unit,
+        delta: amount,
+        summary: reason,
+        gameTime: gTime,
+      });
+      if (!res || res.ok !== false) return { ok: true, method: 'adjustCharacterCurrency', result: res };
+    }
+    if (typeof bridge?.adjustCharacterMoney === 'function') {
+      const res = await bridge.adjustCharacterMoney({
+        roleId: '__player__',
+        delta: amount,
+        summary: reason,
+        gameTime: gTime,
+      });
+      if (!res || res.ok !== false) return { ok: true, method: 'adjustCharacterMoney', result: res };
+    }
+    if (typeof bridge?.commitMvuChanges === 'function') {
+      await bridge.commitMvuChanges(s => {
+        if (!s.持有 || typeof s.持有 !== 'object') {
+          s.持有 = { 金钱: 0, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 背包: {}, 素材: {}, _收支账本: [] };
+        }
+        const cur = Number.isFinite(Number(s.持有.金钱)) ? Number(s.持有.金钱) : (Number(s.持有.货币) || 0);
+        s.持有.金钱 = Math.max(0, Math.round(cur + amount));
+        if (s.持有.货币 !== undefined) s.持有.货币 = s.持有.金钱;
+        return true;
+      }, { source: 'phone-bounty-reward', refreshStatus: true });
+      return { ok: true, method: 'commitMvuChanges' };
+    }
+    return { ok: false, error: '未找到可用的 MVU 货币写入桥接' };
+  }
+
+  async function completeBounty(bountyIdOrTitle, { source = 'manual', floorIdx = null, swipeId = null, note = '' } = {}) {
+    if (source === 'manual' && isStoryGenerating()) {
+      return { ok: false, blocked: true, error: '主线生成期间已锁定手动结算委托操作，请等待本轮生成结束。' };
+    }
+    const cleanKey = safeText(bountyIdOrTitle).trim();
+    if (!cleanKey) return { ok: false, error: '缺少委托标识' };
+    const { bState } = ensureBountiesForActiveWork();
+
+    const activeIdx = (bState.active || []).findIndex(b => (
+      b && (b.id === cleanKey || safeText(b.title).trim().toLowerCase() === cleanKey.toLowerCase())
+    ));
+    const matchedId = activeIdx >= 0 ? bState.active[activeIdx].id : cleanKey;
+
+    if (bState.settledLocks?.[matchedId]) {
+      return {
+        ok: false,
+        duplicate: true,
+        alreadySettled: true,
+        receiptId: bState.settledLocks[matchedId].receiptId || '',
+      };
+    }
+    if (inFlightBountySettlements.has(matchedId)) {
+      return { ok: false, duplicate: true, inFlight: true };
+    }
+    if (activeIdx < 0) {
+      return { ok: false, error: '未找到进行中的该委托，或该委托已结算完毕。' };
+    }
+
+    const bounty = bState.active[activeIdx];
+    const receiptId = uid('btyrcpt');
+    const settledAt = currentGameTimeLabel();
+    const lockRecord = {
+      bountyId: bounty.id,
+      receiptId,
+      floorIdx: typeof floorIdx === 'number' ? floorIdx : null,
+      swipeId: swipeId ?? null,
+      source,
+      settledAt,
+      ts: Date.now(),
+    };
+
+    // Synchronous idempotent lock BEFORE any async MVU adjustment
+    inFlightBountySettlements.add(bounty.id);
+    bState.settledLocks[bounty.id] = lockRecord;
+
+    const grantedItems = [];
+    try {
+      const goldAmt = Math.max(0, Math.round(Number(bounty.rewardGold) || 0));
+      if (goldAmt > 0) {
+        const goldReason = `委托结算「${bounty.title}」(${receiptId})`;
+        await adjustPlayerGoldForBounty(goldAmt, goldReason);
+      }
+      const rItems = Array.isArray(bounty.rewardItems) ? bounty.rewardItems : [];
+      for (const item of rItems) {
+        const iName = safeText(item?.name).trim();
+        const iQty = Math.max(0, Math.trunc(Number(item?.qty) || 0));
+        if (!iName || iQty <= 0) continue;
+        await adjustPlayerInventoryInMvu(iName, iQty, {
+          quality: item.quality || '稀有',
+          type: item.type || '道具',
+          desc: item.desc || `完成委托「${bounty.title}」的验收物资。`,
+          tags: ['委托报酬', WORK_SHORT_LABELS[bounty.workId] || '委托'],
+          source: `委托结算·${bounty.title}(${receiptId})`,
+        });
+        grantedItems.push({ name: iName, qty: iQty });
+      }
+    } catch (err) {
+      delete bState.settledLocks[bounty.id];
+      inFlightBountySettlements.delete(bounty.id);
+      savePhoneState();
+      return { ok: false, error: `委托结算写入失败：${err?.message || err}` };
+    }
+
+    const [removed] = bState.active.splice(activeIdx, 1);
+    const completedEntry = {
+      ...removed,
+      status: 'completed',
+      receiptId,
+      settledAt,
+      source,
+      note: safeText(note).trim(),
+      floorIdx: typeof floorIdx === 'number' ? floorIdx : null,
+    };
+    bState.completed.unshift(completedEntry);
+    bState.completed = bState.completed.slice(0, 60);
+    uninjectBountyOutlinePrompt(bounty.id);
+    inFlightBountySettlements.delete(bounty.id);
+    savePhoneState();
+    return {
+      ok: true,
+      bounty: completedEntry,
+      receiptId,
+      gold: Math.max(0, Math.round(Number(bounty.rewardGold) || 0)),
+      items: grantedItems,
+    };
+  }
+
+  function stripNonNarrativeTagZones(rawText) {
+    return safeText(rawText)
+      .replace(/<think\b[^>]*>[\s\S]*?<\/think>/gi, '')
+      .replace(/<thinking\b[^>]*>[\s\S]*?<\/thinking>/gi, '')
+      .replace(/```[\s\S]*?```/g, '');
+  }
+
+  function parseBountyDoneTags(rawText) {
+    const clean = stripNonNarrativeTagZones(rawText);
+    if (!/<xbw_bounty_done\b/i.test(clean)) return [];
+    const results = [];
+    const re = /<xbw_bounty_done\b([^>]*)(?:\/>|>([\s\S]*?)<\/xbw_bounty_done>)/gi;
+    let m;
+    while ((m = re.exec(clean)) !== null) {
+      const attrs = parseXmlAttrs(m[1]);
+      const id = safeText(attrs.id || attrs.bounty_id || attrs.bountyId || '').trim();
+      const title = safeText(attrs.title || attrs.name || '').trim();
+      const note = decodeXmlEntities(attrs.note || attrs.summary || m[2] || '').replace(/\s+/g, ' ').trim();
+      if (id || title) results.push({ id, title, note });
+    }
+    return results;
+  }
+
+  function reconcileMainlineBounties({ windowSize = 10 } = {}) {
+    if (!phoneState) loadPhoneState();
+    const { bState } = ensureBountiesForActiveWork();
+    if (!Array.isArray(bState.active) || !bState.active.length) return { matchedCount: 0, promises: [] };
+    const ctx = liveContext();
+    const chat = Array.isArray(ctx?.chat) ? ctx.chat : [];
+    const startIdx = Math.max(0, chat.length - windowSize);
+    const promises = [];
+    let matchedCount = 0;
+
+    for (let floorIdx = startIdx; floorIdx < chat.length; floorIdx += 1) {
+      const m = chat[floorIdx];
+      if (!m || m.is_system || m.is_user) continue;
+      const tags = parseBountyDoneTags(m.mes || '');
+      if (!tags.length) continue;
+      const swipeId = m.swipe_id ?? 0;
+      for (const tag of tags) {
+        const match = (bState.active || []).find(b => (
+          b && ((tag.id && b.id === tag.id) || (tag.title && safeText(b.title).trim().toLowerCase() === tag.title.toLowerCase()))
+        ));
+        if (!match || bState.settledLocks?.[match.id] || inFlightBountySettlements.has(match.id)) continue;
+        matchedCount += 1;
+        const p = completeBounty(match.id, { source: 'tag', floorIdx, swipeId, note: tag.note })
+          .then(res => {
+            if (res?.ok) {
+              showToast(`委托已完成并自动验收：「${match.title}」报酬已入账！`);
+              if (uiState.open) renderPhone();
+            }
+            return res;
+          })
+          .catch(() => null);
+        promises.push(p);
+      }
+    }
+    return { matchedCount, promises };
+  }
+
+  // =========================================================================
+  // 9C. MAINLINE <xbw_forum_seed> & COMPANION MOMENTS (朋友圈)
+  // =========================================================================
+  function parseForumSeedTags(rawText) {
+    const clean = stripNonNarrativeTagZones(rawText);
+    if (!/<xbw_forum_seed\b/i.test(clean)) return [];
+    const seeds = [];
+    const re = /<xbw_forum_seed\b([^>]*)(?:\/>|>([\s\S]*?)<\/xbw_forum_seed>)/gi;
+    let m;
+    while ((m = re.exec(clean)) !== null) {
+      const attrs = parseXmlAttrs(m[1]);
+      const topic = decodeXmlEntities(attrs.topic || attrs.title || '').trim();
+      const board = decodeXmlEntities(attrs.board || '').trim();
+      const region = decodeXmlEntities(attrs.region || attrs.location || '').trim();
+      const author = decodeXmlEntities(attrs.author || '').trim();
+      const body = decodeXmlEntities(m[2] || attrs.summary || '').replace(/\s+/g, ' ').trim();
+      if (topic || body) {
+        seeds.push({
+          id: safeText(attrs.id || '').trim(),
+          title: topic || '主线大事件热议',
+          board,
+          region,
+          author,
+          body: body || topic,
+        });
+      }
+    }
+    return seeds;
+  }
+
+  function reconcileMainlineForumSeeds({ windowSize = 10 } = {}) {
+    if (!phoneState) loadPhoneState();
+    const stat = getLiveStatData();
+    const { workId, location } = getPhoneActiveContext();
+    const cfg = FORUM_WORK_CONFIG[workId] || FORUM_WORK_CONFIG.xb2;
+    if (!phoneState.forum || phoneState.forum.workId !== workId) {
+      phoneState.forum = {
+        workId,
+        posts: (cfg.starterPosts || []).map(p => ({ ...p, comments: [...(p.comments || [])] })),
+        seenSeedHashes: Array.isArray(phoneState.forum?.seenSeedHashes) ? phoneState.forum.seenSeedHashes : [],
+      };
+    }
+    if (!Array.isArray(phoneState.forum.seenSeedHashes)) phoneState.forum.seenSeedHashes = [];
+    const seen = new Set(phoneState.forum.seenSeedHashes);
+
+    const ctx = liveContext();
+    const chat = Array.isArray(ctx?.chat) ? ctx.chat : [];
+    const startIdx = Math.max(0, chat.length - windowSize);
+    const added = [];
+
+    for (let floorIdx = startIdx; floorIdx < chat.length; floorIdx += 1) {
+      const m = chat[floorIdx];
+      if (!m || m.is_system || m.is_user) continue;
+      const seeds = parseForumSeedTags(m.mes || '');
+      if (!seeds.length) continue;
+      seeds.forEach(seed => {
+        const contentHash = stableMainHash(`fseed|${workId}|${seed.title}|${seed.body.slice(0, 120)}`);
+        const floorHash = stableMainHash(`fseedf|${floorIdx}|${seed.title}|${seed.body.slice(0, 80)}`);
+        if (seen.has(contentHash) || seen.has(floorHash)) return;
+        seen.add(contentHash);
+        seen.add(floorHash);
+        const post = {
+          id: uid('fseed'),
+          board: seed.board && cfg.boards.includes(seed.board) ? seed.board : (seed.board || cfg.boards[1] || '街头见闻'),
+          region: seed.region || location || '当地',
+          author: seed.author || '以太热帖速递',
+          title: seed.title,
+          body: seed.body,
+          time: currentGameTimeLabel(stat),
+          likes: Math.floor(Math.random() * 20 + 12),
+          comments: [],
+          fromStorySeed: true,
+          sourceFloor: floorIdx,
+          seedHash: contentHash,
+        };
+        phoneState.forum.posts.unshift(post);
+        added.push(post);
+      });
+    }
+    if (added.length) {
+      phoneState.forum.seenSeedHashes = [...seen].slice(-160);
+      phoneState.forum.posts = phoneState.forum.posts.slice(0, 36);
+      savePhoneState();
+    }
+    return added;
+  }
+
+  function ensureMomentsForActiveWork() {
+    if (!phoneState) loadPhoneState();
+    const ctx = getPhoneActiveContext();
+    const mState = phoneState.moments && typeof phoneState.moments === 'object'
+      ? phoneState.moments
+      : { workId: ctx.workId, items: cloneStarterMoments(ctx.workId) };
+    phoneState.moments = mState;
+    if (!Array.isArray(mState.items) || mState.workId !== ctx.workId) {
+      const customKeep = Array.isArray(mState.items)
+        ? mState.items.filter(it => it && (it.isPlayer || it.isGenerated) && it.workId === ctx.workId)
+        : [];
+      mState.workId = ctx.workId;
+      mState.items = [...customKeep, ...cloneStarterMoments(ctx.workId)];
+      savePhoneState();
+    }
+    return { ctx, mState };
+  }
+
+  function toggleMomentLike(momentId) {
+    const { mState } = ensureMomentsForActiveWork();
+    const item = (mState.items || []).find(m => m && m.id === momentId);
+    if (!item) return { ok: false, error: '未找到该动态' };
+    const playerName = getPlayerDisplayName();
+    if (!Array.isArray(item.likers)) item.likers = [];
+    const nextLiked = !item.playerLiked;
+    item.playerLiked = nextLiked;
+    if (nextLiked) {
+      if (!item.likers.includes(playerName)) item.likers.push(playerName);
+      item.likeCount = Math.max(1, Math.round(Number(item.likeCount) || 0) + 1);
+    } else {
+      item.likers = item.likers.filter(n => n !== playerName);
+      item.likeCount = Math.max(0, Math.round(Number(item.likeCount) || 1) - 1);
+    }
+    savePhoneState();
+    return { ok: true, liked: nextLiked, item };
+  }
+
+  function publishPlayerMoment({ text = '', location = '', photo = null } = {}) {
+    const cleanText = safeText(text).trim();
+    if (!cleanText) return { ok: false, error: '请填写动态内容。' };
+    const { ctx, mState } = ensureMomentsForActiveWork();
+    const stat = getLiveStatData();
+    const playerName = getPlayerDisplayName(stat);
+    const entry = {
+      id: uid('mom_u'),
+      roleId: '__player__',
+      authorName: playerName,
+      workId: ctx.workId,
+      location: safeText(location || ctx.location || '旅途中').trim(),
+      time: currentGameTimeLabel(stat),
+      text: cleanText.slice(0, 400),
+      photo: photo && photo.desc ? { place: safeText(photo.place).trim(), desc: safeText(photo.desc).trim() } : null,
+      likers: [],
+      likeCount: 0,
+      playerLiked: false,
+      comments: [],
+      isPlayer: true,
+    };
+    mState.items.unshift(entry);
+    mState.items = mState.items.slice(0, 36);
+    savePhoneState();
+    return { ok: true, item: entry };
+  }
+
+  async function requestMomentComments(momentId, { userReplyText = '' } = {}) {
+    const { ctx, mState } = ensureMomentsForActiveWork();
+    const item = (mState.items || []).find(m => m && m.id === momentId);
+    if (!item) throw new Error('未找到该条动态');
+    const stat = getLiveStatData();
+    const roles = stat?.角色状态 || {};
+    const eligible = [];
+    const seenIds = new Set();
+    const considerId = id => {
+      if (!id || seenIds.has(id) || id === '__player__' || id.startsWith('$')) return;
+      if (!canCharacterSendProactiveSms(id, stat)) return;
+      seenIds.add(id);
+      const prof = resolveCharacterProfile(id);
+      const rec = roles[id];
+      const info = summarizeCharacterStateForPhone(rec, ctx.location);
+      eligible.push({
+        id,
+        name: prof?.name || phoneState.contacts?.[id]?.name || id,
+        presence: info.hasStatRec ? (info.isPresent ? '此刻就在玩家身旁（在场）' : `身处异地（${info.charLoc || '他处'}）`) : '当前作品已活跃同伴',
+      });
+    };
+    if (item.roleId && item.roleId !== '__player__') considerId(item.roleId);
+    Object.keys(phoneState.contacts || {}).forEach(considerId);
+    Object.keys(roles).forEach(considerId);
+
+    const worldCtx = await buildWorldAndStoryContext();
+    const systemPrompt = [
+      '你是《异度之刃》同伴朋友圈互动评论生成器。',
+      worldCtx,
+      eligible.length
+        ? `当前可自然评论的同伴（严格遵循各自在场/异地事实，不要让不在场角色说自己正看着玩家现场动作）：\n${eligible.slice(0, 8).map(c => `- ${c.name}（roleId:${c.id}｜${c.presence}）`).join('\n')}`
+        : `若作者「${item.authorName}」是同伴，请以其口吻自然简短回复玩家留言。`,
+      '严格返回 JSON 对象：{"comments":[{"author":"角色名","roleId":"角色ID","text":"简短评论(12-55字)"}]}',
+    ].join('\n');
+    const existing = (item.comments || []).slice(-5).map(c => `${c.author}: ${c.text}`).join('\n');
+    const userPrompt = `动态作者：${item.authorName}\n动态内容：${item.text}\n已有评论：\n${existing || '（暂无）'}${userReplyText ? `\n玩家刚刚评论：${userReplyText}` : ''}`;
+    const raw = await callPhoneLlm({ systemPrompt, userPrompt, temperature: 0.85, taskKind: 'moments_comment' });
+    const parsed = extractJsonBlock(raw);
+    const list = Array.isArray(parsed?.comments) ? parsed.comments : [];
+    const added = [];
+    for (const c of list.slice(0, 3)) {
+      const text = safeText(c?.text || '').trim();
+      if (!text) continue;
+      const rid = safeText(c?.roleId || '').trim();
+      const okRole = rid && canCharacterSendProactiveSms(rid, stat) ? rid : '';
+      const entry = { id: uid('mc'), author: safeText(c?.author || item.authorName).trim(), roleId: okRole, text };
+      item.comments.push(entry);
+      added.push(entry);
+    }
+    savePhoneState();
+    return added;
+  }
+
+  async function addMomentComment(momentId, text, { triggerAi = true } = {}) {
+    const cleanText = safeText(text).trim();
+    if (!cleanText) return { ok: false, error: '评论内容不能为空' };
+    const { mState } = ensureMomentsForActiveWork();
+    const item = (mState.items || []).find(m => m && m.id === momentId);
+    if (!item) return { ok: false, error: '未找到该动态' };
+    if (!Array.isArray(item.comments)) item.comments = [];
+    const entry = {
+      id: uid('mc'),
+      author: getPlayerDisplayName(),
+      roleId: '__player__',
+      text: cleanText.slice(0, 200),
+    };
+    item.comments.push(entry);
+    savePhoneState();
+    let aiComments = [];
+    if (triggerAi) {
+      try {
+        aiComments = await requestMomentComments(momentId, { userReplyText: cleanText });
+      } catch {}
+    }
+    return { ok: true, comment: entry, aiComments };
+  }
+
+  async function generateCompanionMoments({ topic = '' } = {}) {
+    const { ctx, mState } = ensureMomentsForActiveWork();
+    const stat = getLiveStatData();
+    const roles = stat?.角色状态 || {};
+    const candidates = [];
+    const seen = new Set();
+    const collect = id => {
+      if (!id || seen.has(id) || id === '__player__' || id.startsWith('$')) return;
+      if (!canCharacterSendProactiveSms(id, stat)) return;
+      seen.add(id);
+      const prof = resolveCharacterProfile(id);
+      const rec = roles[id];
+      const info = summarizeCharacterStateForPhone(rec, ctx.location);
+      candidates.push({
+        id,
+        name: prof?.name || phoneState.contacts?.[id]?.name || id,
+        presence: info.hasStatRec
+          ? (info.isPresent ? `在场（当前地点：${info.charLoc || ctx.location || '同现场'}）` : `不在场·异地（所在：${info.charLoc || '他处'}）`)
+          : '已添加熟人（以当前章节定位为准）',
+        persona: safeText(prof?.persona || '').slice(0, 80),
+      });
+    };
+    Object.keys(phoneState.contacts || {}).forEach(collect);
+    Object.keys(roles).forEach(collect);
+    if (!candidates.length) {
+      (MOMENT_STARTER_BY_WORK[ctx.workId] || []).forEach(seed => {
+        if (seed.roleId && !seen.has(seed.roleId)) {
+          seen.add(seed.roleId);
+          candidates.push({ id: seed.roleId, name: seed.authorName, presence: '当前作品同伴', persona: '' });
+        }
+      });
+    }
+
+    const worldCtx = await buildWorldAndStoryContext();
+    const wish = safeText(topic).trim();
+    const systemPrompt = [
+      `你是《异度之刃》同伴朋友圈动态生成器（当前作品：${ctx.workName} · ${ctx.chapterTitle}）。`,
+      worldCtx,
+      `可选发动态同伴名单（务必尊重每个人的「在场 / 不在场」空间事实！标明「不在场·异地」的角色只能发自己所在地的见闻或日常，严禁编造正在主角身边围观）：\n${candidates.slice(0, 8).map(c => `- ${c.name}（roleId:${c.id}｜${c.presence}）${c.persona ? `：${c.persona}` : ''}`).join('\n')}`,
+      `请生成 2~3 条贴合当前剧情节点、有生活气息的朋友圈动态${wish ? `（尽量呼应话题「${wish}」）` : ''}，禁止剧透后续章节或让沉睡/失联角色发帖。`,
+      '严格返回 JSON 对象：{"moments":[{"roleId":"角色ID","authorName":"角色名","location":"发帖地点","text":"动态正文(25-110字)","photo":{"place":"可选","desc":"可选10-30字配图描述"},"likers":["点赞角色名"],"comments":[{"author":"角色名","roleId":"角色ID","text":"简短评论"}]}]}',
+    ].join('\n');
+    const userPrompt = `请刷新当前「${ctx.workName}」同伴们的最新朋友圈动态。`;
+    const raw = await callPhoneLlm({ systemPrompt, userPrompt, temperature: 0.85, taskKind: 'moments' });
+    const parsed = extractJsonBlock(raw);
+    const list = Array.isArray(parsed?.moments) ? parsed.moments : [];
+    if (!list.length) throw new Error('朋友圈动态返回格式未能解析，请重试。');
+
+    const added = list.slice(0, 4).map(item => {
+      const rid = safeText(item?.roleId || '').trim();
+      const safeRid = rid && canCharacterSendProactiveSms(rid, stat) ? rid : (candidates[0]?.id || '');
+      const prof = safeRid ? resolveCharacterProfile(safeRid) : null;
+      const authorName = safeText(item?.authorName || prof?.name || '同伴').trim();
+      const photoDesc = safeText(item?.photo?.desc || '').trim();
+      const likers = Array.isArray(item?.likers) ? item.likers.map(x => safeText(x).trim()).filter(Boolean).slice(0, 8) : [];
+      const comments = (Array.isArray(item?.comments) ? item.comments : []).slice(0, 3).map(c => {
+        const crid = safeText(c?.roleId || '').trim();
+        return {
+          id: uid('mc'),
+          author: safeText(c?.author || '同伴').trim(),
+          roleId: crid && canCharacterSendProactiveSms(crid, stat) ? crid : '',
+          text: safeText(c?.text || '').trim(),
+        };
+      }).filter(c => c.text);
+      return {
+        id: uid('mom'),
+        roleId: safeRid,
+        authorName,
+        workId: ctx.workId,
+        location: safeText(item?.location || ctx.location || '旅途中').trim(),
+        time: currentGameTimeLabel(stat),
+        text: safeText(item?.text || '').trim(),
+        photo: photoDesc ? { place: safeText(item?.photo?.place || item?.location || '').trim(), desc: photoDesc } : null,
+        likers,
+        likeCount: Math.max(likers.length, Number(item?.likeCount) || likers.length),
+        playerLiked: false,
+        comments,
+        isGenerated: true,
+      };
+    }).filter(m => m.text);
+
+    mState.workId = ctx.workId;
+    mState.items = [...added, ...(mState.items || [])].slice(0, 36);
     savePhoneState();
     return added;
   }
@@ -8051,22 +9744,36 @@
     card.appendChild(foot);
 
     if (interactive && !isSettled && chatKey && msg?.id) {
+      const genLocked = isStoryGenerating();
       const actions = el('div', 'xbw-p-transfer-actions');
       const acceptBtn = el('button', 'xbw-p-transfer-btn is-accept', isOutgoing ? '确认对方收款' : '✓ 确认收款');
       acceptBtn.type = 'button';
       acceptBtn.dataset.xbwTxAction = 'accept';
+      acceptBtn.disabled = genLocked || Boolean(uiState.busyLabel);
+      if (genLocked) acceptBtn.title = '主线生成期间暂不可确认转账';
       acceptBtn.addEventListener('click', ev => {
         ev.stopPropagation();
         settleChatTransfer(chatKey, msg.id, 'accept', { triggerAiReply: true });
       });
+      const askBtn = el('button', 'xbw-p-transfer-btn is-ask', '追问用途');
+      askBtn.type = 'button';
+      askBtn.dataset.xbwTxAction = 'ask';
+      askBtn.disabled = Boolean(uiState.busyLabel);
+      askBtn.title = '保持转账待确认状态，先向对方追问用途与来意';
+      askBtn.addEventListener('click', ev => {
+        ev.stopPropagation();
+        askTransferPurpose(chatKey, msg.id, { triggerAi: true });
+      });
       const refundBtn = el('button', 'xbw-p-transfer-btn', isOutgoing ? '对方拒收/退还' : '退还');
       refundBtn.type = 'button';
       refundBtn.dataset.xbwTxAction = 'refund';
+      refundBtn.disabled = genLocked || Boolean(uiState.busyLabel);
+      if (genLocked) refundBtn.title = '主线生成期间暂不可退还转账';
       refundBtn.addEventListener('click', ev => {
         ev.stopPropagation();
         settleChatTransfer(chatKey, msg.id, 'refund', { triggerAiReply: true });
       });
-      actions.append(acceptBtn, refundBtn);
+      actions.append(acceptBtn, askBtn, refundBtn);
       card.appendChild(actions);
     }
 
@@ -8282,6 +9989,12 @@
         svgEl('ellipse', { ...strokeAttr, cx: '14', cy: '14', rx: '4.2', ry: '9.2' }),
         svgEl('path', { ...strokeAttr, d: 'M5 14h18' }),
       ];
+    } else if (appId === 'bounties') {
+      parts = [
+        svgEl('rect', { ...strokeAttr, x: '6', y: '5.5', width: '16', height: '17.5', rx: '2.8' }),
+        svgEl('path', { ...strokeAttr, d: 'M10.5 4.2h7v2.8h-7z' }),
+        svgEl('path', { ...strokeAttr, d: 'M9.5 11.5h9M9.5 15.5h6' }),
+      ];
     } else if (appId === 'gacha') {
       parts = [
         svgEl('polygon', { ...strokeAttr, points: '14,4 22.5,14 14,24 5.5,14' }),
@@ -8305,7 +10018,7 @@
 
   const uiState = {
     open: false,
-    activeTab: 'home', // home | messages | contacts | forum | gacha | wallpaper | settings
+    activeTab: 'home', // home | messages | contacts | forum | bounties | gacha | wallpaper | settings
     msgFilter: 'all', // all | dm | group
     openChatKey: '', // '' | 'dm:<id>' | 'group:<id>'
     chatWallpaperOpenKey: '',
@@ -8328,9 +10041,25 @@
     editingContactId: '',
     contactWorkFilter: 'all',
     contactSearch: '',
+    forumMode: 'forum', // 'forum' | 'moments'
     forumBoard: '全部',
     forumQuery: '',
     forumComposing: false,
+    forumPostCount: 3,
+    forumWishKeywords: '',
+    forumDrawerOpen: true,
+    momentComposing: false,
+    momentDraftText: '',
+    bountySubtab: 'pool', // pool | active | completed
+    selectedBountyId: '',
+    creatingBounty: false,
+    bountyDraftTitle: '',
+    bountyDraftIssuer: '',
+    bountyDraftLocation: '',
+    bountyDraftSummary: '',
+    bountyDraftGold: '400',
+    bountyDraftItemName: '',
+    bountyDraftItemQty: '1',
     gachaPoolMode: 'alrest_blade',
     gachaCrystal: 'rare',
     gachaBooster: '',
@@ -8427,7 +10156,10 @@
     const root = rootEl || DOC.getElementById(OVERLAY_ID);
     if (!root) return null;
     const vp = getViewportMetrics();
+    const floatingCompare = !vp.isCompact && isFloatingCompareMode();
     root.classList.toggle('is-compact', vp.isCompact);
+    root.classList.toggle('is-floating-compare', floatingCompare);
+    root.setAttribute('aria-modal', String(!floatingCompare));
     if (root.style) {
       root.style.top = `${vp.top}px`;
       root.style.left = `${vp.left}px`;
@@ -8439,6 +10171,128 @@
     return vp;
   }
 
+  function handlePhoneEscape({ allowCloseAtHome = true } = {}) {
+    if (!uiState.open) return false;
+    // Layer 1: Modals & Drawers
+    if (uiState.exportLogModalText) {
+      uiState.exportLogModalText = '';
+      renderPhone();
+      return 'modal:export';
+    }
+    if (uiState.presetModalMode) {
+      uiState.presetModalMode = '';
+      uiState.presetModalText = '';
+      renderPhone();
+      return 'modal:preset';
+    }
+    if (uiState.presetEditorOpen) {
+      uiState.presetEditorOpen = false;
+      uiState.presetAdvancedOpen = false;
+      renderPhone();
+      return 'modal:presetEditor';
+    }
+    if (uiState.batchMode) {
+      uiState.batchMode = false;
+      uiState.batchSelectedIds.clear();
+      renderPhone();
+      return 'drawer:batch';
+    }
+    if (uiState.mediaComposerMode) {
+      uiState.mediaComposerMode = '';
+      renderPhone();
+      return 'drawer:mediaComposer';
+    }
+    if (uiState.plusDrawerOpen || uiState.stickerTrayOpen) {
+      uiState.plusDrawerOpen = false;
+      uiState.stickerTrayOpen = false;
+      renderPhone();
+      return 'drawer:composer';
+    }
+    if (uiState.chatWallpaperOpenKey) {
+      uiState.chatWallpaperOpenKey = '';
+      renderPhone();
+      return 'drawer:chatWallpaper';
+    }
+    if (uiState.settingsWallpaperOpen) {
+      uiState.settingsWallpaperOpen = false;
+      renderPhone();
+      return 'drawer:settingsWallpaper';
+    }
+    if (uiState.managingGroup) {
+      uiState.managingGroup = false;
+      renderPhone();
+      return 'drawer:groupManage';
+    }
+    if (uiState.editingContactId) {
+      uiState.editingContactId = '';
+      renderPhone();
+      return 'drawer:contactEdit';
+    }
+    if (uiState.activeTab === 'forum' && uiState.forumMode === 'forum' && uiState.forumDrawerOpen) {
+      uiState.forumDrawerOpen = false;
+      renderPhone();
+      return 'drawer:forumDrawer';
+    }
+    if (uiState.forumComposing) {
+      uiState.forumComposing = false;
+      renderPhone();
+      return 'drawer:forumCompose';
+    }
+    if (uiState.momentComposing) {
+      uiState.momentComposing = false;
+      renderPhone();
+      return 'drawer:momentCompose';
+    }
+    if (uiState.devDebugOpen) {
+      uiState.devDebugOpen = false;
+      renderPhone();
+      return 'drawer:devDebug';
+    }
+    // Layer 2: Detail / Chat / Creation Subviews
+    if (uiState.activeTab === 'messages' && uiState.creatingGroup) {
+      uiState.creatingGroup = false;
+      uiState.groupSelectedIds.clear();
+      renderPhone();
+      return 'view:createGroup';
+    }
+    if (uiState.activeTab === 'messages' && uiState.openChatKey) {
+      uiState.openChatKey = '';
+      uiState.pendingReplyTo = null;
+      renderPhone();
+      return 'view:chat';
+    }
+    if (uiState.activeTab === 'bounties' && uiState.creatingBounty) {
+      uiState.creatingBounty = false;
+      renderPhone();
+      return 'view:createBounty';
+    }
+    if (uiState.activeTab === 'bounties' && uiState.selectedBountyId) {
+      uiState.selectedBountyId = '';
+      renderPhone();
+      return 'view:bountyDetail';
+    }
+    // Layer 3: App Home -> Desktop
+    if (uiState.activeTab !== 'home') {
+      goHome();
+      return 'app:home';
+    }
+    // Layer 4: Desktop -> Close Phone
+    if (allowCloseAtHome) {
+      closePhone();
+      return 'phone:close';
+    }
+    return false;
+  }
+
+  function handlePhoneSwipeBackGesture({ startX = 0, endX = 0, startY = 0, endY = 0 } = {}) {
+    if (!uiState.open) return false;
+    const dx = Number(endX) - Number(startX);
+    const dy = Number(endY) - Number(startY);
+    if (!Number.isFinite(dx) || dx < 56 || Math.abs(dx) <= Math.abs(dy) * 1.35) return false;
+    if (hasActiveTextSelection()) return false;
+    return handlePhoneEscape({ allowCloseAtHome: false });
+  }
+
   function ensureOverlayRoot() {
     ensurePhoneStyle();
     let root = DOC.getElementById(OVERLAY_ID);
@@ -8446,12 +10300,34 @@
       root = DOC.createElement('div');
       root.id = OVERLAY_ID;
       root.hidden = true;
+      root.dataset.swipeIgnore = 'true';
       root.setAttribute('role', 'dialog');
-      root.setAttribute('aria-modal', 'true');
+      root.setAttribute('aria-modal', String(!isFloatingCompareMode()));
       root.setAttribute('aria-label', '以太通讯终端');
       root.addEventListener('click', event => {
-        if (event.target === root) closePhone();
+        if (event.target === root && !root.classList.contains('is-floating-compare') && !isFloatingCompareMode()) {
+          closePhone();
+        }
       });
+      let swipeStart = null;
+      const onSwipeStart = ev => {
+        const pt = ev?.touches?.[0] || ev;
+        if (!pt || !Number.isFinite(pt.clientX)) return;
+        swipeStart = { x: pt.clientX, y: pt.clientY || 0, ts: Date.now() };
+      };
+      const onSwipeEnd = ev => {
+        if (!swipeStart) return;
+        const pt = ev?.changedTouches?.[0] || ev;
+        const start = swipeStart;
+        swipeStart = null;
+        if (!pt || !Number.isFinite(pt.clientX)) return;
+        if (Date.now() - start.ts > 900) return;
+        handlePhoneSwipeBackGesture({ startX: start.x, endX: pt.clientX, startY: start.y, endY: pt.clientY || 0 });
+      };
+      root.addEventListener('touchstart', onSwipeStart, { passive: true });
+      root.addEventListener('touchend', onSwipeEnd, { passive: true });
+      root.addEventListener('pointerdown', onSwipeStart);
+      root.addEventListener('pointerup', onSwipeEnd);
       if (DOC.body) DOC.body.appendChild(root);
       else if (DOC.documentElement) DOC.documentElement.appendChild(root);
     }
@@ -8462,15 +10338,25 @@
     loadPhoneState();
     syncInventoryFromMvu();
     let targetTab = initialTab;
+    if (targetTab === 'moments') {
+      targetTab = 'forum';
+      uiState.forumMode = 'moments';
+    } else if (targetTab === 'forum') {
+      uiState.forumMode = 'forum';
+    }
     if (targetTab === 'gacha' && !isGachaEnabled()) {
       targetTab = 'home';
     }
-    if (targetTab && ['home', 'messages', 'contacts', 'forum', 'gacha', 'wallpaper', 'settings'].includes(targetTab)) {
+    if (targetTab && ['home', 'messages', 'contacts', 'forum', 'bounties', 'gacha', 'wallpaper', 'settings'].includes(targetTab)) {
       uiState.activeTab = targetTab;
       if (targetTab === 'home') {
         uiState.openChatKey = '';
         uiState.creatingGroup = false;
         uiState.chatWallpaperOpenKey = '';
+        uiState.selectedBountyId = '';
+        uiState.creatingBounty = false;
+      } else if (targetTab === 'bounties') {
+        ensureBountiesForActiveWork();
       }
     }
     if (uiState.activeTab === 'gacha' && !isGachaEnabled()) {
@@ -8493,6 +10379,11 @@
     uiState.pendingReplyTo = null;
     uiState.batchMode = false;
     uiState.batchSelectedIds.clear();
+    uiState.selectedBountyId = '';
+    uiState.creatingBounty = false;
+    uiState.forumDrawerOpen = false;
+    uiState.forumComposing = false;
+    uiState.momentComposing = false;
     renderPhone();
   }
 
@@ -8523,6 +10414,7 @@
     }
     uiState.open = true;
     dismissFloatingBallNotify();
+    emitUnreadCountIfChanged();
     updateFloatingBallUi();
     renderPhone();
     syncOverlayViewport();
@@ -8632,6 +10524,16 @@
       });
       sbActions.appendChild(syncPill);
     }
+    const compareOn = isFloatingCompareMode();
+    const compareBtn = el('button', `xbw-p-icon-btn xbw-p-compare-btn${compareOn ? ' is-accent' : ''}`, '悬浮对照');
+    compareBtn.type = 'button';
+    compareBtn.dataset.xbwAction = 'compare-toggle';
+    compareBtn.setAttribute('aria-pressed', String(compareOn));
+    compareBtn.title = '桌面端开关非模态悬浮对照模式（关闭全屏暗遮罩，边看正文边用小手机）';
+    compareBtn.addEventListener('click', () => {
+      setFloatingCompareMode(!isFloatingCompareMode());
+      showToast(isFloatingCompareMode() ? '已开启桌面悬浮对照模式，可同时点击和滚动酒馆正文。' : '已切换回标准焦点模式。');
+    });
     const themeBtn = el('button', 'xbw-p-icon-btn', phonePrefs.theme === 'light' ? '☀️' : '🌙');
     themeBtn.type = 'button';
     themeBtn.title = '切换深色/浅色主题';
@@ -8646,9 +10548,16 @@
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', '关闭以太终端');
     closeBtn.addEventListener('click', closePhone);
-    sbActions.append(themeBtn, closeBtn);
+    sbActions.append(compareBtn, themeBtn, closeBtn);
     sb.append(sbLeft, sbActions);
     shell.appendChild(sb);
+
+    if (isStoryGenerating()) {
+      const lockBanner = el('div', 'xbw-p-gen-lock-banner');
+      lockBanner.appendChild(el('span', '', '⏳ 主线生成中：已锁定删除、撤回、转账确认与委托结算操作'));
+      lockBanner.appendChild(el('span', 'xbw-p-pill is-warn', '防误触保护'));
+      shell.appendChild(lockBanner);
+    }
 
     if (uiState.toastText) {
       shell.appendChild(el('div', `xbw-p-toast${uiState.toastError ? ' is-err' : ''}`, uiState.toastText));
@@ -8656,7 +10565,7 @@
 
     // Export <xbw_log> inline modal
     if (uiState.exportLogModalText) {
-      const expCard = el('div', 'xbw-p-card is-highlight');
+      const expCard = el('div', 'xbw-p-card is-highlight xbw-p-modal-sheet');
       expCard.style.margin = '10px';
       expCard.appendChild(el('div', 'xbw-p-sec-head', '标准 <xbw_log> 通讯记录导出'));
       const ta = el('textarea');
@@ -8684,7 +10593,7 @@
 
     // Prompt Preset JSON Import/Export & Last LLM Raw Response Debug Modal
     if (uiState.presetModalMode) {
-      const mCard = el('div', 'xbw-p-card is-highlight');
+      const mCard = el('div', 'xbw-p-card is-highlight xbw-p-modal-sheet');
       mCard.style.margin = '10px';
       const titleMap = {
         export: '导出小手机提示词预设 JSON',
@@ -8749,6 +10658,7 @@
       else if (uiState.activeTab === 'messages') renderMessagesTab(body);
       else if (uiState.activeTab === 'contacts') renderContactsTab(body);
       else if (uiState.activeTab === 'forum') renderForumTab(body);
+      else if (uiState.activeTab === 'bounties') renderBountiesTab(body);
       else if (uiState.activeTab === 'gacha') renderGachaTab(body);
       else if (uiState.activeTab === 'wallpaper') renderWallpaperTab(body);
       else renderSettingsTab(body);
@@ -8759,8 +10669,9 @@
     }
     shell.appendChild(body);
 
-    // Lightweight Home Gesture / Back-to-Desktop Bar (omitted on Home Screen and DM/Group subviews)
-    const inSubView = uiState.activeTab === 'messages' && Boolean(uiState.openChatKey || uiState.creatingGroup);
+    // Lightweight Home Gesture / Back-to-Desktop Bar (omitted on Home Screen and DM/Group/Bounty subviews)
+    const inSubView = (uiState.activeTab === 'messages' && Boolean(uiState.openChatKey || uiState.creatingGroup))
+      || (uiState.activeTab === 'bounties' && Boolean(uiState.selectedBountyId || uiState.creatingBounty));
     if (!isHome && !inSubView) {
       const nav = el('nav', 'xbw-p-nav is-home-bar');
       nav.setAttribute('aria-label', '返回桌面导航');
@@ -9025,6 +10936,9 @@
     const contactCount = Object.keys(phoneState.contacts || {}).length;
     const shards = gachaOn ? getLiveOriginShards(stat) : 0;
     const bountySummary = gachaOn ? getUnclaimedMilestoneSummary(stat) : { count: 0 };
+    const { bState } = ensureBountiesForActiveWork();
+    const activeBountyCount = (bState.active || []).length;
+    const poolBountyCount = (bState.pool || []).length;
     const syncCount = (phoneState.pendingAwakenings || []).filter(a => a && typeof a.injectedAtFloor !== 'number').length
       + (phoneState.pendingStorySync || []).filter(s => s && s.consumed !== true && typeof s.injectedAtFloor !== 'number').length;
 
@@ -9054,6 +10968,8 @@
     };
     wChips.appendChild(mkChip(`熟人 ${contactCount} 人`, '', 'contacts'));
     if (unread > 0) wChips.appendChild(mkChip(`未读消息 ${unread}`, 'is-warn', 'messages'));
+    if (activeBountyCount > 0) wChips.appendChild(mkChip(`进行中委托 ${activeBountyCount}`, 'is-warn', 'bounties'));
+    else wChips.appendChild(mkChip(`可接委托 ${poolBountyCount}`, '', 'bounties'));
     if (gachaOn) {
       wChips.appendChild(mkChip(`起源碎片 ${shards}`, '', 'gacha', 'pull'));
       if (bountySummary.count > 0) wChips.appendChild(mkChip(`待领赏金 ${bountySummary.count}`, 'is-warn', 'gacha', 'bounties'));
@@ -9065,7 +10981,10 @@
     scroll.appendChild(widget);
 
     const homeApps = gachaOn ? PHONE_HOME_APPS : PHONE_HOME_APPS.filter(a => a.id !== 'gacha');
-    const grid = el('nav', `xbw-p-app-grid${homeApps.length === 5 ? ' is-five-apps' : ''}`);
+    const gridClass = homeApps.length === 5
+      ? ' is-five-apps'
+      : (homeApps.length === 7 ? ' is-seven-apps' : '');
+    const grid = el('nav', `xbw-p-app-grid${gridClass}`);
     grid.setAttribute('aria-label', '终端应用桌面');
     homeApps.forEach(app => {
       const tile = el('button', `xbw-p-app-tile ${app.accent}`);
@@ -9076,6 +10995,8 @@
       icoBox.appendChild(buildAppIconSvg(app.id));
       if (app.id === 'messages' && unread > 0) {
         icoBox.appendChild(el('span', 'xbw-p-app-badge', unread > 99 ? '99+' : String(unread)));
+      } else if (app.id === 'bounties' && activeBountyCount > 0) {
+        icoBox.appendChild(el('span', 'xbw-p-app-badge', activeBountyCount > 99 ? '99+' : String(activeBountyCount)));
       } else if (gachaOn && app.id === 'gacha' && bountySummary.count > 0) {
         icoBox.appendChild(el('span', 'xbw-p-app-badge is-milestone', bountySummary.count > 99 ? '99+' : String(bountySummary.count)));
       }
@@ -9507,7 +11428,9 @@
       });
       const delGrp = el('button', 'xbw-p-icon-btn is-danger', '解散并删除该群聊');
       delGrp.type = 'button';
+      delGrp.disabled = isStoryGenerating();
       delGrp.addEventListener('click', () => {
+        if (isStoryGenerating()) { showToast('主线生成期间已锁定解散群聊操作。', true); return; }
         delete phoneState.groups[targetId];
         savePhoneState();
         uiState.managingGroup = false;
@@ -9625,14 +11548,17 @@
         if (isUser && idx >= trailingUserStart) {
           const recBtn = el('button', 'xbw-p-msg-act is-del', '撤回');
           recBtn.type = 'button';
-          recBtn.title = '撤回此条起末尾连续用户消息并放回输入框重编辑';
+          recBtn.disabled = isStoryGenerating();
+          recBtn.title = isStoryGenerating() ? '主线生成期间已锁定撤回' : '撤回此条起末尾连续用户消息并放回输入框重编辑';
           recBtn.addEventListener('click', () => {
             const res = recallLastUserTurn(chatKey, m.id);
-            if (res.ok) {
-              uiState.composerDraft = res.draftText || uiState.composerDraft;
-              showToast(`已撤回 ${res.removed.length} 条消息并回填输入框。`);
-              renderPhone();
+            if (!res.ok) {
+              if (res.error) showToast(res.error, true);
+              return;
             }
+            uiState.composerDraft = res.draftText || uiState.composerDraft;
+            showToast(`已撤回 ${res.removed.length} 条消息并回填输入框。`);
+            renderPhone();
           });
           acts.appendChild(recBtn);
         }
@@ -9682,9 +11608,13 @@
       });
       const delSelBtn = el('button', 'xbw-p-icon-btn is-danger', '删除选中');
       delSelBtn.type = 'button';
-      delSelBtn.disabled = uiState.batchSelectedIds.size === 0;
+      delSelBtn.disabled = uiState.batchSelectedIds.size === 0 || isStoryGenerating();
       delSelBtn.addEventListener('click', () => {
         const res = batchDeleteThreadMessages(chatKey, [...uiState.batchSelectedIds]);
+        if (!res.ok) {
+          if (res.error) showToast(res.error, true);
+          return;
+        }
         uiState.batchSelectedIds.clear();
         uiState.batchMode = false;
         showToast(`已删除 ${res.removedCount} 条消息。`);
@@ -9927,8 +11857,10 @@
       const btnRow = el('div', 'xbw-p-row-wrap');
       const doTxBtn = el('button', 'xbw-p-icon-btn is-transfer', `确认转出 ${unit} 给 ${recipientName || '对方'}`);
       doTxBtn.type = 'button';
-      doTxBtn.disabled = Boolean(uiState.busyLabel) || myBal <= 0;
+      doTxBtn.disabled = Boolean(uiState.busyLabel) || myBal <= 0 || isStoryGenerating();
+      if (isStoryGenerating()) doTxBtn.title = '主线生成期间已锁定转账操作';
       doTxBtn.addEventListener('click', async () => {
+        if (isStoryGenerating()) { showToast('主线生成期间已锁定转账发起操作，请等待本轮生成结束。', true); return; }
         const amt = Math.round(Number(amtIn.value) || 0);
         if (amt <= 0) { showToast('请输入大于 0 的转账数量。', true); return; }
         const res = await sendChatTransfer(chatKey, {
@@ -10186,7 +12118,9 @@
           });
           const delBtn = el('button', 'xbw-p-icon-btn is-compact-act is-danger', '删除联系人');
           delBtn.type = 'button';
+          delBtn.disabled = isStoryGenerating();
           delBtn.addEventListener('click', () => {
+            if (isStoryGenerating()) { showToast('主线生成期间已锁定删除联系人操作。', true); return; }
             delete phoneState.contacts[c.id];
             savePhoneState();
             uiState.editingContactId = '';
@@ -10328,14 +12262,203 @@
   }
 
   // ---- TAB 3: WORLD LORE FORUM (Regional Search + Background-Gated Character Comments) ----
+  function renderMomentsSubView(scroll, ctx, stat) {
+    const { mState } = ensureMomentsForActiveWork();
+
+    const headCard = el('div', 'xbw-p-card is-highlight');
+    const headRow = el('div', 'xbw-p-row');
+    headRow.appendChild(el('div', 'xbw-p-item-name', `同伴朋友圈 · ${ctx.workName}`));
+    headRow.appendChild(el('span', 'xbw-p-pill is-ok', `${mState.items.length} 条动态`));
+    headCard.appendChild(headRow);
+    headCard.appendChild(el('div', 'xbw-p-muted', '自动遵循主线在场/异地事实与头像缓存；可点赞、评论或让 AI 刷新近期同伴生活动态。'));
+
+    const actRow = el('div', 'xbw-p-row-wrap');
+    const wishIn = el('input');
+    wishIn.type = 'text';
+    wishIn.placeholder = '想刷的动态关键词（可选，如：露营 / 商会 / 修机械）…';
+    wishIn.value = uiState.forumWishKeywords || '';
+    wishIn.addEventListener('input', () => { uiState.forumWishKeywords = wishIn.value; });
+
+    const refreshBtn = el('button', 'xbw-p-icon-btn is-accent', '刷同伴动态');
+    refreshBtn.type = 'button';
+    refreshBtn.dataset.xbwAction = 'refresh-moments';
+    refreshBtn.disabled = Boolean(uiState.busyLabel);
+    refreshBtn.addEventListener('click', async () => {
+      uiState.busyLabel = '刷新同伴朋友圈中…';
+      renderPhone();
+      try {
+        const added = await generateCompanionMoments({ topic: uiState.forumWishKeywords });
+        showToast(`已刷新 ${added.length} 条同伴动态！`);
+      } catch (err) {
+        showToast(`刷新动态失败：${err.message}`, true);
+      } finally {
+        uiState.busyLabel = '';
+        renderPhone();
+      }
+    });
+    const postBtn = el('button', 'xbw-p-icon-btn', '+ 发动态');
+    postBtn.type = 'button';
+    postBtn.addEventListener('click', () => { uiState.momentComposing = !uiState.momentComposing; renderPhone(); });
+    actRow.append(wishIn, refreshBtn, postBtn);
+    headCard.appendChild(actRow);
+    scroll.appendChild(headCard);
+
+    if (uiState.momentComposing) {
+      const form = el('div', 'xbw-p-card');
+      form.appendChild(el('div', 'xbw-p-sec-head', '发布我的朋友圈动态'));
+      const mText = el('textarea');
+      mText.placeholder = '记录此刻风景、心情或冒险随拍…';
+      mText.value = uiState.momentDraftText || '';
+      mText.addEventListener('input', () => { uiState.momentDraftText = mText.value; });
+      const mLoc = el('input');
+      mLoc.type = 'text';
+      mLoc.placeholder = `所在位置（默认：${ctx.location || '当前地点'}）`;
+      const mPhoto = el('input');
+      mPhoto.type = 'text';
+      mPhoto.placeholder = '配图画面描述（可选，例如：篝火边热腾腾的咖喱锅）';
+      const pubBtn = el('button', 'xbw-p-icon-btn is-accent', '发布动态');
+      pubBtn.type = 'button';
+      pubBtn.addEventListener('click', () => {
+        const res = publishPlayerMoment({
+          text: mText.value,
+          location: mLoc.value,
+          photo: mPhoto.value.trim() ? { place: mLoc.value.trim(), desc: mPhoto.value.trim() } : null,
+        });
+        if (!res.ok) { showToast(res.error || '发布失败', true); return; }
+        uiState.momentDraftText = '';
+        uiState.momentComposing = false;
+        showToast('朋友圈动态已发布！');
+        renderPhone();
+      });
+      form.append(mText, mLoc, mPhoto, pubBtn);
+      scroll.appendChild(form);
+    }
+
+    (mState.items || []).forEach(item => {
+      const card = el('div', 'xbw-p-moment-card');
+      card.dataset.momentId = item.id;
+      const mHead = el('div', 'xbw-p-moment-head');
+      mHead.appendChild(buildAvatarNode(item.roleId || item.authorName, item.authorName, 'is-sm', item.workId || ctx.workId));
+      const meta = el('div', 'xbw-p-item-main');
+      meta.appendChild(el('div', 'xbw-p-item-name', item.authorName));
+      meta.appendChild(el('div', 'xbw-p-muted', `${item.location ? `📍 ${item.location} · ` : ''}${item.time || '刚刚'}`));
+      mHead.appendChild(meta);
+      card.appendChild(mHead);
+
+      card.appendChild(el('div', 'xbw-p-post-body', item.text));
+      if (item.photo && item.photo.desc) {
+        card.appendChild(buildScenePhotoCardNode({ ...item.photo, seedKey: item.id }));
+      }
+
+      if ((item.likers && item.likers.length) || Number(item.likeCount) > 0) {
+        const namesText = Array.isArray(item.likers) && item.likers.length
+          ? `${item.likers.join('、')}${(Number(item.likeCount) || 0) > item.likers.length ? ` 等 ${item.likeCount} 人` : ''} 觉得很赞`
+          : `${item.likeCount} 位同伴觉得很赞`;
+        card.appendChild(el('div', 'xbw-p-moment-likes', `♥ ${namesText}`));
+      }
+
+      const actBar = el('div', 'xbw-p-row-wrap');
+      const likeBtn = el('button', `xbw-p-icon-btn${item.playerLiked ? ' is-accent' : ''}`, `${item.playerLiked ? '❤️' : '🤍'} 赞 (${item.likeCount || 0})`);
+      likeBtn.type = 'button';
+      likeBtn.dataset.momentLike = item.id;
+      likeBtn.addEventListener('click', () => {
+        toggleMomentLike(item.id);
+        renderPhone();
+      });
+      const aiCmtBtn = el('button', 'xbw-p-icon-btn', '刷同伴留言');
+      aiCmtBtn.type = 'button';
+      aiCmtBtn.disabled = Boolean(uiState.busyLabel);
+      aiCmtBtn.addEventListener('click', async () => {
+        uiState.busyLabel = '加载同伴评论中…';
+        renderPhone();
+        try {
+          const added = await requestMomentComments(item.id);
+          showToast(`新增 ${added.length} 条同伴留言！`);
+        } catch (err) {
+          showToast(`刷新留言失败：${err.message}`, true);
+        } finally {
+          uiState.busyLabel = '';
+          renderPhone();
+        }
+      });
+      actBar.append(likeBtn, aiCmtBtn);
+      card.appendChild(actBar);
+
+      (item.comments || []).forEach(c => {
+        const cm = el('div', 'xbw-p-comment');
+        const cHead = el('div', 'xbw-p-row-wrap');
+        cHead.appendChild(el('strong', '', c.author || '同伴'));
+        if (c.roleId && c.roleId !== '__player__') {
+          cHead.appendChild(el('span', 'xbw-p-pill is-ok', '同伴'));
+        }
+        cm.append(cHead, el('div', 'xbw-p-muted', c.text));
+        card.appendChild(cm);
+      });
+
+      const cRow = el('div', 'xbw-p-composer-row');
+      const cIn = el('input');
+      cIn.type = 'text';
+      cIn.placeholder = '给这条动态留个言…';
+      const cBtn = el('button', 'xbw-p-icon-btn is-accent', '评论');
+      cBtn.type = 'button';
+      cBtn.disabled = Boolean(uiState.busyLabel);
+      cBtn.addEventListener('click', async () => {
+        const txt = safeText(cIn.value).trim();
+        if (!txt) return;
+        uiState.busyLabel = '发送评论中…';
+        renderPhone();
+        try {
+          await addMomentComment(item.id, txt, { triggerAi: true });
+        } finally {
+          uiState.busyLabel = '';
+          renderPhone();
+        }
+      });
+      cRow.append(cIn, cBtn);
+      card.appendChild(cRow);
+      scroll.appendChild(card);
+    });
+  }
+
   function renderForumTab(container) {
-    const scroll = el('div', 'xbw-p-scroll');
     const stat = getLiveStatData();
-    const workId = activeWorkId(stat);
+    const ctx = getPhoneActiveContext();
+    const workId = ctx.workId;
     const cfg = FORUM_WORK_CONFIG[workId] || FORUM_WORK_CONFIG.xb2;
-    if (phoneState.forum.workId !== workId) {
-      phoneState.forum = { workId, posts: (cfg.starterPosts || []).map(p => ({ ...p, comments: [...(p.comments || [])] })) };
+    if (!phoneState.forum || phoneState.forum.workId !== workId) {
+      phoneState.forum = {
+        workId,
+        posts: (cfg.starterPosts || []).map(p => ({ ...p, comments: [...(p.comments || [])] })),
+        seenSeedHashes: Array.isArray(phoneState.forum?.seenSeedHashes) ? phoneState.forum.seenSeedHashes : [],
+      };
       savePhoneState();
+    }
+
+    // Top switcher: 见闻坛 | 朋友圈
+    const modeBar = el('div', 'xbw-p-flush-bar');
+    const modeTabs = el('div', 'xbw-p-forum-mode-tabs');
+    modeTabs.style.width = '100%';
+    [
+      ['forum', '🌍 见闻坛'],
+      ['moments', '📷 朋友圈'],
+    ].forEach(([modeKey, label]) => {
+      const mb = el('button', `xbw-p-forum-mode-btn${uiState.forumMode === modeKey ? ' is-active' : ''}`, label);
+      mb.type = 'button';
+      mb.dataset.forumMode = modeKey;
+      mb.addEventListener('click', () => {
+        uiState.forumMode = modeKey;
+        renderPhone();
+      });
+      modeTabs.appendChild(mb);
+    });
+    modeBar.appendChild(modeTabs);
+    container.appendChild(modeBar);
+
+    const scroll = el('div', 'xbw-p-scroll');
+    if (uiState.forumMode === 'moments') {
+      renderMomentsSubView(scroll, ctx, stat);
+      container.appendChild(scroll);
+      return;
     }
 
     const headCard = el('div', 'xbw-p-card is-highlight');
@@ -10353,14 +12476,16 @@
     qIn.type = 'text';
     qIn.placeholder = '查世界各地见闻（如：古拉 / 英维迪亚 / 殖民地9 / NLA）…';
     qIn.value = uiState.forumQuery;
-    const genBtn = el('button', 'xbw-p-icon-btn is-accent', '刷见闻');
-    genBtn.type = 'button';
-    genBtn.disabled = Boolean(uiState.busyLabel);
-    genBtn.addEventListener('click', async () => {
-      uiState.busyLabel = '采集各地见闻中…';
+    const doForumRefresh = async () => {
+      uiState.busyLabel = `采集中（${uiState.forumPostCount}条）…`;
       renderPhone();
       try {
-        const posts = await generateForumPosts({ query: uiState.forumQuery.trim(), board: uiState.forumBoard });
+        const posts = await generateForumPosts({
+          query: uiState.forumQuery.trim(),
+          board: uiState.forumBoard,
+          count: uiState.forumPostCount,
+          wishKeywords: uiState.forumWishKeywords,
+        });
         showToast(`已刷新 ${posts.length} 条最新见闻帖！`);
       } catch (err) {
         showToast(`刷新论坛失败：${err.message}`, true);
@@ -10368,7 +12493,11 @@
         uiState.busyLabel = '';
         renderPhone();
       }
-    });
+    };
+    const genBtn = el('button', 'xbw-p-icon-btn is-accent', '刷见闻');
+    genBtn.type = 'button';
+    genBtn.disabled = Boolean(uiState.busyLabel);
+    genBtn.addEventListener('click', doForumRefresh);
     const postToggle = el('button', 'xbw-p-icon-btn', '+ 发帖');
     postToggle.type = 'button';
     postToggle.addEventListener('click', () => { uiState.forumComposing = !uiState.forumComposing; renderPhone(); });
@@ -10449,7 +12578,9 @@
       posts.forEach(p => {
         const card = el('div', 'xbw-p-card');
         const top = el('div', 'xbw-p-row-wrap');
-        top.append(el('span', 'xbw-p-pill is-ok', p.board || '见闻'), el('span', 'xbw-p-pill', p.region || '各地'), el('span', 'xbw-p-muted', `${p.author} · ${p.time || ''}`));
+        top.append(el('span', 'xbw-p-pill is-ok', p.board || '见闻'), el('span', 'xbw-p-pill', p.region || '各地'));
+        if (p.fromStorySeed) top.appendChild(el('span', 'xbw-p-pill is-warn', '剧情热议'));
+        top.appendChild(el('span', 'xbw-p-muted', `${p.author} · ${p.time || ''}`));
         card.append(top, el('div', 'xbw-p-item-name', p.title), el('div', 'xbw-p-post-body', p.body));
 
         const actRow = el('div', 'xbw-p-row-wrap');
@@ -10522,6 +12653,365 @@
     qIn.addEventListener('input', () => { uiState.forumQuery = qIn.value; paintPosts(); });
     paintPosts();
     scroll.appendChild(postsWrap);
+    container.appendChild(scroll);
+
+    // Bottom Drawer: Post Count Slider (1-6) + Wish Keywords
+    const drawer = el('div', 'xbw-p-forum-drawer');
+    const dHead = el('div', 'xbw-p-forum-drawer-head');
+    dHead.appendChild(el('span', '', `刷帖设置（${uiState.forumPostCount} 条/次${uiState.forumWishKeywords ? ` · 许愿「${uiState.forumWishKeywords}」` : ''}）`));
+    const toggleDrawerBtn = el('button', 'xbw-p-icon-btn is-compact-act', uiState.forumDrawerOpen ? '收起' : '展开许愿');
+    toggleDrawerBtn.type = 'button';
+    toggleDrawerBtn.addEventListener('click', () => {
+      uiState.forumDrawerOpen = !uiState.forumDrawerOpen;
+      renderPhone();
+    });
+    dHead.appendChild(toggleDrawerBtn);
+    drawer.appendChild(dHead);
+
+    if (uiState.forumDrawerOpen) {
+      const sliderRow = el('div', 'xbw-p-wall-slider-row');
+      const sliderLabel = el('span', 'xbw-p-muted', '刷帖条数：');
+      const countSlider = el('input', 'xbw-p-wall-range');
+      countSlider.type = 'range';
+      countSlider.min = '1';
+      countSlider.max = '6';
+      countSlider.step = '1';
+      countSlider.value = String(clamp(Math.round(Number(uiState.forumPostCount) || 3), 1, 6));
+      countSlider.dataset.xbwForumSlider = 'count';
+      countSlider.setAttribute('aria-label', '每次刷帖条数');
+      const countVal = el('span', 'xbw-p-wall-slider-val', `${countSlider.value}条`);
+      const onSliderChange = () => {
+        const val = clamp(Math.round(Number(countSlider.value) || 3), 1, 6);
+        uiState.forumPostCount = val;
+        countVal.textContent = `${val}条`;
+      };
+      countSlider.addEventListener('input', onSliderChange);
+      countSlider.addEventListener('change', onSliderChange);
+      sliderRow.append(sliderLabel, countSlider, countVal);
+
+      const wishRow = el('div', 'xbw-p-inline-row');
+      const wishIn = el('input');
+      wishIn.type = 'text';
+      wishIn.placeholder = '想看的话题 / 许愿关键词（如：机神界秘闻 / 诺彭美食）…';
+      wishIn.value = uiState.forumWishKeywords || '';
+      wishIn.dataset.xbwForumWish = 'keywords';
+      wishIn.addEventListener('input', () => { uiState.forumWishKeywords = wishIn.value; });
+      const applyGenBtn = el('button', 'xbw-p-icon-btn is-accent', '按许愿刷帖');
+      applyGenBtn.type = 'button';
+      applyGenBtn.disabled = Boolean(uiState.busyLabel);
+      applyGenBtn.addEventListener('click', doForumRefresh);
+      wishRow.append(wishIn, applyGenBtn);
+
+      drawer.append(sliderRow, wishRow);
+    }
+    container.appendChild(drawer);
+  }
+
+  // ---- TAB BOUNTIES: 7-WORK NOPON GUILD / COLONY COMMISSIONS & SETTLEMENT ----
+  function renderBountiesTab(container) {
+    const { ctx, bState, cfg } = ensureBountiesForActiveWork();
+    const stat = getLiveStatData();
+    const unit = getPhoneCurrencyUnit(stat);
+    const genLocked = isStoryGenerating();
+    const scroll = el('div', 'xbw-p-scroll');
+
+    const formatRewardLine = bounty => {
+      const parts = [];
+      if (Number(bounty?.rewardGold) > 0) parts.push(`${Math.round(Number(bounty.rewardGold)).toLocaleString('en-US')} ${unit}`);
+      (Array.isArray(bounty?.rewardItems) ? bounty.rewardItems : []).forEach(ri => {
+        if (ri?.name && Number(ri.qty) > 0) parts.push(`${ri.name}×${Math.trunc(Number(ri.qty))}`);
+      });
+      return parts.join(' + ') || '荣誉记功';
+    };
+
+    if (uiState.creatingBounty) {
+      const form = el('div', 'xbw-p-card');
+      const fHead = el('div', 'xbw-p-row');
+      fHead.appendChild(el('div', 'xbw-p-sec-head', '发布自主悬赏 / 自定义委托'));
+      const backBtn = el('button', 'xbw-p-icon-btn', '← 返回委托板');
+      backBtn.type = 'button';
+      backBtn.addEventListener('click', () => { uiState.creatingBounty = false; renderPhone(); });
+      fHead.appendChild(backBtn);
+      form.appendChild(fHead);
+
+      const tIn = el('input'); tIn.type = 'text'; tIn.placeholder = '委托标题（如：护送诺彭商队穿越雷雨原野）';
+      tIn.value = uiState.bountyDraftTitle || '';
+      tIn.addEventListener('input', () => { uiState.bountyDraftTitle = tIn.value; });
+      const issIn = el('input'); issIn.type = 'text'; issIn.placeholder = '发布方（可选，默认：玩家自主悬赏）';
+      issIn.value = uiState.bountyDraftIssuer || '';
+      issIn.addEventListener('input', () => { uiState.bountyDraftIssuer = issIn.value; });
+      const locIn = el('input'); locIn.type = 'text'; locIn.placeholder = `目标地点（默认：${ctx.location || '当前区域'}）`;
+      locIn.value = uiState.bountyDraftLocation || '';
+      locIn.addEventListener('input', () => { uiState.bountyDraftLocation = locIn.value; });
+      const sumIn = el('textarea'); sumIn.placeholder = '委托背景与目标简述（接单后会生成多阶段幕后大纲）…';
+      sumIn.value = uiState.bountyDraftSummary || '';
+      sumIn.addEventListener('input', () => { uiState.bountyDraftSummary = sumIn.value; });
+
+      const rewardRow = el('div', 'xbw-p-grid-2');
+      const gIn = el('input'); gIn.type = 'number'; gIn.placeholder = `报酬${unit}`;
+      gIn.value = uiState.bountyDraftGold || '400';
+      gIn.addEventListener('input', () => { uiState.bountyDraftGold = gIn.value; });
+      const itIn = el('input'); itIn.type = 'text'; itIn.placeholder = '附加道具报酬名称（可选）';
+      itIn.value = uiState.bountyDraftItemName || '';
+      itIn.addEventListener('input', () => { uiState.bountyDraftItemName = itIn.value; });
+      rewardRow.append(gIn, itIn);
+
+      const actRow = el('div', 'xbw-p-row-wrap');
+      const addPoolBtn = el('button', 'xbw-p-icon-btn', '放入委托池');
+      addPoolBtn.type = 'button';
+      addPoolBtn.addEventListener('click', () => {
+        const res = createCustomBounty({
+          title: tIn.value,
+          issuer: issIn.value,
+          location: locIn.value,
+          summary: sumIn.value,
+          rewardGold: gIn.value,
+          rewardItemName: itIn.value,
+          autoAccept: false,
+        });
+        if (!res.ok) { showToast(res.error, true); return; }
+        uiState.creatingBounty = false;
+        uiState.bountyDraftTitle = '';
+        uiState.bountyDraftSummary = '';
+        uiState.bountySubtab = 'pool';
+        showToast('已创建自主委托！');
+        renderPhone();
+      });
+      const addAcceptBtn = el('button', 'xbw-p-icon-btn is-accent', '发布并立即接单');
+      addAcceptBtn.type = 'button';
+      addAcceptBtn.addEventListener('click', () => {
+        const res = createCustomBounty({
+          title: tIn.value,
+          issuer: issIn.value,
+          location: locIn.value,
+          summary: sumIn.value,
+          rewardGold: gIn.value,
+          rewardItemName: itIn.value,
+          autoAccept: true,
+        });
+        if (!res.ok) { showToast(res.error, true); return; }
+        uiState.creatingBounty = false;
+        uiState.bountyDraftTitle = '';
+        uiState.bountyDraftSummary = '';
+        uiState.bountySubtab = 'active';
+        uiState.selectedBountyId = res.bounty.id;
+        showToast('已发布并写入后台任务大纲！');
+        renderPhone();
+      });
+      actRow.append(addPoolBtn, addAcceptBtn);
+      form.append(tIn, issIn, locIn, sumIn, rewardRow, actRow);
+      scroll.appendChild(form);
+      container.appendChild(scroll);
+      return;
+    }
+
+    if (uiState.selectedBountyId) {
+      const target = (bState.active || []).find(b => b.id === uiState.selectedBountyId)
+        || (bState.pool || []).find(b => b.id === uiState.selectedBountyId)
+        || (bState.completed || []).find(b => b.id === uiState.selectedBountyId);
+      if (!target) {
+        uiState.selectedBountyId = '';
+      } else {
+        const card = el('div', 'xbw-p-card is-highlight');
+        const topRow = el('div', 'xbw-p-row');
+        const backBtn = el('button', 'xbw-p-icon-btn', '← 返回委托板');
+        backBtn.type = 'button';
+        backBtn.addEventListener('click', () => { uiState.selectedBountyId = ''; renderPhone(); });
+        const statusText = target.status === 'active' ? '进行中' : (target.status === 'completed' ? '已验收结算' : '可接取');
+        const statusCls = target.status === 'active' ? 'is-warn' : (target.status === 'completed' ? 'is-ok' : '');
+        topRow.append(backBtn, el('span', `xbw-p-pill ${statusCls}`, statusText));
+        card.appendChild(topRow);
+
+        card.append(
+          el('div', 'xbw-p-item-name', target.title),
+          el('div', 'xbw-p-muted', `${target.rank || '委托'} · 发布方：${target.issuer} · 地点：${target.location}`),
+          el('div', 'xbw-p-post-body', target.summary),
+          el('div', 'xbw-p-pill is-ok', `约定报酬：${formatRewardLine(target)}`),
+        );
+
+        const stList = el('div', 'xbw-p-bounty-stage-list');
+        stList.appendChild(el('div', 'xbw-p-sec-head', '多阶段推进大纲'));
+        (target.stages || []).forEach(st => {
+          stList.appendChild(el('div', 'xbw-p-bounty-stage', st));
+        });
+        card.appendChild(stList);
+
+        if (target.status === 'active') {
+          card.appendChild(el('div', 'xbw-p-muted', `已通过酒馆助手注入幕后任务大纲（Prompt ID: ${target.promptId || buildBountyPromptId(target.id)}）；剧情推进至验收完成并输出 <xbw_bounty_done id="${target.id}"/> 时自动入账，亦可在此手动验收。`));
+          const acts = el('div', 'xbw-p-row-wrap');
+          const confirmBtn = el('button', 'xbw-p-icon-btn is-accent', '✓ 确认完成并验收发奖');
+          confirmBtn.type = 'button';
+          confirmBtn.disabled = genLocked;
+          confirmBtn.dataset.xbwBountyAction = 'complete';
+          confirmBtn.addEventListener('click', async () => {
+            const res = await completeBounty(target.id, { source: 'manual' });
+            if (!res?.ok) { showToast(res?.error || '结算失败', true); return; }
+            showToast(`委托「${target.title}」已验收结算（单号 ${res.receiptId}）！`);
+            renderPhone();
+          });
+          const abandonBtn = el('button', 'xbw-p-icon-btn is-danger', '放弃委托');
+          abandonBtn.type = 'button';
+          abandonBtn.disabled = genLocked;
+          abandonBtn.dataset.xbwBountyAction = 'abandon';
+          abandonBtn.addEventListener('click', () => {
+            const res = abandonBounty(target.id);
+            if (!res?.ok) { showToast(res?.error || '放弃失败', true); return; }
+            uiState.selectedBountyId = '';
+            uiState.bountySubtab = 'pool';
+            showToast('已放弃委托并清理后台注入大纲。');
+            renderPhone();
+          });
+          acts.append(confirmBtn, abandonBtn);
+          card.appendChild(acts);
+        } else if (target.status === 'completed') {
+          card.appendChild(el('div', 'xbw-p-bounty-receipt', `结算单号：${target.receiptId || 'LOCKED'} · 验收时间：${target.settledAt || '已入账'}${target.note ? ` · ${target.note}` : ''}`));
+        } else {
+          const accBtn = el('button', 'xbw-p-icon-btn is-accent', '接取委托并注入后台大纲');
+          accBtn.type = 'button';
+          accBtn.dataset.xbwBountyAction = 'accept';
+          accBtn.addEventListener('click', () => {
+            const res = acceptBounty(target.id);
+            if (!res?.ok) { showToast(res?.error || '接取失败', true); return; }
+            uiState.bountySubtab = 'active';
+            showToast(`已接取「${target.title}」并注入多阶段大纲！`);
+            renderPhone();
+          });
+          card.appendChild(accBtn);
+        }
+        scroll.appendChild(card);
+        container.appendChild(scroll);
+        return;
+      }
+    }
+
+    // Main Bounties Board
+    const headCard = el('div', 'xbw-p-card is-highlight');
+    const headRow = el('div', 'xbw-p-row');
+    headRow.appendChild(el('div', 'xbw-p-item-name', cfg.boardTitle));
+    headRow.appendChild(el('span', 'xbw-p-pill is-ok', `${ctx.workName} · ${ctx.chapterTitle}`));
+    headCard.appendChild(headRow);
+    headCard.appendChild(el('div', 'xbw-p-muted', `发榜方：${cfg.issuer}。接单后自动把任务大纲注入后台上下文；剧情完成或手动验收后，原子结算货币与背包道具。`));
+
+    const headActs = el('div', 'xbw-p-row-wrap');
+    const refreshPoolBtn = el('button', 'xbw-p-icon-btn', '换一批委托');
+    refreshPoolBtn.type = 'button';
+    refreshPoolBtn.addEventListener('click', () => {
+      refreshBountyPool({ useAi: false });
+      showToast('已刷新当前作品委托池！');
+      renderPhone();
+    });
+    const aiPoolBtn = el('button', 'xbw-p-icon-btn is-accent', 'AI 刷定制委托');
+    aiPoolBtn.type = 'button';
+    aiPoolBtn.disabled = Boolean(uiState.busyLabel);
+    aiPoolBtn.addEventListener('click', async () => {
+      uiState.busyLabel = '生成当期委托中…';
+      renderPhone();
+      try {
+        await refreshBountyPool({ useAi: true });
+        showToast('已按当前剧情生成新委托！');
+      } catch (err) {
+        showToast(`AI 刷委托失败：${err.message}`, true);
+      } finally {
+        uiState.busyLabel = '';
+        renderPhone();
+      }
+    });
+    const createBtn = el('button', 'xbw-p-icon-btn is-gold', '+ 发布悬赏');
+    createBtn.type = 'button';
+    createBtn.addEventListener('click', () => { uiState.creatingBounty = true; renderPhone(); });
+    headActs.append(refreshPoolBtn, aiPoolBtn, createBtn);
+    headCard.appendChild(headActs);
+    scroll.appendChild(headCard);
+
+    const subTabs = el('div', 'xbw-p-bounty-subtabs');
+    [
+      ['pool', `可接取 (${bState.pool.length})`],
+      ['active', `进行中 (${bState.active.length})`],
+      ['completed', `已完成 (${bState.completed.length})`],
+    ].forEach(([k, lbl]) => {
+      const tb = el('button', `xbw-p-bounty-tab${uiState.bountySubtab === k ? ' is-active' : ''}`, lbl);
+      tb.type = 'button';
+      tb.dataset.bountySubtab = k;
+      tb.addEventListener('click', () => { uiState.bountySubtab = k; renderPhone(); });
+      subTabs.appendChild(tb);
+    });
+    scroll.appendChild(subTabs);
+
+    const list = uiState.bountySubtab === 'active'
+      ? (bState.active || [])
+      : (uiState.bountySubtab === 'completed' ? (bState.completed || []) : (bState.pool || []));
+
+    if (!list.length) {
+      const emptyMsg = uiState.bountySubtab === 'active'
+        ? '当前暂无进行中的委托，可去「可接取」挑一张或点击「+ 发布悬赏」。'
+        : (uiState.bountySubtab === 'completed' ? '暂未完成任何委托，完成后会在这里保留验收结算单号。' : '当前委托池已全部接完，点「换一批委托」或「AI 刷定制委托」获取新任务。');
+      scroll.appendChild(el('div', 'xbw-p-card', emptyMsg));
+    } else {
+      list.forEach(item => {
+        const card = el('div', `xbw-p-card${item.status === 'active' ? ' is-gold' : ''}`);
+        card.dataset.bountyId = item.id;
+        const rTop = el('div', 'xbw-p-row-wrap');
+        rTop.append(
+          el('span', 'xbw-p-pill is-ok', item.rank || '委托'),
+          el('span', 'xbw-p-pill', item.location || '各地'),
+          el('span', 'xbw-p-muted', item.issuer || cfg.issuer),
+        );
+        card.append(
+          rTop,
+          el('div', 'xbw-p-item-name', item.title),
+          el('div', 'xbw-p-muted', item.summary),
+          el('div', 'xbw-p-pill', `报酬：${formatRewardLine(item)}`),
+        );
+        if (item.status === 'completed' && item.receiptId) {
+          card.appendChild(el('div', 'xbw-p-bounty-receipt', `✓ 结算单号 ${item.receiptId} · ${item.settledAt || '已入账'}`));
+        }
+        const acts = el('div', 'xbw-p-row-wrap');
+        const detailBtn = el('button', 'xbw-p-icon-btn', '详情与大纲');
+        detailBtn.type = 'button';
+        detailBtn.addEventListener('click', () => {
+          uiState.selectedBountyId = item.id;
+          renderPhone();
+        });
+        acts.appendChild(detailBtn);
+        if (item.status === 'available' || !item.status) {
+          const accBtn = el('button', 'xbw-p-icon-btn is-accent', '接取委托');
+          accBtn.type = 'button';
+          accBtn.dataset.xbwBountyAction = 'accept';
+          accBtn.addEventListener('click', () => {
+            const res = acceptBounty(item.id);
+            if (!res?.ok) { showToast(res?.error || '接取失败', true); return; }
+            uiState.bountySubtab = 'active';
+            showToast(`已接取「${item.title}」并注入幕后大纲！`);
+            renderPhone();
+          });
+          acts.appendChild(accBtn);
+        } else if (item.status === 'active') {
+          const doneBtn = el('button', 'xbw-p-icon-btn is-accent', '确认完成发奖');
+          doneBtn.type = 'button';
+          doneBtn.disabled = genLocked;
+          doneBtn.dataset.xbwBountyAction = 'complete';
+          doneBtn.addEventListener('click', async () => {
+            const res = await completeBounty(item.id, { source: 'manual' });
+            if (!res?.ok) { showToast(res?.error || '结算失败', true); return; }
+            showToast(`已结算「${item.title}」报酬！`);
+            renderPhone();
+          });
+          const abBtn = el('button', 'xbw-p-icon-btn is-danger', '放弃');
+          abBtn.type = 'button';
+          abBtn.disabled = genLocked;
+          abBtn.dataset.xbwBountyAction = 'abandon';
+          abBtn.addEventListener('click', () => {
+            const res = abandonBounty(item.id);
+            if (!res?.ok) { showToast(res?.error || '放弃失败', true); return; }
+            showToast('已放弃该委托并清理后台注入大纲。');
+            renderPhone();
+          });
+          acts.append(doneBtn, abBtn);
+        }
+        card.appendChild(acts);
+        scroll.appendChild(card);
+      });
+    }
     container.appendChild(scroll);
   }
 
@@ -11875,11 +14365,13 @@
     // Appearance, Floating Ball & Bidirectional Sync Controls
     const uiCard = el('div', 'xbw-p-card');
     uiCard.appendChild(el('div', 'xbw-p-sec-head', '终端外观、悬浮球与读卡偏好'));
-    const makeToggle = (label, checked, onChange) => {
+    const makeToggle = (label, checked, onChange, settingKey = '') => {
       const r = el('div', 'xbw-p-row');
       r.appendChild(el('span', 'xbw-p-muted', label));
       const b = el('button', `xbw-p-icon-btn${checked ? ' is-accent' : ''}`, checked ? '已开启' : '已关闭');
       b.type = 'button';
+      if (settingKey) b.dataset.settingKey = settingKey;
+      b.setAttribute('aria-pressed', String(Boolean(checked)));
       b.addEventListener('click', () => { onChange(!checked); renderPhone(); });
       r.appendChild(b);
       return r;
@@ -11901,6 +14393,9 @@
         savePhonePrefs({ ...phonePrefs, floatingBallEnabled: v });
         updateFloatingBallUi();
       }),
+      makeToggle('悬浮对照模式（桌面端关闭暗遮罩，边看正文边用小手机）', isFloatingCompareMode(), v => {
+        setFloatingCompareMode(v);
+      }, 'floatingCompareMode'),
       (() => {
         const r = el('div', 'xbw-p-row');
         r.appendChild(el('span', 'xbw-p-muted', '悬浮球跑偏或找不到时可一键归位'));
@@ -13378,6 +15873,7 @@
     if (!ball && mountParent) {
       ball = DOC.createElement('div');
       ball.id = FLOATING_BALL_ID;
+      ball.dataset.swipeIgnore = 'true';
       ball.title = '打开以太通讯终端（支持拖拽移动）';
       const core = el('div', 'xbw-p-ball-core');
       core.appendChild(svgEl('svg', { viewBox: '0 0 28 28', width: '24', height: '24' }, [
@@ -13482,6 +15978,7 @@
   }
 
   function updateFloatingBallUi() {
+    emitUnreadCountIfChanged();
     const ball = ensureFloatingBall();
     if (!ball) return;
     ball.setAttribute('data-theme', phonePrefs.theme === 'light' ? 'light' : 'dark');
@@ -13568,6 +16065,8 @@
 
   function scheduleHydrationAndReconcile(force = false) {
     reconcileMainlineMessages();
+    reconcileMainlineBounties();
+    reconcileMainlineForumSeeds();
     hydrateMainlineCards(force);
     updateFloatingBallUi();
   }
@@ -13762,6 +16261,8 @@
       };
       bind(events.CHAT_CHANGED, () => {
         clearDelayedHydrateTimers();
+        setStoryGenerating(false, { silent: true });
+        uninjectAllTrackedBountyPrompts();
         loadPhoneState();
         syncGlobalConfigFromHost({ mirrorIfNewer: true }).then(res => {
           if (res?.appliedRemote) {
@@ -13774,15 +16275,23 @@
         uiState.openChatKey = '';
         uiState.creatingGroup = false;
         uiState.chatWallpaperOpenKey = '';
+        uiState.selectedBountyId = '';
+        uiState.creatingBounty = false;
+        uiState.forumDrawerOpen = false;
+        uiState.forumComposing = false;
+        uiState.momentComposing = false;
         uiState.replyTarget = null;
         uiState.batchMode = false;
         uiState.batchSelectedIds.clear();
         uiState.gachaLatestResults = [];
+        syncActiveBountyPrompts();
         scanGachaMilestones();
         scheduleHydrationAndReconcile(true);
+        emitUnreadCountIfChanged();
         refreshPhoneIfSafe();
       });
       bind(events.MESSAGE_RECEIVED, () => {
+        setStoryGenerating(false, { silent: true });
         settleInjectedPhoneSyncOnStoryReply();
         syncInventoryFromMvu();
         scanGachaMilestones();
@@ -13804,10 +16313,15 @@
         refreshPhoneIfSafe();
       });
       bind(events.GENERATION_ENDED, () => {
+        setStoryGenerating(false, { silent: true });
         syncInventoryFromMvu();
         scanGachaMilestones();
         scheduleHydrationAndReconcile(false);
         schedulePostGenHydrateFallbacks();
+        refreshPhoneIfSafe();
+      });
+      bind(events.GENERATION_STOPPED || 'generation_stopped', () => {
+        setStoryGenerating(false, { silent: true });
         refreshPhoneIfSafe();
       });
       bind(events.MESSAGE_SWIPED, () => {
@@ -13833,16 +16347,25 @@
       };
       bind(events.MESSAGE_SENT || 'message_sent', onNextTurnSend);
       bind(events.USER_MESSAGE_RENDERED || 'user_message_rendered', onNextTurnSend);
-      bind(events.GENERATION_STARTED || 'generation_started', (genType, _opts, dryRun) => {
+      bind(events.GENERATION_STARTED || 'generation_started', (genType, opts, dryRun) => {
         if (dryRun) return;
-        if (/^(?:swipe|regenerate|continue|quiet|impersonate)$/i.test(safeText(genType).trim())) return;
-        commitInjectedPhoneSyncOnNextTurn();
+        if (phoneInternalGenDepth > 0) return;
+        if (opts && (opts.quiet_prompt || opts.quietPrompt)) return;
+        const gt = safeText(genType).trim();
+        if (/^quiet$/i.test(gt)) return;
+        setStoryGenerating(true, { genType: gt, reason: '主线生成期间已锁定高风险状态操作' });
+        if (!/^(?:swipe|regenerate|continue|impersonate)$/i.test(gt)) {
+          commitInjectedPhoneSyncOnNextTurn();
+        }
         refreshPhoneIfSafe();
       });
     }
 
     const onKeyDown = event => {
-      if (event.key === 'Escape' && uiState.open) closePhone();
+      if (event.key === 'Escape' && uiState.open) {
+        try { event.preventDefault?.(); } catch {}
+        handlePhoneEscape({ allowCloseAtHome: true });
+      }
     };
     try {
       DOC.addEventListener('keydown', onKeyDown);
@@ -13890,6 +16413,9 @@
   function destroy() {
     if (toastTimer) { try { HOST.clearTimeout(toastTimer); } catch {} toastTimer = null; }
     if (storyAutoTimer) { try { HOST.clearTimeout(storyAutoTimer); } catch {} storyAutoTimer = null; }
+    if (storyGenerationTimer) { try { HOST.clearTimeout(storyGenerationTimer); } catch {} storyGenerationTimer = null; }
+    setStoryGenerating(false, { silent: true });
+    uninjectAllTrackedBountyPrompts();
     clearDelayedHydrateTimers();
     if (floatingNotifyTimer) { try { HOST.clearTimeout(floatingNotifyTimer); } catch {} floatingNotifyTimer = null; }
     if (hostSyncTimer) { try { HOST.clearTimeout(hostSyncTimer); } catch {} hostSyncTimer = null; }
@@ -13922,9 +16448,13 @@
   registerPhoneSlashCommand();
   bindRuntimeEvents();
   installMainlineObserver();
+  syncActiveBountyPrompts();
   reconcileMainlineMessages();
+  reconcileMainlineBounties();
+  reconcileMainlineForumSeeds();
   hydrateMainlineCards(false);
   updateFloatingBallUi();
+  emitUnreadCountIfChanged();
   [300, 1200].forEach(ms => {
     try {
       const id = HOST.setTimeout?.(() => {
@@ -14076,6 +16606,41 @@
     requestGroupReplies,
     generateForumPosts,
     requestForumPostComments,
+    getUnreadCount,
+    emitUnreadCountIfChanged,
+    isFloatingCompareMode,
+    setFloatingCompareMode,
+    isStoryGenerating,
+    setStoryGenerating,
+    getGenerationLockState,
+    hasActiveTextSelection,
+    handlePhoneEscape,
+    handlePhoneSwipeBackGesture,
+    askTransferPurpose,
+    getPhoneActiveContext,
+    ensureBountiesForActiveWork,
+    refreshBountyPool,
+    createCustomBounty,
+    acceptBounty,
+    abandonBounty,
+    completeBounty,
+    buildBountyPromptId,
+    buildBountyOutlinePrompt,
+    injectBountyOutlinePrompt,
+    uninjectBountyOutlinePrompt,
+    syncActiveBountyPrompts,
+    parseBountyDoneTags,
+    reconcileMainlineBounties,
+    parseForumSeedTags,
+    reconcileMainlineForumSeeds,
+    ensureMomentsForActiveWork,
+    toggleMomentLike,
+    publishPlayerMoment,
+    addMomentComment,
+    requestMomentComments,
+    generateCompanionMoments,
+    BOUNTY_WORK_CONFIG,
+    MOMENT_STARTER_BY_WORK,
   };
 })().catch(error => {
   console.error('[Xenoblade world] Aether Phone bootstrap failed', error);
