@@ -452,11 +452,13 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     `chapters=${allChapters.length}, standaloneRail=${allStandaloneRail.length}, exits=${totalExitCount}, poolAnchors=${totalPoolAnchors}, jargonHits=${totalJargonHits}, works=${JSON.stringify(perWorkSummary)}`,
   );
 
-  // 7c-2. v0.18.0 622-entry XML+YAML structural integrity & secondary_keys coverage
+  // 7c-2. v0.20.0 626-entry XML+YAML structural integrity & secondary_keys coverage (incl. guest 1365-1368)
   const nonSysEntries = entries.filter(e => !/^\[本体\]\[(?:变量|剧情|交互)\]/.test(e.comment || ''));
   const commentTagSpec = [
     { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·详\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/, tag: '角色档案_详' },
     { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·略\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/, tag: '角色档案_略' },
+    { re: /^\[异域\]\[角色\]\[详版\].+$/, tag: '角色档案_详' },
+    { re: /^\[异域\]\[角色\]\[略版\].+$/, tag: '角色档案_略' },
     { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[地点\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-LOC-[A-Z0-9-]+)(?:·(C\d{2}))?_(.+)$/, tag: '地点' },
     { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[资源\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-RES-[A-Z0-9-]+)(?:·(C\d{2}))?_(.+)$/, tag: '资源' },
     { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[连线\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-EDGE-[A-Z0-9-]+)(?:·(C\d{2}))?_(.+)$/, tag: '连线' },
@@ -501,15 +503,15 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
   }
   record(
     'worldbook.v018XmlYamlAndSecondaryKeys',
-    entries.length === 622
-      && nonSysEntries.length === 606
+    entries.length === 626
+      && nonSysEntries.length === 610
       && badCommentCount === 0
       && badXmlCount === 0
       && badYamlNullCount === 0
       && rulesTotal === 39
       && rulesWithSecondary === 39
       && chaptersConstUnselective === 67,
-    `total=${entries.length}/622, works=${nonSysEntries.length}/606, badComment=${badCommentCount}, badXml=${badXmlCount}, badYaml=${badYamlNullCount}, rulesSec=${rulesWithSecondary}/${rulesTotal}, chaptersConst=${chaptersConstUnselective}/67`,
+    `total=${entries.length}/626, works=${nonSysEntries.length}/610, badComment=${badCommentCount}, badXml=${badXmlCount}, badYaml=${badYamlNullCount}, rulesSec=${rulesWithSecondary}/${rulesTotal}, chaptersConst=${chaptersConstUnselective}/67`,
   );
 
   const xb2Chars = entries.filter(e => (e.keys?.[0] || '').startsWith('XB2-CHAR-'));
@@ -1614,6 +1616,62 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     'runtime.aetherPhoneAndCoreCrystalGacha',
     Object.values(v0140Guards).every(Boolean),
     phoneEjsError ? `renderError=${phoneEjsError}` : JSON.stringify(v0140Guards),
+  );
+
+  // 7p. v0.20.0 Guest Dual-Form (1365-1368), Multi-Form Engine & Gacha 3.0 Overhaul
+  const bookMetaJson = JSON.parse(fs.readFileSync(path.join(absRoot, 'src', 'worldbook', 'book.meta.json'), 'utf8'));
+  const guestEntriesOk = [1365, 1366, 1367, 1368].every(id => {
+    const e = byId.get(id);
+    return Boolean(
+      e
+      && e.enabled === false
+      && e.selective === true
+      && e.constant === false
+      && Array.isArray(e.keys) && e.keys.length > 0
+      && Array.isArray(e.secondary_keys) && e.secondary_keys.length > 0
+    );
+  });
+  const defaultStateSlice = phoneText.slice(
+    phoneText.indexOf('function defaultApiSettings('),
+    phoneText.indexOf('function loadApiSettings('),
+  );
+  const v0200Guards = {
+    bookMetaHas626AndGuestCats: bookMetaJson.entryCount === 626
+      && Array.isArray(bookMetaJson.categories)
+      && bookMetaJson.categories.includes('guest/char-pro')
+      && bookMetaJson.categories.includes('guest/char-lite'),
+    guestEntries1365To1368Ready: guestEntriesOk,
+    gachaDefaultEnabledTrue: /gachaEnabled:\s*true/.test(defaultStateSlice),
+    gacha3ThreePoolsAndPity4080: phoneText.includes("'work_native'")
+      && phoneText.includes("'guest_limited'")
+      && phoneText.includes("'origin_hero'")
+      && phoneText.includes('pity40:')
+      && phoneText.includes('pity80:')
+      && phoneText.includes('async function equipCoreChipForCharacter(')
+      && phoneText.includes('async function giftDessertForCharacter(')
+      && phoneText.includes('async function setCompanionPresence(')
+      && phoneText.includes('async function switchCharacterFormInPhone(')
+      && phoneText.includes("'xbw:form-changed'"),
+    openingGuestDebutWired: openingText.includes('GUEST-CHAR-CARTETHYIA-001')
+      && openingText.includes('wbProId: 1365')
+      && openingText.includes('wbProId: 1366')
+      && openingText.includes('wbLiteId: 1367')
+      && openingText.includes('wbLiteId: 1368'),
+    consoleMultiFormAndChipWired: consoleText.includes('GUEST-CHAR-CARTETHYIA-001')
+      && consoleText.includes('formSwitchSlot')
+      && consoleText.includes('equippedChipBadge')
+      && consoleText.includes('xbw:form-changed'),
+    zodV3MultiFormAndChipFields: zodText.includes('当前形态:')
+      && zodText.includes('可用形态:')
+      && zodText.includes('已装配晶片:'),
+    rulesMultiFormPreserveAffinity: updateRuleText.includes('双/多形态角色切换规则')
+      && updateRuleText.includes('当前形态')
+      && plotText.includes('可逆双/多形态'),
+  };
+  record(
+    'v0200.guestDualFormAndGacha3',
+    Object.values(v0200Guards).every(Boolean),
+    JSON.stringify(v0200Guards),
   );
 
   // 8. Optional dist artifact parity check

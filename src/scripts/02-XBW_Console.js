@@ -2592,7 +2592,7 @@
 
   function createFallbackStatData() {
     const data = {
-      元数据: { schema版本: 3, 卡版本: '0.19.0', 身份锁定: false, 最后更新: '' },
+      元数据: { schema版本: 3, 卡版本: '0.20.0', 身份锁定: false, 最后更新: '' },
       身份: {
         姓名: '',
         性别与代词: '男',
@@ -5546,7 +5546,9 @@
         outcome = { ok: false, reason: `${cleanChip} 数量不足（当前 ${consumed.prevQty}）`, roleId: targetKey, chipName: cleanChip, quantity: consumed.prevQty };
         return false;
       }
-      const chipLabel = cleanBonus && !cleanChip.includes(cleanBonus) ? `${cleanChip}（${cleanBonus}）` : cleanChip;
+      const chipLabel = !cleanBonus
+        ? cleanChip
+        : (cleanBonus.startsWith(cleanChip) ? cleanBonus : `${cleanChip}（${cleanBonus}）`);
       rec.已装配晶片 = chipLabel;
       const prevLedger = Array.isArray(holdings._收支账本) ? holdings._收支账本.slice() : [];
       const tLabel = safeText(st.世界?.时间点 || '近期').trim();
@@ -5663,14 +5665,19 @@
         && typeof r === 'object'
         && !Array.isArray(r)
         && normalizePresenceValue(r.当前在场) === true
+        && !/死亡|已故|阵亡/.test(safeText(r.生死状态))
       )).length;
 
       if (wantInScene && !wasInScene && presentOthers >= limit) {
+        const limitMsg = `当前在场随行同伴已达上限（${limit} 位），请先将其他同伴设为据点待命。`;
         outcome = {
           ok: false,
-          reason: `当前在场随行同伴已达上限（${limit} 位），请先将其他同伴设为据点待命。`,
+          limitReached: true,
+          reason: limitMsg,
+          error: limitMsg,
           roleId: targetKey,
           inScene: false,
+          currentCount: presentOthers,
           currentInSceneCount: presentOthers,
           maxSummoned: limit,
         };
@@ -17639,7 +17646,7 @@
       });
     }
     HOST.__XBW_CONSOLE__ = {
-      revision: 'v0.19.0-wave1-20261213',
+      revision: 'v0.20.0-20261213',
       openPlotConsole,
       openWorldbookConsole,
       openVisualsConsole,

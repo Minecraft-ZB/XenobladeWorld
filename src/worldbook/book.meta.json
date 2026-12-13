@@ -10,7 +10,7 @@
     "extensions": {}
   },
   "entriesIsArray": true,
-  "entryCount": 622,
+  "entryCount": 626,
   "categories": [
     "fc/chapters",
     "fc/char-lite",
@@ -26,6 +26,8 @@
     "fr/locations",
     "fr/resources",
     "fr/rules",
+    "guest/char-lite",
+    "guest/char-pro",
     "system",
     "torna/chapters",
     "torna/char-lite",
@@ -2551,6 +2553,22 @@
     {
       "id": 1364,
       "category": "system"
+    },
+    {
+      "id": 1365,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1366,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1367,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1368,
+      "category": "guest/char-lite"
     }
   ]
 }

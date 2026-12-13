@@ -8,7 +8,7 @@
       "arrayIdx": 0,
       "contentFile": "0009_公共函数.md",
       "contentEol": "lf",
-      "contentSha256": "f4877152075a9429b11b475cdf0fe3b009dafb10ee93a07621eeb53787bde88d",
+      "contentSha256": "217df1f2d21e2b6df507de1a28dc58eb000546a53131f9e35542760a122c558c",
       "keyOrder": [
         "id",
         "keys",
@@ -140,7 +140,7 @@
       "arrayIdx": 2,
       "contentFile": "0002_变量更新规则.md",
       "contentEol": "lf",
-      "contentSha256": "5066bff4f5080357c1a80ed99754b1c5bbcfa8bcc9725bcae31b230d32eb4663",
+      "contentSha256": "b04f3ec3175115753c76d4f3bbf7285bcdc03f5a8982a71d1d5edbb83e8762f8",
       "keyOrder": [
         "id",
         "keys",
@@ -206,7 +206,7 @@
       "arrayIdx": 3,
       "contentFile": "0003_核心主持规则.md",
       "contentEol": "lf",
-      "contentSha256": "9ff3ffd597e8132287c35ca33b1e643cd1b100a4b959630c33c281496aafec4d",
+      "contentSha256": "7c06de89105c590b3558b29d6d169aef898c1d3e1b8e7e3ea7e0f389e0540956",
       "keyOrder": [
         "id",
         "keys",
@@ -668,7 +668,7 @@
       "arrayIdx": 10,
       "contentFile": "0008_小手机与抽卡同步.md",
       "contentEol": "lf",
-      "contentSha256": "967145ffab204e3caa23aa0100e079de0a18afee7612298dea451b251ba6b007",
+      "contentSha256": "c546c00379dfc1bbc2e2a3d6d6ef13700ffbcd728418e1bb9a85279d87805018",
       "keyOrder": [
         "id",
         "keys",
@@ -932,7 +932,7 @@
       "arrayIdx": 14,
       "contentFile": "0004_InitVar.md",
       "contentEol": "lf",
-      "contentSha256": "57892f74d1477b5b75f0e413a84151819ddd5acf4130cbca49f729a02f7a50f8",
+      "contentSha256": "1492b1688ff8472d5543c9c88f1c21a8d4d75b3ee3d665028732ea0d230dc1bf",
       "keyOrder": [
         "id",
         "keys",

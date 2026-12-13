@@ -59,7 +59,7 @@
       ],
       "replaceStringFile": "01-status-ui.html",
       "replaceStringEol": "lf",
-      "replaceStringSha256": "c709920ea008cbdfc1a78b874aafb0e412723c4b2405a087cdf6cbcf69cdeba1",
+      "replaceStringSha256": "44f2bfd5280dfd6c19aab9e34965934f2f978a3bf31d50cd49345f96197f6932",
       "entry": {
         "id": "ce6da13c-4e35-4057-8964-3192b7903acc",
         "scriptName": "状态栏界面",

@@ -78,10 +78,11 @@ function classifyWorldbookEntry(entry) {
   const mCmt = comment.match(/\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)-/);
   if (mKey) game = mKey[1].toLowerCase();
   else if (mCmt) game = mCmt[1].toLowerCase();
+  else if (/^\[异域\]/.test(comment) || /^GUEST-/.test(k0)) game = 'guest';
 
   let kind = 'other';
-  if (/\[Pro\]|·详细\]/.test(comment)) kind = 'char-pro';
-  else if (/\[Lite\]|·缩略\]/.test(comment)) kind = 'char-lite';
+  if (/\[Pro\]|·详细\]|\[详版\]/.test(comment)) kind = 'char-pro';
+  else if (/\[Lite\]|·缩略\]|\[略版\]/.test(comment)) kind = 'char-lite';
   else if (/·章节\]/.test(comment)) kind = 'chapters';
   else if (/·事件\]/.test(comment)) kind = 'events';
   else if (/·节点\]/.test(comment)) kind = 'nodes';

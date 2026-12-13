@@ -175,7 +175,7 @@ check('index.schemaCountAndLegacyImmutability', () => {
   // Legacy 00-05 exact hashes & IDs untouched
   const legacySpec = [
     ['00-hide-status', 'b5f2606f-69cc-4a6a-8ebb-bd8a3b7f671f', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'],
-    ['01-status-ui', 'ce6da13c-4e35-4057-8964-3192b7903acc', 'c709920ea008cbdfc1a78b874aafb0e412723c4b2405a087cdf6cbcf69cdeba1'],
+    ['01-status-ui', 'ce6da13c-4e35-4057-8964-3192b7903acc', '44f2bfd5280dfd6c19aab9e34965934f2f978a3bf31d50cd49345f96197f6932'],
     ['02-hide-update', 'aa12731a-97c4-4450-ac2f-0bfe1d6a4f64', 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'],
     ['03-update-loading', 'b9d5f25b-a9d0-41bf-8a69-602d64bbde22', 'db1df4415e499e0b105517d75d3613ec80b13d0b5d93740bf5d7d8f44acbcea2'],
     ['04-update-done', '92d49340-fe5e-4929-871f-43d110e5ec76', 'dcf1c2e28d670f7ce299b585b675ea4abf3fca08f14544996b33f96c26eb670e'],
@@ -230,7 +230,7 @@ check('security.zeroJsPureCssAndMobileAudit', () => {
 });
 
 // 3. Card assembly verification
-check('build.assembleCardIncludesAll14RegexScriptsAnd622WorldbookEntries', () => {
+check('build.assembleCardIncludesAll14RegexScriptsAnd626WorldbookEntries', () => {
   const card = assembleCardFromSource(path.join(ROOT, 'src'));
   const assembledRegexes = card.data?.extensions?.regex_scripts || [];
   assert.equal(assembledRegexes.length, 14);
@@ -241,9 +241,12 @@ check('build.assembleCardIncludesAll14RegexScriptsAnd622WorldbookEntries', () =>
   assert.ok(assembledRegexes[13].replaceString.includes('xbw-qopt-wrap'));
 
   const entries = card.data?.character_book?.entries || [];
-  assert.equal(entries.length, 622);
+  assert.equal(entries.length, 626);
   const uniqueIds = new Set(entries.map(e => e.id));
-  assert.equal(uniqueIds.size, 622, 'worldbook entry IDs must stay globally unique');
+  assert.equal(uniqueIds.size, 626, 'worldbook entry IDs must stay globally unique');
+  for (const guestId of [1365, 1366, 1367, 1368]) {
+    assert.ok(uniqueIds.has(guestId), `guest entry id=${guestId} must be assembled into card`);
+  }
   const qoptEntry = entries.find(e => e.id === 1364);
   assert.ok(qoptEntry, 'entry id=1364 must be assembled into card');
   assert.equal(qoptEntry.comment, '[本体][交互][mvu_plot]快捷行动选项');

@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.19.0';
+  const BUILD = '0.20.0';
   const FLOATING_BALL_ID = 'xbw-phone-ball';
   const TOOL_UNWRAP_STATE_KEY = '__XBW_PHONE_TOOLCALL_UNWRAP_STATE__';
   const PHONE_REQ_MARKER = '[XBW_PHONE_REQ]';
@@ -2714,6 +2714,7 @@
       autoSyncChatToStory: true,
       inlineStoryCards: true,
       gachaEnabled: true,
+      gachaDefaultV20Applied: true,
       skipGachaAnimation: false,
       maxContextMessages: 4,
       syncEnabled: true,
@@ -2733,7 +2734,10 @@
         merged.activeCustomProfileId = merged.customProfiles.some(p => p.id === merged.activeCustomProfileId)
           ? merged.activeCustomProfileId
           : '';
-        merged.gachaEnabled = merged.gachaEnabled !== false;
+        // One-time migration for pre-v0.20.0 configs that saved gachaEnabled:false as the old default
+        const v20Migrated = parsed.gachaDefaultV20Applied === true;
+        merged.gachaEnabled = v20Migrated ? (merged.gachaEnabled !== false) : true;
+        merged.gachaDefaultV20Applied = true;
         merged.syncEnabled = merged.syncEnabled !== false;
         merged.syncIncludeApiKeys = merged.syncIncludeApiKeys !== false;
         merged.updatedAt = Number(merged.updatedAt) || 0;
@@ -2751,6 +2755,7 @@
       ? apiSettings.activeCustomProfileId
       : '';
     apiSettings.gachaEnabled = apiSettings.gachaEnabled !== false;
+    apiSettings.gachaDefaultV20Applied = next?.gachaDefaultV20Applied !== false;
     apiSettings.syncEnabled = apiSettings.syncEnabled !== false;
     apiSettings.syncIncludeApiKeys = apiSettings.syncIncludeApiKeys !== false;
     if (!apiSettings.gachaEnabled && typeof uiState === 'object' && uiState && uiState.activeTab === 'gacha') {
@@ -2779,7 +2784,7 @@
 
   function setGachaEnabled(enabled) {
     const nextEnabled = enabled === true;
-    saveApiSettings({ ...apiSettings, gachaEnabled: nextEnabled });
+    saveApiSettings({ ...apiSettings, gachaEnabled: nextEnabled, gachaDefaultV20Applied: true });
     if (nextEnabled) {
       scanGachaMilestones();
     } else if (uiState.activeTab === 'gacha') {
@@ -3527,8 +3532,14 @@
       const preservedMainKey = (!remoteHasKeys && !payload.apiSettings.customApiKey && prevApi.customApiKey)
         ? prevApi.customApiKey
         : safeText(payload.apiSettings.customApiKey || '').trim();
+      const remoteV20Migrated = payload.apiSettings.gachaDefaultV20Applied === true;
+      const resolvedGachaEnabled = remoteV20Migrated
+        ? (payload.apiSettings.gachaEnabled !== false)
+        : true;
       saveApiSettings({
         ...payload.apiSettings,
+        gachaEnabled: resolvedGachaEnabled,
+        gachaDefaultV20Applied: true,
         customApiKey: preservedMainKey,
         customProfiles: mergedProfiles,
         updatedAt: Number(payload.updatedAt) || Number(payload.apiSettings.updatedAt) || Date.now(),
@@ -3637,17 +3648,22 @@
     const winner = candidates[0];
     const localTs = currentGlobalConfigTimestamp();
     if (winner.source !== 'localStorage' && winner.updatedAt > localTs) {
+      const needsV20MigrationMirror = winner.payload?.apiSettings?.gachaDefaultV20Applied !== true;
       applyHostSyncPayload(winner.payload);
       hostSyncReport.lastWinner = winner.source;
       hostSyncReport.lastSyncedAt = winner.updatedAt;
       if (mirrorIfNewer) {
-        const ctx = liveContext();
-        const extTs = Number(ctx?.extensionSettings?.[HOST_SYNC_EXT_KEY]?.updatedAt) || 0;
-        if (ctx?.extensionSettings && extTs < winner.updatedAt) {
-          try {
-            ctx.extensionSettings[HOST_SYNC_EXT_KEY] = JSON.parse(JSON.stringify(winner.payload));
-            ctx.saveSettingsDebounced?.();
-          } catch {}
+        if (needsV20MigrationMirror) {
+          await pushGlobalConfigToHost({ force: false });
+        } else {
+          const ctx = liveContext();
+          const extTs = Number(ctx?.extensionSettings?.[HOST_SYNC_EXT_KEY]?.updatedAt) || 0;
+          if (ctx?.extensionSettings && extTs < winner.updatedAt) {
+            try {
+              ctx.extensionSettings[HOST_SYNC_EXT_KEY] = JSON.parse(JSON.stringify(winner.payload));
+              ctx.saveSettingsDebounced?.();
+            } catch {}
+          }
         }
       }
       return { synced: true, winner: winner.source, appliedRemote: true, report: { ...hostSyncReport } };
@@ -4800,6 +4816,26 @@
     return changed;
   }
 
+  /**
+   * Unwrap Console's `{ stat_data }` draft envelope vs direct `stat_data` test mocks
+   * so Phone MVU writes never silently write onto the outer wrapper object in SillyTavern.
+   */
+  async function commitPhoneStatChanges(mutator, options = {}, bridgeOverride = null) {
+    const bridge = bridgeOverride || consoleBridge();
+    if (typeof bridge?.commitMvuChanges !== 'function') return { ok: false, noBridge: true };
+    const res = await bridge.commitMvuChanges((draft, meta) => {
+      const target = (draft && typeof draft === 'object' && draft.stat_data && typeof draft.stat_data === 'object')
+        ? draft.stat_data
+        : draft;
+      if (!target || typeof target !== 'object') return false;
+      return mutator(target, meta, draft);
+    }, options);
+    if (options?.refreshStatus && typeof bridge?.refreshStatusBars === 'function') {
+      try { bridge.refreshStatusBars(); } catch {}
+    }
+    return { ok: true, result: res };
+  }
+
   async function adjustPlayerInventoryInMvu(itemName, delta, meta = {}) {
     const cleanName = safeText(itemName).trim();
     const d = Math.trunc(Number(delta) || 0);
@@ -4828,7 +4864,7 @@
     if (typeof bridge?.commitMvuChanges !== 'function') return false;
     try {
       let nextQtyResult = null;
-      await bridge.commitMvuChanges(stat => {
+      await commitPhoneStatChanges(stat => {
         if (!stat.持有 || typeof stat.持有 !== 'object') {
           stat.持有 = { 金钱: 0, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 背包: {}, 素材: {}, _收支账本: [] };
         }
@@ -4865,7 +4901,7 @@
         };
         nextQtyResult = d;
         return true;
-      }, { source: 'phone-gacha-inventory', refreshStatus: true });
+      }, { source: 'phone-gacha-inventory', refreshStatus: true }, bridge);
       if (phoneState?.gacha?.mvuSyncedStock && nextQtyResult !== null) {
         phoneState.gacha.mvuSyncedStock[cleanName] = nextQtyResult;
       }
@@ -5125,14 +5161,14 @@
       }
       deducted = true;
     } else if (typeof bridge?.commitMvuChanges === 'function') {
-      await bridge.commitMvuChanges(s => {
+      await commitPhoneStatChanges(s => {
         if (!s.持有 || typeof s.持有 !== 'object') return false;
         const cur = Math.max(0, Math.round(Number(s.持有.金钱) || 0));
         if (cur < item.creditCost) return false;
         s.持有.金钱 = cur - item.creditCost;
         deducted = true;
         return true;
-      }, { source: 'phone-credit-crystal-shop', refreshStatus: true });
+      }, { source: 'phone-credit-crystal-shop', refreshStatus: true }, bridge);
     }
     if (!deducted) {
       return { ok: false, error: '未检测到可用的 MVU 货币扣款桥接。' };
@@ -6360,7 +6396,7 @@
     const bridge = consoleBridge();
     if (bridge?.commitMvuChanges) {
       try {
-        await bridge.commitMvuChanges(s => {
+        await commitPhoneStatChanges(s => {
           if (!s.角色状态 || typeof s.角色状态 !== 'object') s.角色状态 = {};
           const existing = s.角色状态[cleanId];
           const standbyOrActiveTag = presenceFlag ? '随行同伴' : '据点待命';
@@ -6452,7 +6488,7 @@
             }
           }
           return true;
-        }, { source: 'phone-gacha-deploy', refreshStatus: true });
+        }, { source: 'phone-gacha-deploy', refreshStatus: true }, bridge);
         mvuCommitted = true;
       } catch (err) {
         console.warn('[XBW Phone] MVU deploy error', err);
@@ -6678,7 +6714,7 @@
       return { ok: false, error: '未检测到 MVU 状态桥接，无法写入晶片装备效果。' };
     }
     let equippedOk = false;
-    await bridge.commitMvuChanges(s => {
+    await commitPhoneStatChanges(s => {
       const rec = s?.角色状态?.[cleanId];
       if (!rec || typeof rec !== 'object') return false;
       const bag = s?.持有?.背包;
@@ -6710,7 +6746,7 @@
       rec._战斗力 = `${basePow} [晶片:${bagChip.name}]`;
       equippedOk = true;
       return true;
-    }, { source: 'phone-gacha-equip-chip', refreshStatus: true });
+    }, { source: 'phone-gacha-equip-chip', refreshStatus: true }, bridge);
 
     if (!equippedOk) return { ok: false, error: `背包「${bagChip.name}」扣除失败。` };
     savePhoneState();
@@ -6754,7 +6790,7 @@
     let nextAff = 0;
     let nextTrust = 0;
     let giftedOk = false;
-    await bridge.commitMvuChanges(s => {
+    await commitPhoneStatChanges(s => {
       const rec = s?.角色状态?.[cleanId];
       if (!rec || typeof rec !== 'object') return false;
       const bag = s?.持有?.背包;
@@ -6778,7 +6814,7 @@
       rec.心里话 = `收下了旅人送来的「${bagGift.name}」，心头暖洋洋的（好感 +${affinityDelta}）。`;
       giftedOk = true;
       return true;
-    }, { source: 'phone-gacha-gift-dessert', refreshStatus: true });
+    }, { source: 'phone-gacha-gift-dessert', refreshStatus: true }, bridge);
 
     if (!giftedOk) return { ok: false, error: `背包「${bagGift.name}」扣除失败。` };
     scanGachaMilestones(getLiveStatData());
@@ -6819,7 +6855,7 @@
           savePhoneState();
           return { ok: true, roleId: cleanId, inScene: wantInScene, ...res };
         }
-        if (res && res.ok === false) return res;
+        if (res && res.ok === false) return { ...res, error: res.error || res.reason || '调度失败' };
       } catch {}
     }
 
@@ -6828,7 +6864,7 @@
     }
     const playerLoc = safeText(stat?.世界?.地点?.显示名 || stat?.身份?.所在地点 || '当前场景').trim();
     let updatedOk = false;
-    await bridge.commitMvuChanges(s => {
+    await commitPhoneStatChanges(s => {
       const rec = s?.角色状态?.[cleanId];
       if (!rec || typeof rec !== 'object') return false;
       rec.当前在场 = wantInScene;
@@ -6843,7 +6879,7 @@
       }
       updatedOk = true;
       return true;
-    }, { source: 'phone-gacha-presence', refreshStatus: true });
+    }, { source: 'phone-gacha-presence', refreshStatus: true }, bridge);
 
     if (!updatedOk) return { ok: false, error: '更新同伴在场状态失败。' };
     savePhoneState();
@@ -7107,7 +7143,7 @@
     if (typeof bridge?.switchCharacterForm === 'function') {
       try {
         const res = await bridge.switchCharacterForm(cleanId, nextForm.id, { source: 'xbw-phone' });
-        if (res && res.ok === false) return res;
+        if (res && res.ok === false) return { ...res, error: res.error || res.reason || '切换形态失败' };
         const synced = applyMultiFormSyncToPhoneState({
           roleId: cleanId,
           formId: res?.formId || nextForm.id,
@@ -7126,7 +7162,7 @@
     // Standalone fallback when Console bridge does not expose switchCharacterForm yet
     if (typeof bridge?.commitMvuChanges === 'function') {
       try {
-        await bridge.commitMvuChanges(s => {
+        await commitPhoneStatChanges(s => {
           if (!s.角色状态 || typeof s.角色状态 !== 'object') return false;
           const rec = s.角色状态[cleanId];
           if (!rec || typeof rec !== 'object') return false;
@@ -7139,7 +7175,7 @@
           }
           rec.当前态度 = `已切换至「${nextForm.name}${nextForm.title ? `·${nextForm.title}` : ''}」形态；与其他形态记忆及好感度完全共享。`;
           return true;
-        }, { source: 'phone-multiform-switch', refreshStatus: true });
+        }, { source: 'phone-multiform-switch', refreshStatus: true }, bridge);
       } catch {}
     }
 
@@ -10744,7 +10780,7 @@
       if (!res || res.ok !== false) return { ok: true, method: 'adjustCharacterMoney', result: res };
     }
     if (typeof bridge?.commitMvuChanges === 'function') {
-      await bridge.commitMvuChanges(s => {
+      await commitPhoneStatChanges(s => {
         if (!s.持有 || typeof s.持有 !== 'object') {
           s.持有 = { 金钱: 0, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 背包: {}, 素材: {}, _收支账本: [] };
         }
@@ -10752,7 +10788,7 @@
         s.持有.金钱 = Math.max(0, Math.round(cur + amount));
         if (s.持有.货币 !== undefined) s.持有.货币 = s.持有.金钱;
         return true;
-      }, { source: 'phone-bounty-reward', refreshStatus: true });
+      }, { source: 'phone-bounty-reward', refreshStatus: true }, bridge);
       return { ok: true, method: 'commitMvuChanges' };
     }
     return { ok: false, error: '未找到可用的 MVU 货币写入桥接' };
@@ -15558,11 +15594,16 @@
     const stat = getLiveStatData();
     const summonedList = getSummonedCompanions(stat);
     const summonedIds = new Set(summonedList.map(x => canonicalizeRoleId(x.id)));
+    const allInSceneRoles = Object.entries(stat?.角色状态 || {}).filter(([rid, rec]) => (
+      rid && rid !== '__player__' && rid !== '主角' && rid !== 'user' && !rid.startsWith('$')
+      && rec && typeof rec === 'object' && rec.当前在场 === true
+      && !/死亡|已故|阵亡/.test(safeText(rec.生死状态))
+    ));
     const bagItems = getAvailableBagItemsForCultivation(stat);
 
     const dispatchBar = el('div', 'xbw-p-card is-highlight');
     dispatchBar.append(
-      el('div', 'xbw-p-sec-head', `随行编队调度与实战养成（在场随行 ${summonedList.length}/3 人）`),
+      el('div', 'xbw-p-sec-head', `随行编队调度与实战养成（在场随行 ${allInSceneRoles.length}/3 人）`),
       el('div', 'xbw-p-muted', `背包可用强化资源：核心晶片 ${bagItems.chips.reduce((a, b) => a + b.qty, 0)} 枚 · 信赖甜点 ${bagItems.desserts.reduce((a, b) => a + b.qty, 0)} 份。默认抽卡入队先驻「据点待命」，在此点选「设为随行」才进入状态栏战斗编队。`),
     );
     scroll.appendChild(dispatchBar);
@@ -15582,7 +15623,9 @@
     scroll.appendChild(filterBar);
 
     const appendCultivationControls = (card, roleId, displayName, isInStat) => {
-      const isInScene = summonedIds.has(canonicalizeRoleId(roleId));
+      const cleanControlId = canonicalizeRoleId(roleId);
+      const liveRec = stat?.角色状态?.[cleanControlId] || stat?.角色状态?.[roleId];
+      const isInScene = liveRec ? liveRec.当前在场 === true : summonedIds.has(cleanControlId);
       const acts = el('div', 'xbw-p-row-wrap');
 
       if (isInStat || g.ownedRareIds.includes(roleId) || g.ownedGuestIds.includes(roleId) || g.ownedHeroIds.includes(roleId)) {
@@ -15691,8 +15734,11 @@
         const left = el('div', 'xbw-p-row');
         left.appendChild(buildAvatarNode(guest.id, curForm.name, 'is-sm', activeWorkId(stat)));
         const info = el('div', 'xbw-p-item-main');
+        const pairFormsTitle = (mf?.forms?.length >= 2)
+          ? mf.forms.map(f => f.name).join(' ⇄ ')
+          : `${guest.name || curForm.name} ⇄ ${guest.altName || '双形态'}`;
         info.append(
-          el('div', 'xbw-p-item-name', `${curForm.name} ⇄ ${guest.altName || '双形态'} (${guest.rarity}${gSt.breakthroughLevel > 0 ? ` · 突破Lv.${gSt.breakthroughLevel}` : ''})`),
+          el('div', 'xbw-p-item-name', `${pairFormsTitle} (${guest.rarity}${gSt.breakthroughLevel > 0 ? ` · 突破Lv.${gSt.breakthroughLevel}` : ''})`),
           el('div', 'xbw-p-muted', gSt.isOwned ? `当前激活形态：${curForm.name}（${curForm.title}）· ${curForm.power}` : '异域双形态限定 UP · 在限定池首次抽取即解锁全部形态'),
         );
         left.appendChild(info);

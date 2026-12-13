@@ -778,7 +778,7 @@ function createPhoneSandbox({
       },
       transferMoneyBetweenCharacters: async opts => windowObj.__XBW_CONSOLE__.transferCurrencyBetweenCharacters({ ...(opts || {}), currencyId: '信用点' }),
       patchStatData: mutator => mutator(statData),
-      commitMvuChanges: async mutator => { mutator(statData); return true; },
+      commitMvuChanges: async mutator => { const ok = mutator({ stat_data: statData }); return { changed: Boolean(ok) }; },
       getActiveContext: () => activeContextOverride || {
         workId: String(statData?.世界?.大版本 || 'XB2').toLowerCase(),
         workName: String(statData?.世界?.大版本 || '异度神剑2'),
@@ -957,7 +957,7 @@ async function runTests() {
   await check('security.zeroInnerHtmlAndBuild0180', () => {
     assert.equal(/\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\(|\beval\s*\(|new\s+Function\s*\(/.test(phoneSrc), false);
     const sb = createPhoneSandbox();
-    assert.equal(sb.phone.build, '0.19.0');
+    assert.equal(sb.phone.build, '0.20.0');
     assert.equal(sb.registeredButtons.some(b => b.name === '以太终端'), true);
     assert.equal(sb.registeredCommands.some(c => c.name === 'xbw-phone' && c.aliases.includes('xbw-gacha')), true);
     assert.equal(sb.phone.sanitizeAssetUrl('javascript:alert(1)'), '');
@@ -2137,8 +2137,8 @@ async function runTests() {
 
     // Schema & InitVar & Opening alignment for v0.18.0 1+3 currencies, Babel loadouts & real-estate-only 资产
     assert.ok(zodSrc.includes('资金值') && zodSrc.includes('硬通货Schema') && zodSrc.includes('不动产资产条目') && zodSrc.includes('起源碎片') && zodSrc.includes('初始装备已载入'));
-    assert.ok(initVarSrc.includes("卡版本: '0.19.0'") && initVarSrc.includes('诺彭金币: 0') && initVarSrc.includes('以太结晶: 0') && initVarSrc.includes('起源碎片: 10') && initVarSrc.includes('资产: {}'));
-    assert.ok(openingSrc.includes("const BUILD = '0.19.0'") && openingSrc.includes('起源碎片: 10') && openingSrc.includes('资产: {}'));
+    assert.ok(initVarSrc.includes("卡版本: '0.20.0'") && initVarSrc.includes('诺彭金币: 0') && initVarSrc.includes('以太结晶: 0') && initVarSrc.includes('起源碎片: 10') && initVarSrc.includes('资产: {}'));
+    assert.ok(openingSrc.includes("const BUILD = '0.20.0'") && openingSrc.includes('起源碎片: 10') && openingSrc.includes('资产: {}'));
     assert.ok(consoleSrc.includes("['inventory', '🎒', '背包']") && consoleSrc.includes('CURRENCY_CATALOG') && consoleSrc.includes('buildRealEstateAssets'));
     assert.ok(consoleSrc.includes('transferCurrencyBetweenCharacters') && consoleSrc.includes('toggleInventoryItemEquipped'));
 
@@ -3397,14 +3397,14 @@ async function runTests() {
     const zodCode = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '03-Zod.js'), 'utf8');
 
     // Opening must emit clean schema v3 without __player__, 武器/道具, 战斗力结算版本, 原著主角是否存在, 顶替所有原著主角
-    assert.ok(openingCode.includes("const BUILD = '0.19.0';"));
+    assert.ok(openingCode.includes("const BUILD = '0.20.0';"));
     assert.ok(openingCode.includes('schema版本: 3'));
     assert.equal(openingCode.includes('statData.角色状态 = {\n      ...(statData.角色状态 ?? {}),\n      __player__:'), false);
     assert.equal(openingCode.includes('原著主角是否存在: true'), false);
     assert.equal(openingCode.includes('战斗力结算版本:'), false);
 
     // Console uses _战斗力/_关系阶段/_信任阶段/_情欲阶段/_总高潮次数/_收支账本 and 核心水晶 cleanly
-    assert.ok(consoleCode.includes("revision: 'v0.19.0-wave1-20261213'"));
+    assert.ok(consoleCode.includes("revision: 'v0.20.0-20261213'"));
     assert.ok(consoleCode.includes('record.私密档案._总高潮次数'));
     assert.ok(consoleCode.includes('record._战斗力'));
     assert.ok(consoleCode.includes('body.核心水晶'));
@@ -4565,6 +4565,16 @@ async function runTests() {
     assert.equal(sb2.phone.getState().gacha.starlightCores, 35);
     assert.equal(sb2.phone.getState().gacha.history.length, 1);
     sb2.phone.destroy();
+
+    // Legacy v0.19.x storage with pre-v0.20.0 default gachaEnabled=false (no gachaDefaultV20Applied flag) must upgrade to ON
+    const sbPreV20 = createPhoneSandbox({
+      initialStorage: {
+        'xenoblade-world:phone-api:v1': JSON.stringify({ mode: 'custom_api', gachaEnabled: false, updatedAt: Date.now() }),
+      },
+    });
+    assert.equal(sbPreV20.phone.isGachaEnabled(), true, 'Pre-v0.20.0 default gachaEnabled=false must migrate to ON in v0.20.0');
+    assert.equal(sbPreV20.phone.getApiSettings().gachaDefaultV20Applied, true);
+    sbPreV20.phone.destroy();
   });
 
   // 40. v0.19.0 Package A: ESC Step-by-Step Stack & Desktop Floating Compare Mode
@@ -5369,6 +5379,9 @@ async function runTests() {
     const ejsTurn1 = renderLocalEjs(sync0008Src, sb.statData, sb.ctx);
     assert.ok(ejsTurn1.includes(blades[0].id) && ejsTurn1.includes(blades[3].id));
     assert.equal(ejsTurn1.includes(blades[4].id), false, 'Turn 1 0008 only injects 1..4');
+    assert.equal(ejsTurn1.includes(blades[4].name), false, 'Turn 1 0008 must not leak 5th character name');
+    assert.equal(ejsTurn1.includes(blades[5].id), false, 'Turn 1 0008 must not leak 6th character id');
+    assert.equal(ejsTurn1.includes(blades[5].name), false, 'Turn 1 0008 must not leak 6th character name');
 
     // Advance to Turn 2 send -> commits 1..4, preserves 5 & 6!
     sb.ctx.chat.push({ is_user: true, is_system: false, name: '雷克斯', mes: '继续唤醒剩下的伙伴！' });

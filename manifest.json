@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "projectId": "xenoblade-world",
   "cardName": "XenobladeWorld",
-  "cardVersion": "0.19.0",
+  "cardVersion": "0.20.0",
   "schemaVersionTarget": 3,
   "primaryCardType": "mvu_zod",
   "capabilities": [
@@ -23,7 +23,7 @@
   "packaging": {
     "includeChara": true,
     "includeCcv3": true,
-    "artifactBasename": "XenobladeWorld-v0.19.0"
+    "artifactBasename": "XenobladeWorld-v0.20.0"
   },
   "worldbook": {
     "boundName": "XenobladeWorld",
@@ -39,15 +39,15 @@
     },
     "statusBarRegexHtml": {
       "file": "src/regex/01-status-ui.html",
-      "sha256": "c709920ea008cbdfc1a78b874aafb0e412723c4b2405a087cdf6cbcf69cdeba1",
-      "reason": "User-authorized v0.19.0 UI upgrade: SwipeFirewall, dual portrait crossfade, dock shortcuts, inline action options, floating capsule HUD, and micro-edit popovers."
+      "sha256": "44f2bfd5280dfd6c19aab9e34965934f2f978a3bf31d50cd49345f96197f6932",
+      "reason": "User-authorized v0.20.0 UI upgrade: formSwitchSlot and equippedChipBadge/equippedChipActionBadge slots on status bar."
     },
     "consoleStatusPaneMarkup": {
       "file": "src/scripts/02-XBW_Console.js",
       "startMarker": "  function playerStatusPaneMarkup() {",
       "endMarker": "  function characterVisualFor(",
-      "sha256": "83e966fe239c8cacff8fde201ed4a46949ab3680f3cfb60551b4cea6a49836d0",
-      "reason": "User-authorized v0.19.0 UI upgrade: affection micro-edit pencil and inline help triggers in XBW_Console."
+      "sha256": "3a68afaa77fbf7f5a2986051f5fc54c475f13ff9c24502a8b3b3c0518eec0bf6",
+      "reason": "User-authorized v0.20.0 UI upgrade: formSwitchSlot markup on playerStatusPaneMarkup in XBW_Console."
     }
   },
   "runtimeDependencies": [
