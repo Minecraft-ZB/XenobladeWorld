@@ -2647,7 +2647,7 @@
 
   function createFallbackStatData() {
     const data = {
-      元数据: { schema版本: 3, 卡版本: '0.20.2', 身份锁定: false, 最后更新: '' },
+      元数据: { schema版本: 3, 卡版本: '0.20.3', 身份锁定: false, 最后更新: '' },
       身份: {
         姓名: '',
         性别与代词: '男',
@@ -5170,7 +5170,7 @@
     return false;
   }
 
-  /** Atomically adjust an item in MVU stat_data.持有 (背包/素材/装备) for gacha/phone sync. */
+  /** Atomically adjust an item in MVU stat_data.持有 (背包/素材/装备) for phone/console sync. */
   async function adjustPlayerInventoryItem(nameOrOpts, delta = 1, meta = null) {
     const opts = nameOrOpts && typeof nameOrOpts === 'object' && !Array.isArray(nameOrOpts)
       ? nameOrOpts
@@ -5258,7 +5258,7 @@
           数量: nextQty,
           描述: statusText(
             opts.描述 ?? opts.desc ?? opts.description ?? existingObj?.描述,
-            typeof rawExisting === 'string' ? rawExisting : '核心同调获得道具',
+            typeof rawExisting === 'string' ? rawExisting : '随身携带道具',
           ),
           已装备: targetBucket === '装备' ? true : Boolean(opts.已装备 ?? existingObj?.已装备 ?? false),
         };
@@ -5299,51 +5299,6 @@
       renderStatusBars(result.data.stat_data, { replaceCache: true, forceRender: true });
     }
     return outcome;
-  }
-
-  function findPlayerInventoryKey(holdings, itemName) {
-    const clean = safeText(itemName).trim();
-    const targetLower = clean.toLowerCase();
-    for (const bucket of ['背包', '装备', '素材']) {
-      const map = holdings?.[bucket];
-      if (!map || typeof map !== 'object' || Array.isArray(map)) continue;
-      if (Object.prototype.hasOwnProperty.call(map, clean)) return { bucket, key: clean };
-      const hit = Object.keys(map).find(k => {
-        if (!k || k.startsWith('$')) return false;
-        const entry = map[k];
-        const disp = entry && typeof entry === 'object' ? safeText(entry.显示名).trim() : '';
-        return k.toLowerCase() === targetLower || (disp && disp.toLowerCase() === targetLower);
-      });
-      if (hit) return { bucket, key: hit };
-    }
-    return null;
-  }
-
-  function inventoryEntryQuantity(rawExisting) {
-    if (rawExisting === undefined || rawExisting === null) return 0;
-    const obj = typeof rawExisting === 'object' && !Array.isArray(rawExisting) ? rawExisting : null;
-    if (obj && obj.数量 !== undefined && Number.isFinite(Number(obj.数量))) {
-      return Math.max(0, Math.trunc(Number(obj.数量)));
-    }
-    return 1;
-  }
-
-  function consumeOneInventoryItemFromHoldings(holdings, itemName) {
-    const hit = findPlayerInventoryKey(holdings, itemName);
-    if (!hit) return { ok: false, prevQty: 0, nextQty: 0 };
-    const map = holdings[hit.bucket];
-    const raw = map[hit.key];
-    const prevQty = inventoryEntryQuantity(raw);
-    if (prevQty < 1) return { ok: false, prevQty, nextQty: prevQty };
-    const nextQty = prevQty - 1;
-    if (nextQty === 0) {
-      delete map[hit.key];
-    } else if (raw && typeof raw === 'object' && !Array.isArray(raw)) {
-      map[hit.key] = { ...raw, 数量: nextQty };
-    } else {
-      delete map[hit.key];
-    }
-    return { ok: true, bucket: hit.bucket, key: hit.key, prevQty, nextQty };
   }
 
   function getGuestRegistry() {
@@ -5576,123 +5531,6 @@
       }).catch(() => { formSwitchSyncBusy = false; });
     }
     return anyFieldChanged;
-  }
-
-  async function equipCoreChipToCharacter(roleId, chipName, bonusText = '') {
-    const cleanRoleId = safeText(roleId).trim();
-    const cleanChip = safeText(chipName).trim();
-    if (!isSafeObjectKey(cleanRoleId)) return { ok: false, reason: '角色标识无效' };
-    if (!isSafeObjectKey(cleanChip) || cleanChip.length > 80) return { ok: false, reason: '晶片名称无效' };
-    const cleanBonus = safeText(bonusText).trim().slice(0, 120);
-
-    let outcome = { ok: false, reason: '未读取到 MVU 存档状态', roleId: cleanRoleId, chipName: cleanChip };
-    const result = await commitMvuChanges(data => {
-      if (!data?.stat_data || typeof data.stat_data !== 'object') return false;
-      const st = data.stat_data;
-      const holdings = ensurePlayerHoldingsObj(st);
-      const targetKey = resolveMultiFormRoleKey(st, cleanRoleId);
-      const rec = targetKey ? st.角色状态?.[targetKey] : null;
-      if (!rec || typeof rec !== 'object') {
-        outcome = { ok: false, reason: '角色尚未入队，无法装配核心晶片', roleId: cleanRoleId, chipName: cleanChip };
-        return false;
-      }
-      const consumed = consumeOneInventoryItemFromHoldings(holdings, cleanChip);
-      if (!consumed.ok) {
-        outcome = { ok: false, reason: `${cleanChip} 数量不足（当前 ${consumed.prevQty}）`, roleId: targetKey, chipName: cleanChip, quantity: consumed.prevQty };
-        return false;
-      }
-      const chipLabel = !cleanBonus
-        ? cleanChip
-        : (cleanBonus.startsWith(cleanChip) ? cleanBonus : `${cleanChip}（${cleanBonus}）`);
-      rec.已装配晶片 = chipLabel;
-      const prevLedger = Array.isArray(holdings._收支账本) ? holdings._收支账本.slice() : [];
-      const tLabel = safeText(st.世界?.时间点 || '近期').trim();
-      prevLedger.push(`[${tLabel}] 核心晶片装配 -> ${statusText(rec.显示名, targetKey)}：${chipLabel}`);
-      holdings._收支账本 = prevLedger.slice(-10);
-
-      outcome = {
-        ok: true,
-        roleId: targetKey,
-        chipName: cleanChip,
-        equippedChip: chipLabel,
-        prevQuantity: consumed.prevQty,
-        remainingQuantity: consumed.nextQty,
-      };
-      return true;
-    }, { source: 'equip-core-chip' });
-
-    if (outcome.ok && result?.data?.stat_data) {
-      lastStatusState = null;
-      statusStateByChat.delete(currentChatKey());
-      clearCharacterModelsCache();
-      renderStatusBars(result.data.stat_data, { replaceCache: true, forceRender: true });
-    }
-    return outcome;
-  }
-
-  async function giftDessertToCharacter(roleId, dessertName, affinityDelta = 0, trustDelta = 0) {
-    const cleanRoleId = safeText(roleId).trim();
-    const cleanDessert = safeText(dessertName).trim();
-    if (!isSafeObjectKey(cleanRoleId)) return { ok: false, reason: '角色标识无效' };
-    if (!isSafeObjectKey(cleanDessert) || cleanDessert.length > 80) return { ok: false, reason: '甜点名称无效' };
-    const rawAff = Number(affinityDelta);
-    const rawTrust = Number(trustDelta);
-    const affStep = Number.isFinite(rawAff) ? Math.max(-100, Math.min(100, Math.trunc(rawAff))) : 0;
-    const trustStep = Number.isFinite(rawTrust) ? Math.max(-100, Math.min(100, Math.trunc(rawTrust))) : 0;
-
-    let outcome = { ok: false, reason: '未读取到 MVU 存档状态', roleId: cleanRoleId, dessertName: cleanDessert };
-    const result = await commitMvuChanges(data => {
-      if (!data?.stat_data || typeof data.stat_data !== 'object') return false;
-      const st = data.stat_data;
-      const holdings = ensurePlayerHoldingsObj(st);
-      const targetKey = resolveMultiFormRoleKey(st, cleanRoleId);
-      const rec = targetKey ? st.角色状态?.[targetKey] : null;
-      if (!rec || typeof rec !== 'object') {
-        outcome = { ok: false, reason: '角色尚未入队，无法赠送甜点', roleId: cleanRoleId, dessertName: cleanDessert };
-        return false;
-      }
-      const consumed = consumeOneInventoryItemFromHoldings(holdings, cleanDessert);
-      if (!consumed.ok) {
-        outcome = { ok: false, reason: `${cleanDessert} 数量不足（当前 ${consumed.prevQty}）`, roleId: targetKey, dessertName: cleanDessert, quantity: consumed.prevQty };
-        return false;
-      }
-      const affBefore = normalizeAffection(rec.好感度);
-      const trustBefore = normalizeTrust(rec.信任度);
-      const affAfter = Math.max(0, Math.min(100, normalizeAffection(affBefore + affStep)));
-      const trustAfter = normalizeTrust(trustBefore + trustStep);
-      rec.好感度 = affAfter;
-      const affStage = affectionStageFor(affAfter);
-      rec._关系阶段 = affStage.name;
-      rec.当前态度 = normalizePlayerAttitude(rec.当前态度, affStage.attitude);
-      rec.信任度 = trustAfter;
-      rec._信任阶段 = trustStageFor(trustAfter).name;
-
-      const prevLedger = Array.isArray(holdings._收支账本) ? holdings._收支账本.slice() : [];
-      const tLabel = safeText(st.世界?.时间点 || '近期').trim();
-      prevLedger.push(`[${tLabel}] 赠送甜点 ${cleanDessert} -> ${statusText(rec.显示名, targetKey)}（好感 ${affAfter}/信任 ${trustAfter}）`);
-      holdings._收支账本 = prevLedger.slice(-10);
-
-      outcome = {
-        ok: true,
-        roleId: targetKey,
-        dessertName: cleanDessert,
-        affectionBefore: affBefore,
-        affection: affAfter,
-        trustBefore,
-        trust: trustAfter,
-        prevQuantity: consumed.prevQty,
-        remainingQuantity: consumed.nextQty,
-      };
-      return true;
-    }, { source: 'gift-dessert' });
-
-    if (outcome.ok && result?.data?.stat_data) {
-      lastStatusState = null;
-      statusStateByChat.delete(currentChatKey());
-      clearCharacterModelsCache();
-      renderStatusBars(result.data.stat_data, { replaceCache: true, forceRender: true });
-    }
-    return outcome;
   }
 
   async function setCharacterPresence(roleId, inScene, maxSummoned = 3) {
@@ -6361,7 +6199,6 @@
         createStatusEl('div', 'xbw-status-badge', { 'data-field': 'presence', text: '当前在场' }),
         createStatusEl('div', 'xbw-status-badge', { 'data-field': 'intimacy', text: '性爱进行中' }),
       ]),
-      createStatusEl('div', 'xbw-status-chip-badge', { 'data-field': 'equippedChipBadge', hidden: true }),
       createStatusSection('战斗力', createDetailGrid([
         ['当前战斗力', 'combatPower', 'T6 无战力级·巅峰'],
         ['御刃者契合度', 'affinity', '不适用'],
@@ -6383,7 +6220,6 @@
     ]);
 
     const roleActionsView = createStatusEl('div', 'xbw-status-role-view', { 'data-xbw-role-view': 'actions', hidden: true }, [
-      createStatusEl('div', 'xbw-status-chip-badge', { 'data-field': 'equippedChipActionBadge', hidden: true }),
       createStatusSection('能力与限制', createStatusEl('div', 'xbw-status-list', { 'data-field': 'abilityList' })),
       createStatusSection('可用工具与条件', createStatusEl('div', 'xbw-status-list', { 'data-field': 'actionItems' })),
     ]);
@@ -8308,22 +8144,7 @@
         slot.hidden = true;
         sub.parentNode.insertBefore(slot, sub.nextSibling);
       }
-      const badges = statusPaneNode.querySelector('.xbw-status-badges, .custom-xbw-status-badges');
-      if (badges && badges.parentNode && !statusPaneNode.querySelector('[data-field="equippedChipBadge"]')) {
-        const chipBadge = DOC.createElement('div');
-        chipBadge.className = 'xbw-status-chip-badge custom-xbw-status-chip-badge';
-        chipBadge.dataset.field = 'equippedChipBadge';
-        chipBadge.hidden = true;
-        badges.parentNode.insertBefore(chipBadge, badges.nextSibling);
-      }
-      const actionsView = statusPaneNode.querySelector('[data-xbw-role-view="actions"]');
-      if (actionsView && !actionsView.querySelector('[data-field="equippedChipActionBadge"]')) {
-        const chipActionBadge = DOC.createElement('div');
-        chipActionBadge.className = 'xbw-status-chip-badge custom-xbw-status-chip-badge';
-        chipActionBadge.dataset.field = 'equippedChipActionBadge';
-        chipActionBadge.hidden = true;
-        actionsView.insertBefore(chipActionBadge, actionsView.firstChild);
-      }
+      clearEquippedChipBadges(statusPaneNode);
     }
   }
 
@@ -9743,6 +9564,7 @@
       }
       if (STATUS_DYNAMIC_CONTAINER_FIELDS.has(name)) {
         field.replaceChildren();
+        if (name === 'equippedChipBadge' || name === 'equippedChipActionBadge') field.hidden = true;
         delete field.dataset.xbwRailItemsSig;
         delete field.dataset.xbwListSig;
         return;
@@ -11343,23 +11165,12 @@
     slot.replaceChildren(capsule);
   }
 
-  function renderEquippedChipBadges(pane, character) {
-    const chipText = !character?.isPlayer ? statusText(character?.equippedChip, '') : '';
+  function clearEquippedChipBadges(pane) {
     ['equippedChipBadge', 'equippedChipActionBadge'].forEach(field => {
       const el = pane?.querySelector?.(`[data-field="${field}"]`);
       if (!el) return;
-      if (!chipText) {
-        el.hidden = true;
-        el.replaceChildren();
-        return;
-      }
-      el.hidden = false;
-      const tag = DOC.createElement('span');
-      tag.className = 'xbw-status-chip-tag custom-xbw-status-chip-tag';
-      tag.textContent = '核心晶片';
-      const label = DOC.createElement('span');
-      label.textContent = `已装配：${chipText}`;
-      el.replaceChildren(tag, label);
+      el.hidden = true;
+      el.replaceChildren();
     });
   }
 
@@ -11429,7 +11240,7 @@
       charSubtitleNode.hidden = !charSubText;
     }
     renderCharacterFormSwitcher(pane, character, isHistorical);
-    renderEquippedChipBadges(pane, character);
+    clearEquippedChipBadges(pane);
     const affection = pane.querySelector('[data-field="characterAffection"]');
     if (affection) affection.textContent = character.isPlayer ? '--' : String(character.affection);
     const affectionEditBtn = pane.querySelector('[data-xbw-micro-edit="affection"]');
@@ -17891,7 +17702,7 @@
       });
     }
     HOST.__XBW_CONSOLE__ = {
-      revision: 'v0.20.2-20261214',
+      revision: 'v0.20.3-20261214',
       openPlotConsole,
       openWorldbookConsole,
       openVisualsConsole,
@@ -17986,8 +17797,6 @@
       getCharacterFormState,
       getGuestRegistry,
       getOpeningGuestSelections,
-      equipCoreChipToCharacter,
-      giftDessertToCharacter,
       setCharacterPresence,
       getActiveWorldbookEntries: async () => {
         try {

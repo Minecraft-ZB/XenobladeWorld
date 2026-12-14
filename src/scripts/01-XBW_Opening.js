@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.20.2';
+  const BUILD = '0.20.3';
   const MOUNT_ID = 'xbw-opening-mount';
   const MOUNT_SELECTOR = `#${MOUNT_ID}`;
   const OPENING_START = '[XBW_OPENING]';
@@ -2982,7 +2982,7 @@
     const guestControllers = new Map();
     const guestModeMeta = [
       ['starter', '开局同行', '写进初始变量，可自设初始好感、信任与相见缘由'],
-      ['pool_only', '仅入卡池与旅途邂逅（推荐）', '不塞进开局，留待 3.0 抽卡或旅途偶遇'],
+      ['pool_only', '仅入卡池与旅途邂逅（推荐）', '不塞进开局，留待终端核心同调或旅途偶遇'],
       ['disabled', '本局不启用', '纯原汁原味异度开局，隐藏相关世界书与限定池'],
     ];
 
