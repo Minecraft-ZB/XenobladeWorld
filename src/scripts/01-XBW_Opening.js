@@ -575,7 +575,44 @@
 #xbw-opening-root .xbw-guest-preset-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #xbw-opening-root .xbw-guest-preset-btn{appearance:none;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.74);color:#cbd5f5;font:600 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,background .15s ease,color .15s ease}
 #xbw-opening-root .xbw-guest-preset-btn:hover,#xbw-opening-root .xbw-guest-preset-btn:focus-visible{border-color:var(--xbw-guest-accent);background:rgba(30,41,66,.92);color:#fff;outline:none}
-@media(max-width:680px){#xbw-opening-root .xbw-guest-head{grid-template-columns:minmax(0,1fr)}#xbw-opening-root .xbw-guest-mode-grid{grid-template-columns:1fr}#xbw-opening-root .xbw-guest-starter-grid{grid-template-columns:minmax(0,1fr)}#xbw-opening-root .xbw-guest-preset-btn{min-height:34px;padding:5px 10px}}
+#xbw-opening-root .xbw-companion-hub{grid-column:1/-1;display:grid;gap:12px;min-width:0}
+#xbw-opening-root .xbw-companion-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(7,9,16,.84);min-width:0}
+#xbw-opening-root .xbw-companion-tab{appearance:none;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#b8c0da;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 13px/1.2 inherit;cursor:pointer;white-space:nowrap;min-width:0;transition:border-color .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease}
+#xbw-opening-root .xbw-companion-tab:hover,#xbw-opening-root .xbw-companion-tab:focus-visible{color:#fff;border-color:rgba(255,255,255,.16);outline:none}
+#xbw-opening-root .xbw-companion-tab.is-active{border-color:var(--xbw-accent);background:linear-gradient(145deg,rgba(25,36,56,.94),rgba(13,17,28,.98));color:#fff;box-shadow:0 0 0 1px var(--xbw-accent-glow)}
+#xbw-opening-root .xbw-companion-tab-badge{padding:2px 7px;border-radius:999px;background:rgba(255,255,255,.09);color:#e2e8f0;font-size:11px;font-weight:800;line-height:1.2}
+#xbw-opening-root .xbw-companion-tab.is-active .xbw-companion-tab-badge{background:color-mix(in srgb,var(--xbw-accent) 28%,#0f172a);color:var(--xbw-accent)}
+#xbw-opening-root .xbw-companion-panel{display:grid;gap:12px;min-width:0}
+#xbw-opening-root .xbw-companion-panel[hidden]{display:none}
+#xbw-opening-root .xbw-companion-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;min-width:0}
+#xbw-opening-root .xbw-companion-picker-toggle{min-height:44px;flex:0 0 auto}
+#xbw-opening-root .xbw-companion-picker{display:grid;gap:10px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(9,12,21,.92);min-width:0}
+#xbw-opening-root .xbw-companion-picker[hidden]{display:none}
+#xbw-opening-root .xbw-companion-picker-top{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;min-width:0}
+#xbw-opening-root .xbw-companion-scope-toggle{display:inline-flex;gap:4px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(6,8,15,.9)}
+#xbw-opening-root .xbw-companion-scope-btn{appearance:none;min-height:36px;padding:4px 11px;border:1px solid transparent;border-radius:999px;background:transparent;color:#a8b2cc;font:700 12px/1.2 inherit;cursor:pointer;white-space:nowrap}
+#xbw-opening-root .xbw-companion-scope-btn.is-active{border-color:var(--xbw-accent);background:rgba(30,41,66,.92);color:#fff}
+#xbw-opening-root .xbw-companion-picker-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,172px),1fr));gap:8px;max-height:290px;overflow-y:auto;padding-right:2px;min-width:0}
+#xbw-opening-root .xbw-companion-pick-tile{appearance:none;min-height:54px;display:grid;grid-template-columns:38px minmax(0,1fr) auto;gap:8px;align-items:center;padding:6px 9px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(15,19,32,.86);color:#eef2ff;font:inherit;text-align:left;cursor:pointer;min-width:0;transition:border-color .15s ease,background .15s ease}
+#xbw-opening-root .xbw-companion-pick-tile:hover,#xbw-opening-root .xbw-companion-pick-tile:focus-visible{border-color:var(--xbw-accent);background:rgba(24,32,52,.94);outline:none}
+#xbw-opening-root .xbw-companion-pick-tile.is-added{border-color:rgba(74,222,128,.45);background:rgba(16,35,30,.72)}
+#xbw-opening-root .xbw-companion-pick-av{width:38px;height:38px;border-radius:9px;overflow:hidden;border:1px solid rgba(255,255,255,.14);background:#090c14;display:grid;place-items:center;flex:0 0 auto}
+#xbw-opening-root .xbw-companion-pick-av img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
+#xbw-opening-root .xbw-companion-pick-meta{display:grid;gap:2px;min-width:0}
+#xbw-opening-root .xbw-companion-pick-meta strong{font-size:12.5px;font-weight:800;color:#f8fafc;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xbw-opening-root .xbw-companion-pick-meta small{font-size:10.5px;color:#94a3b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#xbw-opening-root .xbw-companion-pick-state{font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid rgba(255,255,255,.15);color:#cbd5e1;white-space:nowrap}
+#xbw-opening-root .xbw-companion-pick-tile.is-added .xbw-companion-pick-state{border-color:rgba(74,222,128,.55);color:#86efac}
+#xbw-opening-root .xbw-companion-picker-foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+#xbw-opening-root .xbw-companion-add-custom{min-height:44px;width:100%}
+#xbw-opening-root .xbw-companion-monogram{width:100%;height:100%;display:grid;place-items:center;font:800 22px/1 inherit;color:#f8fafc;background:linear-gradient(135deg,color-mix(in srgb,var(--xbw-guest-accent) 46%,#111827),#090d16);user-select:none}
+#xbw-opening-root .xbw-companion-pick-av .xbw-companion-monogram{font-size:15px}
+#xbw-opening-root .xbw-companion-card-actions{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+#xbw-opening-root .xbw-companion-remove-btn{min-height:36px;padding:4px 10px}
+#xbw-opening-root .xbw-companion-presence-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#xbw-opening-root .xbw-companion-empty{display:grid;gap:8px;justify-items:center;text-align:center;padding:18px 14px;border-radius:12px;border:1px dashed rgba(255,255,255,.16);background:rgba(8,10,18,.58);color:#a5adc7;font-size:12.5px;line-height:1.5}
+@media(max-width:680px){#xbw-opening-root .xbw-guest-head{grid-template-columns:minmax(0,1fr)}#xbw-opening-root .xbw-guest-mode-grid{grid-template-columns:1fr}#xbw-opening-root .xbw-guest-starter-grid{grid-template-columns:minmax(0,1fr)}#xbw-opening-root .xbw-guest-preset-btn{min-height:38px;padding:5px 11px}#xbw-opening-root .xbw-companion-picker-top{grid-template-columns:minmax(0,1fr)}#xbw-opening-root .xbw-companion-picker-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#xbw-opening-root .xbw-companion-remove-btn{min-height:44px}}
+@media(max-width:380px){#xbw-opening-root .xbw-companion-tab{font-size:12px;padding:8px 6px}#xbw-opening-root .xbw-companion-picker-grid{grid-template-columns:minmax(0,1fr)}}
 `;
 
   let mvu = null;
@@ -1543,6 +1580,30 @@
     ]);
   }
 
+  function sanitizeOpeningAssetUrl(value) {
+    const text = safeText(value).trim();
+    if (!text) return '';
+    try {
+      const url = new URL(text, HOST.location?.href || 'https://example.invalid/');
+      if (url.protocol === 'data:') {
+        return /^data:image\/(?:png|jpeg|jpg|webp|gif|avif|bmp);base64,/i.test(text) ? text : '';
+      }
+      return ['https:', 'http:', 'blob:'].includes(url.protocol) ? url.href : '';
+    } catch {
+      return '';
+    }
+  }
+
+  function resolveMediaCacheUrl(src) {
+    const clean = sanitizeOpeningAssetUrl(src);
+    if (!clean) return '';
+    try {
+      const cached = HOST.__XBW_MEDIA_CACHE__?.getSyncUrl?.(clean);
+      if (cached) return sanitizeOpeningAssetUrl(cached) || clean;
+    } catch {}
+    return clean;
+  }
+
   function buildUiImage(src, { alt = '', eager = false, once = true, onFail = null } = {}) {
     const img = DOC.createElement('img');
     img.alt = alt;
@@ -1554,7 +1615,8 @@
       if (typeof onFail === 'function') onFail(img);
       else img.remove();
     }, { once });
-    if (src) img.src = src;
+    const resolved = resolveMediaCacheUrl(src);
+    if (resolved) img.src = resolved;
     return img;
   }
 
@@ -2207,17 +2269,716 @@
     return { originType, summary };
   }
 
-  function addGuestSection(sectionEl, onChange, getWorkId = () => DEFAULT_WORK_ID) {
+  const NATIVE_COMPANION_FALLBACKS = Object.freeze([
+    ['XB1-CHAR-SHULK-001', '修尔克', 'xb1', '神剑莫纳德持有者'],
+    ['XB1-CHAR-FIORA-001', '菲奥伦', 'xb1', '9号殖民地青梅竹马'],
+    ['XB1-CHAR-REYN-001', '莱茵', 'xb1', '防卫队重盾死党'],
+    ['XB1-CHAR-DUNBAN-001', '丹邦', 'xb1', '大剑溪谷英雄'],
+    ['XB1-CHAR-SHARLA-001', '卡尔娜', 'xb1', '6号殖民地卫生兵'],
+    ['XB1-CHAR-MELIA-001', '梅里亚', 'xb1', '皇都第一王女'],
+    ['XB1-CHAR-RIKI-001', '力奇', 'xb1', '边境村传说勇者诺彭'],
+    ['XB2-CHAR-REX-001', '莱克斯', 'xb2', '少年打捞员与天之圣杯御刃者'],
+    ['XB2-CHAR-PYRA-001', '焰', 'xb2', '天之圣杯·炎'],
+    ['XB2-CHAR-MYTHRA-001', '光', 'xb2', '天之圣杯·光'],
+    ['XB2-CHAR-NIA-001', '尼娅', 'xb2', '古拉剑士与食刃种'],
+    ['XB2-CHAR-TORA-001', '托拉', 'xb2', '诺彭工程师与御刃者'],
+    ['XB2-CHAR-POPPI-001', '花', 'xb2', '人工智能异刃'],
+    ['XB2-CHAR-MORAG-001', '莫拉格', 'xb2', '莫尔·阿尔丹帝国特别执政官'],
+    ['XB2-CHAR-ZEKE-001', '齐格', 'xb2', '洛修利亚王国王子'],
+    ['XB2-CHAR-AZURDA-001', '阿祖尔达', 'xb2', '抚养莱克斯的巨神兽爷爷'],
+    ['XB3-CHAR-NOAH-001', '诺亚', 'xb3', '科维斯送行者与衔尾蛇'],
+    ['XB3-CHAR-MIO-001', '弥央', 'xb3', '安格努斯送行者与衔尾蛇'],
+    ['XB3-CHAR-EUNIE-001', '优妮', 'xb3', '9号殖民地青梅竹马与医疗援护'],
+    ['XB3-CHAR-TAION-001', '泰恩', 'xb3', '安格努斯冷静战术师'],
+    ['XB3-CHAR-LANZ-001', '兰兹', 'xb3', '9号殖民地重剑守卫'],
+    ['XB3-CHAR-SENA-001', '圣奈', 'xb3', '安格努斯战锤力量手'],
+    ['XB3-CHAR-RIKU-001', '里克', 'xb3', '沉默靠谱的诺彭机械工'],
+    ['XB3-CHAR-MANANA-001', '玛娜娜', 'xb3', '随行料理手诺彭'],
+    ['XBX-CHAR-ELMA-001', '艾尔玛', 'xbx', 'BLADE先遣队队长'],
+    ['XBX-CHAR-LIN-001', '琳', 'xbx', '天才机偶工程师'],
+    ['XBX-CHAR-DOUG-001', '道格', 'xbx', '可靠资深BLADE战士'],
+    ['XBX-CHAR-IRINA-001', '伊莉娜', 'xbx', '开拓者小队副手'],
+    ['TORNA-CHAR-LORA-001', '劳拉', 'torna', '自由流御刃者'],
+    ['TORNA-CHAR-JIN-001', '真', 'torna', '伊拉最强异刃'],
+    ['TORNA-CHAR-ADDAM-001', '阿德尔', 'torna', '伊拉王族与天之圣杯御刃者'],
+    ['TORNA-CHAR-MYTHRA-001', '光', 'torna', '伊拉时期天之圣杯'],
+    ['TORNA-CHAR-HAZE-001', '霞', 'torna', '温婉优雅的伊拉异刃'],
+    ['TORNA-CHAR-HUGO-001', '雨果', 'torna', '莫尔·阿尔丹年轻皇帝'],
+    ['TORNA-CHAR-MIKHAIL-001', '米海尔', 'torna', '劳拉小队少年伙伴'],
+    ['FC-CHAR-SHULK-001', '修尔克', 'fc', '重返皇都的以太工程师'],
+    ['FC-CHAR-KINO-001', '奇诺', 'fc', '怀揣勇者梦想的诺彭少年'],
+    ['FC-CHAR-NENE-001', '妮妮', 'fc', '细腻能干的诺彭少女'],
+    ['FR-CHAR-MATTHEW-001', '马修', 'fr', '都市解放者衔尾蛇拳手'],
+    ['FR-CHAR-A-001', 'A', 'fr', '冷静先知观测者'],
+    ['FR-CHAR-GLIMMER-001', '火光', 'fr', '安格努斯火系医疗琴手'],
+    ['FR-CHAR-NIKOL-001', '尼克尔', 'fr', '科维斯天才机械工程师'],
+    ['FR-CHAR-SHULK-001', '修尔克', 'fr', '解放者联合导师'],
+    ['FR-CHAR-REX-001', '莱克斯', 'fr', '解放者联合双剑领袖'],
+  ]);
+
+  const NATIVE_REASON_PRESETS = Object.freeze([
+    Object.freeze({
+      id: 'old_mate',
+      label: '同村/同队旧识',
+      text: '同村或同队并肩生活多年、彼此知根知底的旧识同伴。',
+    }),
+    Object.freeze({
+      id: 'road_meet',
+      label: '旅途偶遇结伴',
+      text: '在旅途营地或城镇途中意外相逢，因目标一致而结伴同行。',
+    }),
+    Object.freeze({
+      id: 'crisis_aid',
+      label: '危难之际相助',
+      text: '先前遭遇突袭危机之际彼此出手援护脱险，由此建立起信任与羁绊。',
+    }),
+    Object.freeze({
+      id: 'escort_pact',
+      label: '受托护送同行',
+      text: '因共同肩负重要委托与护送之约而结伴启程，沿途彼此照应。',
+    }),
+  ]);
+
+  function companionIdentityTokens(rawCharacter) {
+    const text = safeText(rawCharacter).trim();
+    if (!text) return [];
+    const tokens = new Set([text.toLowerCase()]);
+    const idMatch = text.match(/[（(]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-(?:CHAR|BLADE)-[A-Z0-9-]+)[)）]/i);
+    if (idMatch?.[1]) {
+      tokens.add(idMatch[1].trim().toLowerCase());
+      const bare = text.replace(idMatch[0], '').trim().toLowerCase();
+      if (bare) tokens.add(bare);
+    }
+    return [...tokens];
+  }
+
+  function parseCompanionCharacterMeta(rawCharacter) {
+    const text = safeText(rawCharacter).trim();
+    const idMatch = text.match(/[（(]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-(?:CHAR|BLADE)-[A-Z0-9-]+)[)）]/i);
+    const stableId = idMatch?.[1]?.toUpperCase() || (/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-(?:CHAR|BLADE)-[A-Z0-9-]+$/i.test(text) ? text.toUpperCase() : '');
+    const bareName = idMatch ? text.replace(idMatch[0], '').trim() : (stableId ? '' : text);
+    return { raw: text, stableId, bareName };
+  }
+
+  function isGuestOrSecondaryCharacter(idOrProfile) {
+    const bridge = HOST.__XBW_CONSOLE__;
     const reg = getGuestRegistryMap();
-    const grid = uiEl('div', 'xbw-guest-grid');
-    grid.setAttribute('data-xbw-guest-grid', '1');
-    const controllers = new Map();
+    if (idOrProfile && typeof idOrProfile === 'object') {
+      const pid = safeText(idOrProfile.id).trim();
+      if (!pid) return false;
+      if (idOrProfile.isGuest === true || safeText(idOrProfile.workId || idOrProfile.work).toLowerCase() === 'guest') return true;
+      if (/^GUEST-CHAR-/i.test(pid) || Object.hasOwn(reg, pid)) return true;
+      return Boolean(bridge?.isSecondaryFormRoleId?.(pid));
+    }
+    const clean = safeText(idOrProfile).trim();
+    if (!clean) return false;
+    if (/^GUEST-CHAR-/i.test(clean) || Object.hasOwn(reg, clean)) return true;
+    return Boolean(bridge?.isSecondaryFormRoleId?.(clean));
+  }
+
+  function resolveCharacterVisualMeta(idOrName, fallbackWorkId = '') {
+    const clean = safeText(idOrName).trim();
+    let visuals = null;
+    if (clean) {
+      try {
+        visuals = HOST.__XBW_CONSOLE__?.getCharacterVisuals?.(clean) || null;
+      } catch {}
+    }
+    const rawWork = safeText(visuals?.workId || fallbackWorkId).trim().toLowerCase();
+    return {
+      avatarUrl: sanitizeOpeningAssetUrl(visuals?.avatarUrl || ''),
+      portraitUrl: sanitizeOpeningAssetUrl(visuals?.portraitUrl || ''),
+      accentColor: safeText(visuals?.accentColor).trim() || '#8FC7E8',
+      workId: WORKS[rawWork] ? rawWork : (rawWork || ''),
+      displayName: safeText(visuals?.displayName).trim(),
+    };
+  }
+
+  function collectNativeCompanionCatalog() {
+    const byId = new Map();
+    const bridge = HOST.__XBW_CONSOLE__;
+    let profiles = [];
+    try {
+      profiles = Array.isArray(bridge?.getAllCharacterProfiles?.()) ? bridge.getAllCharacterProfiles() : [];
+    } catch {}
+    profiles.forEach(profile => {
+      const id = safeText(profile?.id).trim();
+      if (!id || isGuestOrSecondaryCharacter(profile)) return;
+      const workCode = safeText(id.split('-')[0]).toLowerCase();
+      const workId = WORKS[profile.workId] ? profile.workId : (WORKS[workCode] ? workCode : '');
+      const vis = resolveCharacterVisualMeta(id, workId);
+      byId.set(id.toUpperCase(), {
+        id,
+        name: safeText(profile.name || vis.displayName || id).trim(),
+        workId: workId || vis.workId || '',
+        workCode: (workId && WORKS[workId]?.code) || id.split('-')[0] || 'NPC',
+        roleHint: safeText(profile.title || profile.identity || profile.raceIdentity || '').trim(),
+        avatarUrl: vis.avatarUrl,
+        portraitUrl: vis.portraitUrl,
+        accentColor: vis.accentColor,
+      });
+    });
+    NATIVE_COMPANION_FALLBACKS.forEach(([id, name, workId, roleHint]) => {
+      if (isGuestOrSecondaryCharacter(id)) return;
+      const key = id.toUpperCase();
+      if (byId.has(key)) return;
+      const vis = resolveCharacterVisualMeta(id, workId);
+      byId.set(key, {
+        id,
+        name: name || vis.displayName || id,
+        workId,
+        workCode: WORKS[workId]?.code || id.split('-')[0] || 'NPC',
+        roleHint,
+        avatarUrl: vis.avatarUrl,
+        portraitUrl: vis.portraitUrl,
+        accentColor: vis.accentColor,
+      });
+    });
+    return [...byId.values()];
+  }
+
+  function clampNativeAffection(value, fallback = 20) {
+    if (value === '' || value === null || value === undefined) return fallback;
+    const num = Number(value);
+    return Number.isFinite(num) ? Math.max(-100, Math.min(100, Math.round(num))) : fallback;
+  }
+
+  function addCompanionHubSection(sectionEl, onChange, getWorkId = () => DEFAULT_WORK_ID) {
+    const reg = getGuestRegistryMap();
+    const hub = uiEl('div', 'xbw-companion-hub');
+    hub.dataset.xbwCompanionHub = '1';
     const resolveActiveWork = () => {
       const raw = typeof getWorkId === 'function' ? getWorkId() : DEFAULT_WORK_ID;
       return WORKS[raw] ? raw : DEFAULT_WORK_ID;
     };
 
-    const modeMeta = [
+    let activeTab = 'native';
+    let pickerOpen = false;
+    let pickerScope = 'current';
+    let pickerSearch = '';
+
+    // 1. Dual-Tab Bar
+    const tabBar = uiEl('div', 'xbw-companion-tabs');
+    tabBar.setAttribute('role', 'tablist');
+    tabBar.setAttribute('aria-label', '初始同行角色栏位切换');
+
+    const nativeTabBtn = DOC.createElement('button');
+    nativeTabBtn.type = 'button';
+    nativeTabBtn.className = 'xbw-companion-tab is-active';
+    nativeTabBtn.dataset.companionTab = 'native';
+    nativeTabBtn.setAttribute('role', 'tab');
+    nativeTabBtn.setAttribute('aria-selected', 'true');
+    const nativeTabLabel = uiEl('span', '', '原版异度角色');
+    const nativeTabBadge = uiEl('span', 'xbw-companion-tab-badge', '0');
+    nativeTabBadge.dataset.companionCount = 'native';
+    nativeTabBtn.append(nativeTabLabel, nativeTabBadge);
+
+    const guestTabBtn = DOC.createElement('button');
+    guestTabBtn.type = 'button';
+    guestTabBtn.className = 'xbw-companion-tab';
+    guestTabBtn.dataset.companionTab = 'guest';
+    guestTabBtn.setAttribute('role', 'tab');
+    guestTabBtn.setAttribute('aria-selected', 'false');
+    const guestTabLabel = uiEl('span', '', '异域来客角色');
+    const guestTabBadge = uiEl('span', 'xbw-companion-tab-badge', '0');
+    guestTabBadge.dataset.companionCount = 'guest';
+    guestTabBtn.append(guestTabLabel, guestTabBadge);
+
+    tabBar.append(nativeTabBtn, guestTabBtn);
+
+    // 2. Native Panel (Tab 1)
+    const nativePanel = uiEl('div', 'xbw-companion-panel');
+    nativePanel.dataset.companionPanel = 'native';
+    nativePanel.setAttribute('role', 'tabpanel');
+
+    const toolbar = uiEl('div', 'xbw-companion-toolbar');
+    const pickerHint = uiEl('span', 'xbw-guest-meta', '支持自动同步所选原著主角默认同伴，也可按作品挑选或自建原创角色。');
+    const pickerToggleBtn = DOC.createElement('button');
+    pickerToggleBtn.type = 'button';
+    pickerToggleBtn.className = 'xbw-button xbw-secondary xbw-companion-picker-toggle';
+    pickerToggleBtn.dataset.companionPickerToggle = '1';
+    pickerToggleBtn.textContent = '+ 添加原版角色 / 自定义角色';
+    toolbar.append(pickerHint, pickerToggleBtn);
+
+    const pickerDrawer = uiEl('div', 'xbw-companion-picker');
+    pickerDrawer.dataset.companionPicker = '1';
+    pickerDrawer.hidden = true;
+
+    const pickerTop = uiEl('div', 'xbw-companion-picker-top');
+    const scopeGroup = uiEl('div', 'xbw-companion-scope-toggle');
+    scopeGroup.setAttribute('role', 'group');
+    scopeGroup.setAttribute('aria-label', '角色筛选范围');
+    const currentScopeBtn = DOC.createElement('button');
+    currentScopeBtn.type = 'button';
+    currentScopeBtn.className = 'xbw-companion-scope-btn is-active';
+    currentScopeBtn.dataset.companionScope = 'current';
+    const allScopeBtn = DOC.createElement('button');
+    allScopeBtn.type = 'button';
+    allScopeBtn.className = 'xbw-companion-scope-btn';
+    allScopeBtn.dataset.companionScope = 'all';
+    allScopeBtn.textContent = '全部 7 作';
+    scopeGroup.append(currentScopeBtn, allScopeBtn);
+
+    const searchBox = DOC.createElement('input');
+    searchBox.type = 'search';
+    searchBox.placeholder = '搜索原版角色名、ID 或定位…';
+    searchBox.dataset.companionSearch = '1';
+    pickerTop.append(scopeGroup, searchBox);
+
+    const pickerGrid = uiEl('div', 'xbw-companion-picker-grid');
+    pickerGrid.dataset.companionPickerGrid = '1';
+
+    const pickerFoot = uiEl('div', 'xbw-companion-picker-foot');
+    const addCustomBtn = DOC.createElement('button');
+    addCustomBtn.type = 'button';
+    addCustomBtn.className = 'xbw-button xbw-secondary xbw-companion-add-custom';
+    addCustomBtn.dataset.companionAddCustom = '1';
+    addCustomBtn.textContent = '+ 自定义原创新角色';
+    pickerFoot.append(addCustomBtn);
+    pickerDrawer.append(pickerTop, pickerGrid, pickerFoot);
+
+    const nativeList = uiEl('div', 'xbw-guest-grid');
+    nativeList.dataset.companionList = 'native';
+
+    // 3. Guest Panel (Tab 2)
+    const guestPanel = uiEl('div', 'xbw-companion-panel');
+    guestPanel.dataset.companionPanel = 'guest';
+    guestPanel.setAttribute('role', 'tabpanel');
+    guestPanel.hidden = true;
+    const guestGrid = uiEl('div', 'xbw-guest-grid');
+    guestGrid.setAttribute('data-xbw-guest-grid', '1');
+    guestPanel.append(guestGrid);
+
+    const syncTabBadges = () => {
+      const nativeCount = nativeList.querySelectorAll('.xbw-companion-card').length;
+      nativeTabBadge.textContent = String(nativeCount);
+      let activeGuests = 0;
+      guestControllers.forEach(ctrl => {
+        if (ctrl.getState().mode !== 'disabled') activeGuests += 1;
+      });
+      guestTabBadge.textContent = String(activeGuests);
+    };
+
+    const syncTabUi = () => {
+      const isNative = activeTab === 'native';
+      nativeTabBtn.classList.toggle('is-active', isNative);
+      nativeTabBtn.setAttribute('aria-selected', isNative ? 'true' : 'false');
+      guestTabBtn.classList.toggle('is-active', !isNative);
+      guestTabBtn.setAttribute('aria-selected', !isNative ? 'true' : 'false');
+      nativePanel.hidden = !isNative;
+      guestPanel.hidden = isNative;
+    };
+
+    nativeTabBtn.addEventListener('click', () => {
+      activeTab = 'native';
+      syncTabUi();
+    });
+    guestTabBtn.addEventListener('click', () => {
+      activeTab = 'guest';
+      syncTabUi();
+    });
+
+    const configuredNativeTokens = () => {
+      const tokens = new Set();
+      [...nativeList.querySelectorAll('.xbw-companion-card')].forEach(card => {
+        const val = card._readData?.().character || '';
+        companionIdentityTokens(val).forEach(t => tokens.add(t));
+      });
+      return tokens;
+    };
+
+    const renderNativeEmptyState = () => {
+      const existingEmpty = nativeList.querySelector('.xbw-companion-empty');
+      const cardCount = nativeList.querySelectorAll('.xbw-companion-card').length;
+      if (cardCount > 0) {
+        existingEmpty?.remove();
+        return;
+      }
+      if (existingEmpty) return;
+      const emptyBox = uiEl('div', 'xbw-companion-empty');
+      emptyBox.append(uiEl('p', 'xbw-guest-meta', '暂未配置原版同行或熟识角色；选择「扮演原著主角」会自动带出同伴，也可点击上方或下方按钮添加。'));
+      const openBtn = DOC.createElement('button');
+      openBtn.type = 'button';
+      openBtn.className = 'xbw-button xbw-secondary';
+      openBtn.textContent = '+ 挑选原版同行角色';
+      openBtn.addEventListener('click', () => {
+        pickerOpen = true;
+        pickerDrawer.hidden = false;
+        pickerToggleBtn.textContent = '收起选人面板';
+        renderPickerGrid();
+      });
+      emptyBox.append(openBtn);
+      nativeList.append(emptyBox);
+    };
+
+    const mountMonogram = (box, text) => {
+      box.replaceChildren();
+      const clean = safeText(text).trim();
+      const ch = clean ? clean[0] : '伴';
+      box.append(uiEl('span', 'xbw-companion-monogram', ch));
+    };
+
+    const createNativeCompanionCard = (item = {}, { autoPresetId = '' } = {}) => {
+      const meta = parseCompanionCharacterMeta(item.character);
+      const catalogMatch = collectNativeCompanionCatalog().find(entry => (
+        (meta.stableId && entry.id.toUpperCase() === meta.stableId)
+        || (meta.bareName && entry.name.toLowerCase() === meta.bareName.toLowerCase())
+      ));
+      const resolvedWork = catalogMatch?.workId || (meta.stableId ? meta.stableId.split('-')[0].toLowerCase() : '');
+      const vis = resolveCharacterVisualMeta(meta.stableId || meta.bareName || item.character, resolvedWork);
+      const displayName = meta.bareName || catalogMatch?.name || vis.displayName || (meta.stableId || '自定义同行角色');
+      const isCustomCard = Boolean(item.isCustom) || (!catalogMatch && !meta.stableId);
+      const accent = vis.accentColor || '#8FC7E8';
+
+      const card = uiEl('div', 'xbw-guest-card xbw-companion-card');
+      card.dataset.companionKind = 'native';
+      if (meta.stableId) card.dataset.companionId = meta.stableId;
+      if (autoPresetId) card.dataset.xbwAutoPreset = autoPresetId;
+      card.style.setProperty('--xbw-guest-accent', accent);
+
+      const head = uiEl('div', 'xbw-guest-head');
+      const visuals = uiEl('div', 'xbw-guest-visuals');
+      const avatarBox = uiEl('div', 'xbw-guest-avatar');
+      const portraitBox = uiEl('div', 'xbw-guest-portrait');
+
+      const applyCardVisuals = (nextVis, nextName) => {
+        if (nextVis.accentColor) card.style.setProperty('--xbw-guest-accent', nextVis.accentColor);
+        if (nextVis.avatarUrl) {
+          avatarBox.replaceChildren();
+          const avImg = buildUiImage(nextVis.avatarUrl, {
+            alt: `${nextName}头像`,
+            eager: true,
+            once: false,
+            onFail: () => mountMonogram(avatarBox, nextName),
+          });
+          avatarBox.append(avImg);
+        } else {
+          mountMonogram(avatarBox, nextName);
+        }
+        if (nextVis.portraitUrl) {
+          portraitBox.hidden = false;
+          portraitBox.replaceChildren();
+          const ptImg = buildUiImage(nextVis.portraitUrl, {
+            alt: `${nextName}立绘`,
+            eager: true,
+            once: false,
+            onFail: () => { portraitBox.hidden = true; },
+          });
+          portraitBox.append(ptImg);
+        } else {
+          portraitBox.hidden = true;
+          portraitBox.replaceChildren();
+        }
+      };
+      applyCardVisuals(vis, displayName);
+      visuals.append(avatarBox, portraitBox);
+
+      const info = uiEl('div', 'xbw-guest-info');
+      const titleRow = uiEl('div', 'xbw-guest-title-row');
+      const nameStrong = uiEl('strong', '', displayName);
+      const workCode = (WORKS[vis.workId || resolvedWork]?.code) || (catalogMatch?.workCode) || (isCustomCard ? '自建' : '原版');
+      const workTag = uiEl('span', 'xbw-guest-pill-tag is-accent', workCode);
+      titleRow.append(nameStrong, workTag);
+      if (catalogMatch?.id || meta.stableId) {
+        titleRow.append(uiEl('span', 'xbw-guest-pill-tag', catalogMatch?.id || meta.stableId));
+      }
+      const actionsWrap = uiEl('div', 'xbw-companion-card-actions');
+      const removeBtn = DOC.createElement('button');
+      removeBtn.type = 'button';
+      removeBtn.className = 'xbw-button xbw-remove xbw-companion-remove-btn';
+      removeBtn.dataset.companionRemove = '1';
+      removeBtn.textContent = '移除';
+      actionsWrap.append(removeBtn);
+      titleRow.append(actionsWrap);
+
+      const summaryP = uiEl(
+        'p',
+        'xbw-guest-meta',
+        catalogMatch?.roleHint || (isCustomCard ? '自定义开局角色（支持直接填写姓名或稳定 ID）' : '原版异度同伴配置'),
+      );
+      info.append(titleRow, summaryP);
+      head.append(visuals, info);
+
+      let presentState = inferOpeningRelationshipPresence(item);
+      const presenceGrid = uiEl('div', 'xbw-companion-presence-grid');
+      presenceGrid.setAttribute('role', 'radiogroup');
+      presenceGrid.setAttribute('aria-label', `${displayName} 开局在场状态`);
+      const presentOpts = [
+        [true, '开局同行（在场）', '直接伴随出场，写入当前在场队伍'],
+        [false, '已相识（暂不同场）', '写入人际关系档案，暂于他处行动'],
+      ];
+      const presenceBtns = presentOpts.map(([val, lbl, sub]) => {
+        const btn = DOC.createElement('button');
+        btn.type = 'button';
+        btn.className = 'xbw-guest-mode-btn';
+        btn.dataset.companionPresence = val ? 'true' : 'false';
+        btn.setAttribute('role', 'radio');
+        btn.append(uiEl('strong', '', lbl), uiEl('small', '', sub));
+        btn.addEventListener('click', () => {
+          presentState = val;
+          delete card.dataset.xbwAutoPreset;
+          syncPresenceUi();
+          onChange?.();
+        });
+        presenceGrid.append(btn);
+        return { btn, val };
+      });
+      const syncPresenceUi = () => {
+        presenceBtns.forEach(({ btn, val }) => {
+          const active = val === presentState;
+          btn.classList.toggle('is-active', active);
+          btn.setAttribute('aria-checked', active ? 'true' : 'false');
+        });
+      };
+      syncPresenceUi();
+
+      const bodyWrap = uiEl('div', 'xbw-guest-starter-row');
+      const fieldsGrid = uiEl('div', 'xbw-guest-starter-grid');
+
+      const charInput = input('character', 'text', safeText(item.character).trim());
+      charInput.dataset.companionField = 'character';
+      setControlGuide(charInput, '填写角色姓名或稳定 ID，如：焰 或 XB2-CHAR-PYRA-001');
+      if (isCustomCard) {
+        const charField = makeField('角色姓名或稳定 ID', charInput);
+        charField.classList.add('xbw-field-wide');
+        fieldsGrid.append(charField);
+      }
+
+      const defaultAff = clampNativeAffection(item.affection, 20);
+      const affInput = input('affection', 'number', String(defaultAff));
+      affInput.min = '-100';
+      affInput.max = '100';
+      affInput.step = '1';
+      affInput.dataset.companionField = 'affection';
+      setControlGuide(affInput, '-100 至 100；负数敌对，0 陌生，正数亲近');
+      const affStageBadge = uiEl('span', 'xbw-guest-stage-badge', affectionStageFor(defaultAff).name);
+      affStageBadge.dataset.companionStage = 'affection';
+      const affWrap = uiEl('div', 'xbw-guest-num-wrap');
+      affWrap.append(affInput, affStageBadge);
+
+      const defaultTrust = normalizeTrust(item.trust ?? 30);
+      const trustInput = input('trust', 'number', String(defaultTrust));
+      trustInput.min = '0';
+      trustInput.max = '100';
+      trustInput.step = '1';
+      trustInput.dataset.companionField = 'trust';
+      setControlGuide(trustInput, '0 至 100；0 戒备，40 可靠同伴，60 深度信赖，80 生死相托');
+      const trustStageBadge = uiEl('span', 'xbw-guest-stage-badge', trustStageFor(defaultTrust).name);
+      trustStageBadge.dataset.companionStage = 'trust';
+      const trustWrap = uiEl('div', 'xbw-guest-num-wrap');
+      trustWrap.append(trustInput, trustStageBadge);
+
+      const relInput = input('relation', 'text', safeText(item.relation).trim());
+      relInput.dataset.companionField = 'relation';
+      setControlGuide(relInput, '如：同行者、御刃者与异刃、青梅竹马');
+      const relField = makeField('初始关系标签', relInput);
+      relField.classList.add('xbw-field-wide');
+
+      fieldsGrid.append(
+        makeField('初始好感度（-100–100）', affWrap),
+        makeField('初始信任度（0–100）', trustWrap),
+        relField,
+      );
+
+      const presetWrap = uiEl('div', 'xbw-guest-preset-wrap');
+      presetWrap.append(uiEl('span', 'xbw-guest-preset-label', '快捷情景填入（可自由修改）：'));
+      const presetBar = uiEl('div', 'xbw-guest-preset-bar');
+      const infoInput = textarea('info', safeText(item.info).trim(), 2);
+      infoInput.dataset.companionField = 'info';
+      setControlGuide(infoInput, '填写两人开局相见缘由、旧识背景或对方已知信息');
+
+      NATIVE_REASON_PRESETS.forEach(preset => {
+        const pBtn = DOC.createElement('button');
+        pBtn.type = 'button';
+        pBtn.className = 'xbw-guest-preset-btn';
+        pBtn.dataset.companionReasonPreset = preset.id;
+        pBtn.textContent = preset.label;
+        pBtn.addEventListener('click', () => {
+          infoInput.value = preset.text;
+          delete card.dataset.xbwAutoPreset;
+          onChange?.();
+        });
+        presetBar.append(pBtn);
+      });
+      presetWrap.append(presetBar);
+
+      const syncBadges = () => {
+        const affVal = clampNativeAffection(affInput.value, defaultAff);
+        const trustVal = normalizeTrust(trustInput.value ?? defaultTrust);
+        affStageBadge.textContent = affectionStageFor(affVal).name;
+        trustStageBadge.textContent = trustStageFor(trustVal).name;
+      };
+      const markEdited = () => { delete card.dataset.xbwAutoPreset; };
+
+      charInput.addEventListener('input', () => {
+        markEdited();
+        const typed = safeText(charInput.value).trim();
+        nameStrong.textContent = typed || '自定义同行角色';
+        const nextVis = resolveCharacterVisualMeta(typed, '');
+        if (!nextVis.avatarUrl) mountMonogram(avatarBox, typed || '自');
+      });
+      charInput.addEventListener('change', () => {
+        const typed = safeText(charInput.value).trim();
+        if (typed) applyCardVisuals(resolveCharacterVisualMeta(typed, ''), typed);
+        renderPickerGrid();
+        onChange?.();
+      });
+      affInput.addEventListener('input', () => { markEdited(); syncBadges(); });
+      affInput.addEventListener('change', () => {
+        markEdited();
+        affInput.value = String(clampNativeAffection(affInput.value, defaultAff));
+        syncBadges();
+        onChange?.();
+      });
+      trustInput.addEventListener('input', () => { markEdited(); syncBadges(); });
+      trustInput.addEventListener('change', () => {
+        markEdited();
+        trustInput.value = String(normalizeTrust(trustInput.value ?? defaultTrust));
+        syncBadges();
+        onChange?.();
+      });
+      relInput.addEventListener('input', markEdited);
+      relInput.addEventListener('change', () => { markEdited(); onChange?.(); });
+      infoInput.addEventListener('input', markEdited);
+      infoInput.addEventListener('change', () => { markEdited(); onChange?.(); });
+
+      removeBtn.addEventListener('click', () => {
+        card.remove();
+        renderNativeEmptyState();
+        syncTabBadges();
+        renderPickerGrid();
+        onChange?.();
+      });
+
+      bodyWrap.append(fieldsGrid, presetWrap, makeField('相见缘由 / 已知信息', infoInput));
+      card.append(head, presenceGrid, bodyWrap);
+
+      card._readData = () => {
+        const characterVal = safeText(charInput.value).trim();
+        const affVal = clampNativeAffection(affInput.value, 0);
+        const trustVal = normalizeTrust(trustInput.value ?? 0);
+        return {
+          character: characterVal,
+          present: presentState,
+          affection: affVal,
+          trust: trustVal,
+          relation: safeText(relInput.value).trim(),
+          info: safeText(infoInput.value).trim(),
+        };
+      };
+      card._refreshVisuals = () => {
+        const curName = safeText(charInput.value).trim();
+        const nextVis = resolveCharacterVisualMeta(meta.stableId || curName || displayName, resolvedWork);
+        if (nextVis.avatarUrl || nextVis.portraitUrl) {
+          applyCardVisuals(nextVis, displayName);
+        }
+      };
+      return card;
+    };
+
+    const renderPickerGrid = () => {
+      if (pickerDrawer.hidden) return;
+      const activeWork = resolveActiveWork();
+      currentScopeBtn.textContent = `当前作品（${workConfig(activeWork).name}）`;
+      currentScopeBtn.classList.toggle('is-active', pickerScope === 'current');
+      allScopeBtn.classList.toggle('is-active', pickerScope === 'all');
+
+      const catalog = collectNativeCompanionCatalog();
+      const needle = pickerSearch.trim().toLowerCase();
+      const activeTokens = configuredNativeTokens();
+      const filtered = catalog.filter(entry => {
+        if (pickerScope === 'current' && entry.workId && entry.workId !== activeWork) return false;
+        if (!needle) return true;
+        return `${entry.name} ${entry.id} ${entry.roleHint} ${entry.workCode}`.toLowerCase().includes(needle);
+      });
+
+      pickerGrid.replaceChildren();
+      if (!filtered.length) {
+        pickerGrid.append(uiEl('p', 'xbw-guest-meta', '未找到匹配的原版角色，可切至「全部 7 作」或使用下方自定义角色入口。'));
+        return;
+      }
+
+      filtered.forEach(entry => {
+        const isAdded = activeTokens.has(entry.id.toLowerCase()) || activeTokens.has(entry.name.toLowerCase());
+        const tile = DOC.createElement('button');
+        tile.type = 'button';
+        tile.className = `xbw-companion-pick-tile${isAdded ? ' is-added' : ''}`;
+        tile.dataset.companionPickId = entry.id;
+
+        const av = uiEl('span', 'xbw-companion-pick-av');
+        if (entry.avatarUrl) {
+          av.append(buildUiImage(entry.avatarUrl, {
+            alt: entry.name,
+            onFail: () => mountMonogram(av, entry.name),
+          }));
+        } else {
+          mountMonogram(av, entry.name);
+        }
+        const metaBox = uiEl('span', 'xbw-companion-pick-meta');
+        metaBox.append(uiEl('strong', '', entry.name), uiEl('small', '', `${entry.workCode} · ${entry.roleHint || entry.id}`));
+        const statePill = uiEl('span', 'xbw-companion-pick-state', isAdded ? '✓ 已添加' : '+ 添加');
+        tile.append(av, metaBox, statePill);
+
+        tile.addEventListener('click', () => {
+          if (isAdded) return;
+          const empty = nativeList.querySelector('.xbw-companion-empty');
+          empty?.remove();
+          const newCard = createNativeCompanionCard({
+            character: `${entry.name}（${entry.id}）`,
+            present: true,
+            affection: 20,
+            trust: 30,
+            relation: '同行旅伴',
+            info: NATIVE_REASON_PRESETS[1].text,
+          });
+          nativeList.append(newCard);
+          syncTabBadges();
+          renderPickerGrid();
+          onChange?.();
+        });
+        pickerGrid.append(tile);
+      });
+    };
+
+    pickerToggleBtn.addEventListener('click', () => {
+      pickerOpen = !pickerOpen;
+      pickerDrawer.hidden = !pickerOpen;
+      pickerToggleBtn.textContent = pickerOpen ? '收起选人面板' : '+ 添加原版角色 / 自定义角色';
+      if (pickerOpen) renderPickerGrid();
+    });
+    currentScopeBtn.addEventListener('click', () => {
+      pickerScope = 'current';
+      renderPickerGrid();
+    });
+    allScopeBtn.addEventListener('click', () => {
+      pickerScope = 'all';
+      renderPickerGrid();
+    });
+    searchBox.addEventListener('input', () => {
+      pickerSearch = searchBox.value;
+      renderPickerGrid();
+    });
+    addCustomBtn.addEventListener('click', () => {
+      nativeList.querySelector('.xbw-companion-empty')?.remove();
+      const customCard = createNativeCompanionCard({
+        character: '',
+        present: true,
+        affection: 20,
+        trust: 30,
+        relation: '同行旅伴',
+        info: '',
+        isCustom: true,
+      });
+      nativeList.append(customCard);
+      syncTabBadges();
+      onChange?.();
+    });
+
+    nativePanel.append(toolbar, pickerDrawer, nativeList);
+
+    // Populate Guest Panel (Tab 2) — Single Cartethyia Card, Zero Range Sliders
+    const guestControllers = new Map();
+    const guestModeMeta = [
       ['starter', '开局同行', '写进初始变量，可自设初始好感、信任与相见缘由'],
       ['pool_only', '仅入卡池与旅途邂逅（推荐）', '不塞进开局，留待 3.0 抽卡或旅途偶遇'],
       ['disabled', '本局不启用', '纯原汁原味异度开局，隐藏相关世界书与限定池'],
@@ -2246,7 +3007,7 @@
       const avatarImg = buildUiImage(pf.avatarUrl || '', {
         eager: true,
         once: false,
-        onFail: img => { img.hidden = true; },
+        onFail: () => mountMonogram(avatarBox, entry.name || pf.displayName),
       });
       avatarImg.alt = `${entry.name || pf.displayName}头像`;
       avatarBox.append(avatarImg);
@@ -2254,7 +3015,7 @@
       const portraitImg = buildUiImage(pf.portraitUrl || '', {
         eager: true,
         once: false,
-        onFail: img => { img.hidden = true; },
+        onFail: () => { portraitBox.hidden = true; },
       });
       portraitImg.alt = `${entry.name || pf.displayName}立绘`;
       portraitBox.append(portraitImg);
@@ -2282,7 +3043,7 @@
       const modeGrid = uiEl('div', 'xbw-guest-mode-grid');
       modeGrid.setAttribute('role', 'radiogroup');
       modeGrid.setAttribute('aria-label', `${entry.name || pf.displayName} 登场模式`);
-      const modeBtns = modeMeta.map(([mVal, mLabel, mDesc]) => {
+      const modeBtns = guestModeMeta.map(([mVal, mLabel, mDesc]) => {
         const btn = DOC.createElement('button');
         btn.type = 'button';
         btn.className = 'xbw-guest-mode-btn';
@@ -2292,6 +3053,7 @@
         btn.addEventListener('click', () => {
           selectedMode = mVal;
           syncCardUi();
+          syncTabBadges();
           onChange?.();
         });
         modeGrid.append(btn);
@@ -2405,8 +3167,8 @@
 
       syncCardUi();
       card.append(head, modeGrid, starterRow);
-      grid.append(card);
-      controllers.set(entry.id, {
+      guestGrid.append(card);
+      guestControllers.set(entry.id, {
         getState: () => ({
           mode: selectedMode,
           initialForm: defaultFormId,
@@ -2435,27 +3197,85 @@
           const cur = safeText(reasonInput.value).trim();
           const isAnyAutoHook = !cur || cur === lastAutoReason || Object.values(GUEST_RIFT_HOOKS).includes(cur);
           lastAutoReason = nextHook;
-          if (isAnyAutoHook) {
-            reasonInput.value = nextHook;
-          }
+          if (isAnyAutoHook) reasonInput.value = nextHook;
         },
       });
     });
 
-    sectionEl.append(grid);
-    return {
+    hub.append(tabBar, nativePanel, guestPanel);
+    sectionEl.append(hub);
+    renderNativeEmptyState();
+    syncTabBadges();
+    syncTabUi();
+
+    const guestApi = {
       readAll: () => {
         const out = {};
-        controllers.forEach((ctrl, id) => { out[id] = ctrl.getState(); });
+        guestControllers.forEach((ctrl, id) => { out[id] = ctrl.getState(); });
         return normalizeGuestSelections(out, resolveActiveWork());
       },
       writeAll: (selections, workId = '') => {
         const norm = normalizeGuestSelections(selections, workId || resolveActiveWork());
-        controllers.forEach((ctrl, id) => { ctrl.setState(norm[id]); });
+        guestControllers.forEach((ctrl, id) => { ctrl.setState(norm[id]); });
+        syncTabBadges();
       },
       syncWorkDefault: workId => {
-        controllers.forEach(ctrl => ctrl.syncWorkDefault?.(workId));
+        guestControllers.forEach(ctrl => ctrl.syncWorkDefault?.(workId));
+        if (pickerOpen) renderPickerGrid();
       },
+    };
+
+    return {
+      guestApi,
+      switchTab: tab => {
+        activeTab = tab === 'guest' ? 'guest' : 'native';
+        syncTabUi();
+      },
+      getActiveTab: () => activeTab,
+      readRelationships: () => [...nativeList.querySelectorAll('.xbw-companion-card')]
+        .map(card => card._readData?.())
+        .filter(Boolean),
+      writeRelationships: items => {
+        const list = Array.isArray(items) ? items : [];
+        nativeList.replaceChildren(...list.map(item => createNativeCompanionCard(item)));
+        renderNativeEmptyState();
+        syncTabBadges();
+        renderPickerGrid();
+      },
+      syncAutoRelationships: (items, presetId, { forceReplace = false } = {}) => {
+        const list = Array.isArray(items) ? items : [];
+        const existingCards = [...nativeList.querySelectorAll('.xbw-companion-card')];
+        if (forceReplace) {
+          nativeList.replaceChildren(...list.map(item => createNativeCompanionCard(item, { autoPresetId: presetId })));
+        } else {
+          const manualCards = existingCards.filter(card => !card.dataset.xbwAutoPreset);
+          const manualTokens = new Set();
+          manualCards.forEach(card => {
+            companionIdentityTokens(card._readData?.().character).forEach(t => manualTokens.add(t));
+          });
+          const autoCards = list
+            .filter(item => !companionIdentityTokens(item?.character).some(t => manualTokens.has(t)))
+            .map(item => createNativeCompanionCard(item, { autoPresetId: presetId }));
+          nativeList.replaceChildren(...autoCards, ...manualCards);
+        }
+        renderNativeEmptyState();
+        syncTabBadges();
+        renderPickerGrid();
+        return true;
+      },
+      clearAutoRelationships: () => {
+        nativeList.querySelectorAll('.xbw-companion-card[data-xbw-auto-preset]').forEach(card => card.remove());
+        renderNativeEmptyState();
+        syncTabBadges();
+        renderPickerGrid();
+      },
+      refreshVisuals: () => {
+        nativeList.querySelectorAll('.xbw-companion-card').forEach(card => card._refreshVisuals?.());
+        if (pickerOpen) renderPickerGrid();
+      },
+      writeGuests: guestApi.writeAll,
+      readGuests: guestApi.readAll,
+      syncWorkDefault: guestApi.syncWorkDefault,
     };
   }
 
@@ -3619,6 +4439,9 @@
   }
 
   function syncAutoDynamicList(root, kind, items, presetId, { forceReplace = false } = {}) {
+    if (kind === 'relationship' && root._xbwCompanionCtrl) {
+      return root._xbwCompanionCtrl.syncAutoRelationships(items, presetId, { forceReplace });
+    }
     const list = $(root, `.xbw-dynamic-list[data-kind="${kind}"]`);
     if (!list) return false;
     const keyField = kind === 'relationship' ? 'character' : 'name';
@@ -3766,9 +4589,13 @@
       const abilityList = $(root, '.xbw-dynamic-list[data-kind="ability"]');
       const itemList = $(root, '.xbw-dynamic-list[data-kind="item"]');
       const relationList = $(root, '.xbw-dynamic-list[data-kind="relationship"]');
-      abilityList.replaceChildren(...profile.abilities.map(item => makeDynamicRow('ability', item)));
-      itemList.replaceChildren(...profile.items.map(item => makeDynamicRow('item', item)));
-      relationList.replaceChildren(...profile.relationships.map(item => makeDynamicRow('relationship', item)));
+      abilityList?.replaceChildren(...profile.abilities.map(item => makeDynamicRow('ability', item)));
+      itemList?.replaceChildren(...profile.items.map(item => makeDynamicRow('item', item)));
+      if (root._xbwCompanionCtrl) {
+        root._xbwCompanionCtrl.writeRelationships(profile.relationships);
+      } else if (relationList) {
+        relationList.replaceChildren(...profile.relationships.map(item => makeDynamicRow('relationship', item)));
+      }
       root._xbwGuestCtrl?.writeAll?.(profile.guestSelections, profile.opening.workId);
       refreshIdentityFlow(root);
     } finally {
@@ -3853,7 +4680,7 @@
       },
       abilities: rows('ability'),
       items: rows('item'),
-      relationships: rows('relationship').map(item => ({
+      relationships: (root._xbwCompanionCtrl ? root._xbwCompanionCtrl.readRelationships() : rows('relationship')).map(item => ({
         ...item,
         present: inferOpeningRelationshipPresence(item),
       })),
@@ -4080,16 +4907,21 @@
     const identityControls = addIdentityFlow(identitySection);
     const limit = addLimitField(openingSection);
     let scheduleDraftSaveRef = () => {};
-    const guestSection = section('异域来客与多形态伙伴', '客');
-    root._xbwGuestCtrl = addGuestSection(guestSection, () => scheduleDraftSaveRef(), () => openingControls.work.value || DEFAULT_WORK_ID);
+    const companionSection = section('初始同行角色与关系', '同行');
+    const companionCtrl = addCompanionHubSection(
+      companionSection,
+      () => scheduleDraftSaveRef(),
+      () => openingControls.work.value || DEFAULT_WORK_ID,
+    );
+    root._xbwCompanionCtrl = companionCtrl;
+    root._xbwGuestCtrl = companionCtrl.guestApi;
     const basicSection = section('基本身份', '03');
     addBasicFields(basicSection);
     const originSection = section('身份来历', '04');
     addOriginFields(originSection);
     const ability = addDynamicSection(body, '初始能力与限制（可选）', 'ability', '05');
     const items = addDynamicSection(body, '初始物品与装备（可选）', 'item', '06');
-    const relationships = addDynamicSection(body, '初始关系与好感度（可选）', 'relationship', '07');
-    body.prepend(profileSection, identitySection, openingSection, guestSection, basicSection, originSection, ability.sectionEl, items.sectionEl, relationships.sectionEl);
+    body.prepend(profileSection, identitySection, openingSection, companionSection, basicSection, originSection, ability.sectionEl, items.sectionEl);
 
     const settings = loadSettings();
     limit.value = settings.detailedCharacterLimit;
@@ -4143,6 +4975,7 @@
         delete openingControls.customScene.dataset.xbwAutoPreset;
       }
       $$(root, '.xbw-dynamic-row[data-xbw-auto-preset]').forEach(row => row.remove());
+      root._xbwCompanionCtrl?.clearAutoRelationships?.();
       if (resetChapter && openingControls.chapter) {
         openingControls.chapter.value = '1';
         openingControls.syncLocationPlaceholder();
@@ -4471,7 +5304,10 @@
       { ok: Boolean(DOC.querySelector('#send_textarea')), label: '玩家输入栏注入能力', hint: '请刷新酒馆页面；若仍失败，检查是否有扩展阻止输入栏正常渲染。' },
     ];
     const activeOpening = DOC.querySelector('#xbw-opening-root');
-    if (activeOpening) updateDependencyPanel(activeOpening);
+    if (activeOpening) {
+      updateDependencyPanel(activeOpening);
+      activeOpening._xbwCompanionCtrl?.refreshVisuals?.();
+    }
   }
 
   async function boot() {

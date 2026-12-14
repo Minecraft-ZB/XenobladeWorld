@@ -7025,7 +7025,11 @@
   }
 
   function characterVisualFor(id, name = '', formOverride = '') {
-    let asset = CHARACTER_VISUAL_ASSETS[id] || CHARACTER_VISUAL_ASSETS[name] || {};
+    const cleanId = safeText(id).trim();
+    const cleanName = safeText(name).trim();
+    let asset = (isSafeObjectKey(cleanId) && Object.hasOwn(CHARACTER_VISUAL_ASSETS, cleanId) ? CHARACTER_VISUAL_ASSETS[cleanId] : null)
+      || (isSafeObjectKey(cleanName) && Object.hasOwn(CHARACTER_VISUAL_ASSETS, cleanName) ? CHARACTER_VISUAL_ASSETS[cleanName] : null)
+      || {};
     let resolvedFormId = safeText(formOverride).trim();
     const st = lastKnownStatusState() || currentState() || null;
     const group = findMultiFormGroup(id, st) || findMultiFormGroup(name, st);
@@ -7059,6 +7063,63 @@
         Array.isArray(asset.avatars) ? asset.avatars : [],
         urlEntry?.hideBuiltinAvatars === true,
       ),
+    };
+  }
+
+  function getCharacterVisuals(idOrName, formOverride = '') {
+    const cleanKey = safeText(idOrName).trim();
+    if (!cleanKey || !isSafeObjectKey(cleanKey)) {
+      return { avatarUrl: '', portraitUrl: '', accentColor: '', workId: '', displayName: '' };
+    }
+    const idMatch = cleanKey.match(/[（(]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-(?:CHAR|BLADE)-[A-Z0-9-]+)[)）]/i);
+    const extractedId = idMatch?.[1]
+      || (/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-(?:CHAR|BLADE)-[A-Z0-9-]+$/i.test(cleanKey) ? cleanKey : '');
+    const strippedName = idMatch ? cleanKey.replace(idMatch[0], '').trim() : (extractedId ? '' : cleanKey);
+    const profile = characterProfileFor(extractedId || strippedName || cleanKey, strippedName || cleanKey);
+    const resolvedId = profile?.id || extractedId || cleanKey;
+    const formGroup = findMultiFormGroup(resolvedId) || findMultiFormGroup(strippedName || cleanKey);
+    const guestEntry = formGroup?.isGuest && Object.hasOwn(GUEST_REGISTRY, formGroup.roleId)
+      ? GUEST_REGISTRY[formGroup.roleId]
+      : null;
+    const activeForm = formGroup
+      ? (findFormInGroup(formGroup, formOverride || cleanKey) || findFormInGroup(formGroup, formGroup.defaultFormId) || formGroup.forms[0])
+      : null;
+    const displayName = safeText(
+      profile?.name
+      || guestEntry?.name
+      || activeForm?.displayName
+      || strippedName
+      || (!/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-(?:CHAR|BLADE)-/i.test(resolvedId) ? resolvedId : ''),
+    ).trim();
+    const idPrefix = safeText(resolvedId).split('-')[0].toUpperCase();
+    const workId = safeText(
+      profile?.workId
+      || (formGroup?.isGuest || idPrefix === 'GUEST' ? 'guest' : '')
+      || (idPrefix ? workIdFromCode(idPrefix) : ''),
+    ).trim();
+    const visual = characterVisualFor(
+      resolvedId,
+      displayName || strippedName || cleanKey,
+      activeForm?.formId || safeText(formOverride).trim(),
+    );
+    const cachedUrl = raw => {
+      const sanitized = safeStatusAssetUrl(raw || '');
+      if (!sanitized) return '';
+      const fromCache = mediaCache?.getSyncUrl?.(sanitized);
+      return fromCache ? safeStatusAssetUrl(fromCache) || sanitized : sanitized;
+    };
+    const avatarUrl = cachedUrl(visual?.avatars?.[0]);
+    const portraitUrl = cachedUrl(visual?.portraits?.[0]);
+    const accentColor = safeText(
+      activeForm?.accentColor
+      || (workId === 'guest' ? '#8FC7E8' : (WORK_THEME_TOKENS[workId]?.accent || WORK_THEME_TOKENS.hub.accent)),
+    ).trim();
+    return {
+      avatarUrl,
+      portraitUrl,
+      accentColor,
+      workId,
+      displayName,
     };
   }
 
@@ -17918,6 +17979,7 @@
       },
       isSecondaryFormRoleId,
       getCharacterVisual: (id, name, formId = '') => characterVisualFor(id, name, formId),
+      getCharacterVisuals,
       setStatusImage,
       switchCharacterForm,
       getCharacterFormState,

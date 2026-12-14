@@ -1746,7 +1746,193 @@ async function run() {
   assert.ok(visOptions.includes('GUEST-CHAR-CARTETHYIA-001'), 'Visuals dropdown includes Cartethyia');
   assert.equal(visOptions.includes('GUEST-CHAR-FLEURDELYS-001'), false, 'Visuals character dropdown excludes duplicate Fleurdelys option');
 
-  console.log('[test-console-ui] All 17 test suites passed!');
+  // 18. v0.20.2 Unified Companion Hub + getCharacterVisuals Bridge + Native/Custom Companion Cards & Roundtrip
+  // 18.1 Verify HOST.__XBW_CONSOLE__.getCharacterVisuals & prototype pollution safety
+  assert.equal(typeof api.getCharacterVisuals, 'function', 'HOST.__XBW_CONSOLE__.getCharacterVisuals exported');
+  const pyraVis = api.getCharacterVisuals('XB2-CHAR-PYRA-001');
+  assert.ok(pyraVis.avatarUrl.startsWith('https://'), 'getCharacterVisuals resolves Pyra avatar URL');
+  assert.ok(pyraVis.portraitUrl.startsWith('https://'), 'getCharacterVisuals resolves Pyra portrait URL');
+  assert.equal(pyraVis.workId, 'xb2', 'getCharacterVisuals resolves xb2 workId for Pyra');
+  assert.ok(pyraVis.accentColor, 'getCharacterVisuals resolves accentColor for Pyra');
+  assert.equal(api.getCharacterVisuals('焰').avatarUrl, pyraVis.avatarUrl, 'getCharacterVisuals supports bare name lookup');
+  const niaXb3Vis = api.getCharacterVisuals('XB3-CHAR-NIA-001');
+  assert.ok(niaXb3Vis.avatarUrl.startsWith('https://pic.91qubaobao.com/'), 'getCharacterVisuals resolves XB3 Nia avatar WebP');
+  const cartVisForm = api.getCharacterVisuals('GUEST-CHAR-CARTETHYIA-001', 'cartethyia');
+  const fleurVisForm = api.getCharacterVisuals('GUEST-CHAR-CARTETHYIA-001', 'fleurdelys');
+  assert.ok(/^(https:\/\/pic\.91qubaobao\.com\/|blob:)/.test(cartVisForm.avatarUrl), 'Cartethyia resolves WebP or cached blob avatar');
+  assert.ok(/^(https:\/\/pic\.91qubaobao\.com\/|blob:)/.test(fleurVisForm.portraitUrl), 'Fleurdelys resolves WebP or cached blob portrait');
+  assert.equal(cartVisForm.accentColor, '#8FC7E8', 'Cartethyia form resolves blue accent');
+  assert.equal(fleurVisForm.accentColor, '#E0C070', 'Fleurdelys formOverride resolves gold accent');
+  assert.notEqual(cartVisForm.portraitUrl, fleurVisForm.portraitUrl, 'formOverride switches portrait URL');
+  for (const unsafeKey of ['__proto__', 'constructor', 'prototype', '$bad']) {
+    const unsafeVis = api.getCharacterVisuals(unsafeKey);
+    assert.deepEqual({ ...unsafeVis }, { avatarUrl: '', portraitUrl: '', accentColor: '', workId: '', displayName: '' }, `getCharacterVisuals blocks prototype key ${unsafeKey}`);
+  }
+  const toStringVis = api.getCharacterVisuals('toString');
+  assert.equal(toStringVis.avatarUrl, '', 'Object.hasOwn blocks toString prototype leak on avatarUrl');
+  assert.equal(toStringVis.portraitUrl, '', 'Object.hasOwn blocks toString prototype leak on portraitUrl');
+  assert.ok(api.getCharacterVisual('焰'), 'Legacy getCharacterVisual helper preserved');
+
+  // 18.2 Unified Dual-Tab Hub structure, zero range sliders & tab switching + live count badges
+  const hubEl = env.doc.querySelector('#xbw-opening-root [data-xbw-companion-hub="1"]');
+  assert.ok(hubEl, 'Opening UI renders unified [data-xbw-companion-hub="1"]');
+  assert.equal(hubEl.querySelectorAll('input[type="range"]').length, 0, 'Companion hub renders ZERO range sliders');
+  const nativeTabBtn = hubEl.querySelector('[data-companion-tab="native"]');
+  const guestTabBtn = hubEl.querySelector('[data-companion-tab="guest"]');
+  const nativePanel = hubEl.querySelector('[data-companion-panel="native"]');
+  const guestPanel = hubEl.querySelector('[data-companion-panel="guest"]');
+  const nativeCountEl = hubEl.querySelector('[data-companion-count="native"]');
+  const guestCountEl = hubEl.querySelector('[data-companion-count="guest"]');
+  assert.ok(nativeTabBtn && guestTabBtn && nativePanel && guestPanel, 'Dual tabs & panels exist');
+  assert.equal(nativePanel.hidden, false, 'Native companion tab starts visible');
+  assert.equal(guestPanel.hidden, true, 'Guest tab starts collapsed');
+  assert.equal(guestCountEl?.textContent, '1', 'Guest tab badge reports 1 when Cartethyia enabled');
+
+  guestTabBtn.click();
+  assert.equal(guestPanel.hidden, false, 'Clicking guest tab reveals guest panel');
+  assert.equal(nativePanel.hidden, true, 'Clicking guest tab hides native panel');
+  const guestDisabledBtn = guestPanel.querySelector('.xbw-guest-mode-btn[data-guest-mode="disabled"]');
+  const guestPoolBtn = guestPanel.querySelector('.xbw-guest-mode-btn[data-guest-mode="pool_only"]');
+  guestDisabledBtn?.click();
+  assert.equal(guestCountEl?.textContent, '0', 'Guest tab badge drops to 0 in disabled mode');
+  guestPoolBtn?.click();
+  assert.equal(guestCountEl?.textContent, '1', 'Guest tab badge returns to 1 in pool_only mode');
+  nativeTabBtn.click();
+  assert.equal(nativePanel.hidden, false, 'Clicking native tab switches back cleanly');
+
+  // 18.3 Selecting play_original Rex auto-syncs default native cards (including standby Corinne & active Azurda)
+  const openWorkSel = env.doc.querySelector('#xbw-opening-root [name="opening.work"]');
+  const openProtagModeSel = env.doc.querySelector('#xbw-protagonist-mode');
+  const openPlayedSel = env.doc.querySelector('#xbw-played-protagonist');
+  assert.ok(openWorkSel && openProtagModeSel && openPlayedSel, 'Work & protagonist mode selectors exist');
+  openWorkSel.value = 'xb2';
+  openWorkSel.dispatchEvent(new env.ctx.Event('change', { bubbles: true }));
+  openProtagModeSel.value = 'play_original';
+  openProtagModeSel.dispatchEvent(new env.ctx.Event('change', { bubbles: true }));
+  openPlayedSel.value = 'XB2-CHAR-REX-001';
+  openPlayedSel.dispatchEvent(new env.ctx.Event('change', { bubbles: true }));
+  await wait(30);
+
+  const rexNativeCards = [...nativePanel.querySelectorAll('.xbw-companion-card[data-companion-kind="native"]')];
+  assert.equal(rexNativeCards.length, 2, 'Play-original Rex auto-syncs Azurda + Corinne native cards');
+  assert.equal(nativeCountEl?.textContent, '2', 'Native tab badge tracks card count');
+  const azurdaCard = rexNativeCards.find(c => c.dataset.companionId === 'XB2-CHAR-AZURDA-001');
+  const corinneCard = rexNativeCards.find(c => c.dataset.companionId === 'XB2-CHAR-CORINNE-001');
+  assert.ok(azurdaCard && corinneCard, 'Rex preset creates Azurda (in-scene) & Corinne (standby) cards');
+  assert.equal(azurdaCard.querySelector('[data-companion-presence="true"]')?.getAttribute('aria-checked'), 'true', 'Azurda defaults to in-scene');
+  assert.equal(corinneCard.querySelector('[data-companion-presence="false"]')?.getAttribute('aria-checked'), 'true', 'Corinne defaults to standby');
+
+  // 18.4 Picker scope, guest/secondary dedupe, add native (Pyra w/ visuals & Nia), remove Nia & add custom card with negative affection
+  const pickerToggleBtn = nativePanel.querySelector('[data-companion-picker-toggle="1"]');
+  const pickerDrawer = nativePanel.querySelector('[data-companion-picker="1"]');
+  assert.equal(pickerDrawer.hidden, true, 'Picker drawer starts collapsed');
+  pickerToggleBtn.click();
+  assert.equal(pickerDrawer.hidden, false, 'Clicking toggle expands picker drawer');
+
+  const allScopeBtn = pickerDrawer.querySelector('[data-companion-scope="all"]');
+  const currentScopeBtn = pickerDrawer.querySelector('[data-companion-scope="current"]');
+  const pickerGrid = pickerDrawer.querySelector('[data-companion-picker-grid="1"]');
+  const pickerSearch = pickerDrawer.querySelector('[data-companion-search="1"]');
+  allScopeBtn.click();
+  const allPickIds = [...pickerGrid.querySelectorAll('[data-companion-pick-id]')].map(el => el.dataset.companionPickId);
+  assert.ok(allPickIds.length >= 30, 'All-7-works scope lists canon roster');
+  assert.equal(allPickIds.includes('GUEST-CHAR-CARTETHYIA-001'), false, 'Native picker strictly excludes guest Cartethyia');
+  assert.equal(allPickIds.includes('GUEST-CHAR-FLEURDELYS-001'), false, 'Native picker strictly excludes secondary form Fleurdelys');
+
+  currentScopeBtn.click();
+  pickerSearch.value = '焰';
+  pickerSearch.dispatchEvent(new env.ctx.Event('input', { bubbles: true }));
+  const pyraTile = pickerGrid.querySelector('[data-companion-pick-id="XB2-CHAR-PYRA-001"]');
+  assert.ok(pyraTile, 'Search finds Pyra in xb2 scope');
+  pyraTile.click();
+  const pyraCard = [...nativePanel.querySelectorAll('.xbw-companion-card[data-companion-kind="native"]')]
+    .find(c => c.dataset.companionId === 'XB2-CHAR-PYRA-001');
+  assert.ok(pyraCard, 'Clicking Pyra tile creates Pyra native card');
+  assert.equal(pyraCard.querySelector('.xbw-guest-avatar img')?.getAttribute('src'), pyraVis.avatarUrl, 'Pyra card renders hydrated avatar URL');
+  assert.equal(pyraCard.querySelector('.xbw-guest-portrait img')?.getAttribute('src'), pyraVis.portraitUrl, 'Pyra card renders hydrated portrait URL');
+
+  pickerSearch.value = '尼娅';
+  pickerSearch.dispatchEvent(new env.ctx.Event('input', { bubbles: true }));
+  const niaTile = pickerGrid.querySelector('[data-companion-pick-id="XB2-CHAR-NIA-001"]');
+  assert.ok(niaTile, 'Search finds Nia in xb2 scope');
+  niaTile.click();
+  const afterAddCount = nativePanel.querySelectorAll('.xbw-companion-card[data-companion-kind="native"]').length;
+  assert.equal(afterAddCount, rexNativeCards.length + 2, 'Clicking picker tiles appends Pyra + Nia cards');
+  assert.equal(nativeCountEl?.textContent, String(afterAddCount), 'Badge updates after adding Pyra & Nia');
+
+  const niaCard = [...nativePanel.querySelectorAll('.xbw-companion-card[data-companion-kind="native"]')]
+    .find(c => c.dataset.companionId === 'XB2-CHAR-NIA-001' || c.textContent.includes('尼娅'));
+  niaCard?.querySelector('[data-companion-remove="1"]')?.click();
+  const afterRemoveCount = nativePanel.querySelectorAll('.xbw-companion-card[data-companion-kind="native"]').length;
+  assert.equal(afterRemoveCount, rexNativeCards.length + 1, 'Removing Nia decrements native card count');
+
+  // Add custom original character with negative affection, standby presence & quick preset
+  nativePanel.querySelector('[data-companion-add-custom="1"]').click();
+  const allNativeCardsNow = [...nativePanel.querySelectorAll('.xbw-companion-card[data-companion-kind="native"]')];
+  const customCard = allNativeCardsNow[allNativeCardsNow.length - 1];
+  const customNameIn = customCard.querySelector('[data-companion-field="character"]');
+  const customAffIn = customCard.querySelector('[data-companion-field="affection"]');
+  const customTrustIn = customCard.querySelector('[data-companion-field="trust"]');
+  const customRelIn = customCard.querySelector('[data-companion-field="relation"]');
+  const customInfoIn = customCard.querySelector('[data-companion-field="info"]');
+  const customAffStage = customCard.querySelector('[data-companion-stage="affection"]');
+  const customTrustStage = customCard.querySelector('[data-companion-stage="trust"]');
+  const standbyBtn = customCard.querySelector('[data-companion-presence="false"]');
+  const crisisBtn = customCard.querySelector('[data-companion-reason-preset="crisis_aid"]');
+  assert.ok(customNameIn && customAffIn && customTrustIn && customRelIn && customInfoIn && standbyBtn && crisisBtn, 'Custom native card renders all inputs & presets');
+  assert.equal(customAffIn.type, 'number', 'Native affection uses numeric input');
+  assert.equal(customAffIn.min, '-100', 'Native affection supports negative canon range (-100)');
+  assert.equal(customTrustIn.type, 'number', 'Native trust uses numeric input');
+
+  customNameIn.value = '艾尔莎';
+  customNameIn.dispatchEvent(new env.ctx.Event('input', { bubbles: true }));
+  customNameIn.dispatchEvent(new env.ctx.Event('change', { bubbles: true }));
+  customAffIn.value = '-35';
+  customAffIn.dispatchEvent(new env.ctx.Event('input', { bubbles: true }));
+  assert.equal(customAffStage?.textContent, '反感', 'Negative affection -35 displays stage 反感');
+  customTrustIn.value = '62';
+  customTrustIn.dispatchEvent(new env.ctx.Event('input', { bubbles: true }));
+  assert.equal(customTrustStage?.textContent, '深度信赖', 'Trust 62 displays stage 深度信赖');
+  customRelIn.value = '旧日线人';
+  standbyBtn.click();
+  crisisBtn.click();
+  assert.ok(customInfoIn.value.includes('危机'), 'Clicking crisis_aid preset fills info textarea');
+
+  // 18.5 Full round-trip: formToProfile -> buildOpeningText -> parseOpeningMessage -> InitVar & custom-mode auto-preset cleanup
+  env.doc.querySelector('#xbw-opening-root #xbw-confirm')?.click();
+  await wait(40);
+  const v0202Prompt = env.doc.getElementById('send_textarea').value;
+  assert.ok(v0202Prompt.includes('艾尔莎') && v0202Prompt.includes('好感度 -35') && v0202Prompt.includes('当前在场：否'), 'Opening prompt serializes negative affection and standby presence');
+  const parsedV0202 = openingApi.parseOpeningMessage(v0202Prompt);
+  const elsaRel = parsedV0202.relationships.find(r => r.character === '艾尔莎');
+  assert.ok(elsaRel, 'parseOpeningMessage recovers custom relationship row');
+  assert.equal(elsaRel.affection, -35);
+  assert.equal(elsaRel.trust, 62);
+  assert.equal(elsaRel.present, false);
+  assert.equal(elsaRel.relation, '旧日线人');
+
+  const roundTripInit = structuredClone(openingRawStat);
+  roundTripInit.元数据.身份锁定 = false;
+  openingApi.applyOpeningState(roundTripInit, parsedV0202, (...k) => api.getCharacterProfile(...k));
+  assert.equal(roundTripInit.角色状态['XB2-CHAR-PYRA-001']?.当前在场, true, 'InitVar preserves Pyra present=true');
+  assert.equal(roundTripInit.角色状态['XB2-CHAR-AZURDA-001']?.当前在场, true, 'InitVar preserves Azurda present=true');
+  assert.equal(roundTripInit.角色状态['XB2-CHAR-CORINNE-001']?.当前在场, false, 'InitVar preserves Corinne preset standby 当前在场=false');
+  const elsaRole = Object.values(roundTripInit.角色状态).find(r => r?.显示名 === '艾尔莎');
+  assert.ok(elsaRole, 'InitVar seeds custom character 艾尔莎');
+  assert.equal(elsaRole.好感度, -35);
+  assert.equal(elsaRole.信任度, 62);
+  assert.equal(elsaRole.当前在场, false, 'InitVar preserves standby 当前在场=false');
+  assert.equal(elsaRole.当前关系标签?.['旧日线人'], true);
+
+  // Switch protagonist mode back to custom: clears autoPreset cards while keeping manual native & custom cards
+  openProtagModeSel.value = 'custom';
+  openProtagModeSel.dispatchEvent(new env.ctx.Event('change', { bubbles: true }));
+  await wait(20);
+  const remainingCardsAfterReset = [...nativePanel.querySelectorAll('.xbw-companion-card[data-companion-kind="native"]')];
+  assert.equal(remainingCardsAfterReset.some(c => Boolean(c.dataset.xbwAutoPreset)), false, 'Switching to custom clears auto-preset native cards');
+  assert.equal(remainingCardsAfterReset.length, 2, 'Manually added native (Pyra) & custom (艾尔莎) cards survive custom-mode cleanup');
+
+  console.log('[test-console-ui] All 18 test suites passed!');
 }
 
 run().catch(err => {
