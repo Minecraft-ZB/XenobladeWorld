@@ -452,7 +452,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     `chapters=${allChapters.length}, standaloneRail=${allStandaloneRail.length}, exits=${totalExitCount}, poolAnchors=${totalPoolAnchors}, jargonHits=${totalJargonHits}, works=${JSON.stringify(perWorkSummary)}`,
   );
 
-  // 7c-2. v0.20.0 626-entry XML+YAML structural integrity & secondary_keys coverage (incl. guest 1365-1368)
+  // 7c-2. v0.21.0 646-entry XML+YAML structural integrity & secondary_keys coverage (incl. guest 1365-1388)
   const nonSysEntries = entries.filter(e => !/^\[本体\]\[(?:变量|剧情|交互)\]/.test(e.comment || ''));
   const commentTagSpec = [
     { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·详\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/, tag: '角色档案_详' },
@@ -503,15 +503,15 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
   }
   record(
     'worldbook.v018XmlYamlAndSecondaryKeys',
-    entries.length === 626
-      && nonSysEntries.length === 610
+    entries.length === 646
+      && nonSysEntries.length === 630
       && badCommentCount === 0
       && badXmlCount === 0
       && badYamlNullCount === 0
       && rulesTotal === 39
       && rulesWithSecondary === 39
       && chaptersConstUnselective === 67,
-    `total=${entries.length}/626, works=${nonSysEntries.length}/610, badComment=${badCommentCount}, badXml=${badXmlCount}, badYaml=${badYamlNullCount}, rulesSec=${rulesWithSecondary}/${rulesTotal}, chaptersConst=${chaptersConstUnselective}/67`,
+    `total=${entries.length}/646, works=${nonSysEntries.length}/630, badComment=${badCommentCount}, badXml=${badXmlCount}, badYaml=${badYamlNullCount}, rulesSec=${rulesWithSecondary}/${rulesTotal}, chaptersConst=${chaptersConstUnselective}/67`,
   );
 
   const xb2Chars = entries.filter(e => (e.keys?.[0] || '').startsWith('XB2-CHAR-'));
@@ -1617,9 +1617,10 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     phoneEjsError ? `renderError=${phoneEjsError}` : JSON.stringify(v0140Guards),
   );
 
-  // 7p. v0.20.0 Guest Dual-Form (1365-1368), Multi-Form Engine & Gacha 3.0 Overhaul
+  // 7p. v0.21.0 9-Guest Roster (1365-1388), 3 Dual-Form Groups, Minor Hard-Lock & Gacha Overhaul
   const bookMetaJson = JSON.parse(fs.readFileSync(path.join(absRoot, 'src', 'worldbook', 'book.meta.json'), 'utf8'));
-  const guestEntriesOk = [1365, 1366, 1367, 1368].every(id => {
+  const all24GuestUids = Array.from({ length: 24 }, (_, idx) => 1365 + idx);
+  const guestEntriesOk = all24GuestUids.every(id => {
     const e = byId.get(id);
     return Boolean(
       e
@@ -1635,11 +1636,11 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     phoneText.indexOf('function loadApiSettings('),
   );
   const v0200Guards = {
-    bookMetaHas626AndGuestCats: bookMetaJson.entryCount === 626
+    bookMetaHas646AndGuestCats: bookMetaJson.entryCount === 646
       && Array.isArray(bookMetaJson.categories)
       && bookMetaJson.categories.includes('guest/char-pro')
       && bookMetaJson.categories.includes('guest/char-lite'),
-    guestEntries1365To1368Ready: guestEntriesOk,
+    guestEntries1365To1388Ready: guestEntriesOk,
     gachaDefaultEnabledTrue: /gachaEnabled:\s*true/.test(defaultStateSlice),
     gachaThreePureCharPools: phoneText.includes("'alrest_blade'")
       && phoneText.includes("'guest_limited'")
@@ -1678,6 +1679,76 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     'v0200.guestDualFormAndGacha3',
     Object.values(v0200Guards).every(Boolean),
     JSON.stringify(v0200Guards),
+  );
+
+  // 7q. v0.21.0 All 9 Guests Registration, Self-Hosted cnUrl Policy, Mikoto Minor Lock & Version Sync
+  const pkgV21 = JSON.parse(fs.readFileSync(path.join(absRoot, 'package.json'), 'utf8'));
+  const cardMetaV21 = JSON.parse(fs.readFileSync(path.join(absRoot, 'src', 'card.meta.json'), 'utf8'));
+  const initVar0004Text = fs.readFileSync(path.join(absRoot, 'src', 'worldbook', 'system', '0004_InitVar.md'), 'utf8');
+  const mon0005Text = fs.readFileSync(path.join(absRoot, 'src', 'worldbook', 'system', '0005_在场角色动态监视器.md'), 'utf8');
+  const dir0006Text = fs.readFileSync(path.join(absRoot, 'src', 'worldbook', 'system', '0006_待处理事件导演.md'), 'utf8');
+  const dir0007Text = fs.readFileSync(path.join(absRoot, 'src', 'worldbook', 'system', '0007_角色专属事件导演.md'), 'utf8');
+  const pub0009Text = fs.readFileSync(path.join(absRoot, 'src', 'worldbook', 'system', '0009_公共函数.md'), 'utf8');
+  const ninePrimaryGuestIds = [
+    'GUEST-CHAR-CARTETHYIA-001',
+    'GUEST-CHAR-AEMEATH-001',
+    'GUEST-CHAR-YESHUNGUANG-001',
+    'GUEST-CHAR-YIXUAN-001',
+    'GUEST-CHAR-MIYABI-001',
+    'GUEST-CHAR-FRIEREN-001',
+    'GUEST-CHAR-AMBER-001',
+    'GUEST-CHAR-KANZAKI-001',
+    'GUEST-CHAR-MIKOTO-001',
+  ];
+  const threeSecondaryGuestIds = [
+    'GUEST-CHAR-FLEURDELYS-001',
+    'GUEST-CHAR-AEMEATH-MECHA-001',
+    'GUEST-CHAR-YESHUNGUANG-MINGXIN-001',
+  ];
+  const consoleGuestSlice = consoleText.slice(
+    consoleText.indexOf('const GUEST_REGISTRY ='),
+    consoleText.indexOf('try { HOST.__XBW_GUEST_REGISTRY__'),
+  );
+  const phoneGuestSlice = phoneText.slice(
+    phoneText.indexOf('const GUEST_GACHA_ASSETS ='),
+    phoneText.indexOf('const MULTI_FORM_CANON_FALLBACK ='),
+  );
+  const v0210Guards = {
+    versionSynced0210: targetVer === '0.21.0'
+      && manifest.packaging?.artifactBasename === 'XenobladeWorld-v0.21.0'
+      && pkgV21.version === '0.21.0'
+      && cardMetaV21.dataMeta?.character_version === '0.21.0'
+      && openingText.includes("const BUILD = '0.21.0';")
+      && consoleText.includes("卡版本: '0.21.0'")
+      && zodText.includes("卡版本: z.string().prefault('0.21.0')")
+      && phoneText.includes("const BUILD = '0.21.0';")
+      && initVar0004Text.includes("卡版本: '0.21.0'")
+      && pub0009Text.includes('v0.21.0'),
+    allNinePrimaryAndThreeSecondaryInAllScripts: [...ninePrimaryGuestIds, ...threeSecondaryGuestIds].every(
+      id => consoleText.includes(id) && openingText.includes(id) && phoneText.includes(id),
+    ),
+    mikotoMinorHardLockSynced: consoleText.slice(
+      consoleText.indexOf('const HARD_DESIRE_LOCKED_CHARACTER_IDS'),
+      consoleText.indexOf('const NON_HUMAN_DESIRE_CHARACTER_IDS'),
+    ).includes('GUEST-CHAR-MIKOTO-001')
+      && zodText.slice(
+        zodText.indexOf('const HARD_DESIRE_LOCKED_CHARACTER_IDS'),
+        zodText.indexOf('const NON_HUMAN_DESIRE_CHARACTER_IDS'),
+      ).includes('GUEST-CHAR-MIKOTO-001')
+      && mon0005Text.includes('GUEST-CHAR-MIKOTO-001')
+      && dir0006Text.includes('GUEST-CHAR-MIKOTO-001')
+      && dir0007Text.includes('GUEST-CHAR-MIKOTO-001')
+      && pub0009Text.includes('GUEST-CHAR-MIKOTO-001'),
+    zeroExternalImgHostInGuestRegistries: !/img\.ghuaoi\.cc\.cd/i.test(openingText)
+      && !/img\.ghuaoi\.cc\.cd/i.test(consoleGuestSlice)
+      && !/img\.ghuaoi\.cc\.cd/i.test(phoneGuestSlice),
+    openingZeroRangeSlidersAndPhoneZeroCoinEmoji: !/type\s*=\s*['"]range['"]/i.test(openingText)
+      && !phoneText.includes(String.fromCodePoint(0x1FA99)),
+  };
+  record(
+    'v0210.nineGuestsMinorLockAndCnUrl',
+    Object.values(v0210Guards).every(Boolean),
+    JSON.stringify(v0210Guards),
   );
 
   // 8. Optional dist artifact parity check

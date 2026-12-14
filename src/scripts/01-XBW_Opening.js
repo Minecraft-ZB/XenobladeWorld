@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.20.3';
+  const BUILD = '0.21.0';
   const MOUNT_ID = 'xbw-opening-mount';
   const MOUNT_SELECTOR = `#${MOUNT_ID}`;
   const OPENING_START = '[XBW_OPENING]';
@@ -47,6 +47,8 @@
       fullName: '卡提希娅 / 芙露德莉斯',
       originWork: '异域来客 · 风潮双形态',
       rarity: 'SSR',
+      safetyTier: 'adult',
+      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', '双形态', 'SSR']),
       defaultFormId: 'cartethyia',
       summary: '坠入异度时空裂缝的流浪骑士。体内共栖娇小少女「卡提希娅」与风潮圣女「芙露德莉斯」双形态，切形态时好感、信任与记忆完全互通。',
@@ -123,6 +125,494 @@
         }),
       }),
     }),
+    'GUEST-CHAR-AEMEATH-001': Object.freeze({
+      id: 'GUEST-CHAR-AEMEATH-001',
+      roleId: 'GUEST-CHAR-AEMEATH-001',
+      name: '爱弥斯',
+      fullName: '爱弥斯 / 爱弥斯·隧者兵装',
+      originWork: '异域来客 · 星辉兵装双形态',
+      rarity: 'SSR',
+      safetyTier: 'adult',
+      hardDesireLocked: false,
+      tags: Object.freeze(['异域来客', '双形态', 'SSR']),
+      defaultFormId: 'aemeath',
+      summary: '星炬学院出身的隧者适格者与电子幽灵歌姬「飞行雪绒」。常态轻灵明快，同步展开「隧者兵装」后化作披翼机兵，双形态好感、信任与记忆完全互通。',
+      starterDefaults: Object.freeze({
+        affection: 20,
+        trust: 30,
+        desire: 0,
+        presence: true,
+      }),
+      forms: Object.freeze({
+        aemeath: Object.freeze({
+          formId: 'aemeath',
+          label: '爱弥斯',
+          displayName: '爱弥斯',
+          shortLabel: '爱弥斯',
+          title: '飞行雪绒',
+          roles: Object.freeze(['异域来客', '飞行雪绒']),
+          gender: '女',
+          accentColor: '#F48FB1',
+          wbProId: 1369,
+          wbLiteId: 1370,
+          wbPairId: 'GUEST-CHAR-AEMEATH-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/UuqWqJ9YdxGr.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/UuqWqJ9YdxGr.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/KjeMueJSgXVU.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/KjeMueJSgXVU.webp',
+            'https://pic.91qubaobao.com/i/4Pujssq1oNc5.webp',
+          ]),
+          power: 'T2 城市毁灭级·中阶',
+          combatPower: 'T2 城市毁灭级·中阶',
+          height: '163cm',
+          weight: '47kg',
+          bodyMetrics: '胸围：83.5cm；腰围：58.0cm；臀围：86.5cm；罩杯：C（163cm修长匀称少女体态）',
+          coreCrystal: '无天然核心水晶（异域共鸣者，共鸣源为胸口声痕与隧者炉芯数据）',
+          appearance: '163cm修长少女体态，樱粉色高马尾配呆毛与进气口刘海，星辉金瞳，周身环绕微光星环',
+          outfitTop: '白、黑、浅粉三色拼接的未来科幻风紧身战斗服，胸口依声痕位置留出菱形视窗，肩背点缀流线护片',
+          outfitBottom: '高叉连体战衣下摆配右侧战术腿环与半透科幻长筒袜，足踩白银高机动机能短靴',
+          outfitAccessory: '过肘白色科幻长手套、左耳星环型通讯耳饰、雪绒海豹全息挂坠',
+          outfitOther: '数据与星辉在袖口微微流动，指尖常顺手在空中哼唱旋律调音',
+          intro: '163cm｜T2 中阶。爱吃冰激凌也爱恶作剧的电子幽灵歌姬，星辉落在肩头时依然爱笑。',
+        }),
+        aemeath_mecha: Object.freeze({
+          formId: 'aemeath_mecha',
+          label: '隧者兵装',
+          displayName: '爱弥斯·隧者兵装',
+          shortLabel: '隧者兵装',
+          title: '长航的星辉',
+          roles: Object.freeze(['异域来客', '隧者兵装']),
+          gender: '女',
+          accentColor: '#FBBF24',
+          wbProId: 1371,
+          wbLiteId: 1372,
+          wbPairId: 'GUEST-CHAR-AEMEATH-MECHA-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/KxRt9B7Va1S9.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/KxRt9B7Va1S9.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/3z8iWdxbyko1.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/3z8iWdxbyko1.webp',
+            'https://pic.91qubaobao.com/i/gBwPcVLpVx8x.webp',
+          ]),
+          power: 'T2 城市毁灭级·巅峰',
+          combatPower: 'T2 城市毁灭级·巅峰',
+          height: '163cm（悬浮机甲足具时视觉约168cm）',
+          weight: '47kg',
+          bodyMetrics: '胸围：83.5cm；腰围：58.0cm；臀围：86.5cm；罩杯：C（163cm披覆光翼机兵外装甲）',
+          coreCrystal: '无天然核心水晶（异域机兵融合体，胸口声痕与隧者炉芯共振）',
+          appearance: '163cm配展开近3米的多重推进光翼，樱粉高马尾与星辉金瞳不变，披挂白金红流线型机兵外装甲',
+          outfitTop: '贴合战斗服外覆的流线型白金红星穹装甲胸甲与肩翼单元，胸口声痕核心绽放暖亮光流',
+          outfitBottom: '高机动机兵腿甲与悬浮推进脚部模块，凌空悬浮姿态干脆利落',
+          outfitAccessory: '悬浮背脊与耳际的星环校准仪、由炉芯投影构筑的双侧光翼矩阵',
+          outfitOther: '周身环绕星屑推进环与数据轨迹，随时释放热能星芒与轨道突袭',
+          intro: '163cm｜T2 巅峰。与隧者炉芯完全同步的披翼决战姿态，光翼展开时将漫天星辉化作流光。',
+        }),
+      }),
+    }),
+    'GUEST-CHAR-YESHUNGUANG-001': Object.freeze({
+      id: 'GUEST-CHAR-YESHUNGUANG-001',
+      roleId: 'GUEST-CHAR-YESHUNGUANG-001',
+      name: '叶瞬光',
+      fullName: '叶瞬光 / 叶瞬光·明心境',
+      originWork: '异域来客 · 青溟双形态',
+      rarity: 'SSR',
+      safetyTier: 'adult',
+      hardDesireLocked: false,
+      tags: Object.freeze(['异域来客', '双形态', 'SSR']),
+      defaultFormId: 'yeshunguang',
+      summary: '云岿山青溟剑当代承传人「小光师姐」。常态温柔爱笑、绒耳蓬尾微摇；解鞘入「明心境」则白发赤瞳御万剑凌空，切形态时好感、信任与记忆完全互通。',
+      starterDefaults: Object.freeze({
+        affection: 20,
+        trust: 30,
+        desire: 0,
+        presence: true,
+      }),
+      forms: Object.freeze({
+        yeshunguang: Object.freeze({
+          formId: 'yeshunguang',
+          label: '叶瞬光',
+          displayName: '叶瞬光',
+          shortLabel: '叶瞬光',
+          title: '青溟剑主',
+          roles: Object.freeze(['异域来客', '青溟剑主']),
+          gender: '女',
+          accentColor: '#C89B6E',
+          wbProId: 1373,
+          wbLiteId: 1374,
+          wbPairId: 'GUEST-CHAR-YESHUNGUANG-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/k0nUw6V2Zh45.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/k0nUw6V2Zh45.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/LZr3Gf80OBRa.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/LZr3Gf80OBRa.webp',
+            'https://pic.91qubaobao.com/i/arYuI5reUrNs.webp',
+          ]),
+          power: 'T2 城市毁灭级·初阶',
+          combatPower: 'T2 城市毁灭级·初阶',
+          height: '162cm',
+          weight: '48kg',
+          bodyMetrics: '胸围：85.0cm；腰围：58.5cm；臀围：88.0cm；罩杯：C（162cm匀称秀丽少女身形）',
+          coreCrystal: '无天然核心水晶（异域虚狩级武者，力源青溟剑与云岿山武道）',
+          appearance: '162cm秀丽少女身形，棕色绒耳与蓬松长尾，棕发长垂配呆毛与进气口刘海，浅琥珀金眸',
+          outfitTop: '米白为底、墨青镶边绣云纹金饰的新中式旗袍风改良短上衣，利落肩臂线便于运剑',
+          outfitBottom: '改良旗袍开衩短裙配贴身黑色安全打底、青金绑带护腕与轻便黑棕短靴',
+          outfitAccessory: '腰间云岿山玉佩与绳结流苏，颈侧及袖口系有青碧丝带',
+          outfitOther: '身旁总带一本怕遗忘的日记本，激动时尾巴会在身后悄悄扫动',
+          intro: '162cm｜T2 初阶。珍视每个平凡晨昏与笔记的云岿山师姐，温柔又坚韧。',
+        }),
+        yeshunguang_mingxin: Object.freeze({
+          formId: 'yeshunguang_mingxin',
+          label: '明心境',
+          displayName: '叶瞬光·明心境',
+          shortLabel: '明心境',
+          title: '斩妄开天',
+          roles: Object.freeze(['异域来客', '明心境']),
+          gender: '女',
+          accentColor: '#EF4444',
+          wbProId: 1375,
+          wbLiteId: 1376,
+          wbPairId: 'GUEST-CHAR-YESHUNGUANG-MINGXIN-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/f3AR4wM0omUx.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/f3AR4wM0omUx.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/2Eh6BgdsgOy7.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/2Eh6BgdsgOy7.webp',
+            'https://pic.91qubaobao.com/i/FCKgRfAhHewi.webp',
+          ]),
+          power: 'T2 城市毁灭级·巅峰',
+          combatPower: 'T2 城市毁灭级·巅峰',
+          height: '162cm（常悬空一尺御剑而立）',
+          weight: '48kg',
+          bodyMetrics: '胸围：85.0cm；腰围：58.5cm；臀围：88.0cm；罩杯：C（162cm清冷剑仙体态）',
+          coreCrystal: '无天然核心水晶（异域觉醒剑仙态，力源青溟剑与以太帷幕共鸣）',
+          appearance: '162cm剑仙身段，耀眼白发带深黑发尾渐变，额生莹白独角，锐利赤瞳，耳尾染淡淡霜辉',
+          outfitTop: '随剑气轻举的改良旗袍风仙侠战装，墨青云纹在以太微光中愈发幽深雅致',
+          outfitBottom: '开衩裙摆随腾空剑阵翻飞，黑棕短靴踏剑而行、足尖不染尘埃',
+          outfitAccessory: '云岿玉佩、青碧丝带以及周身悬列如林的灵剑阵光影',
+          outfitOther: '万剑成林随指尖落定，清冷剑意下独独会为熟悉呼唤收锋',
+          intro: '162cm｜T2 巅峰。青溟剑完全出鞘的白发剑仙态，万剑悬林只为护身后人周全。',
+        }),
+      }),
+    }),
+    'GUEST-CHAR-YIXUAN-001': Object.freeze({
+      id: 'GUEST-CHAR-YIXUAN-001',
+      roleId: 'GUEST-CHAR-YIXUAN-001',
+      name: '仪玄',
+      fullName: '仪玄',
+      originWork: '异域来客 · 云岿山门主',
+      rarity: 'SSR',
+      safetyTier: 'adult',
+      hardDesireLocked: false,
+      tags: Object.freeze(['异域来客', 'SSR']),
+      defaultFormId: 'yixuan',
+      summary: '云岿山当代门主、随便观观主。银发金绿竖瞳，表面嗜睡爱开无伤大雅的卦象玩笑，实则为术法与玄墨皆臻巅峰的宗师级靠山。',
+      starterDefaults: Object.freeze({
+        affection: 20,
+        trust: 30,
+        desire: 0,
+        presence: true,
+      }),
+      forms: Object.freeze({
+        yixuan: Object.freeze({
+          formId: 'yixuan',
+          label: '仪玄',
+          displayName: '仪玄',
+          shortLabel: '仪玄',
+          title: '云岿山门主',
+          roles: Object.freeze(['异域来客', '云岿山门主']),
+          gender: '女',
+          accentColor: '#EAB308',
+          wbProId: 1377,
+          wbLiteId: 1378,
+          wbPairId: 'GUEST-CHAR-YIXUAN-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/AINDjLv3pwjq.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/AINDjLv3pwjq.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/JDkDItM67jjq.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/JDkDItM67jjq.webp',
+            'https://pic.91qubaobao.com/i/WTyePUWWbF5J.webp',
+          ]),
+          power: 'T2 城市毁灭级·巅峰',
+          combatPower: 'T2 城市毁灭级·巅峰',
+          height: '172cm',
+          weight: '56kg',
+          bodyMetrics: '胸围：94.5cm；腰围：60.0cm；臀围：93.5cm；罩杯：E（172cm高挑修长御姐体态）',
+          coreCrystal: '无天然核心水晶（异域术法宗师，以太与玄墨贯穿力自修成脉）',
+          appearance: '172cm高挑御姐身姿，长直银白长发配微翘呆毛，橙眸带翠绿内圈竖瞳，偶绕玄墨羽毛与朱砂道符',
+          outfitTop: '黑金与黑白阴阳太极风高领修身短上衣，肩袖做不对称露肩剪裁并配单侧飘逸长袖套',
+          outfitBottom: '高叉黑金道袍短摆配不对称单腿黑丝过膝长袜与露指战靴',
+          outfitAccessory: '露指黑手套、太极八卦金纹腰佩、玄墨铃铛与悬浮身侧的金纹道符',
+          outfitOther: '袖间常藏麻将牌与青溟鸟栖息的余温，步履悠然似游园观茶',
+          intro: '172cm｜T2 巅峰。慵懒又护短的玄墨宗师，一句“算一卦，无妨”便稳住全队人心。',
+        }),
+      }),
+    }),
+    'GUEST-CHAR-MIYABI-001': Object.freeze({
+      id: 'GUEST-CHAR-MIYABI-001',
+      roleId: 'GUEST-CHAR-MIYABI-001',
+      name: '星见雅',
+      fullName: '星见雅',
+      originWork: '异域来客 · 对空六课课长',
+      rarity: 'SSR',
+      safetyTier: 'adult',
+      hardDesireLocked: false,
+      tags: Object.freeze(['异域来客', 'SSR']),
+      defaultFormId: 'miyabi',
+      summary: '史上最年轻的虚狩、对空六课课长。黑发狐耳冷面剑豪，将日常小事皆视作严苛修行，独独在蜜瓜与身侧人面前显露一本正经的反差萌。',
+      starterDefaults: Object.freeze({
+        affection: 20,
+        trust: 30,
+        desire: 0,
+        presence: true,
+      }),
+      forms: Object.freeze({
+        miyabi: Object.freeze({
+          formId: 'miyabi',
+          label: '星见雅',
+          displayName: '星见雅',
+          shortLabel: '星见雅',
+          title: '虚狩 · 对空六课课长',
+          roles: Object.freeze(['异域来客', '虚狩']),
+          gender: '女',
+          accentColor: '#60A5FA',
+          wbProId: 1379,
+          wbLiteId: 1380,
+          wbPairId: 'GUEST-CHAR-MIYABI-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/ithNmURr5D2D.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/ithNmURr5D2D.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/48PdYcDSZQ2v.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/48PdYcDSZQ2v.webp',
+            'https://pic.91qubaobao.com/i/SyTZBtnMnRxz.webp',
+          ]),
+          power: 'T2 城市毁灭级·巅峰',
+          combatPower: 'T2 城市毁灭级·巅峰',
+          height: '170cm（含狐耳）',
+          weight: '48kg',
+          bodyMetrics: '胸围：82.5cm；腰围：57.0cm；臀围：85.0cm；罩杯：B（170cm含狐耳；裸足净身高155.5cm，勿当面调侃）',
+          coreCrystal: '无天然核心水晶（异域狐希人虚狩，力源妖刀无尾与星见流剑术）',
+          appearance: '高耸黑毛狐耳无尾，黑色齐刘海过肩直发，沉静锐利赤瞳，左臂戴银黑甲胄感护臂，腰佩妖刀「无尾」',
+          outfitTop: '深蓝、白、红、黑四色拼接的对空六课修身制服外套，内搭立领衬衫与红色细领带',
+          outfitBottom: '及膝深蓝百褶长裙配黑色修身丝袜与硬朗作战短靴',
+          outfitAccessory: '左臂银黑护臂手甲、左腰指纹锁刀鞘挂扣、右侧随行「小眼」刀灵',
+          outfitOther: '双耳随时警觉微动，听见「净身高」会一秒绷紧脊背',
+          intro: '170cm（含耳）｜T2 巅峰。把吃蜜瓜也当剑道修行的冷面狐耳虚狩剑豪。',
+        }),
+      }),
+    }),
+    'GUEST-CHAR-FRIEREN-001': Object.freeze({
+      id: 'GUEST-CHAR-FRIEREN-001',
+      roleId: 'GUEST-CHAR-FRIEREN-001',
+      name: '芙莉莲',
+      fullName: '芙莉莲',
+      originWork: '异域来客 · 千年大魔法使',
+      rarity: 'SSR',
+      safetyTier: 'adult',
+      hardDesireLocked: false,
+      tags: Object.freeze(['异域来客', 'SSR']),
+      defaultFormId: 'frieren',
+      summary: '曾讨伐魔王的千年精灵大魔法使。嗜睡赖床且对宝箱怪毫无抵抗力，却在漫长时光中把与旅伴并肩的瞬间细细收藏。',
+      starterDefaults: Object.freeze({
+        affection: 20,
+        trust: 30,
+        desire: 0,
+        presence: true,
+      }),
+      forms: Object.freeze({
+        frieren: Object.freeze({
+          formId: 'frieren',
+          label: '芙莉莲',
+          displayName: '芙莉莲',
+          shortLabel: '芙莉莲',
+          title: '千年大魔法使',
+          roles: Object.freeze(['异域来客', '大魔法使']),
+          gender: '女',
+          accentColor: '#CBD5E1',
+          wbProId: 1381,
+          wbLiteId: 1382,
+          wbPairId: 'GUEST-CHAR-FRIEREN-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/hZngB2lSOMg1.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/hZngB2lSOMg1.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/Yv5CU2WQtbHC.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/Yv5CU2WQtbHC.webp',
+            'https://pic.91qubaobao.com/i/HN0Nh9tnm1HY.webp',
+          ]),
+          power: 'T2 城市毁灭级·中阶',
+          combatPower: 'T2 城市毁灭级·中阶',
+          height: '152cm',
+          weight: '40kg',
+          bodyMetrics: '胸围：72cm；腰围：53cm；臀围：77cm；罩杯：AA（152cm娇小修长精灵体态）',
+          coreCrystal: '无天然核心水晶（异域魔法使，魔力源为千年修炼之庞大魔力池）',
+          appearance: '152cm银白双马尾精灵少女外观，修长尖耳配翠绿清澈双眸，手持月牙红宝石法杖',
+          outfitTop: '立领镶金边白色短斗篷式魔法长袍配黑金袖口腰带，颈间绕长款白灰条纹针织围巾',
+          outfitBottom: '法袍下摆至膝上，配黑色贴身裤袜与棕色系带低跟旅人短靴',
+          outfitAccessory: '红色水滴形耳饰、左手无名指镜莲华银戒、「圣杖之证」胸饰',
+          outfitOther: '常背沉甸甸满是生活杂魔导书的大皮箱，看见宝箱就挪不开步',
+          intro: '152cm｜T2 中阶。爱赖床和买古怪小魔法的千年精灵大魔法使，安静可靠。',
+        }),
+      }),
+    }),
+    'GUEST-CHAR-AMBER-001': Object.freeze({
+      id: 'GUEST-CHAR-AMBER-001',
+      roleId: 'GUEST-CHAR-AMBER-001',
+      name: '安柏',
+      fullName: '安柏',
+      originWork: '异域来客 · 西风侦察骑士',
+      rarity: 'SSR',
+      safetyTier: 'adult',
+      hardDesireLocked: false,
+      tags: Object.freeze(['异域来客', 'SSR']),
+      defaultFormId: 'amber',
+      summary: '蒙德城西风骑士团唯一现役侦察骑士兼飞行冠军。红兔耳蝴蝶结永远昂扬，带着「兔兔伯爵」和满腔热忱陪你翻过每道险坡。',
+      starterDefaults: Object.freeze({
+        affection: 20,
+        trust: 30,
+        desire: 0,
+        presence: true,
+      }),
+      forms: Object.freeze({
+        amber: Object.freeze({
+          formId: 'amber',
+          label: '安柏',
+          displayName: '安柏',
+          shortLabel: '安柏',
+          title: '西风侦察骑士',
+          roles: Object.freeze(['异域来客', '侦察骑士']),
+          gender: '女',
+          accentColor: '#F97316',
+          wbProId: 1383,
+          wbLiteId: 1384,
+          wbPairId: 'GUEST-CHAR-AMBER-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/0apGwoArczIa.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/0apGwoArczIa.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/rbpPili1xkpX.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/rbpPili1xkpX.webp',
+            'https://pic.91qubaobao.com/i/9eYDuhmiyX7r.webp',
+          ]),
+          power: 'T4 常规战斗级·巅峰',
+          combatPower: 'T4 常规战斗级·巅峰',
+          height: '162cm',
+          weight: '48kg',
+          bodyMetrics: '胸围：83cm；腰围：59cm；臀围：86cm；罩杯：B（162cm矫健元气少女体态）',
+          coreCrystal: '无天然核心水晶（异域旅人，腰后佩戴蒙德火元素神之眼）',
+          appearance: '162cm活力满满，深棕及肩长发戴鲜红兔耳蝴蝶结与复古护目镜，琥珀金眸，怀里或腰际常备兔兔伯爵',
+          outfitTop: '红白黑拼接无袖侦察骑士短上衣，外披深棕镶白金短斗篷与白色露指骑行手套',
+          outfitBottom: '黑色短裤配白底金边过膝长袜与亮红色中跟长筒皮靴',
+          outfitAccessory: '鲜红兔耳蝴蝶结发带、侦察护目镜、骑士团银羽胸针与火神之眼挂环',
+          outfitOther: '随时可以展开风之翼助跑滑翔，遇事总冲在队伍最前面探路',
+          intro: '162cm｜T4 巅峰。永远元气满格、乐于带头踩点护航的红兔耳侦察骑士。',
+        }),
+      }),
+    }),
+    'GUEST-CHAR-KANZAKI-001': Object.freeze({
+      id: 'GUEST-CHAR-KANZAKI-001',
+      roleId: 'GUEST-CHAR-KANZAKI-001',
+      name: '神裂火织',
+      fullName: '神裂火织',
+      originWork: '异域来客 · 必要之恶圣人',
+      rarity: 'SSR',
+      safetyTier: 'adult',
+      hardDesireLocked: false,
+      tags: Object.freeze(['异域来客', 'SSR']),
+      defaultFormId: 'kanzaki',
+      summary: '英国清教「必要之恶教会」顶尖「圣人」、天草式十字凄教前女教皇。高马尾长腿背负超长令刀「七天七刀」，极度强大却因不会摆弄电子设备而屡屡手忙脚乱。',
+      starterDefaults: Object.freeze({
+        affection: 20,
+        trust: 30,
+        desire: 0,
+        presence: true,
+      }),
+      forms: Object.freeze({
+        kanzaki: Object.freeze({
+          formId: 'kanzaki',
+          label: '神裂火织',
+          displayName: '神裂火织',
+          shortLabel: '神裂火织',
+          title: '必要之恶圣人',
+          roles: Object.freeze(['异域来客', '圣人']),
+          gender: '女',
+          accentColor: '#A78BFA',
+          wbProId: 1385,
+          wbLiteId: 1386,
+          wbPairId: 'GUEST-CHAR-KANZAKI-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/bHo4WE5n0rtF.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/bHo4WE5n0rtF.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/yXCA7hjdz5LQ.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/yXCA7hjdz5LQ.webp',
+            'https://pic.91qubaobao.com/i/0hQl3BJS2yJ3.webp',
+          ]),
+          power: 'T2 城市毁灭级·高阶',
+          combatPower: 'T2 城市毁灭级·高阶',
+          height: '175cm',
+          weight: '56kg',
+          bodyMetrics: '胸围：94cm；腰围：61cm；臀围：91cm；罩杯：E（175cm高挑矫健女武神体型）',
+          coreCrystal: '无天然核心水晶（异域「圣人」，体内流淌圣痕之力并修习天草式魔术）',
+          appearance: '175cm极修长体型，垂腰乌黑高马尾配锐利丹凤眼，身后斜背超长日本刀「七天七刀」',
+          outfitTop: '衣摆在腰侧打结收紧的修身白色短袖T恤，露出一截紧实纤细腰线',
+          outfitBottom: '右长左短的不对称洗旧蓝牛仔裤，左腿齐大腿根露出完整修长长腿，配黑色长筒军靴',
+          outfitAccessory: '颈间贴身藏小型十字护符，随身携数缕天草式七闪钢丝',
+          outfitOther: '一握七天七刀即可凭神裂「唯闪」撕裂音障，对着终端输入法却常常误触删光半天打好的字',
+          intro: '175cm｜T2 高阶。持七天七刀斩断厄运的孤高圣人，唯独对着电子终端笨拙又认真的反差女豪杰。',
+        }),
+      }),
+    }),
+    'GUEST-CHAR-MIKOTO-001': Object.freeze({
+      id: 'GUEST-CHAR-MIKOTO-001',
+      roleId: 'GUEST-CHAR-MIKOTO-001',
+      name: '御坂美琴',
+      fullName: '御坂美琴',
+      originWork: '异域来客 · 学园都市超电磁炮',
+      rarity: 'SSR',
+      safetyTier: 'minor',
+      hardDesireLocked: true,
+      tags: Object.freeze(['异域来客', 'SSR', '未成年保护']),
+      defaultFormId: 'mikoto',
+      summary: '学园都市仅七位 Level 5 中位列第三的「超电磁炮」。常盘台制服配安全裤与花朵发卡，直率要强又喜欢呱太周边（14岁未成年·状态栏情欲锁 0）。',
+      starterDefaults: Object.freeze({
+        affection: 20,
+        trust: 30,
+        desire: 0,
+        presence: true,
+      }),
+      forms: Object.freeze({
+        mikoto: Object.freeze({
+          formId: 'mikoto',
+          label: '御坂美琴',
+          displayName: '御坂美琴',
+          shortLabel: '御坂美琴',
+          title: '超电磁炮 · 常盘台王牌',
+          roles: Object.freeze(['异域来客', '超电磁炮']),
+          gender: '女',
+          accentColor: '#38BDF8',
+          wbProId: 1387,
+          wbLiteId: 1388,
+          wbPairId: 'GUEST-CHAR-MIKOTO-001',
+          avatarUrl: 'https://pic.91qubaobao.com/i/5TTw24mzW5IN.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/5TTw24mzW5IN.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/tCC5naXDVRbq.webp',
+          portraits: Object.freeze([
+            'https://pic.91qubaobao.com/i/tCC5naXDVRbq.webp',
+            'https://pic.91qubaobao.com/i/snuJVMK0VWIU.webp',
+          ]),
+          power: 'T3 战场王牌级·巅峰',
+          combatPower: 'T3 战场王牌级·巅峰',
+          height: '161cm',
+          weight: '45kg',
+          bodyMetrics: '胸围：不记录；腰围：不记录；臀围：不记录；罩杯：不适用（14岁未成年成长期少女身形）',
+          coreCrystal: '无天然核心水晶（异域超能力者，能力源为 Level 5 电磁演算力场）',
+          appearance: '161cm标准中学少女修长身材，茶色齐肩短发别小巧花朵发卡，明亮棕瞳，指尖常跃起苍蓝电弧',
+          outfitTop: '常盘台中学制式白色短袖衬衫配左胸绣校徽的米色无袖针织背心',
+          outfitBottom: '深灰色百褶短裙（裙内严实穿着白色运动安全裤）配白色泡泡袜套及棕色皮质乐福鞋',
+          outfitAccessory: '右侧刘海花朵金属发卡、贴身游戏厅硬币与绿色「呱太」挂件',
+          outfitOther: '生气时刘海会微微劈出蓝白色静电火花，绝不向人低头服软',
+          intro: '161cm｜T3 巅峰（14岁未成年·情欲恒锁0）。硬币一弹即出超电磁炮的常盘台电击使王牌。',
+        }),
+      }),
+    }),
   });
 
   function getGuestRegistryMap() {
@@ -138,13 +628,13 @@
   const GUEST_CHAT_META_KEY = 'xbw_opening_guest_v1';
 
   const GUEST_RIFT_HOOKS = Object.freeze({
-    xb1: '近旁巨神界的以太气流突然泛起异样涡旋，一道跨界时空裂缝短暂敞开——异域骑士正自风潮涟漪中稳住身形，目光落向你所在之地。',
-    xb2: '高空云海边缘无端卷起青金风潮，微小的时空裂缝在近处一闪而逝，来自异世界的骑士带着残余风压踏入阿尔特斯。',
-    xb3: '艾欧尼翁黑白交织的微雾之间裂开一道静谧的异界时空缝隙，未刻有命火印记的异域来客伴随风潮降临在附近。',
+    xb1: '近旁巨神界的以太气流突然泛起异样涡旋，一道跨界时空裂缝短暂敞开——来自异世界的旅者正自涟漪中稳住身形，目光落向你所在之地。',
+    xb2: '高空云海边缘忽地涌起异界时空涟漪，微小的裂隙在近处一闪而逝，一位迷途至此的异域来客落足阿尔特斯并步入视野。',
+    xb3: '艾欧尼翁黑白交织的微雾之间裂开一道静谧的时空缝隙，未刻有命火印记的异域来客随之降临在附近。',
     xbx: '终端雷达短暂掠过未知频段，白鲸之外的米拉空域打开了一道异界时空裂缝，异域来客随之落地并与你产生初遇交汇。',
-    torna: '古王国伊拉天际掠过一丝不属于阿鲁斯的清越风潮，转瞬即逝的时空裂缝在近旁合拢，异域骑士随之现身。',
-    fc: '巨神之肩漂浮的以太薄雾忽地向两侧排开，一道细微的异界时空裂缝悄然浮现，风潮中的异域来客恰好落在视野之内。',
-    fr: '起源融合的频谱边缘荡开一圈清澈涟漪，一道异界时空裂缝在近前凝实又散去，来自远方的风潮骑士就此步入此地。',
+    torna: '古王国伊拉天际掠过一丝不属于阿鲁斯的异界波动，转瞬即逝的时空裂缝在近旁合拢，一位异域来客随之现身。',
+    fc: '巨神之肩漂浮的以太薄雾忽地向两侧排开，一道细微的异界时空裂缝悄然浮现，刚越过裂隙的异域来客恰好落在视野之内。',
+    fr: '起源融合的频谱边缘荡开一圈清澈涟漪，一道异界时空裂缝在近前凝实又散去，来自远方世界的同行者就此步入此地。',
   });
 
   const GUEST_REASON_PRESETS = Object.freeze([
@@ -156,12 +646,12 @@
     Object.freeze({
       id: 'rescue',
       label: '绝境出手相救',
-      buildText: () => '遭遇强敌突袭陷入危局之际，对方伴随青金风潮掠阵解围，与你联手化险为夷后暂且结伴同行。',
+      buildText: () => '遭遇强敌突袭陷入危局之际，对方恰逢其会出手破局解围，与你联手化险为夷后暂且结伴同行。',
     }),
     Object.freeze({
       id: 'tavern',
       label: '旅店共餐结伴',
-      buildText: () => '在城镇旅店中因分食甜点与交流异界见闻而十分投缘，短暂休整后便决定随你一同踏上接下来的旅途。',
+      buildText: () => '在城镇旅店中因分食点心与交流异界见闻而颇为投缘，短暂休整后便决定随你一同踏上接下来的旅途。',
     }),
     Object.freeze({
       id: 'old_friend',
@@ -545,8 +1035,8 @@
 @media (prefers-reduced-motion:reduce){#xbw-opening-root *,#xbw-opening-root *::before,#xbw-opening-root *::after{transition:none!important;animation:none!important}}
 @media(max-width:680px){#xbw-opening-root .xbw-work-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:4px 0 8px}#xbw-opening-root .xbw-work-card{aspect-ratio:16/11}#xbw-opening-root .xbw-work-card:last-child:nth-child(odd){grid-column:1/-1;aspect-ratio:16/6}#xbw-opening-root .xbw-wc-emblem{top:7px;left:8px;width:34px;height:34px}#xbw-opening-root .xbw-wc-badge{top:8px;right:8px;padding:1px 6px;font-size:10px}#xbw-opening-root .xbw-wc-text{left:9px;right:9px;bottom:7px}#xbw-opening-root .xbw-wc-name{font-size:13px}#xbw-opening-root .xbw-wc-region{display:none}#xbw-opening-root .xbw-hero-emblem{width:54px;height:54px}#xbw-opening-root .xbw-header{gap:12px}}
 @media(max-width:680px){#xbw-opening-root .xbw-header,#xbw-opening-root .xbw-footer{flex-direction:column;align-items:stretch;padding:16px}#xbw-opening-root .xbw-footer{position:static}#xbw-opening-root .xbw-dependency{padding:10px 14px}#xbw-opening-root .xbw-check{width:100%}#xbw-opening-root .xbw-body{padding:12px;gap:11px}#xbw-opening-root .xbw-section{padding:13px}#xbw-opening-root h2{font-size:19px}#xbw-opening-root .xbw-footer-actions .xbw-button{flex:1 1 auto}}
-#xbw-opening-root .xbw-guest-grid{grid-column:1/-1;display:grid;gap:12px;min-width:0}
-#xbw-opening-root .xbw-guest-card{--xbw-guest-accent:#8FC7E8;display:grid;gap:12px;padding:14px;border:1px solid rgba(143,199,232,.32);border-color:color-mix(in srgb,var(--xbw-guest-accent) 44%,rgba(255,255,255,.12));border-radius:13px;background:linear-gradient(145deg,rgba(19,24,38,.92) 0%,rgba(11,13,22,.96) 100%);min-width:0;transition:border-color .22s ease,box-shadow .22s ease}
+#xbw-opening-root .xbw-guest-grid{grid-column:1/-1;display:grid;gap:12px;min-width:0;max-width:100%;overflow-x:clip}
+#xbw-opening-root .xbw-guest-card{--xbw-guest-accent:#8FC7E8;display:grid;gap:12px;padding:14px;border:1px solid rgba(143,199,232,.32);border-color:color-mix(in srgb,var(--xbw-guest-accent) 44%,rgba(255,255,255,.12));border-radius:13px;background:linear-gradient(145deg,rgba(19,24,38,.92) 0%,rgba(11,13,22,.96) 100%);min-width:0;max-width:100%;overflow-wrap:anywhere;transition:border-color .22s ease,box-shadow .22s ease}
 #xbw-opening-root .xbw-guest-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;min-width:0}
 #xbw-opening-root .xbw-guest-visuals{display:flex;gap:8px;align-items:center;flex:0 0 auto}
 #xbw-opening-root .xbw-guest-avatar,#xbw-opening-root .xbw-guest-portrait{border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#090b13;overflow:hidden;flex:0 0 auto}
@@ -554,10 +1044,11 @@
 #xbw-opening-root .xbw-guest-portrait{width:48px;height:64px}
 #xbw-opening-root .xbw-guest-avatar img,#xbw-opening-root .xbw-guest-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 #xbw-opening-root .xbw-guest-info{display:grid;gap:4px;min-width:0}
-#xbw-opening-root .xbw-guest-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#xbw-opening-root .xbw-guest-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
 #xbw-opening-root .xbw-guest-title-row strong{font-size:15.5px;color:#faf8ff}
 #xbw-opening-root .xbw-guest-pill-tag{padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:11px;font-weight:700;color:#dbe4ff;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
 #xbw-opening-root .xbw-guest-pill-tag.is-accent{border-color:var(--xbw-guest-accent);color:var(--xbw-guest-accent);background:rgba(15,23,42,.72)}
+#xbw-opening-root .xbw-guest-pill-tag.is-safety{border-color:rgba(56,189,248,.52);color:#bae6fd;background:rgba(14,116,144,.28)}
 #xbw-opening-root .xbw-guest-meta{font-size:12px;color:#a5adc7;line-height:1.45;overflow-wrap:anywhere}
 #xbw-opening-root .xbw-guest-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;min-width:0}
 #xbw-opening-root .xbw-guest-mode-btn{appearance:none;display:grid;gap:3px;align-content:start;text-align:left;min-width:0;min-height:44px;padding:9px 11px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(9,11,19,.76);color:#d7dcef;font:inherit;cursor:pointer;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
@@ -2978,7 +3469,7 @@
 
     nativePanel.append(toolbar, pickerDrawer, nativeList);
 
-    // Populate Guest Panel (Tab 2) — Single Cartethyia Card, Zero Range Sliders
+    // Populate Guest Panel (Tab 2) — All 9 Primary Guest Cards, Zero Secondary Leaks, Zero Range Sliders
     const guestControllers = new Map();
     const guestModeMeta = [
       ['starter', '开局同行', '写进初始变量，可自设初始好感、信任与相见缘由'],
@@ -3033,10 +3524,16 @@
       const formNoteTag = uiEl('span', 'xbw-guest-pill-tag', dualLabel);
       const specTag = uiEl('span', 'xbw-guest-pill-tag', [pf.height, pf.combatPower].filter(Boolean).join(' · '));
       titleRow.append(nameStrong, titleTag, formNoteTag, specTag);
+      const isMinorLocked = Boolean(entry.hardDesireLocked || entry.safetyTier === 'minor');
+      if (isMinorLocked) {
+        const safetyTag = uiEl('span', 'xbw-guest-pill-tag is-safety', '未成年保护 · 情欲锁 0');
+        safetyTag.dataset.guestMinorLock = entry.id;
+        titleRow.append(safetyTag);
+      }
       const metaP = uiEl(
         'p',
         'xbw-guest-meta',
-        entry.summary || '开局以「卡提希娅」姿态同行登场，局内可随时于状态栏或小手机切至显化形态「芙露德莉斯」，好感、信任与记忆 100% 互通。',
+        entry.summary || pf.intro || '',
       );
       const formIntroP = uiEl('p', 'xbw-guest-meta', pf.intro || '');
       info.append(titleRow, metaP, formIntroP);
@@ -3064,10 +3561,14 @@
 
       const starterRow = uiEl('div', 'xbw-guest-starter-row');
       starterRow.dataset.guestStarterRow = entry.id;
+      const dualFormHint = secondaryForms.length
+        ? `局内可随时于状态栏或小手机切换形态（${secondaryForms.map(f => f.displayName).join('/')}），好感、信任与记忆完全互通。`
+        : '可在下方自设初始好感、信任、关系标签与初遇背景。';
+      const minorTipSuffix = isMinorLocked ? ' 未成年安全锁定已生效：情欲度恒为 0 且不提供情欲调节项。' : '';
       const starterTip = uiEl(
         'p',
         'xbw-guest-starter-tip',
-        `开局默认以「${pf.displayName}」姿态同行，局内可随时于状态栏或小手机切换形态，好感、信任与记忆完全互通。`,
+        `开局以「${pf.displayName}」姿态同行；${dualFormHint}${minorTipSuffix}`,
       );
 
       const starterGrid = uiEl('div', 'xbw-guest-starter-grid');
@@ -3493,7 +3994,9 @@
         const baseHook = GUEST_RIFT_HOOKS[workId] || GUEST_RIFT_HOOKS.xb2;
         const reasonText = safeText(sel.meetReason).trim() || baseHook;
         const relText = safeText(sel.relation).trim() || '异界初遇的同行旅伴';
-        return `【异域同行相遇引子】${reasonText} 当前「${formObj?.displayName || entry?.name || '卡提希娅'}（${formObj?.title || '流浪骑士'}）」伴随在侧（初始关系：${relText}，好感 ${sel.affection} / 信任 ${sel.trust}；局内可随时切至显化形态「芙露德莉斯」）。`;
+        const altForms = Object.values(entry?.forms || {}).filter(f => f.formId !== (formObj?.formId || sel.initialForm));
+        const altNote = altForms.length ? `；局内可随时切至形态「${altForms.map(f => f.displayName).join('/')}」` : '';
+        return `【异域同行相遇引子】${reasonText} 当前「${formObj?.displayName || entry?.name || guestId}（${formObj?.title || '异域来客'}）」伴随在侧（初始关系：${relText}，好感 ${sel.affection} / 信任 ${sel.trust}${altNote}）。`;
       });
 
     return [
@@ -4115,10 +4618,11 @@
       const meetReasonText = safeText(sel.meetReason).trim()
         || GUEST_RIFT_HOOKS[activeOpeningWork]
         || `通过跨界时空裂缝降临当前世界线，当前呈「${formObj.displayName}」姿态同行`;
+      const isMinorLocked = Boolean(entry.hardDesireLocked || entry.safetyTier === 'minor');
       starterGuestEntries[guestId] = {
         显示名: formObj.displayName,
         当前形态: formObj.displayName,
-        可用形态: formsList.map(f => f.displayName),
+        ...(formsList.length > 1 ? { 可用形态: formsList.map(f => f.displayName) } : {}),
         身份标签: formObj.title || '异域来客',
         性别: formObj.gender || '女',
         当前在场: entry.starterDefaults?.presence !== false,
@@ -4126,8 +4630,8 @@
         _关系阶段: affStage.name,
         信任度: trust,
         _信任阶段: trStage.name,
-        情欲度: entry.starterDefaults?.desire ?? 0,
-        _情欲阶段: '平静克制',
+        情欲度: isMinorLocked ? 0 : (entry.starterDefaults?.desire ?? 0),
+        _情欲阶段: isMinorLocked ? '不适用' : '平静克制',
         当前态度: affStage.attitude,
         生死状态: '存活',
         所在地点: opening.location || '',
@@ -4617,9 +5121,11 @@
       const trustEl = card.querySelector('[data-guest-trust]');
       const relEl = card.querySelector('[data-guest-relation]');
       const reasonEl = card.querySelector('[data-guest-meet-reason]');
+      const reg = getGuestRegistryMap();
+      const entry = reg[guestId];
       out[guestId] = {
         mode: activeMode,
-        initialForm: 'cartethyia',
+        initialForm: entry?.defaultFormId || Object.keys(entry?.forms || {})[0] || 'cartethyia',
         ...(affEl ? { affection: affEl.value } : {}),
         ...(trustEl ? { trust: trustEl.value } : {}),
         ...(relEl ? { relation: relEl.value } : {}),

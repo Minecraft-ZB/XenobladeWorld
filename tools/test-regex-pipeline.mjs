@@ -230,7 +230,7 @@ check('security.zeroJsPureCssAndMobileAudit', () => {
 });
 
 // 3. Card assembly verification
-check('build.assembleCardIncludesAll14RegexScriptsAnd626WorldbookEntries', () => {
+check('build.assembleCardIncludesAll14RegexScriptsAnd646WorldbookEntries', () => {
   const card = assembleCardFromSource(path.join(ROOT, 'src'));
   const assembledRegexes = card.data?.extensions?.regex_scripts || [];
   assert.equal(assembledRegexes.length, 14);
@@ -241,10 +241,10 @@ check('build.assembleCardIncludesAll14RegexScriptsAnd626WorldbookEntries', () =>
   assert.ok(assembledRegexes[13].replaceString.includes('xbw-qopt-wrap'));
 
   const entries = card.data?.character_book?.entries || [];
-  assert.equal(entries.length, 626);
+  assert.equal(entries.length, 646);
   const uniqueIds = new Set(entries.map(e => e.id));
-  assert.equal(uniqueIds.size, 626, 'worldbook entry IDs must stay globally unique');
-  for (const guestId of [1365, 1366, 1367, 1368]) {
+  assert.equal(uniqueIds.size, 646, 'worldbook entry IDs must stay globally unique');
+  for (const guestId of Array.from({ length: 24 }, (_, i) => 1365 + i)) {
     assert.ok(uniqueIds.has(guestId), `guest entry id=${guestId} must be assembled into card`);
   }
   const qoptEntry = entries.find(e => e.id === 1364);

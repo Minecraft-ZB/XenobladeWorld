@@ -714,6 +714,16 @@ function createMockEnvironment() {
     { uid: 1367, comment: '[异域][角色][略版]流浪骑士·卡提希娅', keys: ['卡提希娅', '流浪骑士'], content: '人物ID: GUEST-CHAR-CARTETHYIA-001\n作品ID: guest\n显示名: 卡提希娅', enabled: false, insertion_order: 421 },
     { uid: 1366, comment: '[异域][角色][详版]风潮之王·芙露德莉斯', keys: ['芙露德莉斯', '风潮之王'], content: '人物ID: GUEST-CHAR-FLEURDELYS-001\n作品ID: guest\n显示名: 芙露德莉斯', enabled: false, insertion_order: 422 },
     { uid: 1368, comment: '[异域][角色][略版]风潮之王·芙露德莉斯', keys: ['芙露德莉斯', '风潮之王'], content: '人物ID: GUEST-CHAR-FLEURDELYS-001\n作品ID: guest\n显示名: 芙露德莉斯', enabled: false, insertion_order: 423 },
+    { uid: 1369, comment: '[异域][角色][详版]飞行雪绒·爱弥斯', keys: ['爱弥斯', '飞行雪绒'], content: '人物ID: GUEST-CHAR-AEMEATH-001\n作品ID: guest\n显示名: 爱弥斯', enabled: false, insertion_order: 424 },
+    { uid: 1370, comment: '[异域][角色][略版]飞行雪绒·爱弥斯', keys: ['爱弥斯', '飞行雪绒'], content: '人物ID: GUEST-CHAR-AEMEATH-001\n作品ID: guest\n显示名: 爱弥斯', enabled: false, insertion_order: 425 },
+    { uid: 1371, comment: '[异域][角色][详版]长航的星辉·爱弥斯·隧者兵装', keys: ['爱弥斯·隧者兵装', '隧者兵装'], content: '人物ID: GUEST-CHAR-AEMEATH-MECHA-001\n作品ID: guest\n显示名: 爱弥斯·隧者兵装', enabled: false, insertion_order: 426 },
+    { uid: 1372, comment: '[异域][角色][略版]长航的星辉·爱弥斯·隧者兵装', keys: ['爱弥斯·隧者兵装', '隧者兵装'], content: '人物ID: GUEST-CHAR-AEMEATH-MECHA-001\n作品ID: guest\n显示名: 爱弥斯·隧者兵装', enabled: false, insertion_order: 427 },
+    { uid: 1373, comment: '[异域][角色][详版]青溟剑主·叶瞬光', keys: ['叶瞬光', '青溟剑主'], content: '人物ID: GUEST-CHAR-YESHUNGUANG-001\n作品ID: guest\n显示名: 叶瞬光', enabled: false, insertion_order: 428 },
+    { uid: 1374, comment: '[异域][角色][略版]青溟剑主·叶瞬光', keys: ['叶瞬光', '青溟剑主'], content: '人物ID: GUEST-CHAR-YESHUNGUANG-001\n作品ID: guest\n显示名: 叶瞬光', enabled: false, insertion_order: 429 },
+    { uid: 1375, comment: '[异域][角色][详版]斩妄开天·叶瞬光·明心境', keys: ['叶瞬光·明心境', '明心境'], content: '人物ID: GUEST-CHAR-YESHUNGUANG-MINGXIN-001\n作品ID: guest\n显示名: 叶瞬光·明心境', enabled: false, insertion_order: 430 },
+    { uid: 1376, comment: '[异域][角色][略版]斩妄开天·叶瞬光·明心境', keys: ['叶瞬光·明心境', '明心境'], content: '人物ID: GUEST-CHAR-YESHUNGUANG-MINGXIN-001\n作品ID: guest\n显示名: 叶瞬光·明心境', enabled: false, insertion_order: 431 },
+    { uid: 1387, comment: '[异域][角色][详版]超电磁炮·御坂美琴', keys: ['御坂美琴', '超电磁炮'], content: '人物ID: GUEST-CHAR-MIKOTO-001\n作品ID: guest\n显示名: 御坂美琴\n年龄: 14岁（未成年）\n三维与罩杯: 胸围：不记录', enabled: false, insertion_order: 432 },
+    { uid: 1388, comment: '[异域][角色][略版]超电磁炮·御坂美琴', keys: ['御坂美琴', '超电磁炮'], content: '人物ID: GUEST-CHAR-MIKOTO-001\n作品ID: guest\n显示名: 御坂美琴\n年龄: 14岁（未成年）', enabled: false, insertion_order: 433 },
     { uid: 1364, comment: '[本体][交互][mvu_plot]快捷行动选项', keys: [], content: 'quick options prompt', enabled: true, insertion_order: 1002 },
   ];
 
@@ -1622,7 +1632,7 @@ async function run() {
   const openingApi = env.host.__XBW_OPENING__;
   assert.ok(openingApi, 'HOST.__XBW_OPENING__ mounted in VM');
   const guestCards = [...env.doc.querySelectorAll('.xbw-guest-card[data-guest-id]')];
-  assert.equal(guestCards.length, 1, 'Opening guest list displays ONLY ONE character card (Cartethyia)');
+  assert.equal(guestCards.length, 9, 'Opening guest list displays all 9 primary character cards (zero secondary leaks)');
   const guestCard = guestCards[0];
   assert.equal(guestCard.dataset.guestId, 'GUEST-CHAR-CARTETHYIA-001');
   assert.equal(guestCard.querySelector('[data-guest-initial-form]'), null, 'Opening guest card removes dual initialForm select dropdown');
@@ -1813,7 +1823,7 @@ async function run() {
   assert.ok(nativeTabBtn && guestTabBtn && nativePanel && guestPanel, 'Dual tabs & panels exist');
   assert.equal(nativePanel.hidden, false, 'Native companion tab starts visible');
   assert.equal(guestPanel.hidden, true, 'Guest tab starts collapsed');
-  assert.equal(guestCountEl?.textContent, '1', 'Guest tab badge reports 1 when Cartethyia enabled');
+  assert.equal(guestCountEl?.textContent, '9', 'Guest tab badge reports 9 when all 9 guests enabled');
 
   guestTabBtn.click();
   assert.equal(guestPanel.hidden, false, 'Clicking guest tab reveals guest panel');
@@ -1821,9 +1831,9 @@ async function run() {
   const guestDisabledBtn = guestPanel.querySelector('.xbw-guest-mode-btn[data-guest-mode="disabled"]');
   const guestPoolBtn = guestPanel.querySelector('.xbw-guest-mode-btn[data-guest-mode="pool_only"]');
   guestDisabledBtn?.click();
-  assert.equal(guestCountEl?.textContent, '0', 'Guest tab badge drops to 0 in disabled mode');
+  assert.equal(guestCountEl?.textContent, '8', 'Guest tab badge drops to 8 when 1 guest disabled');
   guestPoolBtn?.click();
-  assert.equal(guestCountEl?.textContent, '1', 'Guest tab badge returns to 1 in pool_only mode');
+  assert.equal(guestCountEl?.textContent, '9', 'Guest tab badge returns to 9 in pool_only mode');
   nativeTabBtn.click();
   assert.equal(nativePanel.hidden, false, 'Clicking native tab switches back cleanly');
 
@@ -1865,6 +1875,9 @@ async function run() {
   assert.ok(allPickIds.length >= 30, 'All-7-works scope lists canon roster');
   assert.equal(allPickIds.includes('GUEST-CHAR-CARTETHYIA-001'), false, 'Native picker strictly excludes guest Cartethyia');
   assert.equal(allPickIds.includes('GUEST-CHAR-FLEURDELYS-001'), false, 'Native picker strictly excludes secondary form Fleurdelys');
+  assert.equal(allPickIds.includes('GUEST-CHAR-AEMEATH-MECHA-001'), false, 'Native picker strictly excludes secondary form Aemeath Mecha');
+  assert.equal(allPickIds.includes('GUEST-CHAR-YESHUNGUANG-MINGXIN-001'), false, 'Native picker strictly excludes secondary form Ye Shunguang Mingxin');
+  assert.equal(allPickIds.includes('GUEST-CHAR-MIKOTO-001'), false, 'Native picker strictly excludes guest Mikoto');
 
   currentScopeBtn.click();
   pickerSearch.value = '焰';
@@ -1959,21 +1972,126 @@ async function run() {
   assert.equal(remainingCardsAfterReset.some(c => Boolean(c.dataset.xbwAutoPreset)), false, 'Switching to custom clears auto-preset native cards');
   assert.equal(remainingCardsAfterReset.length, 2, 'Manually added native (Pyra) & custom (艾尔莎) cards survive custom-mode cleanup');
 
-  // 19. v0.20.3 Version Sync + 0008 Worldbook Prompt Slimming & Legacy Tolerance
+  // 19. v0.21.0 Version Sync + 0008 Worldbook Prompt Slimming + All 9 Guests / 3 Dual-Form Switches / Mikoto Minor Lock
   const manifestJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
   const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const cardMetaJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/card.meta.json'), 'utf8'));
   const zodSrc = fs.readFileSync(path.join(ROOT, 'src/scripts/03-Zod.js'), 'utf8');
   const consoleSrcText = fs.readFileSync(CONSOLE_JS_PATH, 'utf8');
-  assert.equal(manifestJson.cardVersion, '0.20.3', 'manifest.json cardVersion bumped to 0.20.3');
-  assert.equal(manifestJson.packaging?.artifactBasename, 'XenobladeWorld-v0.20.3', 'manifest.json artifactBasename bumped to v0.20.3');
-  assert.equal(pkgJson.version, '0.20.3', 'package.json version bumped to 0.20.3');
-  assert.equal(cardMetaJson.dataMeta?.character_version, '0.20.3', 'card.meta.json character_version bumped to 0.20.3');
-  assert.ok(openingSrc.includes("const BUILD = '0.20.3';"), '01-XBW_Opening.js BUILD bumped to 0.20.3');
+  assert.equal(manifestJson.cardVersion, '0.21.0', 'manifest.json cardVersion bumped to 0.21.0');
+  assert.equal(manifestJson.packaging?.artifactBasename, 'XenobladeWorld-v0.21.0', 'manifest.json artifactBasename bumped to v0.21.0');
+  assert.equal(pkgJson.version, '0.21.0', 'package.json version bumped to 0.21.0');
+  assert.equal(cardMetaJson.dataMeta?.character_version, '0.21.0', 'card.meta.json character_version bumped to 0.21.0');
+  assert.ok(openingSrc.includes("const BUILD = '0.21.0';"), '01-XBW_Opening.js BUILD bumped to 0.21.0');
   assert.equal(openingSrc.includes('3.0 抽卡'), false, '01-XBW_Opening.js removes stale 3.0 gacha copy');
-  assert.ok(consoleSrcText.includes("卡版本: '0.20.3'"), '02-XBW_Console.js fallback 卡版本 bumped to 0.20.3');
-  assert.equal(api.revision, 'v0.20.3-20261214', 'HOST.__XBW_CONSOLE__.revision bumped to v0.20.3-20261214');
-  assert.ok(zodSrc.includes("卡版本: z.string().prefault('0.20.3')"), '03-Zod.js 卡版本 bumped to 0.20.3');
+  assert.ok(consoleSrcText.includes("卡版本: '0.21.0'"), '02-XBW_Console.js fallback 卡版本 bumped to 0.21.0');
+  assert.equal(api.revision, 'v0.21.0-20261215', 'HOST.__XBW_CONSOLE__.revision bumped to v0.21.0-20261215');
+  assert.ok(zodSrc.includes("卡版本: z.string().prefault('0.21.0')"), '03-Zod.js 卡版本 bumped to 0.21.0');
+
+  // 20. v0.21.0 All 9 Guests, 3 Dual-Form Groups, 3 Secondary ID Blocks & Mikoto Minor Desire Lock
+  const expectedPrimaryGuestIds = [
+    'GUEST-CHAR-CARTETHYIA-001',
+    'GUEST-CHAR-AEMEATH-001',
+    'GUEST-CHAR-YESHUNGUANG-001',
+    'GUEST-CHAR-YIXUAN-001',
+    'GUEST-CHAR-MIYABI-001',
+    'GUEST-CHAR-FRIEREN-001',
+    'GUEST-CHAR-AMBER-001',
+    'GUEST-CHAR-KANZAKI-001',
+    'GUEST-CHAR-MIKOTO-001',
+  ];
+  const expectedSecondaryGuestIds = [
+    'GUEST-CHAR-FLEURDELYS-001',
+    'GUEST-CHAR-AEMEATH-MECHA-001',
+    'GUEST-CHAR-YESHUNGUANG-MINGXIN-001',
+  ];
+  assert.deepEqual(Object.keys(guestReg), expectedPrimaryGuestIds, 'GUEST_REGISTRY registers all 9 primary guests in order');
+  expectedSecondaryGuestIds.forEach(secId => {
+    assert.equal(api.isSecondaryFormRoleId(secId), true, `isSecondaryFormRoleId blocks ${secId}`);
+  });
+  expectedPrimaryGuestIds.forEach(primId => {
+    assert.equal(api.isSecondaryFormRoleId(primId), false, `isSecondaryFormRoleId allows primary ${primId}`);
+    const vis = api.getCharacterVisuals(primId);
+    assert.ok(/^(https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp|blob:)/.test(vis.avatarUrl), `${primId} resolves pic.91qubaobao.com or cached blob avatar (got: ${vis.avatarUrl})`);
+    assert.ok(/^(https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp|blob:)/.test(vis.portraitUrl), `${primId} resolves pic.91qubaobao.com or cached blob portrait (got: ${vis.portraitUrl})`);
+  });
+
+  const openingGuestCards = [...env.doc.querySelectorAll('#xbw-opening-root .xbw-guest-card[data-guest-id]')];
+  assert.equal(openingGuestCards.length, 9, 'Opening guest panel renders all 9 primary guest cards');
+  assert.equal(env.doc.querySelectorAll('#xbw-opening-root input[type="range"]').length, 0, 'Opening UI has zero range sliders');
+  assert.ok(env.doc.querySelector('#xbw-opening-root [data-guest-minor-lock="GUEST-CHAR-MIKOTO-001"]'), 'Mikoto card displays minor protection desire-lock pill');
+
+  // Test Aemeath & Ye Shunguang dual-form switching + WB UID toggle (1369->1371, 1373->1375)
+  const dualMultiStat = env.getStatData();
+  dualMultiStat.角色状态['GUEST-CHAR-AEMEATH-001'] = {
+    显示名: '爱弥斯',
+    当前形态: '爱弥斯',
+    好感度: 55,
+    信任度: 62,
+    情欲度: 14,
+    已知信息: { 异域约定: '星海之约不可覆盖' },
+  };
+  dualMultiStat.角色状态['GUEST-CHAR-YESHUNGUANG-001'] = {
+    显示名: '叶瞬光',
+    当前形态: '叶瞬光',
+    好感度: 70,
+    信任度: 78,
+    情欲度: 22,
+    已知信息: { 日记备忘: '剑意留痕' },
+  };
+  dualMultiStat.角色状态['GUEST-CHAR-MIKOTO-001'] = {
+    显示名: '御坂美琴',
+    身份标签: '超电磁炮（14岁未成年）',
+    好感度: 60,
+    信任度: 65,
+    情欲度: 0,
+    _情欲阶段: '不适用',
+  };
+  env.setStatData(dualMultiStat);
+  const aemSw = await api.switchCharacterForm('GUEST-CHAR-AEMEATH-001', 'aemeath_mecha');
+  assert.equal(aemSw.ok, true, 'Aemeath switches to Aemeath Mecha form');
+  const afterAem = env.getStatData().角色状态['GUEST-CHAR-AEMEATH-001'];
+  assert.equal(afterAem.显示名, '爱弥斯·隧者兵装');
+  assert.equal(afterAem.好感度, 55, 'Aemeath dual-form switch preserves affection');
+  assert.equal(afterAem.信任度, 62, 'Aemeath dual-form switch preserves trust');
+  assert.equal(afterAem.情欲度, 14, 'Aemeath dual-form switch preserves desire');
+  assert.equal(afterAem.已知信息.异域约定, '星海之约不可覆盖');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1371).enabled, true, 'Aemeath Mecha enables WB 1371');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1369).enabled, false, 'Aemeath Mecha disables WB 1369');
+
+  const ysgSw = await api.switchCharacterForm('GUEST-CHAR-YESHUNGUANG-001', 'yeshunguang_mingxin');
+  assert.equal(ysgSw.ok, true, 'Ye Shunguang switches to Mingxin form');
+  const afterYsg = env.getStatData().角色状态['GUEST-CHAR-YESHUNGUANG-001'];
+  assert.equal(afterYsg.显示名, '叶瞬光·明心境');
+  assert.equal(afterYsg.好感度, 70, 'Ye Shunguang dual-form switch preserves affection');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1375).enabled, true, 'Ye Shunguang Mingxin enables WB 1375');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1373).enabled, false, 'Ye Shunguang Mingxin disables WB 1373');
+
+  // Verify Mikoto hard desire lock
+  assert.equal(guestReg['GUEST-CHAR-MIKOTO-001'].hardDesireLocked, true, 'GUEST_REGISTRY marks Mikoto hardDesireLocked: true');
+  assert.equal(guestReg['GUEST-CHAR-MIKOTO-001'].safetyTier, 'minor', 'GUEST_REGISTRY marks Mikoto safetyTier: minor');
+  const mikotoStat = env.getStatData();
+  mikotoStat.控制 = { ...(mikotoStat.控制 || {}), 兽形情欲启用: true };
+  mikotoStat.角色状态['GUEST-CHAR-MIKOTO-001'].情欲度 = 45;
+  env.setStatData(mikotoStat);
+  const mikotoModel = api.getCharacterModels(env.getStatData()).find(m => m.id === 'GUEST-CHAR-MIKOTO-001');
+  assert.ok(mikotoModel, 'Mikoto appears in character models');
+  assert.equal(mikotoModel.desireLocked, true, 'Mikoto desireLocked must be true even if non-human toggle enabled');
+  assert.equal(mikotoModel.desire, 0, 'Mikoto desire forced back to 0');
+  assert.equal(mikotoModel.desireStage, '不适用', 'Mikoto desireStage forced to 不适用');
+
+  api.openWorldbookConsole();
+  await wait(30);
+  const wbBadgesV21 = [...env.doc.querySelectorAll('#xbw-console-overlay .xbw-worldbook-current')].map(el => el.dataset.pairId);
+  expectedSecondaryGuestIds.forEach(secId => {
+    assert.equal(wbBadgesV21.includes(secId), false, `Worldbook console excludes secondary ${secId}`);
+  });
+  await api.openVisualsConsole();
+  await wait(30);
+  const visOptsV21 = [...env.doc.querySelectorAll('#xbw-console-overlay select option')].map(o => o.value);
+  expectedSecondaryGuestIds.forEach(secId => {
+    assert.equal(visOptsV21.includes(secId), false, `Visuals dropdown excludes secondary ${secId}`);
+  });
   assert.ok(zodSrc.includes('已装配晶片: 可选文本值.prefault('), '03-Zod.js keeps 已装配晶片 optional legacy field');
 
   // Verify 0008_小手机与抽卡同步.md slimming: zero 核心晶片/equippedChip/已装配晶片, preserves 3 intros + multiform + <xbw_msg>/<xbw_call> + transfer rule
