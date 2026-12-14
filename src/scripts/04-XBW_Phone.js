@@ -176,6 +176,7 @@
           height: '146cm',
           avatarUrl: GUEST_GACHA_ASSETS.cartethyia.avatar,
           portraitUrls: GUEST_GACHA_ASSETS.cartethyia.portraits,
+          wbPairId: 'GUEST-CHAR-CARTETHYIA-001',
           wbProId: 1365,
           wbLiteId: 1367,
           identity: '异域双形态旅人 · 流浪骑士（卡提希娅）',
@@ -193,6 +194,7 @@
           height: '224cm（可调168~224cm）',
           avatarUrl: GUEST_GACHA_ASSETS.fleurdelys.avatar,
           portraitUrls: GUEST_GACHA_ASSETS.fleurdelys.portraits,
+          wbPairId: 'GUEST-CHAR-FLEURDELYS-001',
           wbProId: 1366,
           wbLiteId: 1368,
           identity: '异域双形态旅人 · 风潮之王（芙露德莉斯）',
@@ -3854,7 +3856,9 @@
         ownedRareIds: Array.isArray(raw.gacha?.ownedRareIds) ? [...new Set(raw.gacha.ownedRareIds)] : [],
         ownedGuestIds: Array.isArray(raw.gacha?.ownedGuestIds) ? [...new Set(raw.gacha.ownedGuestIds)] : [],
         guestBreakthroughs: raw.gacha?.guestBreakthroughs && typeof raw.gacha.guestBreakthroughs === 'object' ? { ...raw.gacha.guestBreakthroughs } : {},
-        ownedHeroIds: Array.isArray(raw.gacha?.ownedHeroIds) ? [...new Set(raw.gacha.ownedHeroIds)] : [],
+        ownedHeroIds: Array.isArray(raw.gacha?.ownedHeroIds)
+          ? [...new Set(raw.gacha.ownedHeroIds.filter(id => !isSecondaryGuestFormId(id)).map(id => canonicalizeRoleId(id)).filter(Boolean))]
+          : [],
         commonBlades: Array.isArray(raw.gacha?.commonBlades) ? raw.gacha.commonBlades : [],
         chapterShopPurchases: raw.gacha?.chapterShopPurchases && typeof raw.gacha.chapterShopPurchases === 'object' ? { ...raw.gacha.chapterShopPurchases } : {},
         history: Array.isArray(raw.gacha?.history) ? raw.gacha.history.slice(0, 60) : [],
@@ -3878,6 +3882,24 @@
       firedCallHashes: Array.isArray(raw.firedCallHashes) ? raw.firedCallHashes.slice(-80) : [],
       dismissedMainHashes: Array.isArray(raw.dismissedMainHashes) ? raw.dismissedMainHashes.slice(-120) : [],
     };
+    Object.keys(out.contacts || {}).forEach(cid => {
+      if (isSecondaryGuestFormId(cid)) {
+        const canonicalId = canonicalizeRoleId(cid);
+        if (canonicalId && canonicalId !== cid) {
+          if (!out.contacts[canonicalId]) {
+            const gf = getGuestRegistry().find(g => g.id === canonicalId);
+            out.contacts[canonicalId] = { ...out.contacts[cid], id: canonicalId, name: gf?.name || out.contacts[cid].name };
+          }
+          if (out.chats[cid]?.messages?.length) {
+            if (!out.chats[canonicalId]) out.chats[canonicalId] = { messages: [], unread: 0, lastActive: Date.now() };
+            out.chats[canonicalId].messages.push(...out.chats[cid].messages);
+            out.chats[canonicalId].unread = Number(out.chats[canonicalId].unread || 0) + Number(out.chats[cid].unread || 0);
+          }
+          delete out.chats[cid];
+          delete out.contacts[cid];
+        }
+      }
+    });
     return out;
   }
 
@@ -3991,11 +4013,22 @@
     try {
       const profiles = consoleBridge()?.getAllCharacterProfiles?.();
       if (Array.isArray(profiles) && profiles.length) {
-        return profiles.map(p => {
-          if (!p || typeof p !== 'object') return p;
+        const seen = new Set();
+        const out = [];
+        for (const p of profiles) {
+          if (!p || typeof p !== 'object') continue;
+          const rawId = safeText(p.id).trim();
+          if (!rawId || isSecondaryGuestFormId(rawId)) continue;
+          const guestOwner = findGuestEntry(rawId);
+          if (guestOwner && guestOwner.id.toLowerCase() !== rawId.toLowerCase()) continue;
+          const canonId = canonicalizeRoleId(rawId) || rawId;
+          if (seen.has(canonId)) continue;
+          seen.add(canonId);
           const work = inferWorkIdFromProfile(p);
-          return p.work === work ? p : { ...p, work };
-        });
+          const next = p.work === work ? p : { ...p, work };
+          out.push(next);
+        }
+        return out;
       }
     } catch {}
     return [];
@@ -4024,6 +4057,7 @@
         height: safeText(f.height || '').trim(),
         avatarUrl: sanitizeAssetUrl(f.avatarUrl || f.avatar || ''),
         portraitUrls: portraitList.map(u => sanitizeAssetUrl(u)).filter(Boolean),
+        wbPairId: safeText(f.wbPairId || f.pairId || '').trim(),
         wbProId: Number.isFinite(Number(f.wbProId)) ? Math.trunc(Number(f.wbProId)) : null,
         wbLiteId: Number.isFinite(Number(f.wbLiteId)) ? Math.trunc(Number(f.wbLiteId)) : null,
         identity: safeText(f.identity || raw.identity || '').trim(),
@@ -4075,6 +4109,7 @@
           return {
             ...pf,
             ...nf,
+            wbPairId: nf.wbPairId || pf.wbPairId || '',
             avatarUrl: nf.avatarUrl || pf.avatarUrl,
             portraitUrls: nf.portraitUrls?.length ? nf.portraitUrls : pf.portraitUrls,
             persona: nf.persona || pf.persona,
@@ -4102,7 +4137,13 @@
     const list = getGuestRegistry();
     for (const g of list) {
       if (g.id === q || g.id.toLowerCase() === ql || g.name === q || g.altName === q) return g;
-      if (g.forms.some(f => f.id.toLowerCase() === ql || f.name === q)) return g;
+      if (g.forms.some(f => (
+        f.id.toLowerCase() === ql
+        || f.name === q
+        || (f.wbPairId && f.wbPairId.toLowerCase() === ql)
+      ))) {
+        return g;
+      }
     }
     if (/^GUEST-CHAR-FLEURDELYS-001$/i.test(q)) {
       return list.find(g => g.id === 'GUEST-CHAR-CARTETHYIA-001') || null;
@@ -4110,11 +4151,38 @@
     return null;
   }
 
+  function isSecondaryGuestFormId(roleId) {
+    const clean = safeText(roleId).trim();
+    if (!clean) return false;
+    const lower = clean.toLowerCase();
+    try {
+      if (consoleBridge()?.isSecondaryFormRoleId?.(clean) === true) return true;
+    } catch {}
+    const guests = getGuestRegistry();
+    if (guests.some(g => g.id.toLowerCase() === lower)) return false;
+    for (const g of guests) {
+      const gLower = g.id.toLowerCase();
+      for (const f of (g.forms || [])) {
+        const pair = safeText(f?.wbPairId).trim().toLowerCase();
+        if (pair && pair === lower && pair !== gLower) return true;
+      }
+    }
+    if (/^GUEST-CHAR-/i.test(clean)) {
+      const owner = findGuestEntry(clean);
+      if (owner && owner.id.toLowerCase() !== lower) return true;
+    }
+    return false;
+  }
+
   function canonicalizeRoleId(roleId) {
     const clean = safeText(roleId).trim();
     if (!clean) return '';
     const guest = findGuestEntry(clean);
-    if (guest && (clean === guest.id || /^GUEST-CHAR-/i.test(clean) || guest.forms.some(f => f.id === clean || f.name === clean))) {
+    if (guest && (
+      clean === guest.id
+      || /^GUEST-CHAR-/i.test(clean)
+      || guest.forms.some(f => f.id === clean || f.name === clean || f.wbPairId === clean)
+    )) {
       return guest.id;
     }
     return clean;
@@ -4206,7 +4274,7 @@
     try {
       rawSel = consoleBridge()?.getOpeningGuestSelections?.() || null;
     } catch {}
-    if (!rawSel) {
+    if (!rawSel || typeof rawSel !== 'object' || !Object.keys(rawSel).length) {
       try {
         const meta = liveContext()?.chatMetadata ?? liveContext()?.chat_metadata;
         rawSel = meta?.xbw_opening_guest_v1 || meta?.xbw_opening_guests || meta?.openingGuestSelections || stat?.元数据?.异域来客配置 || null;
@@ -4214,6 +4282,10 @@
     }
     let mode = '';
     let initialForm = '';
+    let affection = null;
+    let trust = null;
+    let relation = '';
+    let meetReason = '';
     if (rawSel && typeof rawSel === 'object') {
       const entry = rawSel[cleanId] ?? rawSel.guests?.[cleanId] ?? rawSel.selections?.[cleanId] ?? (rawSel.mode ? rawSel : null);
       if (typeof entry === 'string') {
@@ -4221,6 +4293,10 @@
       } else if (entry && typeof entry === 'object') {
         mode = safeText(entry.mode || entry.selection || entry.status || (entry.enabled === false ? 'disabled' : '')).trim().toLowerCase();
         initialForm = safeText(entry.initialForm || entry.formId || entry.form || '').trim();
+        if (Number.isFinite(Number(entry.affection))) affection = clamp(Math.trunc(Number(entry.affection)), 0, 100);
+        if (Number.isFinite(Number(entry.trust))) trust = clamp(Math.trunc(Number(entry.trust)), 0, 100);
+        relation = safeText(entry.relation || '').trim();
+        meetReason = safeText(entry.meetReason || '').trim();
       }
     }
     if (!['starter', 'pool_only', 'disabled'].includes(mode)) {
@@ -4231,6 +4307,10 @@
       guestId: cleanId,
       mode,
       initialForm,
+      affection,
+      trust,
+      relation,
+      meetReason,
       inStat,
       isStarter: mode === 'starter' || inStat,
       isDisabled: mode === 'disabled' && !inStat && !ownedInGacha,
@@ -5852,10 +5932,18 @@
 
     // Pool 3: 时空结缘池（结缘邂逅契机信物，按原著真实定位生成，不再随机硬塞8属性与模板武装）
     if (normalizedPool === 'origin_hero') {
-      const allProfiles = getAllWorldbookCharacters().filter(p => p?.id && p?.name && !p.hardDesireLocked);
+      const allProfiles = getAllWorldbookCharacters().filter(p => p?.id && p?.name && !p.hardDesireLocked && !isSecondaryGuestFormId(p.id));
       const statRoles = stat?.角色状态 || {};
       const ownedHeroSet = new Set(g.ownedHeroIds || []);
-      const available = allProfiles.filter(p => !statRoles[p.id] && !g.ownedRareIds.includes(p.id) && !ownedHeroSet.has(p.id));
+      const ownedGuestSet = new Set(g.ownedGuestIds || []);
+      const available = allProfiles.filter(p => {
+        const canonId = canonicalizeRoleId(p.id) || p.id;
+        if (statRoles[p.id] || statRoles[canonId]) return false;
+        if (g.ownedRareIds.includes(p.id) || g.ownedRareIds.includes(canonId)) return false;
+        if (ownedHeroSet.has(p.id) || ownedHeroSet.has(canonId) || ownedGuestSet.has(canonId)) return false;
+        if (findGuestEntry(canonId) && getOpeningGuestStatus(canonId, stat).isDisabled) return false;
+        return true;
+      });
       const heroChance = Math.min(0.65, crystal.baseRareChance * 1.25 * luckFactor * (1 + 0.05 * wishStrength));
       const hitHero = hitPity80
         || (nextPityPoints >= 100 && available.length > 0)
@@ -10283,9 +10371,15 @@
   function eligibleForumCommenters(stat = null) {
     const s = stat || getLiveStatData();
     const candidates = new Map();
-    Object.keys(phoneState?.contacts || {}).forEach(id => candidates.set(id, true));
+    Object.keys(phoneState?.contacts || {}).forEach(id => {
+      if (!id || isSecondaryGuestFormId(id)) return;
+      const cid = canonicalizeRoleId(id) || id;
+      candidates.set(cid, true);
+    });
     Object.keys(s?.角色状态 || {}).forEach(id => {
-      if (id && !id.startsWith('$') && id !== '__player__') candidates.set(id, true);
+      if (!id || id.startsWith('$') || id === '__player__' || isSecondaryGuestFormId(id)) return;
+      const cid = canonicalizeRoleId(id) || id;
+      candidates.set(cid, true);
     });
     const out = [];
     for (const id of candidates.keys()) {
@@ -11207,15 +11301,17 @@
     const candidates = [];
     const seen = new Set();
     const collect = id => {
-      if (!id || seen.has(id) || id === '__player__' || id.startsWith('$')) return;
-      if (!canCharacterSendProactiveSms(id, stat)) return;
-      seen.add(id);
-      const prof = resolveCharacterProfile(id);
-      const rec = roles[id];
+      if (!id || id === '__player__' || id.startsWith('$') || isSecondaryGuestFormId(id)) return;
+      const cid = canonicalizeRoleId(id) || id;
+      if (seen.has(cid)) return;
+      if (!canCharacterSendProactiveSms(cid, stat)) return;
+      seen.add(cid);
+      const prof = resolveCharacterProfile(cid);
+      const rec = roles[cid] || roles[id];
       const info = summarizeCharacterStateForPhone(rec, ctx.location);
       candidates.push({
-        id,
-        name: prof?.name || phoneState.contacts?.[id]?.name || id,
+        id: cid,
+        name: prof?.name || phoneState.contacts?.[cid]?.name || cid,
         presence: info.hasStatRec
           ? (info.isPresent ? `在场（当前地点：${info.charLoc || ctx.location || '同现场'}）` : `不在场·异地（所在：${info.charLoc || '他处'}）`)
           : '已添加熟人（以当前章节定位为准）',
@@ -13074,7 +13170,7 @@
 
     const rows = [];
     if (uiState.msgFilter !== 'group') {
-      Object.values(phoneState.contacts || {}).forEach(c => {
+      Object.values(phoneState.contacts || {}).filter(c => c?.id && !isSecondaryGuestFormId(c.id)).forEach(c => {
         const chat = phoneState.chats[c.id] || { messages: [], unread: 0, lastActive: c.addedAt || 0 };
         const last = chat.messages?.[chat.messages.length - 1];
         const preview = last ? formatMessagePreview(last) : '';
@@ -13194,7 +13290,7 @@
     nameInput.value = defaultNames[work] || '以太通讯群聊';
     card.append(el('div', 'xbw-p-sec-head', '群聊名称'), nameInput);
 
-    const contacts = Object.values(phoneState.contacts || {});
+    const contacts = Object.values(phoneState.contacts || {}).filter(c => c?.id && !isSecondaryGuestFormId(c.id));
     card.appendChild(el('div', 'xbw-p-sec-head', `选择群成员（已选 ${uiState.groupSelectedIds.size} 人，至少选 2 人）`));
     if (contacts.length < 2) {
       card.appendChild(el('div', 'xbw-p-muted', '当前已添加联系人不足 2 人，请先在「通讯录」添加更多角色。'));
@@ -13410,7 +13506,7 @@
       rnRow.append(rnIn, rnBtn);
       mgr.appendChild(rnRow);
       const memWrap = el('div', 'xbw-p-row-wrap');
-      Object.values(phoneState.contacts || {}).forEach(c => {
+      Object.values(phoneState.contacts || {}).filter(c => c?.id && !isSecondaryGuestFormId(c.id)).forEach(c => {
         const inGrp = group.memberIds.includes(c.id);
         const pill = el('button', `xbw-p-pill${inGrp ? ' is-ok' : ''}`, `${inGrp ? '✓ ' : '+ '}${c.name}`);
         pill.type = 'button';
@@ -14008,7 +14104,7 @@
     const discovered = [];
     const seenDiscovered = new Set();
     for (const [id, rec] of Object.entries(statRoles)) {
-      if (!id || id.startsWith('$') || id === '__player__' || !rec || typeof rec !== 'object') continue;
+      if (!id || id.startsWith('$') || id === '__player__' || !rec || typeof rec !== 'object' || isSecondaryGuestFormId(id)) continue;
       const cid = canonicalizeRoleId(id) || id;
       if (phoneState.contacts[cid] || seenDiscovered.has(cid)) continue;
       seenDiscovered.add(cid);
@@ -14060,7 +14156,7 @@
     }
 
     // 2. Added Contacts List (flush flat rows, 50px circular avatars, strict 1-line truncated subtitle & non-wrapping horizontal buttons)
-    const addedList = Object.values(phoneState.contacts || {});
+    const addedList = Object.values(phoneState.contacts || {}).filter(c => c?.id && !isSecondaryGuestFormId(c.id));
     scroll.appendChild(el('div', 'xbw-p-flush-sec', `已添加联系人（${addedList.length}）`));
     if (!addedList.length) {
       scroll.appendChild(el('div', 'xbw-p-flush-empty', '暂未添加联系人。可在上方添加剧情已结识同伴，或在下方搜索全系列角色。'));
@@ -14180,7 +14276,7 @@
     const paintWbResults = () => {
       const kw = safeText(uiState.contactSearch).trim().toLowerCase();
       const wbChars = getAllWorldbookCharacters().filter(p => {
-        if (!p?.id || !p?.name) return false;
+        if (!p?.id || !p?.name || isSecondaryGuestFormId(p.id)) return false;
         if (uiState.contactWorkFilter !== 'all' && safeText(p.work).toLowerCase() !== uiState.contactWorkFilter) return false;
         if (kw && !safeText(p.name).toLowerCase().includes(kw) && !safeText(p.id).toLowerCase().includes(kw)) return false;
         return true;
@@ -14190,13 +14286,14 @@
         nodes.push(el('div', 'xbw-p-flush-empty', '未匹配到世界书角色，可换关键词或在下方添加自定义联系人。'));
       } else {
         wbChars.forEach(p => {
-          const already = Boolean(phoneState.contacts[p.id]);
-          const metInStory = Boolean(statRoles[p.id]);
+          const cid = canonicalizeRoleId(p.id) || p.id;
+          const already = Boolean(phoneState.contacts[cid]);
+          const metInStory = Boolean(statRoles[cid]);
           const wId = inferWorkIdFromProfile(p);
           const wBadge = WORK_SHORT_LABELS[wId] || (wId ? wId.toUpperCase() : '');
           const r = el('div', 'xbw-p-flat-row');
           const left = el('div', 'xbw-p-contact-left');
-          left.appendChild(buildAvatarNode(p.id, p.name, '', wId || 'xb2'));
+          left.appendChild(buildAvatarNode(cid, p.name, '', wId || 'xb2'));
           const box = el('div', 'xbw-p-item-main');
           box.appendChild(el('div', 'xbw-p-item-name', wBadge ? `${p.name} · ${wBadge}` : p.name));
           box.appendChild(el('div', 'xbw-p-item-preview', metInStory ? '已在当前正文结识' : '尚未在正文登场（提前建联）'));
@@ -14206,7 +14303,7 @@
           b.type = 'button';
           b.disabled = already;
           b.addEventListener('click', () => {
-            addContactInternal(p.id, { name: p.name, identity: p.identity || p.raceIdentity || '角色', faction: p.faction || '', workId: wId || 'xb2', source: 'worldbook' });
+            addContactInternal(cid, { name: p.name, identity: p.identity || p.raceIdentity || '角色', faction: p.faction || '', workId: wId || 'xb2', source: 'worldbook' });
             showToast(`已添加「${p.name}」为联系人！`);
             renderPhone();
           });
@@ -15133,7 +15230,7 @@
     const poolTabs = el('div', 'xbw-p-pool-tabs');
     [
       ['work_native', workCfg.title, isPool1, `${workCfg.sub}`],
-      ['guest_limited', '异域双形态UP', activePool === 'guest_limited', '卡提希娅 ⇄ 芙露德莉斯'],
+      ['guest_limited', '异域双形态UP', activePool === 'guest_limited', '卡提希娅（可切芙露德莉斯双形态）'],
       ['origin_hero', '时空结缘池', activePool === 'origin_hero', '原著人物结缘邂逅契机'],
     ].forEach(([mode, title, selected, sub]) => {
       const btn = el('button', `xbw-p-pool-tab${selected ? ' is-active' : ''}`);
@@ -15158,7 +15255,7 @@
       if (guestStatus?.isDisabled) {
         const sleepCard = el('div', 'xbw-p-card xbw-p-guest-disabled-note');
         sleepCard.append(
-          el('div', 'xbw-p-sec-head', `异域来客限定池休眠中（${featuredGuest.name}⇄${featuredGuest.altName || '芙露德莉斯'}）`),
+          el('div', 'xbw-p-sec-head', `异域来客限定池休眠中（${featuredGuest.name}）`),
           el('div', 'xbw-p-muted', '检测到当前存档在开场大厅勾选了「本局不启用该异域来客」，限定 UP 池已安全折叠保护，切换本作专属池或时空结缘池即可照常抽卡。'),
         );
         scroll.appendChild(sleepCard);
@@ -15174,7 +15271,7 @@
         const topBar = el('div', 'xbw-p-row');
         const statusTxt = guestStatus?.isOwned
           ? `已同行 · 再抽转化共鸣突破 Lv.${Number(guestStatus.breakthroughLevel || 0) + 1} (+35星辉/+1史诗晶片)`
-          : '限定 SSR UP · 首抽即一次性解锁双形态';
+          : `限定 SSR UP · 首抽即解锁「${featuredGuest.name}」（可切芙露德莉斯双形态）`;
         topBar.append(
           el('span', 'xbw-p-pill is-gold', `${featuredGuest.rarity}`),
           el('span', `xbw-p-pill${guestStatus?.isOwned ? ' is-ok' : ''}`, statusTxt),
@@ -15734,12 +15831,12 @@
         const left = el('div', 'xbw-p-row');
         left.appendChild(buildAvatarNode(guest.id, curForm.name, 'is-sm', activeWorkId(stat)));
         const info = el('div', 'xbw-p-item-main');
-        const pairFormsTitle = (mf?.forms?.length >= 2)
-          ? mf.forms.map(f => f.name).join(' ⇄ ')
-          : `${guest.name || curForm.name} ⇄ ${guest.altName || '双形态'}`;
+        const pairFormsTitle = mf?.forms?.length >= 2
+          ? `${guest.name || curForm.name}（双形态：${mf.forms.map(f => f.name).join(' ⇄ ')}）`
+          : `${guest.name || curForm.name}（双形态）`;
         info.append(
-          el('div', 'xbw-p-item-name', `${pairFormsTitle} (${guest.rarity}${gSt.breakthroughLevel > 0 ? ` · 突破Lv.${gSt.breakthroughLevel}` : ''})`),
-          el('div', 'xbw-p-muted', gSt.isOwned ? `当前激活形态：${curForm.name}（${curForm.title}）· ${curForm.power}` : '异域双形态限定 UP · 在限定池首次抽取即解锁全部形态'),
+          el('div', 'xbw-p-item-name', `${pairFormsTitle} · ${guest.rarity}${gSt.breakthroughLevel > 0 ? ` · 突破Lv.${gSt.breakthroughLevel}` : ''}`),
+          el('div', 'xbw-p-muted', gSt.isOwned ? `当前激活形态：${curForm.name}（${curForm.title}）· ${curForm.power}` : `异域双形态限定 UP · 在限定池抽取「${guest.name}」即可解锁全部形态`),
         );
         left.appendChild(info);
         row.appendChild(left);
@@ -15768,9 +15865,9 @@
       const statCompanions = Object.entries(stat?.角色状态 || {}).filter(([rid, rec]) => (
         rid && rid !== '__player__' && rid !== '主角' && rid !== 'user' && !rid.startsWith('$')
         && rec && typeof rec === 'object'
-        && !RARE_BLADE_BY_ID[rid] && !findGuestEntry(rid)
+        && !RARE_BLADE_BY_ID[rid] && !findGuestEntry(rid) && !isSecondaryGuestFormId(rid)
       ));
-      const ownedEchoProfiles = getAllWorldbookCharacters().filter(p => (g.ownedHeroIds || []).includes(p.id) && !stat?.角色状态?.[p.id]);
+      const ownedEchoProfiles = getAllWorldbookCharacters().filter(p => (g.ownedHeroIds || []).includes(p.id) && !stat?.角色状态?.[p.id] && !isSecondaryGuestFormId(p.id));
       if (statCompanions.length || ownedEchoProfiles.length) {
         scroll.appendChild(el('div', 'xbw-p-sec-head', `同行与时空结缘同伴养成（${statCompanions.length + ownedEchoProfiles.length}）`));
         statCompanions.forEach(([rid, rec]) => {
@@ -19021,6 +19118,7 @@
     getHostSyncReport: () => ({ ...hostSyncReport }),
     getLastLlmDebug: () => (lastLlmDebug ? { ...lastLlmDebug } : null),
     inferWorkIdFromProfile,
+    getAllWorldbookCharacters,
     getActiveWorldbookDigest,
     extractNarrativeFromStoryMessage,
     getRecentStoryTranscript,
@@ -19040,6 +19138,7 @@
     getBuiltinStickers: () => BUILTIN_STICKERS,
     getGuestRegistry,
     findGuestEntry,
+    isSecondaryGuestFormId,
     canonicalizeRoleId,
     getMultiFormDescriptor,
     getOpeningGuestStatus,
