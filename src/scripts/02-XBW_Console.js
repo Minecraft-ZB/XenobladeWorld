@@ -2647,7 +2647,7 @@
 
   function createFallbackStatData() {
     const data = {
-      元数据: { schema版本: 3, 卡版本: '0.20.0', 身份锁定: false, 最后更新: '' },
+      元数据: { schema版本: 3, 卡版本: '0.20.1', 身份锁定: false, 最后更新: '' },
       身份: {
         姓名: '',
         性别与代词: '男',
@@ -17829,7 +17829,7 @@
       });
     }
     HOST.__XBW_CONSOLE__ = {
-      revision: 'v0.20.0-20261213',
+      revision: 'v0.20.1-20261214',
       openPlotConsole,
       openWorldbookConsole,
       openVisualsConsole,

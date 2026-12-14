@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const ROOT = path.resolve(__dirname, '..');
+const CARD_VERSION = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8')).cardVersion;
 
 let cachedEjsDefines = null;
 const ejsRuntimeBox = {
@@ -957,7 +958,7 @@ async function runTests() {
   await check('security.zeroInnerHtmlAndBuild0180', () => {
     assert.equal(/\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\(|\beval\s*\(|new\s+Function\s*\(/.test(phoneSrc), false);
     const sb = createPhoneSandbox();
-    assert.equal(sb.phone.build, '0.20.0');
+    assert.equal(sb.phone.build, CARD_VERSION);
     assert.equal(sb.registeredButtons.some(b => b.name === '以太终端'), true);
     assert.equal(sb.registeredCommands.some(c => c.name === 'xbw-phone' && c.aliases.includes('xbw-gacha')), true);
     assert.equal(sb.phone.sanitizeAssetUrl('javascript:alert(1)'), '');
@@ -2137,8 +2138,8 @@ async function runTests() {
 
     // Schema & InitVar & Opening alignment for v0.18.0 1+3 currencies, Babel loadouts & real-estate-only 资产
     assert.ok(zodSrc.includes('资金值') && zodSrc.includes('硬通货Schema') && zodSrc.includes('不动产资产条目') && zodSrc.includes('起源碎片') && zodSrc.includes('初始装备已载入'));
-    assert.ok(initVarSrc.includes("卡版本: '0.20.0'") && initVarSrc.includes('诺彭金币: 0') && initVarSrc.includes('以太结晶: 0') && initVarSrc.includes('起源碎片: 10') && initVarSrc.includes('资产: {}'));
-    assert.ok(openingSrc.includes("const BUILD = '0.20.0'") && openingSrc.includes('起源碎片: 10') && openingSrc.includes('资产: {}'));
+    assert.ok(initVarSrc.includes(`卡版本: '${CARD_VERSION}'`) && initVarSrc.includes('诺彭金币: 0') && initVarSrc.includes('以太结晶: 0') && initVarSrc.includes('起源碎片: 10') && initVarSrc.includes('资产: {}'));
+    assert.ok(openingSrc.includes(`const BUILD = '${CARD_VERSION}'`) && openingSrc.includes('起源碎片: 10') && openingSrc.includes('资产: {}'));
     assert.ok(consoleSrc.includes("['inventory', '🎒', '背包']") && consoleSrc.includes('CURRENCY_CATALOG') && consoleSrc.includes('buildRealEstateAssets'));
     assert.ok(consoleSrc.includes('transferCurrencyBetweenCharacters') && consoleSrc.includes('toggleInventoryItemEquipped'));
 
@@ -3397,14 +3398,14 @@ async function runTests() {
     const zodCode = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '03-Zod.js'), 'utf8');
 
     // Opening must emit clean schema v3 without __player__, 武器/道具, 战斗力结算版本, 原著主角是否存在, 顶替所有原著主角
-    assert.ok(openingCode.includes("const BUILD = '0.20.0';"));
+    assert.ok(openingCode.includes(`const BUILD = '${CARD_VERSION}';`));
     assert.ok(openingCode.includes('schema版本: 3'));
     assert.equal(openingCode.includes('statData.角色状态 = {\n      ...(statData.角色状态 ?? {}),\n      __player__:'), false);
     assert.equal(openingCode.includes('原著主角是否存在: true'), false);
     assert.equal(openingCode.includes('战斗力结算版本:'), false);
 
     // Console uses _战斗力/_关系阶段/_信任阶段/_情欲阶段/_总高潮次数/_收支账本 and 核心水晶 cleanly
-    assert.ok(consoleCode.includes("revision: 'v0.20.0-20261213'"));
+    assert.ok(consoleCode.includes(`revision: 'v${CARD_VERSION}-`));
     assert.ok(consoleCode.includes('record.私密档案._总高潮次数'));
     assert.ok(consoleCode.includes('record._战斗力'));
     assert.ok(consoleCode.includes('body.核心水晶'));
