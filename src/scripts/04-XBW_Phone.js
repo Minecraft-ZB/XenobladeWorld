@@ -284,7 +284,7 @@
       altName: '爱弥斯·隧者兵装',
       rarity: 'SSR·异域双形态',
       element: '热熔',
-      weapon: '热能长刃 / 隧者兵装',
+      weapon: '迅刀 / 隧者兵装',
       role: '星辉双形态强袭',
       faction: '异域来客 · 星炬学院',
       defaultFormId: 'aemeath',
@@ -336,7 +336,7 @@
       name: '叶瞬光',
       altName: '叶瞬光·明心境',
       rarity: 'SSR·异域双形态',
-      element: '以太',
+      element: '凛刃',
       weapon: '青溟剑 / 万剑阵',
       role: '虚狩双形态剑姬',
       faction: '异域来客 · 云岿山',
@@ -389,7 +389,7 @@
       name: '仪玄',
       altName: '云岿山门主',
       rarity: 'SSR·异域宗师',
-      element: '以太玄墨',
+      element: '玄墨',
       weapon: '玄墨术法 / 朱砂金符',
       role: '玄墨宗师',
       faction: '异域来客 · 云岿山随便观',
@@ -525,7 +525,7 @@
       name: '神裂火织',
       altName: '必要之恶圣人',
       rarity: 'SSR·异域圣人',
-      element: '圣痕 / 钢丝',
+      element: '圣人',
       weapon: '七天七刀 / 七闪',
       role: '近战圣人剑豪',
       faction: '异域来客 · 必要之恶教会',
@@ -559,7 +559,7 @@
       name: '御坂美琴',
       altName: '超电磁炮',
       rarity: 'SSR·异域电击使',
-      element: '电磁',
+      element: '电击',
       weapon: '硬币 / 超电磁炮',
       role: '电磁强袭（未成年保护）',
       faction: '异域来客 · 常盘台中学',
@@ -4218,7 +4218,7 @@
     return [];
   }
 
-  function normalizeGuestRecord(raw) {
+  function normalizeGuestRecord(raw, fallback = null) {
     if (!raw || typeof raw !== 'object') return null;
     const id = safeText(raw.id || raw.roleId).trim();
     if (!id) return null;
@@ -4254,18 +4254,19 @@
       };
     }).filter(Boolean);
     if (!forms.length) return null;
+    const rawRarity = safeText(raw.rarity).trim();
     return {
       id,
-      name: safeText(raw.name || forms[0].name).trim(),
-      altName: safeText(raw.altName || forms[1]?.name || '').trim(),
-      rarity: safeText(raw.rarity || 'SSR·异域双形态').trim(),
-      element: safeText(raw.element || '风').trim(),
-      weapon: safeText(raw.weapon || '专属武装').trim(),
-      role: safeText(raw.role || '异域同伴').trim(),
-      faction: safeText(raw.faction || '异域来客').trim(),
-      defaultFormId: safeText(raw.defaultFormId || forms[0].id).trim(),
-      safetyTier: safeText(raw.safetyTier || 'adult').trim(),
-      accent: safeText(raw.accent || forms[0].accentColor || '#8FC7E8').trim(),
+      name: safeText(raw.name || fallback?.name || forms[0].name).trim(),
+      altName: safeText(raw.altName || fallback?.altName || forms[1]?.name || '').trim(),
+      rarity: (rawRarity && rawRarity !== 'SSR' ? rawRarity : '') || safeText(fallback?.rarity || rawRarity || 'SSR·异域双形态').trim(),
+      element: safeText(raw.element).trim() || safeText(fallback?.element || '风').trim(),
+      weapon: safeText(raw.weapon).trim() || safeText(fallback?.weapon || '专属武装').trim(),
+      role: safeText(raw.role).trim() || safeText(fallback?.role || '异域同伴').trim(),
+      faction: safeText(raw.faction).trim() || safeText(fallback?.faction || '异域来客').trim(),
+      defaultFormId: safeText(raw.defaultFormId || fallback?.defaultFormId || forms[0].id).trim(),
+      safetyTier: safeText(raw.safetyTier).trim() || safeText(fallback?.safetyTier || 'adult').trim(),
+      accent: safeText(raw.accent || fallback?.accent || forms[0].accentColor || '#8FC7E8').trim(),
       forms,
     };
   }
@@ -4282,9 +4283,10 @@
         ? rawSrc
         : (Array.isArray(rawSrc.guests) ? rawSrc.guests : (typeof rawSrc === 'object' ? Object.values(rawSrc) : []));
       list.forEach(item => {
-        const norm = normalizeGuestRecord(item);
+        const rawId = safeText(item?.id || item?.roleId).trim();
+        const prev = rawId ? byId.get(rawId) || null : null;
+        const norm = normalizeGuestRecord(item, prev);
         if (!norm) return;
-        const prev = byId.get(norm.id);
         if (!prev) {
           byId.set(norm.id, norm);
           return;
@@ -4295,6 +4297,7 @@
           return {
             ...pf,
             ...nf,
+            forumHandle: nf.forumHandle || pf.forumHandle || '',
             wbPairId: nf.wbPairId || pf.wbPairId || '',
             avatarUrl: nf.avatarUrl || pf.avatarUrl,
             portraitUrls: nf.portraitUrls?.length ? nf.portraitUrls : pf.portraitUrls,
@@ -14463,9 +14466,11 @@
         artWrap.appendChild(artBox);
 
         const infoCol = el('div', 'xbw-p-guest-info');
+        const rawEl = safeText(previewGuest.element).trim();
+        const elLabel = /^[风火水土雷冰光暗]$/.test(rawEl) ? `${rawEl}属性` : rawEl;
         infoCol.append(
           el('div', 'xbw-p-item-name', `${previewForm?.name || previewGuest.name}${previewForm?.title ? ` · ${previewForm.title}` : ''}`),
-          el('div', 'xbw-p-muted', `${previewGuest.element}属性 · ${previewGuest.weapon} · ${previewForm?.power || 'SSR'}${previewForm?.height ? ` · ${previewForm.height}` : ''}`),
+          el('div', 'xbw-p-muted', `${elLabel} · ${previewGuest.weapon} · ${previewForm?.power || 'SSR'}${previewForm?.height ? ` · ${previewForm.height}` : ''}`),
           el('div', 'xbw-p-post-body', previewForm?.persona || previewForm?.identity || ''),
         );
         const switcherRow = el('div', 'xbw-p-guest-form-switch');

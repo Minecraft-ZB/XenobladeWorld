@@ -5186,17 +5186,40 @@ async function runTests() {
     assert.equal(overlay.textContent.includes(String.fromCodePoint(0x1FA99)), false, 'Pool UI must not contain unsupported coin emoji');
     assert.ok(overlay.textContent.includes('◆ 信用点'), 'Credit pill uses clear ◆ glyph');
 
-    // Switch preview to Aemeath & toggle mecha form, then Mikoto (minor badge) & set wish UP
+    // Switch preview to Aemeath & toggle mecha form, verify native element/weapon & label preserved even after Console merge
+    sb.win.__XBW_GUEST_REGISTRY__ = {
+      'GUEST-CHAR-AEMEATH-001': { id: 'GUEST-CHAR-AEMEATH-001', name: '爱弥斯', forms: { aemeath: { formId: 'aemeath', displayName: '爱弥斯' } } },
+      'GUEST-CHAR-YESHUNGUANG-001': { id: 'GUEST-CHAR-YESHUNGUANG-001', name: '叶瞬光', forms: { yeshunguang: { formId: 'yeshunguang', displayName: '叶瞬光' } } },
+      'GUEST-CHAR-YIXUAN-001': { id: 'GUEST-CHAR-YIXUAN-001', name: '仪玄', forms: { yixuan: { formId: 'yixuan', displayName: '仪玄' } } },
+      'GUEST-CHAR-MIYABI-001': { id: 'GUEST-CHAR-MIYABI-001', name: '星见雅', forms: { miyabi: { formId: 'miyabi', displayName: '星见雅' } } },
+      'GUEST-CHAR-MIKOTO-001': { id: 'GUEST-CHAR-MIKOTO-001', name: '御坂美琴', forms: { mikoto: { formId: 'mikoto', displayName: '御坂美琴' } } },
+    };
+    const mergedReg = sb.phone.getGuestRegistry();
+    const byGId = Object.fromEntries(mergedReg.map(x => [x.id, x]));
+    assert.equal(byGId['GUEST-CHAR-AEMEATH-001']?.element, '热熔', 'Console merge preserves Aemeath element 热熔');
+    assert.equal(byGId['GUEST-CHAR-AEMEATH-001']?.weapon, '迅刀 / 隧者兵装', 'Console merge preserves Aemeath weapon');
+    assert.equal(byGId['GUEST-CHAR-MIYABI-001']?.element, '烈霜', 'Console merge preserves Miyabi element 烈霜');
+    assert.equal(byGId['GUEST-CHAR-YESHUNGUANG-001']?.element, '凛刃', 'Console merge preserves Ye Shunguang element 凛刃');
+    assert.equal(byGId['GUEST-CHAR-YIXUAN-001']?.element, '玄墨', 'Console merge preserves Yixuan element 玄墨');
+    assert.equal(byGId['GUEST-CHAR-MIKOTO-001']?.element, '电击', 'Console merge preserves Mikoto element 电击');
+
     const aemeathChip = overlay.querySelector('[data-guest-preview-id="GUEST-CHAR-AEMEATH-001"]');
     aemeathChip.click();
+    assert.ok(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('热熔 · 迅刀 / 隧者兵装'), 'Aemeath showcase renders clean 热熔 · weapon label without 属性');
+    assert.equal(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('热熔属性'), false);
     const mechaPill = overlay.querySelector('[data-form-preview="aemeath_mecha"]');
     assert.ok(mechaPill, 'Aemeath showcase must render dual-form switcher pill');
     mechaPill.click();
     assert.equal(overlay.querySelector('.xbw-p-guest-portrait img')?.src, guestAssets.aemeath_mecha.portraits[0]);
 
+    const miyabiChip = overlay.querySelector('[data-guest-preview-id="GUEST-CHAR-MIYABI-001"]');
+    miyabiChip.click();
+    assert.ok(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('烈霜 · 妖刀「无尾」'), 'Miyabi showcase renders clean 烈霜 · 妖刀「无尾」 label');
+
     const mikotoChip = overlay.querySelector('[data-guest-preview-id="GUEST-CHAR-MIKOTO-001"]');
     mikotoChip.click();
     assert.ok(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('未成年保护'), 'Mikoto showcase displays minor protection tag');
+    assert.ok(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('电击 · 硬币 / 超电磁炮'), 'Mikoto showcase renders clean 电击 · weapon label');
     assert.equal(overlay.querySelectorAll('[data-form-preview]').length, 0, 'Single-form guest omits dual-form pills');
     const wishBtn = overlay.querySelector('[data-action="toggle-guest-wish"]');
     assert.ok(wishBtn, 'Must render 1-click wish UP toggle button');
