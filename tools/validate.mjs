@@ -1523,7 +1523,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
         contacts: { 尼娅: { id: '尼娅', name: '尼娅' } },
         pendingAwakenings: [{
           id: 'XB2-BLADE-KOSMOS-001', name: 'KOS-MOS Re:', rarity: 'SSR·传说稀有',
-          element: '光', weapon: '以太加农炮', sourceLabel: '史诗核心水晶同调',
+          element: '光', weapon: '以太加农炮', sourceLabel: '核心水晶破茧',
           persona: '理性冷静的仿生战斗人形', voice: '精准敬语', greeting: '同调程序确认完毕。',
         }],
         deployedBladeProfiles: {
@@ -1561,7 +1561,6 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     phoneZeroInnerHtmlAndNoDynamicExec: !/\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\(|\beval\s*\(|new\s+Function\s*\(/.test(phoneText),
     phone22RareBladesAnd24Stickers: uniqueRareBladeIds.length >= 22 && stickerTagMatches.length >= 24,
     phoneGachaAndForumAndApiWired: phoneText.includes('function rollSingleResonance(')
-      && phoneText.includes('function releaseCommonBlade(')
       && phoneText.includes('async function deployPullToStoryAndStatusBar(')
       && phoneText.includes('async function callPhoneLlm(')
       && phoneText.includes('async function requestPrivateReply(')
@@ -1642,13 +1641,9 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && bookMetaJson.categories.includes('guest/char-lite'),
     guestEntries1365To1368Ready: guestEntriesOk,
     gachaDefaultEnabledTrue: /gachaEnabled:\s*true/.test(defaultStateSlice),
-    gacha3ThreePoolsAndPity4080: phoneText.includes("'work_native'")
+    gachaThreePureCharPools: phoneText.includes("'alrest_blade'")
       && phoneText.includes("'guest_limited'")
       && phoneText.includes("'origin_hero'")
-      && phoneText.includes('pity40:')
-      && phoneText.includes('pity80:')
-      && phoneText.includes('async function equipCoreChipForCharacter(')
-      && phoneText.includes('async function giftDessertForCharacter(')
       && phoneText.includes('async function setCompanionPresence(')
       && phoneText.includes('async function switchCharacterFormInPhone(')
       && phoneText.includes("'xbw:form-changed'"),
@@ -1657,13 +1652,24 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && openingText.includes('wbProId: 1366')
       && openingText.includes('wbLiteId: 1367')
       && openingText.includes('wbLiteId: 1368'),
-    consoleMultiFormAndChipWired: consoleText.includes('GUEST-CHAR-CARTETHYIA-001')
+    consoleMultiFormAndChipCleanup: consoleText.includes('GUEST-CHAR-CARTETHYIA-001')
       && consoleText.includes('formSwitchSlot')
-      && consoleText.includes('equippedChipBadge')
-      && consoleText.includes('xbw:form-changed'),
+      && consoleText.includes('xbw:form-changed')
+      && !consoleText.includes('equipCoreChipToCharacter')
+      && !consoleText.includes('giftDessertToCharacter')
+      && !consoleText.includes('function renderEquippedChipBadges('),
     zodV3MultiFormAndChipFields: zodText.includes('当前形态:')
       && zodText.includes('可用形态:')
       && zodText.includes('已装配晶片:'),
+    phoneSync0008Slimmed: !phoneSyncText.includes('核心晶片')
+      && !phoneSyncText.includes('equippedChip')
+      && !phoneSyncText.includes('已装配晶片')
+      && phoneSyncText.includes('核心水晶破茧')
+      && phoneSyncText.includes('时空裂缝偶遇')
+      && phoneSyncText.includes('私信初识')
+      && phoneSyncText.includes('<xbw_msg')
+      && phoneSyncText.includes('<xbw_call')
+      && phoneSyncText.includes('/持有/_收支账本'),
     rulesMultiFormPreserveAffinity: updateRuleText.includes('双/多形态角色切换规则')
       && updateRuleText.includes('当前形态')
       && plotText.includes('可逆双/多形态'),

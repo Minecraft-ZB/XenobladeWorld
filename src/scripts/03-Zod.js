@@ -472,7 +472,7 @@ const 角色状态 = 角色状态Schema.transform(entry => {
 const BaseSchema = z.object({
   元数据: z.object({
     schema版本: z.coerce.number().prefault(3),
-    卡版本: z.string().prefault('0.20.2'),
+    卡版本: z.string().prefault('0.20.3'),
     身份锁定: z.boolean().prefault(false),
     最后更新: z.string().prefault(''),
   }).prefault({}),

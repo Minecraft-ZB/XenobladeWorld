@@ -1394,8 +1394,6 @@ async function run() {
   const multiState = structuredClone(env.getStatData());
   multiState.世界.作品ID = 'xb2';
   multiState.世界.章节号 = 2;
-  multiState.持有.背包['星海合金晶片'] = { 显示名: '星海合金晶片', 品质: '史诗', 类型: '素材', 数量: 2 };
-  multiState.持有.背包['黄金松饼'] = { 显示名: '黄金松饼', 品质: '稀有', 类型: '消耗品', 数量: 2 };
   multiState.角色状态['GUEST-CHAR-CARTETHYIA-001'] = {
     显示名: '卡提希娅',
     当前形态: '卡提希娅',
@@ -1529,29 +1527,58 @@ async function run() {
   assert.equal(env.getWorldbookEntries().find(e => e.uid === 1365).enabled, false, 'AI reverse sync deactivates Cartethyia WB (1365)');
   assert.ok(formEvents.length > evCountBeforeAi && formEvents.at(-1).formId === 'fleurdelys', 'AI reverse sync dispatches xbw:form-changed');
 
-  // 15. Cultivation + Presence Cap (3) + Prototype Pollution Bridges
+  // 15. Gacha Slimming Cleanup + Legacy Chip Field Tolerance + Presence Cap (3) + Prototype Pollution Bridges
+  assert.equal(api.equipCoreChipToCharacter, undefined, 'Dead bridge equipCoreChipToCharacter is removed');
+  assert.equal(api.giftDessertToCharacter, undefined, 'Dead bridge giftDessertToCharacter is removed');
   assert.equal((await api.switchCharacterForm('__proto__', 'fleurdelys')).ok, false, 'switchCharacterForm rejects __proto__');
-  assert.equal((await api.equipCoreChipToCharacter('GUEST-CHAR-CARTETHYIA-001', 'constructor', 'atk')).ok, false, 'equipCoreChipToCharacter rejects constructor');
-  assert.equal((await api.giftDessertToCharacter('__proto__', '黄金松饼', 5, 5)).ok, false, 'giftDessertToCharacter rejects __proto__');
   assert.equal((await api.setCharacterPresence('$evil', true, 3)).ok, false, 'setCharacterPresence rejects $-prefixed key');
 
-  const chipRes = await api.equipCoreChipToCharacter('GUEST-CHAR-CARTETHYIA-001', '星海合金晶片', '攻击+18%');
-  assert.equal(chipRes.ok, true, 'equipCoreChipToCharacter succeeds atomically');
-  assert.equal(chipRes.remainingQuantity, 1, 'Deducts 1 chip from player inventory');
-  assert.equal(env.getStatData().角色状态['GUEST-CHAR-CARTETHYIA-001'].已装配晶片, '星海合金晶片（攻击+18%）');
+  // Legacy save compatibility: existing 已装配晶片 in stat_data must NOT crash AND must NOT render 核心晶片 badges
+  const legacyChipStat = structuredClone(env.getStatData());
+  legacyChipStat.角色状态['GUEST-CHAR-CARTETHYIA-001'].已装配晶片 = '  星海合金晶片（攻击+18%）  ';
+  env.setStatData(legacyChipStat);
+  env.emitEvent(env.mvuMock.events.VARIABLE_UPDATE_ENDED, { stat_data: legacyChipStat }, { stat_data: legacyChipStat });
+  await wait(40);
+  const legacyModels = api.getCharacterModels(env.getStatData());
+  assert.ok(legacyModels.some(m => m.id === 'GUEST-CHAR-CARTETHYIA-001'), 'getCharacterModels handles legacy 已装配晶片 without error');
+  assert.equal(api.getCharacterFormState('GUEST-CHAR-CARTETHYIA-001').ok, true, 'getCharacterFormState handles legacy 已装配晶片 without error');
+
   customRoot.dataset.characterId = 'GUEST-CHAR-CARTETHYIA-001';
   api.refreshStatusBars(env.getStatData(), { targetRoot: customRoot, forceRender: true });
   const chipStatusBadge = customRoot.querySelector('[data-field="equippedChipBadge"]');
   const chipActionBadge = customRoot.querySelector('[data-field="equippedChipActionBadge"]');
-  assert.equal(chipStatusBadge?.hidden, false, 'Status view shows equippedChipBadge');
-  assert.equal(chipActionBadge?.hidden, false, 'Actions/Profile view shows equippedChipActionBadge');
-  assert.ok(chipStatusBadge?.textContent.includes('星海合金晶片（攻击+18%）'));
+  assert.equal(chipStatusBadge, null, 'JS-built status view omits equippedChipBadge');
+  assert.equal(chipActionBadge, null, 'JS-built actions view omits equippedChipActionBadge');
+  const statusPaneEl = customRoot.querySelector('[data-xbw-pane="status"]');
+  assert.equal(statusPaneEl?.textContent.includes('核心晶片'), false, 'Status pane must NOT render 核心晶片 badge');
+  assert.equal(statusPaneEl?.textContent.includes('星海合金晶片'), false, 'Status pane must NOT render legacy chip text');
+  assert.equal(customRoot.textContent.includes('核心晶片'), false, 'Status bar must NOT render 核心晶片 badge');
+  assert.equal(customRoot.textContent.includes('星海合金晶片'), false, 'Status bar must NOT render legacy chip text');
 
-  const giftRes = await api.giftDessertToCharacter('GUEST-CHAR-CARTETHYIA-001', '黄金松饼', 50, 40);
-  assert.equal(giftRes.ok, true);
-  assert.equal(giftRes.remainingQuantity, 1, 'Deducts 1 dessert from player inventory');
-  assert.equal(giftRes.affection, 100, 'Affection clamps at 100');
-  assert.equal(giftRes.trust, 100, 'Trust clamps at 100');
+  // Also verify locked regex HTML template slots stay hidden and emptied even when legacy save has 已装配晶片
+  const statusBadgesHost = customRoot.querySelector('[data-xbw-pane="status"] .xbw-status-badges');
+  const legacyActionsView = customRoot.querySelector('[data-xbw-pane="status"] [data-xbw-role-view="actions"]');
+  assert.ok(statusBadgesHost && legacyActionsView, 'customRoot has intact status pane hosts');
+  const legacyChipDiv1 = env.doc.createElement('div');
+  legacyChipDiv1.className = 'xbw-status-chip-badge';
+  legacyChipDiv1.dataset.field = 'equippedChipBadge';
+  legacyChipDiv1.hidden = false;
+  legacyChipDiv1.textContent = '旧核心晶片残影';
+  statusBadgesHost.parentNode.insertBefore(legacyChipDiv1, statusBadgesHost.nextSibling);
+  const legacyChipDiv2 = env.doc.createElement('div');
+  legacyChipDiv2.className = 'xbw-status-chip-badge';
+  legacyChipDiv2.dataset.field = 'equippedChipActionBadge';
+  legacyChipDiv2.hidden = false;
+  legacyChipDiv2.textContent = '旧核心晶片残影';
+  legacyActionsView.insertBefore(legacyChipDiv2, legacyActionsView.firstChild);
+  api.refreshStatusBars(env.getStatData(), { targetRoot: customRoot, forceRender: true });
+  assert.equal(legacyChipDiv1.hidden, true, 'Locked regex equippedChipBadge stays hidden');
+  assert.equal(legacyChipDiv1.textContent, '', 'Locked regex equippedChipBadge is cleared');
+  assert.equal(legacyChipDiv2.hidden, true, 'Locked regex equippedChipActionBadge stays hidden');
+  assert.equal(legacyChipDiv2.textContent, '', 'Locked regex equippedChipActionBadge is cleared');
+  assert.equal(customRoot.textContent.includes('核心晶片'), false, 'Status bar still renders ZERO 核心晶片 text');
+  legacyChipDiv1.remove();
+  legacyChipDiv2.remove();
 
   // Current in-scene count in statData: ensure exactly 3 active (MIO, CARTETHYIA, PYRA) & standby (SENA, EUNIE), then test 4th blocked
   await api.setCharacterPresence('XB3-CHAR-SENA', false);
@@ -1932,7 +1959,96 @@ async function run() {
   assert.equal(remainingCardsAfterReset.some(c => Boolean(c.dataset.xbwAutoPreset)), false, 'Switching to custom clears auto-preset native cards');
   assert.equal(remainingCardsAfterReset.length, 2, 'Manually added native (Pyra) & custom (艾尔莎) cards survive custom-mode cleanup');
 
-  console.log('[test-console-ui] All 18 test suites passed!');
+  // 19. v0.20.3 Version Sync + 0008 Worldbook Prompt Slimming & Legacy Tolerance
+  const manifestJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
+  const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  const cardMetaJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/card.meta.json'), 'utf8'));
+  const zodSrc = fs.readFileSync(path.join(ROOT, 'src/scripts/03-Zod.js'), 'utf8');
+  const consoleSrcText = fs.readFileSync(CONSOLE_JS_PATH, 'utf8');
+  assert.equal(manifestJson.cardVersion, '0.20.3', 'manifest.json cardVersion bumped to 0.20.3');
+  assert.equal(manifestJson.packaging?.artifactBasename, 'XenobladeWorld-v0.20.3', 'manifest.json artifactBasename bumped to v0.20.3');
+  assert.equal(pkgJson.version, '0.20.3', 'package.json version bumped to 0.20.3');
+  assert.equal(cardMetaJson.dataMeta?.character_version, '0.20.3', 'card.meta.json character_version bumped to 0.20.3');
+  assert.ok(openingSrc.includes("const BUILD = '0.20.3';"), '01-XBW_Opening.js BUILD bumped to 0.20.3');
+  assert.equal(openingSrc.includes('3.0 抽卡'), false, '01-XBW_Opening.js removes stale 3.0 gacha copy');
+  assert.ok(consoleSrcText.includes("卡版本: '0.20.3'"), '02-XBW_Console.js fallback 卡版本 bumped to 0.20.3');
+  assert.equal(api.revision, 'v0.20.3-20261214', 'HOST.__XBW_CONSOLE__.revision bumped to v0.20.3-20261214');
+  assert.ok(zodSrc.includes("卡版本: z.string().prefault('0.20.3')"), '03-Zod.js 卡版本 bumped to 0.20.3');
+  assert.ok(zodSrc.includes('已装配晶片: 可选文本值.prefault('), '03-Zod.js keeps 已装配晶片 optional legacy field');
+
+  // Verify 0008_小手机与抽卡同步.md slimming: zero 核心晶片/equippedChip/已装配晶片, preserves 3 intros + multiform + <xbw_msg>/<xbw_call> + transfer rule
+  const wb0008Raw = fs.readFileSync(path.join(ROOT, 'src/worldbook/system/0008_小手机与抽卡同步.md'), 'utf8');
+  assert.equal(wb0008Raw.includes('核心晶片'), false, '0008 removes 核心晶片 references');
+  assert.equal(wb0008Raw.includes('equippedChip'), false, '0008 removes equippedChip references');
+  assert.equal(wb0008Raw.includes('已装配晶片'), false, '0008 removes 已装配晶片 references');
+  const compile0008 = template => {
+    const tokens = [];
+    const tagRe = /<%([_-]?)([\s\S]*?)([_-]?)%>/g;
+    let last = 0;
+    let m;
+    while ((m = tagRe.exec(template)) !== null) {
+      let lit = template.slice(last, m.index);
+      if (m[1] === '_') lit = lit.replace(/[ \t]+$/, '');
+      if (lit) tokens.push(`__out += ${JSON.stringify(lit)};`);
+      if (m[1] === '-' || m[2].startsWith('=')) tokens.push(`__out += String((${m[2].replace(/^=/, '').trim()}) ?? "");`);
+      else tokens.push(m[2]);
+      last = m.index + m[0].length;
+      if (m[3] === '_') {
+        const ws = template.slice(last).match(/^[ \t]*\r?\n/);
+        if (ws) last += ws[0].length;
+      }
+    }
+    if (last < template.length) tokens.push(`__out += ${JSON.stringify(template.slice(last))};`);
+    return new Function('SillyTavern', 'getvar', `let __out = "";\n${tokens.join('\n')}\nreturn __out;`);
+  };
+  const render0008Fn = compile0008(wb0008Raw);
+  const mockStat0008 = {
+    世界: { 时间点: '0001-01-03 10:00' },
+    角色状态: {
+      'XB2-BLADE-KOSMOS-001': { 显示名: 'KOS-MOS Re:', 当前形态: '标准武装', 当前在场: true, 生死状态: '存活', 已装配晶片: '星海合金晶片' },
+    },
+  };
+  const mockPhone0008 = {
+    syncToStoryEnabled: true,
+    mainlineInlineEnabled: true,
+    contacts: { 尼娅: { id: '尼娅', name: '尼娅' } },
+    pendingAwakenings: [
+      { id: 'XB2-BLADE-POPPI-QT', name: '花JD', element: '光', weapon: '钻头盾', sourceLabel: '核心水晶破茧', equippedChip: '旧晶片' },
+      { id: 'GUEST-CHAR-CARTETHYIA-001', name: '卡提希娅', element: '风', weapon: '迅刀', currentForm: '卡提希娅', availableForms: ['卡提希娅', '芙露德莉斯'], sourceLabel: '时空裂缝偶遇' },
+      { id: 'XB1-CHAR-MELIA-001', name: '梅里亚', element: '以太', weapon: '以太法杖', introType: '私信初识', sourceLabel: '私信初识' },
+    ],
+    deployedBladeProfiles: {
+      'XB2-BLADE-KOSMOS-001': { name: 'KOS-MOS Re:', element: '光', weapon: '以太加农炮', currentForm: '标准武装', equippedChip: '旧晶片' },
+    },
+    pendingStorySync: [
+      { id: 'tx1', kindLabel: '终端转账', text: '向尼娅转账 200 信用点' },
+    ],
+  };
+  const prevGlobalSt0008 = globalThis.SillyTavern;
+  let out0008 = '';
+  try {
+    globalThis.SillyTavern = {
+      getContext: () => ({
+        chat: [{ is_system: false, swipe_id: 0, variables: [{ stat_data: mockStat0008 }] }],
+        chatMetadata: { xbw_phone_state: mockPhone0008 },
+      }),
+    };
+    out0008 = render0008Fn(
+      globalThis.SillyTavern,
+      name => (name === 'xbw_phone_state' ? mockPhone0008 : mockStat0008),
+    );
+  } finally {
+    if (prevGlobalSt0008 === undefined) delete globalThis.SillyTavern;
+    else globalThis.SillyTavern = prevGlobalSt0008;
+  }
+  assert.ok(out0008.includes('[核心水晶破茧] 花JD'), '0008 renders 核心水晶破茧 intro');
+  assert.ok(out0008.includes('[时空裂缝偶遇] 卡提希娅') && out0008.includes('可切形态：卡提希娅/芙露德莉斯'), '0008 renders 时空裂缝偶遇 & dual-form sync');
+  assert.ok(out0008.includes('[私信初识] 梅里亚'), '0008 renders 私信初识 intro');
+  assert.ok(out0008.includes('<xbw_msg') && out0008.includes('<xbw_call'), '0008 preserves <xbw_msg> & <xbw_call>');
+  assert.ok(out0008.includes('/持有/_收支账本'), '0008 preserves terminal transfer anti-double-count rule');
+  assert.equal(out0008.includes('旧晶片') || out0008.includes('星海合金晶片'), false, '0008 rendered prompt ignores legacy chip fields');
+
+  console.log('[test-console-ui] All 19 test suites passed!');
 }
 
 run().catch(err => {
