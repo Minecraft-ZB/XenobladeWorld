@@ -14,7 +14,7 @@
     "extra_update_model"
   ],
   "paths": {
-    "originalReceivedPng": "../XenobladeWorld-v0.60.png",
+    "originalReceivedPng": "snapshot/XenobladeWorld-v0.60.png",
     "snapshotDir": "snapshot",
     "srcDir": "src",
     "distDir": "dist",
