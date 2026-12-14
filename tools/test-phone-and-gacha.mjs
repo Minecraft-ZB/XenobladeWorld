@@ -5487,6 +5487,110 @@ async function runTests() {
     sb.phone.destroy();
   });
 
+  // 55. v0.20.0-fix: Filter secondary guest form IDs everywhere (only 卡提希娅 selectable), opening rich metadata compat & preserved in-game dual-form switch
+  await check('v0200fix.secondaryGuestFormFilteredAndOpeningRichCompat', async () => {
+    const pollutedProfiles = [
+      { id: 'GUEST-CHAR-CARTETHYIA-001', name: '卡提希娅', identity: '异域来客·流浪骑士', faction: '异域来客', workId: 'guest' },
+      { id: 'GUEST-CHAR-FLEURDELYS-001', name: '芙露德莉斯', identity: '异域来客·风潮之王', faction: '异域来客', workId: 'guest' },
+      { id: 'XB2-CHAR-MYTHRA-001', name: '光', identity: '天之圣杯·光', faction: '主角一行', workId: 'xb2' },
+      { id: 'XB2-CHAR-PNEUMA-001', name: '佩涅玛', identity: '天之圣杯·觉醒态', faction: '主角一行', workId: 'xb2' },
+    ];
+    const sb = createPhoneSandbox({
+      profiles: pollutedProfiles,
+      initialPhoneMeta: {
+        contacts: {
+          'GUEST-CHAR-FLEURDELYS-001': { id: 'GUEST-CHAR-FLEURDELYS-001', name: '芙露德莉斯', identity: '旧误加条目', workId: 'xb2' },
+        },
+        chats: {
+          'GUEST-CHAR-FLEURDELYS-001': { messages: [{ id: 'old1', sender: 'GUEST-CHAR-FLEURDELYS-001', senderName: '芙露德莉斯', text: '旧消息延续', seqId: 1 }], unread: 1, lastActive: 10 },
+        },
+        groups: {},
+      },
+    });
+    sb.ctx.chatMetadata.variables = { stat_data: sb.statData };
+    // Simulate Console __XBW_GUEST_REGISTRY__ exporting wbPairId on both forms
+    sb.win.__XBW_GUEST_REGISTRY__ = {
+      'GUEST-CHAR-CARTETHYIA-001': {
+        id: 'GUEST-CHAR-CARTETHYIA-001',
+        name: '卡提希娅',
+        defaultFormId: 'cartethyia',
+        forms: {
+          cartethyia: { formId: 'cartethyia', displayName: '卡提希娅', title: '流浪骑士', wbPairId: 'GUEST-CHAR-CARTETHYIA-001', combatPower: 'T2 城市毁灭级·巅峰', avatarUrl: 'https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp' },
+          fleurdelys: { formId: 'fleurdelys', displayName: '芙露德莉斯', title: '风潮之王', wbPairId: 'GUEST-CHAR-FLEURDELYS-001', combatPower: 'T1- 区域改写级', avatarUrl: 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp' },
+        },
+      },
+    };
+    sb.phone.openPhone('contacts');
+
+    // 1. Secondary form check & canonical migration (no Mythra/Pneuma collateral impact)
+    assert.equal(sb.phone.isSecondaryGuestFormId('GUEST-CHAR-FLEURDELYS-001'), true);
+    assert.equal(sb.phone.isSecondaryGuestFormId('GUEST-CHAR-CARTETHYIA-001'), false);
+    assert.equal(sb.phone.isSecondaryGuestFormId('XB2-CHAR-MYTHRA-001'), false);
+    assert.equal(sb.phone.isSecondaryGuestFormId('XB2-CHAR-PNEUMA-001'), false);
+    assert.deepEqual(Object.keys(sb.phone.getState().contacts), ['GUEST-CHAR-CARTETHYIA-001'], 'legacy secondary guest contact must auto-merge into primary ID');
+    assert.equal(sb.phone.getState().chats['GUEST-CHAR-CARTETHYIA-001'].messages.length, 1);
+
+    // 2. getAllWorldbookCharacters & Contacts search omit GUEST-CHAR-FLEURDELYS-001, keep only 卡提希娅
+    const wbAll = sb.phone.getAllWorldbookCharacters();
+    assert.equal(wbAll.some(p => p.id === 'GUEST-CHAR-FLEURDELYS-001'), false, 'getAllWorldbookCharacters must strictly filter out GUEST-CHAR-FLEURDELYS-001');
+    assert.equal(wbAll.some(p => p.id === 'GUEST-CHAR-CARTETHYIA-001' && p.name === '卡提希娅'), true);
+    assert.equal(wbAll.some(p => p.id === 'XB2-CHAR-MYTHRA-001'), true);
+
+    // 3. Contacts discovery & search UI never render 芙露德莉斯 as a separate addable contact
+    sb.statData.角色状态['GUEST-CHAR-FLEURDELYS-001'] = { 显示名: '芙露德莉斯', 好感度: 50 };
+    sb.phone.openPhone('contacts');
+    const ov = sb.doc.getElementById('xbw-phone-overlay');
+    const searchInputs = ov.querySelectorAll('.xbw-p-flush-search input');
+    assert.ok(searchInputs.length >= 1);
+    searchInputs[0].value = '芙露德莉斯';
+    searchInputs[0].dispatchEvent({ type: 'input', target: searchInputs[0] });
+    assert.equal(ov.querySelectorAll('.xbw-p-flat-row .xbw-p-item-name').some(n => n.textContent.includes('芙露德莉斯 ·')), false, 'worldbook contact search must NOT expose 芙露德莉斯 as second role');
+
+    // 4. Pool 3 origin_hero never pulls GUEST-CHAR-FLEURDELYS-001 (even with 100 shards & deterministic rng)
+    sb.statData.持有.硬通货.起源碎片 = 120;
+    sb.phone.syncInventoryFromMvu();
+    for (let i = 0; i < 6; i += 1) {
+      const r = sb.phone.rollSingleResonance({ crystalType: 'legendary', poolMode: 'origin_hero', rng: () => 0.01 });
+      if (r.ok && r.result) {
+        assert.notEqual(r.result.id, 'GUEST-CHAR-FLEURDELYS-001', 'Pool 3 must never summon secondary form GUEST-CHAR-FLEURDELYS-001');
+      }
+    }
+
+    // 5. Opening guest metadata with rich affection/trust/relation/meetReason fields triggers starter dedup & breakthrough
+    delete sb.statData.角色状态['GUEST-CHAR-FLEURDELYS-001'];
+    sb.win.__XBW_CONSOLE__.getOpeningGuestSelections = () => ({}); // empty wrapper must fall back to chatMetadata!
+    sb.ctx.chatMetadata.xbw_opening_guest_v1 = {
+      'GUEST-CHAR-CARTETHYIA-001': {
+        mode: 'starter',
+        initialForm: 'cartethyia',
+        affection: 68,
+        trust: 75,
+        relation: '并肩脱险的战友',
+        meetReason: '在古拉草原时空裂缝处携手击退强敌',
+      },
+    };
+    const openingSt = sb.phone.getOpeningGuestStatus('GUEST-CHAR-CARTETHYIA-001');
+    assert.equal(openingSt.isStarter, true);
+    assert.equal(openingSt.isOwned, true);
+    assert.equal(openingSt.affection, 68);
+    assert.equal(openingSt.trust, 75);
+    assert.equal(openingSt.relation, '并肩脱险的战友');
+    assert.ok(openingSt.meetReason.includes('古拉草原'));
+    const btOnStarter = sb.phone.rollSingleResonance({ crystalType: 'legendary', poolMode: 'guest_limited', rng: () => 0.01 });
+    assert.equal(btOnStarter.ok, true);
+    assert.equal(btOnStarter.result.isGuestBreakthrough, true, 'starter with rich fields must convert duplicate Pool 2 hit to breakthrough');
+
+    // 6. Preserved in-game dual-form switch + single-session continuity
+    sb.statData.角色状态['GUEST-CHAR-CARTETHYIA-001'] = { 显示名: '卡提希娅', 当前形态: 'cartethyia', 当前在场: true, 好感度: 68 };
+    sb.phone.openPhoneToChat('dm:GUEST-CHAR-CARTETHYIA-001');
+    const swRes = await sb.phone.switchCharacterForm('GUEST-CHAR-CARTETHYIA-001', 'fleurdelys');
+    assert.equal(swRes.ok, true);
+    assert.equal(swRes.displayName, '芙露德莉斯');
+    assert.deepEqual(Object.keys(sb.phone.getState().contacts), ['GUEST-CHAR-CARTETHYIA-001']);
+    assert.equal(sb.phone.getState().chats['GUEST-CHAR-CARTETHYIA-001'].messages.length, 1);
+    sb.phone.destroy();
+  });
+
   console.log(`\nALL ${results.length} PHONE & GACHA V0.20.0 TESTS PASSED.`);
 }
 
