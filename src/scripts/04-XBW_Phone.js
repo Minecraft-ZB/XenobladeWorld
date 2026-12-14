@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.20.2';
+  const BUILD = '0.20.3';
   const FLOATING_BALL_ID = 'xbw-phone-ball';
   const TOOL_UNWRAP_STATE_KEY = '__XBW_PHONE_TOOLCALL_UNWRAP_STATE__';
   const PHONE_REQ_MARKER = '[XBW_PHONE_REQ]';
@@ -66,69 +66,44 @@
     return '信用点';
   }
 
+  const GACHA_CONFIG = Object.freeze({
+    currency: '起源碎片',
+    singleShardCost: 1,
+    tenShardCost: 10,
+    baseCharRate: 0.12,
+    hardPity: 20,
+    failCreditReward: 200,
+    dupSrCreditReward: 1200,
+    dupSsrCreditReward: 2000,
+    wishHitChance: 0.55,
+  });
+
   const GACHA_UI_ASSETS = Object.freeze({
     altarBg: 'https://pic.91qubaobao.com/i/QKEsAd4cnCFE.webp',
     crystals: Object.freeze({
-      common: 'https://pic.91qubaobao.com/i/d1idWPPPesLn.webp',
-      rare: 'https://pic.91qubaobao.com/i/0NDqSJ9Mnvsf.webp',
-      legendary: 'https://pic.91qubaobao.com/i/5hQyjK94z43q.webp',
       origin: 'https://pic.91qubaobao.com/i/h56LMgSkhrJW.webp',
     }),
     rewards: Object.freeze({
-      booster_bravery: 'https://pic.91qubaobao.com/i/4AoNdKHV8X7E.webp',
-      booster_truth: 'https://pic.91qubaobao.com/i/XA807jd5kkFI.webp',
-      booster_compassion: 'https://pic.91qubaobao.com/i/3fgp8yq5p5jT.webp',
-      booster_justice: 'https://pic.91qubaobao.com/i/YwowGN2d6pES.webp',
-      core_chip: 'https://pic.91qubaobao.com/i/Bbye5utzG8gM.webp',
-      pouch_gift: 'https://pic.91qubaobao.com/i/5UYtZjX5M0dJ.webp',
-      starlight: 'https://pic.91qubaobao.com/i/Zbv06PT1ZLBx.webp',
       common_crest: 'https://pic.91qubaobao.com/i/Pwv997RE3r6e.webp',
       ssr_crest: 'https://pic.91qubaobao.com/i/yG8RhkncvODx.webp',
     }),
   });
 
-  const CRYSTAL_TYPES = Object.freeze({
-    common: Object.freeze({
-      id: 'common',
-      itemName: '普通核心水晶',
-      label: '标准同调（普通水晶 / 1 碎片）',
-      shortLabel: '普通同调',
-      shardCost: 1,
-      starlightPerPull: 1,
-      multiplier: 1.0,
-      pityPoints: 5,
-      baseRareChance: 0.06,
-      color: '#60a5fa',
-      iconUrl: GACHA_UI_ASSETS.crystals.common,
-      desc: '优先消耗背包「普通核心水晶 ×1」，不足时消耗 1 枚起源碎片，赠 +1 星辉。',
+  const GACHA_POOL_CONFIG = Object.freeze({
+    guest_limited: Object.freeze({
+      id: 'guest_limited',
+      title: '异域双形态UP',
+      sub: '卡提希娅 ⇄ 芙露德莉斯',
     }),
-    rare: Object.freeze({
-      id: 'rare',
-      itemName: '稀有核心水晶',
-      label: '精粹同调（稀有水晶 / 3 碎片）',
-      shortLabel: '稀有同调',
-      shardCost: 3,
-      starlightPerPull: 3,
-      multiplier: 1.5,
-      pityPoints: 25,
-      baseRareChance: 0.18,
-      color: '#38bdf8',
-      iconUrl: GACHA_UI_ASSETS.crystals.rare,
-      desc: '优先消耗背包「稀有核心水晶 ×1」，不足时消耗 3 枚起源碎片，赠 +3 星辉。',
+    origin_hero: Object.freeze({
+      id: 'origin_hero',
+      title: '时空结缘池',
+      sub: '全7作未入队人物',
     }),
-    legendary: Object.freeze({
-      id: 'legendary',
-      itemName: '史诗核心水晶',
-      label: '史诗同调（史诗水晶 / 5 碎片）',
-      shortLabel: '史诗同调',
-      shardCost: 5,
-      starlightPerPull: 5,
-      multiplier: 3.0,
-      pityPoints: 50,
-      baseRareChance: 0.36,
-      color: '#fbbf24',
-      iconUrl: GACHA_UI_ASSETS.crystals.legendary,
-      desc: '优先消耗背包「史诗核心水晶 ×1」，不足时消耗 5 枚起源碎片，高阶出率大幅提升，赠 +5 星辉。',
+    alrest_blade: Object.freeze({
+      id: 'alrest_blade',
+      title: '阿尔斯特22异刃',
+      sub: '22位稀有异刃',
     }),
   });
 
@@ -243,181 +218,7 @@
     }),
   });
 
-  const WORK_NATIVE_POOL_CONFIG = Object.freeze({
-    xb2: Object.freeze({
-      id: 'xb2',
-      title: '核心水晶同调',
-      sub: '22位XB2稀有异刃 + 核心晶片 + 甜点',
-      useRareBlades: true,
-      bannerHint: '阿尔斯特标准核心水晶同调：22 位稀有异刃与实战晶片甜点。',
-    }),
-    torna: Object.freeze({
-      id: 'torna',
-      title: '核心水晶同调（伊拉）',
-      sub: '22位稀有异刃 + 古伊拉装备晶片',
-      useRareBlades: true,
-      bannerHint: '五百年前伊拉王国古法同调：可抽取 22 位阿尔斯特稀有异刃与战备武装。',
-    }),
-    xb1: Object.freeze({
-      id: 'xb1',
-      title: '以太结晶熔炼',
-      sub: '巨神界稀有武装 + 晶片 + 秘境信物',
-      useRareBlades: false,
-      bannerHint: '巨神界以太熔炼工坊：产出适配本作的稀有装备、核心晶片、羁绊礼物与秘境奇遇信物。',
-    }),
-    fc: Object.freeze({
-      id: 'fc',
-      title: '皇都以太工坊',
-      sub: '巨神肩海恩塔武装 + 晶片 + 秘境信物',
-      useRareBlades: false,
-      bannerHint: '格兰德尔皇都以太工坊：精炼海恩塔与诺彭测绘稀有武装、核心晶片及秘境手信。',
-    }),
-    xb3: Object.freeze({
-      id: 'xb3',
-      title: '起源残响共鸣',
-      sub: '艾欧尼翁稀有武装 + 晶片 + 秘境信物',
-      useRareBlades: false,
-      bannerHint: '艾欧尼翁起源残响共鸣：解析衔尾蛇武装、铁巨神核心晶片、营地料理与秘境信物。',
-    }),
-    xbx: Object.freeze({
-      id: 'xbx',
-      title: '米拉遗物解析',
-      sub: 'BLADE精密武装 + 晶片 + 秘境信物',
-      useRareBlades: false,
-      bannerHint: 'NLA 米拉遗物解析台：破译高能精密武器、核心强化晶片、地球风味补给与秘境探针密钥。',
-    }),
-    fr: Object.freeze({
-      id: 'fr',
-      title: '起源碎片调律',
-      sub: '解放者史诗武装 + 晶片 + 秘境信物',
-      useRareBlades: false,
-      bannerHint: '中央地区解放者工坊调律：打造稀有解放者武装、高阶核心晶片与时空秘境信物。',
-    }),
-  });
-
-  const EPIC_WORK_EQUIPMENT_CATALOG = Object.freeze({
-    xb1: Object.freeze([
-      Object.freeze({ id: 'eq_xb1_monado_gauntlet', name: '莫纳德共振护臂', quality: 'SSR', slot: '防具', type: '防具', value: 2600, epic: true, ssr: true, desc: '以9号殖民地以太研究技术复刻的莫纳德能量导流护臂，大幅提升预知闪避与输出。', effects: { 以太增幅: '+30%', 格挡减伤: '+14%' } }),
-      Object.freeze({ id: 'eq_xb1_mechon_blade', name: '机神界超导光剑', quality: '史诗', slot: '主武器', type: '武器', value: 1950, epic: true, ssr: false, desc: '经纯净以太重铸的机神界精密合金剑刃，对装甲目标造成穿透伤害。', effects: { 攻击增幅: '+26%', 破甲率: '+12%' } }),
-      Object.freeze({ id: 'eq_xb1_colony_scope', name: '9号殖民地精密瞄准镜', quality: '稀有', slot: '饰品', type: '饰品', value: 1120, epic: false, ssr: false, desc: '防卫队工坊出品的战术观测护目镜，稳定提升会心与命中。', effects: { 暴击率: '+10%', 命中率: '+15%' } }),
-    ]),
-    xb2: Object.freeze([
-      Object.freeze({ id: 'eq_xb2_aegis_bracer', name: '天之圣杯共鸣护臂', quality: 'SSR', slot: '饰品', type: '饰品', value: 2800, epic: true, ssr: true, desc: '铭刻翡翠微光的古老以太导流腕甲，大幅缩短御刃者与异刃武技联动冷却。', effects: { 必杀增幅: '+32%', 武技充能: '+15%' } }),
-      Object.freeze({ id: 'eq_xb2_ardain_saber', name: '斯佩比亚禁卫礼剑', quality: '史诗', slot: '主武器', type: '武器', value: 1900, epic: true, ssr: false, desc: '斯佩比亚皇室工坊锻造的高纯度以太导流佩剑，攻防兼备。', effects: { 攻击增幅: '+24%', 格挡率: '+10%' } }),
-    ]),
-    torna: Object.freeze([
-      Object.freeze({ id: 'eq_torna_royal_blade', name: '伊拉古王室礼剑', quality: 'SSR', slot: '主武器', type: '武器', value: 2700, epic: true, ssr: true, desc: '五百年前伊拉盛世锻造的双人连携仪剑，完美契合御刃者与异刃轮换战术。', effects: { 连携伤害: '+30%', 切换冷却: '-18%' } }),
-      Object.freeze({ id: 'eq_torna_crest', name: '苍星御刃者圣徽', quality: '史诗', slot: '饰品', type: '饰品', value: 1850, epic: true, ssr: false, desc: '伊拉佣兵与骑士团传承的守护纹章。', effects: { 全队韧性: '+18%', 以太输出: '+20%' } }),
-    ]),
-    xb3: Object.freeze([
-      Object.freeze({ id: 'eq_xb3_ouroboros_band', name: '衔尾蛇共鸣腕轮', quality: 'SSR', slot: '饰品', type: '饰品', value: 2750, epic: true, ssr: true, desc: '泛着翠蓝交织微光的起源共鸣腕轮，令小队战技衔接如行云流水。', effects: { 战技倍率: '+30%', 连锁充能: '+16%' } }),
-      Object.freeze({ id: 'eq_xb3_ferronis_edge', name: '铁巨神炉心重剑', quality: '史诗', slot: '主武器', type: '武器', value: 1980, epic: true, ssr: false, desc: '由都市工兵团以高纯度以太炉心零件重铸的破阵巨刃。', effects: { 攻击增幅: '+26%', 破防概率: '+14%' } }),
-      Object.freeze({ id: 'eq_xb3_city_belt', name: '都市解放者战术腰带', quality: '稀有', slot: '防具', type: '防具', value: 1180, epic: false, ssr: false, desc: '兼顾机动与急救携行的都市制式武装配件。', effects: { 防御提升: '+14%', 行动速度: '+10%' } }),
-    ]),
-    xbx: Object.freeze([
-      Object.freeze({ id: 'eq_xbx_blade_rifle', name: 'BLADE 试作高能步枪', quality: 'SSR', slot: '主武器', type: '武器', value: 2800, epic: true, ssr: true, desc: '搭载米拉未知矿物聚能芯的尖端远程武装，火力贯通重甲。', effects: { 远程火力: '+32%', 暴击伤害: '+22%' } }),
-      Object.freeze({ id: 'eq_xbx_whale_core', name: '白鲸号纳米防御核心', quality: '史诗', slot: '防具', type: '防具', value: 1960, epic: true, ssr: false, desc: '从坠毁生命舱回收的军规级纳米护盾模块。', effects: { 护盾上限: '+28%', 全属性抗性: '+12%' } }),
-      Object.freeze({ id: 'eq_xbx_fn_visor', name: 'FrontierNav 勘探目镜', quality: '稀有', slot: '饰品', type: '饰品', value: 1150, epic: false, ssr: false, desc: '实时标注米拉地形风险与矿脉反应的战术目镜。', effects: { 探测效率: '+25%', 闪避率: '+10%' } }),
-    ]),
-    fc: Object.freeze([
-      Object.freeze({ id: 'eq_fc_high_entia_staff', name: '海恩塔皇室以太权杖', quality: 'SSR', slot: '主武器', type: '武器', value: 2650, epic: true, ssr: true, desc: '修复旧皇都以太通道时出土的古代海恩塔仪仗权杖，以太纯度极高。', effects: { 以太输出: '+30%', 治疗增幅: '+18%' } }),
-      Object.freeze({ id: 'eq_fc_gran_charm', name: '格兰德尔复兴工匠护符', quality: '史诗', slot: '饰品', type: '饰品', value: 1780, epic: true, ssr: false, desc: '海恩塔与诺彭测绘团共同打造的守望护符。', effects: { 异常抗性: '+22%', 战技回复: '+12%' } }),
-    ]),
-    fr: Object.freeze([
-      Object.freeze({ id: 'eq_fr_liberator_gauntlet', name: '解放者星海拳套', quality: 'SSR', slot: '主武器', type: '武器', value: 2720, epic: true, ssr: true, desc: '凝聚起源碎片微光的重击格斗甲，一击可粉碎高强度能量障壁。', effects: { 近战爆发: '+30%', 破盾效率: '+20%' } }),
-      Object.freeze({ id: 'eq_fr_rift_cloak', name: '起源裂隙稳态披风', quality: '史诗', slot: '防具', type: '防具', value: 1860, epic: true, ssr: false, desc: '能抵御中央地区异常以太乱流的特殊织物战袍。', effects: { 以太抗性: '+20%', 敏捷度: '+14%' } }),
-    ]),
-  });
-
-  const WORK_ADVENTURE_TOKENS = Object.freeze({
-    xb1: Object.freeze({ name: '巨神脚秘境观测信物', desc: '标记着巨神界隐秘以太矿洞坐标的古老罗盘，可用于探索或赠予同伴触发奇遇。', quality: '稀有' }),
-    xb2: Object.freeze({ name: '云海沉船遗宝信物', desc: '记载未知云海沉船航标的诺彭秘传海图，适合与打捞伙伴一同探寻秘境。', quality: '稀有' }),
-    torna: Object.freeze({ name: '古伊拉隐修院秘钥', desc: '刻有伊拉古老纹章的铜钥，开启荒原秘境遗迹的凭证。', quality: '稀有' }),
-    xb3: Object.freeze({ name: '艾欧尼翁秘境休止符信物', desc: '封印着旧时代记忆回响的蓝色以太结晶牌，能在休息点引出隐秘往事。', quality: '稀有' }),
-    xbx: Object.freeze({ name: '米拉未知遗迹勘探密钥', desc: '白鲸号数据库解锁的高危秘境通行芯片，标明了珍稀矿物与秘境坐标。', quality: '稀有' }),
-    fc: Object.freeze({ name: '旧皇都星穹秘境印章', desc: '海恩塔先祖留下的密室信物，指引前往巨神肩隐秘观星台的路径。', quality: '稀有' }),
-    fr: Object.freeze({ name: '中央裂隙奇遇信标', desc: '稳定记录了高地时空裂隙频率的微型信标，可触发隐藏秘境探索。', quality: '稀有' }),
-  });
-
-  const CREDIT_CRYSTAL_SHOP = Object.freeze([
-    Object.freeze({ id: 'credit_common_crystal', itemName: '普通核心水晶', title: '普通核心水晶 ×1', creditCost: 300, chapterLimit: 5, quality: '优良', iconUrl: GACHA_UI_ASSETS.crystals.common, desc: '阿伐利缇亚/地区商会特供基础核心水晶（每章限购 5 枚），消耗信用点直接入包。' }),
-    Object.freeze({ id: 'credit_rare_crystal', itemName: '稀有核心水晶', title: '稀有核心水晶 ×1', creditCost: 900, chapterLimit: 3, quality: '稀有', iconUrl: GACHA_UI_ASSETS.crystals.rare, desc: '高纯度精粹核心水晶（每章限购 3 枚），大幅提升稀有同调与异域共鸣概率。' }),
-    Object.freeze({ id: 'credit_legendary_crystal', itemName: '史诗核心水晶', title: '史诗核心水晶 ×1', creditCost: 2200, chapterLimit: 1, quality: '史诗', iconUrl: GACHA_UI_ASSETS.crystals.legendary, desc: '商会压箱底珍藏的辉金史诗水晶（每章限购 1 枚），花掉冒险积蓄的绝佳去处！' }),
-  ]);
-
-  const IDEA_BOOSTERS = Object.freeze({
-    bravery: Object.freeze({
-      id: 'bravery',
-      itemName: '勇气增幅器',
-      label: '勇气',
-      elements: ['火', '水'],
-      color: '#f97316',
-      iconUrl: GACHA_UI_ASSETS.rewards.booster_bravery,
-      desc: '倾向火 / 水属性异刃',
-    }),
-    truth: Object.freeze({
-      id: 'truth',
-      itemName: '诚实增幅器',
-      label: '诚实',
-      elements: ['风', '雷'],
-      color: '#22c55e',
-      iconUrl: GACHA_UI_ASSETS.rewards.booster_truth,
-      desc: '倾向风 / 雷属性异刃',
-    }),
-    compassion: Object.freeze({
-      id: 'compassion',
-      itemName: '慈悲增幅器',
-      label: '慈悲',
-      elements: ['地', '冰'],
-      color: '#38bdf8',
-      iconUrl: GACHA_UI_ASSETS.rewards.booster_compassion,
-      desc: '倾向地 / 冰属性异刃',
-    }),
-    justice: Object.freeze({
-      id: 'justice',
-      itemName: '正义增幅器',
-      label: '正义',
-      elements: ['光', '暗'],
-      color: '#a855f7',
-      iconUrl: GACHA_UI_ASSETS.rewards.booster_justice,
-      desc: '倾向光 / 暗属性异刃（狙击 KOS-MOS / T-elos 推荐）',
-    }),
-  });
-
-  const CORE_CHIP_REWARD_CATALOG = Object.freeze([
-    Object.freeze({ id: 'chip_resonance', name: '以太共振晶片', quality: '史诗', type: '晶片', slot: '主武器', value: 1800, desc: '蕴含高纯度阿尔斯特以太波动的锻造晶片，可全面增强异刃武器输出。', effects: { 攻击增幅: '+28%', 暴击率: '+8%' }, epic: true }),
-    Object.freeze({ id: 'chip_starlight', name: '星海合金晶片', quality: '史诗', type: '晶片', slot: '主武器', value: 1650, desc: '以云海深层稀有星辰矿铸就的高阶核心晶片，稳定提高防御与招架。', effects: { 攻击增幅: '+22%', 格挡率: '+12%' }, epic: true }),
-    Object.freeze({ id: 'chip_moonlight', name: '月光结晶晶片', quality: '稀有', type: '晶片', slot: '主武器', value: 920, desc: '折射苍白月华的精良结晶晶片，提升以太武技流转速度。', effects: { 攻击增幅: '+15%', 武技充能: '+10%' }, epic: false }),
-    Object.freeze({ id: 'chip_ancient', name: '太古核心晶片', quality: '稀有', type: '晶片', slot: '主武器', value: 980, desc: '自沉没巨神兽残骸回收的古老核心晶片，兼顾稳定与耐久。', effects: { 攻击增幅: '+16%', 以太抗性: '+10%' }, epic: false }),
-  ]);
-
-  const POUCH_GIFT_REWARD_CATALOG = Object.freeze([
-    Object.freeze({ id: 'gift_cloud_puff', name: '蜜糖云海泡芙', quality: '史诗', type: '消耗品', slot: '随身', value: 780, desc: '诺彭名厨特制双层奶油泡芙，赠予队友或食用可大幅提升信赖度与心情。', effects: { 信赖回馈: '+18', 武技恢复: '+0.4/s' }, epic: true }),
-    Object.freeze({ id: 'gift_lava_fish', name: '熔岩香料烤鱼', quality: '稀有', type: '消耗品', slot: '随身', value: 520, desc: '莫尔斯火岩慢烤的香酥云海鱼，咸香提神，全队斗志昂扬。', effects: { 信赖回馈: '+12', 攻击士气: '+10%' }, epic: false }),
-    Object.freeze({ id: 'gift_star_tea', name: '星露花茶', quality: '稀有', type: '消耗品', slot: '随身', value: 560, desc: '以古拉高山晨露冲泡的清雅花茶，最适合与异刃和同伴共饮小憩。', effects: { 信赖回馈: '+14', 必杀充能: '+0.3/s' }, epic: false }),
-  ]);
-
-  const STARLIGHT_SHOP_CATALOG = Object.freeze([
-    Object.freeze({ id: 'ssr_kosmos', kind: 'blade', bladeId: 'XB2-BLADE-KOSMOS-001', title: 'KOS-MOS Re:（SSR·传说）', cost: 120, desc: '自选直兑光属性传说仿生异刃，立即入图鉴并支持写入状态栏' }),
-    Object.freeze({ id: 'ssr_telos', kind: 'blade', bladeId: 'XB2-BLADE-TELOS-001', title: 'T-elos Re:（SSR·传说）', cost: 120, desc: '自选直兑暗属性传说狂战御姐，立即入图鉴并支持写入状态栏' }),
-    Object.freeze({ id: 'sr_select', kind: 'sr_select', title: '自选未拥有 SR 稀有异刃', cost: 60, desc: '从尚未唤醒的 20 位阿尔斯特稀有异刃中任选 1 位直接同调' }),
-    Object.freeze({ id: 'booster_bundle', kind: 'booster_bundle', title: '四系增幅器全套礼包', cost: 12, desc: '勇气/诚实/慈悲/正义增幅器各 +2，同步写入 MVU 背包' }),
-    Object.freeze({ id: 'epic_core_chip', kind: 'epic_chip', title: '史诗以太核心晶片', cost: 15, desc: '兑换 1 枚史诗品质以太共振/星海合金晶片，直入 MVU 背包' }),
-    Object.freeze({ id: 'nopon_gift_box', kind: 'pouch_gift', title: '诺彭信赖甜点礼盒', cost: 10, desc: '兑换精选「蜜糖云海泡芙」甜点礼盒，直入 MVU 背包' }),
-  ]);
-
-  const ELEMENT_COLORS = Object.freeze({
-    火: '#f97316',
-    水: '#38bdf8',
-    风: '#34d399',
-    雷: '#facc15',
-    地: '#d97706',
-    冰: '#67e8f9',
-    光: '#fde047',
-    暗: '#a855f7',
-  });
-
-  // 5-group save seed table (mirrors XB2's 5 save groups with starter pity buckets & varied weights)
+  // 5-group save seed table (mirrors XB2's 5 save groups with starter weights)
   const SAVE_SEED_GROUPS = Object.freeze([
     { code: 'A', label: 'A 组（风地倾向）', pityBucket: ['XB2-BLADE-AGATE-001', 'XB2-BLADE-GODFREY-001', 'XB2-BLADE-BOREAS-001'], bonusElements: ['风', '地'] },
     { code: 'B', label: 'B 组（冰暗倾向）', pityBucket: ['XB2-BLADE-PERUN-001', 'XB2-BLADE-PERCEVAL-001', 'XB2-BLADE-ADENINE-001'], bonusElements: ['冰', '暗'] },
@@ -718,11 +519,6 @@
 
   const RARE_BLADE_BY_ID = Object.freeze(Object.fromEntries(RARE_BLADE_POOL.map(b => [b.id, b])));
 
-  const COMMON_BLADE_PREFIXES = ['苍风', '赤岩', '碧流', '紫雷', '白霜', '曜光', '幽影', '银刃', '青穹', '赤岚'];
-  const COMMON_BLADE_SUFFIXES = ['卫士', '斥候', '术师', '猎手', '轻骑', '守望', '行者', '游侠'];
-  const COMMON_WEAPONS = ['巨斧', '巨枪', '以太加农炮', '格斗爪', '盾锤', '异刃刀', '比特球', '双环'];
-  const COMMON_ELEMENTS = ['火', '水', '风', '雷', '地', '冰', '光', '暗'];
-
   // =========================================================================
   // 2. BUILT-IN 24 XENOBLADE Q-STYLE STICKERS (Transparent WebP + SVG Fallback)
   // =========================================================================
@@ -772,11 +568,11 @@
         },
         {
           id: 'seed-xb2-2', board: '核心水晶传闻', region: '阿伐利缇亚商会',
-          author: '老牌打捞员阿杰', title: '【科普】听说同调核心水晶时配增幅器真的会影响属性？',
-          body: '昨天在甲板酒馆听行家聊，用正义增幅器容易出光暗异刃，勇气偏向火水，普通水晶也能叠保底。不过真正罕见的传说级异刃，还得看史诗水晶和御刃者的运气。',
+          author: '老牌打捞员阿杰', title: '【科普】听说御刃者唤醒稀有异刃全看共鸣资质？',
+          body: '昨天在甲板酒馆听行家聊，普通人和御刃者接触核心水晶的反应截然不同。真正传说级的异刃，往往在最意想不到的共鸣瞬间现身。',
           time: '12分钟前', likes: 34,
           comments: [
-            { author: '托里格铁匠铺学徒', roleId: '', text: '难怪我一口气开了五颗普通水晶全是大众脸斧头兵……早知道攒增幅器了！' },
+            { author: '托里格铁匠铺学徒', roleId: '', text: '怪不得我摸了半天只有光点一闪而过……还是老老实实攒信用点吧！' },
           ],
         },
       ],
@@ -1037,7 +833,7 @@
           summary: '最近八十级巨兽频频逼近主干道，小商队需雇佣可靠御刃者与异刃护送药材进镇。',
           stages: ['阶段一：与商队负责人碰头核对货车清单', '阶段二：沿途避开暴躁巨兽巡逻带并驱逐狼群', '阶段三：安全送达托里格镇东门药铺'],
           rewardGold: 520,
-          rewardItems: [{ name: '蜜糖云海泡芙', qty: 1, quality: '史诗', type: '消耗品', desc: '诺彭商会犒劳护卫队长的特制点心。' }],
+          rewardItems: [{ name: '托里格药草补给盒', qty: 1, quality: '稀有', type: '消耗品', desc: '托里格药铺配发的随身急救草药补给。' }],
         },
         {
           id: 'bty_xb2_uraya_ore',
@@ -1048,7 +844,7 @@
           summary: '佣兵团铁匠铺急需夜光矿晶修补防具，需深入幽暗洞穴采集并带回样本。',
           stages: ['阶段一：接领矿袋与采集坐标前往英维迪亚洞窟', '阶段二：突破守矿魔物封锁并采足高纯度矿晶', '阶段三：送回佣兵团后勤处核销结算'],
           rewardGold: 820,
-          rewardItems: [{ name: '月光结晶晶片', qty: 1, quality: '稀有', type: '晶片', desc: '可装填在异刃武器上的精良核心晶片。' }],
+          rewardItems: [{ name: '英维迪亚夜光矿晶', qty: 1, quality: '稀有', type: '素材', desc: '腹地洞穴出产的高纯度夜光矿晶样本。' }],
         },
         {
           id: 'bty_xb2_smuggle_check',
@@ -1059,7 +855,7 @@
           summary: '港口近期疑似混入来历不明的非法以太结晶箱，需协助调查幕后走私渠道。',
           stages: ['阶段一：潜入或持证排查港口可疑货栈记录', '阶段二：拦截走私接头人并查扣违禁晶箱', '阶段三：向港务委托人提交证据清单'],
           rewardGold: 1180,
-          rewardItems: [{ name: '以太共振晶片', qty: 1, quality: '史诗', type: '晶片', desc: '高纯度以太锻造晶片，帝国工坊珍藏货品。' }],
+          rewardItems: [{ name: '斯佩比亚高纯醚晶箱', qty: 1, quality: '史诗', type: '素材', desc: '港务局查扣的高纯度军用以太结晶箱。' }],
         },
         {
           id: 'bty_xb2_nopon_cook',
@@ -1070,7 +866,7 @@
           summary: '诺彭名厨准备研发新品Cloud Sea烤鱼拼盘，征集新鲜香料与鲜鱼食材。',
           stages: ['阶段一：与诺彭大厨确认今日试做菜单', '阶段二：搜集3份云海香草与新鲜海鱼', '阶段三：交回食材参与品鉴并领赏'],
           rewardGold: 390,
-          rewardItems: [{ name: '熔岩香料烤鱼', qty: 2, quality: '稀有', type: '消耗品', desc: '咸香浓郁的招牌料理，很受同伴欢迎。' }],
+          rewardItems: [{ name: '云海香草鲜鱼篮', qty: 2, quality: '稀有', type: '消耗品', desc: '诺彭名厨装篮的鲜香料理试吃盒。' }],
         },
       ],
     },
@@ -1109,7 +905,7 @@
           summary: '一支外出测绘的年轻小队在浓雾区发来断断续续求援信号，需前往接应。',
           stages: ['阶段一：锁定求援信标最后位置并入雾搜索', '阶段二：击退围堵斥候的魔物群并包扎伤员', '阶段三：护送全员回到安全休息点'],
           rewardGold: 740,
-          rewardItems: [{ name: '星露花茶', qty: 2, quality: '稀有', type: '消耗品', desc: '休息点夜谈时最受欢迎的温热饮品。' }],
+          rewardItems: [{ name: '营地温热草药茶', qty: 2, quality: '稀有', type: '消耗品', desc: '休息点夜谈时最受欢迎的温热饮品。' }],
         },
         {
           id: 'bty_xb3_nopon_caravan',
@@ -1253,7 +1049,7 @@
           summary: '一头被黑雾激怒的巨型掠食兽盘踞商道已久，行会联合出资悬赏讨伐。',
           stages: ['阶段一：追踪巨兽脚印并摸清其攻击习性', '阶段二：正面迎战并与同伴打出连锁破防', '阶段三：带回战利品角片回行会领赏'],
           rewardGold: 1250,
-          rewardItems: [{ name: '太古核心晶片', qty: 1, quality: '稀有', type: '晶片', desc: '古代名匠打磨的实战核心晶片。' }],
+          rewardItems: [{ name: '古伊拉战利品角片', qty: 1, quality: '稀有', type: '素材', desc: '从狂暴巨兽身上回收的罕见战利品角片。' }],
         },
       ],
     },
@@ -1281,7 +1077,7 @@
           summary: '一名贪吃浆果脱队的诺彭测绘员被困树冠平台，需护送其安全归队。',
           stages: ['阶段一：顺着森林里散落的甜果核寻找诺彭踪迹', '阶段二：帮被吓哭的小诺彭赶跑围堵的飞行魔物', '阶段三：将其带回格兰德尔营地签收'],
           rewardGold: 490,
-          rewardItems: [{ name: '巨神肩特产蜂蜜饼', qty: 2, quality: '优良', type: '消耗品', desc: '诺彭测绘团人手一份的香甜点心。' }],
+          rewardItems: [{ name: '巨神肩测绘补给干粮', qty: 2, quality: '优良', type: '消耗品', desc: '诺彭测绘团人手一份的便携行军干粮。' }],
         },
         {
           id: 'bty_fc_water_fix',
@@ -1342,7 +1138,7 @@
           summary: '记录高地异常时空波动读数，并趁势回收一批稀有的旧时代遗物零件。',
           stages: ['阶段一：前往碎裂高地架设便携频谱仪', '阶段二：在波动高峰期挡住被吸引来的异化魔物', '阶段三：回收数据并送交前哨技术工坊'],
           rewardGold: 1160,
-          rewardItems: [{ name: '星海合金晶片', qty: 1, quality: '史诗', type: '晶片', desc: '由遗迹精炼合金锻成的强力核心强化片。' }],
+          rewardItems: [{ name: '中央裂隙精密零件', qty: 1, quality: '史诗', type: '素材', desc: '碎裂高地遗迹回收的高稳态旧时代零件。' }],
         },
         {
           id: 'bty_fr_survivor_save',
@@ -1668,10 +1464,6 @@
 #${OVERLAY_ID} .xbw-p-sticker-pick svg{border-radius:8px}
 #${OVERLAY_ID} .xbw-p-sticker-pick span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #${OVERLAY_ID} .xbw-p-gacha-stage{border-radius:16px;padding:14px;border:1px solid rgba(56,189,248,.34);background:radial-gradient(circle at 50% 25%,rgba(56,189,248,.2),rgba(15,23,42,.95) 70%);display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;position:relative;overflow:hidden;color:#f1f5f9}
-#${OVERLAY_ID} .xbw-p-crystal-orb{width:76px;height:76px;border-radius:18px;transform:rotate(45deg);display:flex;align-items:center;justify-content:center;border:2px solid rgba(255,255,255,.42);box-shadow:0 0 28px rgba(56,189,248,.55);transition:transform .28s ease}
-#${OVERLAY_ID} .xbw-p-crystal-orb.is-pulsing{animation:xbwPhonePulse .7s ease-in-out infinite alternate}
-#${OVERLAY_ID} .xbw-p-crystal-inner{transform:rotate(-45deg);font-size:20px;font-weight:800;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
-@keyframes xbwPhonePulse{from{transform:rotate(45deg) scale(.94);filter:brightness(1)}to{transform:rotate(45deg) scale(1.08);filter:brightness(1.35)}}
 #${OVERLAY_ID} .xbw-p-pity-bar{width:100%;height:8px;border-radius:999px;background:rgba(15,23,42,.9);border:1px solid rgba(148,163,184,.24);overflow:hidden}
 #${OVERLAY_ID} .xbw-p-pity-fill{height:100%;border-radius:999px;background:linear-gradient(90deg,#38bdf8,#34d399,#fbbf24);transition:width .25s ease}
 #${OVERLAY_ID} .xbw-p-grid-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
@@ -1856,66 +1648,49 @@
 #${OVERLAY_ID} .xbw-p-wall-slider-row{display:flex;align-items:center;gap:8px;min-width:0}
 #${OVERLAY_ID} .xbw-p-wall-range{flex:1;min-width:0;accent-color:#34d399;cursor:pointer}
 #${OVERLAY_ID} .xbw-p-wall-slider-val{width:40px;text-align:right;font-size:11px;font-weight:700;color:var(--xp-text);font-variant-numeric:tabular-nums;flex:none}
-/* Core Resonance v2.0 Altar, Crystal Hover, Starlight Shop & Bounties */
-#${OVERLAY_ID} .xbw-p-gacha-subtabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-#${OVERLAY_ID} .xbw-p-gacha-subtab{position:relative;min-height:34px;padding:4px 6px;border-radius:10px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-sub);font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;font-family:inherit}
+/* Origin Shard Gacha Slim v0.20.3: 3 Pure-Character Pools, Guest Dual-Form Showcase, Binary Pulls & Presence */
+#${OVERLAY_ID} .xbw-p-gacha-subtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+#${OVERLAY_ID} .xbw-p-gacha-subtab{position:relative;min-height:36px;padding:4px 6px;border-radius:10px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-sub);font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;font-family:inherit;min-width:0}
 #${OVERLAY_ID} .xbw-p-gacha-subtab.is-active{border-color:#34d399;background:rgba(16,185,129,.16);color:#a7f3d0}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-gacha-subtab.is-active{border-color:#2b6cb0;background:#e6f2ff;color:#1e40af}
-#${OVERLAY_ID} .xbw-p-gacha-dot{min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:#ef4444;color:#fff;font-size:10px;font-weight:800;line-height:16px;text-align:center}
 #${OVERLAY_ID} .xbw-p-gacha-stage{border-radius:16px;padding:14px 12px;border:1px solid rgba(56,189,248,.38);background:radial-gradient(circle at 50% 25%,rgba(56,189,248,.18),rgba(10,15,28,.96) 72%);display:flex;flex-direction:column;align-items:center;gap:9px;text-align:center;position:relative;overflow:hidden;color:#f1f5f9}
 #${OVERLAY_ID} .xbw-p-gacha-altar-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.48;pointer-events:none;z-index:0}
 #${OVERLAY_ID} .xbw-p-gacha-altar-scrim{position:absolute;inset:0;background:radial-gradient(circle at 50% 35%,rgba(8,14,28,.22),rgba(8,12,24,.84) 82%);pointer-events:none;z-index:0}
 #${OVERLAY_ID} .xbw-p-gacha-stage > *:not(.xbw-p-gacha-altar-bg):not(.xbw-p-gacha-altar-scrim){position:relative;z-index:1}
-#${OVERLAY_ID} .xbw-p-crystal-wrap{position:relative;width:108px;height:108px;display:flex;align-items:center;justify-content:center}
-#${OVERLAY_ID} .xbw-p-crystal-img{width:96px;height:96px;object-fit:contain;display:block;filter:drop-shadow(0 0 18px rgba(56,189,248,.58));transition:transform .24s ease,filter .24s ease;animation:xbwCrystalFloat 3.6s ease-in-out infinite}
+#${OVERLAY_ID} .xbw-p-crystal-wrap{position:relative;width:100px;height:100px;display:flex;align-items:center;justify-content:center}
+#${OVERLAY_ID} .xbw-p-crystal-img{width:90px;height:90px;object-fit:contain;display:block;filter:drop-shadow(0 0 18px rgba(56,189,248,.58));transition:transform .24s ease,filter .24s ease;animation:xbwCrystalFloat 3.6s ease-in-out infinite}
 #${OVERLAY_ID} .xbw-p-crystal-wrap.is-pulsing .xbw-p-crystal-img{animation:xbwCrystalCharge .55s ease-in-out infinite alternate}
 @keyframes xbwCrystalFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes xbwCrystalCharge{from{transform:scale(.94);filter:drop-shadow(0 0 16px rgba(56,189,248,.6))}to{transform:scale(1.1);filter:drop-shadow(0 0 28px rgba(251,191,36,.92))}}
 #${OVERLAY_ID} .xbw-p-gacha-currencies{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;max-width:100%}
-#${OVERLAY_ID} .xbw-p-gacha-star-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(245,158,11,.18);border:1px solid rgba(251,191,36,.44);color:#fde68a;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
-#${OVERLAY_ID} .xbw-p-gacha-star-pill img,#${OVERLAY_ID} .xbw-p-inline-ico{width:16px;height:16px;object-fit:contain;display:inline-block;vertical-align:middle}
-#${OVERLAY_ID} .xbw-p-crystal-mini{width:34px;height:34px;object-fit:contain;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.35))}
-#${OVERLAY_ID} .xbw-p-booster-card{border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);border-radius:12px;padding:7px 8px;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;min-width:0}
-#${OVERLAY_ID} .xbw-p-booster-card.is-selected{border-color:#34d399;background:rgba(16,185,129,.14)}
-#${OVERLAY_ID} .xbw-p-booster-left,#${OVERLAY_ID} .xbw-p-booster-top{display:flex;align-items:center;gap:7px;min-width:0}
-#${OVERLAY_ID} .xbw-p-booster-ico{width:32px;height:32px;object-fit:contain;flex:none}
-#${OVERLAY_ID} .xbw-p-booster-name{flex:1;min-width:0;font-size:12.5px;font-weight:700;line-height:1.3;color:var(--xp-text);white-space:normal;overflow-wrap:anywhere;text-align:left}
-#${OVERLAY_ID} .xbw-p-booster-bottom{display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
-#${OVERLAY_ID} .xbw-p-booster-stock{font-size:11px;color:var(--xp-sub);white-space:nowrap;font-variant-numeric:tabular-nums}
+#${OVERLAY_ID} .xbw-p-gacha-credit-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(245,158,11,.18);border:1px solid rgba(251,191,36,.44);color:#fde68a;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
+#${OVERLAY_ID} .xbw-p-gacha-pity-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:999px;background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.44);color:#6ee7b7;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
 #${OVERLAY_ID} .xbw-p-scroll.is-gacha > *{flex-shrink:0}
-#${OVERLAY_ID} .xbw-p-stepper{display:inline-flex;align-items:center;gap:4px;flex:none}
-#${OVERLAY_ID} .xbw-p-step-btn{width:24px;height:24px;border-radius:7px;border:1px solid var(--xp-input-border);background:var(--xp-card-bg);color:var(--xp-text);font-weight:800;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;padding:0;line-height:1}
-#${OVERLAY_ID} .xbw-p-step-btn:disabled{opacity:.4;cursor:not-allowed}
-#${OVERLAY_ID} .xbw-p-step-num{min-width:16px;text-align:center;font-size:12px;font-weight:800;font-variant-numeric:tabular-nums}
 #${OVERLAY_ID} .xbw-p-ssr-crest{width:22px;height:22px;object-fit:contain;flex:none;filter:drop-shadow(0 1px 4px rgba(251,191,36,.6))}
 #${OVERLAY_ID} .xbw-p-reward-thumb{width:48px;height:48px;border-radius:12px;background:rgba(15,23,42,.55);border:1px solid rgba(148,163,184,.28);display:flex;align-items:center;justify-content:center;flex:none;overflow:hidden;padding:4px}
 #${OVERLAY_ID} .xbw-p-reward-thumb img{width:100%;height:100%;object-fit:contain;display:block}
-#${OVERLAY_ID} .xbw-p-gacha-pull-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#${OVERLAY_ID} .xbw-p-pull-btn{min-height:48px;padding:6px 5px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11.5px;line-height:1.2;text-align:center;white-space:normal}
-#${OVERLAY_ID} .xbw-p-pull-btn small{font-size:10px;opacity:.88;font-weight:600}
-#${OVERLAY_ID} .xbw-p-app-badge.is-milestone{background:linear-gradient(135deg,#f59e0b,#ef4444)}
-/* Core Resonance v3.0: 3-Pool Switcher, Guest Dual-Form Showcase, Crystal Stock, Wish Slots & Cultivation */
+#${OVERLAY_ID} .xbw-p-gacha-pull-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#${OVERLAY_ID} .xbw-p-pull-btn{min-height:48px;padding:7px 8px;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:13px;line-height:1.25;text-align:center;min-width:0;overflow:hidden}
+#${OVERLAY_ID} .xbw-p-pull-btn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#${OVERLAY_ID} .xbw-p-pull-btn small{font-size:10.5px;opacity:.88;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
 #${OVERLAY_ID} .xbw-p-pool-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-#${OVERLAY_ID} .xbw-p-pool-tab{min-height:42px;padding:6px 6px;border-radius:12px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-text);font-size:11.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-width:0;font-family:inherit;white-space:normal;line-height:1.25}
+#${OVERLAY_ID} .xbw-p-pool-tab{min-height:44px;padding:6px 5px;border-radius:12px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-text);font-size:11.5px;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-align:center;min-width:0;font-family:inherit;white-space:normal;line-height:1.22;overflow:hidden}
+#${OVERLAY_ID} .xbw-p-pool-tab span,#${OVERLAY_ID} .xbw-p-pool-tab small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #${OVERLAY_ID} .xbw-p-pool-tab small{font-size:10px;color:var(--xp-sub);font-weight:500}
 #${OVERLAY_ID} .xbw-p-pool-tab.is-active{border-color:#34d399;background:rgba(16,185,129,.18);color:#a7f3d0;box-shadow:0 0 0 1px rgba(52,211,153,.3) inset}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-pool-tab.is-active{border-color:#2b6cb0;background:#e6f2ff;color:#1e40af}
-#${OVERLAY_ID} .xbw-p-crystal-stocks{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:5px;max-width:100%}
-#${OVERLAY_ID} .xbw-p-crystal-stock-pill{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:999px;background:rgba(15,23,42,.58);border:1px solid rgba(148,163,184,.34);color:#e2e8f0;font-size:11px;font-weight:700;font-variant-numeric:tabular-nums}
 #${OVERLAY_ID} .xbw-p-guest-showcase{border-radius:14px;padding:10px 12px;border:1px solid rgba(143,199,232,.42);background:linear-gradient(135deg,rgba(15,23,42,.86),rgba(30,41,59,.78));display:flex;flex-direction:column;gap:8px;min-width:0}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-guest-showcase{background:linear-gradient(135deg,#f8fafc,#eff6ff);border-color:rgba(59,130,246,.34)}
-#${OVERLAY_ID} .xbw-p-guest-hero{display:flex;align-items:center;gap:11px;min-width:0}
+#${OVERLAY_ID} .xbw-p-guest-showcase-body{display:flex;align-items:flex-start;gap:11px;min-width:0}
+#${OVERLAY_ID} .xbw-p-guest-portrait-wrap{flex:none}
 #${OVERLAY_ID} .xbw-p-guest-portrait{width:84px;height:112px;border-radius:12px;overflow:hidden;flex:none;border:1px solid rgba(255,255,255,.22);background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center}
 #${OVERLAY_ID} .xbw-p-guest-portrait img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
-#${OVERLAY_ID} .xbw-p-guest-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-#${OVERLAY_ID} .xbw-p-form-toggle-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
-#${OVERLAY_ID} .xbw-p-form-pill{min-height:30px;padding:4px 10px;border-radius:999px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-text);font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:inherit;white-space:nowrap}
+#${OVERLAY_ID} .xbw-p-guest-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+#${OVERLAY_ID} .xbw-p-guest-form-switch{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#${OVERLAY_ID} .xbw-p-form-pill{min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-text);font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:inherit;white-space:nowrap}
 #${OVERLAY_ID} .xbw-p-form-pill.is-active{border-color:#34d399;background:rgba(16,185,129,.2);color:#a7f3d0}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-form-pill.is-active{border-color:#2b6cb0;background:#dbeafe;color:#1e40af}
-#${OVERLAY_ID} .xbw-p-wish-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
-#${OVERLAY_ID} .xbw-p-wish-slot{border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);border-radius:12px;padding:7px 9px;display:flex;align-items:center;gap:8px;cursor:pointer;text-align:left;color:var(--xp-text);min-width:0;font-family:inherit}
-#${OVERLAY_ID} .xbw-p-wish-slot.is-selected{border-color:#34d399;background:rgba(16,185,129,.16);box-shadow:0 0 0 1px rgba(52,211,153,.3) inset}
-#${OVERLAY_ID} .xbw-p-cultivate-drawer{margin-top:6px;padding:9px 10px;border-radius:11px;background:var(--xp-input-bg);border:1px solid var(--xp-card-border);display:flex;flex-direction:column;gap:7px}
+#${OVERLAY_ID} .xbw-p-wish-select-row{display:flex;flex-direction:column;gap:5px;min-width:0}
 #${OVERLAY_ID} .xbw-p-presence-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700}
 #${OVERLAY_ID} .xbw-p-presence-pill.is-active{background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.45);color:#6ee7b7}
 #${OVERLAY_ID} .xbw-p-presence-pill.is-standby{background:rgba(148,163,184,.14);border:1px solid rgba(148,163,184,.34);color:var(--xp-sub)}
@@ -1959,7 +1734,7 @@
   #${OVERLAY_ID} .xbw-p-home-w-chips button.xbw-p-pill:hover{border-color:#34d399}
   #${OVERLAY_ID} .xbw-p-wall-preset:hover{border-color:rgba(52,211,153,.55)}
   #${OVERLAY_ID} .xbw-p-bounty-tab:hover,#${OVERLAY_ID} .xbw-p-forum-mode-btn:hover{border-color:rgba(52,211,153,.48);color:var(--xp-text)}
-  #${OVERLAY_ID} .xbw-p-pool-tab:hover,#${OVERLAY_ID} .xbw-p-wish-slot:hover,#${OVERLAY_ID} .xbw-p-form-pill:hover{border-color:rgba(56,189,248,.62);color:var(--xp-text)}
+  #${OVERLAY_ID} .xbw-p-pool-tab:hover,#${OVERLAY_ID} .xbw-p-form-pill:hover{border-color:rgba(56,189,248,.62);color:var(--xp-text)}
   #${OVERLAY_ID} .xbw-p-sticker-pick:hover{border-color:#34d399;background:rgba(16,185,129,.14);color:var(--xp-text);transform:translateY(-1px)}
   #${OVERLAY_ID} .xbw-p-sticker-pick:hover svg,#${OVERLAY_ID} .xbw-p-sticker-pick:hover img{transform:scale(1.1) translateY(-1px)}
   #${OVERLAY_ID} .xbw-p-sticker-card:hover svg,#${OVERLAY_ID} .xbw-p-sticker-card:hover img,.xbw-inline-sms-card .xbw-p-sticker-card:hover svg,.xbw-inline-sms-card .xbw-p-sticker-card:hover img,.xbw-log-shell .xbw-p-sticker-card:hover svg,.xbw-log-shell .xbw-p-sticker-card:hover img{transform:translateY(-2px) scale(1.05)}
@@ -2030,7 +1805,7 @@
   #${OVERLAY_ID} .xbw-p-forum-drawer{padding:10px 10px calc(14px + env(safe-area-inset-bottom,0px));gap:8px}
   #${OVERLAY_ID} .xbw-p-nav.is-home-bar{padding:7px 12px calc(12px + env(safe-area-inset-bottom,0px))}
   #${OVERLAY_ID} .xbw-p-icon-btn,#${OVERLAY_ID} .xbw-p-btn,#${OVERLAY_ID} .xbw-p-tab,#${OVERLAY_ID} .xbw-p-gacha-subtab,#${OVERLAY_ID} .xbw-p-bounty-tab,#${OVERLAY_ID} .xbw-p-forum-mode-btn,.xbw-p-transfer-btn{min-width:44px;min-height:44px}
-  #${OVERLAY_ID} .xbw-p-home-pill,#${OVERLAY_ID} .xbw-p-plus-tile,#${OVERLAY_ID} .xbw-p-choice,#${OVERLAY_ID} .xbw-p-step-btn,#${OVERLAY_ID} .xbw-p-pool-tab,#${OVERLAY_ID} .xbw-p-wish-slot,#${OVERLAY_ID} .xbw-p-form-pill{min-width:44px;min-height:44px}
+  #${OVERLAY_ID} .xbw-p-home-pill,#${OVERLAY_ID} .xbw-p-plus-tile,#${OVERLAY_ID} .xbw-p-choice,#${OVERLAY_ID} .xbw-p-pool-tab,#${OVERLAY_ID} .xbw-p-form-pill,#${OVERLAY_ID} .xbw-p-pull-btn{min-width:44px;min-height:44px}
   #${OVERLAY_ID} .xbw-p-home-pill{min-width:96px;padding:6px 26px}
   #${OVERLAY_ID} .xbw-p-msg-act{min-height:36px;padding:4px 8px}
   #${OVERLAY_ID} .xbw-p-row-actions{flex-wrap:wrap}
@@ -2039,7 +1814,10 @@
   #${OVERLAY_ID} .xbw-p-app-icon{width:54px;height:54px;border-radius:16px}
   #${OVERLAY_ID} .xbw-p-app-grid{gap:14px 8px}
   #${OVERLAY_ID} .xbw-p-app-grid.is-seven-apps{gap:12px 4px}
-  #${OVERLAY_ID} .xbw-p-pool-tab{font-size:11px;padding:5px 4px}
+  #${OVERLAY_ID} .xbw-p-pool-tab{font-size:10.5px;padding:5px 3px}
+  #${OVERLAY_ID} .xbw-p-pool-tab small{font-size:9.5px}
+  #${OVERLAY_ID} .xbw-p-pull-btn{font-size:12px;padding:6px 5px}
+  #${OVERLAY_ID} .xbw-p-pull-btn small{font-size:9.5px}
   #${OVERLAY_ID} .xbw-p-guest-portrait{width:74px;height:100px}
   #${OVERLAY_ID} .xbw-p-home-clock{font-size:18px}
   #${OVERLAY_ID} .xbw-p-msg-col{max-width:86%}
@@ -2053,7 +1831,7 @@
   .xbw-p-transfer-btn{font-size:11.5px;padding:4px 6px}
 }
 @media (prefers-reduced-motion:reduce){
-  #${OVERLAY_ID} .xbw-p-crystal-orb.is-pulsing,#${OVERLAY_ID} .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-crystal-wrap.is-pulsing .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-shell.is-poke-shake,#${OVERLAY_ID} .xbw-p-msg.is-jump-highlight,#${FLOATING_BALL_ID}.is-busy .xbw-p-ball-core,#${OVERLAY_ID} .xbw-p-moment-card,#${OVERLAY_ID} .xbw-p-body > .xbw-p-scroll{animation:none!important}
+  #${OVERLAY_ID} .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-crystal-wrap.is-pulsing .xbw-p-crystal-img,#${OVERLAY_ID} .xbw-p-shell.is-poke-shake,#${OVERLAY_ID} .xbw-p-msg.is-jump-highlight,#${FLOATING_BALL_ID}.is-busy .xbw-p-ball-core,#${OVERLAY_ID} .xbw-p-moment-card,#${OVERLAY_ID} .xbw-p-body > .xbw-p-scroll{animation:none!important}
   #${OVERLAY_ID} .xbw-p-sticker-pick,#${OVERLAY_ID} .xbw-p-sticker-pick svg,#${OVERLAY_ID} .xbw-p-sticker-pick img,#${OVERLAY_ID} .xbw-p-sticker-card svg,#${OVERLAY_ID} .xbw-p-sticker-card img,.xbw-inline-sms-card .xbw-p-sticker-card svg,.xbw-inline-sms-card .xbw-p-sticker-card img,.xbw-log-shell .xbw-p-sticker-card svg,.xbw-log-shell .xbw-p-sticker-card img,#${OVERLAY_ID} .xbw-p-app-tile,#${OVERLAY_ID} .xbw-p-app-icon,#${FLOATING_BALL_ID}{transition:none!important;transform:none!important}
 }
 `;
@@ -3769,27 +3547,16 @@
       },
       gacha: {
         seedGroupIndex: hashSeedGroup(currentChatKey()),
-        pityPoints: 0,
-        pity40: 0,
-        pity80: 0,
-        pityClaims: 0,
+        pityCount: 0,
         totalPulls: 0,
         originShards: 10,
-        starlightCores: 0,
-        crystals: { common: 0, rare: 0, legendary: 0 },
-        boosters: { bravery: 3, truth: 3, compassion: 3, justice: 3 },
         ownedRareIds: [],
         ownedGuestIds: [],
         guestBreakthroughs: {},
         ownedHeroIds: [],
-        commonBlades: [],
-        chapterShopPurchases: {},
         history: [],
         mvuSyncedStock: {},
         milestones: {
-          maxFloorSeen: 0,
-          floorClaimedUpTo: 0,
-          unlockedKeys: {},
           claimedKeys: {},
           autoLog: [],
         },
@@ -3844,38 +3611,33 @@
             : cloneStarterMoments(momentWork),
         }
         : base.moments,
-      gacha: {
-        ...base.gacha,
-        ...(raw.gacha && typeof raw.gacha === 'object' ? raw.gacha : {}),
-        pity40: Number.isFinite(Number(raw.gacha?.pity40)) ? clamp(Math.trunc(Number(raw.gacha.pity40)), 0, 39) : 0,
-        pity80: Number.isFinite(Number(raw.gacha?.pity80)) ? clamp(Math.trunc(Number(raw.gacha.pity80)), 0, 79) : 0,
-        originShards: Number.isFinite(Number(raw.gacha?.originShards)) ? Math.max(0, Math.trunc(Number(raw.gacha.originShards))) : base.gacha.originShards,
-        starlightCores: Number.isFinite(Number(raw.gacha?.starlightCores)) ? Math.max(0, Math.trunc(Number(raw.gacha.starlightCores))) : 0,
-        crystals: { ...base.gacha.crystals, ...(raw.gacha?.crystals || {}) },
-        boosters: { ...base.gacha.boosters, ...(raw.gacha?.boosters || {}) },
-        ownedRareIds: Array.isArray(raw.gacha?.ownedRareIds) ? [...new Set(raw.gacha.ownedRareIds)] : [],
-        ownedGuestIds: Array.isArray(raw.gacha?.ownedGuestIds) ? [...new Set(raw.gacha.ownedGuestIds)] : [],
-        guestBreakthroughs: raw.gacha?.guestBreakthroughs && typeof raw.gacha.guestBreakthroughs === 'object' ? { ...raw.gacha.guestBreakthroughs } : {},
-        ownedHeroIds: Array.isArray(raw.gacha?.ownedHeroIds)
-          ? [...new Set(raw.gacha.ownedHeroIds.filter(id => !isSecondaryGuestFormId(id)).map(id => canonicalizeRoleId(id)).filter(Boolean))]
-          : [],
-        commonBlades: Array.isArray(raw.gacha?.commonBlades) ? raw.gacha.commonBlades : [],
-        chapterShopPurchases: raw.gacha?.chapterShopPurchases && typeof raw.gacha.chapterShopPurchases === 'object' ? { ...raw.gacha.chapterShopPurchases } : {},
-        history: Array.isArray(raw.gacha?.history) ? raw.gacha.history.slice(0, 60) : [],
-        mvuSyncedStock: raw.gacha?.mvuSyncedStock && typeof raw.gacha.mvuSyncedStock === 'object' ? { ...raw.gacha.mvuSyncedStock } : {},
-        milestones: (() => {
-          const rawMs = raw.gacha?.milestones && typeof raw.gacha.milestones === 'object' ? raw.gacha.milestones : {};
-          const maxFloorSeen = Math.max(0, Math.trunc(Number(rawMs.maxFloorSeen) || 0));
-          const floorClaimedUpTo = clamp(Math.trunc(Number(rawMs.floorClaimedUpTo) || 0), 0, maxFloorSeen);
-          return {
-            maxFloorSeen,
-            floorClaimedUpTo,
-            unlockedKeys: rawMs.unlockedKeys && typeof rawMs.unlockedKeys === 'object' ? { ...rawMs.unlockedKeys } : {},
+      gacha: (() => {
+        const rawG = raw.gacha && typeof raw.gacha === 'object' ? raw.gacha : {};
+        const hardPityMax = Math.max(0, (Number(GACHA_CONFIG.hardPity) || 20) - 1);
+        const legacyPity = Math.max(Number(rawG.pity40 || 0), Number(rawG.pity80 || 0));
+        const pitySource = Number.isFinite(Number(rawG.pityCount)) ? Number(rawG.pityCount) : legacyPity;
+        const rawMs = rawG.milestones && typeof rawG.milestones === 'object' ? rawG.milestones : {};
+        return {
+          seedGroupIndex: Number.isFinite(Number(rawG.seedGroupIndex))
+            ? Math.abs(Math.trunc(Number(rawG.seedGroupIndex))) % SAVE_SEED_GROUPS.length
+            : base.gacha.seedGroupIndex,
+          pityCount: Number.isFinite(pitySource) ? clamp(Math.trunc(pitySource), 0, hardPityMax) : 0,
+          totalPulls: Number.isFinite(Number(rawG.totalPulls)) ? Math.max(0, Math.trunc(Number(rawG.totalPulls))) : 0,
+          originShards: Number.isFinite(Number(rawG.originShards)) ? Math.max(0, Math.trunc(Number(rawG.originShards))) : base.gacha.originShards,
+          ownedRareIds: Array.isArray(rawG.ownedRareIds) ? [...new Set(rawG.ownedRareIds)] : [],
+          ownedGuestIds: Array.isArray(rawG.ownedGuestIds) ? [...new Set(rawG.ownedGuestIds)] : [],
+          guestBreakthroughs: rawG.guestBreakthroughs && typeof rawG.guestBreakthroughs === 'object' ? { ...rawG.guestBreakthroughs } : {},
+          ownedHeroIds: Array.isArray(rawG.ownedHeroIds)
+            ? [...new Set(rawG.ownedHeroIds.filter(id => !isSecondaryGuestFormId(id)).map(id => canonicalizeRoleId(id)).filter(Boolean))]
+            : [],
+          history: Array.isArray(rawG.history) ? rawG.history.slice(0, 60) : [],
+          mvuSyncedStock: rawG.mvuSyncedStock && typeof rawG.mvuSyncedStock === 'object' ? { ...rawG.mvuSyncedStock } : {},
+          milestones: {
             claimedKeys: rawMs.claimedKeys && typeof rawMs.claimedKeys === 'object' ? { ...rawMs.claimedKeys } : {},
             autoLog: Array.isArray(rawMs.autoLog) ? rawMs.autoLog.slice(0, 40) : [],
-          };
-        })(),
-      },
+          },
+        };
+      })(),
       pendingAwakenings: Array.isArray(raw.pendingAwakenings) ? raw.pendingAwakenings : [],
       deployedBladeProfiles: raw.deployedBladeProfiles && typeof raw.deployedBladeProfiles === 'object' ? { ...raw.deployedBladeProfiles } : {},
       pendingStorySync: Array.isArray(raw.pendingStorySync) ? raw.pendingStorySync.slice(-24) : [],
@@ -4371,24 +4133,6 @@
         safetyTier: b.safetyTier,
       };
     }
-    const common = (phoneState?.gacha?.commonBlades || []).find(item => item.id === cleanId);
-    if (common) {
-      return {
-        id: common.id,
-        name: common.name,
-        gender: common.gender || '女',
-        identity: `${common.element}属性普通异刃 · ${common.weapon}`,
-        faction: '玩家同调异刃',
-        workId: 'xb2',
-        persona: common.persona,
-        voice: common.voice,
-        power: common.power,
-        element: common.element,
-        weapon: common.weapon,
-        isCommonBlade: true,
-        safetyTier: 'adult',
-      };
-    }
     const contact = phoneState?.contacts?.[cleanId];
     let wb = null;
     try {
@@ -4736,23 +4480,9 @@
   // =========================================================================
   // 7. CORE CRYSTAL RESONANCE GACHA ENGINE (Authentic XB2 + MVU Integration)
   // =========================================================================
-  function parseHoldingQuantity(entry) {
-    if (typeof entry === 'number') return Number.isFinite(entry) && entry >= 0 ? Math.trunc(entry) : null;
-    if (typeof entry === 'string') {
-      const m = entry.match(/\d+/);
-      return m ? Math.trunc(Number(m[0])) : null;
-    }
-    if (!entry || typeof entry !== 'object') return null;
-    for (const raw of [entry.数量, entry.count]) {
-      if (raw === undefined || raw === null || raw === '') continue;
-      if (typeof raw === 'number' && Number.isFinite(raw) && raw >= 0) return Math.trunc(raw);
-      const m = String(raw).match(/\d+/);
-      if (m) return Math.trunc(Number(m[0]));
-    }
-    return null;
-  }
-
   let inFlightOriginShardOps = 0;
+  let lastOriginShardPromise = Promise.resolve();
+  let lastCreditRewardPromise = Promise.resolve();
 
   function readRawMvuOriginShards(stat = null) {
     const hasStat = stat && typeof stat === 'object' && Object.keys(stat).length > 0;
@@ -4787,69 +4517,6 @@
     return Number.isFinite(localVal) ? Math.max(0, Math.trunc(localVal)) : 0;
   }
 
-  function findInventoryItemQuantity(stat, itemName) {
-    if (!stat || typeof stat !== 'object' || !itemName) return null;
-    for (const bucketName of ['背包', '素材']) {
-      const bag = stat?.持有?.[bucketName];
-      if (!bag || typeof bag !== 'object') continue;
-      for (const [k, v] of Object.entries(bag)) {
-        if (!k || k.startsWith('$')) continue;
-        const label = typeof v === 'object' && v ? safeText(v.显示名 || v.名称 || k).trim() : k;
-        if (label === itemName || k === itemName || label.includes(itemName) || k.includes(itemName)) {
-          const n = parseHoldingQuantity(v);
-          if (n !== null && n >= 0) return n;
-        }
-      }
-    }
-    return null;
-  }
-
-  function getLiveCrystalStocks(statOverride = null) {
-    if (!phoneState) loadPhoneState();
-    const stat = statOverride || getLiveStatData();
-    const g = phoneState.gacha;
-    const hasStatBag = Boolean(stat?.持有 && (typeof stat.持有.背包 === 'object' || typeof stat.持有.素材 === 'object'));
-    const stocks = {};
-    Object.values(CRYSTAL_TYPES).forEach(c => {
-      const mvuQty = findInventoryItemQuantity(stat, c.itemName);
-      if (mvuQty !== null) {
-        stocks[c.id] = mvuQty;
-        g.crystals[c.id] = mvuQty;
-        if (!g.mvuSyncedStock || typeof g.mvuSyncedStock !== 'object') g.mvuSyncedStock = {};
-        g.mvuSyncedStock[c.itemName] = mvuQty;
-      } else if (hasStatBag) {
-        stocks[c.id] = 0;
-        g.crystals[c.id] = 0;
-      } else {
-        stocks[c.id] = Math.max(0, Math.trunc(Number(g.crystals?.[c.id] || 0)));
-      }
-    });
-    return stocks;
-  }
-
-  function computeDynamicLuck(statOverride = null) {
-    if (!phoneState) loadPhoneState();
-    const stat = statOverride || getLiveStatData();
-    const chap = activeChapter(stat);
-    const roles = stat?.角色状态 && typeof stat.角色状态 === 'object' ? stat.角色状态 : {};
-    const statCompanionIds = Object.entries(roles)
-      .filter(([rid, rec]) => (
-        rid && rid !== '__player__' && rid !== '主角' && rid !== 'user' && !rid.startsWith('$')
-        && rec && typeof rec === 'object' && !/死亡|已故|阵亡/.test(safeText(rec.生死状态))
-      ))
-      .map(([rid]) => canonicalizeRoleId(rid));
-    const g = phoneState?.gacha || {};
-    const bondedSet = new Set([
-      ...statCompanionIds,
-      ...(Array.isArray(g.ownedRareIds) ? g.ownedRareIds : []),
-      ...(Array.isArray(g.ownedGuestIds) ? g.ownedGuestIds : []),
-      ...(Array.isArray(g.ownedHeroIds) ? g.ownedHeroIds : []),
-    ].filter(Boolean));
-    const chapterBonus = Math.min(180, Math.max(0, chap - 1) * 18);
-    const companionBonus = Math.min(160, bondedSet.size * 14);
-    return 100 + chapterBonus + companionBonus;
-  }
-
   function syncInventoryFromMvu() {
     if (!phoneState) loadPhoneState();
     const stat = getLiveStatData();
@@ -4863,34 +4530,6 @@
         g.mvuSyncedStock['起源碎片'] = rawShards;
         changed = true;
       }
-    }
-    Object.values(CRYSTAL_TYPES).forEach(c => {
-      const qty = findInventoryItemQuantity(stat, c.itemName);
-      if (qty !== null && (g.crystals[c.id] !== qty || g.mvuSyncedStock[c.itemName] !== qty)) {
-        g.crystals[c.id] = qty;
-        g.mvuSyncedStock[c.itemName] = qty;
-        changed = true;
-      }
-    });
-    const items = stat?.持有?.背包;
-    if (items && typeof items === 'object') {
-      const syncOne = (bagObj, key, itemName) => {
-        const foundQty = findInventoryItemQuantity(stat, itemName);
-        if (foundQty !== null) {
-          const prevSynced = Number(g.mvuSyncedStock[itemName] ?? -1);
-          if (prevSynced < 0) {
-            g.mvuSyncedStock[itemName] = foundQty;
-            bagObj[key] = Math.max(Number(bagObj[key] || 0), foundQty);
-            changed = true;
-          } else if (foundQty > prevSynced) {
-            const delta = foundQty - prevSynced;
-            bagObj[key] = Math.max(0, Number(bagObj[key] || 0) + delta);
-            g.mvuSyncedStock[itemName] = foundQty;
-            changed = true;
-          }
-        }
-      };
-      Object.values(IDEA_BOOSTERS).forEach(b => syncOne(g.boosters, b.id, b.itemName));
     }
     if (changed) savePhoneState();
     return changed;
@@ -5000,100 +4639,110 @@
     if (!g.mvuSyncedStock || typeof g.mvuSyncedStock !== 'object') g.mvuSyncedStock = {};
     g.mvuSyncedStock['起源碎片'] = g.originShards;
     const bridge = consoleBridge();
+    const reason = summary || `以太终端起源碎片 ${d > 0 ? `+${d}` : d}`;
     if (d !== 0 && typeof bridge?.adjustCharacterCurrency === 'function') {
       inFlightOriginShardOps += 1;
-      Promise.resolve(bridge.adjustCharacterCurrency({
+      lastOriginShardPromise = Promise.resolve(bridge.adjustCharacterCurrency({
         roleId: '__player__',
         currencyId: '起源碎片',
         delta: d,
-        summary: summary || `以太终端起源碎片 ${d > 0 ? `+${d}` : d}`,
+        summary: reason,
         gameTime: currentGameTimeLabel(),
       })).then(res => {
         if (res?.ok && Number.isFinite(Number(res.balance))) {
           g.mvuSyncedStock['起源碎片'] = Math.max(0, Math.trunc(Number(res.balance)));
         }
-      }).catch(() => {}).finally(() => {
+        return res;
+      }).catch(() => ({ ok: false })).finally(() => {
         inFlightOriginShardOps = Math.max(0, inFlightOriginShardOps - 1);
       });
+    } else if (d !== 0 && typeof bridge?.commitMvuChanges === 'function') {
+      inFlightOriginShardOps += 1;
+      lastOriginShardPromise = commitPhoneStatChanges(s => {
+        if (!s.持有 || typeof s.持有 !== 'object') {
+          s.持有 = { 金钱: 0, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 背包: {}, 素材: {}, _收支账本: [] };
+        }
+        if (!s.持有.硬通货 || typeof s.持有.硬通货 !== 'object') {
+          s.持有.硬通货 = { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 };
+        }
+        const cur = Math.max(0, Math.trunc(Number(s.持有.硬通货.起源碎片 ?? 0) || 0));
+        const next = Math.max(0, cur + d);
+        s.持有.硬通货.起源碎片 = next;
+        g.mvuSyncedStock['起源碎片'] = next;
+        return true;
+      }, { source: 'phone-gacha-shards', refreshStatus: true }, bridge).catch(() => ({ ok: false })).finally(() => {
+        inFlightOriginShardOps = Math.max(0, inFlightOriginShardOps - 1);
+      });
+    } else {
+      lastOriginShardPromise = Promise.resolve({ ok: true });
     }
     return g.originShards;
   }
 
-  function resolveBoosterIdByElementOrRole(roleId, rec = null) {
-    const rare = RARE_BLADE_BY_ID[roleId];
-    const hintText = [
-      rare?.element,
-      rec?.身份标签,
-      rec?.外观与衣着?.其他,
-      rec?.已知信息 ? JSON.stringify(rec.已知信息) : '',
-    ].map(x => safeText(x)).join(' ');
-    for (const b of Object.values(IDEA_BOOSTERS)) {
-      if (b.elements.some(elName => hintText.includes(elName))) return b.id;
+  function creditMvuCreditsForGacha(delta, summary = '', statOverride = null) {
+    const d = Math.trunc(Number(delta) || 0);
+    if (d === 0) return Promise.resolve({ ok: true, skipped: true });
+    const bridge = consoleBridge();
+    const reason = safeText(summary || `以太终端同调补偿 ${d > 0 ? `+${d}` : d} 信用点`).trim();
+    const stat = statOverride || getLiveStatData();
+    if (typeof bridge?.adjustCharacterCurrency === 'function') {
+      lastCreditRewardPromise = Promise.resolve(bridge.adjustCharacterCurrency({
+        roleId: '__player__',
+        currencyId: '信用点',
+        delta: d,
+        summary: reason,
+        gameTime: currentGameTimeLabel(stat),
+      })).catch(() => ({ ok: false }));
+      return lastCreditRewardPromise;
     }
-    const keys = Object.keys(IDEA_BOOSTERS);
-    return keys[fnv1aHash(roleId) % keys.length] || 'bravery';
+    if (typeof bridge?.adjustPlayerCurrency === 'function') {
+      lastCreditRewardPromise = Promise.resolve(bridge.adjustPlayerCurrency(d, reason)).catch(() => ({ ok: false }));
+      return lastCreditRewardPromise;
+    }
+    if (typeof bridge?.commitMvuChanges === 'function') {
+      lastCreditRewardPromise = commitPhoneStatChanges(s => {
+        if (!s.持有 || typeof s.持有 !== 'object') {
+          s.持有 = { 金钱: 0, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 10 }, 资产: {}, 装备: {}, 背包: {}, 素材: {}, _收支账本: [] };
+        }
+        s.持有.金钱 = Math.max(0, Math.round((Number(s.持有.金钱) || 0) + d));
+        if (!Array.isArray(s.持有._收支账本)) s.持有._收支账本 = [];
+        s.持有._收支账本.push(`[${currentGameTimeLabel(s)}] ${reason} (${d > 0 ? `+${d}` : d} 信用点)`);
+        s.持有._收支账本 = s.持有._收支账本.slice(-10);
+        return true;
+      }, { source: 'phone-gacha-credits', refreshStatus: true }, bridge).catch(() => ({ ok: false }));
+      return lastCreditRewardPromise;
+    }
+    return Promise.resolve({ ok: false, noBridge: true });
   }
 
   function scanGachaMilestones(statOverride = null, { silent = false } = {}) {
     if (!phoneState) loadPhoneState();
     if (!isGachaEnabled()) {
-      return phoneState.gacha?.milestones || { maxFloorSeen: 0, floorClaimedUpTo: 0, unlockedKeys: {}, claimedKeys: {}, autoLog: [] };
+      return phoneState.gacha?.milestones || { claimedKeys: {}, autoLog: [] };
     }
     const g = phoneState.gacha;
     if (!g.milestones || typeof g.milestones !== 'object') {
-      g.milestones = { maxFloorSeen: 0, floorClaimedUpTo: 0, unlockedKeys: {}, claimedKeys: {}, autoLog: [] };
+      g.milestones = { claimedKeys: {}, autoLog: [] };
     }
     const ms = g.milestones;
     if (!ms.claimedKeys || typeof ms.claimedKeys !== 'object') ms.claimedKeys = {};
     if (!Array.isArray(ms.autoLog)) ms.autoLog = [];
-    // Clear legacy manual floor_step / unlockedKeys red-dot clutter in v3.0
-    if (ms.unlockedKeys && Object.keys(ms.unlockedKeys).length) {
-      ms.unlockedKeys = {};
-    }
 
     const newlyCredited = [];
     const autoCreditOnce = (key, payload) => {
       if (!key || ms.claimedKeys[key]) return;
-      // Mark claimed idempotently BEFORE mutating currencies/inventory so Swipe/re-runs never double pay
+      // Mark claimed idempotently BEFORE mutating currencies so Swipe/re-runs never double pay
       ms.claimedKeys[key] = Date.now();
       const shards = Math.max(0, Math.trunc(Number(payload.shards) || 0));
-      const crystalItem = safeText(payload.crystalItem || '').trim();
-      const crystalQty = Math.max(0, Math.trunc(Number(payload.crystalQty) || 0));
       if (shards > 0) {
         adjustOriginShardsInMvu(shards, payload.title || `游历里程碑自动入账 +${shards} 起源碎片`);
       }
-      if (crystalItem && crystalQty > 0) {
-        adjustPlayerInventoryInMvu(crystalItem, crystalQty, {
-          quality: payload.crystalQuality || '稀有',
-          type: '消耗品',
-          slot: '随身',
-          desc: payload.desc || `${payload.title} 自动发放核心水晶`,
-          tags: ['核心同调', '核心水晶', '里程碑'],
-          source: '游历里程碑自动入账',
-        });
-      }
-      Object.entries(payload.boosters || {}).forEach(([bk, q]) => {
-        const qty = Math.max(0, Math.trunc(Number(q) || 0));
-        if (qty > 0 && IDEA_BOOSTERS[bk]) {
-          g.boosters[bk] = Number(g.boosters[bk] || 0) + qty;
-          adjustPlayerInventoryInMvu(IDEA_BOOSTERS[bk].itemName, qty, {
-            quality: '稀有',
-            type: '消耗品',
-            slot: '随身',
-            desc: `${IDEA_BOOSTERS[bk].desc}（游历里程碑入账）`,
-            source: '游历里程碑自动入账',
-          });
-        }
-      });
       const rec = {
         key,
         kind: payload.kind || 'milestone',
         title: payload.title || key,
         desc: payload.desc || '',
         shards,
-        crystalItem,
-        crystalQty,
-        boosters: payload.boosters || {},
         creditedAt: Date.now(),
       };
       ms.autoLog.unshift(rec);
@@ -5105,26 +4754,22 @@
     const workId = activeWorkId(stat);
     const chap = activeChapter(stat);
 
-    // 1. Chapter first-advance auto-credit (from Chapter 2+ per work)
+    // 1. Chapter first-advance auto-credit (from Chapter 2+ per work, shards only)
     if (workId && chap >= 2) {
       autoCreditOnce(`chapter:${workId}:${chap}`, {
         kind: 'chapter',
         title: `章节推进 · ${workId.toUpperCase()} 第 ${chap} 章`,
-        desc: `首次推进至 ${workId.toUpperCase()} 第 ${chap} 章，自动入账起源碎片 +10、稀有核心水晶 ×1`,
+        desc: `首次推进至 ${workId.toUpperCase()} 第 ${chap} 章，自动入账起源碎片 +10`,
         shards: 10,
-        crystalItem: '稀有核心水晶',
-        crystalQty: 1,
-        crystalQuality: '稀有',
-        boosters: {},
       });
     }
 
-    // 2. Character affection milestones 40 / 75 / 90 auto-credit (strictly idempotent per roleId:tier)
+    // 2. Character affection milestones 40 / 75 / 90 auto-credit (strictly idempotent, shards only)
     const roles = stat?.角色状态 && typeof stat.角色状态 === 'object' ? stat.角色状态 : {};
     const AFF_TIERS = [
-      { tier: 40, shards: 6, crystalItem: '普通核心水晶', crystalQty: 1, crystalQuality: '优良', boosterQty: 0 },
-      { tier: 75, shards: 10, crystalItem: '稀有核心水晶', crystalQty: 1, crystalQuality: '稀有', boosterQty: 0 },
-      { tier: 90, shards: 15, crystalItem: '史诗核心水晶', crystalQty: 1, crystalQuality: '史诗', boosterQty: 1 },
+      { tier: 40, shards: 6 },
+      { tier: 75, shards: 10 },
+      { tier: 90, shards: 15 },
     ];
     Object.entries(roles).forEach(([roleId, rec]) => {
       if (!roleId || roleId === '__player__' || roleId === '主角' || roleId === 'user' || roleId.startsWith('$') || !rec || typeof rec !== 'object') return;
@@ -5133,22 +4778,15 @@
       const canonId = canonicalizeRoleId(roleId);
       const aff = Number(rec.好感度);
       if (Number.isFinite(aff)) {
-        const boosterId = resolveBoosterIdByElementOrRole(canonId, rec);
-        const boosterLabel = IDEA_BOOSTERS[boosterId]?.itemName || '增幅器';
         AFF_TIERS.forEach(cfg => {
           if (aff >= cfg.tier) {
-            const boosters = cfg.boosterQty > 0 ? { [boosterId]: cfg.boosterQty } : {};
             autoCreditOnce(`aff:${canonId}:${cfg.tier}`, {
               kind: 'affection',
               roleId: canonId,
               tier: cfg.tier,
               title: `羁绊里程碑 ${cfg.tier} · ${charName}`,
-              desc: `「${charName}」好感度首达 ${cfg.tier}，自动入账 +${cfg.shards} 碎片、${cfg.crystalItem} ×${cfg.crystalQty}${cfg.boosterQty ? `、${boosterLabel} ×${cfg.boosterQty}` : ''}`,
+              desc: `「${charName}」好感度首达 ${cfg.tier}，自动入账起源碎片 +${cfg.shards}`,
               shards: cfg.shards,
-              crystalItem: cfg.crystalItem,
-              crystalQty: cfg.crystalQty,
-              crystalQuality: cfg.crystalQuality,
-              boosters,
             });
           }
         });
@@ -5159,12 +4797,9 @@
       savePhoneState();
       if (!silent) {
         const totalS = newlyCredited.reduce((a, b) => a + (b.shards || 0), 0);
-        const cNames = newlyCredited.filter(x => x.crystalItem && x.crystalQty > 0).map(x => `${x.crystalItem}×${x.crystalQty}`);
-        const parts = [
-          cNames.length ? cNames.join('+') : '',
-          totalS > 0 ? `起源碎片+${totalS}` : '',
-        ].filter(Boolean).join('、');
-        showToast(`✨ 游历里程碑自动入账（${newlyCredited[0].title}）：${parts}`);
+        if (totalS > 0) {
+          showToast(`✨ 游历里程碑自动入账（${newlyCredited[0].title}）：起源碎片+${totalS}`);
+        }
       }
     }
     return {
@@ -5184,318 +4819,8 @@
       count: 0,
       items: [],
       totalShards: 0,
-      totalBoosters: { bravery: 0, truth: 0, compassion: 0, justice: 0 },
       claimedCount: Object.keys(ms.claimedKeys || {}).length,
       autoLog: Array.isArray(ms.autoLog) ? ms.autoLog : [],
-      maxFloorSeen: Number(ms.maxFloorSeen || 0),
-      floorClaimedUpTo: Number(ms.floorClaimedUpTo || 0),
-    };
-  }
-
-  function claimGachaMilestone() {
-    return { ok: true, autoCredited: true, claimedCount: 0, totalShards: 0, totalBoosters: {} };
-  }
-
-  function claimAllGachaMilestones() {
-    return { ok: true, autoCredited: true, claimedCount: 0, totalShards: 0, totalBoosters: {} };
-  }
-
-  async function exchangeCreditsForCrystal(shopItemId, statOverride = null) {
-    if (!phoneState) loadPhoneState();
-    const item = CREDIT_CRYSTAL_SHOP.find(x => x.id === shopItemId);
-    if (!item) return { ok: false, error: '无效的商会水晶兑换项。' };
-    const stat = statOverride || getLiveStatData();
-    const workId = activeWorkId(stat);
-    const chap = activeChapter(stat);
-    const g = phoneState.gacha;
-    if (!g.chapterShopPurchases || typeof g.chapterShopPurchases !== 'object') g.chapterShopPurchases = {};
-    const chapKey = `${workId}:${chap}:${item.id}`;
-    const bought = Math.max(0, Math.trunc(Number(g.chapterShopPurchases[chapKey]) || 0));
-    if (bought >= item.chapterLimit) {
-      return { ok: false, limitReached: true, error: `本章「${item.title}」已达限购上限（${bought}/${item.chapterLimit}），推进到下一章可刷新额度。` };
-    }
-    const creditBal = getLiveCharacterBalance('__player__', stat, '信用点');
-    if (creditBal < item.creditCost) {
-      return { ok: false, insufficientCredits: true, error: `信用点不足（需要 ${item.creditCost}，当前仅剩 ${creditBal} 信用点）。` };
-    }
-
-    const bridge = consoleBridge();
-    const reason = `商会兑换「${item.title}」(${workId.toUpperCase()}·第${chap}章)`;
-    let deducted = false;
-    if (typeof bridge?.adjustPlayerCurrency === 'function') {
-      const res = await bridge.adjustPlayerCurrency(-item.creditCost, reason);
-      if (res && res.ok === false) {
-        return { ok: false, error: res.reason || '信用点扣款失败。' };
-      }
-      deducted = true;
-    } else if (typeof bridge?.adjustCharacterCurrency === 'function') {
-      const res = await bridge.adjustCharacterCurrency({
-        roleId: '__player__',
-        currencyId: '信用点',
-        delta: -item.creditCost,
-        summary: reason,
-        gameTime: currentGameTimeLabel(stat),
-      });
-      if (res && res.ok === false) {
-        return { ok: false, error: res.reason || '信用点扣款失败。' };
-      }
-      deducted = true;
-    } else if (typeof bridge?.commitMvuChanges === 'function') {
-      await commitPhoneStatChanges(s => {
-        if (!s.持有 || typeof s.持有 !== 'object') return false;
-        const cur = Math.max(0, Math.round(Number(s.持有.金钱) || 0));
-        if (cur < item.creditCost) return false;
-        s.持有.金钱 = cur - item.creditCost;
-        deducted = true;
-        return true;
-      }, { source: 'phone-credit-crystal-shop', refreshStatus: true }, bridge);
-    }
-    if (!deducted) {
-      return { ok: false, error: '未检测到可用的 MVU 货币扣款桥接。' };
-    }
-
-    await adjustPlayerInventoryInMvu(item.itemName, 1, {
-      quality: item.quality,
-      type: '消耗品',
-      slot: '随身',
-      desc: item.desc,
-      tags: ['核心同调', '核心水晶', '商会限购'],
-      source: reason,
-    });
-    g.chapterShopPurchases[chapKey] = bought + 1;
-    getLiveCrystalStocks(stat);
-    savePhoneState();
-    return {
-      ok: true,
-      item,
-      remainingCredits: getLiveCharacterBalance('__player__', null, '信用点'),
-      boughtCount: bought + 1,
-      chapterLimit: item.chapterLimit,
-      crystalStock: getLiveCrystalStocks()[Object.values(CRYSTAL_TYPES).find(c => c.itemName === item.itemName)?.id || 'common'] || 0,
-    };
-  }
-
-  async function mirrorCrystalDeltaToMvu(itemName, nextCount) {
-    if (!phoneState?.gacha?.mvuSyncedStock) return false;
-    const prev = Number(phoneState.gacha.mvuSyncedStock[itemName] ?? 0);
-    const delta = Math.trunc(Number(nextCount) || 0) - prev;
-    if (delta === 0) return true;
-    return adjustPlayerInventoryInMvu(itemName, delta, {
-      quality: '稀有',
-      type: '消耗品',
-      slot: '随身',
-      source: '核心同调',
-    });
-  }
-
-  function generateCommonBlade(preferredElements = [], rng = Math.random) {
-    const elemPool = preferredElements.length && rng() < 0.65 ? preferredElements : COMMON_ELEMENTS;
-    const element = elemPool[Math.floor(rng() * elemPool.length)] || '风';
-    const weapon = COMMON_WEAPONS[Math.floor(rng() * COMMON_WEAPONS.length)] || '异刃刀';
-    const prefix = COMMON_BLADE_PREFIXES[Math.floor(rng() * COMMON_BLADE_PREFIXES.length)];
-    const suffix = COMMON_BLADE_SUFFIXES[Math.floor(rng() * COMMON_BLADE_SUFFIXES.length)];
-    const crowns = rng() < 0.18 ? 3 : (rng() < 0.55 ? 2 : 1);
-    const gender = rng() < 0.5 ? '女' : '男';
-    const name = `${prefix}${suffix}`;
-    const id = `XB2-BLADE-COMMON-${Date.now().toString(36).toUpperCase()}-${Math.floor(rng() * 900 + 100)}`;
-    const power = crowns === 3 ? 'T4 常规战斗级·巅峰' : (crowns === 2 ? 'T4 常规战斗级·中阶' : 'T4 常规战斗级·初阶');
-    const boosterId = Object.values(IDEA_BOOSTERS).find(b => b.elements.includes(element))?.id || 'bravery';
-    return {
-      id,
-      name,
-      gender,
-      rarity: `N·${'★'.repeat(crowns)}普通异刃`,
-      crowns,
-      element,
-      weapon,
-      role: ['攻击', '防御', '回复'][Math.floor(rng() * 3)],
-      power,
-      isRare: false,
-      isCommonBlade: true,
-      rewardKind: 'common_blade',
-      iconUrl: GACHA_UI_ASSETS.rewards.common_crest,
-      refundBooster: boosterId,
-      accent: ELEMENT_COLORS[element] || '#60a5fa',
-      identity: `${element}属性通用异刃 · ${weapon}`,
-      faction: '玩家同调异刃',
-      coreCrystal: `胸口${element}属性蓝色菱形核心水晶`,
-      persona: `忠实听从御刃者指令的${element}属性泛用战斗异刃，擅长协助警戒、探索与战场支援。`,
-      voice: '干脆利落、服从指挥、不抢主角戏份的可靠护卫口吻。',
-      greeting: `同调完成。${element}属性${weapon}异刃「${name}」，听候御刃者差遣。`,
-      safetyTier: 'adult',
-    };
-  }
-
-  function buildCoreChipReward(crystal, rng = Math.random, { forceEpic = false } = {}) {
-    const epicPool = CORE_CHIP_REWARD_CATALOG.filter(c => c.epic);
-    const useEpic = forceEpic || (crystal?.id === 'legendary' && rng() < 0.55) || rng() < 0.25;
-    const pool = useEpic ? epicPool : CORE_CHIP_REWARD_CATALOG;
-    const picked = pool[Math.floor(rng() * pool.length)] || CORE_CHIP_REWARD_CATALOG[0];
-    return {
-      id: `REWARD-CHIP-${picked.id}-${Date.now().toString(36)}-${Math.floor(rng() * 900 + 100)}`,
-      itemKey: picked.name,
-      name: picked.name,
-      rarity: `${picked.quality}·以太核心晶片`,
-      quality: picked.quality,
-      rewardKind: 'core_chip',
-      element: '以太',
-      weapon: picked.slot,
-      power: picked.epic ? '高阶强化道具' : '常规强化道具',
-      isRare: false,
-      isItemReward: true,
-      isHighGradeItem: Boolean(picked.epic),
-      iconUrl: GACHA_UI_ASSETS.rewards.core_chip,
-      greeting: picked.desc,
-      itemMeta: {
-        quality: picked.quality,
-        type: picked.type,
-        slot: picked.slot,
-        desc: picked.desc,
-        effects: picked.effects,
-        value: picked.value,
-        tags: ['核心同调', '核心晶片'],
-        source: '核心同调奖池',
-      },
-    };
-  }
-
-  function buildPouchGiftReward(crystal, rng = Math.random, { forceEpic = false } = {}) {
-    const epicPool = POUCH_GIFT_REWARD_CATALOG.filter(g => g.epic);
-    const useEpic = forceEpic || (crystal?.id === 'legendary' && rng() < 0.45) || rng() < 0.25;
-    const pool = useEpic ? epicPool : POUCH_GIFT_REWARD_CATALOG;
-    const picked = pool[Math.floor(rng() * pool.length)] || POUCH_GIFT_REWARD_CATALOG[0];
-    return {
-      id: `REWARD-GIFT-${picked.id}-${Date.now().toString(36)}-${Math.floor(rng() * 900 + 100)}`,
-      itemKey: picked.name,
-      name: picked.name,
-      rarity: `${picked.quality}·诺彭信赖甜点`,
-      quality: picked.quality,
-      rewardKind: 'pouch_gift',
-      element: '信赖',
-      weapon: '礼盒',
-      power: picked.epic ? '精选信赖礼盒' : '常规信赖甜点',
-      isRare: false,
-      isItemReward: true,
-      isHighGradeItem: Boolean(picked.epic),
-      iconUrl: GACHA_UI_ASSETS.rewards.pouch_gift,
-      greeting: picked.desc,
-      itemMeta: {
-        quality: picked.quality,
-        type: picked.type,
-        slot: picked.slot,
-        desc: picked.desc,
-        effects: picked.effects,
-        value: picked.value,
-        tags: ['核心同调', '信赖甜点'],
-        source: '核心同调奖池',
-      },
-    };
-  }
-
-  function buildBoosterPackReward(crystal, preferredBoosterId = '', rng = Math.random) {
-    const keys = Object.keys(IDEA_BOOSTERS);
-    const bId = (preferredBoosterId && IDEA_BOOSTERS[preferredBoosterId] && rng() < 0.5)
-      ? preferredBoosterId
-      : (keys[Math.floor(rng() * keys.length)] || 'bravery');
-    const booster = IDEA_BOOSTERS[bId] || IDEA_BOOSTERS.bravery;
-    const qty = crystal?.id === 'legendary' ? 2 : 1;
-    return {
-      id: `REWARD-BOOSTER-${bId}-${Date.now().toString(36)}-${Math.floor(rng() * 900 + 100)}`,
-      boosterId: bId,
-      qty,
-      itemKey: booster.itemName,
-      name: `${booster.itemName} ×${qty}`,
-      rarity: '优良·理念增幅补给',
-      quality: '优良',
-      rewardKind: 'booster_pack',
-      element: booster.elements.join('/'),
-      weapon: '增幅瓶',
-      power: `定向提升 ${booster.elements.join('/')}`,
-      isRare: false,
-      isItemReward: true,
-      isHighGradeItem: false,
-      iconUrl: booster.iconUrl,
-      greeting: `${booster.desc}，已自动补充至增幅器库存与 MVU 背包。`,
-      itemMeta: {
-        quality: '优良',
-        type: '消耗品',
-        slot: '随身',
-        desc: booster.desc,
-        tags: ['核心同调', '理念增幅器'],
-        source: '核心同调奖池',
-      },
-    };
-  }
-
-  function buildWorkEpicEquipmentReward(workId = 'xb2', crystal = null, rng = Math.random, { forceEpic = false, forceSsr = false } = {}) {
-    const cleanWork = WORK_NATIVE_POOL_CONFIG[workId] ? workId : 'xb2';
-    const workCfg = WORK_NATIVE_POOL_CONFIG[cleanWork] || WORK_NATIVE_POOL_CONFIG.xb2;
-    const catalog = EPIC_WORK_EQUIPMENT_CATALOG[cleanWork] || EPIC_WORK_EQUIPMENT_CATALOG.xb2;
-    const ssrPool = catalog.filter(c => c.ssr);
-    const epicPool = catalog.filter(c => c.epic);
-    let pool = catalog;
-    if (forceSsr && ssrPool.length) pool = ssrPool;
-    else if ((forceEpic || (crystal?.id === 'legendary' && rng() < 0.65)) && epicPool.length) pool = epicPool;
-    const picked = pool[Math.floor(rng() * pool.length)] || catalog[0];
-    return {
-      id: `REWARD-EQUIP-${picked.id}-${Date.now().toString(36)}-${Math.floor(rng() * 900 + 100)}`,
-      itemKey: picked.name,
-      name: picked.name,
-      rarity: `${picked.quality}·${cleanWork.toUpperCase()}专属武装`,
-      quality: picked.quality,
-      rewardKind: 'work_equipment',
-      workId: cleanWork,
-      element: '以太',
-      weapon: picked.slot,
-      power: picked.ssr ? 'SSR 顶级史诗武装' : (picked.epic ? '史诗核心武装' : '精良战术武装'),
-      isRare: false,
-      isSsrEquipment: Boolean(picked.ssr),
-      isItemReward: true,
-      isHighGradeItem: Boolean(picked.epic || picked.ssr || forceEpic || forceSsr),
-      iconUrl: picked.ssr ? GACHA_UI_ASSETS.rewards.ssr_crest : GACHA_UI_ASSETS.rewards.core_chip,
-      greeting: picked.desc,
-      itemMeta: {
-        quality: picked.quality,
-        type: picked.type,
-        slot: picked.slot,
-        desc: picked.desc,
-        effects: picked.effects,
-        value: picked.value,
-        tags: ['核心同调', `${cleanWork.toUpperCase()}专属武装`],
-        source: workCfg.title,
-      },
-    };
-  }
-
-  function buildAdventureTokenReward(workId = 'xb2', _crystal = null, rng = Math.random) {
-    const cleanWork = WORK_ADVENTURE_TOKENS[workId] ? workId : 'xb2';
-    const token = WORK_ADVENTURE_TOKENS[cleanWork] || WORK_ADVENTURE_TOKENS.xb2;
-    return {
-      id: `REWARD-TOKEN-${cleanWork}-${Date.now().toString(36)}-${Math.floor(rng() * 900 + 100)}`,
-      itemKey: token.name,
-      name: token.name,
-      rarity: `${token.quality || '稀有'}·秘境奇遇信物`,
-      quality: token.quality || '稀有',
-      rewardKind: 'adventure_token',
-      workId: cleanWork,
-      element: '奇遇',
-      weapon: '秘境信物',
-      power: '触发秘境探索与支线偶遇',
-      isRare: false,
-      isItemReward: true,
-      isHighGradeItem: false,
-      iconUrl: GACHA_UI_ASSETS.crystals.origin,
-      greeting: token.desc,
-      itemMeta: {
-        quality: token.quality || '稀有',
-        type: '奇遇信物',
-        slot: '随身',
-        desc: token.desc,
-        effects: { 探索奇遇: '秘境坐标解锁' },
-        value: 880,
-        tags: ['核心同调', '秘境奇遇信物'],
-        source: (WORK_NATIVE_POOL_CONFIG[cleanWork] || WORK_NATIVE_POOL_CONFIG.xb2).title,
-      },
     };
   }
 
@@ -5527,793 +4852,95 @@
     return { element, weapon, power, isSsr };
   }
 
-  function generateNonRareReward(crystal, preferredElements = [], boosterId = '', rng = Math.random, { forceHighGrade = false, workId = 'xb2', allowCommonBlade = true } = {}) {
-    if (forceHighGrade) {
-      // Ten-pull & 40-pity high-grade floor NEVER falls back to pouch_gift desserts!
-      return (!allowCommonBlade || rng() < 0.65)
-        ? buildWorkEpicEquipmentReward(workId, crystal, rng, { forceEpic: true })
-        : buildCoreChipReward(crystal, rng, { forceEpic: true });
-    }
-    const r = rng();
-    if (!allowCommonBlade) {
-      if (r < 0.36) return buildWorkEpicEquipmentReward(workId, crystal, rng);
-      if (r < 0.62) return buildCoreChipReward(crystal, rng);
-      if (r < 0.80) return buildPouchGiftReward(crystal, rng);
-      return rng() < 0.65
-        ? buildAdventureTokenReward(workId, crystal, rng)
-        : buildBoosterPackReward(crystal, boosterId, rng);
-    }
-    if (r < 0.30) return buildCoreChipReward(crystal, rng);
-    if (r < 0.48) return buildPouchGiftReward(crystal, rng);
-    if (r < 0.62) return buildWorkEpicEquipmentReward(workId, crystal, rng);
-    if (r < 0.80) return buildBoosterPackReward(crystal, boosterId, rng);
-    return generateCommonBlade(preferredElements, rng);
-  }
-
-  function buildDuplicateConversionResult(baseName, element, crystal, rng = Math.random) {
-    const bId = resolveBoosterIdByElementOrRole('', { 已知信息: element });
-    const booster = IDEA_BOOSTERS[bId] || IDEA_BOOSTERS.bravery;
-    const g = phoneState.gacha;
-    g.starlightCores = Number(g.starlightCores || 0) + 25;
-    g.boosters[bId] = Number(g.boosters[bId] || 0) + 1;
-    adjustPlayerInventoryInMvu(booster.itemName, 1, {
-      quality: '稀有',
-      type: '消耗品',
-      slot: '随身',
-      desc: booster.desc,
-      source: '同调毕业回馈',
-    });
-    return {
-      id: `REWARD-STARLIGHT-${Date.now().toString(36)}-${Math.floor(rng() * 900 + 100)}`,
-      name: `${baseName} · 星辉回响`,
-      rarity: 'SSR·毕业转化 (+25 星辉)',
-      element: element || '星辉',
-      weapon: '星辉晶核 ×25',
-      power: `契合回馈 · ${booster.itemName} ×1`,
-      isRare: false,
-      isHighGradeItem: true,
-      isDuplicateConversion: true,
-      starlightConverted: 25,
-      iconUrl: GACHA_UI_ASSETS.rewards.starlight,
-      greeting: `已觉醒共鸣转化为「星辉晶核 ×25」与「${booster.itemName} ×1」（可在兑换所自选奖励）。`,
-      crystalType: crystal.id,
-      pulledAt: nowLabel(),
-    };
-  }
-
-  function buildGuestBreakthroughResult(guest, crystal, rng = Math.random) {
-    const g = phoneState.gacha;
-    if (!g.guestBreakthroughs || typeof g.guestBreakthroughs !== 'object') g.guestBreakthroughs = {};
-    const prevBt = Math.max(0, Math.trunc(Number(g.guestBreakthroughs[guest.id]) || 0));
-    const nextBt = prevBt + 1;
-    g.guestBreakthroughs[guest.id] = nextBt;
-    g.starlightCores = Number(g.starlightCores || 0) + 35;
-    const epicChip = CORE_CHIP_REWARD_CATALOG.find(c => c.epic) || CORE_CHIP_REWARD_CATALOG[0];
-    if (epicChip) {
-      adjustPlayerInventoryInMvu(epicChip.name, 1, {
-        quality: epicChip.quality,
-        type: epicChip.type,
-        slot: epicChip.slot,
-        desc: epicChip.desc,
-        effects: epicChip.effects,
-        value: epicChip.value,
-        tags: ['核心同调', '共鸣突破赠礼'],
-        source: `${guest.name} 共鸣突破回馈`,
-      });
-    }
-    const form = resolveGuestFormEntry(guest, guest.defaultFormId) || guest.forms[0];
-    return {
-      id: `REWARD-GUEST-BT-${guest.id}-${nextBt}-${Date.now().toString(36)}`,
-      guestId: guest.id,
-      name: `${guest.name}${guest.altName ? `⇄${guest.altName}` : ''} · 共鸣突破 Lv.${nextBt}`,
-      rarity: 'SSR·共鸣突破 (+1 突破阶 / +35 星辉 / +1 史诗晶片)',
-      element: guest.element || '风',
-      weapon: `突破阶 +1 · ${epicChip?.name || '史诗晶片'}`,
-      power: `共鸣突破第 ${nextBt} 阶`,
-      isRare: false,
-      isHighGradeItem: true,
-      isDuplicateConversion: true,
-      isGuestBreakthrough: true,
-      breakthroughLevel: nextBt,
-      starlightConverted: 35,
-      bonusChipName: epicChip?.name || '',
-      rewardKind: 'guest_breakthrough',
-      iconUrl: form?.avatarUrl || GACHA_UI_ASSETS.rewards.starlight,
-      greeting: `检测到「${guest.name}」已在同伴队列中，自动转化为「共鸣突破 Lv.${nextBt}」：突破阶 +1、星辉晶核 +35、${epicChip?.name || '史诗核心晶片'} ×1 已直入背包，绝无重复角色冲突。`,
-      crystalType: crystal.id,
-      pulledAt: nowLabel(),
-    };
-  }
-
-  function computeBatchShardCost(crystalType, count = 1) {
-    const crystal = CRYSTAL_TYPES[crystalType] || CRYSTAL_TYPES.common;
-    const perCost = Math.max(1, Math.trunc(Number(crystal.shardCost) || 1));
-    const n = Math.max(1, Math.trunc(Number(count) || 1));
-    return n >= 10 ? Math.max(1, Math.ceil(perCost * n * 0.9)) : perCost * n;
-  }
-
-  function computeBatchPullCost(crystalType, count = 1, statOverride = null) {
-    if (!phoneState) loadPhoneState();
-    const crystal = CRYSTAL_TYPES[crystalType] || CRYSTAL_TYPES.common;
-    const n = Math.max(1, Math.trunc(Number(count) || 1));
-    const perShardCost = Math.max(1, Math.trunc(Number(crystal.shardCost) || 1));
+  function resolveDefaultPoolMode(statOverride = null) {
     const stat = statOverride || getLiveStatData();
-    const stocks = getLiveCrystalStocks(stat);
-    const liveCrystalStock = Math.max(0, Math.trunc(Number(stocks[crystal.id]) || 0));
-    const crystalUsed = Math.min(n, liveCrystalStock);
-    const remainingPulls = Math.max(0, n - crystalUsed);
-    const shardCost = remainingPulls === 0
-      ? 0
-      : (n >= 10 ? Math.max(1, Math.ceil(perShardCost * remainingPulls * 0.9)) : perShardCost * remainingPulls);
-    const liveShards = getLiveOriginShards(stat);
-    return {
-      crystal,
-      count: n,
-      perShardCost,
-      liveCrystalStock,
-      crystalUsed,
-      remainingPulls,
-      shardCost,
-      liveShards,
-      affordable: liveShards >= shardCost,
-    };
-  }
-
-  function consumePullResources(costInfo, summaryLabel = '') {
-    const g = phoneState.gacha;
-    if (costInfo.crystalUsed > 0) {
-      const nextCrystal = Math.max(0, costInfo.liveCrystalStock - costInfo.crystalUsed);
-      g.crystals[costInfo.crystal.id] = nextCrystal;
-      if (!g.mvuSyncedStock || typeof g.mvuSyncedStock !== 'object') g.mvuSyncedStock = {};
-      g.mvuSyncedStock[costInfo.crystal.itemName] = nextCrystal;
-      adjustPlayerInventoryInMvu(costInfo.crystal.itemName, -costInfo.crystalUsed, {
-        quality: '稀有',
-        type: '消耗品',
-        slot: '随身',
-        source: summaryLabel || `以太终端同调消耗 ${costInfo.crystal.itemName}`,
-      });
-    }
-    if (costInfo.shardCost > 0) {
-      adjustOriginShardsInMvu(-costInfo.shardCost, summaryLabel || `以太终端同调（${costInfo.crystal.shortLabel}）消耗 ${costInfo.shardCost} 起源碎片`);
-    }
-  }
-
-  function rollSingleResonance({
-    crystalType = 'common',
-    boosterId = '',
-    boosterCount = 0,
-    poolMode = 'work_native',
-    wishRoleId = '',
-    guestId = '',
-    rng = Math.random,
-    luck = null,
-    skipShardCharge = false,
-    forceHighGrade = false,
-  } = {}) {
-    if (!phoneState) loadPhoneState();
-    const g = phoneState.gacha;
-    const stat = getLiveStatData();
     const workId = activeWorkId(stat);
-    const workCfg = WORK_NATIVE_POOL_CONFIG[workId] || WORK_NATIVE_POOL_CONFIG.xb2;
-    const crystal = CRYSTAL_TYPES[crystalType] || CRYSTAL_TYPES.common;
-    const booster = boosterId && IDEA_BOOSTERS[boosterId] ? IDEA_BOOSTERS[boosterId] : null;
-    const usedBoosters = booster ? clamp(Math.trunc(boosterCount), 0, 5) : 0;
-
-    // Pre-check guest pool opening status before consuming any currency or crystal
-    const normalizedPool = ['work_native', 'alrest_blade', 'guest_limited', 'origin_hero'].includes(poolMode)
-      ? poolMode
-      : 'work_native';
-    let featuredGuest = null;
-    let guestStatus = null;
-    if (normalizedPool === 'guest_limited') {
-      const registry = getGuestRegistry();
-      featuredGuest = (guestId && findGuestEntry(guestId)) || registry[0] || null;
-      guestStatus = featuredGuest ? getOpeningGuestStatus(featuredGuest.id, stat) : null;
-      if (!featuredGuest || guestStatus?.isDisabled) {
-        return {
-          ok: false,
-          disabled: true,
-          error: '该异域来客在开场大厅已设为「本局不启用」，限定池处于安全休眠状态（未消耗任何水晶或碎片）。',
-        };
-      }
-    }
-
-    let costInfo = null;
-    if (!skipShardCharge) {
-      costInfo = computeBatchPullCost(crystal.id, 1, stat);
-      if (!costInfo.affordable) {
-        return {
-          ok: false,
-          error: `起源碎片不足（${crystal.shortLabel}优先消耗「${crystal.itemName}」×1，不足需 ${costInfo.shardCost} 枚起源碎片，当前仅剩 ${costInfo.liveShards} 枚），完成委托可自动获赠水晶与碎片。`,
-        };
-      }
-    }
-    if (usedBoosters > 0 && Number(g.boosters[booster.id] || 0) < usedBoosters) {
-      return { ok: false, error: `${booster.itemName}数量不足。` };
-    }
-
-    if (!skipShardCharge && costInfo) {
-      consumePullResources(costInfo, `以太终端同调（${crystal.shortLabel}）`);
-    }
-    if (usedBoosters > 0) {
-      g.boosters[booster.id] = Math.max(0, Number(g.boosters[booster.id] || 0) - usedBoosters);
-      adjustPlayerInventoryInMvu(booster.itemName, -usedBoosters, {
-        quality: '稀有',
-        type: '消耗品',
-        slot: '随身',
-        source: '核心同调心愿消耗',
-      });
-    }
-
-    g.totalPulls = Number(g.totalPulls || 0) + 1;
-    const starlightEarned = Math.max(1, Math.trunc(Number(crystal.starlightPerPull) || 1));
-    g.starlightCores = Number(g.starlightCores || 0) + starlightEarned;
-
-    const effectiveLuck = (Number.isFinite(Number(luck)) && Number(luck) > 0)
-      ? Math.trunc(Number(luck))
-      : computeDynamicLuck(stat);
-    const luckFactor = Math.max(0.95, Math.sqrt(Math.max(1, effectiveLuck)) * 0.015 + 0.92);
-    const preferredElements = booster ? booster.elements : [];
-    const wishStrength = usedBoosters > 0 ? usedBoosters : (booster ? 0.5 : 0);
-    const seedGroup = SAVE_SEED_GROUPS[g.seedGroupIndex % SAVE_SEED_GROUPS.length] || SAVE_SEED_GROUPS[0];
-
-    const nextPity40 = Number(g.pity40 || 0) + 1;
-    const nextPity80 = Number(g.pity80 || 0) + 1;
-    const nextPityPoints = Number(g.pityPoints || 0) + crystal.pityPoints;
-    const hitPity40 = nextPity40 >= 40;
-    const hitPity80 = nextPity80 >= 80;
-
-    const applyPityOutcome = tier => {
-      if (tier === 'ssr') {
-        g.pity80 = 0;
-        g.pity40 = 0;
-        g.pityPoints = 0;
-      } else if (tier === 'sr') {
-        g.pity40 = 0;
-        g.pity80 = hitPity80 ? 0 : Math.min(79, nextPity80);
-        g.pityPoints = 0;
-      } else {
-        g.pity40 = Math.min(39, nextPity40);
-        g.pity80 = Math.min(79, nextPity80);
-        g.pityPoints = Math.min(100, nextPityPoints);
-      }
-    };
-
-    const recordHistory = item => {
-      g.history.unshift({
-        id: item.id,
-        name: item.name,
-        rarity: item.rarity,
-        element: item.element,
-        weapon: item.weapon,
-        time: item.pulledAt,
-        isRare: Boolean(item.isRare),
-        rewardKind: item.rewardKind || (item.isRare ? 'rare_blade' : 'reward'),
-        poolMode: normalizedPool,
-      });
-      g.history = g.history.slice(0, 60);
-    };
-
-    const persistNonRareDrop = item => {
-      item.crystalType = crystal.id;
-      item.pulledAt = nowLabel();
-      item.starlightEarned = starlightEarned;
-      item.poolMode = normalizedPool;
-      item.luckUsed = effectiveLuck;
-      item.realCrystalsUsed = costInfo ? costInfo.crystalUsed : 0;
-      item.shardCost = costInfo ? costInfo.shardCost : 0;
-      if (forceHighGrade) item.isTenPullGuarantee = true;
-      if (item.rewardKind === 'common_blade') {
-        g.commonBlades.unshift(item);
-        g.commonBlades = g.commonBlades.slice(0, 40);
-      } else if (item.rewardKind === 'booster_pack' && item.boosterId) {
-        g.boosters[item.boosterId] = Number(g.boosters[item.boosterId] || 0) + Number(item.qty || 1);
-        adjustPlayerInventoryInMvu(item.itemKey, Number(item.qty || 1), item.itemMeta);
-      } else if (item.isItemReward && item.itemKey) {
-        adjustPlayerInventoryInMvu(item.itemKey, 1, item.itemMeta);
-      }
-      recordHistory(item);
-      savePhoneState();
-      return item;
-    };
-
-    // Pool 2: 异域来客·双形态限定 UP 池 (GUEST-CHAR-CARTETHYIA-001)
-    if (normalizedPool === 'guest_limited' && featuredGuest) {
-      const upChance = Math.min(0.45, (crystal.id === 'legendary' ? 0.16 : (crystal.id === 'rare' ? 0.08 : 0.032)) * luckFactor * (1 + 0.06 * wishStrength));
-      const hitUp = hitPity80 || rng() < upChance || (forceHighGrade && rng() < 0.22);
-      if (hitUp) {
-        applyPityOutcome('ssr');
-        const alreadyOwned = Boolean(
-          guestStatus?.isStarter
-          || guestStatus?.inStat
-          || g.ownedGuestIds.includes(featuredGuest.id)
-          || stat?.角色状态?.[featuredGuest.id],
-        );
-        if (!alreadyOwned) {
-          if (!Array.isArray(g.ownedGuestIds)) g.ownedGuestIds = [];
-          g.ownedGuestIds.push(featuredGuest.id);
-          const form = resolveGuestFormEntry(featuredGuest, featuredGuest.defaultFormId) || featuredGuest.forms[0];
-          const result = {
-            id: featuredGuest.id,
-            name: form?.name || featuredGuest.name,
-            altName: featuredGuest.altName || '',
-            rarity: featuredGuest.rarity || 'SSR·异域双形态',
-            element: featuredGuest.element || '风',
-            weapon: featuredGuest.weapon || '三权剑 / 风潮巨剑',
-            role: featuredGuest.role || '双形态强袭',
-            power: form?.power || 'T2 城市毁灭级·巅峰',
-            isRare: true,
-            isSsr: true,
-            isGuest: true,
-            multiForm: true,
-            poolMode: 'guest_limited',
-            activeFormId: form?.id || featuredGuest.defaultFormId,
-            forms: featuredGuest.forms,
-            accent: form?.accentColor || featuredGuest.accent || '#8FC7E8',
-            avatar: form?.avatarUrl || '',
-            portraitUrls: form?.portraitUrls || [],
-            wbProId: form?.wbProId || null,
-            wbLiteId: form?.wbLiteId || null,
-            identity: form?.identity || featuredGuest.name,
-            faction: featuredGuest.faction || '异域来客',
-            appearance: form?.appearance || '',
-            persona: form?.persona || '',
-            voice: form?.voice || '',
-            greeting: form?.greeting || '',
-            safetyTier: featuredGuest.safetyTier || 'adult',
-            crystalType: crystal.id,
-            pulledAt: nowLabel(),
-            starlightEarned,
-            luckUsed: effectiveLuck,
-            pityTriggered: hitPity80,
-            pity80Triggered: hitPity80,
-            isTenPullGuarantee: Boolean(forceHighGrade),
-          };
-          recordHistory(result);
-          savePhoneState();
-          return {
-            ok: true,
-            result,
-            pityTriggered: hitPity80,
-            pity40Triggered: false,
-            pity80Triggered: hitPity80,
-            luckUsed: effectiveLuck,
-            realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-            shardCost: costInfo ? costInfo.shardCost : 0,
-          };
-        }
-        const btRes = buildGuestBreakthroughResult(featuredGuest, crystal, rng);
-        btRes.starlightEarned = starlightEarned;
-        btRes.luckUsed = effectiveLuck;
-        btRes.pity80Triggered = hitPity80;
-        btRes.isTenPullGuarantee = Boolean(forceHighGrade);
-        recordHistory(btRes);
-        savePhoneState();
-        return {
-          ok: true,
-          result: btRes,
-          pityTriggered: hitPity80,
-          pity40Triggered: false,
-          pity80Triggered: hitPity80,
-          luckUsed: effectiveLuck,
-          realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-          shardCost: costInfo ? costInfo.shardCost : 0,
-        };
-      }
-      if (hitPity40 || forceHighGrade) {
-        if (hitPity40) applyPityOutcome('sr');
-        else applyPityOutcome('none');
-        const eq = persistNonRareDrop(generateNonRareReward(crystal, preferredElements, booster?.id || '', rng, { forceHighGrade: true, workId, allowCommonBlade: false }));
-        eq.pity40Triggered = hitPity40;
-        return {
-          ok: true,
-          result: eq,
-          pityTriggered: hitPity40,
-          pity40Triggered: hitPity40,
-          pity80Triggered: false,
-          luckUsed: effectiveLuck,
-          realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-          shardCost: costInfo ? costInfo.shardCost : 0,
-        };
-      }
-      applyPityOutcome('none');
-      const reward = persistNonRareDrop(generateNonRareReward(crystal, preferredElements, booster?.id || '', rng, { forceHighGrade: false, workId, allowCommonBlade: false }));
-      return {
-        ok: true,
-        result: reward,
-        pityTriggered: false,
-        pity40Triggered: false,
-        pity80Triggered: false,
-        luckUsed: effectiveLuck,
-        realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-        shardCost: costInfo ? costInfo.shardCost : 0,
-      };
-    }
-
-    // Pool 3: 时空结缘池（结缘邂逅契机信物，按原著真实定位生成，不再随机硬塞8属性与模板武装）
-    if (normalizedPool === 'origin_hero') {
-      const allProfiles = getAllWorldbookCharacters().filter(p => p?.id && p?.name && !p.hardDesireLocked && !isSecondaryGuestFormId(p.id));
-      const statRoles = stat?.角色状态 || {};
-      const ownedHeroSet = new Set(g.ownedHeroIds || []);
-      const ownedGuestSet = new Set(g.ownedGuestIds || []);
-      const available = allProfiles.filter(p => {
-        const canonId = canonicalizeRoleId(p.id) || p.id;
-        if (statRoles[p.id] || statRoles[canonId]) return false;
-        if (g.ownedRareIds.includes(p.id) || g.ownedRareIds.includes(canonId)) return false;
-        if (ownedHeroSet.has(p.id) || ownedHeroSet.has(canonId) || ownedGuestSet.has(canonId)) return false;
-        if (findGuestEntry(canonId) && getOpeningGuestStatus(canonId, stat).isDisabled) return false;
-        return true;
-      });
-      const heroChance = Math.min(0.65, crystal.baseRareChance * 1.25 * luckFactor * (1 + 0.05 * wishStrength));
-      const hitHero = hitPity80
-        || (nextPityPoints >= 100 && available.length > 0)
-        || (hitPity40 && available.length > 0)
-        || (forceHighGrade && available.length > 0 && rng() < 0.45)
-        || (rng() < heroChance);
-
-      if (hitHero && allProfiles.length) {
-        if (available.length) {
-          let picked = available[Math.floor(rng() * available.length)];
-          if (wishRoleId) {
-            const wished = available.find(p => p.id === wishRoleId);
-            if (wished && rng() < 0.55) picked = wished;
-          }
-          const attrs = resolveHeroProfileAttributes(picked, picked.work || workId);
-          applyPityOutcome((attrs.isSsr || hitPity80) ? 'ssr' : 'sr');
-          if (!Array.isArray(g.ownedHeroIds)) g.ownedHeroIds = [];
-          g.ownedHeroIds.push(picked.id);
-          const result = {
-            id: picked.id,
-            name: picked.name,
-            gender: picked.gender || '',
-            rarity: attrs.isSsr ? 'SSR·结缘邂逅契机' : 'SR·结缘邂逅契机',
-            element: attrs.element,
-            weapon: attrs.weapon,
-            role: safeText(picked.roles?.[0] || '结缘同伴').trim(),
-            power: attrs.power,
-            work: picked.work || workId,
-            isRare: true,
-            isBondToken: true,
-            isCrossWorkEcho: true,
-            poolMode: 'origin_hero',
-            rewardKind: 'bond_token',
-            bondMethodOptions: ['story_foreshadow', 'ether_dm'],
-            accent: '#38bdf8',
-            identity: `${safeText(picked.title || picked.roles?.[0] || '原著人物').trim()}（结缘邂逅契机）`,
-            faction: `${safeText(picked.work || 'origin').toUpperCase()} 时空结缘`,
-            persona: picked.knownInformation?.行为与气质 || picked.knownInfo?.行为与气质 || picked.identity || '循着旅途契机而来的原著同伴，严格保持本传性格与实力定位。',
-            voice: '严格保持该角色原著性格、背景与惯用称呼，不做无端数值魔改。',
-            greeting: `结缘契机「${picked.name}」已入手：可选择「作为旅途自然偶遇伏笔注入」或「先发来一封以太私信结识」。`,
-            safetyTier: picked.hardDesireLocked ? 'minor' : (picked.nonHumanDesire ? 'nonhuman' : 'adult'),
-            crystalType: crystal.id,
-            pulledAt: nowLabel(),
-            starlightEarned,
-            luckUsed: effectiveLuck,
-            pityTriggered: hitPity40 || hitPity80 || nextPityPoints >= 100,
-            pity40Triggered: hitPity40,
-            pity80Triggered: hitPity80,
-            isTenPullGuarantee: Boolean(forceHighGrade),
-          };
-          recordHistory(result);
-          savePhoneState();
-          return {
-            ok: true,
-            result,
-            pityTriggered: Boolean(result.pityTriggered),
-            pity40Triggered: hitPity40,
-            pity80Triggered: hitPity80,
-            luckUsed: effectiveLuck,
-            realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-            shardCost: costInfo ? costInfo.shardCost : 0,
-          };
-        }
-        applyPityOutcome('ssr');
-        const dupSrc = allProfiles[Math.floor(rng() * allProfiles.length)];
-        const conv = buildDuplicateConversionResult(dupSrc.name, '时空', crystal, rng);
-        conv.starlightEarned = starlightEarned;
-        conv.luckUsed = effectiveLuck;
-        recordHistory(conv);
-        savePhoneState();
-        return {
-          ok: true,
-          result: conv,
-          pityTriggered: hitPity80,
-          pity40Triggered: false,
-          pity80Triggered: hitPity80,
-          luckUsed: effectiveLuck,
-          realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-          shardCost: costInfo ? costInfo.shardCost : 0,
-        };
-      }
-      if (hitPity40 || forceHighGrade) {
-        if (hitPity40) applyPityOutcome('sr');
-        else applyPityOutcome('none');
-        const reward = persistNonRareDrop(generateNonRareReward(crystal, preferredElements, booster?.id || '', rng, { forceHighGrade: true, workId, allowCommonBlade: false }));
-        reward.pity40Triggered = hitPity40;
-        return {
-          ok: true,
-          result: reward,
-          pityTriggered: hitPity40,
-          pity40Triggered: hitPity40,
-          pity80Triggered: false,
-          luckUsed: effectiveLuck,
-          realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-          shardCost: costInfo ? costInfo.shardCost : 0,
-        };
-      }
-      applyPityOutcome('none');
-      const reward = persistNonRareDrop(generateNonRareReward(crystal, preferredElements, booster?.id || '', rng, { forceHighGrade: false, workId, allowCommonBlade: false }));
-      return {
-        ok: true,
-        result: reward,
-        pityTriggered: false,
-        pity40Triggered: false,
-        pity80Triggered: false,
-        luckUsed: effectiveLuck,
-        realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-        shardCost: costInfo ? costInfo.shardCost : 0,
-      };
-    }
-
-    // Pool 1 (Non-XB2 / Torna worlds when poolMode === 'work_native'): Work-adaptive equipment/chips/gifts/tokens
-    if (normalizedPool === 'work_native' && !workCfg.useRareBlades) {
-      if (hitPity80) {
-        applyPityOutcome('ssr');
-        const ssrEquip = persistNonRareDrop(buildWorkEpicEquipmentReward(workId, crystal, rng, { forceSsr: true }));
-        ssrEquip.pityTriggered = true;
-        ssrEquip.pity80Triggered = true;
-        return {
-          ok: true,
-          result: ssrEquip,
-          pityTriggered: true,
-          pity40Triggered: false,
-          pity80Triggered: true,
-          luckUsed: effectiveLuck,
-          realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-          shardCost: costInfo ? costInfo.shardCost : 0,
-        };
-      }
-      if (hitPity40 || forceHighGrade) {
-        if (hitPity40) applyPityOutcome('sr');
-        else applyPityOutcome('none');
-        const eq = persistNonRareDrop(generateNonRareReward(crystal, preferredElements, booster?.id || '', rng, { forceHighGrade: true, workId, allowCommonBlade: false }));
-        eq.pityTriggered = hitPity40;
-        eq.pity40Triggered = hitPity40;
-        return {
-          ok: true,
-          result: eq,
-          pityTriggered: hitPity40,
-          pity40Triggered: hitPity40,
-          pity80Triggered: false,
-          luckUsed: effectiveLuck,
-          realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-          shardCost: costInfo ? costInfo.shardCost : 0,
-        };
-      }
-      const ssrChance = Math.min(0.32, crystal.baseRareChance * 0.65 * luckFactor);
-      if (rng() < ssrChance) {
-        const ssrEquip = persistNonRareDrop(buildWorkEpicEquipmentReward(workId, crystal, rng, { forceSsr: true }));
-        applyPityOutcome('ssr');
-        return {
-          ok: true,
-          result: ssrEquip,
-          pityTriggered: false,
-          pity40Triggered: false,
-          pity80Triggered: false,
-          luckUsed: effectiveLuck,
-          realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-          shardCost: costInfo ? costInfo.shardCost : 0,
-        };
-      }
-      applyPityOutcome('none');
-      const reward = persistNonRareDrop(generateNonRareReward(crystal, preferredElements, booster?.id || '', rng, { forceHighGrade: false, workId, allowCommonBlade: false }));
-      return {
-        ok: true,
-        result: reward,
-        pityTriggered: false,
-        pity40Triggered: false,
-        pity80Triggered: false,
-        luckUsed: effectiveLuck,
-        realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-        shardCost: costInfo ? costInfo.shardCost : 0,
-      };
-    }
-
-    // Pool 1 (XB2 / Torna native, OR voluntary 'alrest_blade' cross-work sub-pool): 22 Rare Blades + 40/80 Pity
-    const unownedRares = RARE_BLADE_POOL.filter(b => !g.ownedRareIds.includes(b.id));
-    const legacyPityHit = unownedRares.length > 0 && nextPityPoints >= 100;
-    const pityTriggered = unownedRares.length > 0 && (hitPity80 || hitPity40 || legacyPityHit);
-
-    const ideaFactor = 1 + 0.05 * (5 + wishStrength);
-    const poolRatio = unownedRares.length / RARE_BLADE_POOL.length;
-    const rareChance = unownedRares.length === 0
-      ? 0
-      : Math.min(0.88, crystal.baseRareChance * luckFactor * (0.75 + 0.25 * ideaFactor) * (0.45 + 0.55 * poolRatio));
-
-    let chosenRare = null;
-    let pity40Triggered = false;
-    let pity80Triggered = false;
-
-    if (pityTriggered) {
-      if (hitPity80) {
-        pity80Triggered = true;
-        const ssrUnowned = unownedRares.filter(b => String(b.rarity || '').startsWith('SSR'));
-        const ssrOrAll = ssrUnowned.length ? ssrUnowned : unownedRares;
-        chosenRare = pickWeightedRareBlade(ssrOrAll, seedGroup, preferredElements, wishStrength, rng, wishRoleId);
-        applyPityOutcome('ssr');
-      } else {
-        pity40Triggered = hitPity40;
-        const bucketUnowned = g.pityClaims < 3
-          ? seedGroup.pityBucket.map(id => RARE_BLADE_BY_ID[id]).filter(b => b && !g.ownedRareIds.includes(b.id))
-          : [];
-        const pityPool = bucketUnowned.length ? bucketUnowned : unownedRares;
-        chosenRare = pickWeightedRareBlade(pityPool, seedGroup, preferredElements, wishStrength, rng, wishRoleId);
-        g.pityClaims = Number(g.pityClaims || 0) + 1;
-        applyPityOutcome(String(chosenRare?.rarity || '').startsWith('SSR') ? 'ssr' : 'sr');
-      }
-    } else if (unownedRares.length > 0 && (rng() < rareChance || (forceHighGrade && rng() < 0.45))) {
-      chosenRare = pickWeightedRareBlade(unownedRares, seedGroup, preferredElements, wishStrength, rng, wishRoleId);
-      applyPityOutcome(String(chosenRare?.rarity || '').startsWith('SSR') ? 'ssr' : 'sr');
-    } else if (unownedRares.length === 0 && (hitPity80 || hitPity40 || nextPityPoints >= 100 || rng() < Math.min(0.42, crystal.baseRareChance * 1.15))) {
-      applyPityOutcome('ssr');
-      const echo = RARE_BLADE_POOL[Math.floor(rng() * RARE_BLADE_POOL.length)] || RARE_BLADE_POOL[0];
-      const conv = buildDuplicateConversionResult(echo.name, echo.element, crystal, rng);
-      conv.starlightEarned = starlightEarned;
-      conv.luckUsed = effectiveLuck;
-      recordHistory(conv);
-      savePhoneState();
-      return {
-        ok: true,
-        result: conv,
-        pityTriggered: hitPity80 || hitPity40 || nextPityPoints >= 100,
-        pity40Triggered: hitPity40,
-        pity80Triggered: hitPity80,
-        luckUsed: effectiveLuck,
-        realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-        shardCost: costInfo ? costInfo.shardCost : 0,
-      };
-    } else {
-      applyPityOutcome('none');
-    }
-
-    if (chosenRare) {
-      g.ownedRareIds.push(chosenRare.id);
-      const result = {
-        ...chosenRare,
-        isRare: true,
-        poolMode: normalizedPool,
-        crystalType: crystal.id,
-        pulledAt: nowLabel(),
-        starlightEarned,
-        luckUsed: effectiveLuck,
-        pity40Triggered,
-        pity80Triggered,
-        isTenPullGuarantee: Boolean(forceHighGrade),
-      };
-      recordHistory(result);
-      savePhoneState();
-      return {
-        ok: true,
-        result,
-        pityTriggered,
-        pity40Triggered,
-        pity80Triggered,
-        luckUsed: effectiveLuck,
-        realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-        shardCost: costInfo ? costInfo.shardCost : 0,
-      };
-    }
-
-    const reward = persistNonRareDrop(generateNonRareReward(crystal, preferredElements, booster?.id || '', rng, { forceHighGrade, workId, allowCommonBlade: true }));
-    return {
-      ok: true,
-      result: reward,
-      pityTriggered: false,
-      pity40Triggered: false,
-      pity80Triggered: false,
-      luckUsed: effectiveLuck,
-      realCrystalsUsed: costInfo ? costInfo.crystalUsed : 0,
-      shardCost: costInfo ? costInfo.shardCost : 0,
-    };
+    if (workId === 'xb2' || workId === 'torna') return 'alrest_blade';
+    const guest = getGuestRegistry()[0];
+    const gStatus = guest ? getOpeningGuestStatus(guest.id, stat) : null;
+    if (!guest || gStatus?.isDisabled) return 'origin_hero';
+    return 'guest_limited';
   }
 
-  function rollResonanceBatch({
-    count = 10,
-    crystalType = 'rare',
-    boosterId = '',
-    boosterPerPull = 0,
-    poolMode = 'work_native',
-    wishRoleId = '',
-    guestId = '',
-    rng = Math.random,
-    luck = null,
-  } = {}) {
+  function normalizePoolMode(rawMode = '', statOverride = null) {
+    if (rawMode === 'guest_limited' || rawMode === 'origin_hero' || rawMode === 'alrest_blade') {
+      return rawMode;
+    }
+    return resolveDefaultPoolMode(statOverride);
+  }
+
+  function computePullShardCost(count = 1) {
+    const n = Math.max(1, Math.trunc(Number(count) || 1));
+    if (n === 10) return Math.max(1, Math.trunc(Number(GACHA_CONFIG.tenShardCost) || 10));
+    return n * Math.max(1, Math.trunc(Number(GACHA_CONFIG.singleShardCost) || 1));
+  }
+
+  function getOriginHeroPoolCandidates(statOverride = null) {
     if (!phoneState) loadPhoneState();
-    const g = phoneState.gacha;
-    const stat = getLiveStatData();
-    const crystal = CRYSTAL_TYPES[crystalType] || CRYSTAL_TYPES.rare;
-    const n = clamp(Math.trunc(Number(count) || 1), 1, 10);
-    const normalizedPool = ['work_native', 'alrest_blade', 'guest_limited', 'origin_hero'].includes(poolMode)
-      ? poolMode
-      : 'work_native';
+    const stat = statOverride || getLiveStatData();
+    const g = phoneState?.gacha || {};
+    const statRoles = stat?.角色状态 && typeof stat.角色状态 === 'object' ? stat.角色状态 : {};
+    const ownedHeroSet = new Set((Array.isArray(g.ownedHeroIds) ? g.ownedHeroIds : []).map(id => canonicalizeRoleId(id) || id));
+    const ownedGuestSet = new Set((Array.isArray(g.ownedGuestIds) ? g.ownedGuestIds : []).map(id => canonicalizeRoleId(id) || id));
+    const ownedRareSet = new Set((Array.isArray(g.ownedRareIds) ? g.ownedRareIds : []).map(id => canonicalizeRoleId(id) || id));
+    const allEligible = getAllWorldbookCharacters().filter(p => {
+      if (!p?.id || !p?.name) return false;
+      if (p.hardDesireLocked || isSecondaryGuestFormId(p.id)) return false;
+      const canonId = canonicalizeRoleId(p.id) || p.id;
+      if (findGuestEntry(canonId) && getOpeningGuestStatus(canonId, stat).isDisabled) return false;
+      return true;
+    });
+    const available = allEligible.filter(p => {
+      const canonId = canonicalizeRoleId(p.id) || p.id;
+      if (statRoles[p.id] || statRoles[canonId]) return false;
+      if (ownedRareSet.has(p.id) || ownedRareSet.has(canonId)) return false;
+      if (ownedHeroSet.has(p.id) || ownedHeroSet.has(canonId) || ownedGuestSet.has(canonId)) return false;
+      return true;
+    });
+    return { allEligible, available };
+  }
 
-    if (normalizedPool === 'guest_limited') {
-      const registry = getGuestRegistry();
-      const fg = (guestId && findGuestEntry(guestId)) || registry[0] || null;
-      const gStatus = fg ? getOpeningGuestStatus(fg.id, stat) : null;
-      if (!fg || gStatus?.isDisabled) {
-        return {
-          ok: false,
-          disabled: true,
-          error: '该异域来客在开场大厅已设为「本局不启用」，限定池处于安全休眠状态（未消耗任何水晶或碎片）。',
-        };
-      }
-    }
-
-    const batchCost = computeBatchPullCost(crystal.id, n, stat);
-    if (!batchCost.affordable) {
-      return {
-        ok: false,
-        error: `起源碎片不足 ${batchCost.shardCost} 枚（优先消耗背包「${crystal.itemName}」×${batchCost.crystalUsed}，余缺需 ${batchCost.shardCost} 碎片，当前仅剩 ${batchCost.liveShards} 枚）。`,
-      };
-    }
-    consumePullResources(batchCost, `以太终端 ${n} 连同调（${crystal.shortLabel}）`);
-
-    const effectiveLuck = (Number.isFinite(Number(luck)) && Number(luck) > 0)
-      ? Math.trunc(Number(luck))
-      : computeDynamicLuck(stat);
-    const items = [];
-    let hasHighGrade = false;
-    const usePer = boosterId && IDEA_BOOSTERS[boosterId] ? clamp(Math.trunc(boosterPerPull), 0, 5) : 0;
-    for (let i = 0; i < n; i += 1) {
-      const availB = usePer > 0 ? Math.min(usePer, Math.max(0, Number(g.boosters[boosterId] || 0))) : 0;
-      const isLastOfTen = n === 10 && i === 9 && !hasHighGrade;
-      const r = rollSingleResonance({
-        crystalType: crystal.id,
-        boosterId: availB > 0 ? boosterId : (boosterId || ''),
-        boosterCount: availB,
-        poolMode: normalizedPool,
-        wishRoleId,
-        guestId,
-        rng,
-        luck: effectiveLuck,
-        skipShardCharge: true,
-        forceHighGrade: isLastOfTen,
-      });
-      if (!r.ok) break;
-      const res = r.result;
-      if (res?.isRare || res?.isHighGradeItem || res?.isDuplicateConversion || res?.isGuest || res?.isBondToken) {
-        hasHighGrade = true;
-      }
-      items.push(r);
-    }
-    const tenPullStarlightBonus = n === 10 ? 5 : 0;
-    if (tenPullStarlightBonus > 0) {
-      g.starlightCores = Number(g.starlightCores || 0) + tenPullStarlightBonus;
-    }
-    savePhoneState();
+  function buildDuplicateCreditResult({
+    baseName = '同伴',
+    element = '以太',
+    isSsr = true,
+    creditAmount = null,
+    poolMode = 'alrest_blade',
+    pityTriggered = false,
+    avatar = '',
+    isGuestDuplicate = false,
+    rng = Math.random,
+  } = {}) {
+    const amt = Math.max(0, Math.trunc(Number(
+      creditAmount ?? (isSsr ? GACHA_CONFIG.dupSsrCreditReward : GACHA_CONFIG.dupSrCreditReward),
+    ) || 0));
     return {
-      ok: true,
-      count: items.length,
-      poolMode: normalizedPool,
-      crystalType: crystal.id,
-      realCrystalsUsed: batchCost.crystalUsed,
-      shardCost: batchCost.shardCost,
-      luckUsed: effectiveLuck,
-      tenPullStarlightBonus,
-      tenPullGuaranteed: n === 10,
-      results: items,
+      id: `CREDIT-DUP-${Date.now().toString(36)}-${Math.floor(rng() * 9000 + 1000)}`,
+      name: `${baseName} · 同调满额折算`,
+      rarity: `${isSsr ? 'SSR' : 'SR'}·重复折算 (+${amt} 信用点)`,
+      element: element || '以太',
+      weapon: `+${amt} 信用点`,
+      power: isGuestDuplicate ? '已拥有 UP 角色折算' : '图鉴满额自动折算',
+      isRare: false,
+      isSsr: Boolean(isSsr),
+      isCreditReward: true,
+      isDuplicateConversion: true,
+      rewardKind: 'duplicate_credit',
+      creditAmount: amt,
+      poolMode,
+      iconUrl: sanitizeAssetUrl(avatar) || GACHA_UI_ASSETS.rewards.ssr_crest,
+      greeting: `「${baseName}」${isGuestDuplicate ? '已在同伴队列中' : '所在卡池已全员入册'}，自动折算为 +${amt} 信用点直入账户（不占背包）。`,
+      pulledAt: nowLabel(),
+      pityTriggered: Boolean(pityTriggered),
+      pityCountAfter: 0,
     };
   }
 
-  function pickWeightedRareBlade(pool, seedGroup, preferredElements, usedBoosters, rng, wishRoleId = '') {
+  function pickWeightedRareBlade(pool, seedGroup, rng = Math.random, wishRoleId = '') {
     const weighted = pool.map(blade => {
       let w = Number(blade.weight || 40);
-      if (seedGroup.bonusElements.includes(blade.element) && blade.id !== 'XB2-BLADE-KOSMOS-001') {
+      if (seedGroup?.bonusElements?.includes(blade.element) && blade.id !== 'XB2-BLADE-KOSMOS-001') {
         w *= 1.35;
-      }
-      if (preferredElements.length && preferredElements.includes(blade.element)) {
-        w *= (1 + 0.55 * usedBoosters);
       }
       if (wishRoleId && blade.id === wishRoleId) {
         w *= 2.5;
@@ -6329,125 +4956,364 @@
     return weighted[weighted.length - 1]?.blade || pool[0];
   }
 
-  function releaseCommonBlade(commonId) {
+  function rollSingleResonance({
+    poolMode = '',
+    wishRoleId = '',
+    guestId = '',
+    rng = Math.random,
+    skipShardCharge = false,
+    skipCreditReward = false,
+  } = {}) {
     if (!phoneState) loadPhoneState();
-    const list = phoneState.gacha.commonBlades || [];
-    const idx = list.findIndex(item => item.id === commonId);
-    if (idx < 0) return { ok: false, error: '未找到该普通异刃。' };
-    const [removed] = list.splice(idx, 1);
-    const boosterId = removed.refundBooster || 'bravery';
-    phoneState.gacha.boosters[boosterId] = Number(phoneState.gacha.boosters[boosterId] || 0) + 1;
-    phoneState.gacha.starlightCores = Number(phoneState.gacha.starlightCores || 0) + 4;
-    phoneState.gacha.pityPoints = Math.min(99, Number(phoneState.gacha.pityPoints || 0) + 8);
-    phoneState.gacha.pity40 = Math.min(39, Number(phoneState.gacha.pity40 || 0) + 1);
-    phoneState.gacha.pity80 = Math.min(79, Number(phoneState.gacha.pity80 || 0) + 1);
-    const booster = IDEA_BOOSTERS[boosterId] || IDEA_BOOSTERS.bravery;
-    adjustPlayerInventoryInMvu(booster.itemName, 1, {
-      quality: '稀有',
-      type: '消耗品',
-      slot: '随身',
-      desc: booster.desc,
-      source: '放生普通异刃返还',
-    });
-    savePhoneState();
-    return { ok: true, removed, boosterName: booster.itemName, starlightGained: 4, pityAdded: 8 };
-  }
-
-  function releaseAllCommonBlades() {
-    if (!phoneState) loadPhoneState();
-    const list = phoneState.gacha.commonBlades || [];
-    if (!list.length) return { ok: false, error: '当前仓库暂无可分解的普通异刃。' };
-    const count = list.length;
-    const boosterGains = { bravery: 0, truth: 0, compassion: 0, justice: 0 };
-    list.forEach(item => {
-      const bId = item?.refundBooster && IDEA_BOOSTERS[item.refundBooster] ? item.refundBooster : 'bravery';
-      boosterGains[bId] = (boosterGains[bId] || 0) + 1;
-      phoneState.gacha.boosters[bId] = Number(phoneState.gacha.boosters[bId] || 0) + 1;
-    });
-    phoneState.gacha.commonBlades = [];
-    const starlightGained = count * 4;
-    const pityAdded = count * 6;
-    phoneState.gacha.starlightCores = Number(phoneState.gacha.starlightCores || 0) + starlightGained;
-    phoneState.gacha.pityPoints = Math.min(99, Number(phoneState.gacha.pityPoints || 0) + pityAdded);
-    phoneState.gacha.pity40 = Math.min(39, Number(phoneState.gacha.pity40 || 0) + count);
-    phoneState.gacha.pity80 = Math.min(79, Number(phoneState.gacha.pity80 || 0) + count);
-    Object.entries(boosterGains).forEach(([bId, qty]) => {
-      if (qty > 0 && IDEA_BOOSTERS[bId]) {
-        adjustPlayerInventoryInMvu(IDEA_BOOSTERS[bId].itemName, qty, {
-          quality: '稀有',
-          type: '消耗品',
-          slot: '随身',
-          desc: IDEA_BOOSTERS[bId].desc,
-          source: '批量分解普通异刃',
-        });
-      }
-    });
-    savePhoneState();
-    return { ok: true, releasedCount: count, boostersGained: boosterGains, starlightGained, pityAdded };
-  }
-
-  function isSrOnlyRareBlade(blade) {
-    const rarity = safeText(blade?.rarity);
-    return rarity.includes('SR') && !rarity.includes('SSR');
-  }
-
-  function redeemStarlightItem(shopId, targetBladeId = '') {
-    if (!phoneState) loadPhoneState();
-    const item = STARLIGHT_SHOP_CATALOG.find(x => x.id === shopId);
-    if (!item) return { ok: false, error: '无效的星辉兑换项。' };
     const g = phoneState.gacha;
-    const starBal = Number(g.starlightCores || 0);
-    if (starBal < item.cost) {
-      return { ok: false, error: `星辉晶核不足（需要 ${item.cost}，当前仅剩 ${starBal}）。` };
-    }
-    if (item.kind === 'blade' || item.kind === 'sr_select') {
-      const wantId = item.kind === 'blade' ? item.bladeId : safeText(targetBladeId).trim();
-      const blade = RARE_BLADE_BY_ID[wantId];
-      if (!blade) return { ok: false, error: '请选择要兑换的稀有异刃。' };
-      if (item.kind === 'sr_select' && !isSrOnlyRareBlade(blade)) {
-        return { ok: false, error: '该兑换档位仅限 SR 稀有异刃。' };
+    const stat = getLiveStatData();
+    const workId = activeWorkId(stat);
+    const normalizedPool = normalizePoolMode(poolMode, stat);
+
+    let featuredGuest = null;
+    let guestStatus = null;
+    if (normalizedPool === 'guest_limited') {
+      const registry = getGuestRegistry();
+      featuredGuest = (guestId && findGuestEntry(guestId)) || registry[0] || null;
+      guestStatus = featuredGuest ? getOpeningGuestStatus(featuredGuest.id, stat) : null;
+      if (!featuredGuest || guestStatus?.isDisabled) {
+        return {
+          ok: false,
+          disabled: true,
+          error: '该异域来客在开场大厅已设为「本局不启用」，限定池处于安全休眠状态（未消耗任何起源碎片）。',
+        };
       }
-      if (g.ownedRareIds.includes(blade.id)) {
-        return { ok: false, error: `「${blade.name}」已在图鉴中，无需重复兑换。` };
-      }
-      g.starlightCores = starBal - item.cost;
-      g.ownedRareIds.push(blade.id);
-      const pulled = { ...blade, isRare: true, poolMode: 'alrest_blade', crystalType: 'legendary', pulledAt: nowLabel(), fromStarlightShop: true };
-      g.history.unshift({ id: pulled.id, name: pulled.name, rarity: pulled.rarity, element: pulled.element, weapon: pulled.weapon, time: pulled.pulledAt, isRare: true, rewardKind: 'starlight_shop' });
-      g.history = g.history.slice(0, 60);
-      savePhoneState();
-      return { ok: true, kind: 'blade', blade: pulled, remainingStarlight: g.starlightCores };
     }
-    if (item.kind === 'booster_bundle') {
-      g.starlightCores = starBal - item.cost;
-      Object.values(IDEA_BOOSTERS).forEach(b => {
-        g.boosters[b.id] = Number(g.boosters[b.id] || 0) + 2;
-        adjustPlayerInventoryInMvu(b.itemName, 2, { quality: '稀有', type: '消耗品', slot: '随身', desc: b.desc, source: '星辉兑换所' });
+
+    const singleCost = computePullShardCost(1);
+    let mvuShardPromise = Promise.resolve();
+    if (!skipShardCharge) {
+      const liveShards = getLiveOriginShards(stat);
+      if (liveShards < singleCost) {
+        return {
+          ok: false,
+          error: `${GACHA_CONFIG.currency}不足（单抽需 ${singleCost} 枚${GACHA_CONFIG.currency}，当前仅剩 ${liveShards} 枚），完成委托或推进章节/好感里程碑可自动获赠。`,
+        };
+      }
+      adjustOriginShardsInMvu(-singleCost, `以太终端单抽同调（${GACHA_POOL_CONFIG[normalizedPool]?.label || normalizedPool}）消耗 ${singleCost} ${GACHA_CONFIG.currency}`);
+      mvuShardPromise = lastOriginShardPromise;
+    }
+
+    g.totalPulls = Math.max(0, Math.trunc(Number(g.totalPulls) || 0)) + 1;
+    const hardPityMax = Math.max(1, Math.trunc(Number(GACHA_CONFIG.hardPity) || 20));
+    const curPity = clamp(Math.trunc(Number(g.pityCount) || 0), 0, hardPityMax - 1);
+    const nextPity = curPity + 1;
+    const hitPity = nextPity >= hardPityMax;
+    const isCharHit = hitPity || rng() < Number(GACHA_CONFIG.baseCharRate);
+    const seedGroup = SAVE_SEED_GROUPS[g.seedGroupIndex % SAVE_SEED_GROUPS.length] || SAVE_SEED_GROUPS[0];
+
+    const recordHistory = item => {
+      g.history.unshift({
+        id: item.id,
+        name: item.name,
+        rarity: item.rarity,
+        element: item.element,
+        weapon: item.weapon,
+        time: item.pulledAt,
+        isRare: Boolean(item.isRare),
+        isCreditReward: Boolean(item.isCreditReward),
+        creditAmount: Number(item.creditAmount || 0),
+        rewardKind: item.rewardKind || (item.isRare ? 'character' : 'credit_reward'),
+        poolMode: normalizedPool,
       });
-      savePhoneState();
-      return { ok: true, kind: 'booster_bundle', label: item.title, remainingStarlight: g.starlightCores };
+      g.history = g.history.slice(0, 60);
+    };
+
+    let result = null;
+    let creditReward = 0;
+
+    if (!isCharHit) {
+      g.pityCount = Math.min(hardPityMax - 1, nextPity);
+      creditReward = Math.max(0, Math.trunc(Number(GACHA_CONFIG.failCreditReward) || 200));
+      result = {
+        id: `CREDIT-FAIL-${Date.now().toString(36)}-${Math.floor(rng() * 9000 + 1000)}`,
+        name: `以太同调回馈 · +${creditReward} 信用点`,
+        rarity: '信用点回馈',
+        element: '信用点',
+        weapon: '直接入账',
+        power: `+${creditReward} 信用点（不写背包）`,
+        isRare: false,
+        isCreditReward: true,
+        isDuplicateConversion: false,
+        rewardKind: 'credit_reward',
+        creditAmount: creditReward,
+        iconUrl: GACHA_UI_ASSETS.rewards.common_crest,
+        greeting: `本次同调未唤出角色，已直接发放 +${creditReward} 信用点至玩家账户（当前保底 ${g.pityCount}/${hardPityMax}）。`,
+        poolMode: normalizedPool,
+        pulledAt: nowLabel(),
+        pityTriggered: false,
+        pityCountAfter: g.pityCount,
+      };
+    } else {
+      // Character hit or hard-pity hit -> reset pity immediately
+      g.pityCount = 0;
+      if (normalizedPool === 'guest_limited' && featuredGuest) {
+        const alreadyOwned = Boolean(
+          guestStatus?.isStarter
+          || guestStatus?.inStat
+          || g.ownedGuestIds.includes(featuredGuest.id)
+          || stat?.角色状态?.[featuredGuest.id],
+        );
+        const form = resolveGuestFormEntry(featuredGuest, featuredGuest.defaultFormId) || featuredGuest.forms[0];
+        if (!alreadyOwned) {
+          if (!Array.isArray(g.ownedGuestIds)) g.ownedGuestIds = [];
+          g.ownedGuestIds.push(featuredGuest.id);
+          result = {
+            id: featuredGuest.id,
+            name: form?.name || featuredGuest.name,
+            altName: featuredGuest.altName || '',
+            rarity: featuredGuest.rarity || 'SSR·异域双形态',
+            element: featuredGuest.element || '风',
+            weapon: featuredGuest.weapon || '三权剑 / 风潮巨剑',
+            role: featuredGuest.role || '双形态强袭',
+            power: form?.power || 'T2 城市毁灭级·巅峰',
+            isRare: true,
+            isSsr: true,
+            isGuest: true,
+            multiForm: true,
+            poolMode: 'guest_limited',
+            rewardKind: 'guest_character',
+            activeFormId: form?.id || featuredGuest.defaultFormId,
+            forms: featuredGuest.forms,
+            accent: form?.accentColor || featuredGuest.accent || '#8FC7E8',
+            avatar: form?.avatarUrl || '',
+            portraitUrls: form?.portraitUrls || [],
+            wbProId: form?.wbProId || null,
+            wbLiteId: form?.wbLiteId || null,
+            identity: form?.identity || featuredGuest.name,
+            faction: featuredGuest.faction || '异域来客',
+            appearance: form?.appearance || '',
+            persona: form?.persona || '',
+            voice: form?.voice || '',
+            greeting: form?.greeting || '',
+            safetyTier: featuredGuest.safetyTier || 'adult',
+            pulledAt: nowLabel(),
+            pityTriggered: hitPity,
+            pityCountAfter: 0,
+            creditAmount: 0,
+          };
+        } else {
+          creditReward = Math.max(0, Math.trunc(Number(GACHA_CONFIG.dupSsrCreditReward) || 2000));
+          result = buildDuplicateCreditResult({
+            baseName: featuredGuest.name,
+            element: featuredGuest.element || '风',
+            isSsr: true,
+            creditAmount: creditReward,
+            poolMode: 'guest_limited',
+            pityTriggered: hitPity,
+            avatar: form?.avatarUrl || GACHA_UI_ASSETS.rewards.ssr_crest,
+            isGuestDuplicate: true,
+            rng,
+          });
+        }
+      } else if (normalizedPool === 'origin_hero') {
+        const { allEligible, available } = getOriginHeroPoolCandidates(stat);
+        if (available.length > 0) {
+          let picked = available[Math.floor(rng() * available.length)];
+          if (wishRoleId) {
+            const cleanWish = canonicalizeRoleId(wishRoleId) || wishRoleId;
+            const wished = available.find(p => p.id === wishRoleId || canonicalizeRoleId(p.id) === cleanWish);
+            if (wished && rng() < Number(GACHA_CONFIG.wishHitChance)) picked = wished;
+          }
+          const attrs = resolveHeroProfileAttributes(picked, picked.work || workId);
+          if (!Array.isArray(g.ownedHeroIds)) g.ownedHeroIds = [];
+          g.ownedHeroIds.push(picked.id);
+          result = {
+            id: picked.id,
+            name: picked.name,
+            gender: picked.gender || '',
+            rarity: attrs.isSsr ? 'SSR·时空结缘角色' : 'SR·时空结缘角色',
+            element: attrs.element,
+            weapon: attrs.weapon,
+            role: safeText(picked.roles?.[0] || '结缘同伴').trim(),
+            power: attrs.power,
+            work: picked.work || workId,
+            isRare: true,
+            isSsr: attrs.isSsr,
+            isBondToken: true,
+            isCrossWorkEcho: true,
+            poolMode: 'origin_hero',
+            rewardKind: 'bond_token',
+            bondMethodOptions: ['story_foreshadow', 'ether_dm'],
+            accent: '#38bdf8',
+            identity: `${safeText(picked.title || picked.roles?.[0] || '原著人物').trim()}（时空结缘）`,
+            faction: `${safeText(picked.work || 'origin').toUpperCase()} 时空结缘`,
+            persona: picked.knownInformation?.行为与气质 || picked.knownInfo?.行为与气质 || picked.identity || '循着旅途契机而来的原著同伴，严格保持本传性格与实力定位。',
+            voice: '严格保持该角色原著性格、背景与惯用称呼，不做无端数值魔改。',
+            greeting: `时空结缘「${picked.name}」已响应：可选择「作为旅途自然偶遇伏笔注入」或「先发来一封以太私信结识」。`,
+            safetyTier: picked.hardDesireLocked ? 'minor' : (picked.nonHumanDesire ? 'nonhuman' : 'adult'),
+            pulledAt: nowLabel(),
+            pityTriggered: hitPity,
+            pityCountAfter: 0,
+            creditAmount: 0,
+          };
+        } else {
+          const dupSrc = allEligible.length ? allEligible[Math.floor(rng() * allEligible.length)] : null;
+          const dupAttrs = dupSrc ? resolveHeroProfileAttributes(dupSrc, dupSrc.work || workId) : { element: '时空', isSsr: true };
+          creditReward = Math.max(0, Math.trunc(Number(dupAttrs.isSsr ? GACHA_CONFIG.dupSsrCreditReward : GACHA_CONFIG.dupSrCreditReward) || 1200));
+          result = buildDuplicateCreditResult({
+            baseName: dupSrc?.name || '时空结缘全图鉴',
+            element: dupAttrs.element,
+            isSsr: dupAttrs.isSsr,
+            creditAmount: creditReward,
+            poolMode: 'origin_hero',
+            pityTriggered: hitPity,
+            rng,
+          });
+        }
+      } else {
+        // alrest_blade: 22 Rare Blades (2 SSR + 20 SR)
+        const statRoles = stat?.角色状态 && typeof stat.角色状态 === 'object' ? stat.角色状态 : {};
+        const unownedRares = RARE_BLADE_POOL.filter(b => !g.ownedRareIds.includes(b.id) && !statRoles[b.id]);
+        if (unownedRares.length > 0) {
+          const chosenRare = pickWeightedRareBlade(unownedRares, seedGroup, rng, wishRoleId);
+          g.ownedRareIds.push(chosenRare.id);
+          const isSsr = String(chosenRare.rarity || '').startsWith('SSR');
+          result = {
+            ...chosenRare,
+            isRare: true,
+            isSsr,
+            poolMode: 'alrest_blade',
+            rewardKind: 'rare_blade',
+            pulledAt: nowLabel(),
+            pityTriggered: hitPity,
+            pityCountAfter: 0,
+            creditAmount: 0,
+          };
+        } else {
+          const echo = RARE_BLADE_POOL[Math.floor(rng() * RARE_BLADE_POOL.length)] || RARE_BLADE_POOL[0];
+          const isSsr = String(echo?.rarity || '').startsWith('SSR');
+          creditReward = Math.max(0, Math.trunc(Number(isSsr ? GACHA_CONFIG.dupSsrCreditReward : GACHA_CONFIG.dupSrCreditReward) || 1200));
+          result = buildDuplicateCreditResult({
+            baseName: echo?.name || '稀有异刃全图鉴',
+            element: echo?.element || '以太',
+            isSsr,
+            creditAmount: creditReward,
+            poolMode: 'alrest_blade',
+            pityTriggered: hitPity,
+            avatar: echo?.avatar || GACHA_UI_ASSETS.rewards.ssr_crest,
+            rng,
+          });
+        }
+      }
     }
-    if (item.kind === 'epic_chip') {
-      g.starlightCores = starBal - item.cost;
-      const chip = buildCoreChipReward(CRYSTAL_TYPES.legendary, Math.random, { forceEpic: true });
-      adjustPlayerInventoryInMvu(chip.itemKey, 1, { ...chip.itemMeta, source: '星辉兑换所' });
-      savePhoneState();
-      return { ok: true, kind: 'item', item: chip, remainingStarlight: g.starlightCores };
+
+    let mvuCreditPromise = Promise.resolve();
+    if (!skipCreditReward && creditReward > 0) {
+      const creditSummary = result.isDuplicateConversion
+        ? `以太同调重复折算（${result.name}）`
+        : '以太同调未中回馈';
+      mvuCreditPromise = creditMvuCreditsForGacha(creditReward, creditSummary, stat);
     }
-    if (item.kind === 'pouch_gift') {
-      g.starlightCores = starBal - item.cost;
-      const gift = buildPouchGiftReward(CRYSTAL_TYPES.legendary, Math.random, { forceEpic: true });
-      adjustPlayerInventoryInMvu(gift.itemKey, 1, { ...gift.itemMeta, source: '星辉兑换所' });
-      savePhoneState();
-      return { ok: true, kind: 'item', item: gift, remainingStarlight: g.starlightCores };
+
+    recordHistory(result);
+    savePhoneState();
+    return {
+      ok: true,
+      result,
+      poolMode: normalizedPool,
+      pityTriggered: hitPity,
+      pityCount: g.pityCount,
+      shardCost: skipShardCharge ? 0 : singleCost,
+      creditReward,
+      mvuPromise: Promise.all([mvuShardPromise, mvuCreditPromise]).catch(() => {}),
+    };
+  }
+
+  function rollResonanceBatch({
+    count = 10,
+    poolMode = '',
+    wishRoleId = '',
+    guestId = '',
+    rng = Math.random,
+  } = {}) {
+    if (!phoneState) loadPhoneState();
+    const g = phoneState.gacha;
+    const stat = getLiveStatData();
+    const n = clamp(Math.trunc(Number(count) || 1), 1, 10);
+    const normalizedPool = normalizePoolMode(poolMode, stat);
+
+    if (normalizedPool === 'guest_limited') {
+      const registry = getGuestRegistry();
+      const fg = (guestId && findGuestEntry(guestId)) || registry[0] || null;
+      const gStatus = fg ? getOpeningGuestStatus(fg.id, stat) : null;
+      if (!fg || gStatus?.isDisabled) {
+        return {
+          ok: false,
+          disabled: true,
+          error: '该异域来客在开场大厅已设为「本局不启用」，限定池处于安全休眠状态（未消耗任何起源碎片）。',
+        };
+      }
     }
-    return { ok: false, error: '暂不支持的兑换项。' };
+
+    const shardCost = computePullShardCost(n);
+    const liveShards = getLiveOriginShards(stat);
+    if (liveShards < shardCost) {
+      return {
+        ok: false,
+        error: `${GACHA_CONFIG.currency}不足（${n} 连共鸣需 ${shardCost} 枚${GACHA_CONFIG.currency}，当前仅剩 ${liveShards} 枚），完成委托或推进章节/好感里程碑可自动获赠。`,
+      };
+    }
+
+    adjustOriginShardsInMvu(-shardCost, `以太终端 ${n} 连同调（${GACHA_POOL_CONFIG[normalizedPool]?.label || normalizedPool}）消耗 ${shardCost} ${GACHA_CONFIG.currency}`);
+    const shardPromise = lastOriginShardPromise;
+
+    const items = [];
+    let totalCreditReward = 0;
+    let missCount = 0;
+    let dupConvCount = 0;
+    let newCharCount = 0;
+    for (let i = 0; i < n; i += 1) {
+      const r = rollSingleResonance({
+        poolMode: normalizedPool,
+        wishRoleId,
+        guestId,
+        rng,
+        skipShardCharge: true,
+        skipCreditReward: true,
+      });
+      if (!r.ok) break;
+      items.push(r);
+      totalCreditReward += Number(r.creditReward || 0);
+      if (r.result?.isDuplicateConversion) dupConvCount += 1;
+      else if (r.result?.isCreditReward) missCount += 1;
+      else if (r.result?.isRare) newCharCount += 1;
+    }
+
+    let creditPromise = Promise.resolve();
+    if (totalCreditReward > 0) {
+      const parts = [];
+      if (missCount > 0) parts.push(`回馈×${missCount}`);
+      if (dupConvCount > 0) parts.push(`重复折算×${dupConvCount}`);
+      const summary = `以太终端 ${n} 连同调结算（${parts.join('、') || '信用点补偿'}）`;
+      creditPromise = creditMvuCreditsForGacha(totalCreditReward, summary, stat);
+    }
+
+    savePhoneState();
+    return {
+      ok: true,
+      count: items.length,
+      poolMode: normalizedPool,
+      shardCost,
+      totalCreditReward,
+      missCount,
+      dupConvCount,
+      newCharCount,
+      pityCount: g.pityCount,
+      results: items,
+      mvuPromise: Promise.all([shardPromise, creditPromise]).catch(() => {}),
+    };
   }
 
   async function deployPullToStoryAndStatusBar(pull, opts = {}) {
     if (!pull || !pull.id) return { ok: false, error: '无效的同调结果。' };
-    if (pull.isDuplicateConversion) {
-      return { ok: false, error: '该条目为星辉/突破回响转化，资源已直入背包。' };
+    if (pull.isDuplicateConversion || pull.isCreditReward) {
+      return { ok: false, error: '该条目已折算信用点并直接入账，无需角色入队。' };
     }
     if (!phoneState) loadPhoneState();
     const {
@@ -6496,7 +5362,7 @@
             const knownInfo = {
               同调来源: isGuest
                 ? '异域来客·双形态限定同调'
-                : (isBondToken ? (method === 'ether_dm' ? '时空结缘·以太私信初识' : '时空结缘·旅途自然偶遇伏笔') : `由玩家以${CRYSTAL_TYPES[pull.crystalType]?.label || '核心水晶'}同调唤醒`),
+                : (isBondToken ? (method === 'ether_dm' ? '时空结缘·以太私信初识' : '时空结缘·旅途自然偶遇伏笔') : '由玩家以起源碎片同调唤醒'),
               核心性格: resolvedPersona,
             };
             if (isGuest && Array.isArray(guest?.forms) && guest.forms.length >= 2) {
@@ -6553,7 +5419,6 @@
               性爱日志: {},
               已知信息: knownInfo,
               当前关系标签: { [relTag]: true },
-              已装配晶片: '',
               详细版优先: false,
             };
             if (isGuest) {
@@ -6597,7 +5462,7 @@
         ? '异域双形态同调'
         : (isBondToken
           ? (method === 'ether_dm' ? '时空结缘·以太私信初识' : '时空结缘·旅途自然偶遇伏笔')
-          : `${CRYSTAL_TYPES[pull.crystalType]?.label || '核心水晶'}同调`);
+          : '起源碎片同调·破茧觉醒');
       const directiveGreeting = isBondToken && method === 'story_foreshadow'
         ? `【偶遇伏笔模式】请将「${resolvedName}」自然安排为玩家接下来旅途中的偶遇/汇合伏笔，不要强行瞬移出场。`
         : (isBondToken && method === 'ether_dm'
@@ -6645,43 +5510,6 @@
       inScene: presenceFlag,
       deployMethod: method,
     };
-  }
-
-  function findRawBagKey(bag, itemName) {
-    if (!bag || typeof bag !== 'object' || !itemName) return '';
-    return Object.keys(bag).find(k => !k.startsWith('$') && (
-      k === itemName
-      || safeText(bag[k]?.显示名).trim() === itemName
-      || safeText(bag[k]?.名称).trim() === itemName
-    )) || '';
-  }
-
-  function getAvailableBagItemsForCultivation(statOverride = null) {
-    const stat = statOverride || getLiveStatData();
-    const bag = stat?.持有?.背包 && typeof stat.持有.背包 === 'object' ? stat.持有.背包 : {};
-    const chipNames = new Set(CORE_CHIP_REWARD_CATALOG.map(c => c.name));
-    const giftNames = new Set(POUCH_GIFT_REWARD_CATALOG.map(g => g.name));
-    const chips = [];
-    const desserts = [];
-    Object.entries(bag).forEach(([k, v]) => {
-      if (!k || k.startsWith('$')) return;
-      const qty = parseHoldingQuantity(v);
-      if (qty === null || qty <= 0) return;
-      const name = safeText(typeof v === 'object' ? (v.显示名 || v.名称 || k) : k).trim();
-      const type = safeText(typeof v === 'object' ? v.类型 : '').trim();
-      const tags = Array.isArray(v?.标签) ? v.标签.map(t => safeText(t)) : [];
-      const quality = safeText(typeof v === 'object' ? v.品质 : '').trim() || '稀有';
-      const desc = safeText(typeof v === 'object' ? v.描述 : '').trim();
-      const effects = typeof v === 'object' && v.效果 && typeof v.效果 === 'object' ? v.效果 : {};
-      if (chipNames.has(name) || type === '晶片' || tags.some(t => /核心晶片|晶片/.test(t)) || /晶片/.test(name)) {
-        const cat = CORE_CHIP_REWARD_CATALOG.find(c => c.name === name);
-        chips.push({ itemKey: k, name, qty, quality: cat?.quality || quality, effects: cat?.effects || effects, desc: cat?.desc || desc });
-      } else if (giftNames.has(name) || tags.some(t => /信赖甜点|甜点|料理/.test(t)) || /泡芙|烤鱼|花茶|甜点|礼盒/.test(name)) {
-        const cat = POUCH_GIFT_REWARD_CATALOG.find(g => g.name === name);
-        desserts.push({ itemKey: k, name, qty, quality: cat?.quality || quality, effects: cat?.effects || effects, desc: cat?.desc || desc });
-      }
-    });
-    return { chips, desserts };
   }
 
   function getSummonedCompanions(statOverride = null) {
@@ -6765,149 +5593,6 @@
       return true;
     }
     return Boolean(getLiveStatData()?.角色状态?.[cleanId]);
-  }
-
-  async function equipCoreChipForCharacter(roleId, chipName) {
-    if (!phoneState) loadPhoneState();
-    const cleanId = canonicalizeRoleId(roleId);
-    const cleanChip = safeText(chipName).trim();
-    if (!cleanId || !cleanChip) return { ok: false, error: '请指定目标同伴与核心晶片名称。' };
-    const bagItems = getAvailableBagItemsForCultivation();
-    const bagChip = bagItems.chips.find(c => c.name === cleanChip || c.itemKey === cleanChip);
-    if (!bagChip) {
-      return { ok: false, error: `背包中未找到「${cleanChip}」，可通过核心同调或兑换获取。` };
-    }
-    const ensured = await ensureGachaCharacterInStat(cleanId);
-    if (!ensured) return { ok: false, error: '未在同伴档案中找到该角色。' };
-
-    const cat = CORE_CHIP_REWARD_CATALOG.find(c => c.name === bagChip.name);
-    const effPairs = Object.entries(cat?.effects || bagChip.effects || {});
-    const bonusText = effPairs.length
-      ? `${bagChip.name}（${effPairs.map(([k, v]) => `${k}${v}`).join('，')}）`
-      : `${bagChip.name}（核心共鸣强化）`;
-
-    const bridge = consoleBridge();
-    if (typeof bridge?.equipCoreChipToCharacter === 'function') {
-      try {
-        const res = await bridge.equipCoreChipToCharacter(cleanId, bagChip.name, bonusText);
-        if (res && res.ok !== false) {
-          savePhoneState();
-          return { ok: true, roleId: cleanId, chipName: bagChip.name, bonusText, ...res };
-        }
-        if (res && res.ok === false && res.error) return res;
-      } catch {}
-    }
-
-    if (typeof bridge?.commitMvuChanges !== 'function') {
-      return { ok: false, error: '未检测到 MVU 状态桥接，无法写入晶片装备效果。' };
-    }
-    let equippedOk = false;
-    await commitPhoneStatChanges(s => {
-      const rec = s?.角色状态?.[cleanId];
-      if (!rec || typeof rec !== 'object') return false;
-      const bag = s?.持有?.背包;
-      const rawKey = findRawBagKey(bag, bagChip.name);
-      if (!rawKey) return false;
-      const entry = bag[rawKey];
-      const curQty = parseHoldingQuantity(entry) ?? 0;
-      if (curQty <= 0) return false;
-      if (typeof entry === 'object' && entry) {
-        if (curQty <= 1) delete bag[rawKey];
-        else entry.数量 = curQty - 1;
-      } else {
-        delete bag[rawKey];
-      }
-      if (!rec.背包 || typeof rec.背包 !== 'object') rec.背包 = { 装备: {}, 背包: {}, 素材: {} };
-      if (!rec.背包.装备 || typeof rec.背包.装备 !== 'object') rec.背包.装备 = {};
-      rec.背包.装备[bagChip.name] = {
-        名称: bagChip.name,
-        品质: bagChip.quality || '史诗',
-        加成: bonusText,
-        装配时间: currentGameTimeLabel(s),
-      };
-      if (!rec.已知信息 || typeof rec.已知信息 !== 'object') rec.已知信息 = {};
-      rec.已知信息.已装配核心晶片 = bonusText;
-      rec.已装配晶片 = bonusText;
-      if (!rec.即时状态 || typeof rec.即时状态 !== 'object') rec.即时状态 = {};
-      rec.即时状态.核心晶片共鸣 = true;
-      const basePow = safeText(rec.战力基准 || rec._战斗力 || 'T3 战场王牌级').replace(/\s*\[晶片:[^\]]*\]$/, '').trim();
-      rec._战斗力 = `${basePow} [晶片:${bagChip.name}]`;
-      equippedOk = true;
-      return true;
-    }, { source: 'phone-gacha-equip-chip', refreshStatus: true }, bridge);
-
-    if (!equippedOk) return { ok: false, error: `背包「${bagChip.name}」扣除失败。` };
-    savePhoneState();
-    return { ok: true, roleId: cleanId, chipName: bagChip.name, bonusText };
-  }
-
-  async function giftDessertForCharacter(roleId, dessertName) {
-    if (!phoneState) loadPhoneState();
-    const cleanId = canonicalizeRoleId(roleId);
-    const cleanDessert = safeText(dessertName).trim();
-    if (!cleanId || !cleanDessert) return { ok: false, error: '请指定目标同伴与甜点礼盒。' };
-    const bagItems = getAvailableBagItemsForCultivation();
-    const bagGift = bagItems.desserts.find(d => d.name === cleanDessert || d.itemKey === cleanDessert);
-    if (!bagGift) {
-      return { ok: false, error: `背包中未找到「${cleanDessert}」，可通过同调或星辉兑换获取。` };
-    }
-    const ensured = await ensureGachaCharacterInStat(cleanId);
-    if (!ensured) return { ok: false, error: '未在同伴档案中找到该角色。' };
-
-    const cat = POUCH_GIFT_REWARD_CATALOG.find(g => g.name === bagGift.name);
-    const rawAff = safeText(cat?.effects?.信赖回馈 || bagGift.effects?.信赖回馈 || '').match(/\d+/);
-    const affinityDelta = rawAff ? clamp(Math.trunc(Number(rawAff[0])), 6, 30) : (bagGift.quality === '史诗' ? 18 : 12);
-    const trustDelta = Math.max(5, Math.ceil(affinityDelta * 0.6));
-
-    const bridge = consoleBridge();
-    if (typeof bridge?.giftDessertToCharacter === 'function') {
-      try {
-        const res = await bridge.giftDessertToCharacter(cleanId, bagGift.name, affinityDelta, trustDelta);
-        if (res && res.ok !== false) {
-          scanGachaMilestones(getLiveStatData());
-          savePhoneState();
-          return { ok: true, roleId: cleanId, dessertName: bagGift.name, affinityDelta, trustDelta, ...res };
-        }
-        if (res && res.ok === false && res.error) return res;
-      } catch {}
-    }
-
-    if (typeof bridge?.commitMvuChanges !== 'function') {
-      return { ok: false, error: '未检测到 MVU 状态桥接，无法赠送信赖甜点。' };
-    }
-    let nextAff = 0;
-    let nextTrust = 0;
-    let giftedOk = false;
-    await commitPhoneStatChanges(s => {
-      const rec = s?.角色状态?.[cleanId];
-      if (!rec || typeof rec !== 'object') return false;
-      const bag = s?.持有?.背包;
-      const rawKey = findRawBagKey(bag, bagGift.name);
-      if (!rawKey) return false;
-      const entry = bag[rawKey];
-      const curQty = parseHoldingQuantity(entry) ?? 0;
-      if (curQty <= 0) return false;
-      if (typeof entry === 'object' && entry) {
-        if (curQty <= 1) delete bag[rawKey];
-        else entry.数量 = curQty - 1;
-      } else {
-        delete bag[rawKey];
-      }
-      nextAff = clamp(Math.round(Number(rec.好感度 || 0) + affinityDelta), 0, 100);
-      nextTrust = clamp(Math.round(Number(rec.信任度 || 0) + trustDelta), 0, 100);
-      rec.好感度 = nextAff;
-      rec.信任度 = nextTrust;
-      rec._关系阶段 = formatRelationshipStage(nextAff);
-      rec._信任阶段 = formatTrustStage(nextTrust);
-      rec.心里话 = `收下了旅人送来的「${bagGift.name}」，心头暖洋洋的（好感 +${affinityDelta}）。`;
-      giftedOk = true;
-      return true;
-    }, { source: 'phone-gacha-gift-dessert', refreshStatus: true }, bridge);
-
-    if (!giftedOk) return { ok: false, error: `背包「${bagGift.name}」扣除失败。` };
-    scanGachaMilestones(getLiveStatData());
-    savePhoneState();
-    return { ok: true, roleId: cleanId, dessertName: bagGift.name, affinityDelta, trustDelta, nextAffection: nextAff, nextTrust };
   }
 
   async function setCompanionPresence(roleId, inScene = true, maxSummoned = 3) {
@@ -10551,25 +9236,15 @@
   }
 
   function computeBountyGachaBonus(bounty) {
-    if (bounty?.rewardCrystal || bounty?.rewardShards !== undefined) {
-      return {
-        crystalItem: safeText(bounty.rewardCrystal || '普通核心水晶').trim(),
-        crystalQty: Math.max(0, Math.trunc(Number(bounty.rewardCrystalQty ?? 1))),
-        shards: Math.max(0, Math.trunc(Number(bounty.rewardShards ?? 2))),
-      };
+    if (bounty?.rewardShards !== undefined && Number.isFinite(Number(bounty.rewardShards))) {
+      return { shards: Math.max(0, Math.trunc(Number(bounty.rewardShards))) };
     }
     const rank = safeText(bounty?.rank || '');
     const gold = Math.max(0, Math.round(Number(bounty?.rewardGold) || 0));
-    if (/^[Ss]/.test(rank) || gold >= 1300) {
-      return { crystalItem: '史诗核心水晶', crystalQty: 1, shards: 6 };
-    }
-    if (/^[Aa]/.test(rank) || gold >= 1000) {
-      return { crystalItem: '稀有核心水晶', crystalQty: 1, shards: 5 };
-    }
-    if (/^[Bb]/.test(rank) || gold >= 650) {
-      return { crystalItem: '稀有核心水晶', crystalQty: 1, shards: 3 };
-    }
-    return { crystalItem: '普通核心水晶', crystalQty: 1, shards: 2 };
+    if (/^[Ss]/.test(rank) || gold >= 1300) return { shards: 6 };
+    if (/^[Aa]/.test(rank) || gold >= 1000) return { shards: 5 };
+    if (/^[Bb]/.test(rank) || gold >= 650) return { shards: 3 };
+    return { shards: 2 };
   }
 
   function buildBountyOutlinePrompt(bounty) {
@@ -10955,17 +9630,6 @@
         });
         grantedItems.push({ name: iName, qty: iQty });
       }
-      if (gachaBonus.crystalItem && gachaBonus.crystalQty > 0) {
-        await adjustPlayerInventoryInMvu(gachaBonus.crystalItem, gachaBonus.crystalQty, {
-          quality: gachaBonus.crystalItem.includes('史诗') ? '史诗' : (gachaBonus.crystalItem.includes('稀有') ? '稀有' : '优良'),
-          type: '消耗品',
-          slot: '随身',
-          desc: `完成商会/殖民地委托「${bounty.title}」附赠的核心水晶。`,
-          tags: ['委托报酬', '核心同调', '核心水晶'],
-          source: `委托结算·${bounty.title}(${receiptId})`,
-        });
-        grantedItems.push({ name: gachaBonus.crystalItem, qty: gachaBonus.crystalQty });
-      }
       if (gachaBonus.shards > 0) {
         adjustOriginShardsInMvu(gachaBonus.shards, `委托结算「${bounty.title}」(${receiptId}) +${gachaBonus.shards} 起源碎片`);
       }
@@ -10999,7 +9663,6 @@
       gold: Math.max(0, Math.round(Number(bounty.rewardGold) || 0)),
       items: grantedItems,
       gachaBonus,
-      crystalBonus: gachaBonus,
     };
   }
 
@@ -11051,8 +9714,8 @@
         const p = completeBounty(match.id, { source: 'tag', floorIdx, swipeId, note: tag.note })
           .then(res => {
             if (res?.ok) {
-              const bTxt = (isGachaEnabled() && res.crystalBonus)
-                ? `（附赠 ${res.crystalBonus.crystalItem}×${res.crystalBonus.crystalQty} + 起源碎片×${res.crystalBonus.shards}）`
+              const bTxt = (isGachaEnabled() && res.gachaBonus?.shards > 0)
+                ? `（附赠 起源碎片×${res.gachaBonus.shards}）`
                 : '';
               showToast(`委托已完成并自动验收：「${match.title}」报酬已入账${bTxt}！`);
               if (uiState.open) renderPhone();
@@ -12130,20 +10793,14 @@
     bountyDraftGold: '400',
     bountyDraftItemName: '',
     bountyDraftItemQty: '1',
-    gachaPoolMode: 'work_native',
-    gachaCrystal: 'rare',
-    gachaBooster: '',
-    gachaBoosterCount: 0,
+    gachaPoolMode: '',
     gachaWishRoleId: '',
     gachaGuestFormPreviewId: 'cartethyia',
-    gachaBondMethodMap: {},
-    gachaCultivateRoleId: '',
     gachaAnimating: false,
     gachaSilhouetteStep: 0,
     gachaLatestResults: [],
-    gachaViewSubtab: 'pull', // pull | bounties | codex | shop
-    gachaCodexFilter: 'all', // all | owned | missing | common
-    gachaShopSelectedSrId: '',
+    gachaViewSubtab: 'pull', // pull | codex | history
+    gachaCodexFilter: 'all', // all | owned | missing
     devDebugOpen: false,
     exportLogModalText: '',
     apiKeyVisible: false,
@@ -13045,9 +11702,8 @@
     if (activeBountyCount > 0) wChips.appendChild(mkChip(`进行中委托 ${activeBountyCount}`, 'is-warn', 'bounties'));
     else wChips.appendChild(mkChip(`可接委托 ${poolBountyCount}`, '', 'bounties'));
     if (gachaOn) {
-      const crystalSum = Object.values(getLiveCrystalStocks(stat)).reduce((a, b) => a + b, 0);
-      wChips.appendChild(mkChip(crystalSum > 0 ? `水晶 ${crystalSum} · 碎片 ${shards}` : `起源碎片 ${shards}`, '', 'gacha', 'pull'));
-      if (bountySummary.claimedCount > 0) wChips.appendChild(mkChip(`里程碑 ${bountySummary.claimedCount}`, 'is-ok', 'gacha', 'bounties'));
+      wChips.appendChild(mkChip(`起源碎片 ${shards}`, '', 'gacha', 'pull'));
+      if (bountySummary.claimedCount > 0) wChips.appendChild(mkChip(`里程碑 ${bountySummary.claimedCount}`, 'is-ok', 'gacha', 'history'));
     }
     if (syncCount > 0) wChips.appendChild(mkChip(`待同步 ${syncCount} 项`, 'is-ok', 'settings'));
     else wChips.appendChild(el('span', 'xbw-p-pill', '0008 同步就绪'));
@@ -14844,7 +13500,6 @@
       });
       if (isGachaEnabled()) {
         const gb = bounty?.gachaBonus || computeBountyGachaBonus(bounty);
-        if (gb.crystalItem && gb.crystalQty > 0) parts.push(`${gb.crystalItem}×${gb.crystalQty}`);
         if (gb.shards > 0) parts.push(`起源碎片×${gb.shards}`);
       }
       return parts.join(' + ') || '荣誉记功';
@@ -15141,7 +13796,7 @@
     container.appendChild(scroll);
   }
 
-  // ---- TAB 4: ORIGIN SHARD RESONANCE ALTAR v2.0 (4 Subtabs, Bounties, Dual-Track Rewards, 10-Pull & Starlight Shop) ----
+  // ---- TAB 4: ORIGIN SHARD GACHA ALTAR (v0.20.3 · 3 Pure-Character Pools + Binary Shards/Credits) ----
   function makeGachaWebpIcon(url, alt, cls = '', fallbackGlyph = '◈') {
     const clean = sanitizeAssetUrl(url);
     if (clean) {
@@ -15176,11 +13831,10 @@
     const g = phoneState.gacha;
     const stat = getLiveStatData();
     const workId = activeWorkId(stat);
-    const workCfg = WORK_NATIVE_POOL_CONFIG[workId] || WORK_NATIVE_POOL_CONFIG.xb2;
     const liveShards = getLiveOriginShards(stat);
-    const crystalStocks = getLiveCrystalStocks(stat);
-    const dynamicLuck = computeDynamicLuck(stat);
-    const bountySummary = getUnclaimedMilestoneSummary(stat);
+    const creditUnit = getPhoneCurrencyUnit(stat);
+    const liveCredits = getLiveCharacterBalance('__player__', stat, '信用点');
+    const milestoneSummary = getUnclaimedMilestoneSummary(stat);
 
     const ownedTotalCount = new Set([
       ...(g.ownedRareIds || []),
@@ -15188,16 +13842,21 @@
       ...(g.ownedHeroIds || []),
     ]).size;
 
-    // 4 Subtabs: 祭坛 | 里程碑 (zero red-dots) | 图鉴·养成 | 兑换·记录
+    const activeSubtab = uiState.gachaViewSubtab === 'codex'
+      ? 'codex'
+      : ((uiState.gachaViewSubtab === 'history' || uiState.gachaViewSubtab === 'bounties' || uiState.gachaViewSubtab === 'shop')
+        ? 'history'
+        : 'pull');
+    uiState.gachaViewSubtab = activeSubtab;
+
+    // 3 Slim Subtabs: 卡池 | 图鉴·编队 | 记录
     const subNav = el('div', 'xbw-p-gacha-subtabs');
-    const subTabs = [
-      ['pull', '祭坛'],
-      ['bounties', '里程碑'],
-      ['codex', `图鉴 ${ownedTotalCount}`],
-      ['shop', '兑换·记录'],
-    ];
-    subTabs.forEach(([id, label]) => {
-      const b = el('button', `xbw-p-gacha-subtab${uiState.gachaViewSubtab === id ? ' is-active' : ''}`);
+    [
+      ['pull', '卡池'],
+      ['codex', `图鉴·编队 (${ownedTotalCount})`],
+      ['history', '记录'],
+    ].forEach(([id, label]) => {
+      const b = el('button', `xbw-p-gacha-subtab${activeSubtab === id ? ' is-active' : ''}`);
       b.type = 'button';
       b.dataset.subtab = id;
       b.appendChild(el('span', '', label));
@@ -15206,38 +13865,28 @@
     });
     scroll.appendChild(subNav);
 
-    if (uiState.gachaViewSubtab === 'bounties') {
-      renderGachaBountiesView(scroll, bountySummary);
-      container.appendChild(scroll);
-      return;
-    }
-    if (uiState.gachaViewSubtab === 'codex') {
+    if (activeSubtab === 'codex') {
       renderGachaCodexView(scroll);
       container.appendChild(scroll);
       return;
     }
-    if (uiState.gachaViewSubtab === 'shop') {
-      renderGachaShopAndHistoryView(scroll);
+    if (activeSubtab === 'history') {
+      renderGachaHistoryView(scroll, milestoneSummary);
       container.appendChild(scroll);
       return;
     }
 
-    // 3 Clear Pool Tabs (Pool 1 Work-Native | Pool 2 Guest Dual-Form Limited | Pool 3 Origin Bond)
-    const activePool = ['work_native', 'alrest_blade', 'guest_limited', 'origin_hero'].includes(uiState.gachaPoolMode)
-      ? uiState.gachaPoolMode
-      : 'work_native';
-    const isPool1 = activePool === 'work_native' || activePool === 'alrest_blade';
+    // 3 Pure-Character Pool Tabs (异域双形态UP | 时空结缘池 | 阿尔斯特22异刃)
+    const activePool = normalizePoolMode(uiState.gachaPoolMode, stat);
+    uiState.gachaPoolMode = activePool;
     const poolTabs = el('div', 'xbw-p-pool-tabs');
-    [
-      ['work_native', workCfg.title, isPool1, `${workCfg.sub}`],
-      ['guest_limited', '异域双形态UP', activePool === 'guest_limited', '卡提希娅（可切芙露德莉斯双形态）'],
-      ['origin_hero', '时空结缘池', activePool === 'origin_hero', '原著人物结缘邂逅契机'],
-    ].forEach(([mode, title, selected, sub]) => {
-      const btn = el('button', `xbw-p-pool-tab${selected ? ' is-active' : ''}`);
+    ['guest_limited', 'origin_hero', 'alrest_blade'].forEach(mode => {
+      const cfg = GACHA_POOL_CONFIG[mode];
+      const btn = el('button', `xbw-p-pool-tab${activePool === mode ? ' is-active' : ''}`);
       btn.type = 'button';
       btn.dataset.poolMode = mode;
-      btn.title = sub;
-      btn.append(el('span', '', title), el('small', '', sub));
+      btn.title = `${cfg.label} · ${cfg.sub}`;
+      btn.append(el('span', '', cfg.label), el('small', '', cfg.sub));
       btn.addEventListener('click', () => {
         uiState.gachaPoolMode = mode;
         renderPhone();
@@ -15246,7 +13895,6 @@
     });
     scroll.appendChild(poolTabs);
 
-    // Pool Context / Guest Showcase Banner
     const guestRegistry = getGuestRegistry();
     const featuredGuest = guestRegistry[0] || null;
     const guestStatus = featuredGuest ? getOpeningGuestStatus(featuredGuest.id, stat) : null;
@@ -15256,7 +13904,7 @@
         const sleepCard = el('div', 'xbw-p-card xbw-p-guest-disabled-note');
         sleepCard.append(
           el('div', 'xbw-p-sec-head', `异域来客限定池休眠中（${featuredGuest.name}）`),
-          el('div', 'xbw-p-muted', '检测到当前存档在开场大厅勾选了「本局不启用该异域来客」，限定 UP 池已安全折叠保护，切换本作专属池或时空结缘池即可照常抽卡。'),
+          el('div', 'xbw-p-muted', '开场大厅勾选了「本局不启用该异域来客」，限定 UP 池安全休眠，不会扣减任何起源碎片；可切换到时空结缘池或阿尔斯特 22 异刃池。'),
         );
         scroll.appendChild(sleepCard);
       } else {
@@ -15265,13 +13913,12 @@
         const previewForm = forms.find(f => f.id === uiState.gachaGuestFormPreviewId)
           || resolveGuestFormEntry(featuredGuest, featuredGuest.defaultFormId)
           || forms[0];
-        if (previewForm?.accentColor) {
-          showcase.style.borderColor = previewForm.accentColor;
-        }
-        const topBar = el('div', 'xbw-p-row');
+        if (previewForm?.accentColor) showcase.style.borderColor = previewForm.accentColor;
+
+        const topBar = el('div', 'xbw-p-row-wrap');
         const statusTxt = guestStatus?.isOwned
-          ? `已同行 · 再抽转化共鸣突破 Lv.${Number(guestStatus.breakthroughLevel || 0) + 1} (+35星辉/+1史诗晶片)`
-          : `限定 SSR UP · 首抽即解锁「${featuredGuest.name}」（可切芙露德莉斯双形态）`;
+          ? `已同行 · 再抽折算 +${GACHA_CONFIG.dupSsrCreditReward} ${creditUnit}`
+          : `限定 SSR UP · 首抽解锁「${featuredGuest.name}⇄${featuredGuest.altName || '芙露德莉斯'}」`;
         topBar.append(
           el('span', 'xbw-p-pill is-gold', `${featuredGuest.rarity}`),
           el('span', `xbw-p-pill${guestStatus?.isOwned ? ' is-ok' : ''}`, statusTxt),
@@ -15280,17 +13927,20 @@
 
         const body = el('div', 'xbw-p-guest-showcase-body');
         const artWrap = el('div', 'xbw-p-guest-portrait-wrap');
+        const artBox = el('div', 'xbw-p-guest-portrait');
         const artUrl = sanitizeAssetUrl(previewForm?.portraitUrls?.[0] || previewForm?.avatarUrl || '');
         if (artUrl) {
-          const img = el('img', 'xbw-p-guest-portrait');
+          const img = el('img');
           img.src = resolvePhoneMediaSrc(artUrl);
           img.alt = previewForm?.name || featuredGuest.name;
           img.loading = 'lazy';
           img.decoding = 'async';
           img.referrerPolicy = 'no-referrer';
           img.addEventListener('error', () => img.remove(), { once: true });
-          artWrap.appendChild(img);
+          artBox.appendChild(img);
         }
+        artWrap.appendChild(artBox);
+
         const infoCol = el('div', 'xbw-p-guest-info');
         infoCol.append(
           el('div', 'xbw-p-item-name', `${previewForm?.name || featuredGuest.name}${previewForm?.title ? ` · ${previewForm.title}` : ''}`),
@@ -15313,44 +13963,49 @@
         showcase.appendChild(body);
         scroll.appendChild(showcase);
       }
-    } else if (isPool1) {
-      const p1Banner = el('div', 'xbw-p-card');
-      const p1Row = el('div', 'xbw-p-row');
-      const p1Meta = el('div', 'xbw-p-item-main');
-      p1Meta.append(
-        el('div', 'xbw-p-sec-head', activePool === 'alrest_blade' ? '跨界自选 · 阿尔斯特 22 稀有异刃池' : workCfg.title),
-        el('div', 'xbw-p-muted', activePool === 'alrest_blade'
-          ? '已主动切至阿尔斯特 22 稀有异刃卡池，全部复用 22 张高清立绘头像。'
-          : workCfg.bannerHint),
-      );
-      p1Row.appendChild(p1Meta);
-      if (!workCfg.useRareBlades) {
-        const subSwitch = el(
-          'button',
-          `xbw-p-icon-btn is-compact-act${activePool === 'alrest_blade' ? ' is-gold' : ''}`,
-          activePool === 'alrest_blade' ? `返回${workId.toUpperCase()}专属` : '跨界·22异刃池',
-        );
-        subSwitch.type = 'button';
-        subSwitch.dataset.action = 'toggle-alrest-cross';
-        subSwitch.addEventListener('click', () => {
-          uiState.gachaPoolMode = activePool === 'alrest_blade' ? 'work_native' : 'alrest_blade';
-          renderPhone();
-        });
-        p1Row.appendChild(subSwitch);
-      }
-      p1Banner.appendChild(p1Row);
-      scroll.appendChild(p1Banner);
     } else if (activePool === 'origin_hero') {
+      const { allEligible, available } = getOriginHeroPoolCandidates(stat);
+      if (uiState.gachaWishRoleId && !available.some(p => p.id === uiState.gachaWishRoleId)) {
+        uiState.gachaWishRoleId = '';
+      }
       const p3Banner = el('div', 'xbw-p-card');
       p3Banner.append(
-        el('div', 'xbw-p-sec-head', '时空结缘池 · 邂逅契机信物'),
-        el('div', 'xbw-p-muted', '抽出贴合原著定位与真实战力的「结缘邂逅契机（信物）」，入队可选「作为旅途自然偶遇伏笔注入」或「先发一封以太私信结识」。'),
+        el('div', 'xbw-p-sec-head', `时空结缘池 · 剩余 ${available.length}/${allEligible.length} 位可结缘原著人物`),
+        el('div', 'xbw-p-muted', `定轨心愿命中率 ${Math.round(Number(GACHA_CONFIG.wishHitChance) * 100)}%；入队可选「旅途自然偶遇伏笔」或「以太私信初识」，自动排除未成年锁定位与附属形态。`),
       );
+      const wishRow = el('div', 'xbw-p-wish-select-row');
+      wishRow.appendChild(el('span', 'xbw-p-muted', '心愿定轨角色（命中率 55%）：'));
+      const wishSel = el('select');
+      wishSel.dataset.action = 'origin-wish-select';
+      const anyOpt = el('option', '', '— 无定轨心愿（全池均匀抽取） —');
+      anyOpt.value = '';
+      wishSel.appendChild(anyOpt);
+      available.forEach(p => {
+        const attrs = resolveHeroProfileAttributes(p, p.work || workId);
+        const opt = el('option', '', `${p.name}（${safeText(p.work || 'origin').toUpperCase()}${attrs.isSsr ? '·SSR' : '·SR'}）`);
+        opt.value = p.id;
+        if (uiState.gachaWishRoleId === p.id) opt.selected = true;
+        wishSel.appendChild(opt);
+      });
+      wishSel.addEventListener('change', () => {
+        uiState.gachaWishRoleId = wishSel.value;
+      });
+      wishRow.appendChild(wishSel);
+      p3Banner.appendChild(wishRow);
       scroll.appendChild(p3Banner);
+    } else {
+      const ownedRareCount = (g.ownedRareIds || []).length;
+      const p1Banner = el('div', 'xbw-p-card');
+      p1Banner.append(
+        el('div', 'xbw-p-sec-head', `阿尔斯特 22 稀有异刃池（已拥有 ${ownedRareCount}/${RARE_BLADE_POOL.length}）`),
+        el('div', 'xbw-p-muted', `全 7 部作品皆可直接切换此池；完整保留 2 SSR + 20 SR 稀有异刃与 22 张立绘头像，满图鉴后再抽自动折算 +${GACHA_CONFIG.dupSrCreditReward}/${GACHA_CONFIG.dupSsrCreditReward} ${creditUnit}。`),
+      );
+      scroll.appendChild(p1Banner);
     }
 
-    // Core Resonance Altar Stage
-    const crystal = CRYSTAL_TYPES[uiState.gachaCrystal] || CRYSTAL_TYPES.rare;
+    // Core Stage + Currency & Pity Status Bar
+    const hardPityMax = Math.max(1, Math.trunc(Number(GACHA_CONFIG.hardPity) || 20));
+    const curPity = clamp(Math.trunc(Number(g.pityCount) || 0), 0, hardPityMax - 1);
     const stage = el('div', 'xbw-p-gacha-stage');
     const altarUrl = sanitizeAssetUrl(GACHA_UI_ASSETS.altarBg);
     if (altarUrl) {
@@ -15366,134 +14021,43 @@
     }
     stage.appendChild(el('div', 'xbw-p-gacha-altar-scrim'));
 
-    const activeCrystalUrl = activePool === 'origin_hero'
-      ? GACHA_UI_ASSETS.crystals.origin
-      : crystal.iconUrl;
-    const crystalWrap = el('div', `xbw-p-crystal-wrap${uiState.gachaAnimating ? ' is-pulsing' : ''}`);
-    crystalWrap.appendChild(makeGachaWebpIcon(activeCrystalUrl, crystal.itemName, 'xbw-p-crystal-img', '◈'));
-    stage.appendChild(crystalWrap);
+    const orbWrap = el('div', `xbw-p-crystal-wrap${uiState.gachaAnimating ? ' is-pulsing' : ''}`);
+    orbWrap.appendChild(makeGachaWebpIcon(GACHA_UI_ASSETS.crystals.origin, GACHA_CONFIG.currency, 'xbw-p-crystal-img', '◈'));
+    stage.appendChild(orbWrap);
 
     const curRow = el('div', 'xbw-p-gacha-currencies');
-    curRow.appendChild(el('div', 'xbw-p-gacha-shard-pill', `💠 持有起源碎片：${liveShards} 枚（优先耗背包水晶）`));
-    const starPill = el('div', 'xbw-p-gacha-star-pill');
-    starPill.append(
-      makeGachaWebpIcon(GACHA_UI_ASSETS.rewards.starlight, '星辉晶核', 'xbw-p-inline-ico', '✨'),
-      el('span', '', `星辉晶核：${Number(g.starlightCores || 0)}`),
+    curRow.append(
+      el('div', 'xbw-p-gacha-shard-pill', `💠 ${GACHA_CONFIG.currency}：${liveShards}`),
+      el('div', 'xbw-p-gacha-credit-pill', `🪙 ${creditUnit}：${liveCredits.toLocaleString('en-US')}`),
+      el('div', 'xbw-p-gacha-pity-pill', `保底 ${curPity}/${hardPityMax}`),
     );
-    curRow.appendChild(starPill);
     stage.appendChild(curRow);
 
-    const stockRow = el('div', 'xbw-p-row-wrap');
-    stockRow.append(
-      el('span', 'xbw-p-pill', `普通水晶 ×${crystalStocks.common}`),
-      el('span', 'xbw-p-pill', `稀有水晶 ×${crystalStocks.rare}`),
-      el('span', 'xbw-p-pill is-gold', `史诗水晶 ×${crystalStocks.legendary}`),
-      el('span', 'xbw-p-pill is-ok', `动态幸运 ${dynamicLuck}`),
-    );
-    stage.appendChild(stockRow);
-
     if (uiState.gachaAnimating) {
-      const hints = ['正在校准核心同调回路…', '第一道星环共鸣中…', '以太光柱汇集完毕…', '同调显现——揭晓共鸣成果！'];
-      stage.appendChild(el('div', 'xbw-p-item-name', hints[uiState.gachaSilhouetteStep] || '同调共鸣中…'));
+      const hints = ['正在校准以太共振回路…', '星环相位锁定中…', '响应信号即将抵达！'];
+      stage.appendChild(el('div', 'xbw-p-item-name', hints[(uiState.gachaSilhouetteStep - 1) % hints.length] || '同调共鸣中…'));
     } else {
-      stage.appendChild(el('div', 'xbw-p-item-name', `${crystal.label} · 40小保底 ${Number(g.pity40 || 0)}/40`));
-      stage.appendChild(el('div', 'xbw-p-muted', `已抽 ${g.totalPulls} 次 · 80硬保底 ${Number(g.pity80 || 0)}/80 · 十连保底高价值绝不歪甜点`));
+      stage.appendChild(el('div', 'xbw-p-item-name', `单抽基础出角率 ${Math.round(Number(GACHA_CONFIG.baseCharRate) * 100)}% · ${hardPityMax} 抽硬保底必出角色`));
+      stage.appendChild(el('div', 'xbw-p-muted', `已抽 ${g.totalPulls} 次 · 未中单抽 +${GACHA_CONFIG.failCreditReward} ${creditUnit} · 重复角色 +${GACHA_CONFIG.dupSrCreditReward}/${GACHA_CONFIG.dupSsrCreditReward}`));
     }
     const pityBar = el('div', 'xbw-p-pity-bar');
     const pityFill = el('div', 'xbw-p-pity-fill');
-    pityFill.style.width = `${clamp(Math.round(((Number(g.pity80 || 0)) / 80) * 100), 0, 100)}%`;
+    pityFill.style.width = `${clamp(Math.round((curPity / hardPityMax) * 100), 0, 100)}%`;
     pityBar.appendChild(pityFill);
     stage.appendChild(pityBar);
     scroll.appendChild(stage);
 
-    // Crystal Selector (showing real MVU bag crystal stock!)
-    const cGrid = el('div', 'xbw-p-grid-3');
-    Object.values(CRYSTAL_TYPES).forEach(c => {
-      const stk = crystalStocks[c.id] || 0;
-      const btn = el('button', `xbw-p-choice${uiState.gachaCrystal === c.id ? ' is-selected' : ''}`);
-      btn.type = 'button';
-      btn.append(
-        makeGachaWebpIcon(c.iconUrl, c.shortLabel, 'xbw-p-crystal-mini', '💎'),
-        el('span', '', `${c.shortLabel} (${stk})`),
-        el('small', 'xbw-p-muted', stk > 0 ? `优先耗水晶 · 缺耗${c.shardCost}碎` : `缺水晶耗 ${c.shardCost} 碎片`),
-      );
-      btn.addEventListener('click', () => { uiState.gachaCrystal = c.id; renderPhone(); });
-      cGrid.appendChild(btn);
-    });
-    scroll.appendChild(cGrid);
-
-    // Intuitive Heart Wish Slot (replaces legacy raw booster grid copy)
-    const bCard = el('div', 'xbw-p-card');
-    const bHead = el('div', 'xbw-p-row');
-    bHead.appendChild(el('div', 'xbw-p-sec-head', '心愿定向槽（点选属性倾向；有增幅器可加码加成）'));
-    if (uiState.gachaBooster) {
-      const clearB = el('button', 'xbw-p-icon-btn is-compact-act', '清空心愿');
-      clearB.type = 'button';
-      clearB.addEventListener('click', () => { uiState.gachaBooster = ''; uiState.gachaBoosterCount = 0; renderPhone(); });
-      bHead.appendChild(clearB);
-    }
-    bCard.appendChild(bHead);
-    const wishRow = el('div', 'xbw-p-wish-row');
-    Object.values(IDEA_BOOSTERS).forEach(b => {
-      const stock = Math.max(0, Math.trunc(Number(g.boosters[b.id] || 0)));
-      const active = uiState.gachaBooster === b.id;
-      const pill = el('button', `xbw-p-wish-slot${active ? ' is-active' : ''}`);
-      pill.type = 'button';
-      pill.append(
-        makeGachaWebpIcon(b.iconUrl, b.itemName, 'xbw-p-inline-ico', '⚗️'),
-        el('span', '', `${b.elements.join('/')}心愿 (瓶×${stock})`),
-      );
-      pill.addEventListener('click', () => {
-        if (active) {
-          uiState.gachaBooster = '';
-          uiState.gachaBoosterCount = 0;
-        } else {
-          uiState.gachaBooster = b.id;
-          uiState.gachaBoosterCount = stock > 0 ? Math.min(1, stock) : 0;
-        }
-        renderPhone();
-      });
-      wishRow.appendChild(pill);
-    });
-    bCard.appendChild(wishRow);
-    if (uiState.gachaBooster && IDEA_BOOSTERS[uiState.gachaBooster]) {
-      const b = IDEA_BOOSTERS[uiState.gachaBooster];
-      const stock = Math.max(0, Math.trunc(Number(g.boosters[b.id] || 0)));
-      const curUse = clamp(uiState.gachaBoosterCount, 0, Math.min(5, stock));
-      const ampRow = el('div', 'xbw-p-row');
-      ampRow.appendChild(el('span', 'xbw-p-muted', `已定向「${b.elements.join('/')}」；附加${b.itemName}加强出率（库存 ${stock}）：`));
-      const stepper = el('div', 'xbw-p-stepper');
-      const minusBtn = el('button', 'xbw-p-step-btn', '-');
-      minusBtn.type = 'button';
-      minusBtn.disabled = curUse <= 0;
-      minusBtn.addEventListener('click', () => {
-        uiState.gachaBoosterCount = Math.max(0, curUse - 1);
-        renderPhone();
-      });
-      const numEl = el('span', 'xbw-p-step-num', String(curUse));
-      const plusBtn = el('button', 'xbw-p-step-btn', '+');
-      plusBtn.type = 'button';
-      plusBtn.disabled = curUse >= Math.min(5, stock);
-      plusBtn.addEventListener('click', () => {
-        uiState.gachaBoosterCount = Math.min(Math.min(5, stock), curUse + 1);
-        renderPhone();
-      });
-      stepper.append(minusBtn, numEl, plusBtn);
-      ampRow.appendChild(stepper);
-      bCard.appendChild(ampRow);
-    }
-    scroll.appendChild(bCard);
-
-    // Pull Execution (×1 / ×5 / ×10 with Real Crystal Priority & High-Grade No-Dessert Guarantee)
+    // Binary Pull Execution: 1 shard (单抽) / 10 shards (十连)
     const runPulls = async count => {
       if (uiState.gachaAnimating) return;
       if (activePool === 'guest_limited' && guestStatus?.isDisabled) {
         showToast('该异域来客在开场大厅已设为本局不启用，限定池处于休眠状态。', true);
         return;
       }
-      const preCost = computeBatchPullCost(crystal.id, count, stat);
-      if (!preCost.affordable) {
-        showToast(`起源碎片不足 ${preCost.shardCost} 枚（已计入背包水晶 ×${preCost.crystalUsed}，当前仅剩 ${preCost.liveShards} 枚），完成委托可自动获赠水晶与碎片！`, true);
+      const shardCost = computePullShardCost(count);
+      const curShards = getLiveOriginShards(getLiveStatData());
+      if (curShards < shardCost) {
+        showToast(`${GACHA_CONFIG.currency}不足（需要 ${shardCost} 枚，当前仅剩 ${curShards} 枚），完成委托或章节里程碑可获赠！`, true);
         return;
       }
       const reducedMotion = Boolean(apiSettings.skipGachaAnimation)
@@ -15503,98 +14067,88 @@
         for (const step of [1, 2, 3]) {
           uiState.gachaSilhouetteStep = step;
           renderPhone();
-          await new Promise(r => HOST.setTimeout(r, 220));
+          await new Promise(r => HOST.setTimeout(r, 180));
         }
         uiState.gachaAnimating = false;
       }
       const batch = rollResonanceBatch({
         count,
-        crystalType: uiState.gachaCrystal,
-        boosterId: uiState.gachaBooster,
-        boosterPerPull: uiState.gachaBoosterCount,
         poolMode: activePool,
-        wishRoleId: uiState.gachaWishRoleId,
+        wishRoleId: activePool === 'origin_hero' ? uiState.gachaWishRoleId : '',
       });
       if (!batch.ok) {
-        showToast(batch.error, true);
+        showToast(batch.error || '同调失败', true);
         renderPhone();
         return;
       }
-      uiState.gachaLatestResults = batch.results;
-      if (uiState.gachaBooster) {
-        uiState.gachaBoosterCount = Math.min(uiState.gachaBoosterCount, Number(g.boosters[uiState.gachaBooster] || 0));
+      if (batch.mvuPromise) {
+        await batch.mvuPromise;
       }
-      const rareHits = batch.results.filter(x => x.result.isRare || x.result.isGuestBreakthrough);
-      const msg = rareHits.length
-        ? `✨ 共鸣成功！收获 ${rareHits.map(x => `「${x.result.name}」`).join('、')}！`
-        : (count === 10
-          ? '十连共鸣完成（优先扣除背包水晶、保底高阶装备/晶片且绝不歪甜点，额外赠 星辉晶核 ×5）！'
-          : `同调完成，收获 ${batch.results.length} 项战利品与星辉晶核！`);
-      showToast(msg);
+      uiState.gachaLatestResults = batch.results;
+      const newHits = batch.results.filter(x => x.result?.isRare);
+      if (newHits.length) {
+        const creditNote = batch.totalCreditReward > 0 ? `，其余累计 +${batch.totalCreditReward} ${creditUnit}` : '';
+        showToast(`✨ 共鸣成功！获得 ${newHits.map(x => `「${x.result.name}」`).join('、')}${creditNote}`);
+      } else {
+        showToast(`同调完成，已结算 +${batch.totalCreditReward} ${creditUnit}直入账户（保底 ${batch.pityCount}/${hardPityMax}）！`);
+      }
       renderPhone();
     };
 
-    const pullRow = el('div', 'xbw-p-gacha-pull-grid');
-    const c1 = computeBatchPullCost(crystal.id, 1, stat);
-    const c5 = computeBatchPullCost(crystal.id, 5, stat);
-    const c10 = computeBatchPullCost(crystal.id, 10, stat);
-    const fmtCost = info => {
-      if (info.crystalUsed > 0 && info.shardCost > 0) return `耗${info.crystalUsed}水+${info.shardCost}碎`;
-      if (info.crystalUsed > 0) return `耗 ${info.crystalUsed} 枚实体水晶`;
-      return `耗 ${info.shardCost} 碎片`;
-    };
+    const c1 = computePullShardCost(1);
+    const c10 = computePullShardCost(10);
     const isGuestBlocked = activePool === 'guest_limited' && Boolean(guestStatus?.isDisabled);
+    const pullRow = el('div', 'xbw-p-gacha-pull-grid');
     const mkPullBtn = (cls, title, sub, n) => {
       const btn = el('button', `xbw-p-icon-btn xbw-p-pull-btn ${cls}`);
       btn.type = 'button';
+      btn.dataset.pullCount = String(n);
       btn.disabled = uiState.gachaAnimating || isGuestBlocked;
       btn.append(el('span', '', title), el('small', '', sub));
       btn.addEventListener('click', () => runPulls(n));
       return btn;
     };
     pullRow.append(
-      mkPullBtn('is-accent', '同调 ×1', fmtCost(c1), 1),
-      mkPullBtn('is-accent', '五连 ×5', fmtCost(c5), 5),
-      mkPullBtn('is-gold', '十连 ×10', `${fmtCost(c10)}·保底高价值`, 10),
+      mkPullBtn('is-accent', `单抽（${c1} 碎片）`, `出角 +1 · 未中 +${GACHA_CONFIG.failCreditReward} ${creditUnit}`, 1),
+      mkPullBtn('is-gold', `十连（${c10} 碎片）`, '统一结算账户不刷屏', 10),
     );
     scroll.appendChild(pullRow);
 
-    // Latest Pull Results (Guest Dual-Form + Bond Tokens + Rare Blades + Substantive Gear/Chips)
+    // Latest Pull Results
     if (uiState.gachaLatestResults.length) {
       scroll.appendChild(el('div', 'xbw-p-sec-head', `本次同调成果（共 ${uiState.gachaLatestResults.length} 项）`));
-      uiState.gachaLatestResults.forEach(({ result, pityTriggered, pity40Triggered, pity80Triggered }) => {
-        const isGold = Boolean(result.isRare || result.isHighGradeItem || result.isDuplicateConversion);
+      uiState.gachaLatestResults.forEach(({ result, pityTriggered }) => {
+        const isGold = Boolean(result.isRare || result.isDuplicateConversion);
         const card = el('div', `xbw-p-card${isGold ? ' is-gold' : ''}`);
         const top = el('div', 'xbw-p-row');
         const left = el('div', 'xbw-p-row');
-        if (result.isItemReward || result.isDuplicateConversion) {
+        if (result.isCreditReward) {
           const thumb = el('div', 'xbw-p-reward-thumb');
-          thumb.appendChild(makeGachaWebpIcon(result.iconUrl, result.name, '', '✨'));
+          thumb.appendChild(makeGachaWebpIcon(result.iconUrl, result.name, '', '🪙'));
           left.appendChild(thumb);
         } else {
           left.appendChild(buildAvatarNode(result.id, result.name, '', result.work || workId));
         }
         const info = el('div', 'xbw-p-item-main');
         const badges = [
-          pity80Triggered ? '【80硬保底】' : (pity40Triggered ? '【40小保底】' : (pityTriggered ? '【保底触发】' : '')),
-          result.isTenPullGuarantee ? '【十连高阶保底】' : '',
-          result.isGuest ? '【双形态已全解锁】' : '',
+          pityTriggered ? `【${hardPityMax}抽保底】` : '',
+          result.isGuest ? '【双形态已解锁】' : '',
         ].filter(Boolean).join('');
         info.appendChild(el('div', 'xbw-p-item-name', `${result.name} · ${result.rarity}`));
         info.appendChild(el('div', 'xbw-p-muted', `${result.element} · ${result.weapon} · ${result.power}${badges ? ` ${badges}` : ''}`));
         left.appendChild(info);
         top.appendChild(left);
-        if ((result.isRare || result.isSsrEquipment) && safeText(result.rarity).includes('SSR')) {
+        if (result.isRare && safeText(result.rarity).includes('SSR')) {
           top.appendChild(makeGachaWebpIcon(GACHA_UI_ASSETS.rewards.ssr_crest, 'SSR', 'xbw-p-ssr-crest', '👑'));
         }
         card.appendChild(top);
-        card.appendChild(el('div', 'xbw-p-post-body', result.isItemReward || result.isDuplicateConversion ? result.greeting : `「${result.greeting}」`));
+        card.appendChild(el('div', 'xbw-p-post-body', result.isCreditReward ? result.greeting : `「${result.greeting}」`));
 
         const acts = el('div', 'xbw-p-row-wrap');
-        if (result.isItemReward || result.isDuplicateConversion) {
-          acts.appendChild(el('span', 'xbw-p-pill is-ok', result.isGuestBreakthrough
-            ? '✓ 突破阶 +1、星辉 +35、史诗晶片入包'
-            : (result.isDuplicateConversion ? '✓ 已入账星辉与增幅器' : '✓ 已自动写入 MVU 背包')));
+        if (result.isCreditReward) {
+          acts.appendChild(el('span', 'xbw-p-pill is-ok', result.isDuplicateConversion
+            ? `✓ 重复折算 +${result.creditAmount} ${creditUnit}已入账`
+            : `✓ +${result.creditAmount} ${creditUnit}已入账（不写背包）`));
         } else if (result.isBondToken) {
           const bStory = el('button', 'xbw-p-icon-btn is-accent', '作为旅途自然偶遇伏笔注入');
           bStory.type = 'button';
@@ -15617,73 +14171,17 @@
           deployBtn.addEventListener('click', async () => {
             const res = await deployPullToStoryAndStatusBar(result, { addAsFriend: true, initialPresence: false });
             showToast(res.mvuCommitted
-              ? `已将「${result.name}」设为据点待命写入状态栏并加好友；随时可在图鉴点「设为随行（上限3人）」！`
+              ? `已将「${result.name}」设为据点待命写入状态栏并加好友；可在图鉴切为「随行（上限3人）」！`
               : `已将「${result.name}」加入觉醒队列与小手机好友！`);
             renderPhone();
           });
           acts.appendChild(deployBtn);
-          if (result.isCommonBlade) {
-            const relBtn = el('button', 'xbw-p-icon-btn', '放生换增幅器 +4星辉 +8保底');
-            relBtn.type = 'button';
-            relBtn.addEventListener('click', () => {
-              const res = releaseCommonBlade(result.id);
-              if (res.ok) {
-                uiState.gachaLatestResults = uiState.gachaLatestResults.filter(x => x.result.id !== result.id);
-                showToast(`已返还云海，获得 ${res.boosterName} ×1、星辉 +${res.starlightGained}、保底 +${res.pityAdded}！`);
-                renderPhone();
-              }
-            });
-            acts.appendChild(relBtn);
-          }
         }
         card.appendChild(acts);
         scroll.appendChild(card);
       });
     }
     container.appendChild(scroll);
-  }
-
-  function renderGachaBountiesView(scroll, summary) {
-    const headCard = el('div', 'xbw-p-card is-highlight');
-    const row = el('div', 'xbw-p-row');
-    row.appendChild(el('div', 'xbw-p-sec-head', '委托产水与自动里程碑总览（无手动红点打卡）'));
-    const goBountyBtn = el('button', 'xbw-p-icon-btn is-accent is-compact-act', '前往委托应用');
-    goBountyBtn.type = 'button';
-    goBountyBtn.addEventListener('click', () => {
-      uiState.activeTab = 'bounties';
-      renderPhone();
-    });
-    row.appendChild(goBountyBtn);
-    headCard.appendChild(row);
-    headCard.appendChild(el('div', 'xbw-p-muted', `3.0 版已取消繁琐的每层手动清红点打卡。完成「委托」应用中的商会/殖民地悬赏将自动附赠核心水晶与起源碎片；章节首次推进与同伴好感里程碑亦会自动入账（已自动结算 ${summary.claimedCount} 项）。`));
-    scroll.appendChild(headCard);
-
-    const rulesCard = el('div', 'xbw-p-card');
-    rulesCard.appendChild(el('div', 'xbw-p-sec-head', '3.0 核心产水循环（自动入账 · Swipe 严格防重）'));
-    [
-      '• 商会委托自动产水：完成每项悬赏结算时按赏金自动附赠「普通/稀有核心水晶」与 2~8 枚起源碎片，实现接委托 → 跑剧情 → 拿钱+水晶 → 抽卡养成的闭环！',
-      '• 章节首次推进：每次正式进入第 2 章及后续新章节时，自动入账 +1 稀有核心水晶 + 10 起源碎片（并弹轻提示）。',
-      '• 同伴羁绊里程碑：任意同伴好感度首次达到 40 / 75 / 90 时，自动入账 6 / 10 / 15 起源碎片 + 对应普通/稀有/史诗核心水晶（90 好感再赠 1 枚理念增幅器）。',
-      '• 商会信用点直购：前往「兑换·记录」页签，可使用冒险赚取的信用点限量兑换普通/稀有/史诗核心水晶！',
-    ].forEach(txt => rulesCard.appendChild(el('div', 'xbw-p-muted', txt)));
-    scroll.appendChild(rulesCard);
-
-    const logList = Array.isArray(summary.autoLog) ? summary.autoLog : [];
-    const logCard = el('div', 'xbw-p-card');
-    logCard.appendChild(el('div', 'xbw-p-sec-head', `自动入账记录（最近 ${logList.length} 笔）`));
-    if (!logList.length) {
-      logCard.appendChild(el('div', 'xbw-p-muted', '推进到新章节、提升同伴好感至 40/75/90 或完成一次委托后，系统将自动记账并在此留痕。'));
-    } else {
-      logList.slice(0, 16).forEach(entry => {
-        const lr = el('div', 'xbw-p-row');
-        lr.append(
-          el('span', 'xbw-p-item-name', entry.title || '自动里程碑'),
-          el('span', 'xbw-p-muted', `+${entry.shards || 0} 碎片${entry.crystalName ? ` +${entry.crystalName}` : ''} · ${entry.at || ''}`),
-        );
-        logCard.appendChild(lr);
-      });
-    }
-    scroll.appendChild(logCard);
   }
 
   function renderGachaCodexView(scroll) {
@@ -15696,30 +14194,29 @@
       && rec && typeof rec === 'object' && rec.当前在场 === true
       && !/死亡|已故|阵亡/.test(safeText(rec.生死状态))
     ));
-    const bagItems = getAvailableBagItemsForCultivation(stat);
 
     const dispatchBar = el('div', 'xbw-p-card is-highlight');
     dispatchBar.append(
-      el('div', 'xbw-p-sec-head', `随行编队调度与实战养成（在场随行 ${allInSceneRoles.length}/3 人）`),
-      el('div', 'xbw-p-muted', `背包可用强化资源：核心晶片 ${bagItems.chips.reduce((a, b) => a + b.qty, 0)} 枚 · 信赖甜点 ${bagItems.desserts.reduce((a, b) => a + b.qty, 0)} 份。默认抽卡入队先驻「据点待命」，在此点选「设为随行」才进入状态栏战斗编队。`),
+      el('div', 'xbw-p-sec-head', `随行编队调度（在场随行 ${allInSceneRoles.length}/3 人）`),
+      el('div', 'xbw-p-muted', '新入队同伴默认驻于「据点待命」，点「设为随行」即可加入战斗编队（最多 3 人同时在场）。'),
     );
     scroll.appendChild(dispatchBar);
 
+    const activeFilter = ['all', 'owned', 'missing'].includes(uiState.gachaCodexFilter) ? uiState.gachaCodexFilter : 'all';
     const filterBar = el('div', 'xbw-p-row-wrap');
     [
       ['all', `全部 (${RARE_BLADE_POOL.length})`],
-      ['owned', `已唤醒 (${g.ownedRareIds.length})`],
-      ['missing', `未唤醒 (${Math.max(0, RARE_BLADE_POOL.length - g.ownedRareIds.length)})`],
-      ['common', `普通仓库 (${(g.commonBlades || []).length})`],
+      ['owned', `已拥有 (${g.ownedRareIds.length})`],
+      ['missing', `未拥有 (${Math.max(0, RARE_BLADE_POOL.length - g.ownedRareIds.length)})`],
     ].forEach(([fId, label]) => {
-      const b = el('button', `xbw-p-icon-btn is-compact-act${uiState.gachaCodexFilter === fId ? ' is-accent' : ''}`, label);
+      const b = el('button', `xbw-p-icon-btn is-compact-act${activeFilter === fId ? ' is-accent' : ''}`, label);
       b.type = 'button';
       b.addEventListener('click', () => { uiState.gachaCodexFilter = fId; renderPhone(); });
       filterBar.appendChild(b);
     });
     scroll.appendChild(filterBar);
 
-    const appendCultivationControls = (card, roleId, displayName, isInStat) => {
+    const appendPresenceAndFormControls = (card, roleId, displayName, isInStat) => {
       const cleanControlId = canonicalizeRoleId(roleId);
       const liveRec = stat?.角色状态?.[cleanControlId] || stat?.角色状态?.[roleId];
       const isInScene = liveRec ? liveRec.当前在场 === true : summonedIds.has(cleanControlId);
@@ -15741,16 +14238,6 @@
           renderPhone();
         });
         acts.appendChild(presBtn);
-
-        const cultOpen = uiState.gachaCultivateRoleId === roleId;
-        const cultBtn = el('button', `xbw-p-icon-btn is-compact-act${cultOpen ? ' is-gold' : ''}`, cultOpen ? '收起养成' : '晶片/甜点养成');
-        cultBtn.type = 'button';
-        cultBtn.dataset.action = 'open-cultivate';
-        cultBtn.addEventListener('click', () => {
-          uiState.gachaCultivateRoleId = cultOpen ? '' : roleId;
-          renderPhone();
-        });
-        acts.appendChild(cultBtn);
       }
 
       const mf = getMultiFormDescriptor(roleId, stat);
@@ -15766,197 +14253,105 @@
         });
         acts.appendChild(formBtn);
       }
-
-      card.appendChild(acts);
-
-      if (uiState.gachaCultivateRoleId === roleId) {
-        const drawer = el('div', 'xbw-p-cultivate-drawer');
-        const chipRow = el('div', 'xbw-p-row-wrap');
-        if (!bagItems.chips.length) {
-          chipRow.appendChild(el('span', 'xbw-p-muted', '背包暂无可装配的核心晶片（可通过同调或星辉兑换获取）。'));
-        } else {
-          const chipSel = el('select');
-          bagItems.chips.forEach(c => {
-            const opt = el('option', '', `${c.name} ×${c.qty} (${c.quality})`);
-            opt.value = c.name;
-            chipSel.appendChild(opt);
-          });
-          const equipBtn = el('button', 'xbw-p-icon-btn is-accent is-compact-act', '装配核心晶片');
-          equipBtn.type = 'button';
-          equipBtn.addEventListener('click', async () => {
-            const res = await equipCoreChipForCharacter(roleId, chipSel.value);
-            if (!res.ok) { showToast(res.error || '装配失败', true); return; }
-            showToast(`已为「${displayName}」装配「${res.chipName}」，战力词条已强化！`);
-            renderPhone();
-          });
-          chipRow.append(chipSel, equipBtn);
-        }
-
-        const giftRow = el('div', 'xbw-p-row-wrap');
-        if (!bagItems.desserts.length) {
-          giftRow.appendChild(el('span', 'xbw-p-muted', '背包暂无信赖甜点（可通过同调或星辉兑换获取）。'));
-        } else {
-          const giftSel = el('select');
-          bagItems.desserts.forEach(d => {
-            const opt = el('option', '', `${d.name} ×${d.qty} (${d.quality})`);
-            opt.value = d.name;
-            giftSel.appendChild(opt);
-          });
-          const giftBtn = el('button', 'xbw-p-icon-btn is-gold is-compact-act', '赠送信赖甜点');
-          giftBtn.type = 'button';
-          giftBtn.addEventListener('click', async () => {
-            const res = await giftDessertForCharacter(roleId, giftSel.value);
-            if (!res.ok) { showToast(res.error || '赠送失败', true); return; }
-            showToast(`已赠予「${displayName}」甜点「${res.dessertName}」，好感 +${res.affinityDelta}（当前 ${res.nextAffection}）！`);
-            renderPhone();
-          });
-          giftRow.append(giftSel, giftBtn);
-        }
-
-        drawer.append(chipRow, giftRow);
-        card.appendChild(drawer);
-      }
+      if (acts.childNodes.length) card.appendChild(acts);
     };
 
-    // Guest Multi-Form & Origin Hero Owned Cards (when not filtering strictly for common blades)
-    if (uiState.gachaCodexFilter !== 'common') {
-      getGuestRegistry().forEach(guest => {
-        const gSt = getOpeningGuestStatus(guest.id, stat);
-        if (uiState.gachaCodexFilter === 'owned' && !gSt.isOwned) return;
-        if (uiState.gachaCodexFilter === 'missing' && gSt.isOwned) return;
-        const mf = getMultiFormDescriptor(guest.id, stat);
-        const curForm = mf?.activeForm || guest.forms[0];
-        const card = el('div', `xbw-p-card${gSt.isOwned ? ' is-gold' : ''}`);
-        const row = el('div', 'xbw-p-row');
+    getGuestRegistry().forEach(guest => {
+      const gSt = getOpeningGuestStatus(guest.id, stat);
+      if (activeFilter === 'owned' && !gSt.isOwned) return;
+      if (activeFilter === 'missing' && gSt.isOwned) return;
+      const mf = getMultiFormDescriptor(guest.id, stat);
+      const curForm = mf?.activeForm || guest.forms[0];
+      const card = el('div', `xbw-p-card${gSt.isOwned ? ' is-gold' : ''}`);
+      const row = el('div', 'xbw-p-row');
+      const left = el('div', 'xbw-p-row');
+      left.appendChild(buildAvatarNode(guest.id, curForm.name, 'is-sm', activeWorkId(stat)));
+      const info = el('div', 'xbw-p-item-main');
+      const pairFormsTitle = mf?.forms?.length >= 2
+        ? `${guest.name || curForm.name}（双形态：${mf.forms.map(f => f.name).join(' ⇄ ')}）`
+        : `${guest.name || curForm.name}（双形态）`;
+      info.append(
+        el('div', 'xbw-p-item-name', `${pairFormsTitle} · ${guest.rarity}`),
+        el('div', 'xbw-p-muted', gSt.isOwned ? `当前激活形态：${curForm.name}（${curForm.title}）· ${curForm.power}` : `异域双形态限定 UP · 在限定池抽取「${guest.name}」即可解锁全部形态`),
+      );
+      left.appendChild(info);
+      row.appendChild(left);
+      if (gSt.isOwned) {
+        const depBtn = el('button', 'xbw-p-icon-btn is-compact-act', stat?.角色状态?.[guest.id] ? '发私信' : '结缘入队');
+        depBtn.type = 'button';
+        depBtn.addEventListener('click', async () => {
+          if (stat?.角色状态?.[guest.id]) {
+            addContactInternal(guest.id, { name: curForm.name, activeFormId: curForm.id, customAvatarUrl: curForm.avatarUrl });
+            uiState.activeTab = 'messages';
+            uiState.openChatKey = `dm:${guest.id}`;
+          } else {
+            await deployPullToStoryAndStatusBar({ ...guest, isGuest: true, activeFormId: curForm.id }, { addAsFriend: true, initialPresence: false });
+            showToast(`已将「${curForm.name}」设为据点待命写入状态栏！`);
+          }
+          renderPhone();
+        });
+        row.appendChild(depBtn);
+      }
+      card.appendChild(row);
+      if (gSt.isOwned) appendPresenceAndFormControls(card, guest.id, curForm.name, Boolean(stat?.角色状态?.[guest.id]));
+      scroll.appendChild(card);
+    });
+
+    const statCompanions = Object.entries(stat?.角色状态 || {}).filter(([rid, rec]) => (
+      rid && rid !== '__player__' && rid !== '主角' && rid !== 'user' && !rid.startsWith('$')
+      && rec && typeof rec === 'object'
+      && !RARE_BLADE_BY_ID[rid] && !findGuestEntry(rid) && !isSecondaryGuestFormId(rid)
+    ));
+    const ownedEchoProfiles = getAllWorldbookCharacters().filter(p => (g.ownedHeroIds || []).includes(p.id) && !stat?.角色状态?.[p.id] && !isSecondaryGuestFormId(p.id));
+    if (activeFilter !== 'missing' && (statCompanions.length || ownedEchoProfiles.length)) {
+      scroll.appendChild(el('div', 'xbw-p-sec-head', `同行与时空结缘同伴（${statCompanions.length + ownedEchoProfiles.length}）`));
+      statCompanions.forEach(([rid, rec]) => {
+        const disp = safeText(rec.显示名 || rid).trim();
+        const card = el('div', 'xbw-p-card');
+        const rTop = el('div', 'xbw-p-row');
         const left = el('div', 'xbw-p-row');
-        left.appendChild(buildAvatarNode(guest.id, curForm.name, 'is-sm', activeWorkId(stat)));
+        left.appendChild(buildAvatarNode(rid, disp, 'is-sm', activeWorkId(stat)));
         const info = el('div', 'xbw-p-item-main');
-        const pairFormsTitle = mf?.forms?.length >= 2
-          ? `${guest.name || curForm.name}（双形态：${mf.forms.map(f => f.name).join(' ⇄ ')}）`
-          : `${guest.name || curForm.name}（双形态）`;
         info.append(
-          el('div', 'xbw-p-item-name', `${pairFormsTitle} · ${guest.rarity}${gSt.breakthroughLevel > 0 ? ` · 突破Lv.${gSt.breakthroughLevel}` : ''}`),
-          el('div', 'xbw-p-muted', gSt.isOwned ? `当前激活形态：${curForm.name}（${curForm.title}）· ${curForm.power}` : `异域双形态限定 UP · 在限定池抽取「${guest.name}」即可解锁全部形态`),
+          el('div', 'xbw-p-item-name', `${disp}${rec.当前在场 ? ' · 随行中' : ' · 据点待命'}`),
+          el('div', 'xbw-p-muted', `好感 ${rec.好感度 ?? 0} · ${safeText(rec._战斗力 || rec.身份标签 || '在队同伴')}`),
         );
         left.appendChild(info);
-        row.appendChild(left);
-        if (gSt.isOwned) {
-          const depBtn = el('button', 'xbw-p-icon-btn is-compact-act', stat?.角色状态?.[guest.id] ? '发私信' : '结缘入队');
-          depBtn.type = 'button';
-          depBtn.addEventListener('click', async () => {
-            if (stat?.角色状态?.[guest.id]) {
-              addContactInternal(guest.id, { name: curForm.name, activeFormId: curForm.id, customAvatarUrl: curForm.avatarUrl });
-              uiState.activeTab = 'messages';
-              uiState.openChatKey = `dm:${guest.id}`;
-            } else {
-              await deployPullToStoryAndStatusBar({ ...guest, isGuest: true, activeFormId: curForm.id }, { addAsFriend: true, initialPresence: false });
-              showToast(`已将「${curForm.name}」设为据点待命写入状态栏！`);
-            }
-            renderPhone();
-          });
-          row.appendChild(depBtn);
-        }
-        card.appendChild(row);
-        if (gSt.isOwned) appendCultivationControls(card, guest.id, curForm.name, Boolean(stat?.角色状态?.[guest.id]));
+        rTop.appendChild(left);
+        card.appendChild(rTop);
+        appendPresenceAndFormControls(card, rid, disp, true);
         scroll.appendChild(card);
       });
-
-      // Owned Origin Heroes + Active MVU Companions cultivation shortcuts
-      const statCompanions = Object.entries(stat?.角色状态 || {}).filter(([rid, rec]) => (
-        rid && rid !== '__player__' && rid !== '主角' && rid !== 'user' && !rid.startsWith('$')
-        && rec && typeof rec === 'object'
-        && !RARE_BLADE_BY_ID[rid] && !findGuestEntry(rid) && !isSecondaryGuestFormId(rid)
-      ));
-      const ownedEchoProfiles = getAllWorldbookCharacters().filter(p => (g.ownedHeroIds || []).includes(p.id) && !stat?.角色状态?.[p.id] && !isSecondaryGuestFormId(p.id));
-      if (statCompanions.length || ownedEchoProfiles.length) {
-        scroll.appendChild(el('div', 'xbw-p-sec-head', `同行与时空结缘同伴养成（${statCompanions.length + ownedEchoProfiles.length}）`));
-        statCompanions.forEach(([rid, rec]) => {
-          const disp = safeText(rec.显示名 || rid).trim();
-          const card = el('div', 'xbw-p-card');
-          const rTop = el('div', 'xbw-p-row');
-          const left = el('div', 'xbw-p-row');
-          left.appendChild(buildAvatarNode(rid, disp, 'is-sm', activeWorkId(stat)));
-          const info = el('div', 'xbw-p-item-main');
-          info.append(
-            el('div', 'xbw-p-item-name', `${disp}${rec.当前在场 ? ' · 随行中' : ' · 据点待命'}`),
-            el('div', 'xbw-p-muted', `好感 ${rec.好感度 ?? 0} · ${safeText(rec.已装配晶片 || rec.已知信息?.已装配核心晶片 || rec._战斗力 || '未装配核心晶片')}`),
-          );
-          left.appendChild(info);
-          rTop.appendChild(left);
-          card.appendChild(rTop);
-          appendCultivationControls(card, rid, disp, true);
-          scroll.appendChild(card);
-        });
-        ownedEchoProfiles.forEach(p => {
-          const card = el('div', 'xbw-p-card is-gold');
-          const rTop = el('div', 'xbw-p-row');
-          const left = el('div', 'xbw-p-row');
-          left.appendChild(buildAvatarNode(p.id, p.name, 'is-sm', p.work || activeWorkId(stat)));
-          const info = el('div', 'xbw-p-item-main');
-          info.append(
-            el('div', 'xbw-p-item-name', `${p.name} · 结缘契机已获`),
-            el('div', 'xbw-p-muted', `${safeText(p.title || '时空同伴')} · 尚未正式入队`),
-          );
-          left.appendChild(info);
-          rTop.appendChild(left);
-          card.appendChild(rTop);
-          appendCultivationControls(card, p.id, p.name, false);
-          scroll.appendChild(card);
-        });
-      }
-    }
-
-    if ((g.commonBlades || []).length > 0 || uiState.gachaCodexFilter === 'common') {
-      const commonCard = el('div', 'xbw-p-card is-highlight');
-      const cHead = el('div', 'xbw-p-row');
-      cHead.appendChild(el('div', 'xbw-p-sec-head', `普通异刃仓库（${g.commonBlades.length}/40）`));
-      const batchRelBtn = el('button', 'xbw-p-icon-btn is-gold is-compact-act', '一键批量分解全部');
-      batchRelBtn.type = 'button';
-      batchRelBtn.disabled = g.commonBlades.length === 0;
-      batchRelBtn.addEventListener('click', () => {
-        const res = releaseAllCommonBlades();
-        if (!res.ok) { showToast(res.error || '分解失败', true); return; }
-        showToast(`已批量分解 ${res.releasedCount} 名普通异刃：增幅器 +${res.releasedCount}、星辉 +${res.starlightGained}、保底 +${res.pityAdded}！`);
-        renderPhone();
+      ownedEchoProfiles.forEach(p => {
+        const card = el('div', 'xbw-p-card is-gold');
+        const rTop = el('div', 'xbw-p-row');
+        const left = el('div', 'xbw-p-row');
+        left.appendChild(buildAvatarNode(p.id, p.name, 'is-sm', p.work || activeWorkId(stat)));
+        const info = el('div', 'xbw-p-item-main');
+        info.append(
+          el('div', 'xbw-p-item-name', `${p.name} · 时空结缘已获`),
+          el('div', 'xbw-p-muted', `${safeText(p.title || '时空同伴')} · 待安排入队`),
+        );
+        left.appendChild(info);
+        rTop.appendChild(left);
+        card.appendChild(rTop);
+        appendPresenceAndFormControls(card, p.id, p.name, false);
+        scroll.appendChild(card);
       });
-      cHead.appendChild(batchRelBtn);
-      commonCard.appendChild(cHead);
-      commonCard.appendChild(el('div', 'xbw-p-muted', '批量分解每名普通异刃返还：+1 对应增幅器（写回 MVU 背包）+ 4 星辉晶核 + 6 保底进度。'));
-      if (uiState.gachaCodexFilter === 'common') {
-        if (!g.commonBlades.length) {
-          commonCard.appendChild(el('div', 'xbw-p-muted', '当前暂无待处理的普通异刃。'));
-        } else {
-          g.commonBlades.forEach(cb => {
-            const cr = el('div', 'xbw-p-row');
-            cr.appendChild(el('span', 'xbw-p-muted', `${cb.name} · ${cb.rarity} · ${cb.element}${cb.weapon}`));
-            const dep = el('button', 'xbw-p-icon-btn is-compact-act', '入队待命');
-            dep.type = 'button';
-            dep.addEventListener('click', async () => {
-              await deployPullToStoryAndStatusBar(cb, { addAsFriend: true, initialPresence: false });
-              showToast(`已将「${cb.name}」设为据点待命写入状态栏！`);
-              renderPhone();
-            });
-            cr.appendChild(dep);
-            commonCard.appendChild(cr);
-          });
-        }
-      }
-      scroll.appendChild(commonCard);
-      if (uiState.gachaCodexFilter === 'common') return;
     }
 
-    scroll.appendChild(el('div', 'xbw-p-sec-head', `原版阿尔斯特稀有异刃图鉴（已唤醒 ${g.ownedRareIds.length} / ${RARE_BLADE_POOL.length}）`));
+    scroll.appendChild(el('div', 'xbw-p-sec-head', `阿尔斯特 22 稀有异刃图鉴（已拥有 ${g.ownedRareIds.length} / ${RARE_BLADE_POOL.length}）`));
     RARE_BLADE_POOL.forEach(b => {
       const owned = g.ownedRareIds.includes(b.id);
-      if (uiState.gachaCodexFilter === 'owned' && !owned) return;
-      if (uiState.gachaCodexFilter === 'missing' && owned) return;
+      if (activeFilter === 'owned' && !owned) return;
+      if (activeFilter === 'missing' && owned) return;
       const card = el('div', `xbw-p-card${owned ? ' is-gold' : ''}`);
       const row = el('div', 'xbw-p-row');
       const left = el('div', 'xbw-p-row');
       left.appendChild(buildAvatarNode(b.id, b.name, 'is-sm', 'xb2'));
       const info = el('div', 'xbw-p-item-main');
       info.appendChild(el('div', 'xbw-p-item-name', owned ? `${b.name} (${b.rarity})` : `${b.name} · 未唤醒 (${b.rarity})`));
-      info.appendChild(el('div', 'xbw-p-muted', owned ? `${b.element}·${b.weapon}·${b.persona.slice(0, 38)}…` : `${b.element}·${b.weapon} · 在心愿定向槽选「${b.element}」可提升权重`));
+      info.appendChild(el('div', 'xbw-p-muted', `${b.element}·${b.weapon}·${b.persona.slice(0, 38)}…`));
       left.appendChild(info);
       row.appendChild(left);
       if (owned) {
@@ -15968,7 +14363,7 @@
             uiState.activeTab = 'messages';
             uiState.openChatKey = `dm:${b.id}`;
           } else {
-            await deployPullToStoryAndStatusBar({ ...b, isRare: true, crystalType: 'rare' }, { addAsFriend: true, initialPresence: false });
+            await deployPullToStoryAndStatusBar({ ...b, isRare: true }, { addAsFriend: true, initialPresence: false });
             showToast(`已将「${b.name}」设为据点待命写入状态栏并加为联系人！`);
           }
           renderPhone();
@@ -15978,162 +14373,50 @@
         row.appendChild(makeGachaWebpIcon(GACHA_UI_ASSETS.rewards.ssr_crest, 'SSR', 'xbw-p-ssr-crest', '👑'));
       }
       card.appendChild(row);
-      if (owned) appendCultivationControls(card, b.id, b.name, Boolean(stat?.角色状态?.[b.id]));
+      if (owned) appendPresenceAndFormControls(card, b.id, b.name, Boolean(stat?.角色状态?.[b.id]));
       scroll.appendChild(card);
     });
   }
 
-  function renderGachaShopAndHistoryView(scroll) {
+  function renderGachaHistoryView(scroll, summary) {
     const g = phoneState.gacha;
-    const stat = getLiveStatData();
-    const workId = activeWorkId(stat);
-    const chap = activeChapter(stat);
-    const creditBal = getLiveCharacterBalance('__player__', stat, '信用点');
-    const crystalStocks = getLiveCrystalStocks(stat);
-    const starBal = Number(g.starlightCores || 0);
-
-    // 1. Nopon Chamber of Commerce Credit-to-Crystal Limited Exchange
-    const creditCard = el('div', 'xbw-p-card is-highlight');
-    creditCard.append(
-      el('div', 'xbw-p-sec-head', `商会信用点限量兑换水晶（当前 ${creditBal.toLocaleString('en-US')} 信用点 · ${workId.toUpperCase()} 第${chap}章）`),
-      el('div', 'xbw-p-muted', '跑图与完成委托赚取的信用点可直接购入实体核心水晶；每推进到下一章自动刷新限购次数！'),
-    );
-    CREDIT_CRYSTAL_SHOP.forEach(item => {
-      const chapKey = `${workId}:${chap}:${item.id}`;
-      const bought = Math.max(0, Math.trunc(Number(g.chapterShopPurchases?.[chapKey]) || 0));
-      const soldOut = bought >= item.chapterLimit;
-      const cId = Object.values(CRYSTAL_TYPES).find(c => c.itemName === item.itemName)?.id || 'common';
-      const row = el('div', 'xbw-p-row');
-      const left = el('div', 'xbw-p-row');
-      const thumb = el('div', 'xbw-p-reward-thumb');
-      thumb.appendChild(makeGachaWebpIcon(item.iconUrl, item.itemName, '', '💎'));
-      const meta = el('div', 'xbw-p-item-main');
-      meta.append(
-        el('div', 'xbw-p-item-name', `${item.title}（库存 ${crystalStocks[cId] || 0}）`),
-        el('div', 'xbw-p-muted', `本章已购 ${bought}/${item.chapterLimit} · ${item.desc.slice(0, 34)}`),
-      );
-      left.append(thumb, meta);
-      const buyBtn = el('button', `xbw-p-icon-btn ${soldOut ? '' : 'is-gold'} is-compact-act`, soldOut ? '本章已满额' : `${item.creditCost} 信用点兑换`);
-      buyBtn.type = 'button';
-      buyBtn.dataset.creditShopId = item.id;
-      buyBtn.disabled = soldOut || creditBal < item.creditCost;
-      buyBtn.addEventListener('click', async () => {
-        const res = await exchangeCreditsForCrystal(item.id);
-        if (!res.ok) { showToast(res.error || '兑换失败', true); return; }
-        showToast(`已消费 ${item.creditCost} 信用点购入「${item.itemName} ×1」，已写入 MVU 背包！`);
-        renderPhone();
-      });
-      row.append(left, buyBtn);
-      creditCard.appendChild(row);
-    });
-    scroll.appendChild(creditCard);
-
-    // 2. Starlight Core Exchange Shop
-    const balCard = el('div', 'xbw-p-card is-gold');
-    const balRow = el('div', 'xbw-p-row');
-    const balLeft = el('div', 'xbw-p-row');
-    const stThumb = el('div', 'xbw-p-reward-thumb');
-    stThumb.appendChild(makeGachaWebpIcon(GACHA_UI_ASSETS.rewards.starlight, '星辉晶核', '', '✨'));
-    const balMeta = el('div', 'xbw-p-item-main');
-    balMeta.append(
-      el('div', 'xbw-p-item-name', `星辉兑换所 · 当前余额 ${starBal} 星辉晶核`),
-      el('div', 'xbw-p-muted', '每次同调赠 1/3/5 星辉；十连额外 +5；重复毕业 +25 星辉（限定 UP 突破 +35 星辉）'),
-    );
-    balLeft.append(stThumb, balMeta);
-    balRow.appendChild(balLeft);
-    balCard.appendChild(balRow);
-    scroll.appendChild(balCard);
-
-    scroll.appendChild(el('div', 'xbw-p-sec-head', '自选异刃与强化物资兑换'));
-    STARLIGHT_SHOP_CATALOG.forEach(item => {
-      const card = el('div', 'xbw-p-card');
-      const row = el('div', 'xbw-p-row');
-      const left = el('div', 'xbw-p-row');
-      if (item.kind === 'blade') {
-        const b = RARE_BLADE_BY_ID[item.bladeId];
-        left.appendChild(buildAvatarNode(item.bladeId, b?.name || item.title, 'is-sm', 'xb2'));
-      } else {
-        const thumb = el('div', 'xbw-p-reward-thumb');
-        const ico = item.kind === 'booster_bundle'
-          ? GACHA_UI_ASSETS.rewards.booster_justice
-          : (item.kind === 'epic_chip'
-            ? GACHA_UI_ASSETS.rewards.core_chip
-            : (item.kind === 'pouch_gift' ? GACHA_UI_ASSETS.rewards.pouch_gift : GACHA_UI_ASSETS.rewards.ssr_crest));
-        thumb.appendChild(makeGachaWebpIcon(ico, item.title, '', '🎁'));
-        left.appendChild(thumb);
-      }
-      const meta = el('div', 'xbw-p-item-main');
-      meta.append(el('div', 'xbw-p-item-name', item.title), el('div', 'xbw-p-muted', item.desc));
-      left.appendChild(meta);
-
-      const alreadyOwned = item.kind === 'blade' && g.ownedRareIds.includes(item.bladeId);
-      const actBtn = el('button', `xbw-p-icon-btn ${alreadyOwned ? '' : 'is-accent'} is-compact-act`, alreadyOwned ? '已拥有' : `${item.cost} 星辉兑换`);
-      actBtn.type = 'button';
-      actBtn.disabled = alreadyOwned || (item.kind !== 'sr_select' && starBal < item.cost);
-      if (item.kind !== 'sr_select') {
-        actBtn.addEventListener('click', () => {
-          const res = redeemStarlightItem(item.id);
-          if (!res.ok) { showToast(res.error || '兑换失败', true); return; }
-          showToast(res.kind === 'blade'
-            ? `✨ 星辉兑换成功：「${res.blade.name}」已入图鉴！`
-            : `✨ 兑换成功：${res.item?.name || res.label} 已自动写入 MVU 背包！`);
-          renderPhone();
-        });
-      }
-      row.append(left, actBtn);
-      card.appendChild(row);
-
-      if (item.kind === 'sr_select') {
-        const unownedSrs = RARE_BLADE_POOL.filter(b => isSrOnlyRareBlade(b) && !g.ownedRareIds.includes(b.id));
-        if (!unownedSrs.length) {
-          actBtn.textContent = '20 SR 已全齐';
-          actBtn.disabled = true;
-        } else {
-          const sel = el('select');
-          unownedSrs.forEach(b => {
-            const opt = el('option', '', `${b.name}（${b.element} · ${b.weapon}）`);
-            opt.value = b.id;
-            sel.appendChild(opt);
-          });
-          if (uiState.gachaShopSelectedSrId && unownedSrs.some(x => x.id === uiState.gachaShopSelectedSrId)) {
-            sel.value = uiState.gachaShopSelectedSrId;
-          } else {
-            uiState.gachaShopSelectedSrId = unownedSrs[0].id;
-          }
-          sel.addEventListener('change', () => { uiState.gachaShopSelectedSrId = sel.value; });
-          actBtn.disabled = starBal < item.cost;
-          actBtn.addEventListener('click', () => {
-            const res = redeemStarlightItem('sr_select', sel.value || uiState.gachaShopSelectedSrId);
-            if (!res.ok) { showToast(res.error || '兑换失败', true); return; }
-            showToast(`✨ 星辉兑换成功：「${res.blade.name}」已加入图鉴！`);
-            renderPhone();
-          });
-          card.appendChild(sel);
-        }
-      }
-      scroll.appendChild(card);
-    });
-
-    const ratesCard = el('div', 'xbw-p-card');
-    ratesCard.appendChild(el('div', 'xbw-p-sec-head', '3.0 概率、实体水晶与 40/80 保底透明公示'));
+    const creditUnit = getPhoneCurrencyUnit();
+    const rulesCard = el('div', 'xbw-p-card is-highlight');
+    rulesCard.appendChild(el('div', 'xbw-p-sec-head', '抽卡数值与保底规则一览'));
     [
-      '• 实体水晶优先扣减：优先消耗 MVU 背包内的「普通/稀有/史诗核心水晶」，不足时才用起源碎片补差（1/3/5 枚，十连享 9 折）。',
-      '• 动态幸运 + 40/80 保底：幸运随当前章节数与已结缘同伴数动态成长；40 抽小保底必出未拥有 SR+ 或史诗级本作武装；80 抽硬保底必出 SSR / 限定双形态 UP。',
-      '• 十连高价值铁律：十连未提前出高阶时，第 10 发保底 100% 锁定稀有同伴 / 顶级史诗武装 / 史诗核心晶片，绝不歪信赖甜点！',
-    ].forEach(line => ratesCard.appendChild(el('div', 'xbw-p-muted', line)));
-    scroll.appendChild(ratesCard);
+      `• 纯净消耗：单抽 ${GACHA_CONFIG.singleShardCost} 枚${GACHA_CONFIG.currency}，十连 ${GACHA_CONFIG.tenShardCost} 枚${GACHA_CONFIG.currency}（不设杂物掉落或额外消耗品）。`,
+      `• 极简二元结果：单抽基础出角率 ${Math.round(Number(GACHA_CONFIG.baseCharRate) * 100)}%；${GACHA_CONFIG.hardPity} 抽硬保底必出当前池未拥有角色并重置保底。`,
+      `• 信用点自动结算：未出角单抽直接奖励 +${GACHA_CONFIG.failCreditReward} ${creditUnit}；满图鉴或重复命中已拥有 UP 自动折算 +${GACHA_CONFIG.dupSrCreditReward}（SR）/ +${GACHA_CONFIG.dupSsrCreditReward}（SSR/限定）${creditUnit}，十连单笔汇总入账。`,
+      `• 碎片获取来源：在「委托」应用完成悬赏、首次推进第 2+ 章节（+10）或同伴好感首次达到 40/75/90（+6/+10/+15）均可自动获赠${GACHA_CONFIG.currency}（已自动结算 ${summary?.claimedCount || 0} 项里程碑）。`,
+    ].forEach(line => rulesCard.appendChild(el('div', 'xbw-p-muted', line)));
+    scroll.appendChild(rulesCard);
 
-    scroll.appendChild(el('div', 'xbw-p-sec-head', `近期同调记录（最近 ${(g.history || []).length} 条）`));
+    const logList = Array.isArray(summary?.autoLog) ? summary.autoLog : [];
+    if (logList.length) {
+      const msCard = el('div', 'xbw-p-card');
+      msCard.appendChild(el('div', 'xbw-p-sec-head', `近期里程碑碎片入账（最近 ${logList.length} 笔）`));
+      logList.slice(0, 12).forEach(entry => {
+        const lr = el('div', 'xbw-p-row');
+        lr.append(
+          el('span', 'xbw-p-item-name', entry.title || '自动里程碑'),
+          el('span', 'xbw-p-muted', `+${entry.shards || 0} ${GACHA_CONFIG.currency}`),
+        );
+        msCard.appendChild(lr);
+      });
+      scroll.appendChild(msCard);
+    }
+
+    scroll.appendChild(el('div', 'xbw-p-sec-head', `近期抽卡记录（最近 ${(g.history || []).length} 条）`));
     if (!(g.history || []).length) {
       const emp = el('div', 'xbw-p-card');
-      emp.appendChild(el('div', 'xbw-p-muted', '暂无同调历史记录，前往「祭坛」完成首次共鸣吧！'));
+      emp.appendChild(el('div', 'xbw-p-muted', '暂无抽卡历史记录，前往「卡池」页签开始首次共鸣吧！'));
       scroll.appendChild(emp);
     } else {
       const hCard = el('div', 'xbw-p-card');
       g.history.slice(0, 30).forEach(h => {
         const line = el('div', 'xbw-p-row');
         line.append(
-          el('span', `xbw-p-item-name`, `${h.isRare ? '★ ' : ''}${h.name}`),
+          el('span', 'xbw-p-item-name', `${h.isRare ? '★ ' : ''}${h.name}`),
           el('span', 'xbw-p-muted', `${h.rarity} · ${h.time || ''}`),
         );
         hCard.appendChild(line);
@@ -17020,7 +15303,7 @@
     );
     if (isGachaEnabled()) {
       syncCard.appendChild(
-        makeToggle('跳过核心水晶同调三段剪影演出', apiSettings.skipGachaAnimation === true, v => { saveApiSettings({ ...apiSettings, skipGachaAnimation: v }); }),
+        makeToggle('跳过以太同调三段剪影演出', apiSettings.skipGachaAnimation === true, v => { saveApiSettings({ ...apiSettings, skipGachaAnimation: v }); }),
       );
     }
 
@@ -17063,24 +15346,14 @@
     devRow.appendChild(devToggle);
     devCard.appendChild(devRow);
     if (uiState.devDebugOpen) {
-      devCard.appendChild(el('div', 'xbw-p-muted', '仅供调测同调奖池与背包同步使用；正常游玩请在「同调 → 赏金」领取正式探索奖励。'));
-      const supplyBtn = el('button', 'xbw-p-icon-btn is-gold', '+ 测试补给（+15 起源碎片 & 增幅器×3）');
+      devCard.appendChild(el('div', 'xbw-p-muted', '仅供调测抽卡概率与账户结算；正常游玩请在「委托」完成悬赏或推进章节里程碑获取起源碎片。'));
+      const supplyBtn = el('button', 'xbw-p-icon-btn is-gold', '+ 测试补给（+15 起源碎片）');
       supplyBtn.type = 'button';
       supplyBtn.addEventListener('click', () => {
         const addShards = 15;
         adjustOriginShardsInMvu(addShards, `以太终端测试补给 +${addShards} 起源碎片`);
-        Object.values(IDEA_BOOSTERS).forEach(b => {
-          phoneState.gacha.boosters[b.id] = Number(phoneState.gacha.boosters[b.id] || 0) + 3;
-          adjustPlayerInventoryInMvu(b.itemName, 3, {
-            quality: '稀有',
-            type: '消耗品',
-            slot: '随身',
-            desc: b.desc,
-            source: '开发者测试补给',
-          });
-        });
         savePhoneState();
-        showToast(`已发放测试补给：起源碎片 +${addShards}、四系增幅器各×3！`);
+        showToast(`已发放测试补给：起源碎片 +${addShards}！`);
         renderPhone();
       });
       devCard.appendChild(supplyBtn);
@@ -18780,7 +17053,7 @@
             openPhone(tab);
             return '';
           },
-          helpString: '打开或切换 XenobladeWorld 以太通讯终端（小手机 / 核心水晶抽卡）',
+          helpString: '打开或切换 XenobladeWorld 以太通讯终端（小手机 / 起源碎片同调）',
         }));
       }
     } catch {}
@@ -18841,6 +17114,8 @@
         uiState.replyTarget = null;
         uiState.batchMode = false;
         uiState.batchSelectedIds.clear();
+        uiState.gachaPoolMode = '';
+        uiState.gachaWishRoleId = '';
         uiState.gachaLatestResults = [];
         syncActiveBountyPrompts();
         scanGachaMilestones();
@@ -19129,12 +17404,11 @@
     syncOverlayViewport,
     syncFloatingBallPosition,
     getRareBladePool: () => RARE_BLADE_POOL,
+    GACHA_CONFIG,
+    GACHA_POOL_CONFIG,
     GACHA_UI_ASSETS,
     GUEST_GACHA_ASSETS,
     DEFAULT_GUEST_REGISTRY,
-    WORK_NATIVE_POOL_CONFIG,
-    CREDIT_CRYSTAL_SHOP,
-    STARLIGHT_SHOP_CATALOG,
     getBuiltinStickers: () => BUILTIN_STICKERS,
     getGuestRegistry,
     findGuestEntry,
@@ -19144,28 +17418,19 @@
     getOpeningGuestStatus,
     switchCharacterForm: switchCharacterFormInPhone,
     applyMultiFormSyncToPhoneState,
-    getLiveCrystalStocks,
-    computeDynamicLuck,
-    computeBatchPullCost,
-    exchangeCreditsForCrystal,
+    resolveDefaultPoolMode,
+    normalizePoolMode,
+    computePullShardCost,
+    getOriginHeroPoolCandidates,
     computeBountyGachaBonus,
-    getAvailableBagItemsForCultivation,
-    equipCoreChipForCharacter,
-    giftDessertForCharacter,
     getSummonedCompanions,
     getSummonedCompanionCount,
     setCompanionPresence,
     syncInventoryFromMvu,
     scanGachaMilestones,
     getUnclaimedMilestoneSummary,
-    claimGachaMilestone,
-    claimAllGachaMilestones,
     rollSingleResonance,
     rollResonanceBatch,
-    computeBatchShardCost,
-    releaseCommonBlade,
-    releaseAllCommonBlades,
-    redeemStarlightItem,
     adjustPlayerInventoryInMvu,
     deployPullToStoryAndStatusBar,
     addContact: addContactInternal,
