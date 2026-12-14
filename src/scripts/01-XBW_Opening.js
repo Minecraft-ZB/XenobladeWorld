@@ -147,6 +147,35 @@
     fr: '起源融合的频谱边缘荡开一圈清澈涟漪，一道异界时空裂缝在近前凝实又散去，来自远方的风潮骑士就此步入此地。',
   });
 
+  const GUEST_REASON_PRESETS = Object.freeze([
+    Object.freeze({
+      id: 'rift',
+      label: '时空裂缝初遇',
+      buildText: workId => GUEST_RIFT_HOOKS[workId] || GUEST_RIFT_HOOKS.xb2,
+    }),
+    Object.freeze({
+      id: 'rescue',
+      label: '绝境出手相救',
+      buildText: () => '遭遇强敌突袭陷入危局之际，对方伴随青金风潮掠阵解围，与你联手化险为夷后暂且结伴同行。',
+    }),
+    Object.freeze({
+      id: 'tavern',
+      label: '旅店共餐结伴',
+      buildText: () => '在城镇旅店中因分食甜点与交流异界见闻而十分投缘，短暂休整后便决定随你一同踏上接下来的旅途。',
+    }),
+    Object.freeze({
+      id: 'old_friend',
+      label: '早已相识的旧友',
+      buildText: () => '彼此早在过往漂泊期间便曾数度并肩、早已熟识信赖，如今在这片土地重逢并再次并肩启程。',
+    }),
+  ]);
+
+  function clampGuestPercent(value, fallback = 0) {
+    if (value === '' || value === null || value === undefined) return fallback;
+    const num = Number(value);
+    return Number.isFinite(num) ? Math.max(0, Math.min(100, Math.round(num))) : fallback;
+  }
+
   const WORKS = Object.freeze({
     xb1: {
       id: 'xb1', code: 'XB1', name: '异度之刃1', version: '异度之刃1 决定版 / 1.0',
@@ -530,16 +559,23 @@
 #xbw-opening-root .xbw-guest-pill-tag{padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:11px;font-weight:700;color:#dbe4ff;white-space:nowrap}
 #xbw-opening-root .xbw-guest-pill-tag.is-accent{border-color:var(--xbw-guest-accent);color:var(--xbw-guest-accent);background:rgba(15,23,42,.72)}
 #xbw-opening-root .xbw-guest-meta{font-size:12px;color:#a5adc7;line-height:1.45;overflow-wrap:anywhere}
-#xbw-opening-root .xbw-guest-form-toggle{grid-column:1/-1;justify-self:start;display:inline-flex;gap:5px;padding:3px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(8,10,18,.82);flex-wrap:nowrap;max-width:100%;overflow-x:auto}
-#xbw-opening-root .xbw-guest-form-btn{appearance:none;flex:0 0 auto;min-height:30px;padding:4px 12px;border:1px solid transparent;border-radius:999px;background:transparent;color:#b8c0da;font:700 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:border-color .16s ease,background .16s ease,color .16s ease}
-#xbw-opening-root .xbw-guest-form-btn.is-active{border-color:var(--xbw-guest-accent);background:rgba(30,41,66,.92);color:#fff}
 #xbw-opening-root .xbw-guest-mode-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 #xbw-opening-root .xbw-guest-mode-btn{appearance:none;display:grid;gap:3px;align-content:start;text-align:left;min-height:44px;padding:9px 11px;border:1px solid rgba(255,255,255,.1);border-radius:10px;background:rgba(9,11,19,.76);color:#d7dcef;font:inherit;cursor:pointer;transition:border-color .16s ease,background .16s ease,box-shadow .16s ease}
 #xbw-opening-root .xbw-guest-mode-btn strong{font-size:12.5px;font-weight:800;color:#f5f3ff}
 #xbw-opening-root .xbw-guest-mode-btn small{font-size:11px;color:#939cb8;line-height:1.4}
 #xbw-opening-root .xbw-guest-mode-btn.is-active{border-color:var(--xbw-guest-accent);background:linear-gradient(145deg,rgba(25,36,56,.92),rgba(13,17,28,.96));box-shadow:0 0 0 1px var(--xbw-guest-accent)}
-#xbw-opening-root .xbw-guest-starter-row{display:grid;gap:6px;padding:10px 12px;border-radius:10px;border:1px dashed rgba(143,199,232,.36);background:rgba(12,18,30,.72)}
-@media(max-width:680px){#xbw-opening-root .xbw-guest-head{grid-template-columns:minmax(0,1fr)}#xbw-opening-root .xbw-guest-form-toggle{justify-self:start}#xbw-opening-root .xbw-guest-mode-grid{grid-template-columns:1fr}}
+#xbw-opening-root .xbw-guest-starter-row{display:grid;gap:10px;padding:12px;border-radius:11px;border:1px dashed rgba(143,199,232,.38);background:rgba(12,18,30,.76)}
+#xbw-opening-root .xbw-guest-starter-row[hidden]{display:none}
+#xbw-opening-root .xbw-guest-starter-tip{margin:0;font-size:11.5px;color:#a7b4d3;line-height:1.45}
+#xbw-opening-root .xbw-guest-starter-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;min-width:0}
+#xbw-opening-root .xbw-guest-num-wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}
+#xbw-opening-root .xbw-guest-stage-badge{display:inline-flex;align-items:center;min-height:28px;padding:3px 9px;border-radius:999px;border:1px solid rgba(143,199,232,.36);background:rgba(15,23,42,.85);color:#bae6fd;font-size:11.5px;font-weight:700;white-space:nowrap}
+#xbw-opening-root .xbw-guest-preset-wrap{display:grid;gap:6px;min-width:0}
+#xbw-opening-root .xbw-guest-preset-label{font-size:11.5px;font-weight:700;color:#b8c0da}
+#xbw-opening-root .xbw-guest-preset-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+#xbw-opening-root .xbw-guest-preset-btn{appearance:none;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.74);color:#cbd5f5;font:600 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,background .15s ease,color .15s ease}
+#xbw-opening-root .xbw-guest-preset-btn:hover,#xbw-opening-root .xbw-guest-preset-btn:focus-visible{border-color:var(--xbw-guest-accent);background:rgba(30,41,66,.92);color:#fff;outline:none}
+@media(max-width:680px){#xbw-opening-root .xbw-guest-head{grid-template-columns:minmax(0,1fr)}#xbw-opening-root .xbw-guest-mode-grid{grid-template-columns:1fr}#xbw-opening-root .xbw-guest-starter-grid{grid-template-columns:minmax(0,1fr)}#xbw-opening-root .xbw-guest-preset-btn{min-height:34px;padding:5px 10px}}
 `;
 
   let mvu = null;
@@ -1860,22 +1896,28 @@
     };
   }
 
-  function defaultGuestSelections() {
+  function defaultGuestSelections(workId = DEFAULT_WORK_ID) {
     const reg = getGuestRegistryMap();
+    const resolvedWork = WORKS[workId] ? workId : DEFAULT_WORK_ID;
+    const defaultReason = GUEST_RIFT_HOOKS[resolvedWork] || GUEST_RIFT_HOOKS.xb2;
     const out = {};
     Object.values(reg).forEach(entry => {
       if (!entry?.id) return;
       out[entry.id] = {
         mode: 'pool_only',
         initialForm: entry.defaultFormId || Object.keys(entry.forms || {})[0] || 'cartethyia',
+        affection: clampGuestPercent(entry.starterDefaults?.affection, 20),
+        trust: clampGuestPercent(entry.starterDefaults?.trust, 30),
+        relation: safeText(entry.starterDefaults?.relation).trim() || '异界初遇的同行旅伴',
+        meetReason: defaultReason,
       };
     });
     return out;
   }
 
-  function normalizeGuestSelections(raw) {
+  function normalizeGuestSelections(raw, workId = DEFAULT_WORK_ID) {
     const reg = getGuestRegistryMap();
-    const base = defaultGuestSelections();
+    const base = defaultGuestSelections(workId);
     const src = raw && typeof raw === 'object' && !Array.isArray(raw) ? raw : {};
     Object.keys(base).forEach(guestId => {
       const entry = reg[guestId];
@@ -1887,16 +1929,22 @@
       const matchedForm = validForms.find(fid => (
         fid.toLowerCase() === rawForm || safeText(entry.forms[fid]?.displayName).toLowerCase() === rawForm
       ));
+      const cleanRelation = safeText(item.relation).trim();
+      const cleanReason = safeText(item.meetReason).trim();
       base[guestId] = {
         mode,
         initialForm: matchedForm || base[guestId].initialForm,
+        affection: clampGuestPercent(item.affection, base[guestId].affection),
+        trust: clampGuestPercent(item.trust, base[guestId].trust),
+        relation: cleanRelation || base[guestId].relation,
+        meetReason: cleanReason || base[guestId].meetReason,
       };
     });
     return base;
   }
 
-  function persistOpeningGuestMetadata(selections) {
-    const normalized = normalizeGuestSelections(selections);
+  function persistOpeningGuestMetadata(selections, workId = DEFAULT_WORK_ID) {
+    const normalized = normalizeGuestSelections(selections, workId);
     const context = liveContext();
     const metadata = context?.chatMetadata ?? context?.chat_metadata;
     if (metadata && typeof metadata === 'object') {
@@ -1953,7 +2001,7 @@
       abilities: Array.isArray(raw.abilities) ? raw.abilities : [],
       items: Array.isArray(raw.items) ? raw.items : [],
       relationships: Array.isArray(raw.relationships) ? raw.relationships : [],
-      guestSelections: normalizeGuestSelections(raw.guestSelections),
+      guestSelections: normalizeGuestSelections(raw.guestSelections, workId),
       lastBuild: { ...base.lastBuild, ...(raw.lastBuild ?? {}) },
     };
   }
@@ -2159,14 +2207,18 @@
     return { originType, summary };
   }
 
-  function addGuestSection(sectionEl, onChange) {
+  function addGuestSection(sectionEl, onChange, getWorkId = () => DEFAULT_WORK_ID) {
     const reg = getGuestRegistryMap();
     const grid = uiEl('div', 'xbw-guest-grid');
     grid.setAttribute('data-xbw-guest-grid', '1');
     const controllers = new Map();
+    const resolveActiveWork = () => {
+      const raw = typeof getWorkId === 'function' ? getWorkId() : DEFAULT_WORK_ID;
+      return WORKS[raw] ? raw : DEFAULT_WORK_ID;
+    };
 
     const modeMeta = [
-      ['starter', '开局同行', '写进初始变量并生成时空裂缝相遇引子'],
+      ['starter', '开局同行', '写进初始变量，可自设初始好感、信任与相见缘由'],
       ['pool_only', '仅入卡池与旅途邂逅（推荐）', '不塞进开局，留待 3.0 抽卡或旅途偶遇'],
       ['disabled', '本局不启用', '纯原汁原味异度开局，隐藏相关世界书与限定池'],
     ];
@@ -2176,55 +2228,60 @@
       const forms = Object.values(entry.forms);
       if (!forms.length) return;
       const defaultFormId = entry.defaultFormId || forms[0].formId;
-      let previewFormId = defaultFormId;
+      const pf = entry.forms[defaultFormId] || forms[0];
+      const secondaryForms = forms.filter(f => f.formId !== pf.formId);
+      const defaultAff = clampGuestPercent(entry.starterDefaults?.affection, 20);
+      const defaultTrust = clampGuestPercent(entry.starterDefaults?.trust, 30);
+      const defaultRelation = safeText(entry.starterDefaults?.relation).trim() || '异界初遇的同行旅伴';
+      let lastAutoReason = GUEST_RIFT_HOOKS[resolveActiveWork()] || GUEST_RIFT_HOOKS.xb2;
       let selectedMode = 'pool_only';
-      let selectedStarterFormId = defaultFormId;
 
       const card = uiEl('div', 'xbw-guest-card');
       card.dataset.guestId = entry.id;
+      card.style.setProperty('--xbw-guest-accent', pf.accentColor || '#8FC7E8');
 
       const head = uiEl('div', 'xbw-guest-head');
       const visuals = uiEl('div', 'xbw-guest-visuals');
       const avatarBox = uiEl('div', 'xbw-guest-avatar');
-      const avatarImg = buildUiImage('', { eager: true, once: false, onFail: img => { img.hidden = true; } });
+      const avatarImg = buildUiImage(pf.avatarUrl || '', {
+        eager: true,
+        once: false,
+        onFail: img => { img.hidden = true; },
+      });
+      avatarImg.alt = `${entry.name || pf.displayName}头像`;
       avatarBox.append(avatarImg);
       const portraitBox = uiEl('div', 'xbw-guest-portrait');
-      const portraitImg = buildUiImage('', { eager: true, once: false, onFail: img => { img.hidden = true; } });
+      const portraitImg = buildUiImage(pf.portraitUrl || '', {
+        eager: true,
+        once: false,
+        onFail: img => { img.hidden = true; },
+      });
+      portraitImg.alt = `${entry.name || pf.displayName}立绘`;
       portraitBox.append(portraitImg);
       visuals.append(avatarBox, portraitBox);
 
       const info = uiEl('div', 'xbw-guest-info');
       const titleRow = uiEl('div', 'xbw-guest-title-row');
-      const nameStrong = uiEl('strong', '', entry.fullName || entry.name);
-      const titleTag = uiEl('span', 'xbw-guest-pill-tag is-accent', '');
-      const tierTag = uiEl('span', 'xbw-guest-pill-tag', '');
-      const heightTag = uiEl('span', 'xbw-guest-pill-tag', '');
-      titleRow.append(nameStrong, titleTag, tierTag, heightTag);
-      const metaP = uiEl('p', 'xbw-guest-meta', entry.summary || '');
-      const formIntroP = uiEl('p', 'xbw-guest-meta', '');
+      const nameStrong = uiEl('strong', '', entry.name || pf.displayName);
+      const titleTag = uiEl('span', 'xbw-guest-pill-tag is-accent', pf.title || '异域来客');
+      const dualLabel = secondaryForms.length
+        ? `双形态 · 局内可切「${secondaryForms.map(f => f.displayName).join('/')}」`
+        : (entry.originWork || '异域来客');
+      const formNoteTag = uiEl('span', 'xbw-guest-pill-tag', dualLabel);
+      const specTag = uiEl('span', 'xbw-guest-pill-tag', [pf.height, pf.combatPower].filter(Boolean).join(' · '));
+      titleRow.append(nameStrong, titleTag, formNoteTag, specTag);
+      const metaP = uiEl(
+        'p',
+        'xbw-guest-meta',
+        entry.summary || '开局以「卡提希娅」姿态同行登场，局内可随时于状态栏或小手机切至显化形态「芙露德莉斯」，好感、信任与记忆 100% 互通。',
+      );
+      const formIntroP = uiEl('p', 'xbw-guest-meta', pf.intro || '');
       info.append(titleRow, metaP, formIntroP);
-
-      const formToggle = uiEl('div', 'xbw-guest-form-toggle');
-      formToggle.setAttribute('role', 'group');
-      formToggle.setAttribute('aria-label', `${entry.name} 双形态预览切换`);
-      const previewBtns = forms.map(f => {
-        const btn = DOC.createElement('button');
-        btn.type = 'button';
-        btn.className = 'xbw-guest-form-btn';
-        btn.dataset.guestPreviewForm = f.formId;
-        btn.textContent = f.displayName;
-        btn.addEventListener('click', () => {
-          previewFormId = f.formId;
-          syncCardUi();
-        });
-        formToggle.append(btn);
-        return btn;
-      });
-      head.append(visuals, info, formToggle);
+      head.append(visuals, info);
 
       const modeGrid = uiEl('div', 'xbw-guest-mode-grid');
       modeGrid.setAttribute('role', 'radiogroup');
-      modeGrid.setAttribute('aria-label', `${entry.name} 登场模式`);
+      modeGrid.setAttribute('aria-label', `${entry.name || pf.displayName} 登场模式`);
       const modeBtns = modeMeta.map(([mVal, mLabel, mDesc]) => {
         const btn = DOC.createElement('button');
         btn.type = 'button';
@@ -2243,65 +2300,144 @@
 
       const starterRow = uiEl('div', 'xbw-guest-starter-row');
       starterRow.dataset.guestStarterRow = entry.id;
-      const initialSelect = createSelect(
-        `guest.${entry.id}.initialForm`,
-        forms.map(f => [f.formId, `${f.displayName}（${f.title} · ${f.combatPower}）`]),
+      const starterTip = uiEl(
+        'p',
+        'xbw-guest-starter-tip',
+        `开局默认以「${pf.displayName}」姿态同行，局内可随时于状态栏或小手机切换形态，好感、信任与记忆完全互通。`,
       );
-      initialSelect.dataset.guestInitialForm = entry.id;
-      initialSelect.addEventListener('change', () => {
-        selectedStarterFormId = initialSelect.value;
-        previewFormId = selectedStarterFormId;
-        syncCardUi();
+
+      const starterGrid = uiEl('div', 'xbw-guest-starter-grid');
+      const affInput = input(`guest.${entry.id}.affection`, 'number', String(defaultAff));
+      affInput.min = '0';
+      affInput.max = '100';
+      affInput.step = '1';
+      affInput.dataset.guestAffection = entry.id;
+      setControlGuide(affInput, '0–100，留空默认 20（留意）');
+      const affStageBadge = uiEl('span', 'xbw-guest-stage-badge', affectionStageFor(defaultAff).name);
+      affStageBadge.dataset.guestAffectionStage = entry.id;
+      const affWrap = uiEl('div', 'xbw-guest-num-wrap');
+      affWrap.append(affInput, affStageBadge);
+
+      const trustInput = input(`guest.${entry.id}.trust`, 'number', String(defaultTrust));
+      trustInput.min = '0';
+      trustInput.max = '100';
+      trustInput.step = '1';
+      trustInput.dataset.guestTrust = entry.id;
+      setControlGuide(trustInput, '0–100，留空默认 30（有限协作）');
+      const trustStageBadge = uiEl('span', 'xbw-guest-stage-badge', trustStageFor(defaultTrust).name);
+      trustStageBadge.dataset.guestTrustStage = entry.id;
+      const trustWrap = uiEl('div', 'xbw-guest-num-wrap');
+      trustWrap.append(trustInput, trustStageBadge);
+
+      const relationInput = input(`guest.${entry.id}.relation`, 'text', defaultRelation);
+      relationInput.dataset.guestRelation = entry.id;
+      setControlGuide(relationInput, '如：异界初遇的同行旅伴、并肩脱险的战友、久别重逢的故人');
+      const relationField = makeField('初始关系标签', relationInput);
+      relationField.classList.add('xbw-field-wide');
+
+      starterGrid.append(
+        makeField('初始好感度（0–100）', affWrap),
+        makeField('初始信任度（0–100）', trustWrap),
+        relationField,
+      );
+
+      const presetWrap = uiEl('div', 'xbw-guest-preset-wrap');
+      presetWrap.append(uiEl('span', 'xbw-guest-preset-label', '快捷情景填入（可继续自由编辑）：'));
+      const presetBar = uiEl('div', 'xbw-guest-preset-bar');
+      const reasonInput = textarea(`guest.${entry.id}.meetReason`, lastAutoReason, 2);
+      reasonInput.dataset.guestMeetReason = entry.id;
+      setControlGuide(reasonInput, '填写两人在开局前的相遇缘由或背景引子');
+
+      GUEST_REASON_PRESETS.forEach(preset => {
+        const pBtn = DOC.createElement('button');
+        pBtn.type = 'button';
+        pBtn.className = 'xbw-guest-preset-btn';
+        pBtn.dataset.guestReasonPreset = preset.id;
+        pBtn.textContent = preset.label;
+        pBtn.addEventListener('click', () => {
+          const text = preset.buildText(resolveActiveWork());
+          reasonInput.value = text;
+          if (preset.id === 'rift') lastAutoReason = text;
+          onChange?.();
+        });
+        presetBar.append(pBtn);
+      });
+      presetWrap.append(presetBar);
+
+      const syncStageBadges = () => {
+        const affVal = clampGuestPercent(affInput.value, defaultAff);
+        const trustVal = clampGuestPercent(trustInput.value, defaultTrust);
+        affStageBadge.textContent = affectionStageFor(affVal).name;
+        trustStageBadge.textContent = trustStageFor(trustVal).name;
+      };
+
+      affInput.addEventListener('input', syncStageBadges);
+      affInput.addEventListener('change', () => {
+        affInput.value = String(clampGuestPercent(affInput.value, defaultAff));
+        syncStageBadges();
         onChange?.();
       });
-      starterRow.append(makeField('开局初始形态（同行后仍可随时在状态栏与小手机自由互切，好感与记忆100%互通）', initialSelect));
+      trustInput.addEventListener('input', syncStageBadges);
+      trustInput.addEventListener('change', () => {
+        trustInput.value = String(clampGuestPercent(trustInput.value, defaultTrust));
+        syncStageBadges();
+        onChange?.();
+      });
+      relationInput.addEventListener('change', () => onChange?.());
+      reasonInput.addEventListener('change', () => onChange?.());
+
+      starterRow.append(
+        starterTip,
+        starterGrid,
+        presetWrap,
+        makeField('相见缘由 / 初遇背景', reasonInput),
+      );
 
       const syncCardUi = () => {
-        const pf = entry.forms[previewFormId] || forms[0];
-        card.style.setProperty('--xbw-guest-accent', pf.accentColor || '#8FC7E8');
-        if (pf.avatarUrl) {
-          avatarImg.hidden = false;
-          avatarImg.src = pf.avatarUrl;
-          avatarImg.alt = `${pf.displayName}头像`;
-        }
-        if (pf.portraitUrl) {
-          portraitImg.hidden = false;
-          portraitImg.src = pf.portraitUrl;
-          portraitImg.alt = `${pf.displayName}立绘`;
-        }
-        nameStrong.textContent = `${pf.displayName}`;
-        titleTag.textContent = pf.title || '异域来客';
-        tierTag.textContent = pf.combatPower || '';
-        heightTag.textContent = pf.height || '';
-        formIntroP.textContent = pf.intro || '';
-        previewBtns.forEach(btn => {
-          const active = btn.dataset.guestPreviewForm === pf.formId;
-          btn.classList.toggle('is-active', active);
-          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-        });
         modeBtns.forEach(btn => {
           const active = btn.dataset.guestMode === selectedMode;
           btn.classList.toggle('is-active', active);
           btn.setAttribute('aria-checked', active ? 'true' : 'false');
         });
         starterRow.hidden = selectedMode !== 'starter';
-        if (initialSelect.value !== selectedStarterFormId) {
-          initialSelect.value = selectedStarterFormId;
-        }
+        syncStageBadges();
       };
 
       syncCardUi();
       card.append(head, modeGrid, starterRow);
       grid.append(card);
       controllers.set(entry.id, {
-        getState: () => ({ mode: selectedMode, initialForm: selectedStarterFormId }),
+        getState: () => ({
+          mode: selectedMode,
+          initialForm: defaultFormId,
+          affection: clampGuestPercent(affInput.value, defaultAff),
+          trust: clampGuestPercent(trustInput.value, defaultTrust),
+          relation: safeText(relationInput.value).trim() || defaultRelation,
+          meetReason: safeText(reasonInput.value).trim() || lastAutoReason,
+        }),
         setState: val => {
           const mode = GUEST_MODES.includes(val?.mode) ? val.mode : 'pool_only';
-          const fId = entry.forms[val?.initialForm] ? val.initialForm : defaultFormId;
+          const nextAff = clampGuestPercent(val?.affection, defaultAff);
+          const nextTrust = clampGuestPercent(val?.trust, defaultTrust);
+          const nextRel = safeText(val?.relation).trim() || defaultRelation;
+          const workHook = GUEST_RIFT_HOOKS[resolveActiveWork()] || GUEST_RIFT_HOOKS.xb2;
+          const nextReason = safeText(val?.meetReason).trim() || workHook;
           selectedMode = mode;
-          selectedStarterFormId = fId;
-          previewFormId = fId;
+          affInput.value = String(nextAff);
+          trustInput.value = String(nextTrust);
+          relationInput.value = nextRel;
+          reasonInput.value = nextReason;
+          if (!val?.meetReason || nextReason === workHook) lastAutoReason = workHook;
           syncCardUi();
+        },
+        syncWorkDefault: nextWorkId => {
+          const nextHook = GUEST_RIFT_HOOKS[nextWorkId] || GUEST_RIFT_HOOKS.xb2;
+          const cur = safeText(reasonInput.value).trim();
+          const isAnyAutoHook = !cur || cur === lastAutoReason || Object.values(GUEST_RIFT_HOOKS).includes(cur);
+          lastAutoReason = nextHook;
+          if (isAnyAutoHook) {
+            reasonInput.value = nextHook;
+          }
         },
       });
     });
@@ -2311,11 +2447,14 @@
       readAll: () => {
         const out = {};
         controllers.forEach((ctrl, id) => { out[id] = ctrl.getState(); });
-        return normalizeGuestSelections(out);
+        return normalizeGuestSelections(out, resolveActiveWork());
       },
-      writeAll: selections => {
-        const norm = normalizeGuestSelections(selections);
+      writeAll: (selections, workId = '') => {
+        const norm = normalizeGuestSelections(selections, workId || resolveActiveWork());
         controllers.forEach((ctrl, id) => { ctrl.setState(norm[id]); });
+      },
+      syncWorkDefault: workId => {
+        controllers.forEach(ctrl => ctrl.syncWorkDefault?.(workId));
       },
     };
   }
@@ -2516,12 +2655,13 @@
       })
       .join('\n') || '- 无预设关系';
     const openingTime = normalizeStoryTime(profile.opening.timePoint, profile.opening.chapter);
-    const guestSelections = normalizeGuestSelections(profile.guestSelections);
+    const guestSelections = normalizeGuestSelections(profile.guestSelections, workId);
     const guestReg = getGuestRegistryMap();
+    const escPipe = text => safeText(text).replace(/[\r\n]+/g, ' ').replace(/\|/g, '｜').trim();
     const guestLines = Object.entries(guestSelections).map(([guestId, sel]) => {
       const entry = guestReg[guestId];
       const formObj = entry?.forms?.[sel.initialForm];
-      return `- ${guestId} | mode=${sel.mode} | initialForm=${sel.initialForm} | ${entry?.name || guestId}（${guestModeLabel(sel.mode)}·${formObj?.displayName || sel.initialForm}）`;
+      return `- ${guestId} | mode=${sel.mode} | initialForm=${sel.initialForm} | affection=${sel.affection} | trust=${sel.trust} | relation=${escPipe(sel.relation)} | meetReason=${escPipe(sel.meetReason)} | ${entry?.name || guestId}（${guestModeLabel(sel.mode)}·${formObj?.displayName || sel.initialForm}）`;
     }).join('\n') || '- 无异域来客配置';
     const starterHooks = Object.entries(guestSelections)
       .filter(([, sel]) => sel.mode === 'starter')
@@ -2529,7 +2669,9 @@
         const entry = guestReg[guestId];
         const formObj = entry?.forms?.[sel.initialForm];
         const baseHook = GUEST_RIFT_HOOKS[workId] || GUEST_RIFT_HOOKS.xb2;
-        return `【异域同行相遇引子】${baseHook}当前以「${formObj?.displayName || '卡提希娅'}（${formObj?.title || '流浪骑士'}）」姿态伴随在侧。`;
+        const reasonText = safeText(sel.meetReason).trim() || baseHook;
+        const relText = safeText(sel.relation).trim() || '异界初遇的同行旅伴';
+        return `【异域同行相遇引子】${reasonText} 当前「${formObj?.displayName || entry?.name || '卡提希娅'}（${formObj?.title || '流浪骑士'}）」伴随在侧（初始关系：${relText}，好感 ${sel.affection} / 信任 ${sel.trust}；局内可随时切至显化形态「芙露德莉斯」）。`;
       });
 
     return [
@@ -2812,10 +2954,23 @@
 
     const parsedGuests = {};
     sections.异域来客.forEach(line => {
-      const m = line.match(/^\s*[-*]?\s*(GUEST-CHAR-[A-Z0-9-]+)\s*\|\s*mode=([a-z_]+)\s*\|\s*initialForm=([a-z0-9_-]+)/i);
-      if (m) {
-        parsedGuests[m[1].toUpperCase()] = { mode: m[2].toLowerCase(), initialForm: m[3].toLowerCase() };
-      }
+      const m = line.match(/^\s*[-*]?\s*(GUEST-CHAR-[A-Z0-9-]+)\s*\|\s*(.+)$/i);
+      if (!m) return;
+      const guestId = m[1].toUpperCase();
+      const item = {};
+      m[2].split('|').forEach(part => {
+        const eqIdx = part.indexOf('=');
+        if (eqIdx < 0) return;
+        const k = part.slice(0, eqIdx).trim();
+        const v = part.slice(eqIdx + 1).trim();
+        if (k === 'mode') item.mode = v.toLowerCase();
+        else if (k === 'initialForm') item.initialForm = v.toLowerCase();
+        else if (k === 'affection') item.affection = v;
+        else if (k === 'trust') item.trust = v;
+        else if (k === 'relation') item.relation = v;
+        else if (k === 'meetReason') item.meetReason = v;
+      });
+      if (item.mode) parsedGuests[guestId] = item;
     });
 
     return {
@@ -2844,7 +2999,7 @@
       abilities: sections.能力.map(parseAbility).filter(Boolean),
       items: sections.持有.map(parseItem).filter(Boolean),
       relationships: sections.关系.map(parseRelationship).filter(Boolean),
-      guestSelections: normalizeGuestSelections(parsedGuests),
+      guestSelections: normalizeGuestSelections(parsedGuests, workId),
     };
   }
 
@@ -3116,9 +3271,10 @@
           详细版优先: false,
         }];
       }));
-    const normalizedGuests = normalizeGuestSelections(opening.guestSelections);
+    const activeOpeningWork = WORKS[opening.workId] ? opening.workId : (WORKS[statData?.世界?.作品ID] ? statData.世界.作品ID : DEFAULT_WORK_ID);
+    const normalizedGuests = normalizeGuestSelections(opening.guestSelections, activeOpeningWork);
     statData.元数据.异域来客配置 = normalizedGuests;
-    persistOpeningGuestMetadata(normalizedGuests);
+    persistOpeningGuestMetadata(normalizedGuests, activeOpeningWork);
 
     const guestReg = getGuestRegistryMap();
     const starterGuestEntries = {};
@@ -3129,10 +3285,14 @@
       const formsList = Object.values(entry.forms);
       const formObj = entry.forms[sel.initialForm] || formsList[0];
       if (!formObj) return;
-      const aff = entry.starterDefaults?.affection ?? 20;
-      const trust = entry.starterDefaults?.trust ?? 30;
+      const aff = clampGuestPercent(sel.affection, entry.starterDefaults?.affection ?? 20);
+      const trust = clampGuestPercent(sel.trust, entry.starterDefaults?.trust ?? 30);
       const affStage = affectionStageFor(aff);
       const trStage = trustStageFor(trust);
+      const relLabel = safeText(sel.relation).trim() || '异界初遇的同行旅伴';
+      const meetReasonText = safeText(sel.meetReason).trim()
+        || GUEST_RIFT_HOOKS[activeOpeningWork]
+        || `通过跨界时空裂缝降临当前世界线，当前呈「${formObj.displayName}」姿态同行`;
       starterGuestEntries[guestId] = {
         显示名: formObj.displayName,
         当前形态: formObj.displayName,
@@ -3167,9 +3327,9 @@
           其他: formObj.outfitOther || '',
         },
         已知信息: {
-          异域相遇: `通过跨界时空裂缝降临当前世界线，当前呈「${formObj.displayName}」姿态同行`,
+          初遇缘由: meetReasonText,
         },
-        当前关系标签: { 异域同行: true },
+        当前关系标签: { [relLabel]: true },
         详细版优先: true,
       };
     });
@@ -3609,7 +3769,7 @@
       abilityList.replaceChildren(...profile.abilities.map(item => makeDynamicRow('ability', item)));
       itemList.replaceChildren(...profile.items.map(item => makeDynamicRow('item', item)));
       relationList.replaceChildren(...profile.relationships.map(item => makeDynamicRow('relationship', item)));
-      root._xbwGuestCtrl?.writeAll?.(profile.guestSelections);
+      root._xbwGuestCtrl?.writeAll?.(profile.guestSelections, profile.opening.workId);
       refreshIdentityFlow(root);
     } finally {
       delete root.dataset.loadingProfile;
@@ -3619,14 +3779,25 @@
   function readGuestSelectionsFromDom(root) {
     if (root._xbwGuestCtrl) return root._xbwGuestCtrl.readAll();
     const out = {};
+    const workId = WORKS[$(root, '[name="opening.work"]')?.value] ? $(root, '[name="opening.work"]').value : DEFAULT_WORK_ID;
     $$(root, '.xbw-guest-card[data-guest-id]').forEach(card => {
       const guestId = card.dataset.guestId;
       if (!guestId) return;
       const activeMode = card.querySelector('.xbw-guest-mode-btn.is-active')?.dataset?.guestMode || 'pool_only';
-      const initialForm = card.querySelector('[data-guest-initial-form]')?.value || 'cartethyia';
-      out[guestId] = { mode: activeMode, initialForm };
+      const affEl = card.querySelector('[data-guest-affection]');
+      const trustEl = card.querySelector('[data-guest-trust]');
+      const relEl = card.querySelector('[data-guest-relation]');
+      const reasonEl = card.querySelector('[data-guest-meet-reason]');
+      out[guestId] = {
+        mode: activeMode,
+        initialForm: 'cartethyia',
+        ...(affEl ? { affection: affEl.value } : {}),
+        ...(trustEl ? { trust: trustEl.value } : {}),
+        ...(relEl ? { relation: relEl.value } : {}),
+        ...(reasonEl ? { meetReason: reasonEl.value } : {}),
+      };
     });
-    return normalizeGuestSelections(out);
+    return normalizeGuestSelections(out, workId);
   }
 
   function formToProfile(root, current) {
@@ -3910,7 +4081,7 @@
     const limit = addLimitField(openingSection);
     let scheduleDraftSaveRef = () => {};
     const guestSection = section('异域来客与多形态伙伴', '客');
-    root._xbwGuestCtrl = addGuestSection(guestSection, () => scheduleDraftSaveRef());
+    root._xbwGuestCtrl = addGuestSection(guestSection, () => scheduleDraftSaveRef(), () => openingControls.work.value || DEFAULT_WORK_ID);
     const basicSection = section('基本身份', '03');
     addBasicFields(basicSection);
     const originSection = section('身份来历', '04');
@@ -4024,6 +4195,7 @@
         clearAutoPresetOpeningFields({ resetChapter: false });
       }
       refreshIdentityFlow(root);
+      root._xbwGuestCtrl?.syncWorkDefault?.(workId);
     });
     openingControls.chapter.addEventListener('change', () => {
       syncOpeningSummaryRibbon(root);
@@ -4146,7 +4318,7 @@
       profile.lastBuild.structuredSummary = text.replace(/\n/g, '；').slice(0, 500);
       saveProfileStore(store);
       clearDraft(profile.profileId);
-      persistOpeningGuestMetadata(profile.guestSelections);
+      persistOpeningGuestMetadata(profile.guestSelections, profile.opening.workId);
       const result = await injectOpening(text, root);
       $(root, '#xbw-status').textContent = result.ok
         ? '开场文本已注入输入栏。你可以继续修改，确认无误后点击发送。'

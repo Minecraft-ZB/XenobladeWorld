@@ -426,7 +426,14 @@ function createMockEnvironment() {
       if (v) this.setAttribute('disabled', '');
       else this.removeAttribute('disabled');
     }
-    get value() { return this._value; }
+    get value() {
+      if (this.tagName === 'SELECT' && !this._value) {
+        const opts = this.querySelectorAll('option');
+        const sel = opts.find(o => o.selected) || opts[0];
+        return sel ? sel.value : '';
+      }
+      return this._value;
+    }
     set value(v) { this._value = String(v ?? ''); }
     get title() { return this.attributes.title || ''; }
     set title(v) { this.attributes.title = String(v ?? ''); }
@@ -1558,7 +1565,7 @@ async function run() {
   const allowedPresence = await api.setCharacterPresence('XB3-CHAR-EUNIE', true, 3);
   assert.equal(allowedPresence.ok, true, 'setCharacterPresence allows 3rd active member after moving one to standby');
 
-  // 16. 01-XBW_Opening.js Guest Integration (3 Modes: starter / pool_only / disabled + chatMetadata + getOpeningGuestSelections)
+  // 16. 01-XBW_Opening.js Guest Integration (Single-Character Cartethyia Dedupe + Pure Numeric/Text Inputs + Roundtrip)
   // Unlock mock state & initialize clean floor-0 greeting mount so opening UI renders visibly
   const openingRawStat = structuredClone(env.getStatData());
   openingRawStat.元数据.身份锁定 = false;
@@ -1587,41 +1594,96 @@ async function run() {
   await wait(80);
   const openingApi = env.host.__XBW_OPENING__;
   assert.ok(openingApi, 'HOST.__XBW_OPENING__ mounted in VM');
-  const guestCard = env.doc.querySelector('.xbw-guest-card[data-guest-id="GUEST-CHAR-CARTETHYIA-001"]');
-  assert.ok(guestCard, 'Opening renders guest selector card for Cartethyia/Fleurdelys');
+  const guestCards = [...env.doc.querySelectorAll('.xbw-guest-card[data-guest-id]')];
+  assert.equal(guestCards.length, 1, 'Opening guest list displays ONLY ONE character card (Cartethyia)');
+  const guestCard = guestCards[0];
+  assert.equal(guestCard.dataset.guestId, 'GUEST-CHAR-CARTETHYIA-001');
+  assert.equal(guestCard.querySelector('[data-guest-initial-form]'), null, 'Opening guest card removes dual initialForm select dropdown');
+  assert.equal(guestCard.querySelector('[data-guest-preview-form]'), null, 'Opening guest card removes dual-character form toggle buttons');
+  assert.equal(guestCard.querySelectorAll('input[type="range"]').length, 0, 'Opening guest card uses NO range sliders');
 
-  // Test starter mode + Fleurdelys initial form via DOM interactions
+  // Test starter mode + pure number/text inputs + 4 preset chips
   const starterBtn = guestCard.querySelector('.xbw-guest-mode-btn[data-guest-mode="starter"]');
   starterBtn.click();
-  const initialFormSel = guestCard.querySelector('[data-guest-initial-form="GUEST-CHAR-CARTETHYIA-001"]');
-  initialFormSel.value = 'fleurdelys';
-  initialFormSel.dispatchEvent(new env.ctx.Event('change', { bubbles: true }));
+  const affIn = guestCard.querySelector('[data-guest-affection="GUEST-CHAR-CARTETHYIA-001"]');
+  const trustIn = guestCard.querySelector('[data-guest-trust="GUEST-CHAR-CARTETHYIA-001"]');
+  const relIn = guestCard.querySelector('[data-guest-relation="GUEST-CHAR-CARTETHYIA-001"]');
+  const reasonIn = guestCard.querySelector('[data-guest-meet-reason="GUEST-CHAR-CARTETHYIA-001"]');
+  const affStageEl = guestCard.querySelector('[data-guest-affection-stage="GUEST-CHAR-CARTETHYIA-001"]');
+  const trustStageEl = guestCard.querySelector('[data-guest-trust-stage="GUEST-CHAR-CARTETHYIA-001"]');
+  assert.equal(affIn?.type, 'number', 'Affection uses number input instead of slider');
+  assert.equal(trustIn?.type, 'number', 'Trust uses number input instead of slider');
+  assert.ok(relIn && reasonIn, 'Relation input & meetReason textarea present');
+  assert.equal(guestCard.querySelectorAll('[data-guest-reason-preset]').length, 4, 'Renders 4 scenario quick-fill preset pills');
+
+  affIn.value = '75';
+  affIn.dispatchEvent(new env.ctx.Event('input', { bubbles: true }));
+  assert.equal(affStageEl?.textContent, '亲近', 'Live affection stage badge updates to 亲近 at 75');
+  trustIn.value = '84';
+  trustIn.dispatchEvent(new env.ctx.Event('input', { bubbles: true }));
+  assert.equal(trustStageEl?.textContent, '生死相托', 'Live trust stage badge updates to 生死相托 at 84');
+  relIn.value = '并肩脱险的战友';
+  const rescueBtn = guestCard.querySelector('[data-guest-reason-preset="rescue"]');
+  rescueBtn.click();
+  assert.ok(reasonIn.value.includes('解围'), 'Clicking rescue preset fills meetReason textarea');
+  reasonIn.value = `${reasonIn.value}（在古拉营地分食苹果结下约定）`;
+
   const nameIn = env.doc.querySelector('#xbw-opening-root [name="identity.name"]');
   nameIn.value = '时空旅者';
   env.doc.querySelector('#xbw-opening-root #xbw-confirm')?.click();
   await wait(40);
-  assert.ok(env.doc.getElementById('send_textarea').value.includes('异域同行相遇引子'), 'Starter guest mode appends 7-work space-time rift encounter hook');
+  const openingPromptOut = env.doc.getElementById('send_textarea').value;
+  assert.ok(openingPromptOut.includes('异域同行相遇引子'), 'Starter guest mode appends encounter hook');
+  assert.ok(openingPromptOut.includes('并肩脱险的战友'), 'Opening prompt preserves custom relation');
+  assert.ok(openingPromptOut.includes('在古拉营地分食苹果结下约定'), 'Opening prompt preserves custom meetReason');
   assert.equal(api.getOpeningGuestSelections()['GUEST-CHAR-CARTETHYIA-001'].mode, 'starter');
-  assert.equal(api.getOpeningGuestSelections()['GUEST-CHAR-CARTETHYIA-001'].initialForm, 'fleurdelys');
+  assert.equal(api.getOpeningGuestSelections()['GUEST-CHAR-CARTETHYIA-001'].initialForm, 'cartethyia');
+  assert.equal(api.getOpeningGuestSelections()['GUEST-CHAR-CARTETHYIA-001'].affection, 75);
+  assert.equal(api.getOpeningGuestSelections()['GUEST-CHAR-CARTETHYIA-001'].trust, 84);
+  assert.equal(api.getOpeningGuestSelections()['GUEST-CHAR-CARTETHYIA-001'].relation, '并肩脱险的战友');
 
-  const parsedStarter = openingApi.parseOpeningMessage(env.doc.getElementById('send_textarea').value);
+  const parsedStarter = openingApi.parseOpeningMessage(openingPromptOut);
   assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].mode, 'starter');
-  assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].initialForm, 'fleurdelys');
+  assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].initialForm, 'cartethyia');
+  assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].affection, 75);
+  assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].trust, 84);
+  assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].relation, '并肩脱险的战友');
+  assert.ok(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].meetReason.includes('在古拉营地分食苹果结下约定'));
+
+  // Backward compatibility check: legacy opening text with ONLY mode=starter parses cleanly
+  const legacyParsed = openingApi.parseOpeningMessage(
+    '[XBW_OPENING]\n作品ID：xb2\n姓名：旧档旅者\n异域来客：\n- GUEST-CHAR-CARTETHYIA-001 | mode=starter\n[/XBW_OPENING]',
+  );
+  assert.equal(legacyParsed.guestSelections['GUEST-CHAR-CARTETHYIA-001'].mode, 'starter');
+  assert.equal(legacyParsed.guestSelections['GUEST-CHAR-CARTETHYIA-001'].initialForm, 'cartethyia');
+  assert.equal(legacyParsed.guestSelections['GUEST-CHAR-CARTETHYIA-001'].affection, 20);
+  assert.equal(legacyParsed.guestSelections['GUEST-CHAR-CARTETHYIA-001'].trust, 30);
+
+  // Boundary clamp check
+  const clampedNorm = openingApi.normalizeGuestSelections({
+    'GUEST-CHAR-CARTETHYIA-001': { mode: 'starter', affection: 180, trust: -15 },
+  });
+  assert.equal(clampedNorm['GUEST-CHAR-CARTETHYIA-001'].affection, 100);
+  assert.equal(clampedNorm['GUEST-CHAR-CARTETHYIA-001'].trust, 0);
 
   const initVarTarget = structuredClone(openingRawStat);
   initVarTarget.元数据.身份锁定 = false;
   openingApi.applyOpeningState(initVarTarget, parsedStarter, (...k) => api.getCharacterProfile(...k));
   const starterGuestRecord = initVarTarget.角色状态['GUEST-CHAR-CARTETHYIA-001'];
   assert.ok(starterGuestRecord, 'applyOpeningState seeds GUEST-CHAR-CARTETHYIA-001 in InitVar');
-  assert.equal(starterGuestRecord.当前形态, '芙露德莉斯');
+  assert.equal(starterGuestRecord.当前形态, '卡提希娅', 'Starter opens as Cartethyia uniformly');
   assert.deepEqual([...starterGuestRecord.可用形态], ['卡提希娅', '芙露德莉斯']);
-  assert.equal(starterGuestRecord.好感度, 20);
-  assert.equal(starterGuestRecord.信任度, 30);
+  assert.equal(starterGuestRecord.好感度, 75, 'InitVar writes custom affection 75');
+  assert.equal(starterGuestRecord._关系阶段, '亲近', 'InitVar updates _关系阶段 to 亲近');
+  assert.equal(starterGuestRecord.信任度, 84, 'InitVar writes custom trust 84');
+  assert.equal(starterGuestRecord._信任阶段, '生死相托', 'InitVar updates _信任阶段 to 生死相托');
+  assert.equal(starterGuestRecord.当前关系标签['并肩脱险的战友'], true, 'InitVar writes custom relation tag');
+  assert.ok(starterGuestRecord.已知信息.初遇缘由.includes('在古拉营地分食苹果结下约定'), 'InitVar writes custom meetReason');
   assert.equal(starterGuestRecord.当前在场, true);
 
   await openingApi.applyOpeningGuestWorldbook(parsedStarter.guestSelections);
-  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1366).enabled, true, 'Starter Fleurdelys activates WB 1366');
-  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1365).enabled, false, 'Starter Fleurdelys disables WB 1365');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1365).enabled, true, 'Starter Cartethyia activates WB 1365');
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1366).enabled, false, 'Starter Cartethyia disables WB 1366');
 
   // Verify pool_only mode keeps InitVar clean
   const poolProfile = openingApi.blankProfile();
@@ -1645,7 +1707,46 @@ async function run() {
   assert.equal(env.getWorldbookEntries().find(e => e.uid === 1365).enabled, false);
   assert.equal(env.getWorldbookEntries().find(e => e.uid === 1366).enabled, false);
 
-  console.log('[test-console-ui] All 16 test suites passed!');
+  // 17. v0.20.0-fix Secondary Form Dedupe Across Console, Profiles, Worldbook Console & Visuals Selector
+  assert.equal(api.isSecondaryFormRoleId('GUEST-CHAR-FLEURDELYS-001'), true, 'isSecondaryFormRoleId identifies Fleurdelys');
+  assert.equal(api.isSecondaryFormRoleId('GUEST-CHAR-CARTETHYIA-001'), false, 'Cartethyia primary ID is NOT secondary');
+  assert.equal(api.isSecondaryFormRoleId('XB2-CHAR-MYTHRA-001'), false, 'Standalone XB2 Mythra is NOT filtered');
+  assert.equal(api.isSecondaryFormRoleId('XB2-CHAR-PNEUMA-001'), false, 'Standalone XB2 Pneuma is NOT filtered');
+
+  await api.refreshCharacterProfiles(true);
+  const allProfiles = api.getAllCharacterProfiles();
+  assert.ok(allProfiles.some(p => p.id === 'GUEST-CHAR-CARTETHYIA-001'), 'getAllCharacterProfiles keeps Cartethyia');
+  assert.equal(allProfiles.some(p => p.id === 'GUEST-CHAR-FLEURDELYS-001'), false, 'getAllCharacterProfiles filters out GUEST-CHAR-FLEURDELYS-001');
+
+  // Put starterGuestRecord into live stat_data, confirm Worldbook Console & Visuals Console dedupe + switchCharacterForm works
+  const consoleCheckStat = structuredClone(initVarTarget);
+  consoleCheckStat.元数据.身份锁定 = true;
+  consoleCheckStat.角色状态['GUEST-CHAR-CARTETHYIA-001'] = structuredClone(starterGuestRecord);
+  env.setStatData(consoleCheckStat);
+  const wbConsoleSwitch = await api.switchCharacterForm('GUEST-CHAR-CARTETHYIA-001', 'fleurdelys');
+  assert.equal(wbConsoleSwitch.ok, true, 'In-game dual-form switch to Fleurdelys remains fully operational');
+
+  api.openWorldbookConsole();
+  await wait(40);
+  const wbRows = [...env.doc.querySelectorAll('#xbw-console-overlay .xbw-worldbook-row')];
+  const wbPairBadges = [...env.doc.querySelectorAll('#xbw-console-overlay .xbw-worldbook-current')].map(el => el.dataset.pairId);
+  assert.ok(wbPairBadges.includes('GUEST-CHAR-CARTETHYIA-001'), 'Worldbook console lists Cartethyia once');
+  assert.equal(wbPairBadges.includes('GUEST-CHAR-FLEURDELYS-001'), false, 'Worldbook console hides duplicate GUEST-CHAR-FLEURDELYS-001 row');
+  const cartWbRow = wbRows.find(r => r.querySelector('[data-pair-id="GUEST-CHAR-CARTETHYIA-001"]'));
+  assert.ok(cartWbRow?.textContent.includes('双形态联动'), 'Worldbook console annotates linked dual-form row');
+  assert.ok(cartWbRow?.textContent.includes('当前：芙露德莉斯'), 'Worldbook console reflects active Fleurdelys form live');
+  const cartWbProBtn = [...(cartWbRow?.querySelectorAll('button') || [])].find(b => b.textContent === '详细');
+  cartWbProBtn?.click();
+  await wait(40);
+  assert.equal(env.getWorldbookEntries().find(e => e.uid === 1366).enabled, true, 'Clicking Pro on linked Cartethyia row activates Fleurdelys WB 1366 while Fleurdelys is active');
+
+  await api.openVisualsConsole();
+  await wait(40);
+  const visOptions = [...env.doc.querySelectorAll('#xbw-console-overlay select option')].map(o => o.value);
+  assert.ok(visOptions.includes('GUEST-CHAR-CARTETHYIA-001'), 'Visuals dropdown includes Cartethyia');
+  assert.equal(visOptions.includes('GUEST-CHAR-FLEURDELYS-001'), false, 'Visuals character dropdown excludes duplicate Fleurdelys option');
+
+  console.log('[test-console-ui] All 17 test suites passed!');
 }
 
 run().catch(err => {

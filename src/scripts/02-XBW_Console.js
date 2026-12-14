@@ -1274,6 +1274,30 @@
     return null;
   }
 
+  function findSecondaryFormGroup(id) {
+    const clean = safeText(id).trim();
+    if (!clean) return null;
+    const lower = clean.toLowerCase();
+    for (const group of MULTI_FORM_GROUPS) {
+      if (!group.isGuest && !group.unifyStorageToPrimary) continue;
+      if (group.roleId.toLowerCase() === lower) continue;
+      if (group.forms.some(f => f.wbPairId && f.wbPairId.toLowerCase() === lower)) {
+        return group;
+      }
+    }
+    return null;
+  }
+
+  function isSecondaryFormRoleId(id) {
+    return Boolean(findSecondaryFormGroup(id));
+  }
+
+  function canonicalWorldbookControlId(pairId) {
+    const clean = safeText(pairId).trim();
+    const sec = findSecondaryFormGroup(clean);
+    return sec ? sec.roleId : clean;
+  }
+
   function findFormInGroup(group, formIdOrLabel) {
     if (!group || !Array.isArray(group.forms)) return null;
     const clean = safeText(formIdOrLabel).trim();
@@ -2072,6 +2096,9 @@
 #xbw-console-overlay .xbw-vis-hero-title strong{font-size:15px;color:#fbf8ff}
 #xbw-console-overlay .xbw-vis-hero-id{font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid rgba(192,132,252,.3);background:rgba(192,132,252,.12);color:#e9d5ff;font-family:ui-monospace,Consolas,monospace}
 #xbw-console-overlay .xbw-vis-hero-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,1.25fr) auto;gap:8px;align-items:center}
+#xbw-console-overlay .xbw-vis-form-strip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;color:#b8add8}
+#xbw-console-overlay .xbw-vis-form-btn{appearance:none;margin:0;padding:4px 10px;border:1px solid rgba(148,136,184,.3);border-radius:999px;background:rgba(16,18,28,.72);color:#cbd5e1;font:700 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap}
+#xbw-console-overlay .xbw-vis-form-btn.is-active{border-color:#c084fc;background:rgba(68,40,104,.75);color:#fff}
 #xbw-console-overlay .xbw-vis-link-btn{appearance:none;margin:0;padding:6px 10px;border:1px dashed rgba(148,136,184,.36);border-radius:8px;background:rgba(16,18,28,.65);color:#c7b8e6;font:700 12px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,color .15s ease,background .15s ease}
 #xbw-console-overlay .xbw-vis-link-btn:hover{border-color:#c084fc;color:#fff;background:rgba(48,32,74,.55)}
 #xbw-console-overlay .xbw-vis-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
@@ -6926,21 +6953,50 @@
   function canonicalVisualCharKey(id, name = '') {
     const rawId = safeText(id).trim();
     if (rawId === PLAYER_CHARACTER_ID) return PLAYER_CHARACTER_ID;
-    if (/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-(?:CHAR|BLADE)-[A-Z0-9-]+$/i.test(rawId)) return rawId.toUpperCase();
-    const profile = characterProfileFor(rawId, name);
-    if (profile?.id) return safeText(profile.id).trim();
+    const sepIdx = rawId.indexOf('::');
+    const basePart = sepIdx >= 0 ? rawId.slice(0, sepIdx).trim() : rawId;
+    const formSuffix = sepIdx >= 0 ? rawId.slice(sepIdx).trim() : '';
+    const secGroup = findSecondaryFormGroup(basePart);
+    if (secGroup) {
+      const matchedForm = findFormInGroup(secGroup, basePart);
+      if (formSuffix) return `${secGroup.roleId}${formSuffix}`;
+      if (matchedForm && matchedForm.formId !== secGroup.defaultFormId) {
+        return `${secGroup.roleId}::${matchedForm.formId}`;
+      }
+      return secGroup.roleId;
+    }
+    if (/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-(?:CHAR|BLADE)-[A-Z0-9-]+$/i.test(basePart)) {
+      return `${basePart.toUpperCase()}${formSuffix}`;
+    }
+    const profile = characterProfileFor(basePart, name);
+    if (profile?.id) return `${safeText(profile.id).trim()}${formSuffix}`;
     return rawId || safeText(name).trim() || PLAYER_CHARACTER_ID;
   }
 
-  function resolveCustomCharacterVisualEntry(id, name) {
-    const keys = [...new Set([
-      canonicalVisualCharKey(id, name),
-      safeText(id).trim(),
-      safeText(name).trim(),
-    ].filter(Boolean))];
+  function resolveCustomCharacterVisualEntry(...rawKeys) {
+    const expanded = [];
+    const pushKey = value => {
+      const clean = safeText(value).trim();
+      if (clean && !expanded.includes(clean)) expanded.push(clean);
+    };
+    rawKeys.forEach(raw => {
+      const clean = safeText(raw).trim();
+      if (!clean) return;
+      if (clean.includes('::')) {
+        pushKey(canonicalVisualCharKey(clean));
+        pushKey(clean);
+      }
+    });
+    const baseId = safeText(rawKeys[0]).trim();
+    const baseName = safeText(rawKeys[rawKeys.length - 1]).trim();
+    if (baseId) {
+      pushKey(canonicalVisualCharKey(baseId.split('::')[0], baseName));
+      pushKey(baseId.split('::')[0]);
+    }
+    rawKeys.forEach(pushKey);
     let urlEntry = null;
     let localEntry = null;
-    for (const key of keys) {
+    for (const key of expanded) {
       if (!urlEntry && customVisualConfig.characters?.[key]) urlEntry = customVisualConfig.characters[key];
       if (!localEntry && customVisualLocalIndex.characters?.[key]) localEntry = customVisualLocalIndex.characters[key];
     }
@@ -13871,6 +13927,7 @@
       const meta = entryMeta(group.detail || group.brief);
       const name = worldbookField(source, '显示名') || safeText(group.name || meta.character || group.pairId).trim();
       const id = worldbookField(source, '人物ID') || safeText(meta.pairId || group.pairId).trim();
+      if (isSecondaryFormRoleId(id) || isSecondaryFormRoleId(group.pairId)) return;
       const briefPoints = worldbookSection(source, '当前要点');
       const identity = worldbookField(source, '当前身份')
         || worldbookParagraphs(worldbookSection(source, '当前身份'))[0]
@@ -13991,6 +14048,13 @@
       };
       register(id, profile);
       register(group.pairId, profile);
+      const mfPrimary = MULTI_FORM_GROUPS.find(g => (g.isGuest || g.unifyStorageToPrimary) && g.roleId === id);
+      if (mfPrimary) {
+        mfPrimary.forms.forEach(f => {
+          if (f.wbPairId && f.wbPairId !== id) register(f.wbPairId, profile);
+          if (f.displayName) register(f.displayName, profile);
+        });
+      }
       if (profileWork) {
         if (name) register(`${profileWork}::${name}`, profile);
         aliases.forEach(alias => register(`${profileWork}::${alias}`, profile));
@@ -15247,10 +15311,15 @@
   }
 
   async function setPermanentPro(pairId, enabled = true) {
-    const cleanId = safeText(pairId).trim();
+    const rawId = safeText(pairId).trim();
+    const cleanId = canonicalWorldbookControlId(rawId);
     if (!isSafeObjectKey(cleanId)) return { ok: false, reason: '无效角色标识' };
+    const mfGroup = MULTI_FORM_GROUPS.find(g => (g.isGuest || g.unifyStorageToPrimary) && g.roleId === cleanId);
+    const secondaryIds = new Set(
+      (mfGroup?.forms || []).map(f => f.wbPairId).filter(id => id && id !== cleanId),
+    );
     const ctrl = loadWorldbookCtrlState();
-    const set = new Set(ctrl.permanentProIds);
+    const set = new Set((ctrl.permanentProIds || []).filter(id => !secondaryIds.has(id)));
     if (enabled) {
       set.add(cleanId);
     } else {
@@ -15258,14 +15327,17 @@
     }
     const nextQueue = Object.create(null);
     Object.entries(ctrl.stickyQueue).forEach(([k, v]) => {
-      if (k !== cleanId || !enabled) nextQueue[k] = v;
+      if ((k !== cleanId && !secondaryIds.has(k)) || !enabled) nextQueue[k] = v;
     });
     const saved = saveWorldbookCtrlState({ permanentProIds: [...set], stickyQueue: nextQueue });
     if (enabled) {
       try {
         await updateMvu(data => {
           const ov = data?.stat_data?.控制?.世界书条目覆盖;
-          if (ov && ov[cleanId] === '强制关') delete ov[cleanId];
+          if (ov) {
+            if (ov[cleanId] === '强制关') delete ov[cleanId];
+            secondaryIds.forEach(secId => { delete ov[secId]; });
+          }
         });
       } catch {}
     }
@@ -15315,12 +15387,21 @@
     const permanentProNames = [];
     const activeProNames = [];
     const stickyNames = [];
+    const groupsByCanonical = new Map();
     groups.forEach(group => {
-      const isPerm = permSet.has(group.pairId);
-      const isProActive = Boolean(group.detail?.enabled) || isPerm;
+      const cid = canonicalWorldbookControlId(group.pairId);
+      if (!groupsByCanonical.has(cid)) groupsByCanonical.set(cid, []);
+      groupsByCanonical.get(cid).push(group);
+    });
+    groups.forEach(group => {
+      if (isSecondaryFormRoleId(group.pairId)) return;
+      const cid = canonicalWorldbookControlId(group.pairId);
+      const linked = groupsByCanonical.get(cid) || [group];
+      const isPerm = linked.some(g => permSet.has(g.pairId)) || permSet.has(cid);
+      const isProActive = linked.some(g => Boolean(g.detail?.enabled)) || isPerm;
       if (isPerm) permanentProNames.push(group.name || group.pairId);
       if (isProActive) activeProNames.push(group.name || group.pairId);
-      const sticky = ctrl.stickyQueue?.[group.pairId];
+      const sticky = ctrl.stickyQueue?.[cid] || linked.map(g => ctrl.stickyQueue?.[g.pairId]).find(Boolean);
       if (!isPerm && sticky && Number(sticky.remainingTurns) > 0) {
         stickyNames.push(`${group.name || group.pairId}(${sticky.remainingTurns}轮)`);
       }
@@ -15525,11 +15606,13 @@
 
   function worldbookManualMode(group, overrides = {}, fixed = {}, ctrlState = null) {
     const ctrl = ctrlState || loadWorldbookCtrlState();
-    const override = overrides?.[group.pairId];
+    const canonicalId = canonicalWorldbookControlId(group.pairId);
+    const override = overrides?.[canonicalId] ?? overrides?.[group.pairId];
     if (override === '强制关') return '强制关';
-    if (ctrl?.permanentProIds?.includes(group.pairId)) return '永久Pro';
+    if (ctrl?.permanentProIds?.includes(canonicalId) || ctrl?.permanentProIds?.includes(group.pairId)) return '永久Pro';
     if (override === '强制开') return '强制开';
-    const legacyFixed = Boolean(fixed?.[group.pairId])
+    const legacyFixed = Boolean(fixed?.[canonicalId])
+      || Boolean(fixed?.[group.pairId])
       || (group.entries ?? []).some(entry => Boolean(fixed?.[entry.uid]));
     return legacyFixed ? '强制开' : '自动';
   }
@@ -15542,7 +15625,9 @@
       ? ctrlState.stickyQueue
       : {};
     const eligible = candidates.filter(item => (
-      manualModes.get(item.group.pairId) === '自动' && !permSet.has(item.group.pairId)
+      manualModes.get(item.group.pairId) === '自动'
+      && !permSet.has(item.group.pairId)
+      && !permSet.has(canonicalWorldbookControlId(item.group.pairId))
     ));
     const inScene = eligible.filter(item => item.present === true);
     const chosen = inScene.slice(0, limit);
@@ -15734,16 +15819,26 @@
     const control = data.stat_data.控制 ??= {};
     const overrides = control.世界书条目覆盖 ??= {};
     const fixed = control.手动固定详细角色 ??= {};
-    delete overrides[group.pairId];
-    delete fixed[group.pairId];
+    const canonicalId = canonicalWorldbookControlId(group.pairId);
+    const mfGroup = MULTI_FORM_GROUPS.find(g => (g.isGuest || g.unifyStorageToPrimary) && g.roleId === canonicalId);
+    const linkedIds = new Set([group.pairId, canonicalId]);
+    if (mfGroup) {
+      mfGroup.forms.forEach(f => {
+        if (f.wbPairId) linkedIds.add(f.wbPairId);
+      });
+    }
+    linkedIds.forEach(id => {
+      delete overrides[id];
+      delete fixed[id];
+    });
     (group.entries ?? []).forEach(entry => {
       delete fixed[entry.uid];
     });
     if (value === '强制开') {
-      overrides[group.pairId] = '强制开';
-      fixed[group.pairId] = true;
+      overrides[canonicalId] = '强制开';
+      fixed[canonicalId] = true;
     } else if (value === '强制关') {
-      overrides[group.pairId] = '强制关';
+      overrides[canonicalId] = '强制关';
     }
   }
 
@@ -15776,12 +15871,19 @@
       const ctrlState = loadWorldbookCtrlState();
       const permSet = new Set(ctrlState.permanentProIds || []);
       const orderedGroups = sortWorldbookGroupsForDisplay(groups, state, overrides, fixed, ctrlState);
+      const groupsByCanonical = new Map();
+      groups.forEach(group => {
+        const cid = canonicalWorldbookControlId(group.pairId);
+        if (!groupsByCanonical.has(cid)) groupsByCanonical.set(cid, []);
+        groupsByCanonical.get(cid).push(group);
+      });
+      const visibleGroups = orderedGroups.filter(group => !isSecondaryFormRoleId(group.pairId));
       const currentWorkId = resolveWorkId(state.世界?.作品ID || state.世界?.大版本);
       const currentWorkTitle = workConfig(currentWorkId)?.name || currentWorkId || '当前作品';
-      const rawScopedGroups = orderedGroups.filter(group => groupMatchesWork(group, currentWorkId));
-      const scopedGroups = rawScopedGroups.length ? rawScopedGroups : orderedGroups;
+      const rawScopedGroups = visibleGroups.filter(group => groupMatchesWork(group, currentWorkId));
+      const scopedGroups = rawScopedGroups.length ? rawScopedGroups : visibleGroups;
       const limit = Math.max(1, Math.min(8, Number(control.详细角色上限) || 3));
-      const manualDetailCount = groups.filter(group => {
+      const manualDetailCount = visibleGroups.filter(group => {
         const m = worldbookManualMode(group, overrides, fixed, ctrlState);
         return m === '强制开' || m === '永久Pro';
       }).length;
@@ -15823,7 +15925,7 @@
       const category = DOC.createElement('select');
       category.className = 'xbw-search';
       category.setAttribute('aria-label', '世界书分类筛选');
-      [...new Set(orderedGroups.map(group => group.category).filter(Boolean))]
+      [...new Set(visibleGroups.map(group => group.category).filter(Boolean))]
         .sort((a, b) => a.localeCompare(b, 'zh-CN'))
         .forEach(value => {
           const item = DOC.createElement('option');
@@ -15844,8 +15946,10 @@
       const setScopedPairOverrides = async value => {
         await updateMvu(data => {
           scopedGroups.forEach(group => {
-            if (value !== '强制关' && permSet.has(group.pairId)) return;
-            setWorldbookManualState(data, group, value ?? '自动');
+            const cid = canonicalWorldbookControlId(group.pairId);
+            if (value !== '强制关' && (permSet.has(group.pairId) || permSet.has(cid))) return;
+            const linked = groupsByCanonical.get(cid) || [group];
+            setWorldbookManualState(data, { ...group, entries: linked.flatMap(g => g.entries) }, value ?? '自动');
           });
         });
         await autoSwitchWorldbook(true);
@@ -15916,12 +16020,14 @@
       const renderList = () => {
         list.replaceChildren();
         const needle = search.value.trim().toLowerCase();
-        orderedGroups
+        visibleGroups
           .filter(group => {
+            const linkedGroups = groupsByCanonical.get(group.pairId) || [group];
             const meta = entryMeta(group.detail || group.entries[0]);
             const searchText = [
               group.name,
               group.pairId,
+              ...linkedGroups.flatMap(g => [g.name, g.pairId]),
               group.category,
               meta.work,
               meta.chapter,
@@ -15931,28 +16037,51 @@
             return (category.value === '全部' || group.category === category.value) && (!needle || searchText.includes(needle));
           })
           .forEach(group => {
-            const detail = group.detail;
-            const brief = group.brief;
+            const linkedGroups = groupsByCanonical.get(group.pairId) || [group];
+            const mfGroup = MULTI_FORM_GROUPS.find(g => (g.isGuest || g.unifyStorageToPrimary) && g.roleId === group.pairId);
+            let activeForm = null;
+            let effectiveGroup = group;
+            if (mfGroup) {
+              const roleRec = state?.角色状态?.[mfGroup.roleId] || null;
+              if (roleRec) {
+                activeForm = resolveActiveFormForRecord(mfGroup, roleRec, mfGroup.roleId);
+              } else if (mfGroup.isGuest) {
+                const guestSel = getOpeningGuestSelectionsRaw(state)[mfGroup.roleId];
+                activeForm = (guestSel?.initialForm && findFormInGroup(mfGroup, guestSel.initialForm))
+                  || findFormInGroup(mfGroup, mfGroup.defaultFormId)
+                  || mfGroup.forms[0];
+              } else {
+                activeForm = findFormInGroup(mfGroup, mfGroup.defaultFormId) || mfGroup.forms[0];
+              }
+              effectiveGroup = linkedGroups.find(g => g.pairId === activeForm?.wbPairId) || group;
+            }
+            const linkedEntriesCount = linkedGroups.reduce((sum, g) => sum + (g.entries?.length || 0), 0);
+            const actionGroup = linkedGroups.length > 1
+              ? { ...group, entries: linkedGroups.flatMap(g => g.entries || []) }
+              : group;
+            const detail = effectiveGroup.detail;
+            const brief = effectiveGroup.brief;
             const row = DOC.createElement('div');
             row.className = 'xbw-worldbook-row';
+            const isPermanent = permSet.has(group.pairId) || linkedGroups.some(g => permSet.has(g.pairId));
             const icon = DOC.createElement('span');
             icon.className = 'xbw-worldbook-icon';
-            icon.textContent = permSet.has(group.pairId) ? '⭐' : '◇';
+            icon.textContent = isPermanent ? '⭐' : '◇';
             const label = DOC.createElement('div');
             label.className = 'xbw-worldbook-label';
             const title = DOC.createElement('strong');
-            title.textContent = group.name;
-            const stickyInfo = ctrlState.stickyQueue?.[group.pairId];
+            title.textContent = mfGroup ? `${group.name}（双形态联动）` : group.name;
+            const stickyInfo = ctrlState.stickyQueue?.[group.pairId] || linkedGroups.map(g => ctrlState.stickyQueue?.[g.pairId]).find(Boolean);
             const meta = DOC.createElement('small');
-            meta.textContent = stickyInfo && Number(stickyInfo.remainingTurns) > 0 && !permSet.has(group.pairId)
-              ? `${group.category} · ${group.entries.length} 条 · 粘性保留 ${stickyInfo.remainingTurns} 轮`
-              : `${group.category} · ${group.entries.length} 条`;
+            const formHint = mfGroup && activeForm ? ` · 当前：${activeForm.displayName}` : '';
+            meta.textContent = stickyInfo && Number(stickyInfo.remainingTurns) > 0 && !isPermanent
+              ? `${group.category} · ${linkedEntriesCount} 条${formHint} · 粘性保留 ${stickyInfo.remainingTurns} 轮`
+              : `${group.category} · ${linkedEntriesCount} 条${formHint}`;
             label.append(title, meta);
             const actions = DOC.createElement('div');
             actions.className = 'xbw-pair-actions';
-            const isPermanent = permSet.has(group.pairId);
             const stateValue = worldbookManualMode(group, overrides, fixed, ctrlState);
-            const blocker = characterGroupBlocker(group, state);
+            const blocker = characterGroupBlocker(effectiveGroup, state);
             const detailEnabled = stateValue === '强制开' || stateValue === '永久Pro' || (!blocker && Boolean(detail?.enabled));
             const briefEnabled = !blocker && Boolean(brief?.enabled);
             const effectiveVariant = detailEnabled
@@ -16001,15 +16130,15 @@
               [lite, stateValue === '强制关'],
             ].forEach(([button, active]) => button.setAttribute('aria-pressed', String(active)));
             auto.addEventListener('click', async () => {
-              await setPairOverride(group, '自动');
+              await setPairOverride(actionGroup, '自动');
               openWorldbookConsole();
             });
             pro.addEventListener('click', async () => {
-              await setPairOverride(group, '强制开');
+              await setPairOverride(actionGroup, '强制开');
               openWorldbookConsole();
             });
             lite.addEventListener('click', async () => {
-              await setPairOverride(group, '强制关');
+              await setPairOverride(actionGroup, '强制关');
               openWorldbookConsole();
             });
             actions.append(starBtn, auto, pro, lite);
@@ -16180,10 +16309,21 @@
     const options = [];
     const seen = new Set();
     const pushOption = (key, label, group) => {
-      const cleanKey = safeText(key).trim();
-      if (!cleanKey || seen.has(cleanKey)) return;
-      seen.add(cleanKey);
-      options.push({ key: cleanKey, label, group });
+      const rawKey = safeText(key).trim();
+      const baseKey = rawKey.split('::')[0].trim();
+      if (!baseKey || isSecondaryFormRoleId(baseKey) || rawKey.includes('::')) return;
+      if (seen.has(baseKey)) return;
+      seen.add(baseKey);
+      options.push({ key: baseKey, label, group });
+    };
+    const visualLabelName = (key, fallbackName) => {
+      const mfGroup = MULTI_FORM_GROUPS.find(g => (g.isGuest || g.unifyStorageToPrimary) && g.roleId === key);
+      if (mfGroup) {
+        const primaryName = GUEST_REGISTRY[mfGroup.roleId]?.name || mfGroup.forms[0]?.displayName || fallbackName;
+        const secondaryNames = mfGroup.forms.filter(f => f.formId !== mfGroup.defaultFormId).map(f => f.displayName);
+        return secondaryNames.length ? `${primaryName}（含${secondaryNames.join('/')}形态）` : primaryName;
+      }
+      return fallbackName;
     };
     const identityName = statusText(state?.身份?.姓名, '').trim();
     pushOption(
@@ -16193,25 +16333,28 @@
     );
     const models = state ? buildCharacterModels(state).filter(item => !item.isPlayer) : [];
     models.forEach(model => {
-      const key = canonicalVisualCharKey(model.id, model.name);
-      pushOption(key, `${model.name}（${key}）`, '本对话已登场角色');
+      const key = canonicalVisualCharKey(model.id, model.name).split('::')[0];
+      pushOption(key, `${visualLabelName(key, model.name)}（${key}）`, '本对话已登场角色');
     });
     const uniqueProfiles = new Map();
     characterProfileCache.forEach(profile => {
-      if (profile?.id && !uniqueProfiles.has(profile.id)) uniqueProfiles.set(profile.id, profile);
+      if (profile?.id && !isSecondaryFormRoleId(profile.id) && !uniqueProfiles.has(profile.id)) {
+        uniqueProfiles.set(profile.id, profile);
+      }
     });
     [...uniqueProfiles.values()]
       .sort((a, b) => safeText(a.id).localeCompare(safeText(b.id), 'en'))
       .forEach(profile => {
         const workCode = safeText(profile.id).split('-')[0] || '';
-        pushOption(profile.id, `[${workCode}] ${profile.name}（${profile.id}）`, '全部世界书角色');
+        pushOption(profile.id, `[${workCode}] ${visualLabelName(profile.id, profile.name)}（${profile.id}）`, '全部世界书角色');
       });
     const customKeys = new Set([
       ...Object.keys(customVisualConfig.characters || {}),
       ...Object.keys(customVisualLocalIndex.characters || {}),
     ]);
     customKeys.forEach(key => {
-      pushOption(key, `${key}（自定义角色）`, '已配置自定义图');
+      const base = canonicalVisualCharKey(key).split('::')[0];
+      pushOption(base, `${visualLabelName(base, base)}（自定义角色）`, '已配置自定义图');
     });
     return options;
   }
@@ -16504,14 +16647,19 @@
 
           if (activeTab === 'character') {
             const targetOptions = collectVisualTargetOptions(state);
-            if (!targetOptions.some(opt => opt.key === selectedTargetKey)) {
-              targetOptions.unshift({ key: selectedTargetKey, label: `${selectedTargetKey}（自定义目标）`, group: '已配置自定义图' });
+            const baseRoleKey = selectedTargetKey.split('::')[0].trim();
+            const activeFormSuffix = selectedTargetKey.includes('::') ? selectedTargetKey.split('::')[1].trim() : '';
+            const mfVisualGroup = MULTI_FORM_GROUPS.find(g => (g.isGuest || g.unifyStorageToPrimary) && g.roleId === baseRoleKey);
+            if (!targetOptions.some(opt => opt.key === baseRoleKey)) {
+              targetOptions.unshift({ key: baseRoleKey, label: `${baseRoleKey}（自定义目标）`, group: '已配置自定义图' });
             }
-            const currentOpt = targetOptions.find(opt => opt.key === selectedTargetKey);
-            const targetDisplayName = selectedTargetKey === PLAYER_CHARACTER_ID
+            const currentOpt = targetOptions.find(opt => opt.key === baseRoleKey);
+            const formObj = mfVisualGroup && activeFormSuffix ? findFormInGroup(mfVisualGroup, activeFormSuffix) : null;
+            const baseDisplayName = baseRoleKey === PLAYER_CHARACTER_ID
               ? (statusText(state?.身份?.姓名, '').trim() || '主角（玩家本人）')
-              : (characterProfileFor(selectedTargetKey)?.name || currentOpt?.label?.replace(/（.*$/, '').replace(/^\[[^\]]+\]\s*/, '') || selectedTargetKey);
-            const liveVisual = characterVisualFor(selectedTargetKey, targetDisplayName);
+              : (GUEST_REGISTRY[baseRoleKey]?.name || characterProfileFor(baseRoleKey)?.name || currentOpt?.label?.replace(/（.*$/, '').replace(/^\[[^\]]+\]\s*/, '') || baseRoleKey);
+            const targetDisplayName = formObj ? `${baseDisplayName}（${formObj.displayName}形态）` : baseDisplayName;
+            const liveVisual = characterVisualFor(baseRoleKey, baseDisplayName, activeFormSuffix);
 
             // Character Hero Preview + Picker
             const hero = DOC.createElement('div');
@@ -16577,7 +16725,7 @@
               const needle = targetSearch.trim().toLowerCase();
               const groups = new Map();
               targetOptions
-                .filter(opt => opt.key === selectedTargetKey || !needle || opt.label.toLowerCase().includes(needle) || opt.key.toLowerCase().includes(needle))
+                .filter(opt => opt.key === baseRoleKey || !needle || opt.label.toLowerCase().includes(needle) || opt.key.toLowerCase().includes(needle))
                 .forEach(opt => {
                   if (!groups.has(opt.group)) groups.set(opt.group, []);
                   groups.get(opt.group).push(opt);
@@ -16589,7 +16737,7 @@
                   const option = DOC.createElement('option');
                   option.value = opt.key;
                   option.textContent = opt.label;
-                  option.selected = opt.key === selectedTargetKey;
+                  option.selected = opt.key === baseRoleKey;
                   og.append(option);
                 });
                 select.append(og);
@@ -16617,6 +16765,28 @@
 
             filterRow.append(searchInput, select, toggleCustomBtn);
             controls.append(titleRow, filterRow);
+
+            if (mfVisualGroup) {
+              const formStrip = DOC.createElement('div');
+              formStrip.className = 'xbw-vis-form-strip';
+              const stripLabel = DOC.createElement('span');
+              stripLabel.textContent = '形态视觉槽位：';
+              formStrip.append(stripLabel);
+              mfVisualGroup.forms.forEach(f => {
+                const slotKey = f.formId === mfVisualGroup.defaultFormId ? mfVisualGroup.roleId : `${mfVisualGroup.roleId}::${f.formId}`;
+                const btn = DOC.createElement('button');
+                btn.type = 'button';
+                btn.className = `xbw-vis-form-btn${selectedTargetKey === slotKey ? ' is-active' : ''}`;
+                btn.textContent = f.displayName;
+                btn.addEventListener('click', () => {
+                  selectedTargetKey = slotKey;
+                  setFeedback(null);
+                  renderBody();
+                });
+                formStrip.append(btn);
+              });
+              controls.append(formStrip);
+            }
 
             if (showCustomNpcInput) {
               const customNpcRow = DOC.createElement('div');
@@ -17740,10 +17910,13 @@
         if (!characterProfileCache.size) prewarmEmbeddedCharacterProfiles();
         const unique = new Map();
         for (const profile of characterProfileCache.values()) {
-          if (profile?.id && !unique.has(profile.id)) unique.set(profile.id, profile);
+          if (profile?.id && !isSecondaryFormRoleId(profile.id) && !unique.has(profile.id)) {
+            unique.set(profile.id, profile);
+          }
         }
         return [...unique.values()];
       },
+      isSecondaryFormRoleId,
       getCharacterVisual: (id, name, formId = '') => characterVisualFor(id, name, formId),
       setStatusImage,
       switchCharacterForm,
