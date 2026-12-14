@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.20.1';
+  const BUILD = '0.20.2';
   const FLOATING_BALL_ID = 'xbw-phone-ball';
   const TOOL_UNWRAP_STATE_KEY = '__XBW_PHONE_TOOLCALL_UNWRAP_STATE__';
   const PHONE_REQ_MARKER = '[XBW_PHONE_REQ]';

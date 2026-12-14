@@ -2647,7 +2647,7 @@
 
   function createFallbackStatData() {
     const data = {
-      元数据: { schema版本: 3, 卡版本: '0.20.1', 身份锁定: false, 最后更新: '' },
+      元数据: { schema版本: 3, 卡版本: '0.20.2', 身份锁定: false, 最后更新: '' },
       身份: {
         姓名: '',
         性别与代词: '男',
@@ -7102,14 +7102,15 @@
       displayName || strippedName || cleanKey,
       activeForm?.formId || safeText(formOverride).trim(),
     );
-    const cachedUrl = raw => {
+    const cachedUrl = (raw, isAvatar = false) => {
       const sanitized = safeStatusAssetUrl(raw || '');
       if (!sanitized) return '';
-      const fromCache = mediaCache?.getSyncUrl?.(sanitized);
-      return fromCache ? safeStatusAssetUrl(fromCache) || sanitized : sanitized;
+      const proxied = buildStatusImageCandidates(sanitized, isAvatar).candidates[0] || sanitized;
+      const fromCache = mediaCache?.getSyncUrl?.(proxied) || mediaCache?.getSyncUrl?.(sanitized);
+      return fromCache ? safeStatusAssetUrl(fromCache) || proxied : proxied;
     };
-    const avatarUrl = cachedUrl(visual?.avatars?.[0]);
-    const portraitUrl = cachedUrl(visual?.portraits?.[0]);
+    const avatarUrl = cachedUrl(visual?.avatars?.[0], true);
+    const portraitUrl = cachedUrl(visual?.portraits?.[0], false);
     const accentColor = safeText(
       activeForm?.accentColor
       || (workId === 'guest' ? '#8FC7E8' : (WORK_THEME_TOKENS[workId]?.accent || WORK_THEME_TOKENS.hub.accent)),
@@ -17890,7 +17891,7 @@
       });
     }
     HOST.__XBW_CONSOLE__ = {
-      revision: 'v0.20.1-20261214',
+      revision: 'v0.20.2-20261214',
       openPlotConsole,
       openWorldbookConsole,
       openVisualsConsole,

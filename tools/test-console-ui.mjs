@@ -1750,8 +1750,8 @@ async function run() {
   // 18.1 Verify HOST.__XBW_CONSOLE__.getCharacterVisuals & prototype pollution safety
   assert.equal(typeof api.getCharacterVisuals, 'function', 'HOST.__XBW_CONSOLE__.getCharacterVisuals exported');
   const pyraVis = api.getCharacterVisuals('XB2-CHAR-PYRA-001');
-  assert.ok(pyraVis.avatarUrl.startsWith('https://'), 'getCharacterVisuals resolves Pyra avatar URL');
-  assert.ok(pyraVis.portraitUrl.startsWith('https://'), 'getCharacterVisuals resolves Pyra portrait URL');
+  assert.ok(/^(https:\/\/images\.weserv\.nl\/|blob:)/.test(pyraVis.avatarUrl), 'getCharacterVisuals resolves proxied Pyra avatar URL or cached blob');
+  assert.ok(/^(https:\/\/images\.weserv\.nl\/|blob:)/.test(pyraVis.portraitUrl), 'getCharacterVisuals resolves proxied Pyra portrait URL or cached blob');
   assert.equal(pyraVis.workId, 'xb2', 'getCharacterVisuals resolves xb2 workId for Pyra');
   assert.ok(pyraVis.accentColor, 'getCharacterVisuals resolves accentColor for Pyra');
   assert.equal(api.getCharacterVisuals('焰').avatarUrl, pyraVis.avatarUrl, 'getCharacterVisuals supports bare name lookup');
