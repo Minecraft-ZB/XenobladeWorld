@@ -4995,7 +4995,7 @@
           error: `${GACHA_CONFIG.currency}不足（单抽需 ${singleCost} 枚${GACHA_CONFIG.currency}，当前仅剩 ${liveShards} 枚），完成委托或推进章节/好感里程碑可自动获赠。`,
         };
       }
-      adjustOriginShardsInMvu(-singleCost, `以太终端单抽同调（${GACHA_POOL_CONFIG[normalizedPool]?.label || normalizedPool}）消耗 ${singleCost} ${GACHA_CONFIG.currency}`);
+      adjustOriginShardsInMvu(-singleCost, `以太终端单抽同调（${GACHA_POOL_CONFIG[normalizedPool]?.title || normalizedPool}）消耗 ${singleCost} ${GACHA_CONFIG.currency}`);
       mvuShardPromise = lastOriginShardPromise;
     }
 
@@ -5260,7 +5260,7 @@
       };
     }
 
-    adjustOriginShardsInMvu(-shardCost, `以太终端 ${n} 连同调（${GACHA_POOL_CONFIG[normalizedPool]?.label || normalizedPool}）消耗 ${shardCost} ${GACHA_CONFIG.currency}`);
+    adjustOriginShardsInMvu(-shardCost, `以太终端 ${n} 连同调（${GACHA_POOL_CONFIG[normalizedPool]?.title || normalizedPool}）消耗 ${shardCost} ${GACHA_CONFIG.currency}`);
     const shardPromise = lastOriginShardPromise;
 
     const items = [];
@@ -13885,8 +13885,8 @@
       const btn = el('button', `xbw-p-pool-tab${activePool === mode ? ' is-active' : ''}`);
       btn.type = 'button';
       btn.dataset.poolMode = mode;
-      btn.title = `${cfg.label} · ${cfg.sub}`;
-      btn.append(el('span', '', cfg.label), el('small', '', cfg.sub));
+      btn.title = `${cfg.title} · ${cfg.sub}`;
+      btn.append(el('span', '', cfg.title), el('small', '', cfg.sub));
       btn.addEventListener('click', () => {
         uiState.gachaPoolMode = mode;
         renderPhone();

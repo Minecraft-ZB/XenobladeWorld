@@ -1014,6 +1014,9 @@ async function runTests() {
     assert.equal(sb.statData.持有.金钱, creditsStart + 200);
     assert.deepEqual(sb.statData.持有.背包, {}, 'Failed gacha pull must NEVER write any items to 持有.背包');
     assert.equal(sb.phone.getState().gacha.pityCount, 1);
+    const singleLedgerLines = (sb.statData.持有._收支账本 || []).filter(line => line.includes('单抽同调'));
+    assert.ok(singleLedgerLines.length >= 2);
+    assert.equal(singleLedgerLines.every(line => line.includes('阿尔斯特22异刃') && !line.includes('alrest_blade')), true, 'Single-pull ledger summary must record Chinese pool title instead of English pool ID');
 
     const dep = await sb.phone.deployPullToStoryAndStatusBar(pull.result);
     assert.equal(dep.ok, true);
@@ -4036,7 +4039,18 @@ async function runTests() {
     const overlay = sb.doc.getElementById('xbw-phone-overlay');
     assert.equal(overlay.querySelectorAll('button').some(b => b.textContent.includes('测试补给')), false, '+测试补给 must NOT appear on Gacha screen');
     assert.equal(overlay.querySelectorAll('.xbw-p-gacha-subtab').length, 3, 'Slim Gacha must expose exactly 3 subtabs');
-    assert.equal(overlay.querySelectorAll('.xbw-p-pool-tab').length, 3, 'Slim Gacha must expose 3 pure-character pool tabs');
+    const poolTabEls = overlay.querySelectorAll('.xbw-p-pool-tab');
+    assert.equal(poolTabEls.length, 3, 'Slim Gacha must expose 3 pure-character pool tabs');
+    assert.deepEqual(
+      poolTabEls.map(b => b.querySelector('span')?.textContent),
+      ['异域双形态UP', '时空结缘池', '阿尔斯特22异刃'],
+      'Pool tab <span> labels must render non-empty Chinese pool titles',
+    );
+    assert.equal(
+      poolTabEls.every(b => Boolean(b.title) && !b.title.includes('undefined')),
+      true,
+      'Pool tab title tooltips must never contain undefined',
+    );
     const pullBtns = overlay.querySelectorAll('.xbw-p-pull-btn');
     assert.equal(pullBtns.length, 2, 'Slim Gacha must expose exactly 2 pull buttons (单抽/十连)');
     assert.ok(pullBtns[0].textContent.includes('单抽（1 碎片）'));
@@ -4082,6 +4096,8 @@ async function runTests() {
     const added10Ledger = (sb.statData.持有._收支账本 || []).slice(ledgerBefore10);
     assert.equal(added10Ledger.length, 2, '10-pull must emit 1 shard deduction + 1 summarized credit settlement (no 10-line spam)');
     assert.equal(added10Ledger.filter(x => x.includes('信用点')).length, 1);
+    const tenShardLine = added10Ledger.find(x => x.includes('起源碎片')) || '';
+    assert.ok(tenShardLine.includes('阿尔斯特22异刃') && !tenShardLine.includes('alrest_blade'), 'Ten-pull ledger summary must record Chinese pool title instead of English pool ID');
     assert.deepEqual(sb.statData.持有.背包, {}, '10 misses must NEVER insert items into 持有.背包');
     assert.equal(sb.phone.getState().gacha.pityCount, 10);
 
