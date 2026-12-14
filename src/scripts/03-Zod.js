@@ -135,6 +135,7 @@ const HARD_DESIRE_LOCKED_CHARACTER_IDS = new Set([
   'FC-CHAR-NENE-001',
   'XB2-BLADE-ELECTRA-001',
   'XB2-BLADE-URSULA-001',
+  'GUEST-CHAR-MIKOTO-001',
 ]);
 
 const NON_HUMAN_DESIRE_CHARACTER_IDS = new Set([
@@ -472,7 +473,7 @@ const 角色状态 = 角色状态Schema.transform(entry => {
 const BaseSchema = z.object({
   元数据: z.object({
     schema版本: z.coerce.number().prefault(3),
-    卡版本: z.string().prefault('0.20.3'),
+    卡版本: z.string().prefault('0.21.0'),
     身份锁定: z.boolean().prefault(false),
     最后更新: z.string().prefault(''),
   }).prefault({}),

@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.20.3';
+  const BUILD = '0.21.0';
   const FLOATING_BALL_ID = 'xbw-phone-ball';
   const TOOL_UNWRAP_STATE_KEY = '__XBW_PHONE_TOOLCALL_UNWRAP_STATE__';
   const PHONE_REQ_MARKER = '[XBW_PHONE_REQ]';
@@ -44,7 +44,7 @@
   // 1. UNIVERSAL 1+3 CURRENCY CATALOG & ORIGIN SHARD RESONANCE CONFIG
   // =========================================================================
   const PHONE_CURRENCIES = Object.freeze([
-    Object.freeze({ id: '信用点', icon: '🪙', short: '信用点', cls: 'is-cur-cash', presets: [50, 100, 500, 1000] }),
+    Object.freeze({ id: '信用点', icon: '◆', short: '信用点', cls: 'is-cur-cash', presets: [50, 100, 500, 1000] }),
     Object.freeze({ id: '诺彭金币', icon: '🟡', short: '诺彭金币', cls: 'is-cur-nopon', presets: [1, 2, 5, 10] }),
     Object.freeze({ id: '以太结晶', icon: '⚡', short: '以太结晶', cls: 'is-cur-ether', presets: [1, 3, 5, 10] }),
     Object.freeze({ id: '起源碎片', icon: '💠', short: '起源碎片', cls: 'is-cur-origin', presets: [1, 3, 5, 10] }),
@@ -92,8 +92,8 @@
   const GACHA_POOL_CONFIG = Object.freeze({
     guest_limited: Object.freeze({
       id: 'guest_limited',
-      title: '异域双形态UP',
-      sub: '卡提希娅 ⇄ 芙露德莉斯',
+      title: '异域来客UP',
+      sub: '9位异域角色·含3组双形态',
     }),
     origin_hero: Object.freeze({
       id: 'origin_hero',
@@ -126,7 +126,103 @@
       wbProId: 1366,
       wbLiteId: 1368,
     }),
+    aemeath: Object.freeze({
+      avatar: 'https://pic.91qubaobao.com/i/UuqWqJ9YdxGr.webp',
+      portraits: Object.freeze([
+        'https://pic.91qubaobao.com/i/KjeMueJSgXVU.webp',
+        'https://pic.91qubaobao.com/i/4Pujssq1oNc5.webp',
+      ]),
+      wbProId: 1369,
+      wbLiteId: 1370,
+    }),
+    aemeath_mecha: Object.freeze({
+      avatar: 'https://pic.91qubaobao.com/i/KxRt9B7Va1S9.webp',
+      portraits: Object.freeze([
+        'https://pic.91qubaobao.com/i/3z8iWdxbyko1.webp',
+        'https://pic.91qubaobao.com/i/gBwPcVLpVx8x.webp',
+      ]),
+      wbProId: 1371,
+      wbLiteId: 1372,
+    }),
+    yeshunguang: Object.freeze({
+      avatar: 'https://pic.91qubaobao.com/i/k0nUw6V2Zh45.webp',
+      portraits: Object.freeze([
+        'https://pic.91qubaobao.com/i/LZr3Gf80OBRa.webp',
+        'https://pic.91qubaobao.com/i/arYuI5reUrNs.webp',
+      ]),
+      wbProId: 1373,
+      wbLiteId: 1374,
+    }),
+    yeshunguang_mingxin: Object.freeze({
+      avatar: 'https://pic.91qubaobao.com/i/f3AR4wM0omUx.webp',
+      portraits: Object.freeze([
+        'https://pic.91qubaobao.com/i/2Eh6BgdsgOy7.webp',
+        'https://pic.91qubaobao.com/i/FCKgRfAhHewi.webp',
+      ]),
+      wbProId: 1375,
+      wbLiteId: 1376,
+    }),
+    yixuan: Object.freeze({
+      avatar: 'https://pic.91qubaobao.com/i/AINDjLv3pwjq.webp',
+      portraits: Object.freeze([
+        'https://pic.91qubaobao.com/i/JDkDItM67jjq.webp',
+        'https://pic.91qubaobao.com/i/WTyePUWWbF5J.webp',
+      ]),
+      wbProId: 1377,
+      wbLiteId: 1378,
+    }),
+    miyabi: Object.freeze({
+      avatar: 'https://pic.91qubaobao.com/i/ithNmURr5D2D.webp',
+      portraits: Object.freeze([
+        'https://pic.91qubaobao.com/i/48PdYcDSZQ2v.webp',
+        'https://pic.91qubaobao.com/i/SyTZBtnMnRxz.webp',
+      ]),
+      wbProId: 1379,
+      wbLiteId: 1380,
+    }),
+    frieren: Object.freeze({
+      avatar: 'https://pic.91qubaobao.com/i/hZngB2lSOMg1.webp',
+      portraits: Object.freeze([
+        'https://pic.91qubaobao.com/i/Yv5CU2WQtbHC.webp',
+        'https://pic.91qubaobao.com/i/HN0Nh9tnm1HY.webp',
+      ]),
+      wbProId: 1381,
+      wbLiteId: 1382,
+    }),
+    amber: Object.freeze({
+      avatar: 'https://pic.91qubaobao.com/i/0apGwoArczIa.webp',
+      portraits: Object.freeze([
+        'https://pic.91qubaobao.com/i/rbpPili1xkpX.webp',
+        'https://pic.91qubaobao.com/i/9eYDuhmiyX7r.webp',
+      ]),
+      wbProId: 1383,
+      wbLiteId: 1384,
+    }),
+    kanzaki: Object.freeze({
+      avatar: 'https://pic.91qubaobao.com/i/bHo4WE5n0rtF.webp',
+      portraits: Object.freeze([
+        'https://pic.91qubaobao.com/i/yXCA7hjdz5LQ.webp',
+        'https://pic.91qubaobao.com/i/0hQl3BJS2yJ3.webp',
+      ]),
+      wbProId: 1385,
+      wbLiteId: 1386,
+    }),
+    mikoto: Object.freeze({
+      avatar: 'https://pic.91qubaobao.com/i/5TTw24mzW5IN.webp',
+      portraits: Object.freeze([
+        'https://pic.91qubaobao.com/i/tCC5naXDVRbq.webp',
+        'https://pic.91qubaobao.com/i/snuJVMK0VWIU.webp',
+      ]),
+      wbProId: 1387,
+      wbLiteId: 1388,
+    }),
   });
+
+  const GUEST_SECONDARY_FORM_IDS = new Set([
+    'GUEST-CHAR-FLEURDELYS-001',
+    'GUEST-CHAR-AEMEATH-MECHA-001',
+    'GUEST-CHAR-YESHUNGUANG-MINGXIN-001',
+  ]);
 
   const DEFAULT_GUEST_REGISTRY = Object.freeze([
     Object.freeze({
@@ -146,6 +242,7 @@
           id: 'cartethyia',
           name: '卡提希娅',
           title: '流浪骑士',
+          forumHandle: '流浪骑士_卡提希娅',
           accentColor: '#8FC7E8',
           power: 'T2 城市毁灭级·巅峰',
           height: '146cm',
@@ -164,6 +261,7 @@
           id: 'fleurdelys',
           name: '芙露德莉斯',
           title: '风潮之王',
+          forumHandle: '风潮裁决_芙露德莉斯',
           accentColor: '#E0C070',
           power: 'T1- 区域改写级',
           height: '224cm（可调168~224cm）',
@@ -177,6 +275,316 @@
           persona: '威严从容、气场压倒全场却绝非冷酷暴君，对认可之人极度护短而深情，与卡提希娅记忆和情感完全同源。',
           voice: '低沉华贵、字字笃定从容，带有俯瞰风潮与裁决强敌的女王韵味，面对信赖之人语气会悄然放柔。',
           greeting: '风潮听从吾之号令。不必畏惧这副姿态——无论称呼我为芙露德莉斯还是卡提希娅，站在你身侧的意志始终如一。',
+        }),
+      ]),
+    }),
+    Object.freeze({
+      id: 'GUEST-CHAR-AEMEATH-001',
+      name: '爱弥斯',
+      altName: '爱弥斯·隧者兵装',
+      rarity: 'SSR·异域双形态',
+      element: '热熔',
+      weapon: '热能长刃 / 隧者兵装',
+      role: '星辉双形态强袭',
+      faction: '异域来客 · 星炬学院',
+      defaultFormId: 'aemeath',
+      safetyTier: 'adult',
+      accent: '#F48FB1',
+      forms: Object.freeze([
+        Object.freeze({
+          id: 'aemeath',
+          name: '爱弥斯',
+          title: '飞行雪绒',
+          forumHandle: '飞行雪绒_爱弥斯',
+          accentColor: '#F48FB1',
+          power: 'T2 城市毁灭级·中阶',
+          height: '163cm',
+          avatarUrl: GUEST_GACHA_ASSETS.aemeath.avatar,
+          portraitUrls: GUEST_GACHA_ASSETS.aemeath.portraits,
+          wbPairId: 'GUEST-CHAR-AEMEATH-001',
+          wbProId: 1369,
+          wbLiteId: 1370,
+          identity: '异域双形态旅人 · 飞行雪绒（爱弥斯）',
+          appearance: '163cm修长匀称少女体态，樱粉色高马尾配呆毛，星辉金瞳，着未来科幻风白黑粉高叉战斗紧身衣与过肘长手套。',
+          persona: '轻快活泼又带点恶作剧歌姬气质的隧者适格者，背负长航契约却永远把笑容留给在意之人。',
+          voice: '轻灵元气、带点哼唱式的俏皮尾音，提到甜点与雪绒海豹会瞬间亮起声线。',
+          greeting: '嗨~星环相位锁对啦！我是飞行雪绒「爱弥斯」，要不要先来支冰激凌再出发？',
+        }),
+        Object.freeze({
+          id: 'aemeath_mecha',
+          name: '爱弥斯·隧者兵装',
+          title: '长航的星辉',
+          forumHandle: '隧者兵装_爱弥斯',
+          accentColor: '#FBBF24',
+          power: 'T2 城市毁灭级·巅峰',
+          height: '163cm（悬浮机甲足具时约168cm）',
+          avatarUrl: GUEST_GACHA_ASSETS.aemeath_mecha.avatar,
+          portraitUrls: GUEST_GACHA_ASSETS.aemeath_mecha.portraits,
+          wbPairId: 'GUEST-CHAR-AEMEATH-MECHA-001',
+          wbProId: 1371,
+          wbLiteId: 1372,
+          identity: '异域双形态旅人 · 长航的星辉（隧者兵装）',
+          appearance: '披覆白金红流线型星穹外装甲与近3米多重推进光翼，樱粉高马尾与星辉金瞳不变。',
+          persona: '炉芯全开时极度果断可靠，护短而强硬地把所有危险揽到自己光翼前方。',
+          voice: '清亮干练略带推进回响，句末仍会不自觉流露一丝熟悉的小狡黠。',
+          greeting: '隧者炉芯同步率百分之百！站到我光翼内侧来——前方的障碍由我一并清场。',
+        }),
+      ]),
+    }),
+    Object.freeze({
+      id: 'GUEST-CHAR-YESHUNGUANG-001',
+      name: '叶瞬光',
+      altName: '叶瞬光·明心境',
+      rarity: 'SSR·异域双形态',
+      element: '以太',
+      weapon: '青溟剑 / 万剑阵',
+      role: '虚狩双形态剑姬',
+      faction: '异域来客 · 云岿山',
+      defaultFormId: 'yeshunguang',
+      safetyTier: 'adult',
+      accent: '#C89B6E',
+      forms: Object.freeze([
+        Object.freeze({
+          id: 'yeshunguang',
+          name: '叶瞬光',
+          title: '青溟剑主',
+          forumHandle: '青溟剑主_叶瞬光',
+          accentColor: '#C89B6E',
+          power: 'T2 城市毁灭级·初阶',
+          height: '162cm',
+          avatarUrl: GUEST_GACHA_ASSETS.yeshunguang.avatar,
+          portraitUrls: GUEST_GACHA_ASSETS.yeshunguang.portraits,
+          wbPairId: 'GUEST-CHAR-YESHUNGUANG-001',
+          wbProId: 1373,
+          wbLiteId: 1374,
+          identity: '异域双形态旅人 · 青溟剑主（叶瞬光）',
+          appearance: '162cm匀称秀丽少女身形，棕色绒耳与蓬松长尾，琥珀金眸，着米白墨青金纹旗袍风战装。',
+          persona: '温柔体贴又有点爱写日记备忘的小光师姐，哪怕承受剑器代偿也把温柔留给身畔人。',
+          voice: '温软沉静而真诚，常顺手叮嘱好好休息与注意安全。',
+          greeting: '云岿山叶瞬光，见礼了。这趟远行的新见闻，我也想一笔一笔和你一同记下来。',
+        }),
+        Object.freeze({
+          id: 'yeshunguang_mingxin',
+          name: '叶瞬光·明心境',
+          title: '斩妄开天',
+          forumHandle: '明心境_叶瞬光',
+          accentColor: '#EF4444',
+          power: 'T2 城市毁灭级·巅峰',
+          height: '162cm（常悬空御剑而立）',
+          avatarUrl: GUEST_GACHA_ASSETS.yeshunguang_mingxin.avatar,
+          portraitUrls: GUEST_GACHA_ASSETS.yeshunguang_mingxin.portraits,
+          wbPairId: 'GUEST-CHAR-YESHUNGUANG-MINGXIN-001',
+          wbProId: 1375,
+          wbLiteId: 1376,
+          identity: '异域双形态旅人 · 斩妄开天（叶瞬光·明心境）',
+          appearance: '白发黑尾渐变、额生莹白独角与锐利赤瞳，周身万剑悬林踏剑而立。',
+          persona: '出鞘明心境下凛冽护主、寸步不让，面对熟悉的呼唤才悄然收敛锋芒。',
+          voice: '澄澈空灵如雪泉鸣剑，唯独对你的称呼仍保留一丝暖意。',
+          greeting: '青溟出鞘，万妄皆斩。只要你还站在这里，我便记得自己为何挥剑。',
+        }),
+      ]),
+    }),
+    Object.freeze({
+      id: 'GUEST-CHAR-YIXUAN-001',
+      name: '仪玄',
+      altName: '云岿山门主',
+      rarity: 'SSR·异域宗师',
+      element: '以太玄墨',
+      weapon: '玄墨术法 / 朱砂金符',
+      role: '玄墨宗师',
+      faction: '异域来客 · 云岿山随便观',
+      defaultFormId: 'yixuan',
+      safetyTier: 'adult',
+      accent: '#EAB308',
+      forms: Object.freeze([
+        Object.freeze({
+          id: 'yixuan',
+          name: '仪玄',
+          title: '云岿山门主',
+          forumHandle: '随便观主_仪玄',
+          accentColor: '#EAB308',
+          power: 'T2 城市毁灭级·巅峰',
+          height: '172cm',
+          avatarUrl: GUEST_GACHA_ASSETS.yixuan.avatar,
+          portraitUrls: GUEST_GACHA_ASSETS.yixuan.portraits,
+          wbPairId: 'GUEST-CHAR-YIXUAN-001',
+          wbProId: 1377,
+          wbLiteId: 1378,
+          identity: '异域来客 · 云岿山门主（仪玄）',
+          appearance: '172cm高挑御姐身材，长直银白长发、金绿竖瞳，黑金阴阳太极短装配单腿黑丝过膝袜。',
+          persona: '表面慵懒嗜睡、爱装神弄鬼看相测运，实则心思通透且极其护短的大宗师。',
+          voice: '懒洋洋拖着悠然尾音，却自有一股稳坐钓鱼台的压场底气。',
+          greeting: '刚算了一卦，今日宜出门碰碰运气——果然，是件有意思的异界稀客呀。',
+        }),
+      ]),
+    }),
+    Object.freeze({
+      id: 'GUEST-CHAR-MIYABI-001',
+      name: '星见雅',
+      altName: '虚狩',
+      rarity: 'SSR·异域虚狩',
+      element: '烈霜',
+      weapon: '妖刀「无尾」',
+      role: '极冰斩击',
+      faction: '异域来客 · 对空六课',
+      defaultFormId: 'miyabi',
+      safetyTier: 'adult',
+      accent: '#60A5FA',
+      forms: Object.freeze([
+        Object.freeze({
+          id: 'miyabi',
+          name: '星见雅',
+          title: '虚狩 · 对空六课课长',
+          forumHandle: '对空六课_星见雅',
+          accentColor: '#60A5FA',
+          power: 'T2 城市毁灭级·巅峰',
+          height: '170cm（含狐耳）',
+          avatarUrl: GUEST_GACHA_ASSETS.miyabi.avatar,
+          portraitUrls: GUEST_GACHA_ASSETS.miyabi.portraits,
+          wbPairId: 'GUEST-CHAR-MIYABI-001',
+          wbProId: 1379,
+          wbLiteId: 1380,
+          identity: '异域来客 · 对空六课课长（星见雅）',
+          appearance: '高耸黑毛狐耳，黑色齐刘海直发配锐利赤瞳，蓝白红黑对空六课制服与左臂甲胄护臂，佩妖刀「无尾」。',
+          persona: '把一切琐事都当成严苛剑道修行的冷面狐耳虚狩，却对蜜瓜毫无抵抗力。',
+          voice: '极度克制简练、一板一眼，反差萌全藏在认真的汇报里。',
+          greeting: '对空六课，星见雅。除恶务尽乃吾等职责——顺便问一句，此地可产新鲜蜜瓜？',
+        }),
+      ]),
+    }),
+    Object.freeze({
+      id: 'GUEST-CHAR-FRIEREN-001',
+      name: '芙莉莲',
+      altName: '千年大魔法使',
+      rarity: 'SSR·异域魔法使',
+      element: '魔法',
+      weapon: '月牙红宝石法杖',
+      role: '奥术魔导',
+      faction: '异域来客 · 旅途魔法使',
+      defaultFormId: 'frieren',
+      safetyTier: 'adult',
+      accent: '#CBD5E1',
+      forms: Object.freeze([
+        Object.freeze({
+          id: 'frieren',
+          name: '芙莉莲',
+          title: '千年大魔法使',
+          forumHandle: '魔王讨伐者_芙莉莲',
+          accentColor: '#CBD5E1',
+          power: 'T2 城市毁灭级·中阶',
+          height: '152cm',
+          avatarUrl: GUEST_GACHA_ASSETS.frieren.avatar,
+          portraitUrls: GUEST_GACHA_ASSETS.frieren.portraits,
+          wbPairId: 'GUEST-CHAR-FRIEREN-001',
+          wbProId: 1381,
+          wbLiteId: 1382,
+          identity: '异域来客 · 千年大魔法使（芙莉莲）',
+          appearance: '152cm娇小精灵，银白双马尾配长尖耳与翠绿清澈双眸，着白金法袍、条纹围巾与黑袜短靴。',
+          persona: '爱睡懒觉、对稀奇古怪的小魔法和宝箱怪毫不动摇免疫为零的千年精灵。',
+          voice: '平淡舒缓、慢半拍却总在关键处无比温柔笃定。',
+          greeting: '嗯……这个世界的魔素味道也不太一样呢。走吧，反正我有很多时间可以陪你逛逛。',
+        }),
+      ]),
+    }),
+    Object.freeze({
+      id: 'GUEST-CHAR-AMBER-001',
+      name: '安柏',
+      altName: '西风侦察骑士',
+      rarity: 'SSR·异域侦察骑士',
+      element: '火',
+      weapon: '猎弓 / 兔兔伯爵',
+      role: '高机动游侠',
+      faction: '异域来客 · 西风骑士团',
+      defaultFormId: 'amber',
+      safetyTier: 'adult',
+      accent: '#F97316',
+      forms: Object.freeze([
+        Object.freeze({
+          id: 'amber',
+          name: '安柏',
+          title: '西风侦察骑士',
+          forumHandle: '飞行冠军_安柏',
+          accentColor: '#F97316',
+          power: 'T4 常规战斗级·巅峰',
+          height: '162cm',
+          avatarUrl: GUEST_GACHA_ASSETS.amber.avatar,
+          portraitUrls: GUEST_GACHA_ASSETS.amber.portraits,
+          wbPairId: 'GUEST-CHAR-AMBER-001',
+          wbProId: 1383,
+          wbLiteId: 1384,
+          identity: '异域来客 · 西风侦察骑士（安柏）',
+          appearance: '162cm活力元气少女，深棕长发配鲜红兔耳蝴蝶结与侦察护目镜，琥珀金眸，着红白棕西风短装。',
+          persona: '热情爽朗从不冷场的小太阳，最擅长先帮同伴打前站、绘制安全地图和展开风之翼助威。',
+          voice: '清亮响亮、笑意满怀，永远充满下一秒就要起飞滑翔的干劲。',
+          greeting: '蒙德城飞行冠军、侦察骑士安柏报道！不管这片云海有多宽，前面的风路交给我先探就好！',
+        }),
+      ]),
+    }),
+    Object.freeze({
+      id: 'GUEST-CHAR-KANZAKI-001',
+      name: '神裂火织',
+      altName: '必要之恶圣人',
+      rarity: 'SSR·异域圣人',
+      element: '圣痕 / 钢丝',
+      weapon: '七天七刀 / 七闪',
+      role: '近战圣人剑豪',
+      faction: '异域来客 · 必要之恶教会',
+      defaultFormId: 'kanzaki',
+      safetyTier: 'adult',
+      accent: '#A78BFA',
+      forms: Object.freeze([
+        Object.freeze({
+          id: 'kanzaki',
+          name: '神裂火织',
+          title: '必要之恶圣人',
+          forumHandle: '圣人七闪_神裂火织',
+          accentColor: '#A78BFA',
+          power: 'T2 城市毁灭级·高阶',
+          height: '175cm',
+          avatarUrl: GUEST_GACHA_ASSETS.kanzaki.avatar,
+          portraitUrls: GUEST_GACHA_ASSETS.kanzaki.portraits,
+          wbPairId: 'GUEST-CHAR-KANZAKI-001',
+          wbProId: 1385,
+          wbLiteId: 1386,
+          identity: '异域来客 · 必要之恶圣人（神裂火织）',
+          appearance: '175cm修长女武神身姿，垂腰乌黑高马尾、锐利丹凤眼，腰结白短袖与左腿截短不对称牛仔裤，斜背「七天七刀」。',
+          persona: '把沉重职责独自扛下的刚毅圣人，唯独遇到现代电子小手机输入法时会手忙脚乱地格外坦率。',
+          voice: '礼貌谦和而沉凝果决，句尾偶有严谨到过分端正的敬语。',
+          greeting: '非常抱歉打扰您……在下神裂火织。虽然我还不太习惯这种电子终端的按键，但拔刀护卫之事还请务必交给我。',
+        }),
+      ]),
+    }),
+    Object.freeze({
+      id: 'GUEST-CHAR-MIKOTO-001',
+      name: '御坂美琴',
+      altName: '超电磁炮',
+      rarity: 'SSR·异域电击使',
+      element: '电磁',
+      weapon: '硬币 / 超电磁炮',
+      role: '电磁强袭（未成年保护）',
+      faction: '异域来客 · 常盘台中学',
+      defaultFormId: 'mikoto',
+      safetyTier: 'minor',
+      accent: '#38BDF8',
+      forms: Object.freeze([
+        Object.freeze({
+          id: 'mikoto',
+          name: '御坂美琴',
+          title: '超电磁炮 · 常盘台王牌',
+          forumHandle: '常盘台王牌_御坂美琴',
+          accentColor: '#38BDF8',
+          power: 'T3 战场王牌级·巅峰',
+          height: '161cm',
+          avatarUrl: GUEST_GACHA_ASSETS.mikoto.avatar,
+          portraitUrls: GUEST_GACHA_ASSETS.mikoto.portraits,
+          wbPairId: 'GUEST-CHAR-MIKOTO-001',
+          wbProId: 1387,
+          wbLiteId: 1388,
+          identity: '异域来客 · 学园都市 Level 5 超电磁炮（14岁未成年·状态栏情欲锁 0）',
+          appearance: '161cm茶色齐肩短发别小巧花朵发卡，着常盘台米色针织背心、白衬衫、深灰百褶短裙与白色安全裤，指尖常跳动苍蓝电弧。',
+          persona: '傲娇直率、重情讲义气的常盘台中学王牌，讨厌以强欺弱却会偷偷搜集呱太青蛙挂件（未成年保护，情欲锁 0）。',
+          voice: '爽朗中带点不服输的俏皮锐气，被看穿喜好时会立刻急着掩饰。',
+          greeting: '哼、别随随便便把人卷进奇怪的时空共鸣里啊！算了，既然都来到这种地方了，前面的家伙就由本小姐一炮解决吧！',
         }),
       ]),
     }),
@@ -1648,7 +2056,7 @@
 #${OVERLAY_ID} .xbw-p-wall-slider-row{display:flex;align-items:center;gap:8px;min-width:0}
 #${OVERLAY_ID} .xbw-p-wall-range{flex:1;min-width:0;accent-color:#34d399;cursor:pointer}
 #${OVERLAY_ID} .xbw-p-wall-slider-val{width:40px;text-align:right;font-size:11px;font-weight:700;color:var(--xp-text);font-variant-numeric:tabular-nums;flex:none}
-/* Origin Shard Gacha Slim v0.20.3: 3 Pure-Character Pools, Guest Dual-Form Showcase, Binary Pulls & Presence */
+/* Origin Shard Gacha Slim v0.21.0: 9-Guest Limited Pool + Wish UP + 3 Dual-Form Showcases */
 #${OVERLAY_ID} .xbw-p-gacha-subtabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 #${OVERLAY_ID} .xbw-p-gacha-subtab{position:relative;min-height:36px;padding:4px 6px;border-radius:10px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-sub);font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px;white-space:nowrap;font-family:inherit;min-width:0}
 #${OVERLAY_ID} .xbw-p-gacha-subtab.is-active{border-color:#34d399;background:rgba(16,185,129,.16);color:#a7f3d0}
@@ -1681,6 +2089,14 @@
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-pool-tab.is-active{border-color:#2b6cb0;background:#e6f2ff;color:#1e40af}
 #${OVERLAY_ID} .xbw-p-guest-showcase{border-radius:14px;padding:10px 12px;border:1px solid rgba(143,199,232,.42);background:linear-gradient(135deg,rgba(15,23,42,.86),rgba(30,41,59,.78));display:flex;flex-direction:column;gap:8px;min-width:0}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-guest-showcase{background:linear-gradient(135deg,#f8fafc,#eff6ff);border-color:rgba(59,130,246,.34)}
+#${OVERLAY_ID} .xbw-p-guest-strip{display:flex;align-items:center;gap:6px;overflow-x:auto;padding:2px 2px 4px;scrollbar-width:thin;max-width:100%;min-width:0}
+#${OVERLAY_ID} .xbw-p-guest-chip{flex:none;display:inline-flex;align-items:center;gap:5px;min-height:36px;padding:3px 9px 3px 4px;border-radius:999px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-text);font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap}
+#${OVERLAY_ID} .xbw-p-guest-chip.is-active{border-color:#38bdf8;background:rgba(56,189,248,.18);color:#f0f9ff;box-shadow:0 0 0 1px rgba(56,189,248,.35) inset}
+#${OVERLAY_ID} .xbw-p-guest-chip.is-wished{border-color:#f59e0b;box-shadow:0 0 0 1px rgba(245,158,11,.35) inset}
+#${OVERLAY_ID} .xbw-p-guest-chip.is-disabled{opacity:.42;cursor:not-allowed}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-guest-chip.is-active{color:#0369a1;background:#e0f2fe}
+#${OVERLAY_ID} .xbw-p-guest-chip-av{width:24px;height:24px;border-radius:999px;overflow:hidden;flex:none;background:rgba(15,23,42,.6);border:1px solid rgba(255,255,255,.22);display:grid;place-items:center;font-size:10px}
+#${OVERLAY_ID} .xbw-p-guest-chip-av img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
 #${OVERLAY_ID} .xbw-p-guest-showcase-body{display:flex;align-items:flex-start;gap:11px;min-width:0}
 #${OVERLAY_ID} .xbw-p-guest-portrait-wrap{flex:none}
 #${OVERLAY_ID} .xbw-p-guest-portrait{width:84px;height:112px;border-radius:12px;overflow:hidden;flex:none;border:1px solid rgba(255,255,255,.22);background:rgba(15,23,42,.6);display:flex;align-items:center;justify-content:center}
@@ -1690,6 +2106,10 @@
 #${OVERLAY_ID} .xbw-p-form-pill{min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid var(--xp-input-border);background:var(--xp-btn-bg);color:var(--xp-text);font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:inherit;white-space:nowrap}
 #${OVERLAY_ID} .xbw-p-form-pill.is-active{border-color:#34d399;background:rgba(16,185,129,.2);color:#a7f3d0}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-form-pill.is-active{border-color:#2b6cb0;background:#dbeafe;color:#1e40af}
+#${OVERLAY_ID} .xbw-p-guest-wish-btn{min-height:34px;padding:5px 11px;border-radius:999px;border:1px solid rgba(251,191,36,.44);background:rgba(245,158,11,.14);color:#fde68a;font-size:11.5px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:4px;font-family:inherit;white-space:nowrap;max-width:100%}
+#${OVERLAY_ID} .xbw-p-guest-wish-btn.is-active{border-color:#fbbf24;background:rgba(245,158,11,.3);color:#fffbeb;box-shadow:0 0 0 1px rgba(251,191,36,.35) inset}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-guest-wish-btn{color:#b45309;background:#fef3c7;border-color:#f59e0b}
+#${OVERLAY_ID}[data-theme="light"] .xbw-p-guest-wish-btn.is-active{color:#78350f;background:#fde68a}
 #${OVERLAY_ID} .xbw-p-wish-select-row{display:flex;flex-direction:column;gap:5px;min-width:0}
 #${OVERLAY_ID} .xbw-p-presence-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;font-size:10.5px;font-weight:700}
 #${OVERLAY_ID} .xbw-p-presence-pill.is-active{background:rgba(16,185,129,.18);border:1px solid rgba(52,211,153,.45);color:#6ee7b7}
@@ -1735,6 +2155,7 @@
   #${OVERLAY_ID} .xbw-p-wall-preset:hover{border-color:rgba(52,211,153,.55)}
   #${OVERLAY_ID} .xbw-p-bounty-tab:hover,#${OVERLAY_ID} .xbw-p-forum-mode-btn:hover{border-color:rgba(52,211,153,.48);color:var(--xp-text)}
   #${OVERLAY_ID} .xbw-p-pool-tab:hover,#${OVERLAY_ID} .xbw-p-form-pill:hover{border-color:rgba(56,189,248,.62);color:var(--xp-text)}
+  #${OVERLAY_ID} .xbw-p-guest-chip:not(:disabled):hover,#${OVERLAY_ID} .xbw-p-guest-wish-btn:not(:disabled):hover{border-color:rgba(56,189,248,.62);color:var(--xp-text)}
   #${OVERLAY_ID} .xbw-p-sticker-pick:hover{border-color:#34d399;background:rgba(16,185,129,.14);color:var(--xp-text);transform:translateY(-1px)}
   #${OVERLAY_ID} .xbw-p-sticker-pick:hover svg,#${OVERLAY_ID} .xbw-p-sticker-pick:hover img{transform:scale(1.1) translateY(-1px)}
   #${OVERLAY_ID} .xbw-p-sticker-card:hover svg,#${OVERLAY_ID} .xbw-p-sticker-card:hover img,.xbw-inline-sms-card .xbw-p-sticker-card:hover svg,.xbw-inline-sms-card .xbw-p-sticker-card:hover img,.xbw-log-shell .xbw-p-sticker-card:hover svg,.xbw-log-shell .xbw-p-sticker-card:hover img{transform:translateY(-2px) scale(1.05)}
@@ -1806,6 +2227,7 @@
   #${OVERLAY_ID} .xbw-p-nav.is-home-bar{padding:7px 12px calc(12px + env(safe-area-inset-bottom,0px))}
   #${OVERLAY_ID} .xbw-p-icon-btn,#${OVERLAY_ID} .xbw-p-btn,#${OVERLAY_ID} .xbw-p-tab,#${OVERLAY_ID} .xbw-p-gacha-subtab,#${OVERLAY_ID} .xbw-p-bounty-tab,#${OVERLAY_ID} .xbw-p-forum-mode-btn,.xbw-p-transfer-btn{min-width:44px;min-height:44px}
   #${OVERLAY_ID} .xbw-p-home-pill,#${OVERLAY_ID} .xbw-p-plus-tile,#${OVERLAY_ID} .xbw-p-choice,#${OVERLAY_ID} .xbw-p-pool-tab,#${OVERLAY_ID} .xbw-p-form-pill,#${OVERLAY_ID} .xbw-p-pull-btn{min-width:44px;min-height:44px}
+  #${OVERLAY_ID} .xbw-p-guest-chip,#${OVERLAY_ID} .xbw-p-guest-wish-btn{min-width:44px;min-height:44px}
   #${OVERLAY_ID} .xbw-p-home-pill{min-width:96px;padding:6px 26px}
   #${OVERLAY_ID} .xbw-p-msg-act{min-height:36px;padding:4px 8px}
   #${OVERLAY_ID} .xbw-p-row-actions{flex-wrap:wrap}
@@ -3814,6 +4236,8 @@
         id: fid,
         name: safeText(f.name || f.displayName || fid).trim(),
         title: safeText(f.title || f.label || '').trim(),
+        forumHandle: safeText(f.forumHandle || raw.forumHandle || '').trim(),
+        gender: safeText(f.gender || raw.gender || '女').trim(),
         accentColor: safeText(f.accentColor || f.accent || '#8FC7E8').trim(),
         power: safeText(f.power || f.combatPower || raw.power || raw.combatPower || 'T2 城市毁灭级·巅峰').trim(),
         height: safeText(f.height || '').trim(),
@@ -3907,8 +4331,13 @@
         return g;
       }
     }
-    if (/^GUEST-CHAR-FLEURDELYS-001$/i.test(q)) {
-      return list.find(g => g.id === 'GUEST-CHAR-CARTETHYIA-001') || null;
+    if (GUEST_SECONDARY_FORM_IDS.has(q.toUpperCase())) {
+      const targetFormId = q.toUpperCase() === 'GUEST-CHAR-FLEURDELYS-001'
+        ? 'GUEST-CHAR-CARTETHYIA-001'
+        : (q.toUpperCase() === 'GUEST-CHAR-AEMEATH-MECHA-001'
+          ? 'GUEST-CHAR-AEMEATH-001'
+          : 'GUEST-CHAR-YESHUNGUANG-001');
+      return list.find(g => g.id === targetFormId) || null;
     }
     return null;
   }
@@ -3916,6 +4345,8 @@
   function isSecondaryGuestFormId(roleId) {
     const clean = safeText(roleId).trim();
     if (!clean) return false;
+    const upper = clean.toUpperCase();
+    if (GUEST_SECONDARY_FORM_IDS.has(upper)) return true;
     const lower = clean.toLowerCase();
     try {
       if (consoleBridge()?.isSecondaryFormRoleId?.(clean) === true) return true;
@@ -4450,11 +4881,12 @@
     const guest = findGuestEntry(id);
     if (guest) {
       const formDesc = getMultiFormDescriptor(guest.id, s);
-      const curName = formDesc?.currentFormName || guest.name;
+      const curForm = formDesc?.activeForm || resolveGuestFormEntry(guest, guest.defaultFormId) || guest.forms?.[0];
+      const curName = formDesc?.currentFormName || curForm?.name || guest.name;
       return {
         allowed: true,
-        handle: curName === '芙露德莉斯' ? '风潮裁决_芙露德莉斯' : '流浪骑士_卡提希娅',
-        style: formDesc?.activeForm?.voice || '清澈沉稳且带异域骑士/女王气质',
+        handle: curForm?.forumHandle || `${curForm?.title || guest.role || '异域来客'}_${curName}`,
+        style: curForm?.voice || '贴合原著性格与异域旅人语气',
       };
     }
     const rare = RARE_BLADE_BY_ID[id];
@@ -4852,13 +5284,31 @@
     return { element, weapon, power, isSsr };
   }
 
+  function getGuestPoolCandidates(statOverride = null) {
+    if (!phoneState) loadPhoneState();
+    const stat = statOverride || getLiveStatData();
+    const g = phoneState?.gacha || {};
+    const ownedGuestSet = new Set(
+      (Array.isArray(g.ownedGuestIds) ? g.ownedGuestIds : []).map(id => canonicalizeRoleId(id) || id),
+    );
+    const registry = getGuestRegistry();
+    const allEnabled = registry.filter(guest => {
+      const st = getOpeningGuestStatus(guest.id, stat);
+      return !st?.isDisabled;
+    });
+    const unowned = allEnabled.filter(guest => {
+      const st = getOpeningGuestStatus(guest.id, stat);
+      return !st?.isOwned && !ownedGuestSet.has(guest.id) && !stat?.角色状态?.[guest.id];
+    });
+    return { registry, allEnabled, unowned };
+  }
+
   function resolveDefaultPoolMode(statOverride = null) {
     const stat = statOverride || getLiveStatData();
     const workId = activeWorkId(stat);
     if (workId === 'xb2' || workId === 'torna') return 'alrest_blade';
-    const guest = getGuestRegistry()[0];
-    const gStatus = guest ? getOpeningGuestStatus(guest.id, stat) : null;
-    if (!guest || gStatus?.isDisabled) return 'origin_hero';
+    const { allEnabled } = getGuestPoolCandidates(stat);
+    if (!allEnabled.length) return 'origin_hero';
     return 'guest_limited';
   }
 
@@ -4970,17 +5420,14 @@
     const workId = activeWorkId(stat);
     const normalizedPool = normalizePoolMode(poolMode, stat);
 
-    let featuredGuest = null;
-    let guestStatus = null;
+    let guestPoolState = null;
     if (normalizedPool === 'guest_limited') {
-      const registry = getGuestRegistry();
-      featuredGuest = (guestId && findGuestEntry(guestId)) || registry[0] || null;
-      guestStatus = featuredGuest ? getOpeningGuestStatus(featuredGuest.id, stat) : null;
-      if (!featuredGuest || guestStatus?.isDisabled) {
+      guestPoolState = getGuestPoolCandidates(stat);
+      if (!guestPoolState.allEnabled.length) {
         return {
           ok: false,
           disabled: true,
-          error: '该异域来客在开场大厅已设为「本局不启用」，限定池处于安全休眠状态（未消耗任何起源碎片）。',
+          error: '全部 9 位异域来客在开场大厅均已设为「本局不启用」，限定池处于安全休眠状态（未消耗任何起源碎片）。',
         };
       }
     }
@@ -5052,56 +5499,64 @@
     } else {
       // Character hit or hard-pity hit -> reset pity immediately
       g.pityCount = 0;
-      if (normalizedPool === 'guest_limited' && featuredGuest) {
-        const alreadyOwned = Boolean(
-          guestStatus?.isStarter
-          || guestStatus?.inStat
-          || g.ownedGuestIds.includes(featuredGuest.id)
-          || stat?.角色状态?.[featuredGuest.id],
-        );
-        const form = resolveGuestFormEntry(featuredGuest, featuredGuest.defaultFormId) || featuredGuest.forms[0];
-        if (!alreadyOwned) {
+      if (normalizedPool === 'guest_limited' && guestPoolState?.allEnabled?.length) {
+        const { allEnabled, unowned } = guestPoolState;
+        const rawWish = safeText(wishRoleId || guestId || uiState?.gachaGuestWishId).trim();
+        const cleanWish = rawWish ? (canonicalizeRoleId(rawWish) || rawWish) : '';
+        if (unowned.length > 0) {
+          let picked = unowned[Math.floor(rng() * unowned.length)];
+          if (cleanWish) {
+            const wished = unowned.find(item => item.id === cleanWish);
+            if (wished && rng() < Number(GACHA_CONFIG.wishHitChance)) picked = wished;
+          }
+          const form = resolveGuestFormEntry(picked, picked.defaultFormId) || picked.forms[0];
+          const isMultiForm = Array.isArray(picked.forms) && picked.forms.length >= 2;
           if (!Array.isArray(g.ownedGuestIds)) g.ownedGuestIds = [];
-          g.ownedGuestIds.push(featuredGuest.id);
+          g.ownedGuestIds.push(picked.id);
           result = {
-            id: featuredGuest.id,
-            name: form?.name || featuredGuest.name,
-            altName: featuredGuest.altName || '',
-            rarity: featuredGuest.rarity || 'SSR·异域双形态',
-            element: featuredGuest.element || '风',
-            weapon: featuredGuest.weapon || '三权剑 / 风潮巨剑',
-            role: featuredGuest.role || '双形态强袭',
+            id: picked.id,
+            name: form?.name || picked.name,
+            altName: picked.altName || '',
+            gender: form?.gender || '女',
+            rarity: picked.rarity || (isMultiForm ? 'SSR·异域双形态' : 'SSR·异域来客'),
+            element: picked.element || '以太',
+            weapon: picked.weapon || '专属武装',
+            role: picked.role || '异域同伴',
             power: form?.power || 'T2 城市毁灭级·巅峰',
             isRare: true,
             isSsr: true,
             isGuest: true,
-            multiForm: true,
+            multiForm: isMultiForm,
             poolMode: 'guest_limited',
             rewardKind: 'guest_character',
-            activeFormId: form?.id || featuredGuest.defaultFormId,
-            forms: featuredGuest.forms,
-            accent: form?.accentColor || featuredGuest.accent || '#8FC7E8',
+            activeFormId: form?.id || picked.defaultFormId,
+            forms: picked.forms,
+            accent: form?.accentColor || picked.accent || '#8FC7E8',
             avatar: form?.avatarUrl || '',
             portraitUrls: form?.portraitUrls || [],
             wbProId: form?.wbProId || null,
             wbLiteId: form?.wbLiteId || null,
-            identity: form?.identity || featuredGuest.name,
-            faction: featuredGuest.faction || '异域来客',
+            identity: form?.identity || picked.name,
+            faction: picked.faction || '异域来客',
             appearance: form?.appearance || '',
             persona: form?.persona || '',
             voice: form?.voice || '',
             greeting: form?.greeting || '',
-            safetyTier: featuredGuest.safetyTier || 'adult',
+            safetyTier: picked.safetyTier || 'adult',
             pulledAt: nowLabel(),
             pityTriggered: hitPity,
             pityCountAfter: 0,
             creditAmount: 0,
           };
         } else {
+          const dupTarget = (cleanWish && allEnabled.find(item => item.id === cleanWish))
+            || allEnabled[Math.floor(rng() * allEnabled.length)]
+            || allEnabled[0];
+          const form = resolveGuestFormEntry(dupTarget, dupTarget.defaultFormId) || dupTarget.forms[0];
           creditReward = Math.max(0, Math.trunc(Number(GACHA_CONFIG.dupSsrCreditReward) || 2000));
           result = buildDuplicateCreditResult({
-            baseName: featuredGuest.name,
-            element: featuredGuest.element || '风',
+            baseName: dupTarget.name,
+            element: dupTarget.element || '以太',
             isSsr: true,
             creditAmount: creditReward,
             poolMode: 'guest_limited',
@@ -5239,14 +5694,12 @@
     const normalizedPool = normalizePoolMode(poolMode, stat);
 
     if (normalizedPool === 'guest_limited') {
-      const registry = getGuestRegistry();
-      const fg = (guestId && findGuestEntry(guestId)) || registry[0] || null;
-      const gStatus = fg ? getOpeningGuestStatus(fg.id, stat) : null;
-      if (!fg || gStatus?.isDisabled) {
+      const { allEnabled } = getGuestPoolCandidates(stat);
+      if (!allEnabled.length) {
         return {
           ok: false,
           disabled: true,
-          error: '该异域来客在开场大厅已设为「本局不启用」，限定池处于安全休眠状态（未消耗任何起源碎片）。',
+          error: '全部 9 位异域来客在开场大厅均已设为「本局不启用」，限定池处于安全休眠状态（未消耗任何起源碎片）。',
         };
       }
     }
@@ -5359,13 +5812,14 @@
             const immTags = isGuest
               ? { [standbyOrActiveTag]: true, 异域来客: true }
               : { 刚完成同调: !isBondToken, [standbyOrActiveTag]: true };
+            const isGuestMultiForm = isGuest && Array.isArray(guest?.forms) && guest.forms.length >= 2;
             const knownInfo = {
               同调来源: isGuest
-                ? '异域来客·双形态限定同调'
+                ? (isGuestMultiForm ? '异域来客·双形态限定同调' : '异域来客·限定同调')
                 : (isBondToken ? (method === 'ether_dm' ? '时空结缘·以太私信初识' : '时空结缘·旅途自然偶遇伏笔') : '由玩家以起源碎片同调唤醒'),
               核心性格: resolvedPersona,
             };
-            if (isGuest && Array.isArray(guest?.forms) && guest.forms.length >= 2) {
+            if (isGuestMultiForm) {
               knownInfo.可切换形态 = guest.forms.map(f => `${f.name}（${f.title || f.id}）`).join(' ⇄ ');
               if (guestForm?.wbProId) knownInfo.wbProId = guestForm.wbProId;
               if (guestForm?.wbLiteId) knownInfo.wbLiteId = guestForm.wbLiteId;
@@ -5373,7 +5827,7 @@
             const btLv = Math.max(0, Math.trunc(Number(phoneState?.gacha?.guestBreakthroughs?.[cleanId]) || 0));
             const baseRecord = {
               显示名: resolvedName,
-              性别: pull.gender || '',
+              性别: pull.gender || guestForm?.gender || (isGuest ? '女' : ''),
               身份标签: resolvedIdentity,
               阵营: pull.faction || '玩家同伴',
               战力基准: resolvedPower,
@@ -5400,7 +5854,7 @@
               身体资料: {
                 身高: guestForm?.height || '',
                 体重: '',
-                躯体特征: isMinor ? '胸围：不记录；未成年外观' : (isNonHuman ? '非人兽形圆润体型' : (guestForm?.appearance || '')),
+                躯体特征: isMinor ? '胸围：不记录；腰围：不记录；臀围：不记录；罩杯：不适用（14岁未成年成长期少女身形）' : (isNonHuman ? '非人兽形圆润体型' : (guestForm?.appearance || '')),
                 核心水晶: pull.coreCrystal || '',
               },
               外观与衣着: {
@@ -5422,9 +5876,11 @@
               详细版优先: false,
             };
             if (isGuest) {
-              baseRecord.当前形态 = guestForm?.id || 'cartethyia';
-              baseRecord.多形态支持 = true;
-              baseRecord.可用形态 = (guest?.forms || []).map(f => f.id);
+              baseRecord.当前形态 = guestForm?.id || guest?.defaultFormId || 'cartethyia';
+              if (isGuestMultiForm) {
+                baseRecord.多形态支持 = true;
+                baseRecord.可用形态 = guest.forms.map(f => f.id);
+              }
               if (btLv > 0) baseRecord.突破阶 = btLv;
             }
             s.角色状态[cleanId] = baseRecord;
@@ -5819,7 +6275,7 @@
     const guest = findGuestEntry(canonicalId);
     if (!guest) return false;
     const aliasKeys = new Set(
-      (guest.forms || []).flatMap(f => [f.id, f.name, `GUEST-CHAR-${f.id.toUpperCase()}-001`]).filter(Boolean),
+      (guest.forms || []).flatMap(f => [f.id, f.name, f.wbPairId, `GUEST-CHAR-${f.id.toUpperCase()}-001`]).filter(Boolean),
     );
     let merged = false;
     Object.keys(phoneState.contacts || {}).forEach(cid => {
@@ -10795,6 +11251,8 @@
     bountyDraftItemQty: '1',
     gachaPoolMode: '',
     gachaWishRoleId: '',
+    gachaGuestPreviewId: 'GUEST-CHAR-CARTETHYIA-001',
+    gachaGuestWishId: '',
     gachaGuestFormPreviewId: 'cartethyia',
     gachaAnimating: false,
     gachaSilhouetteStep: 0,
@@ -13796,7 +14254,7 @@
     container.appendChild(scroll);
   }
 
-  // ---- TAB 4: ORIGIN SHARD GACHA ALTAR (v0.20.3 · 3 Pure-Character Pools + Binary Shards/Credits) ----
+  // ---- TAB 4: ORIGIN SHARD GACHA ALTAR (v0.21.0 · 9-Guest Limited + Wish UP + Binary Shards/Credits) ----
   function makeGachaWebpIcon(url, alt, cls = '', fallbackGlyph = '◈') {
     const clean = sanitizeAssetUrl(url);
     if (clean) {
@@ -13895,34 +14353,97 @@
     });
     scroll.appendChild(poolTabs);
 
-    const guestRegistry = getGuestRegistry();
-    const featuredGuest = guestRegistry[0] || null;
-    const guestStatus = featuredGuest ? getOpeningGuestStatus(featuredGuest.id, stat) : null;
+    const { registry: guestRegistry, allEnabled: enabledGuests, unowned: unownedGuests } = getGuestPoolCandidates(stat);
+    if (uiState.gachaGuestWishId) {
+      const wishSt = getOpeningGuestStatus(uiState.gachaGuestWishId, stat);
+      if (wishSt.isDisabled || wishSt.isOwned) uiState.gachaGuestWishId = '';
+    }
+    const previewGuest = guestRegistry.find(item => item.id === uiState.gachaGuestPreviewId && !getOpeningGuestStatus(item.id, stat).isDisabled)
+      || unownedGuests[0]
+      || enabledGuests[0]
+      || guestRegistry[0]
+      || null;
+    if (previewGuest) uiState.gachaGuestPreviewId = previewGuest.id;
+    const isGuestPoolSleeping = enabledGuests.length === 0;
+    const previewGuestStatus = previewGuest ? getOpeningGuestStatus(previewGuest.id, stat) : null;
 
-    if (activePool === 'guest_limited' && featuredGuest) {
-      if (guestStatus?.isDisabled) {
+    if (activePool === 'guest_limited') {
+      if (isGuestPoolSleeping) {
         const sleepCard = el('div', 'xbw-p-card xbw-p-guest-disabled-note');
         sleepCard.append(
-          el('div', 'xbw-p-sec-head', `异域来客限定池休眠中（${featuredGuest.name}）`),
-          el('div', 'xbw-p-muted', '开场大厅勾选了「本局不启用该异域来客」，限定 UP 池安全休眠，不会扣减任何起源碎片；可切换到时空结缘池或阿尔斯特 22 异刃池。'),
+          el('div', 'xbw-p-sec-head', '异域来客限定池休眠中（9 位均未启用）'),
+          el('div', 'xbw-p-muted', '开场大厅将全部 9 位异域来客均设为了「本局不启用」，限定 UP 池安全休眠，不会扣减任何起源碎片；可切换到时空结缘池或阿尔斯特 22 异刃池。'),
         );
         scroll.appendChild(sleepCard);
-      } else {
+      } else if (previewGuest) {
         const showcase = el('div', 'xbw-p-guest-showcase');
-        const forms = featuredGuest.forms || [];
+        const strip = el('div', 'xbw-p-guest-strip');
+        strip.dataset.guestAvatarStrip = '1';
+        guestRegistry.forEach(item => {
+          const itemStatus = getOpeningGuestStatus(item.id, stat);
+          const itemDefaultForm = resolveGuestFormEntry(item, item.defaultFormId) || item.forms?.[0];
+          const isWished = uiState.gachaGuestWishId === item.id;
+          const isSelected = previewGuest.id === item.id;
+          const chipCls = [
+            'xbw-p-guest-chip',
+            isSelected ? 'is-active' : '',
+            isWished ? 'is-wished' : '',
+            itemStatus.isDisabled ? 'is-disabled' : '',
+          ].filter(Boolean).join(' ');
+          const chip = el('button', chipCls);
+          chip.type = 'button';
+          chip.dataset.guestPreviewId = item.id;
+          chip.disabled = itemStatus.isDisabled;
+          chip.title = itemStatus.isDisabled
+            ? `${item.name}（本局不启用）`
+            : `${item.name}${itemStatus.isOwned ? '（已同行）' : ''}${isWished ? '（已定轨 UP）' : ''}`;
+          const avBox = el('span', 'xbw-p-guest-chip-av');
+          const avUrl = sanitizeAssetUrl(itemDefaultForm?.avatarUrl || '');
+          if (avUrl) {
+            const avImg = el('img');
+            avImg.src = resolvePhoneMediaSrc(avUrl);
+            avImg.alt = item.name;
+            avImg.loading = 'lazy';
+            avImg.decoding = 'async';
+            avImg.referrerPolicy = 'no-referrer';
+            avImg.addEventListener('error', () => { avImg.remove(); avBox.textContent = item.name.slice(0, 1); }, { once: true });
+            avBox.appendChild(avImg);
+          } else {
+            avBox.textContent = item.name.slice(0, 1);
+          }
+          const suffix = isWished ? ' ★' : (itemStatus.isOwned ? ' ✓' : (itemStatus.isDisabled ? ' · 禁' : ''));
+          chip.append(avBox, el('span', '', `${item.name}${suffix}`));
+          if (!itemStatus.isDisabled) {
+            chip.addEventListener('click', () => {
+              uiState.gachaGuestPreviewId = item.id;
+              uiState.gachaGuestFormPreviewId = item.defaultFormId || item.forms?.[0]?.id || '';
+              renderPhone();
+            });
+          }
+          strip.appendChild(chip);
+        });
+        showcase.appendChild(strip);
+
+        const forms = previewGuest.forms || [];
         const previewForm = forms.find(f => f.id === uiState.gachaGuestFormPreviewId)
-          || resolveGuestFormEntry(featuredGuest, featuredGuest.defaultFormId)
+          || resolveGuestFormEntry(previewGuest, previewGuest.defaultFormId)
           || forms[0];
         if (previewForm?.accentColor) showcase.style.borderColor = previewForm.accentColor;
 
         const topBar = el('div', 'xbw-p-row-wrap');
-        const statusTxt = guestStatus?.isOwned
-          ? `已同行 · 再抽折算 +${GACHA_CONFIG.dupSsrCreditReward} ${creditUnit}`
-          : `限定 SSR UP · 首抽解锁「${featuredGuest.name}⇄${featuredGuest.altName || '芙露德莉斯'}」`;
+        const allOwned = unownedGuests.length === 0;
+        const statusTxt = allOwned
+          ? `已启用全员同行 · 再抽折算 +${GACHA_CONFIG.dupSsrCreditReward} ${creditUnit}`
+          : (previewGuestStatus?.isOwned
+            ? `已同行 · 出角优先其余 ${unownedGuests.length} 位未拥有角色`
+            : `待解锁 ${unownedGuests.length}/${enabledGuests.length} · 优先抽取未拥有异域来客`);
         topBar.append(
-          el('span', 'xbw-p-pill is-gold', `${featuredGuest.rarity}`),
-          el('span', `xbw-p-pill${guestStatus?.isOwned ? ' is-ok' : ''}`, statusTxt),
+          el('span', 'xbw-p-pill is-gold', `${previewGuest.rarity}`),
+          el('span', `xbw-p-pill${previewGuestStatus?.isOwned ? ' is-ok' : ''}`, statusTxt),
         );
+        if (previewGuest.safetyTier === 'minor') {
+          topBar.appendChild(el('span', 'xbw-p-pill', '未成年保护 · 情欲锁0'));
+        }
         showcase.appendChild(topBar);
 
         const body = el('div', 'xbw-p-guest-showcase-body');
@@ -13932,7 +14453,7 @@
         if (artUrl) {
           const img = el('img');
           img.src = resolvePhoneMediaSrc(artUrl);
-          img.alt = previewForm?.name || featuredGuest.name;
+          img.alt = previewForm?.name || previewGuest.name;
           img.loading = 'lazy';
           img.decoding = 'async';
           img.referrerPolicy = 'no-referrer';
@@ -13943,21 +14464,37 @@
 
         const infoCol = el('div', 'xbw-p-guest-info');
         infoCol.append(
-          el('div', 'xbw-p-item-name', `${previewForm?.name || featuredGuest.name}${previewForm?.title ? ` · ${previewForm.title}` : ''}`),
-          el('div', 'xbw-p-muted', `${featuredGuest.element}属性 · ${featuredGuest.weapon} · ${previewForm?.power || 'SSR'}${previewForm?.height ? ` · ${previewForm.height}` : ''}`),
+          el('div', 'xbw-p-item-name', `${previewForm?.name || previewGuest.name}${previewForm?.title ? ` · ${previewForm.title}` : ''}`),
+          el('div', 'xbw-p-muted', `${previewGuest.element}属性 · ${previewGuest.weapon} · ${previewForm?.power || 'SSR'}${previewForm?.height ? ` · ${previewForm.height}` : ''}`),
           el('div', 'xbw-p-post-body', previewForm?.persona || previewForm?.identity || ''),
         );
         const switcherRow = el('div', 'xbw-p-guest-form-switch');
-        forms.forEach(f => {
-          const fp = el('button', `xbw-p-form-pill${previewForm?.id === f.id ? ' is-active' : ''}`, `${f.name} · ${f.title || f.id}`);
-          fp.type = 'button';
-          fp.dataset.formPreview = f.id;
-          fp.addEventListener('click', () => {
-            uiState.gachaGuestFormPreviewId = f.id;
-            renderPhone();
+        if (forms.length >= 2) {
+          forms.forEach(f => {
+            const fp = el('button', `xbw-p-form-pill${previewForm?.id === f.id ? ' is-active' : ''}`, `${f.name} · ${f.title || f.id}`);
+            fp.type = 'button';
+            fp.dataset.formPreview = f.id;
+            fp.addEventListener('click', () => {
+              uiState.gachaGuestFormPreviewId = f.id;
+              renderPhone();
+            });
+            switcherRow.appendChild(fp);
           });
-          switcherRow.appendChild(fp);
+        }
+        const isCurrentWished = uiState.gachaGuestWishId === previewGuest.id;
+        const wishBtnText = isCurrentWished
+          ? `★ 已定轨 UP（${Math.round(Number(GACHA_CONFIG.wishHitChance) * 100)}% 命中 · 点击取消）`
+          : (previewGuestStatus?.isOwned ? '已同行（无需定轨）' : `☆ 设为定轨 UP（${Math.round(Number(GACHA_CONFIG.wishHitChance) * 100)}% 命中）`);
+        const wishBtn = el('button', `xbw-p-guest-wish-btn${isCurrentWished ? ' is-active' : ''}`, wishBtnText);
+        wishBtn.type = 'button';
+        wishBtn.dataset.action = 'toggle-guest-wish';
+        wishBtn.dataset.guestId = previewGuest.id;
+        wishBtn.disabled = Boolean(previewGuestStatus?.isOwned && !isCurrentWished);
+        wishBtn.addEventListener('click', () => {
+          uiState.gachaGuestWishId = isCurrentWished ? '' : previewGuest.id;
+          renderPhone();
         });
+        switcherRow.appendChild(wishBtn);
         infoCol.appendChild(switcherRow);
         body.append(artWrap, infoCol);
         showcase.appendChild(body);
@@ -14028,7 +14565,7 @@
     const curRow = el('div', 'xbw-p-gacha-currencies');
     curRow.append(
       el('div', 'xbw-p-gacha-shard-pill', `💠 ${GACHA_CONFIG.currency}：${liveShards}`),
-      el('div', 'xbw-p-gacha-credit-pill', `🪙 ${creditUnit}：${liveCredits.toLocaleString('en-US')}`),
+      el('div', 'xbw-p-gacha-credit-pill', `◆ ${creditUnit}：${liveCredits.toLocaleString('en-US')}`),
       el('div', 'xbw-p-gacha-pity-pill', `保底 ${curPity}/${hardPityMax}`),
     );
     stage.appendChild(curRow);
@@ -14050,8 +14587,8 @@
     // Binary Pull Execution: 1 shard (单抽) / 10 shards (十连)
     const runPulls = async count => {
       if (uiState.gachaAnimating) return;
-      if (activePool === 'guest_limited' && guestStatus?.isDisabled) {
-        showToast('该异域来客在开场大厅已设为本局不启用，限定池处于休眠状态。', true);
+      if (activePool === 'guest_limited' && isGuestPoolSleeping) {
+        showToast('全部异域来客在开场大厅均已设为本局不启用，限定池处于休眠状态。', true);
         return;
       }
       const shardCost = computePullShardCost(count);
@@ -14074,7 +14611,9 @@
       const batch = rollResonanceBatch({
         count,
         poolMode: activePool,
-        wishRoleId: activePool === 'origin_hero' ? uiState.gachaWishRoleId : '',
+        wishRoleId: activePool === 'origin_hero'
+          ? uiState.gachaWishRoleId
+          : (activePool === 'guest_limited' ? uiState.gachaGuestWishId : ''),
       });
       if (!batch.ok) {
         showToast(batch.error || '同调失败', true);
@@ -14097,7 +14636,7 @@
 
     const c1 = computePullShardCost(1);
     const c10 = computePullShardCost(10);
-    const isGuestBlocked = activePool === 'guest_limited' && Boolean(guestStatus?.isDisabled);
+    const isGuestBlocked = activePool === 'guest_limited' && isGuestPoolSleeping;
     const pullRow = el('div', 'xbw-p-gacha-pull-grid');
     const mkPullBtn = (cls, title, sub, n) => {
       const btn = el('button', `xbw-p-icon-btn xbw-p-pull-btn ${cls}`);
@@ -14124,7 +14663,7 @@
         const left = el('div', 'xbw-p-row');
         if (result.isCreditReward) {
           const thumb = el('div', 'xbw-p-reward-thumb');
-          thumb.appendChild(makeGachaWebpIcon(result.iconUrl, result.name, '', '🪙'));
+          thumb.appendChild(makeGachaWebpIcon(result.iconUrl, result.name, '', '◆'));
           left.appendChild(thumb);
         } else {
           left.appendChild(buildAvatarNode(result.id, result.name, '', result.work || workId));
@@ -14132,7 +14671,8 @@
         const info = el('div', 'xbw-p-item-main');
         const badges = [
           pityTriggered ? `【${hardPityMax}抽保底】` : '',
-          result.isGuest ? '【双形态已解锁】' : '',
+          result.isGuest ? (result.multiForm ? '【双形态已解锁】' : '【异域来客已解锁】') : '',
+          result.isGuest && result.safetyTier === 'minor' ? '【未成年情欲锁0】' : '',
         ].filter(Boolean).join('');
         info.appendChild(el('div', 'xbw-p-item-name', `${result.name} · ${result.rarity}`));
         info.appendChild(el('div', 'xbw-p-muted', `${result.element} · ${result.weapon} · ${result.power}${badges ? ` ${badges}` : ''}`));
@@ -14267,12 +14807,18 @@
       const left = el('div', 'xbw-p-row');
       left.appendChild(buildAvatarNode(guest.id, curForm.name, 'is-sm', activeWorkId(stat)));
       const info = el('div', 'xbw-p-item-main');
-      const pairFormsTitle = mf?.forms?.length >= 2
-        ? `${guest.name || curForm.name}（双形态：${mf.forms.map(f => f.name).join(' ⇄ ')}）`
-        : `${guest.name || curForm.name}（双形态）`;
+      const isDualGuest = (mf?.forms?.length || guest.forms?.length || 0) >= 2;
+      const pairFormsTitle = isDualGuest
+        ? `${guest.name || curForm.name}（双形态：${(mf?.forms || guest.forms).map(f => f.name).join(' ⇄ ')}）`
+        : `${guest.name || curForm.name}（${curForm?.title || guest.role || '异域来客'}）`;
+      const minorNote = guest.safetyTier === 'minor' ? ' · 未成年情欲锁0' : '';
       info.append(
         el('div', 'xbw-p-item-name', `${pairFormsTitle} · ${guest.rarity}`),
-        el('div', 'xbw-p-muted', gSt.isOwned ? `当前激活形态：${curForm.name}（${curForm.title}）· ${curForm.power}` : `异域双形态限定 UP · 在限定池抽取「${guest.name}」即可解锁全部形态`),
+        el('div', 'xbw-p-muted', gSt.isOwned
+          ? `${isDualGuest ? `当前激活形态：${curForm.name}（${curForm.title}）` : `${curForm.name}（${curForm.title}）已同行`} · ${curForm.power}${minorNote}`
+          : (gSt.isDisabled
+            ? `本局未启用 · 在开场大厅恢复启用后可于限定池获取${minorNote}`
+            : `${isDualGuest ? '异域双形态限定 UP' : '异域来客限定 UP'} · 在限定池抽取「${guest.name}」即可解锁同行${minorNote}`)),
       );
       left.appendChild(info);
       row.appendChild(left);

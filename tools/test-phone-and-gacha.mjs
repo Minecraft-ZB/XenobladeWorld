@@ -947,10 +947,10 @@ async function runTests() {
   const sync0008Src = fs.readFileSync(path.join(ROOT, 'src', 'worldbook', 'system', '0008_小手机与抽卡同步.md'), 'utf8');
 
   // 1. Security & build guardrails + v0.20.3 Centralized GACHA_CONFIG / Zero Legacy Gacha Residue
-  await check('security.zeroInnerHtmlAndBuild0203GachaConfig', () => {
+  await check('security.zeroInnerHtmlAndBuild0210GachaConfig', () => {
     assert.equal(/\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\(|\beval\s*\(|new\s+Function\s*\(/.test(phoneSrc), false);
     const sb = createPhoneSandbox();
-    assert.equal(sb.phone.build, '0.20.3');
+    assert.equal(sb.phone.build, '0.21.0');
     const cfg = sb.phone.GACHA_CONFIG;
     assert.ok(cfg && Object.isFrozen(cfg), 'GACHA_CONFIG must be exported and Object.freeze()');
     assert.deepEqual({ ...cfg }, {
@@ -4043,7 +4043,7 @@ async function runTests() {
     assert.equal(poolTabEls.length, 3, 'Slim Gacha must expose 3 pure-character pool tabs');
     assert.deepEqual(
       poolTabEls.map(b => b.querySelector('span')?.textContent),
-      ['异域双形态UP', '时空结缘池', '阿尔斯特22异刃'],
+      ['异域来客UP', '时空结缘池', '阿尔斯特22异刃'],
       'Pool tab <span> labels must render non-empty Chinese pool titles',
     );
     assert.equal(
@@ -5126,25 +5126,31 @@ async function runTests() {
     }
   });
 
-  // 50. v0.20.3 Three Pure-Character Pools: 7-Work Default Pool, Cartethyia/Fleurdelys Dual-Form + +2000 Credit Dup, Disabled Dormancy & Origin Wish 55%
-  await check('v0203.threePurePools7WorkDefaultsGuestAndOriginWish', async () => {
+  // 50. v0.21.0 Three Pure-Character Pools: 9-Guest Limited Pool + Wish UP (55%) + 3 Dual-Form Showcases + All-Disabled Dormancy
+  await check('v0210.threePurePoolsNineGuestsWishUpAndOriginWish', async () => {
     const sb = createPhoneSandbox();
     sb.ctx.chat.push({ is_user: false, is_system: false, name: '系统', mes: '世界展开', variables: [{ stat_data: sb.statData }] });
-    // 1. Validate all 6 Cartethyia / Fleurdelys verified pic.91qubaobao.com WebP URLs
+    // 1. Validate all 12 guest forms (36 pic.91qubaobao.com WebP URLs: 1 avatar + 2 portraits each)
     const guestAssets = sb.phone.GUEST_GACHA_ASSETS;
-    const all6 = [
-      guestAssets.cartethyia.avatar,
-      ...guestAssets.cartethyia.portraits,
-      guestAssets.fleurdelys.avatar,
-      ...guestAssets.fleurdelys.portraits,
+    const expectedFormKeys = [
+      'cartethyia', 'fleurdelys',
+      'aemeath', 'aemeath_mecha',
+      'yeshunguang', 'yeshunguang_mingxin',
+      'yixuan', 'miyabi', 'frieren', 'amber', 'kanzaki', 'mikoto',
     ];
-    assert.equal(all6.length, 6);
-    assert.ok(all6.every(u => /^https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp$/.test(u)), 'all 6 guest WebP URLs must match pic.91qubaobao.com');
-    assert.equal(new Set(all6).size, 6, 'all 6 guest WebP URLs must be unique');
+    assert.deepEqual(Object.keys(guestAssets), expectedFormKeys, 'GUEST_GACHA_ASSETS must contain all 12 forms');
+    const all36 = expectedFormKeys.flatMap(k => [guestAssets[k].avatar, ...guestAssets[k].portraits]);
+    assert.equal(all36.length, 36);
+    assert.ok(all36.every(u => /^https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp$/.test(u)), 'all 36 guest WebP URLs must match pic.91qubaobao.com');
+    assert.equal(new Set(all36).size, 36, 'all 36 guest WebP URLs must be unique');
     assert.equal(guestAssets.cartethyia.wbProId, 1365);
-    assert.equal(guestAssets.cartethyia.wbLiteId, 1367);
-    assert.equal(guestAssets.fleurdelys.wbProId, 1366);
     assert.equal(guestAssets.fleurdelys.wbLiteId, 1368);
+    assert.equal(guestAssets.aemeath.wbProId, 1369);
+    assert.equal(guestAssets.aemeath_mecha.wbLiteId, 1372);
+    assert.equal(guestAssets.yeshunguang.wbProId, 1373);
+    assert.equal(guestAssets.yeshunguang_mingxin.wbLiteId, 1376);
+    assert.equal(guestAssets.mikoto.wbProId, 1387);
+    assert.equal(guestAssets.mikoto.wbLiteId, 1388);
 
     // 2. Default pool resolution across all 7 works + universal switching to alrest_blade
     sb.statData.持有.硬通货.起源碎片 = 100;
@@ -5165,7 +5171,7 @@ async function runTests() {
     sb.statData.世界.大版本 = 'XB3';
     assert.equal(sb.phone.normalizePoolMode('work_native'), 'guest_limited');
 
-    // 3. Pool 2: 异域双形态 UP (Cartethyia <-> Fleurdelys preview switcher + dual-form single-pull unlock + +2000 credit duplicate)
+    // 3. Pool 1: 异域来客 UP — 9-guest avatar switcher strip + dual-form showcase + 1-click wish UP
     sb.statData.世界.大版本 = 'XB2';
     sb.statData.持有.硬通货.起源碎片 = 120;
     sb.phone.syncInventoryFromMvu();
@@ -5174,37 +5180,79 @@ async function runTests() {
     const guestTabBtn = overlay.querySelector('[data-pool-mode="guest_limited"]');
     assert.ok(guestTabBtn, 'Gacha UI must render 3 pool tabs including guest_limited');
     guestTabBtn.click();
-    assert.ok(overlay.querySelector('.xbw-p-guest-showcase'), 'guest_limited pool must render Cartethyia/Fleurdelys showcase banner');
-    const previewImg1 = overlay.querySelector('.xbw-p-guest-portrait img');
-    assert.equal(previewImg1?.src, guestAssets.cartethyia.portraits[0]);
-    const fleurPill = overlay.querySelector('[data-form-preview="fleurdelys"]');
-    assert.ok(fleurPill);
-    fleurPill.click();
-    assert.equal(overlay.querySelector('.xbw-p-guest-portrait img')?.src, guestAssets.fleurdelys.portraits[0], 'clicking Fleurdelys preview pill must switch showcase portrait');
+    assert.ok(overlay.querySelector('.xbw-p-guest-showcase'), 'guest_limited pool must render showcase banner');
+    const chips = overlay.querySelectorAll('[data-guest-preview-id]');
+    assert.equal(chips.length, 9, 'guest avatar strip must render all 9 guests');
+    assert.equal(overlay.textContent.includes(String.fromCodePoint(0x1FA99)), false, 'Pool UI must not contain unsupported coin emoji');
+    assert.ok(overlay.textContent.includes('◆ 信用点'), 'Credit pill uses clear ◆ glyph');
 
-    // Roll Pool 2 UP -> unlocks single canonical ID GUEST-CHAR-CARTETHYIA-001 with all forms
-    const guestHit = sb.phone.rollSingleResonance({ poolMode: 'guest_limited', rng: () => 0.01 });
-    assert.equal(guestHit.ok, true);
-    assert.equal(guestHit.result.id, 'GUEST-CHAR-CARTETHYIA-001');
-    assert.equal(guestHit.result.isGuest, true);
-    assert.equal(guestHit.result.multiForm, true);
-    assert.equal(guestHit.result.forms.length, 2);
-    assert.ok(sb.phone.getState().gacha.ownedGuestIds.includes('GUEST-CHAR-CARTETHYIA-001'));
+    // Switch preview to Aemeath & toggle mecha form, then Mikoto (minor badge) & set wish UP
+    const aemeathChip = overlay.querySelector('[data-guest-preview-id="GUEST-CHAR-AEMEATH-001"]');
+    aemeathChip.click();
+    const mechaPill = overlay.querySelector('[data-form-preview="aemeath_mecha"]');
+    assert.ok(mechaPill, 'Aemeath showcase must render dual-form switcher pill');
+    mechaPill.click();
+    assert.equal(overlay.querySelector('.xbw-p-guest-portrait img')?.src, guestAssets.aemeath_mecha.portraits[0]);
 
-    // Pulling again when already owned converts directly to +2000 credits in MVU /持有/金钱 (ZERO bag chips/items!)
-    const moneyBeforeDup = sb.statData.持有.金钱;
-    const guestDup = sb.phone.rollSingleResonance({ poolMode: 'guest_limited', rng: () => 0.01 });
+    const mikotoChip = overlay.querySelector('[data-guest-preview-id="GUEST-CHAR-MIKOTO-001"]');
+    mikotoChip.click();
+    assert.ok(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('未成年保护'), 'Mikoto showcase displays minor protection tag');
+    assert.equal(overlay.querySelectorAll('[data-form-preview]').length, 0, 'Single-form guest omits dual-form pills');
+    const wishBtn = overlay.querySelector('[data-action="toggle-guest-wish"]');
+    assert.ok(wishBtn, 'Must render 1-click wish UP toggle button');
+    wishBtn.click();
+    assert.ok(overlay.querySelector('[data-action="toggle-guest-wish"].is-active'), 'Wish UP toggle must activate');
+
+    // Roll Pool 1 with wish UP set to Mikoto (deterministic rng hits char + wish 55%)
+    const wishSeq = (() => { const a = [0.01, 0.99, 0.1]; let i = 0; return () => a[i++ % a.length]; })();
+    const mikotoHit = sb.phone.rollSingleResonance({ poolMode: 'guest_limited', rng: wishSeq });
+    assert.equal(mikotoHit.ok, true);
+    assert.equal(mikotoHit.result.id, 'GUEST-CHAR-MIKOTO-001', 'Wish UP (55%) pulls GUEST-CHAR-MIKOTO-001');
+    assert.equal(mikotoHit.result.safetyTier, 'minor');
+    assert.equal(mikotoHit.result.multiForm, false);
+    const depMikoto = await sb.phone.deployPullToStoryAndStatusBar(mikotoHit.result, { addAsFriend: true, initialPresence: true });
+    assert.equal(sb.statData.角色状态['GUEST-CHAR-MIKOTO-001']?._情欲阶段, '不适用', 'Deployed Mikoto keeps desire stage locked');
+    assert.equal(sb.statData.角色状态['GUEST-CHAR-MIKOTO-001']?.情欲度, 0);
+
+    // Next roll cannot pull already-owned Mikoto or disabled guests -> filters disabled cleanly, converts +2000 credits once all enabled owned!
+    const sbPartial = createPhoneSandbox();
+    sbPartial.statData.持有.硬通货.起源碎片 = 50;
+    sbPartial.statData.持有.金钱 = 1000;
+    sbPartial.phone.syncInventoryFromMvu();
+    sbPartial.ctx.chatMetadata.xbw_opening_guest_v1 = {
+      'GUEST-CHAR-AEMEATH-001': { mode: 'starter' },
+      'GUEST-CHAR-CARTETHYIA-001': { mode: 'disabled' },
+      'GUEST-CHAR-YESHUNGUANG-001': { mode: 'disabled' },
+      'GUEST-CHAR-YIXUAN-001': { mode: 'disabled' },
+      'GUEST-CHAR-MIYABI-001': { mode: 'disabled' },
+      'GUEST-CHAR-FRIEREN-001': { mode: 'disabled' },
+      'GUEST-CHAR-AMBER-001': { mode: 'disabled' },
+      'GUEST-CHAR-KANZAKI-001': { mode: 'disabled' },
+      'GUEST-CHAR-MIKOTO-001': { mode: 'disabled' },
+    };
+    const guestDup = sbPartial.phone.rollSingleResonance({ poolMode: 'guest_limited', rng: () => 0.01 });
     assert.equal(guestDup.ok, true);
     assert.equal(guestDup.result.isDuplicateConversion, true);
     assert.equal(guestDup.creditReward, 2000);
     await guestDup.mvuPromise;
-    assert.equal(sb.statData.持有.金钱, moneyBeforeDup + 2000);
-    assert.deepEqual(sb.statData.持有.背包, {}, 'Duplicate guest conversion must NOT add items to 持有.背包');
+    assert.equal(sbPartial.statData.持有.金钱, 3000);
+    assert.deepEqual(sbPartial.statData.持有.背包, {}, 'Duplicate guest conversion must NOT add items to 持有.背包');
+    sbPartial.phone.destroy();
 
-    // 4. Opening 'disabled' guest -> safe dormancy without shard loss + XB1/XB3 defaults to origin_hero
+    // 4. All 9 guests 'disabled' -> safe dormancy without shard loss + XB1/XB3 defaults to origin_hero
     const sbDisabled = createPhoneSandbox();
     sbDisabled.ctx.chatMetadata.variables = { stat_data: sbDisabled.statData };
-    sbDisabled.ctx.chatMetadata.xbw_opening_guests = { 'GUEST-CHAR-CARTETHYIA-001': { mode: 'disabled' } };
+    sbDisabled.ctx.chatMetadata.xbw_opening_guest_v1 = {
+      'GUEST-CHAR-CARTETHYIA-001': { mode: 'disabled' },
+      'GUEST-CHAR-AEMEATH-001': { mode: 'disabled' },
+      'GUEST-CHAR-YESHUNGUANG-001': { mode: 'disabled' },
+      'GUEST-CHAR-YIXUAN-001': { mode: 'disabled' },
+      'GUEST-CHAR-MIYABI-001': { mode: 'disabled' },
+      'GUEST-CHAR-FRIEREN-001': { mode: 'disabled' },
+      'GUEST-CHAR-AMBER-001': { mode: 'disabled' },
+      'GUEST-CHAR-KANZAKI-001': { mode: 'disabled' },
+      'GUEST-CHAR-MIKOTO-001': { mode: 'disabled' },
+    };
     sbDisabled.statData.世界.大版本 = 'XB3';
     assert.equal(sbDisabled.phone.resolveDefaultPoolMode(), 'origin_hero', 'When guest is disabled on non-XB2 work, default pool must fall back to origin_hero');
     const shardsBeforeBlocked = sbDisabled.phone.getLiveOriginShards();
@@ -5541,9 +5589,13 @@ async function runTests() {
     };
     sb.phone.openPhone('contacts');
 
-    // 1. Secondary form check & canonical migration (no Mythra/Pneuma collateral impact)
+    // 1. Secondary form check & canonical migration across all 3 dual-form guests (no Mythra/Pneuma collateral impact)
     assert.equal(sb.phone.isSecondaryGuestFormId('GUEST-CHAR-FLEURDELYS-001'), true);
+    assert.equal(sb.phone.isSecondaryGuestFormId('GUEST-CHAR-AEMEATH-MECHA-001'), true);
+    assert.equal(sb.phone.isSecondaryGuestFormId('GUEST-CHAR-YESHUNGUANG-MINGXIN-001'), true);
     assert.equal(sb.phone.isSecondaryGuestFormId('GUEST-CHAR-CARTETHYIA-001'), false);
+    assert.equal(sb.phone.isSecondaryGuestFormId('GUEST-CHAR-AEMEATH-001'), false);
+    assert.equal(sb.phone.isSecondaryGuestFormId('GUEST-CHAR-MIKOTO-001'), false);
     assert.equal(sb.phone.isSecondaryGuestFormId('XB2-CHAR-MYTHRA-001'), false);
     assert.equal(sb.phone.isSecondaryGuestFormId('XB2-CHAR-PNEUMA-001'), false);
     assert.deepEqual(Object.keys(sb.phone.getState().contacts), ['GUEST-CHAR-CARTETHYIA-001'], 'legacy secondary guest contact must auto-merge into primary ID');
@@ -5587,6 +5639,14 @@ async function runTests() {
         relation: '并肩脱险的战友',
         meetReason: '在古拉草原时空裂缝处携手击退强敌',
       },
+      'GUEST-CHAR-AEMEATH-001': { mode: 'disabled' },
+      'GUEST-CHAR-YESHUNGUANG-001': { mode: 'disabled' },
+      'GUEST-CHAR-YIXUAN-001': { mode: 'disabled' },
+      'GUEST-CHAR-MIYABI-001': { mode: 'disabled' },
+      'GUEST-CHAR-FRIEREN-001': { mode: 'disabled' },
+      'GUEST-CHAR-AMBER-001': { mode: 'disabled' },
+      'GUEST-CHAR-KANZAKI-001': { mode: 'disabled' },
+      'GUEST-CHAR-MIKOTO-001': { mode: 'disabled' },
     };
     const openingSt = sb.phone.getOpeningGuestStatus('GUEST-CHAR-CARTETHYIA-001');
     assert.equal(openingSt.isStarter, true);
@@ -5603,7 +5663,7 @@ async function runTests() {
     await dupOnStarter.mvuPromise;
     assert.equal(sb.statData.持有.金钱, moneyBeforeDup + 2000);
 
-    // 6. Preserved in-game dual-form switch + single-session continuity
+    // 6. Preserved in-game dual-form switch + single-session continuity (Cartethyia + Aemeath + Ye Shunguang)
     sb.statData.角色状态['GUEST-CHAR-CARTETHYIA-001'] = { 显示名: '卡提希娅', 当前形态: 'cartethyia', 当前在场: true, 好感度: 68 };
     sb.phone.openPhoneToChat('dm:GUEST-CHAR-CARTETHYIA-001');
     const swRes = await sb.phone.switchCharacterForm('GUEST-CHAR-CARTETHYIA-001', 'fleurdelys');
@@ -5611,10 +5671,26 @@ async function runTests() {
     assert.equal(swRes.displayName, '芙露德莉斯');
     assert.deepEqual(Object.keys(sb.phone.getState().contacts), ['GUEST-CHAR-CARTETHYIA-001']);
     assert.equal(sb.phone.getState().chats['GUEST-CHAR-CARTETHYIA-001'].messages.length, 1);
+
+    sb.statData.角色状态['GUEST-CHAR-AEMEATH-001'] = { 显示名: '爱弥斯', 当前形态: 'aemeath', 当前在场: true, 好感度: 50 };
+    sb.phone.addContact('GUEST-CHAR-AEMEATH-001', { name: '爱弥斯', activeFormId: 'aemeath' });
+    sb.phone.openPhoneToChat('dm:GUEST-CHAR-AEMEATH-001');
+    const aemSw = await sb.phone.switchCharacterForm('GUEST-CHAR-AEMEATH-001', 'aemeath_mecha');
+    assert.equal(aemSw.ok, true);
+    assert.equal(sb.phone.getState().contacts['GUEST-CHAR-AEMEATH-001']?.name, '爱弥斯·隧者兵装');
+    assert.equal(Boolean(sb.phone.getState().contacts['GUEST-CHAR-AEMEATH-MECHA-001']), false);
+
+    sb.statData.角色状态['GUEST-CHAR-YESHUNGUANG-001'] = { 显示名: '叶瞬光', 当前形态: 'yeshunguang', 当前在场: true, 好感度: 52 };
+    sb.phone.addContact('GUEST-CHAR-YESHUNGUANG-001', { name: '叶瞬光', activeFormId: 'yeshunguang' });
+    sb.phone.openPhoneToChat('dm:GUEST-CHAR-YESHUNGUANG-001');
+    const ysgSw = await sb.phone.switchCharacterForm('GUEST-CHAR-YESHUNGUANG-001', 'yeshunguang_mingxin');
+    assert.equal(ysgSw.ok, true);
+    assert.equal(sb.phone.getState().contacts['GUEST-CHAR-YESHUNGUANG-001']?.name, '叶瞬光·明心境');
+    assert.equal(Boolean(sb.phone.getState().contacts['GUEST-CHAR-YESHUNGUANG-MINGXIN-001']), false);
     sb.phone.destroy();
   });
 
-  console.log(`\nALL ${results.length} PHONE & GACHA V0.20.3 TESTS PASSED.`);
+  console.log(`\nALL ${results.length} PHONE & GACHA V0.21.0 TESTS PASSED.`);
 }
 
 runTests().catch(err => {

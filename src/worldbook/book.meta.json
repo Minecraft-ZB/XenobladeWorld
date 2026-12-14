@@ -10,7 +10,7 @@
     "extensions": {}
   },
   "entriesIsArray": true,
-  "entryCount": 626,
+  "entryCount": 646,
   "categories": [
     "fc/chapters",
     "fc/char-lite",
@@ -2568,6 +2568,86 @@
     },
     {
       "id": 1368,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1369,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1370,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1371,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1372,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1373,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1374,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1375,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1376,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1377,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1378,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1379,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1380,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1381,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1382,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1383,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1384,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1385,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1386,
+      "category": "guest/char-lite"
+    },
+    {
+      "id": 1387,
+      "category": "guest/char-pro"
+    },
+    {
+      "id": 1388,
       "category": "guest/char-lite"
     }
   ]
