@@ -241,7 +241,8 @@ function createMockDom() {
       };
       this.listeners = {};
       this._value = '';
-      this._checked = false;
+      this.placeholder = '';
+    this._checked = false;
       this._hidden = false;
       this.scrollTop = 0;
       this.scrollHeight = 1000;
@@ -338,7 +339,7 @@ function createMockDom() {
         if (cur.listeners && cur.listeners[eventObj.type]) {
           [...cur.listeners[eventObj.type]].forEach(fn => fn(eventObj));
         }
-        cur = (eventObj.type === 'click' || eventObj.type === 'input') ? cur.parentNode : null;
+        cur = ['click', 'input', 'keydown'].includes(eventObj.type) ? cur.parentNode : null;
       }
       return true;
     }
@@ -935,6 +936,26 @@ function createPhoneSandbox({
   };
 }
 
+// Model the stable chat, metadata and message identities returned by SillyTavern.
+function mockTavernWithMessage(chatId, mvuBox) {
+  const context = { chatId, chat: [{ is_user: false, mes: '', swipe_id: 0, variables: [{}] }], chatMetadata: {} };
+  if (mvuBox) {
+    const slots = context.chat[0].variables;
+    slots[0] = { stat_data: mvuBox.stat_data };
+    Object.defineProperty(mvuBox, 'stat_data', {
+      get: () => slots[0].stat_data,
+      set: next => { slots[0].stat_data = next; },
+    });
+  }
+  return { getContext: () => context };
+}
+
+function pendingSignal() {
+  let resolve;
+  const promise = new Promise(done => { resolve = done; });
+  return { promise, resolve };
+}
+
 async function runTests() {
   const results = [];
   const check = async (name, fn) => {
@@ -947,10 +968,10 @@ async function runTests() {
   const sync0008Src = fs.readFileSync(path.join(ROOT, 'src', 'worldbook', 'system', '0008_小手机与抽卡同步.md'), 'utf8');
 
   // 1. Security & build guardrails + v0.20.3 Centralized GACHA_CONFIG / Zero Legacy Gacha Residue
-  await check('security.zeroInnerHtmlAndBuild0210GachaConfig', () => {
+  await check('security.zeroInnerHtmlAndBuild0230GachaConfig', () => {
     assert.equal(/\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\(|\beval\s*\(|new\s+Function\s*\(/.test(phoneSrc), false);
     const sb = createPhoneSandbox();
-    assert.equal(sb.phone.build, '0.21.0');
+    assert.equal(sb.phone.build, '0.23.0');
     const cfg = sb.phone.GACHA_CONFIG;
     assert.ok(cfg && Object.isFrozen(cfg), 'GACHA_CONFIG must be exported and Object.freeze()');
     assert.deepEqual({ ...cfg }, {
@@ -1165,7 +1186,7 @@ async function runTests() {
     let st = sb.phone.getState();
     assert.equal(st.pendingStorySync.length, 1);
 
-    const recalled = sb.phone.recallLastUserTurn('dm:尼娅');
+    const recalled = await sb.phone.recallLastUserTurn('dm:尼娅');
     assert.equal(recalled.ok, true);
     assert.equal(recalled.removed.length, 2);
     assert.equal(recalled.draftText, '第一句约定今晚见\n第二句记得带核心水晶');
@@ -1179,7 +1200,7 @@ async function runTests() {
     assert.equal(aiReply.added.length, 1);
     assert.equal(sb.phone.getState().pendingStorySync.length, 1);
     const { added } = sb.phone.sendOrQueueUserMessages('dm:尼娅', ['补充一句', '好的'], { quiet: true });
-    const delRes = sb.phone.batchDeleteThreadMessages('dm:尼娅', [aiReply.added[0].id, added[0].id]);
+    const delRes = await sb.phone.batchDeleteThreadMessages('dm:尼娅', [aiReply.added[0].id, added[0].id]);
     assert.equal(delRes.ok, true);
     assert.equal(delRes.removedCount, 2);
     st = sb.phone.getState();
@@ -1622,6 +1643,8 @@ async function runTests() {
       apiKey: 'sk-or-secret',
       model: 'gemini-2.5-flash',
     });
+    assert.equal(p1.apiKey, '[REDACTED]');
+    assert.equal(p2.apiKey, '[REDACTED]');
     let redacted = sb.phone.getApiSettings();
     assert.equal(redacted.customProfiles.length, 2);
     assert.equal(redacted.customApiKey, '[REDACTED]');
@@ -1701,6 +1724,470 @@ async function runTests() {
     sb.phone.destroy();
   });
 
+  await check('sync.localConsentAndEndpointIsolation', async () => {
+    const storageKey = 'xenoblade-world:phone-api:v1';
+    const extKey = 'xenoblade_world_phone_sync_v1';
+    const sharedExtensionSettings = {}, sharedGlobalVars = {};
+    const token = 'test-only-' + Date.now();
+    const url = 'https://example.invalid/one';
+    const legacy = { customApiKey: token, customApiUrl: url, syncIncludeApiKeys: true,
+      customProfiles: [{ id: 'demo', name: '测试', apiKey: token, apiUrl: url }] };
+    const calls = [];
+    const sb = createPhoneSandbox({
+      initialStorage: { [storageKey]: JSON.stringify(legacy) }, sharedExtensionSettings, sharedGlobalVars,
+      getModelList: async opts => { calls.push(opts); return ['model']; },
+    });
+    const { phone } = sb;
+    const stored = () => JSON.parse(sb.storageMap.get(storageKey));
+    assert.equal(phone.getApiSettings().syncIncludeApiKeys, false, 'legacy default true cannot stand in for consent');
+    await phone.pushGlobalConfigToHost({ force: true });
+    assert.equal(JSON.stringify([sharedExtensionSettings, sharedGlobalVars]).includes(token), false);
+    const publicCopy = phone.saveApiSettings({ ...phone.getApiSettings(), skipGachaAnimation: true });
+    assert.equal(JSON.stringify(publicCopy).includes(token), false);
+    assert.ok(stored().customApiKey === token && stored().customProfiles[0].apiKey === token);
+    const remote = sharedExtensionSettings[extKey];
+    const send = async (apiUrl, source) => {
+      remote.updatedAt = Math.max(remote.updatedAt, Date.now()) + 10000;
+      remote.apiSettings.customApiUrl = apiUrl;
+      remote.apiSettings.customSource = source;
+      remote.apiSettings.syncIncludeApiKeys = true;
+      Object.assign(remote.apiSettings.customProfiles[0], { apiUrl, source });
+      assert.equal((await phone.syncGlobalConfigFromHost({ mirrorIfNewer: false })).appliedRemote, true);
+      assert.equal(phone.getApiSettings().syncIncludeApiKeys, false);
+    };
+    await send(url + '/', 'openai');
+    assert.ok(stored().customApiKey === token && stored().customProfiles[0].apiKey === token);
+    await phone.fetchCustomModelList({ apiUrl: url + '/two' });
+    assert.ok(!calls.at(-1).key, 'model lookup on a different path must not reuse the key');
+    await send(url + '/two', 'openai');
+    assert.ok(!stored().customApiKey && !stored().customProfiles[0].apiKey);
+    phone.saveApiSettings({ ...phone.getApiSettings(), customApiKey: token });
+    await send(url + '/two', 'claude');
+    assert.ok(!stored().customApiKey);
+    sb.phone.destroy();
+  });
+
+  await check('sync.latePhoneResponsesStayOutOfTheNewChat', async () => {
+    for (const kind of ['dm', 'forum']) {
+      const sb = createPhoneSandbox();
+      const started = pendingSignal();
+      const reply = pendingSignal();
+      sb.setLlmResponder(async () => { started.resolve(); return reply.promise; });
+      sb.phone.addContact('尼娅', { name: '尼娅' });
+      const pending = kind === 'dm' ? sb.phone.requestPrivateReply('尼娅') : sb.phone.generateForumPosts({});
+      await started.promise;
+      sb.ctx.chatId = 'other-chat';
+      sb.ctx.chatMetadata = {};
+      sb.ctx.chat = [];
+      sb.emitEvent('chat_changed');
+      reply.resolve(kind === 'dm' ? '<sms>仅在旧档显示</sms><summary>跨档摘要</summary>' : '[{"title":"仅在旧档显示","content":"测试"}]');
+      await assert.rejects(pending, err => err.code === 'XBW_STALE_TARGET');
+      assert.equal(JSON.stringify([sb.phone.getState(), sb.ctx.chatMetadata]).includes('仅在旧档显示'), false);
+      assert.equal(JSON.stringify([sb.phone.getState(), sb.ctx.chatMetadata]).includes('跨档摘要'), false);
+      sb.phone.destroy();
+    }
+  });
+
+  await check('v0212.reopenWhileWaitingKeepsOneBubbleAndSummary', async () => {
+    const sb = createPhoneSandbox();
+    const started = pendingSignal();
+    const reply = pendingSignal();
+    sb.setLlmResponder(async () => { started.resolve(); return reply.promise; });
+    sb.phone.addContact('尼娅', { name: '尼娅' });
+    const pending = sb.phone.requestPrivateReply('尼娅');
+    await started.promise;
+    sb.phone.closePhone();
+    sb.phone.openPhoneToChat('dm:尼娅');
+    reply.resolve('<sms>我在港口等你。</sms><summary>约在港口集合</summary>');
+    await pending;
+    sb.phone.closePhone();
+    sb.phone.openPhoneToChat('dm:尼娅');
+    for (const state of [sb.phone.getState(),sb.ctx.chatMetadata.xbw_phone_state]) {
+      assert.equal(state.chats.尼娅.messages.filter(m => m.text === '我在港口等你。').length, 1);
+      assert.equal(state.pendingStorySync.filter(m => m.text.includes('港口集合')).length, 1);
+    }
+    sb.phone.destroy();
+  });
+
+  await check('v0212.sameNameUsesWorkUnlessExplicitId', () => {
+    const xb2 = 'XB2-CHAR-NIA-001', xb3 = 'XB3-CHAR-NIA-001';
+    const sb = createPhoneSandbox({ initialStatData: {
+      世界: { 作品ID: 'xb3', 章节号: 7 },
+      角色状态: { [xb2]: { 显示名: '尼娅', 当前在场: true }, [xb3]: { 显示名: '尼娅', 当前在场: false } },
+    } });
+    sb.win.__XBW_CONSOLE__.getMvuSnapshot = () => ({ data: { stat_data: sb.statData } });
+    delete sb.statData.角色状态.尼娅;
+    for (const id of [xb2,xb3]) sb.phone.addContact(id, { name: '尼娅' });
+    sb.ctx.chat.push({ is_user: false, mes: '<xbw_msg from="尼娅" to="玩家">王城见。</xbw_msg><xbw_msg from="XB2-CHAR-NIA-001" to="玩家">古拉见。</xbw_msg>' });
+    sb.phone.reconcileMainlineMessages();
+    const chats = sb.phone.getState().chats;
+    assert.deepEqual([...chats[xb3].messages.map(m => m.text)], ['王城见。']);
+    assert.deepEqual([...chats[xb2].messages.map(m => m.text)], ['古拉见。']);
+    sb.phone.destroy();
+  });
+
+  await check('v0212.unavailablePeersNoRequestsOrDeployment', async () => {
+    const sb = createPhoneSandbox();
+    sb.win.__XBW_CONSOLE__.getMvuSnapshot = () => ({ data: { stat_data: sb.statData } });
+    const id = 'GUEST-CHAR-FRIEREN-001';
+    sb.ctx.chatMetadata.xbw_opening_guest_v1 = { [id]: { mode: 'disabled' } };
+    sb.statData.角色状态[id] = { 显示名: '芙莉莲', 当前在场: true, 即时状态: { 随行同伴: true } };
+    assert.equal(sb.phone.addContact(id), null);
+    assert.equal(sb.phone.addContact('芙莉莲'), null);
+    assert.equal(sb.phone.getSummonedCompanions().some(m => m.id === id), false);
+    sb.phone.addContact('尼娅', { name: '尼娅' });
+    sb.statData.角色状态.尼娅.生死状态 = '已阵亡';
+    let calls = 0;
+    sb.setLlmResponder(async () => { calls++; return '<sms>不能发出</sms>'; });
+    for (const peer of ['尼娅', id]) {
+      assert.equal(sb.phone.canCharacterSendProactiveSms(peer), false);
+      assert.equal((await sb.phone.setCompanionPresence(peer, true)).ok, false);
+      assert.equal((await sb.phone.deployPullToStoryAndStatusBar({ id: peer, name: peer }, { initialPresence: true })).ok, false);
+      await assert.rejects(sb.phone.requestPrivateReply(peer), /无法联络/);
+      await sb.phone.triggerIncomingStoryMessage({ manual: true, targetRoleId: peer });
+    }
+    assert.equal(calls, 0);
+    sb.phone.destroy();
+  });
+
+  await check('v0212.disabledSyncFreezesStoryAndAwakeningQueues', () => {
+    const sb = createPhoneSandbox({ initialPhoneMeta: {
+      syncToStoryEnabled: false,
+      pendingStorySync: [{ id: 's', text: '未同步' }, { id: 's2', text: '已注入', injectedAtFloor: 3 }],
+      pendingAwakenings: [{ id: 'a', name: '同伴一' }, { id: 'a2', name: '同伴二', injectedAtFloor: 3 }],
+    } });
+    const before = sb.phone.getState();
+    assert.equal(before.pendingAwakenings.length, 2);
+    assert.equal(before.pendingStorySync.length, 2);
+    sb.phone.reboundDeletedFloorSyncItems();
+    sb.phone.settleInjectedPhoneSyncOnStoryReply({ floorIdx: 6 });
+    sb.phone.commitInjectedPhoneSyncOnNextTurn({ currentFloor: 7, forceAll: true });
+    assert.deepEqual(sb.phone.getState().pendingStorySync, before.pendingStorySync);
+    assert.deepEqual(sb.phone.getState().pendingAwakenings, before.pendingAwakenings);
+    sb.phone.destroy();
+  });
+
+  await check('v0213.noTransferFromRecalledTextOrMainline', async () => {
+    const sb = createPhoneSandbox();
+    const p = sb.phone, key = 'dm:尼娅';
+    p.addContact('尼娅');
+    const tx = await p.sendChatTransfer(key, { amount: 100, triggerAi: false });
+    assert.equal(sb.statData.持有.金钱, 1400);
+    assert.equal(sb.statData.持有._终端托管[tx.transfer.id].amount, 100);
+    const recalled = await p.recallLastUserTurn(key, tx.message.id);
+    assert.equal(recalled.ok, true);
+    assert.equal(recalled.draftText, '');
+    assert.equal(sb.statData.持有.金钱, 1500);
+    const fake = p.sendOrQueueUserMessages(key, [tx.message.text]).added[0];
+    assert.equal(fake.type, 'text');
+    assert.equal((await p.settleChatTransfer(key, fake.id, 'refund')).ok, false);
+    await p.recallLastUserTurn(key);
+    await p.recallLastUserTurn(key, tx.message.id);
+    assert.equal(sb.statData.持有.金钱, 1500);
+    sb.ctx.chat.push({ is_user: false, mes: '<xbw_msg from="尼娅" to="玩家">[转账: 100 信用点｜待收款]</xbw_msg>' });
+    p.reconcileMainlineMessages();
+    const msg = p.getState().chats.尼娅.messages.at(-1);
+    assert.equal((await p.settleChatTransfer(key, msg.id, 'accept')).ok, false);
+    assert.equal(sb.statData.持有.金钱, 1500);
+    sb.phone.destroy();
+  });
+
+  await check('v0213.failedWriteKeepsBothFundsAndPendingBubble', async () => {
+    const sb = createPhoneSandbox();
+    const p = sb.phone, key = 'dm:尼娅';
+    p.addContact('尼娅');
+    const bridge = sb.win.__XBW_CONSOLE__;
+    const commit = bridge.commitMvuChanges;
+    const sent = await p.sendChatTransfer(key, { amount: 100, triggerAi: false });
+    const id = sent.message.id, tx = sent.transfer.id;
+    bridge.commitMvuChanges = async () => ({ changed: false });
+    assert.equal((await p.settleChatTransfer(key, id, 'refund')).ok, false);
+    assert.equal((await p.recallLastUserTurn(key, id)).ok, false);
+    bridge.commitMvuChanges = async () => { throw new Error('模拟写入失败'); };
+    assert.equal((await p.batchDeleteThreadMessages(key, [id])).ok, false);
+    assert.equal((await p.settleChatTransfer(key, id, 'accept')).ok, false);
+    assert.equal(p.getState().chats.尼娅.messages[0].transfer.status, 'pending');
+    assert.equal(p.getState().transfers[tx].status, 'pending');
+    assert.equal(sb.statData.持有.金钱, 1400);
+    assert.equal(p.getState().pendingStorySync.length, 0);
+    bridge.commitMvuChanges = commit;
+    const results = await Promise.all([p.settleChatTransfer(key, id, 'refund'), p.settleChatTransfer(key, tx, 'accept')]);
+    assert.equal(results.filter(r => r.ok).length, 1);
+    assert.equal(sb.statData.持有.金钱, 1500);
+    assert.equal(sb.statData.角色状态.尼娅.金钱, 420);
+    assert.ok(!sb.statData.持有._终端托管);
+    assert.equal((await p.settleChatTransfer(key, id, 'refund')).ok, false);
+    sb.phone.destroy();
+  });
+
+  await check('v0213.walletRequiredAndIncomingConservesCurrency', async () => {
+    const sb = createPhoneSandbox();
+    const p = sb.phone;
+    p.addContact('未建档');
+    assert.equal((await p.sendChatTransfer('dm:未建档', { amount: 90, triggerAi: false })).ok, false);
+    assert.equal(sb.statData.持有.金钱, 1500);
+    p.addContact('尼娅');
+    assert.equal((await p.sendChatTransfer('dm:尼娅', { amount: 1.1, triggerAi: false })).ok, false);
+    sb.setLlmResponder(async () => '<transfer amount="7" currency="起源碎片" note="余额不足测试"/>');
+    const { added } = await p.requestPrivateReply('尼娅');
+    const id = added.find(m => m.transfer).id;
+    const npc = sb.statData.角色状态.尼娅.硬通货;
+    assert.equal(npc.起源碎片, 2);
+    assert.equal((await p.settleChatTransfer('dm:尼娅', id, 'accept')).ok, false);
+    assert.equal(npc.起源碎片, 2);
+    assert.equal(sb.statData.持有.硬通货.起源碎片, 10);
+    npc.起源碎片 = 8;
+    assert.equal((await p.settleChatTransfer('dm:尼娅', id, 'accept')).ok, true);
+    assert.equal(npc.起源碎片, 1);
+    assert.equal(sb.statData.持有.硬通货.起源碎片, 17);
+    sb.phone.destroy();
+  });
+
+  await check('v0213.groupConsentAndAtomicDissolution', async () => {
+    const sb = createPhoneSandbox({ initialPhoneMeta: { groups: { team: { id: 'team', name: '队伍', memberIds: ['尼娅','梅勒芙'], messages: [] } } } });
+    const p = sb.phone, key = 'group:team';
+    p.addContact('尼娅');
+    p.addContact('梅勒芙');
+    const send = (to, amount) => p.sendChatTransfer(key, { targetRoleId: to, amount, triggerAi: false });
+    assert.equal((await send('修尔克', 80)).ok, false);
+    const { transfer } = await send('尼娅', 80);
+    sb.setLlmResponder(async () => '<sms from="梅勒芙">我来收。{{accept_transfer}}</sms>');
+    await p.requestGroupReplies('team');
+    assert.equal(p.getState().transfers[transfer.id].status, 'pending');
+    assert.equal(sb.statData.角色状态.尼娅.金钱, 420);
+    sb.setLlmResponder(async () => '<sms from="尼娅">收到。{{accept_transfer}}</sms>');
+    await p.requestGroupReplies('team');
+    assert.equal(p.getState().transfers[transfer.id].status, 'accepted');
+    assert.equal(sb.statData.角色状态.尼娅.金钱, 500);
+    await send('尼娅', 90);
+    await send('梅勒芙', 100);
+    const g = p.getState().groups.team;
+    for (let i=0; i<125; i++) g.messages.push({ id:'history'+i, sender:'user', text:'在吗' });
+    sb.ctx.chatMetadata.xbw_phone_state.groups.team = g;
+    p.openPhoneToChat(key);
+    sb.setLlmResponder(async () => '<sms from="尼娅">我再想想。</sms>');
+    await p.requestGroupReplies('team');
+    assert.equal(p.getState().groups.team.messages.length, 120);
+    const bridge = sb.win.__XBW_CONSOLE__, commit = bridge.commitMvuChanges;
+    bridge.commitMvuChanges = async () => ({ changed: false });
+    assert.equal((await p.dissolveGroup('team')).ok, false);
+    assert.ok(p.getState().groups.team);
+    assert.equal(sb.statData.持有.金钱, 1230);
+    bridge.commitMvuChanges = commit;
+    assert.equal((await p.dissolveGroup('team')).ok, true);
+    assert.equal(p.getState().groups.team, undefined);
+    assert.equal(sb.statData.持有.金钱, 1420);
+    assert.ok(!sb.statData.持有._终端托管);
+    sb.phone.destroy();
+  });
+
+  await check('v0213.trimmedPaymentsSurviveReopenAndMissingChatMetadata', async () => {
+    const sb = createPhoneSandbox();
+    const p = sb.phone, key = 'dm:尼娅';
+    sb.win.__XBW_CONSOLE__.getMvuSnapshot = () => ({ data: { stat_data: sb.statData } });
+    p.addContact('尼娅');
+    const { transfer } = await p.sendChatTransfer(key, { amount: 100, triggerAi: false });
+    p.sendOrQueueUserMessages(key, Array.from({ length: 104 }, () => '在吗'));
+    sb.setLlmResponder(async () => '<sms>在。</sms>');
+    await p.requestPrivateReply('尼娅');
+    assert.equal(p.getState().chats.尼娅.messages.length, 100);
+    assert.ok(!p.getState().chats.尼娅.messages.some(m => m.transfer));
+    sb.ctx.chatMetadata.xbw_phone_state.transfers = {};
+    p.openPhone('messages');
+    const list = sb.doc.getElementById('xbw-phone-overlay');
+    const btn = list.querySelector('[data-xbw-pending-transfers]');
+    assert.ok(btn);
+    btn.click();
+    assert.ok(list.querySelector('[data-xbw-tx-action="refund"]'));
+    assert.equal((await p.settleChatTransfer(key, transfer.id, 'refund')).ok, true);
+    assert.equal(sb.statData.持有.金钱, 1500);
+    sb.phone.destroy();
+  });
+
+  await check('v0213.unreadTracksActualSurvivingMessages', async () => {
+    const sb = createPhoneSandbox(), p = sb.phone;
+    p.addContact('尼娅');
+    const first = '<xbw_msg from="尼娅" to="玩家">第一条</xbw_msg>';
+    sb.ctx.chat.push({ is_user: false, mes: first + '<xbw_msg from="尼娅" to="玩家">第二条</xbw_msg>' });
+    p.reconcileMainlineMessages();
+    assert.equal(p.getUnreadCount(), 2);
+    sb.ctx.chat[0].mes = first;
+    p.reconcileMainlineMessages();
+    assert.equal(p.getUnreadCount(), 1);
+    sb.ctx.chat.length = 0;
+    p.reconcileMainlineMessages();
+    assert.equal(p.getUnreadCount(), 0);
+    sb.setLlmResponder(async () => '<sms>回来了吗</sms><sms>在码头等你</sms>');
+    const { added } = await p.requestPrivateReply('尼娅');
+    assert.equal(p.getUnreadCount(), 2);
+    await p.batchDeleteThreadMessages('dm:尼娅', [added[0].id]);
+    assert.equal(p.getUnreadCount(), 1);
+    p.openPhoneToChat('dm:尼娅');
+    assert.equal(p.getUnreadCount(), 0);
+    p.closePhone(); p.openPhone('home');
+    assert.equal(p.getUnreadCount(), 0);
+    p.destroy();
+  });
+
+  await check('v0213.draftQuoteAndTransferFieldsStayInTheirOwnThread', async () => {
+    const sb = createPhoneSandbox({ initialPhoneMeta: { groups: { team: { id: 'team', name: '队伍', memberIds: ['尼娅','梅勒芙'], messages: [] } } } });
+    const p = sb.phone;
+    p.addContact('尼娅',{ initialMessage: '码头等你' });
+    p.addContact('梅勒芙');
+    p.openPhone('messages');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const input = () => overlay.querySelector('textarea.xbw-p-input');
+    const fill = (el, text) => { el.value = text; el.dispatchEvent({ type:'input' }); };
+    const click = text => overlay.querySelectorAll('button').find(b => b.textContent === text).click();
+    p.openPhoneToChat('dm:尼娅');
+    fill(input(), '只发给尼娅');
+    click('引用');
+    p.openPhoneToChat('group:team');
+    assert.equal(input().value, '');
+    assert.ok(!overlay.querySelector('.xbw-p-reply-preview'));
+    fill(input(), '发到群里的话');
+    p.openPhoneToChat('dm:梅勒芙');
+    assert.equal(input().value, '');
+    fill(input(), '只发给梅勒芙');
+    p.openPhoneTransferTo('尼娅');
+    const amount = () => overlay.querySelector('input.xbw-p-tx-amount');
+    const note = () => overlay.querySelectorAll('input').find(e => e.placeholder?.includes('备注'));
+    fill(amount(), '57');
+    fill(note(), '专属备注');
+    p.openPhoneTransferTo('梅勒芙');
+    assert.equal(amount().value, '');
+    assert.equal(note().value, '');
+    p.openPhoneTransferTo('尼娅');
+    assert.equal(amount().value, '57');
+    assert.equal(note().value, '专属备注');
+    p.closePhone();
+    p.openPhoneToChat('dm:尼娅');
+    assert.equal(input().value, '只发给尼娅');
+    assert.ok(overlay.querySelector('.xbw-p-reply-preview').textContent.includes('码头等你'));
+    click('攒发');
+    p.openPhoneToChat('group:team');
+    assert.equal(input().value, '发到群里的话');
+    p.openPhoneToChat('dm:尼娅');
+    assert.equal(input().value, '');
+    p.openPhoneToChat('dm:梅勒芙');
+    assert.equal(input().value, '只发给梅勒芙');
+    sb.ctx.chatId = 'other';
+    sb.ctx.chatMetadata = {};
+    sb.ctx.chat = [];
+    sb.emitEvent('chat_changed');
+    p.addContact('梅勒芙');
+    p.openPhoneToChat('dm:梅勒芙');
+    assert.equal(input().value, '');
+    p.destroy();
+  });
+
+  await check('v0213.guestFilterAndUserEditsSurviveFormAndRefresh', async () => {
+    const id = 'GUEST-CHAR-CARTETHYIA-001';
+    const sb = createPhoneSandbox({ profiles: [{ id, name:'卡提希娅', workId:'xb2' }] });
+    const p = sb.phone;
+    p.openPhone('contacts');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const filter = overlay.querySelector('select');
+    filter.value = 'guest'; filter.dispatchEvent({ type:'change' });
+    assert.ok(overlay.textContent.includes('卡提希娅 · 异域来客'));
+    p.addContact(id,{ name:'卡提希娅' });
+    p.openPhone('contacts');
+    const click = text => overlay.querySelectorAll('button').find(b => b.textContent === text).click();
+    click('编辑');
+    const fields = overlay.querySelectorAll('input');
+    const avatar = 'https://pic.91qubaobao.com/i/m2Dk4wOfNg51.webp';
+    fields.find(e=>e.placeholder?.includes('性格/关系')).value = '我手写的关系备注';
+    fields.find(e=>e.placeholder?.includes('自定义头像')).value = avatar;
+    click('保存修改');
+    sb.win.dispatchEvent(new sb.win.CustomEvent('xbw:form-changed', { detail: {
+      roleId: id, formId: 'fleurdelys', displayName:'芙露德莉斯', avatarUrl: 'https://pic.91qubaobao.com/i/VCIBQut43ytH.webp'
+    } }));
+    p.addContact(id,{ source:'mvu', personaNote:'不应覆盖' });
+    p.closePhone(); p.openPhone('contacts');
+    const c = p.getState().contacts[id];
+    assert.equal(c.workId, 'guest');
+    assert.equal(c.personaNote, '我手写的关系备注');
+    assert.equal(c.customAvatarUrl, avatar);
+    assert.equal(Object.keys(p.getState().contacts).length, 1);
+    p.destroy();
+  });
+
+  await check('v0213.waitingIsPerConversationAndSuppressesDuplicateRequests', async () => {
+    const sb = createPhoneSandbox(), p = sb.phone;
+    p.addContact('尼娅'); p.addContact('梅勒芙');
+    const started = pendingSignal(), reply = pendingSignal();
+    sb.setLlmResponder(async () => { started.resolve(); return reply.promise; });
+    p.openPhoneToChat('dm:尼娅');
+    const req = p.requestPrivateReply('尼娅');
+    await started.promise;
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    assert.ok(overlay.textContent.includes('正在输入'));
+    await assert.rejects(p.requestPrivateReply('尼娅'), /等待回复/);
+    p.openPhoneToChat('dm:梅勒芙');
+    assert.ok(!overlay.querySelector('.xbw-p-chat-head').textContent.includes('正在输入'));
+    const input = overlay.querySelector('textarea.xbw-p-input');
+    input.value = '正在给另一人写的信'; input.dispatchEvent({type:'input'});
+    reply.resolve('<sms>等到了。</sms>');
+    await req;
+    assert.equal(p.getState().chats.尼娅.unread, 1);
+    assert.equal(p.getState().chats.梅勒芙.draft.composerDraft, '正在给另一人写的信');
+    assert.equal(p.getState().chats.梅勒芙.messages.length, 0);
+    p.destroy();
+  });
+
+  await check('v0213.legacyBubbleWithoutDebitIsReadOnly', async () => {
+    const state = { contacts: { 尼娅: { id:'尼娅', name:'尼娅' } }, chats: { 尼娅: { unread: 2, messages: [
+      { id:'m', type:'transfer', sender:'user', text:'[转账: 50 信用点｜待收款]', transfer:{ id:'tx_old', status:'pending', fromId:'__player__', toId:'尼娅', amount:50, unit:'信用点' } }
+    ] } } };
+    const sb = createPhoneSandbox({ initialPhoneMeta:state });
+    const p = sb.phone;
+    assert.equal(p.getUnreadCount(), 0);
+    p.openPhoneToChat('dm:尼娅');
+    assert.equal(p.getState().chats.尼娅.messages[0].transfer.status, 'unverified');
+    assert.equal((await p.settleChatTransfer('dm:尼娅', 'm', 'refund')).ok, false);
+    assert.equal((await p.recallLastUserTurn('dm:尼娅','m')).draftText, '');
+    assert.equal(sb.statData.持有.金钱, 1500);
+    p.destroy();
+  });
+
+  await check('v0213.paymentGuardsAndSessionWhileWriting', async () => {
+    const sb = createPhoneSandbox(), p = sb.phone, key = 'dm:尼娅';
+    const bridge = sb.win.__XBW_CONSOLE__, commit = bridge.commitMvuChanges;
+    p.addContact('尼娅');
+    const send = () => p.sendChatTransfer(key,{amount:75,triggerAi:false});
+    const start = pendingSignal(), resume = pendingSignal();
+    bridge.commitMvuChanges = async fn => { start.resolve(); await resume.promise; return commit(fn); };
+    const a = send();
+    await start.promise;
+    p.openPhoneToChat(key);
+    assert.equal((await send()).ok, false);
+    resume.resolve();
+    const tx = await a;
+    assert.equal(tx.ok, true);
+    assert.equal(p.getState().chats.尼娅.messages.length, 1);
+    assert.equal(sb.statData.持有.金钱, 1425);
+    const hold = sb.statData.持有._终端托管[tx.transfer.id];
+    hold.amount = 10;
+    assert.equal((await p.settleChatTransfer(key, tx.message.id, 'refund')).ok, false);
+    assert.equal(sb.statData.持有.金钱, 1425);
+    hold.amount = 75;
+    assert.equal((await p.batchDeleteThreadMessages(key,[tx.message.id])).ok, true);
+    assert.equal(sb.statData.持有.金钱, 1500);
+    const ready = pendingSignal(), done = pendingSignal();
+    bridge.commitMvuChanges = async fn => { ready.resolve(); await done.promise; return commit(fn); };
+    const stale = send();
+    await ready.promise;
+    sb.ctx.chatId = 'new-test';
+    sb.ctx.chatMetadata = {};
+    sb.ctx.chat = [];
+    sb.emitEvent('chat_changed');
+    done.resolve();
+    assert.equal((await stale).ok, false);
+    assert.equal(sb.statData.持有.金钱, 1500);
+    assert.equal(Object.keys(p.getState().transfers).length, 0);
+    p.destroy();
+  });
+
   // 16. Cross-Device Host Sync (PC -> SillyTavern Server extensionSettings & globalVars -> Fresh Mobile Device)
   await check('sync.crossDeviceServerConfigPresetsAndKeyGuard', async () => {
     const sharedExt = {};
@@ -1730,6 +2217,15 @@ async function runTests() {
     // Must NEVER write API key into chatMetadata
     assert.equal(JSON.stringify(devA.ctx.chatMetadata).includes('sk-pc-synced-key'), false);
 
+    // A global-only snapshot is mirrored through this device's consent filter.
+    const mirrorExt = {};
+    const mirror = createPhoneSandbox({ sharedExtensionSettings: mirrorExt, sharedGlobalVars: structuredClone(sharedGlobal) });
+    await mirror.phone.syncGlobalConfigFromHost();
+    assert.equal(mirrorExt.xenoblade_world_phone_sync_v1.includeKeys, false);
+    assert.equal(mirrorExt.xenoblade_world_phone_sync_v1.apiSettings.customProfiles[0].apiKey, '');
+    assert.equal(mirrorExt.xenoblade_world_phone_sync_v1.apiSettings.customApiKey, '');
+    mirror.phone.destroy();
+
     // Device B (Fresh Mobile with empty localStorage, connecting to same SillyTavern server)
     const devB = createPhoneSandbox({
       viewport: { innerWidth: 390, innerHeight: 844, coarse: true, visualViewport: { width: 390, height: 740, offsetLeft: 0, offsetTop: 0 } },
@@ -1741,7 +2237,17 @@ async function runTests() {
     assert.equal(devB.phone.getPrefs().theme, 'light');
     assert.equal(devB.phone.getApiSettings().customProfiles.length, 1);
     assert.equal(devB.phone.getApiSettings().customProfiles[0].name, 'PC 主力代理');
-    assert.equal(devB.phone.getApiSettings().customProfiles[0].apiKey, '[REDACTED]');
+    assert.equal(devB.phone.getApiSettings().customProfiles[0].apiKey, '');
+    assert.equal(devB.phone.getApiSettings().customApiKey, '');
+    assert.equal(devB.phone.getApiSettings().syncIncludeApiKeys, false);
+    const devC = createPhoneSandbox({
+      initialStorage: { 'xenoblade-world:phone-api:v1': JSON.stringify({ syncIncludeApiKeys: true, keySyncConsentVersion: 1 }) },
+      sharedExtensionSettings: sharedExt, sharedGlobalVars: sharedGlobal,
+    });
+    await devC.phone.syncGlobalConfigFromHost();
+    assert.equal(devC.phone.getApiSettings().customProfiles[0].apiKey, '[REDACTED]');
+    assert.equal(devC.phone.getApiSettings().customApiKey, '[REDACTED]');
+    devC.phone.destroy();
     assert.equal(devB.phone.getActivePromptPreset().name, '自定义深度预设');
     assert.equal(devB.phone.getActivePromptPreset().temperature, 1.15);
     assert.equal(devB.phone.getActivePromptPreset().max_tokens, 4096);
@@ -2260,7 +2766,7 @@ async function runTests() {
       innerWidth: 1280,
       innerHeight: 800,
       localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
-      SillyTavern: { getContext: () => ({ chatId: 'test-console-inv', chat: [], chatMetadata: {} }) },
+      SillyTavern: mockTavernWithMessage('test-console-inv', mvuBox),
       Mvu: {
         getMvuData: () => mvuBox,
         replaceMvuData: async next => { mvuBox.stat_data = next.stat_data; return true; },
@@ -2529,7 +3035,8 @@ async function runTests() {
     assert.ok(overlay.textContent.includes('1,550 信用点'));
     assert.ok(overlay.textContent.includes('370 信用点'));
 
-    // Also verify + drawer contains 转账 tile
+    // Returning from the dedicated transfer page restores the original chat and the + drawer.
+    overlay.querySelector('.xbw-p-tx-head button[aria-label="返回"]').click();
     const plusBtn = overlay.querySelector('.xbw-p-composer-row button[aria-label="展开媒体功能"]');
     assert.ok(plusBtn);
     plusBtn.click();
@@ -2616,7 +3123,7 @@ async function runTests() {
   });
 
   // 29. v0.18.0: All 110 Canon Characters Babel-Tower Starter Loadouts (<XML>+YAML) & One-Time Auto-Hydration (No Empty Opening Nia / No Respawn)
-  await check('v0180.all110CanonStarterLoadoutsAndAutoHydration', async () => {
+  async function createStarterEnvironment() {
     const { doc } = createMockDom();
     const consoleCode = fs.readFileSync(path.join(ROOT, 'src', 'scripts', '02-XBW_Console.js'), 'utf8');
     const niaWorldbookPath = path.join(ROOT, 'src', 'worldbook', 'xb2', 'char-pro', '0006_XB2-CHAR-NIA-001_尼娅.md');
@@ -2675,7 +3182,7 @@ async function runTests() {
       innerWidth: 1280,
       innerHeight: 800,
       localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
-      SillyTavern: { getContext: () => ({ chatId: 'test-starter-loadouts', chat: [], chatMetadata: {} }) },
+      SillyTavern: mockTavernWithMessage('test-starter-loadouts', mvuBox),
       Mvu: {
         getMvuData: () => mvuBox,
         replaceMvuData: async next => { mvuBox.stat_data = next.stat_data; return true; },
@@ -2736,6 +3243,11 @@ async function runTests() {
     const con = winObj.__XBW_CONSOLE__;
     assert.ok(con && typeof con.parseWorldbookStarterLoadout === 'function');
 
+    return { con, mvuBox, statusRoot };
+  }
+
+  await check('v0180.all110CanonStarterLoadoutsAndAutoHydration', async () => {
+    const { con, mvuBox, statusRoot } = await createStarterEnvironment();
     // 1. Verify ALL 110 canon char-pro worldbook entries across all 7 works parse cleanly!
     const works = ['xb1', 'xb2', 'xb3', 'xbx', 'torna', 'fc', 'fr'];
     let totalProFiles = 0;
@@ -2802,6 +3314,94 @@ async function runTests() {
     assert.equal(hydratedWithMoney.硬通货.诺彭金币, 1);
     assert.ok(hydratedWithMoney.背包.装备.白虎双环刃, 'starter equipment must hydrate even when LLM set non-zero 金钱');
     assert.ok(hydratedWithMoney.背包.背包.古拉烤鱼便当, 'starter consumables must hydrate even when LLM set non-zero 金钱');
+  });
+
+  await check('v0215.nativeFundsAcrossSevenWorksAndGuestForms', async () => {
+    const { con } = await createStarterEnvironment();
+    const works = ['xb1', 'xb2', 'xb3', 'xbx', 'torna', 'fc', 'fr'];
+    const shared = {
+      fc: ['XB1-CHAR-SHULK-001', 'XB1-CHAR-MELIA-001'],
+      fr: ['XB3-CHAR-RIKU-001', 'XB3-CHAR-N-001', 'XB3-CHAR-Z-001'],
+      xb1: ['FC-CHAR-TYREA-001'],
+    };
+    let count = 0;
+    for (const work of [...works, 'guest']) {
+      const dir = path.join(ROOT, 'src', 'worldbook', work, 'char-pro');
+      for (const file of fs.readdirSync(dir).filter(f => f.endsWith('.md'))) {
+        const starterLoadout = con.parseWorldbookStarterLoadout(fs.readFileSync(path.join(dir, file), 'utf8'));
+        const id = file.split('_')[1];
+        const original = structuredClone(starterLoadout);
+        if (work === 'guest') assert.deepEqual(walletOf(original), [0, 0, 0, 0]);
+        for (const active of works) {
+          const record = {};
+          assert.ok(con.applyStarterLoadoutToRecord(record, { id, work, starterLoadout }, { 作品ID: active }));
+          const local = work === active || shared[active]?.includes(id);
+          assert.deepEqual(walletOf(record), local ? walletOf(original) : [0, 0, 0, 0], active + '/' + id);
+          assert.deepEqual(structuredClone(record.背包), { 装备: original.装备, 背包: original.背包, 素材: original.素材 });
+          assert.deepEqual(structuredClone(record.资产), original.资产);
+          assert.equal(record.初始装备已载入, true);
+          count++;
+        }
+        assert.deepEqual(structuredClone(starterLoadout), original, 'never mutate a shared source profile');
+      }
+    }
+    assert.equal(count, 122 * 7);
+  });
+
+  function walletOf(record) {
+    return [record.金钱, record.硬通货.诺彭金币, record.硬通货.以太结晶, record.硬通货.起源碎片];
+  }
+
+  await check('v0215.previewStoryAndGachaNeverRefillForeignWallets', async () => {
+    const { con, mvuBox } = await createStarterEnvironment();
+    const id = 'XB2-CHAR-NIA-001';
+    const guestId = 'GUEST-CHAR-FRIEREN-001';
+    const empty = [0, 0, 0, 0];
+    await con.refreshCharacterProfiles(true);
+    const nia = con.getCharacterProfile(id);
+    const s = mvuBox.stat_data;
+    s.世界.作品ID = 'xb3';
+    s.角色状态 = { [id]: { 显示名: '尼娅', 当前在场: true } };
+    const preview = con.getCharacterModels(s).find(m => m.id === id);
+    assert.deepEqual(Object.values(preview.wallet), empty);
+    assert.ok(preview.inventory.装备.length > 0);
+    assert.equal(s.角色状态[id].初始装备已载入, undefined);
+    await con.refreshCharacterProfiles(false);
+    const read = () => mvuBox.stat_data.角色状态[id];
+    assert.deepEqual(walletOf(read()), empty);
+    assert.ok(read().背包.装备.白虎双环刃 && read().背包.背包.古拉烤鱼便当);
+    mvuBox.stat_data.世界.作品ID = 'xb2';
+    read().背包 = {};
+    await con.refreshCharacterProfiles(true);
+    assert.deepEqual(walletOf(read()), empty);
+    assert.deepEqual(Object.keys(read().背包), []);
+    mvuBox.stat_data.世界.作品ID = 'xb3';
+    mvuBox.stat_data.角色状态[id] = { 金钱: 28, 硬通货: { 以太结晶: 3 } };
+    await con.refreshCharacterProfiles(true);
+    assert.deepEqual(walletOf(read()), [28, 0, 3, 0], 'keep actual receipts on first appearance');
+    assert.ok(read().背包.装备.白虎双环刃);
+
+    for (const work of ['xb3', 'xb2']) {
+      const sb = createPhoneSandbox({ initialStatData: { 世界: { 作品ID: work } } });
+      const bridge = sb.win.__XBW_CONSOLE__;
+      bridge.applyStarterLoadoutToRecord = con.applyStarterLoadoutToRecord;
+      // Simulate a stale guest template with positive amounts, including a misleading work label.
+      bridge.getCharacterProfile = key => key === guestId ? { ...nia, id: guestId, workId: work } : con.getCharacterProfile(key);
+      const pull = { id, name: '尼娅', isBondToken: true, work: 'xb2' };
+      const deploy = (p, method) => sb.phone.deployPullToStoryAndStatusBar(p, { deployMethod: method });
+      assert.ok((await deploy(pull, 'ether_dm')).ok);
+      assert.ok((await deploy({ id: guestId, name: '芙莉莲', isGuest: true }, 'standard')).ok);
+      const roles = sb.statData.角色状态;
+      assert.deepEqual(walletOf(roles[id]), work === 'xb2' ? [680, 2, 6, 1] : empty);
+      assert.deepEqual(walletOf(roles[guestId]), empty);
+      for (const key of [id, guestId]) assert.ok(roles[key].初始装备已载入 && roles[key].背包.装备.白虎双环刃);
+      roles[id].金钱 = 43;
+      roles[id].硬通货 = { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 7 };
+      roles[id].背包 = {};
+      assert.ok((await deploy(pull, 'story_foreshadow')).ok);
+      assert.deepEqual(walletOf(roles[id]), [43, 0, 0, 7]);
+      assert.deepEqual(Object.keys(roles[id].背包), []);
+    }
   });
 
   // 30. v0.17.1: Exact Screenshot Leak Root-Fix, SPreset Context-Only Bridge, Settings Scroll Preservation & Transfer Replies
@@ -3033,14 +3633,14 @@ async function runTests() {
     const unacceptedTx = await sb.phone.sendChatTransfer('dm:尼娅', { amount: 50, note: '误发待撤回', triggerAi: false });
     assert.equal(unacceptedTx.ok, true);
     assert.equal(sb.phone.getLiveCharacterBalance('__player__'), 1450);
-    const recalledTx = sb.phone.recallLastUserTurn('dm:尼娅', unacceptedTx.message.id);
+    const recalledTx = await sb.phone.recallLastUserTurn('dm:尼娅', unacceptedTx.message.id);
     assert.equal(recalledTx.ok, true);
     await new Promise(r => setTimeout(r, 15));
     assert.equal(sb.phone.getLiveCharacterBalance('__player__'), 1500);
     assert.equal(sb.phone.getState().pendingStorySync.length, pendingBeforeRecall, 'recalling pending transfer must not create story sync item');
 
     // Batch-deleting settled incoming transfer cleans up its unconsumed sync item cleanly
-    const delSettled = sb.phone.batchDeleteThreadMessages('dm:尼娅', [incTxMsg.id]);
+    const delSettled = await sb.phone.batchDeleteThreadMessages('dm:尼娅', [incTxMsg.id]);
     assert.equal(delSettled.ok, true);
     assert.equal(sb.phone.getState().pendingStorySync.filter(x => x && !x.consumed).length, 1);
 
@@ -3095,7 +3695,7 @@ async function runTests() {
     assert.ok(Array.isArray(dmRes.added[0].storySyncIds) && dmRes.added[0].storySyncIds.includes(syncItems[0].id));
 
     // Recalling the turn MUST clean up auto-generated fallback sync item via storySyncIds
-    const recalledAuto = sb.phone.recallLastUserTurn('dm:XB2-CHAR-NIA-001');
+    const recalledAuto = await sb.phone.recallLastUserTurn('dm:XB2-CHAR-NIA-001');
     assert.equal(recalledAuto.ok, true);
     assert.equal(sb.phone.getState().pendingStorySync.filter(x => x && !x.consumed).length, 0);
 
@@ -3510,7 +4110,7 @@ async function runTests() {
       innerWidth: 1280,
       innerHeight: 800,
       localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
-      SillyTavern: { getContext: () => ({ chatId: 'test-v0180-console', chat: [], chatMetadata: {} }) },
+      SillyTavern: mockTavernWithMessage('test-v0180-console', mvuBox),
       Mvu: { getMvuData: () => mvuBox, replaceMvuData: async next => { mvuBox.stat_data = next.stat_data; return true; } },
       toastr: { info: () => {}, warning: () => {}, error: () => {} },
       setTimeout: fn => { fn(); return 1; },
@@ -3571,7 +4171,7 @@ async function runTests() {
       innerWidth: 1280,
       innerHeight: 800,
       localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
-      SillyTavern: { getContext: () => ({ chatId: 'test-v0180-opening', chat: [{ is_user: false, mes: '', variables: [{}] }], chatMetadata: {} }) },
+      SillyTavern: mockTavernWithMessage('test-v0180-opening'),
       Mvu: { getMvuData: () => ({ stat_data: {} }), replaceMvuData: async () => true },
       toastr: { info: () => {}, warning: () => {}, error: () => {} },
       Event: class { constructor(t) { this.type = t; } },
@@ -3883,35 +4483,35 @@ async function runTests() {
     sb.phone.addContact('尼娅', { name: '尼娅', customAvatarUrl: 'https://pic.91qubaobao.com/i/m2Dk4wOfNg51.webp' });
     sb.phone.addContact('梅勒芙', { name: '梅勒芙' });
     const rawSt = sb.ctx.chatMetadata.xbw_phone_state;
-    rawSt.chats['尼娅'] = { unread: 2, lastActive: Date.now(), messages: [{ id: 'm1', sender: '尼娅', senderName: '尼娅', text: '在吗', time: '09:00', seqId: 1 }] };
+    rawSt.chats['尼娅'] = { unread: 2, lastActive: Date.now(), messages: [{ id: 'm1', sender: '尼娅', senderName: '尼娅', text: '在吗', time: '09:00', seqId: 1 }, { id: 'm1b', sender: '尼娅', senderName: '尼娅', text: '等你回复', time: '09:01', seqId: 2 }] };
 
-    // 1. Default openPhone() lands on Desktop Home Screen with widget + 6 symmetric app icons (gacha off by default), then 7 once enabled
+    // 1. Default openPhone() lands on Desktop with the original 3 + 4 apps, or 2 + 4 with gacha offce enabled
     sb.phone.openPhone();
     const overlay = sb.doc.getElementById('xbw-phone-overlay');
     assert.ok(overlay.querySelector('.xbw-p-shell.is-home-screen'), 'openPhone() must start on Desktop Home Screen');
     assert.ok(overlay.querySelector('.xbw-p-home-widget'), 'Home Screen must show world status widget');
     assert.equal(overlay.querySelector('.xbw-p-nav'), null, 'Home Screen must not render bottom nav');
     const defaultTiles = overlay.querySelectorAll('.xbw-p-app-tile');
-    assert.equal(defaultTiles.length, 7, 'v3.0 Default Home Screen must show 7 symmetrical app icons while gacha defaults to ON');
-    assert.deepEqual(defaultTiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '同调', '壁纸', '连接']);
-    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), '7-icon Home Screen must apply .is-seven-apps symmetrical double-row class');
-    assert.equal(overlay.querySelector('.xbw-p-app-badge')?.textContent, '2', 'Messages app icon must show unread badge');
+    assert.equal(defaultTiles.length, 7, 'v3.0 Default Home Screen must show 7 original app icons while gacha defaults to ON');
+    assert.deepEqual(defaultTiles.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['见闻坛', '委托', '同调', '消息', '通讯录', '壁纸', '设置']);
+    assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), '7-icon Home Screen must apply .is-seven-apps three apps plus four dock icons');
+    assert.equal(overlay.querySelector('.is-app-msg .xbw-p-app-badge')?.textContent, '2', 'Messages app icon must show unread badge');
 
     sb.phone.setGachaEnabled(false);
     const tilesOff = overlay.querySelectorAll('.xbw-p-app-tile');
     assert.equal(tilesOff.length, 6, 'Disabling gacha must hide 同调 and collapse cleanly to 6 core icons');
-    assert.deepEqual(tilesOff.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '壁纸', '连接']);
-    assert.equal(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), null, '6-icon Home Screen must use clean 3x2 grid');
+    assert.deepEqual(tilesOff.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['见闻坛', '委托', '消息', '通讯录', '壁纸', '设置']);
+    assert.equal(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), null, '6-icon Home Screen must use centered pair and four fixed dock icons');
 
     sb.phone.setGachaEnabled(true);
     const tiles = overlay.querySelectorAll('.xbw-p-app-tile');
-    assert.equal(tiles.length, 7, 'Re-enabling gacha must restore 7 symmetrical icons');
+    assert.equal(tiles.length, 7, 'Re-enabling gacha must restore 7 original icons');
 
-    // 2. Launch 壁纸 app -> lightweight Home gesture bar (.xbw-p-nav.is-home-bar) & top ⌂ 桌面 button -> click returns Home
+    // 2. Launch 壁纸 app -> lightweight Home gesture bar (.xbw-p-nav.is-home-bar) & top Home button -> click returns Home
     tiles.find(t => t.dataset.appId === 'wallpaper').click();
     assert.ok(overlay.querySelector('.xbw-p-wall-editor'), 'clicking 壁纸 tile must open wallpaper editor');
     assert.ok(overlay.querySelector('.xbw-p-nav.is-home-bar'), 'inside app must show lightweight Home gesture bar');
-    assert.ok(overlay.querySelector('.xbw-p-icon-btn.is-home-btn'), 'inside app statusbar must show ⌂ 桌面 button');
+    assert.ok(overlay.querySelector('.xbw-p-icon-btn.is-home-btn'), 'inside app statusbar must show Home button');
     overlay.querySelector('.xbw-p-home-pill').click();
     assert.ok(overlay.querySelector('.xbw-p-shell.is-home-screen'), 'Home gesture pill must return to Home Screen');
 
@@ -4257,7 +4857,7 @@ async function runTests() {
       Date: MockDate,
       navigator: {},
       localStorage: { getItem: () => null, setItem: () => {}, removeItem: () => {} },
-      SillyTavern: { getContext: () => ({ chatId: 'test-media-38', chat: [], chatMetadata: {} }) },
+      SillyTavern: mockTavernWithMessage('test-media-38', mvuBox),
       Mvu: { getMvuData: () => mvuBox, replaceMvuData: async next => { mvuBox.stat_data = next.stat_data; return true; } },
       toastr: { info: () => {}, warning: () => {}, error: () => {} },
       setTimeout,
@@ -4518,12 +5118,12 @@ async function runTests() {
     assert.equal(sb.phone.getState().gacha.commonBlades, undefined, 'Legacy commonBlades must be pruned cleanly during normalization');
     assert.equal(sb.phone.getState().gacha.starlightCores, undefined, 'Legacy starlightCores must be pruned cleanly');
 
-    // Home screen shows 7 symmetrical tiles (.is-seven-apps) and opens Gacha Altar directly
+    // Home screen shows 7 original tiles (.is-seven-apps) and opens Gacha Altar directly
     sb.phone.openPhone('home');
     const overlay = sb.doc.getElementById('xbw-phone-overlay');
     const tilesOn = overlay.querySelectorAll('.xbw-p-app-tile');
     assert.equal(tilesOn.length, 7);
-    assert.deepEqual(tilesOn.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '同调', '壁纸', '连接']);
+    assert.deepEqual(tilesOn.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['见闻坛', '委托', '同调', '消息', '通讯录', '壁纸', '设置']);
     assert.ok(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'));
     assert.ok(overlay.querySelector('.xbw-p-home-widget')?.textContent.includes('起源碎片'));
 
@@ -4531,7 +5131,7 @@ async function runTests() {
     assert.ok(overlay.querySelector('.xbw-p-gacha-stage'), 'Gacha altar opens immediately by default');
     assert.equal(overlay.querySelectorAll('.xbw-p-gacha-subtab').length, 3);
 
-    // Toggle OFF in 连接 settings -> immediately hides 同调 (collapsing to 6 symmetrical icons) & preserves gacha save intact
+    // Toggle OFF in 连接 settings -> immediately hides 同调 (collapsing to 6 original icons) & preserves gacha save intact
     sb.phone.openPhone('settings');
     const setText = overlay.textContent;
     assert.ok(setText.includes('核心同调（抽卡功能）'));
@@ -4544,7 +5144,7 @@ async function runTests() {
     sb.phone.openPhone('home');
     const homeTilesOff = overlay.querySelectorAll('.xbw-p-app-tile');
     assert.equal(homeTilesOff.length, 6);
-    assert.deepEqual(homeTilesOff.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['消息', '通讯录', '见闻坛', '委托', '壁纸', '连接']);
+    assert.deepEqual(homeTilesOff.map(t => t.querySelector('.xbw-p-app-label')?.textContent), ['见闻坛', '委托', '消息', '通讯录', '壁纸', '设置']);
     assert.equal(overlay.querySelector('.xbw-p-app-tile.is-app-gacha'), null);
     assert.equal(overlay.querySelector('.xbw-p-app-grid.is-seven-apps'), null);
     const homeWidgetText = overlay.querySelector('.xbw-p-home-widget')?.textContent || '';
@@ -4564,7 +5164,7 @@ async function runTests() {
     sb.ctx.chatMetadata.xbw_phone_state.chats['尼娅'] = {
       unread: 2,
       lastActive: Date.now(),
-      messages: [{ id: 'u1', sender: '尼娅', senderName: '尼娅', text: '嗨', time: '09:00', seqId: 1 }],
+      messages: [{ id: 'u1', sender: '尼娅', senderName: '尼娅', text: '嗨', time: '09:00', seqId: 1 }, { id: 'u1b', sender: '尼娅', senderName: '尼娅', text: '等你回复', time: '09:01', seqId: 2 }],
     };
     sb.phone.openPhone('home');
     sb.phone.closePhone();
@@ -4761,11 +5361,11 @@ async function runTests() {
     assert.equal(sb.phone.isStoryGenerating(), true);
     assert.ok(overlay.querySelector('.xbw-p-gen-lock-banner'), 'Must render generation lock banner');
 
-    const recallBlocked = sb.phone.recallLastUserTurn('dm:尼娅');
+    const recallBlocked = await sb.phone.recallLastUserTurn('dm:尼娅');
     assert.equal(recallBlocked.ok, false);
     assert.equal(recallBlocked.blocked, true, 'Recall must be blocked during story generation');
 
-    const delBlocked = sb.phone.batchDeleteThreadMessages('dm:尼娅', [sb.phone.getState().chats['尼娅'].messages[0].id]);
+    const delBlocked = await sb.phone.batchDeleteThreadMessages('dm:尼娅', [sb.phone.getState().chats['尼娅'].messages[0].id]);
     assert.equal(delBlocked.ok, false);
     assert.equal(delBlocked.blocked, true, 'Batch delete must be blocked during story generation');
 
@@ -4842,6 +5442,1133 @@ async function runTests() {
     assert.equal(finalAccept.status, 'accepted');
     assert.equal(sb.statData.持有.金钱, 1560, '1500 - 120 outgoing + 180 accepted = 1560');
     sb.phone.destroy();
+  });
+
+  function mailTest(rules = {}) {
+    const sb = createPhoneSandbox({ initialChat: [], initialPhoneMeta: { incomingRules: rules } });
+    const p = sb.phone;
+    p.openPhone('home');
+    sb.ctx.chat = [];
+    sb.statData.世界 = { ...sb.statData.世界, 模式: '主线', 时间点: '0001-01-01 14:00' };
+    sb.statData.角色状态 = {};
+    for (const name of ['尼娅', '梅勒芙']) {
+      sb.statData.角色状态[name] = { 显示名: name, 当前在场: false, 生死状态: '存活', 好感度: 80 };
+      p.addContact(name, { name });
+    }
+    sb.ctx.chatMetadata.variables = { stat_data: sb.statData };
+    const post = mes => {
+      sb.ctx.chat.push({ mes, name: '旁白', is_user: false, is_system: false, variables: [{ stat_data: sb.statData }] });
+      sb.emitEvent('message_received');
+    };
+    const flush = async (delay = 1800) => {
+      for (const rec of sb.trackedTimeouts.slice()) {
+        if (rec.ms !== delay || rec.cleared || rec.fired) continue;
+        rec.fired = true;
+        clearTimeout(rec.realId);
+        rec.fn(...rec.args);
+      }
+      await new Promise(resolve => setTimeout(resolve, 8));
+    };
+    sb.setLlmResponder(async () => '<sms>明早记得在古拉等我。</sms><summary>古拉码头碰面</summary>');
+    return { sb, p, post, flush, done: () => p.destroy() };
+  }
+
+  await check('v0223.automaticMailIsIdempotentAndFollowsEdits', async () => {
+    const { sb, p, post, flush, done } = mailTest({ onlySelected: true, allow: ['尼娅'] });
+    post('古拉的码头亮起了灯。');
+    sb.emitEvent('message_received');
+    await flush();
+    assert.equal(sb.llmCalls.length, 1);
+    assert.equal(p.getState().chats['尼娅'].messages.length, 1);
+    assert.equal(p.getState().chats['尼娅'].memory.entries[0].text, '古拉码头碰面');
+    assert.equal(p.getUnreadCount(), 1);
+    assert.equal(p.getState().pendingStorySync.length, 1);
+    sb.emitEvent('message_received');
+    await flush();
+    assert.equal(sb.llmCalls.length, 1);
+    sb.ctx.chat[0].mes = '你决定在旅馆过夜。';
+    sb.emitEvent('message_edited');
+    const after = p.getState();
+    assert.equal(after.chats['尼娅'].messages.length, 0);
+    assert.equal(after.chats['尼娅'].memory.entries.length, 0);
+    assert.equal(after.pendingStorySync.length, 0);
+    assert.equal(p.getUnreadCount(), 0);
+    sb.ctx.chat.pop();
+    sb.emitEvent('message_deleted');
+    post('古拉的码头亮起了灯。');
+    await flush();
+    assert.equal(sb.llmCalls.length, 2);
+    assert.equal(p.getUnreadCount(), 1);
+    done();
+  });
+
+  await check('v0223.quietHoursChanceFiltersAndCooldown', async () => {
+    const { sb, p, post, flush, done } = mailTest({ quiet: true, start: 22, end: 7, interval: 2, cooldown: 2, block: ['梅勒芙'] });
+    sb.statData.世界.时间点 = '0001-01-01 23:45';
+    post('熄灯。'); await flush();
+    sb.statData.世界.时间点 = '0001-01-02 06:59';
+    post('窗外还没有天亮。'); await flush();
+    assert.equal(sb.llmCalls.length, 0);
+    assert.match(p.getState().incomingHistory.at(-1).label, /免打扰/);
+    sb.statData.世界.时间点 = '0001-01-02 07:00';
+    sb.ctx.chat.push({ is_user: true, mes: '我起床。' }, { is_system: true, mes: '帮手提示' });
+    post('清晨。'); await flush();
+    assert.equal(sb.llmCalls.length, 0);
+    post('下了楼。'); await flush();
+    assert.equal(sb.llmCalls.length, 1);
+    assert.equal(p.getState().incomingHistory.at(-1).targetId, '尼娅');
+    for (const mes of ['沿栈道走。', '夕阳下山。']) { post(mes); await flush(); }
+    assert.equal(sb.llmCalls.length, 1);
+    assert.match(p.getState().incomingHistory.at(-1).label, /冷却/);
+    for (const mes of ['遇见旅人。', '旅人告别。']) { post(mes); await flush(); }
+    assert.equal(sb.llmCalls.length, 2);
+    done();
+    const zero = mailTest({ chance: 0 });
+    zero.post('雨停了。'); await zero.flush();
+    assert.equal(zero.sb.llmCalls.length, 0);
+    assert.ok((await zero.p.triggerIncomingStoryMessage({ manual: true })).added.length);
+    zero.done();
+  });
+
+  await check('v0223.directedMailSerializesAndInlineSuppressesRandom', async () => {
+    const { sb, p, post, flush, done } = mailTest();
+    post('<xbw_call char="尼娅" intent="问药草"/><xbw_call char="梅勒芙" intent="谈巡逻"/><xbw_call char="尼娅" intent="问药草"/>篝火熄灭。');
+    p.reconcileMainlineMessages();
+    await flush(350); await flush();
+    assert.equal(sb.llmCalls.length, 2);
+    assert.equal(p.getState().chats['尼娅'].messages.length, 1);
+    assert.equal(p.getState().chats['梅勒芙'].messages.length, 1);
+    p.reconcileMainlineMessages(); await flush(350);
+    post('<xbw_msg from="尼娅" to="玩家">现在就来。</xbw_msg>晨钟响了。'); await flush();
+    assert.equal(sb.llmCalls.length, 2);
+    assert.equal(p.getUnreadCount(), 3);
+    done();
+  });
+
+  await check('v0223.oldTimerAndInFlightReplyCannotResurface', async () => {
+    const { sb, p, post, flush, done } = mailTest();
+    post('云海起雾。');
+    sb.ctx.chat[0].mes = '云海放晴。';
+    sb.emitEvent('message_swiped');
+    await flush();
+    assert.equal(sb.llmCalls.length, 0);
+    const reply = pendingSignal();
+    sb.setLlmResponder(async () => reply.promise);
+    post('山路通了。'); await flush();
+    assert.equal(sb.llmCalls.length, 1);
+    sb.ctx.chat.pop(); sb.emitEvent('message_deleted');
+    reply.resolve('<sms>过时的消息</sms><summary>过时的摘要</summary>');
+    await flush();
+    assert.equal(JSON.stringify(p.getState()).includes('过时的'), false);
+    assert.equal(p.getUnreadCount(), 0);
+    post('港口传来哨声。');
+    sb.ctx.chatId = 'another';
+    sb.ctx.chatMetadata = {};
+    sb.emitEvent('chat_changed');
+    await flush();
+    assert.equal(sb.llmCalls.length, 1);
+    done();
+  });
+
+  await check('v0223.onlyCurrentFailedMailCanBeRetried', async () => {
+    const { sb, p, post, flush, done } = mailTest({ onlySelected: true, allow: ['尼娅'] });
+    sb.setLlmResponder(async () => { throw new Error('network offline'); });
+    post('傍晚的钟声。'); await flush();
+    assert.equal(p.getState().incomingHistory.at(-1).status, 'failed');
+    assert.equal(p.getUnreadCount(), 0);
+    sb.setLlmResponder(async () => '<sms>我这里刚接上信号。</sms>');
+    p.openPhone('settings');
+    const retry = sb.doc.querySelector('button[aria-label="重试尼娅的来信"]');
+    assert.ok(retry);
+    retry.click(); retry.click();
+    await flush(0);
+    assert.equal(sb.llmCalls.length, 2);
+    assert.equal(p.getState().incomingHistory.length, 1);
+    assert.equal(p.getState().incomingHistory.at(-1).status, 'sent');
+    assert.equal(p.getUnreadCount(), 1);
+    done();
+  });
+
+  await check('v0223.threadMemoryIsolationSplitHistoryPauseAndEdit', async () => {
+    const { p, sb, first, press, write, key } = openChatTest();
+    const prompts = [];
+    sb.setLlmResponder(async ({ user_input, system_prompt }) => {
+      prompts.push(system_prompt + '\n' + user_input);
+      return '<sms from="尼娅">我带上了。</sms>';
+    });
+    press('更多聊天操作'); press('聊天记忆'); press('添加记忆');
+    write(first('.xbw-p-memo-text'), '秘密码头星标');
+    press('保存记忆');
+    assert.equal(p.getState().chats['尼娅'].memory.entries.length, 1);
+    p.updateActivePromptPreset(draft => { draft.sendHistoryAsTurns = true; });
+    await p.requestPrivateReply('尼娅');
+    await p.requestPrivateReply('焰');
+    await p.requestGroupReplies('crew');
+    assert.ok(prompts[0].includes('秘密码头星标'));
+    assert.ok(!prompts[1].includes('秘密码头星标') && !prompts[2].includes('秘密码头星标'));
+    p.openPhoneToChat(key);
+    press('更多聊天操作'); press('聊天记忆'); press('编辑');
+    write(first('.xbw-p-memo-text'), '新的会合点');
+    press('保存记忆'); press('暂停记忆');
+    await p.requestPrivateReply('尼娅');
+    assert.ok(!prompts.at(-1).includes('新的会合点'));
+    p.openPhoneToChat(key);
+    press('更多聊天操作'); press('聊天记忆'); press('启用记忆');
+    p.updateActivePromptPreset(draft => { draft.sendHistoryAsTurns = false; });
+    await p.requestPrivateReply('尼娅');
+    assert.ok(prompts.at(-1).includes('新的会合点'));
+    assert.ok(!prompts.at(-1).includes('秘密码头星标'));
+    p.destroy();
+  });
+
+  await check('v0223.oldGroupExcerptsAreLocalBoundedAndRemovable', async () => {
+    const { p, sb, press } = openChatTest();
+    p.openPhoneToChat('group:crew');
+    const lines = Array.from({ length: 36 }, (_, i) => '古拉小队独有' + i + '号');
+    for (const line of lines) p.sendOrQueueUserMessages('group:crew', [line]);
+    press('更多聊天操作'); press('聊天记忆'); press('重整旧聊'); press('确认重整');
+    const group = p.getState().groups.crew;
+    assert.equal(group.memory.entries.length, 6);
+    assert.equal(sb.llmCalls.length, 0);
+    const prompts = [];
+    sb.setLlmResponder(async ({ user_input, system_prompt }) => {
+      prompts.push(system_prompt + '\n' + user_input);
+      return '<sms from="尼娅">早点回来。</sms><summary>今晚值班</summary>';
+    });
+    await p.requestGroupReplies('crew');
+    assert.ok(prompts[0].includes('古拉小队独有0号'));
+    assert.ok(p.getState().groups.crew.memory.entries.some(e => e.text === '今晚值班'));
+    await p.requestPrivateReply('尼娅');
+    assert.ok(!prompts[1].includes('古拉小队独有0号'));
+    assert.ok((await p.batchDeleteThreadMessages('group:crew', [group.messages[0].id])).ok);
+    assert.equal(JSON.stringify(p.getState().groups.crew.memory).includes('古拉小队独有0号'), false);
+    p.openPhoneToChat('group:crew');
+    press('更多聊天操作'); press('聊天记忆'); press('清空并暂停'); press('确认清空');
+    assert.equal(p.getState().groups.crew.memory.entries.length, 0);
+    assert.equal(p.getState().groups.crew.memory.enabled, false);
+    assert.equal(p.getState().groups.crew.messages.length, 36);
+    p.destroy();
+  });
+
+  function feedTest(initialPhoneMeta) {
+    const sb = createPhoneSandbox({ initialPhoneMeta });
+    const p = sb.phone;
+    p.openPhone('forum');
+    const root = sb.doc.getElementById('xbw-phone-overlay');
+    const one = selector => root.querySelector(selector);
+    function press(label) {
+      const b = root.querySelectorAll('button').find(n => n.getAttribute('aria-label') === label || n.textContent === label);
+      assert.ok(b, 'missing feed control ' + label);
+      b.click();
+    }
+    function write(selector, text) {
+      const n = one(selector);
+      assert.ok(n, selector);
+      n.value = text;
+      n.dispatchEvent({ type: 'input', target: n });
+    }
+    return { sb, p, root, one, press, write };
+  }
+
+  await check('v0224.feedBrowseLikeAndSyncOnce', () => {
+    const { p, one, root, press, write } = feedTest();
+    const post = p.getState().forum.posts[0];
+    press('点赞');
+    assert.equal(p.getState().forum.posts[0].likes, post.likes + 1);
+    press('点赞');
+    assert.equal(p.getState().forum.posts[0].likes, post.likes);
+    press('记入正文线索'); press('记入正文线索');
+    assert.equal(p.getState().pendingStorySync.length, 1);
+    press('热门');
+    assert.equal(one('.xbw-p-feed-card').dataset.feedId, 'seed-xb2-2');
+    write('.xbw-p-feed-search input', '烤鱼摊');
+    assert.equal(root.querySelectorAll('.xbw-p-feed-card').length, 1);
+    assert.equal(one('.xbw-p-feed-card').dataset.feedId, post.id);
+    one('.xbw-p-feed-scroll').scrollTop = 136;
+    press('查看评论');
+    press('返回列表');
+    assert.equal(one('.xbw-p-feed-scroll').scrollTop, 136);
+    assert.equal(one('.xbw-p-feed-search input').value, '烤鱼摊');
+    p.destroy();
+  });
+
+  await check('v0224.savedPostMomentAndCommissionDraftsAreSeparate', () => {
+    const { p, sb, press, write } = feedTest();
+    press('发帖');
+    write('.xbw-p-feed-form input', '想找一张旧航线图');
+    write('.xbw-p-feed-form textarea', '有人从码头过来吗？');
+    press('酒馆闲聊'); press('返回列表'); press('朋友圈'); press('发动态');
+    write('.xbw-p-feed-form textarea', '今天吃了新烤的面包。');
+    write('input[aria-label="地点（默认当前位置）"]', '旅店');
+    write('input[aria-label="文字配图（可选）"]', '窗前放着刚出炉的面包。');
+    p.openPhone('bounties');
+    press('+ 发布悬赏');
+    write('input[aria-label="委托标题"]', '找回装货清单');
+    write('textarea[aria-label="委托背景与目标"]', '在仓库里找找。');
+    const snapshot = JSON.parse(JSON.stringify(sb.ctx.chatMetadata.xbw_phone_state));
+    p.destroy();
+    const fresh = feedTest(snapshot);
+    fresh.press('发帖');
+    assert.equal(fresh.one('.xbw-p-feed-form input').value, '想找一张旧航线图');
+    assert.equal(fresh.one('.xbw-p-feed-form textarea').value, '有人从码头过来吗？');
+    fresh.press('返回列表'); fresh.press('朋友圈'); fresh.press('发动态');
+    assert.equal(fresh.one('.xbw-p-feed-form textarea').value, '今天吃了新烤的面包。');
+    fresh.press('发布动态');
+    const item = fresh.p.getState().moments.items[0];
+    assert.equal(item.location, '旅店');
+    assert.equal(item.photo.desc, '窗前放着刚出炉的面包。');
+    assert.equal(fresh.sb.llmCalls.length, 0);
+    fresh.p.openPhone('bounties');
+    fresh.press('继续草稿');
+    assert.equal(fresh.one('input[aria-label="委托标题"]').value, '找回装货清单');
+    fresh.press('放入委托池');
+    assert.equal(fresh.p.getState().bounties.pool[0].title, '找回装货清单');
+    fresh.write('.xbw-p-commission-list input', '装货清单');
+    assert.equal(fresh.root.querySelectorAll('[data-bounty-id]').filter(n => !n.hidden).length, 1);
+    fresh.p.destroy();
+  });
+
+  await check('v0224.targetedRepliesStayWithTheirOriginalPost', () => {
+    const { p, press, write, one } = feedTest();
+    press('刷新设置'); press('评论后自动等回复'); press('发布后自动等回复'); press('刷新设置');
+    press('查看评论'); press('回复普通诺彭商贩');
+    write('.xbw-p-feed-composer textarea', '烤鱼摊后来修好了吗？');
+    press('返回列表'); press('热门'); press('查看评论');
+    assert.equal(one('.xbw-p-feed-composer textarea').value, '');
+    press('返回列表'); press('最新'); press('查看评论');
+    assert.equal(one('.xbw-p-feed-composer textarea').value, '烤鱼摊后来修好了吗？');
+    press('发送评论');
+    const comment = p.getState().forum.posts[0].comments.at(-1);
+    assert.equal(comment.replyTo.author, '普通诺彭商贩');
+    assert.equal(comment.roleId, '__player__');
+    assert.equal(one('.xbw-p-feed-composer textarea').value, '');
+    press('返回列表'); press('参与'); press('发帖');
+    write('.xbw-p-feed-form input', '寻找驳船');
+    write('.xbw-p-feed-form textarea', '有没有人见过？');
+    press('发布帖子');
+    assert.equal(p.getState().forum.posts[0].title, '寻找驳船');
+    assert.equal(p.getState().forum.posts[0].isPlayer, true);
+    p.destroy();
+  });
+
+  await check('v0224.removedStoryDiscussionDropsUnsentHintAndLateResponse', async () => {
+    const { sb, p, press } = feedTest();
+    const seed = '<xbw_forum_seed topic="下雨了">东门的路没法走。</xbw_forum_seed>';
+    sb.ctx.chat.push({ is_user: false, mes: seed });
+    sb.emitEvent('message_received');
+    const post = p.getState().forum.posts[0];
+    assert.ok(post.fromStorySeed);
+    press('记入正文线索');
+    const started = pendingSignal(), reply = pendingSignal();
+    sb.setLlmResponder(async () => { started.resolve(); return reply.promise; });
+    const pending = p.requestForumPostComments(post.id);
+    await started.promise;
+    await assert.rejects(p.requestForumPostComments(post.id), /正在刷新/);
+    sb.ctx.chat[0].mes = '东门晴天。';
+    sb.emitEvent('message_edited');
+    reply.resolve('{"comments":[{"author":"冒险者","text":"过时的留言"}]}');
+    await assert.rejects(pending, e => e.code === 'XBW_STALE_TARGET');
+    assert.equal(p.getState().pendingStorySync.length, 0);
+    assert.ok(!JSON.stringify(p.getState()).includes('过时的留言'));
+    sb.ctx.chat[0].mes = seed;
+    sb.emitEvent('message_swiped');
+    assert.equal(p.getState().forum.posts.filter(it => it.fromStorySeed).length, 1);
+    p.destroy();
+  });
+
+  await check('v0224.workAndSaveIsolation', async () => {
+    const { sb, p, press, write } = feedTest();
+    press('点赞'); press('发帖'); write('.xbw-p-feed-form input', '古拉私有草稿');
+    press('返回列表');
+    const started = pendingSignal(), reply = pendingSignal();
+    sb.setLlmResponder(async () => { started.resolve(); return reply.promise; });
+    const refresh = p.generateForumPosts();
+    await started.promise;
+    sb.statData.世界.大版本 = 'XB1';
+    p.openPhone('forum');
+    reply.resolve('{"posts":[{"title":"旧作品帖子","body":"不应出现"}]}');
+    await assert.rejects(refresh, err => err.code === 'XBW_STALE_TARGET');
+    assert.equal(p.getState().forum.workId, 'xb1');
+    assert.ok(!JSON.stringify(p.getState()).includes('旧作品帖子'));
+    sb.statData.世界.大版本 = 'XB2';
+    p.openPhone('forum');
+    assert.equal(p.getState().forum.posts[0].playerLiked, true);
+    sb.ctx.chatId = 'other-chat';
+    sb.ctx.chatMetadata = {};
+    sb.emitEvent('chat_changed');
+    assert.ok(!JSON.stringify(p.getState()).includes('古拉私有草稿'));
+    p.destroy();
+  });
+
+  await check('v0224.invalidCompanionCannotBorrowAnotherAvatar', async () => {
+    const { p, sb } = feedTest();
+    p.addContact('尼娅', { name: '尼娅' });
+    sb.setLlmResponder(async () => JSON.stringify({ moments: [
+      { roleId: 'XB2-CHAR-MYTHRA-001', authorName: '光', text: '不应由别人代发' },
+      { roleId: '不存在的同伴', text: '不在候选名单' },
+      { roleId: '尼娅', authorName: '其他人', text: '到了吗？', comments: [
+        { roleId: '陌生人', author: '陌生人', text: '非法留言' },
+      ] },
+    ] }));
+    const added = await p.generateCompanionMoments();
+    assert.equal(added.length, 1);
+    assert.equal(added[0].authorName, '尼娅');
+    assert.equal(added[0].comments.length, 0);
+    p.destroy();
+  });
+
+  await check('v0225.transferInputReviewAndExplicitGroupRecipient', () => {
+    const { sb, p, root, first, press, write } = openChatTest();
+    p.openPhoneToChat('group:crew');
+    press('展开媒体功能');
+    root.querySelectorAll('button').find(b => b.textContent.includes('转账')).click();
+    const select = first('select[aria-label="选择收款人"]');
+    const next = () => first('.xbw-p-tx-next');
+    const amount = () => first('input.xbw-p-tx-amount');
+    assert.ok(select);
+    write(amount(), '100');
+    assert.equal(next().disabled, true);
+    select.value = '尼娅';
+    select.dispatchEvent({ type: 'change' });
+    assert.equal(next().disabled, false);
+    for (const bad of ['0', '-1', '1.2', '1e3', '1,2', '1501', '1000000000']) {
+      write(amount(), bad);
+      assert.equal(next().disabled, true, bad);
+    }
+    write(amount(), '1500');
+    assert.ok(root.textContent.includes('转后剩余 0 信用点'));
+    press('诺彭金币');
+    assert.equal(amount().value, '');
+    press('2 诺彭金币');
+    write(first('input[aria-label="转账备注"]'), '古拉|船票');
+    press('核对转账');
+    assert.ok(root.textContent.includes('转给 尼娅') && root.textContent.includes('古拉 船票'));
+    const hold = first('.is-hold');
+    hold.dispatchEvent({ type: 'pointerdown', button: 0, pointerId: 1 });
+    hold.dispatchEvent({ type: 'pointerup' });
+    hold.dispatchEvent({ type: 'click', detail: 1 });
+    press('返回修改');
+    assert.equal(amount().value, '2');
+    assert.equal(sb.statData.持有.硬通货.诺彭金币, 5);
+    assert.equal(Object.keys(p.getState().transfers).length, 0);
+    p.destroy();
+  });
+
+  await check('v0225.reviewRechecksWalletAndHoldsOnlyOnce', async () => {
+    const { sb, p, root, first, press, write } = openChatTest();
+    sb.setLlmResponder(async () => '<sms>我看看。{{hold_transfer}}</sms>');
+    p.openPhoneTransferTo('尼娅');
+    write(first('input.xbw-p-tx-amount'), '100');
+    press('核对转账');
+    sb.statData.持有.金钱 = 1200;
+    first('.is-hold').dispatchEvent({ type: 'click', detail: 0 });
+    assert.equal(sb.statData.持有.金钱, 1200);
+    assert.equal(first('input.xbw-p-tx-amount').value, '100');
+    press('核对转账');
+    const hold = first('.is-hold');
+    for (let i = 0; i < 2; i++) hold.dispatchEvent({ type: 'click', detail: 0 });
+    await new Promise(r => setTimeout(r, 25));
+    assert.equal(sb.statData.持有.金钱, 1100);
+    assert.equal(Object.keys(p.getState().transfers).length, 1);
+    p.openPhoneTransferTo('尼娅');
+    assert.equal(first('input.xbw-p-tx-amount').value, '');
+    press('往来记录');
+    assert.ok(root.textContent.includes('100 信用点'));
+    assert.equal(root.querySelectorAll('[data-xbw-tx-action]').length, 0);
+    p.destroy();
+  });
+
+  function openPullTest() {
+    const t = openChatTest();
+    t.p.setGachaEnabled(true);
+    t.p.saveApiSettings({ skipGachaAnimation: true });
+    t.p.openPhone('gacha');
+    t.first('[data-pool-mode="alrest_blade"]').click();
+    t.start = n => t.first('[data-pull-count="' + n + '"]').click();
+    t.tick = () => new Promise(r => setTimeout(r, 25));
+    return t;
+  }
+
+  await check('v0225.tenPullReviewDeductsOnceAndIndexesResults', async () => {
+    const { p, sb, first, root, press, start, tick, write } = openPullTest();
+    const wallet = sb.statData.持有;
+    const bridge = sb.win.__XBW_CONSOLE__;
+    const commit = bridge.commitMvuChanges;
+    const gate = pendingSignal();
+    let calls = 0;
+    bridge.commitMvuChanges = async fn => { calls++; await gate.promise; return commit(fn); };
+    start(10);
+    press('取消十连');
+    assert.equal(calls, 0);
+    assert.equal(wallet.硬通货.起源碎片, 10);
+    start(10);
+    press('确认十连');
+    assert.equal(first('[data-pull-count="1"]').disabled, true);
+    start(1);
+    assert.equal(p.getState().gacha.history.length, 0);
+    assert.equal(calls, 1);
+    gate.resolve();
+    await tick();
+    assert.equal(wallet.硬通货.起源碎片, 0);
+    const g = p.getState().gacha;
+    assert.equal(g.totalPulls, 10);
+    assert.equal(g.history.length, 10);
+    assert.equal(wallet.金钱, 1500 + g.history.reduce((a, h) => a + h.creditAmount, 0));
+    assert.equal(new Set(g.ownedRareIds).size, g.ownedRareIds.length);
+    assert.equal(root.querySelectorAll('[data-result-index]').length, 10);
+    first('[data-result-index="9"]').click();
+    assert.ok(first('.xbw-p-res-detail').textContent.includes('第 10 抽'));
+    press('返回卡池');
+    assert.ok(first('[data-pull-count="1"]').disabled);
+    first('[data-subtab="history"]').click();
+    assert.equal(root.querySelectorAll('.xbw-p-res-log').length, 10);
+    const sel = first('select[aria-label="按卡池查看记录"]');
+    sel.value = 'origin_hero';
+    sel.dispatchEvent({ type: 'change' });
+    assert.equal(root.querySelectorAll('.xbw-p-res-log').length, 0);
+    press('上次同调');
+    assert.ok(first('.xbw-p-res-detail'));
+    first('[data-subtab="codex"]').click();
+    write(first('input[aria-label="搜索图鉴"]'), '无此角色');
+    assert.ok(root.textContent.includes('没有符合条件的角色'));
+    p.destroy();
+  });
+
+  await check('v0225.failedHostWriteLeavesCollectionPityAndHistoryAlone', async () => {
+    const { sb, p, start, tick, first } = openPullTest();
+    const original = JSON.stringify(p.getState().gacha);
+    let planned = false;
+    sb.win.__XBW_CONSOLE__.commitMvuChanges = async fn => {
+      const draft = { stat_data: JSON.parse(JSON.stringify(sb.statData)) };
+      planned = fn(draft) && draft.stat_data.持有.硬通货.起源碎片 === 9;
+      return { changed: false, reason: '模拟拒绝保存' };
+    };
+    start(1);
+    await tick();
+    assert.ok(planned);
+    assert.equal(JSON.stringify(p.getState().gacha), original);
+    assert.equal(sb.statData.持有.硬通货.起源碎片, 10);
+    assert.ok(!first('.xbw-p-res-summary') && !first('[data-pull-count="1"]').disabled);
+    p.destroy();
+  });
+
+  await check('v0225.switchDuringQueuedPullCancelsOldWalletAndResult', async () => {
+    const { sb, p, first, start, tick } = openPullTest();
+    const gate = pendingSignal();
+    const commit = sb.win.__XBW_CONSOLE__.commitMvuChanges;
+    sb.win.__XBW_CONSOLE__.commitMvuChanges = async fn => { await gate.promise; return commit(fn); };
+    start(1);
+    sb.ctx.chatId = 'new-save';
+    sb.ctx.chatMetadata = {};
+    sb.ctx.chat = [];
+    sb.emitEvent('chat_changed');
+    gate.resolve();
+    await tick();
+    p.openPhone('gacha');
+    assert.equal(sb.statData.持有.硬通货.起源碎片, 10);
+    assert.equal(p.getState().gacha.totalPulls, 0);
+    assert.ok(!first('.xbw-p-res-summary') && !first('[data-pull-count="1"]').disabled);
+    p.destroy();
+  });
+
+  await check('v0225.wishShortcutsAndStaleTenPullReview', async () => {
+    const { sb, p, first, start, tick, press, write } = openPullTest();
+    first('[data-pool-mode="origin_hero"]').click();
+    const query = first('input[aria-label="搜索定轨角色"]');
+    const grid = first('.xbw-p-res-blades');
+    assert.ok(grid.querySelectorAll('button').length);
+    write(query, '没有这个角色');
+    assert.ok(grid.hidden);
+    write(query, '');
+    grid.querySelector('button').click();
+    assert.ok(first('button[aria-label="取消定轨"]'));
+    press('取消定轨');
+    first('[data-pool-mode="guest_limited"]').click();
+    start(10);
+    assert.ok(first('.xbw-p-res-bill button[aria-label="确认十连"]'));
+    assert.ok(!first('.xbw-p-res-actions button[aria-label="确认十连"]'));
+    sb.statData.持有.硬通货.起源碎片 = 11;
+    press('确认十连');
+    await tick();
+    assert.equal(sb.statData.持有.硬通货.起源碎片, 11);
+    assert.equal(p.getState().gacha.history.length, 0);
+    p.destroy();
+  });
+
+  function changePhoneSave(sb, id = 'other-0226') {
+    sb.ctx.chatId = id;
+    sb.ctx.chatMetadata = {};
+    sb.ctx.chat = [];
+    sb.emitEvent('chat_changed');
+  }
+
+  await check('v0226.switchReplacesFocusedEditorAndIsolatesOldDraft', () => {
+    const { sb, p, input, write, key, root } = openChatTest();
+    const old = sb.ctx.chatMetadata;
+    const chatId = sb.ctx.chatId;
+    const ta = input();
+    ta.focus();
+    write(ta, '仅留在原存档');
+    sb.emitEvent('message_received');
+    assert.equal(input(), ta, 'normal same-save updates still respect focus');
+    changePhoneSave(sb);
+    assert.equal(input(), null);
+    assert.ok(!root.textContent.includes('在码头等你'));
+    assert.equal(old.xbw_phone_state.chats['尼娅'].draft.composerDraft, '仅留在原存档');
+    p.addContact('尼娅');
+    p.openPhoneToChat(key);
+    assert.equal(input().value, '');
+    ta.dispatchEvent({ type: 'keydown', key: 'Enter', ctrlKey: true });
+    assert.ok(!JSON.stringify(p.getState()).includes('仅留在原存档'));
+    sb.ctx.chatId = chatId;
+    sb.ctx.chatMetadata = old;
+    sb.emitEvent('chat_changed');
+    p.openPhoneToChat(key);
+    assert.equal(input().value, '仅留在原存档');
+    p.destroy();
+  });
+
+  await check('v0226.hiddenPhoneDropsStaleNotificationOnSaveChange', () => {
+    const { sb, p, key, root } = openChatTest();
+    p.closePhone();
+    p.showFloatingBallNotify({ title: '旧档消息', body: '别忘了船票', chatKey: key });
+    assert.ok(sb.doc.querySelector('.xbw-p-ball-notify'));
+    changePhoneSave(sb);
+    assert.equal(sb.doc.querySelector('.xbw-p-ball-notify'), null);
+    assert.equal(root.hidden, true);
+    assert.equal(root.querySelector('textarea.xbw-p-input'), null);
+    p.destroy();
+  });
+
+  await check('v0226.groupSelectionPreservesNameAndCommitsOnlyOnce', () => {
+    const { sb, p, first, root, write, press } = openChatTest();
+    p.openPhone('home');
+    p.openPhone('messages');
+    const click = text => root.querySelectorAll('button').find(b => b.textContent === text).click();
+    click('+ 建群');
+    const name = () => first('input[aria-label="群聊名称"]');
+    const field = name();
+    write(field, '古拉港口调查团');
+    first('[data-group-candidate="尼娅"]').click();
+    assert.equal(name(), field);
+    assert.equal(first('[data-group-candidate="尼娅"]').getAttribute('aria-pressed'), 'true');
+    press('切换深色或浅色主题');
+    assert.equal(name().value, '古拉港口调查团');
+    first('[data-group-candidate="焰"]').click();
+    const submit = root.querySelectorAll('button').find(b => b.textContent === '立即创建群聊');
+    assert.equal(submit.disabled, false);
+    submit.click();
+    submit.click();
+    const created = Object.values(p.getState().groups).filter(g => g.name === '古拉港口调查团');
+    assert.equal(created.length, 1);
+    assert.deepEqual([...created[0].memberIds], ['尼娅', '焰']);
+    assert.ok(sb.ctx.chatMetadata.xbw_phone_state.groups[created[0].id]);
+    p.destroy();
+  });
+
+  await check('v0226.contactDraftsSurviveRepaintButDoNotAutoSaveOrLeak', () => {
+    const { sb, p, root, first, write, press } = openChatTest();
+    p.openPhone('contacts');
+    const custom = () => root.querySelectorAll('input').find(e => e.placeholder?.includes('角色名字'));
+    const note = () => first('input[aria-label="联系人备注"]');
+    const click = text => root.querySelectorAll('button').find(b => b.textContent === text).click();
+    write(custom(), '港口船工');
+    click('编辑');
+    write(note(), '正在装船');
+    press('切换深色或浅色主题');
+    assert.equal(note().value, '正在装船');
+    assert.equal(custom().value, '港口船工');
+    assert.ok(!JSON.stringify(p.getState()).includes('正在装船'));
+    click('保存修改');
+    assert.ok(JSON.stringify(p.getState()).includes('正在装船'));
+    assert.equal(custom().value, '港口船工');
+    click('+ 添加自定义联系人');
+    assert.equal(custom().value, '');
+    write(custom(), '临时草稿');
+    changePhoneSave(sb);
+    assert.equal(custom().value, '');
+    assert.ok(!root.textContent.includes('港口船工'));
+    p.destroy();
+  });
+
+  await check('v0226.horizontalListsAndCancelledTouchesNeverNavigateBack', () => {
+    const { p, root, first, press } = openChatTest();
+    const swipe = (target, cancel = false) => {
+      root.dispatchEvent({ type: 'touchstart', target, touches: [{ clientX: 40, clientY: 230 }] });
+      if (cancel) root.dispatchEvent({ type: 'touchcancel', target });
+      root.dispatchEvent({ type: 'touchend', target, changedTouches: [{ clientX: 202, clientY: 230 }] });
+    };
+    press('表情包');
+    swipe(first('.xbw-p-sticker-tabs button'));
+    assert.ok(first('.xbw-p-sticker-tabs'));
+    p.setGachaEnabled(true);
+    p.openPhone('gacha');
+    first('[data-pool-mode="guest_limited"]').click();
+    swipe(first('.xbw-p-guest-chip'));
+    assert.ok(first('.xbw-p-guest-strip'));
+    swipe(first('.xbw-p-gacha-stage'), true);
+    assert.ok(first('.xbw-p-guest-strip'));
+    swipe(first('.xbw-p-gacha-stage'));
+    assert.ok(first('.xbw-p-home-scroll'));
+    p.destroy();
+  });
+
+  await check('v0226.keyboardViewportUsesVisibleBoundsAndKeepsInput', () => {
+    const sb = createPhoneSandbox({ viewport: {
+      innerWidth: 375, innerHeight: 812, coarse: true,
+      visualViewport: { width: 375, height: 812, offsetLeft: 0, offsetTop: 0 },
+    } });
+    const p = sb.phone;
+    p.addContact('尼娅');
+    p.openPhoneToChat('dm:尼娅');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    const shell = overlay.querySelector('.xbw-p-shell');
+    const ta = overlay.querySelector('textarea.xbw-p-input');
+    ta.focus();
+    const vv = sb.win.visualViewport;
+    vv.height = 278.8;
+    vv.offsetTop = 73;
+    vv._emit('resize');
+    assert.equal(overlay.style.height, '278px');
+    assert.equal(overlay.style.top, '73px');
+    assert.ok(shell.classList.contains('is-low'));
+    assert.equal(overlay.querySelector('textarea.xbw-p-input'), ta);
+    vv.height = 812;
+    vv._emit('resize');
+    assert.ok(!shell.classList.contains('is-short'));
+    p.destroy();
+  });
+
+  await check('v0226.detachedWallpaperReaderCannotNotifyTheNextSave', async () => {
+    const { sb, p, root } = openChatTest();
+    let reader;
+    sb.win.FileReader = class { readAsDataURL() { reader = this; } };
+    sb.win.Image = class {};
+    p.openPhone('wallpaper');
+    const file = root.querySelectorAll('input').find(e => e.type === 'file');
+    file.files = [{ type: 'image/png' }];
+    file.dispatchEvent({ type: 'change' });
+    assert.ok(reader);
+    changePhoneSave(sb);
+    reader.onerror();
+    await new Promise(r => setTimeout(r, 10));
+    assert.ok(!root.textContent.includes('读取本地图片失败'));
+    assert.equal(p.getDesktopWallpaper().mode, 'default');
+    p.destroy();
+  });
+
+  function openChatTest(initialStorage = {}) {
+    const sb = createPhoneSandbox({ initialStorage, initialPhoneMeta: {
+      groups: { crew: { id: 'crew', name: '古拉小队', memberIds: ['尼娅', '焰'], messages: [] } },
+    } });
+    const p = sb.phone;
+    p.openPhone('home');
+    p.addContact('尼娅', { name: '尼娅', initialMessage: '在码头等你。' });
+    p.addContact('焰', { name: '焰' });
+    const key = 'dm:尼娅';
+    p.openPhoneToChat(key);
+    const root = sb.doc.getElementById('xbw-phone-overlay');
+    const first = s => root.querySelector(s);
+    const press = label => {
+      const match = root.querySelectorAll('button').find(b => b.getAttribute('aria-label') === label);
+      assert.ok(match, 'missing command ' + label);
+      match.click();
+    };
+    const write = (field, value) => { field.value = value; field.dispatchEvent({ type: 'input' }); };
+    const input = () => first('textarea.xbw-p-input');
+    const spec = () => JSON.parse(sb.storageMap.get('xenoblade-world:phone-layout:v1') || '{}');
+    return { sb, p, root, first, press, write, input, spec, key };
+  }
+
+  await check('v0222.bubbleSelectionAndMediaExclusion', () => {
+    const { sb, p, root, first, press, key, spec } = openChatTest();
+    p.sendOrQueueUserMessages(key, ['明天见', '[sticker:开心]', { text: '[位置:码头]', type: 'location', location: { place: '码头' } }]);
+    p.openPhoneToChat(key);
+    const original = JSON.stringify(p.getState());
+    press('气泡');
+    assert.equal(root.querySelectorAll('.xbw-p-skin-picks button').length, 5);
+    for (const id of ['80810002','80810003','80810004','80810005']) {
+      first('[data-bubble="' + id + '"]').click();
+      assert.equal(first('.xbw-p-thread-pane').dataset.skin, id);
+      assert.equal(spec().bubble, id);
+    }
+    press('文字加粗');
+    assert.ok(first('.xbw-p-thread-pane').classList.contains('is-bold'));
+    assert.equal(root.querySelectorAll('.xbw-p-chat-msgs .is-user .xbw-p-bubble.is-chat-text').length, 1);
+    assert.ok(first('.xbw-p-chat-msgs .xbw-p-bubble.is-emoji-only'));
+    assert.ok(first('.xbw-p-chat-msgs .xbw-p-bubble.is-media-card'));
+    assert.equal(JSON.stringify(p.getState()), original);
+    assert.equal(p.handlePhoneEscape(), 'drawer:chatTools');
+    const next = openChatTest(Object.fromEntries(sb.storageMap));
+    assert.equal(next.first('.xbw-p-thread-pane').dataset.skin, '80810005');
+    assert.ok(next.first('.xbw-p-thread-pane').classList.contains('is-bold'));
+    next.p.destroy();
+    p.destroy();
+  });
+
+  await check('v0222.stickerFavoriteInsertPreviewAndQueue', () => {
+    const { sb, p, root, first, press, write, input, spec } = openChatTest();
+    write(input(), '先写好的话');
+    first('.xbw-p-emoji-btn').click();
+    press('异度梗');
+    assert.equal(root.querySelectorAll('.xbw-p-sticker-pick').length, 8);
+    write(first('.xbw-p-sticker-top input'), '心情大好');
+    assert.equal(root.querySelectorAll('.xbw-p-sticker-pick').length, 1);
+    press('收藏「开心」');
+    assert.deepEqual(spec().stickerFav, ['开心']);
+    press('收藏');
+    input().selectionStart = 1;
+    input().selectionEnd = 3;
+    first('.xbw-p-sticker-pick').click();
+    assert.equal(input().value, '先[sticker:开心]的话');
+    assert.deepEqual(spec().stickerRecent, []);
+    press('移除表情「开心」');
+    assert.equal(input().value, '先的话');
+    const mode = first('.xbw-p-sticker-top select');
+    mode.value = 'preview';
+    mode.dispatchEvent({ type: 'change' });
+    first('.xbw-p-sticker-pick').click();
+    assert.ok(first('.xbw-p-sticker-zoom'));
+    press('攒发');
+    assert.equal(input().value, '先的话');
+    assert.deepEqual(spec().stickerRecent, ['开心']);
+    const last = p.getState().chats['尼娅'].messages.at(-1);
+    assert.equal(last.text, '[sticker:开心]');
+    assert.equal(last.queued, true);
+    assert.equal(sb.llmCalls.length, 0);
+    first('.xbw-p-emoji-btn').click();
+    press('最近');
+    assert.equal(root.querySelectorAll('.xbw-p-sticker-pick').length, 1);
+    press('取消收藏「开心」');
+    assert.deepEqual(spec().stickerFav, []);
+    p.destroy();
+  });
+
+  await check('v0222.customStickerGuardAndBackspace', () => {
+    const { p, first, press, write, input } = openChatTest();
+    first('.xbw-p-emoji-btn').click();
+    press('添加自定义表情');
+    const fields = first('.xbw-p-chat-sheet').querySelectorAll('input');
+    fields[0].value = '坏]格式';
+    fields[1].value = 'https://example.com/test.webp';
+    press('加入自定义表情');
+    assert.ok(first('.xbw-p-chat-sheet'));
+    fields[0].value = '港口';
+    fields[1].value = 'javascript:bad()';
+    press('加入自定义表情');
+    assert.ok(first('.xbw-p-chat-sheet'));
+    fields[1].value = 'https://example.com/test.webp';
+    press('加入自定义表情');
+    assert.equal(first('.xbw-p-sticker-pick').dataset.tag, '港口');
+    write(input(), '好[sticker:港口]呀');
+    input().selectionStart = input().selectionEnd = input().value.length - 1;
+    input().dispatchEvent({ type: 'keydown', key: 'Backspace', isComposing: true });
+    assert.equal(input().value, '好[sticker:港口]呀');
+    input().dispatchEvent({ type: 'keydown', key: 'Backspace' });
+    assert.equal(input().value, '好呀');
+    p.destroy();
+  });
+
+  await check('v0222.chatSearchContextQuoteAndBatch', () => {
+    const { p, first, press, write, key } = openChatTest();
+    p.sendOrQueueUserMessages(key, ['你在码头吗？','明早再去。']);
+    p.openPhoneToChat(key);
+    press('查找聊天记录');
+    write(first('.xbw-p-chat-find input'), '码头');
+    const hit = first('.is-found').dataset.msgId;
+    press('上一条');
+    assert.notEqual(first('.is-found').dataset.msgId, hit);
+    assert.equal(p.handlePhoneEscape(), 'drawer:chatTools');
+    assert.equal(first('.is-found'), null);
+    first('.xbw-p-bubble').dispatchEvent({ type: 'contextmenu' });
+    first('.xbw-p-chat-sheet [aria-label="引用"]').click();
+    assert.ok(first('.xbw-p-reply-preview').textContent.includes('码头'));
+    press('消息操作');
+    first('.xbw-p-chat-sheet [aria-label="多选"]').click();
+    assert.ok(first('.xbw-p-batch-bar').textContent.includes('已选 1 条'));
+    p.destroy();
+  });
+
+  await check('v0222.groupMentionsImeAndShortcut', () => {
+    const { p, sb, first, write, input } = openChatTest();
+    let leaked = false;
+    sb.doc.body.addEventListener('keydown', ev => { if (ev.ctrlKey && ev.key === 'Enter') leaked = true; });
+    p.openPhoneToChat('group:crew');
+    write(input(), '走吧 @尼');
+    assert.equal(first('.xbw-p-mentions button').textContent, '@尼娅');
+    input().dispatchEvent({ type: 'keydown', key: 'Enter', isComposing: true });
+    assert.equal(input().value, '走吧 @尼');
+    input().dispatchEvent({ type: 'keydown', key: 'Enter' });
+    assert.equal(input().value, '走吧 @尼娅 ');
+    assert.equal(p.getState().groups.crew.messages.length, 0);
+    input().dispatchEvent({ type: 'keydown', key: 'Enter', ctrlKey: true });
+    const m = p.getState().groups.crew.messages.at(-1);
+    assert.equal(leaked, false, 'Ctrl+Enter must not reach the host regenerate shortcut');
+    assert.equal(m.text, '走吧 @尼娅');
+    assert.ok(m.queued);
+    assert.equal(sb.llmCalls.length, 0);
+    p.destroy();
+  });
+
+  await check('v0221.pointerCancelIsNotCloseOrClick', () => {
+    const sb = createPhoneSandbox(), p = sb.phone;
+    p.openPhone('home');
+    sb.win.requestAnimationFrame = () => 99;
+    sb.win.cancelAnimationFrame = () => {};
+    const root = sb.doc.getElementById('xbw-phone-overlay');
+    const slots = root.querySelectorAll('.xbw-p-app-slot');
+    slots.forEach((slot, n) => {
+      slot.getBoundingClientRect = () => ({ left: 50 * n, top: 0, right: 50 * (n + 1), bottom: 50, width: 50, height: 50 });
+    });
+    const first = slots[0].querySelector('button');
+    first.getBoundingClientRect = slots[0].getBoundingClientRect;
+    first.setPointerCapture = first.releasePointerCapture = () => {};
+    const fire = (type, clientX) => first.dispatchEvent({ type, button: 0, pointerId: 2, clientY: 25, clientX });
+    const drag = () => { fire('pointerdown', 20); fire('pointermove', 175); };
+    drag();
+    assert.ok(slots[3].classList.contains('is-drop'));
+    assert.equal(p.handlePhoneEscape(), 'gesture:cancel');
+    fire('pointerup', 175);
+    first.dispatchEvent({ type: 'click', detail: 1 });
+    assert.ok(!root.hidden && root.querySelector('.xbw-p-home-scroll'));
+    assert.ok(!slots[3].classList.contains('is-drop'));
+    drag();
+    fire('pointercancel', 175);
+    assert.equal(sb.storageMap.has('xenoblade-world:phone-layout:v1'), false);
+    drag();
+    fire('pointerup', 175);
+    const after = root.querySelectorAll('.xbw-p-app-slot');
+    assert.equal(after[3].querySelector('button').dataset.appId, 'forum');
+    assert.equal(after[0].querySelector('button'), null);
+    p.destroy();
+  });
+
+  await check('v0221.deviceLayoutSwapReloadDisableAndRestore', () => {
+    const sb = createPhoneSandbox(), p = sb.phone;
+    const key = 'xenoblade-world:phone-layout:v1';
+    p.openPhone('home');
+    const root = sb.doc.getElementById('xbw-phone-overlay');
+    const ids = () => root.querySelectorAll('.xbw-p-app-slot').map(s => s.querySelector('button')?.dataset.appId || '');
+    const initial = ids();
+    assert.equal(initial.length, 16);
+    const shift = (name, key) => root.querySelectorAll('.xbw-p-app-tile').find(t => t.dataset.appId === name)
+      .dispatchEvent({ type: 'keydown', shiftKey: true, key, preventDefault() {} });
+    shift('messages', 'ArrowUp');
+    assert.equal(ids()[9], 'messages');
+    assert.equal(ids()[12], '');
+    shift('forum', 'ArrowRight');
+    assert.deepEqual(ids().slice(0, 3), ['bounties', 'forum', 'gacha']);
+    const saved = ids();
+    p.setGachaEnabled(false);
+    p.openPhone('home');
+    assert.equal(ids()[2], '');
+    assert.equal(ids()[9], 'messages');
+    p.setGachaEnabled(true);
+    p.openPhone('home');
+    assert.deepEqual(ids(), saved);
+    const other = createPhoneSandbox({ initialStorage: { [key]: sb.storageMap.get(key) } });
+    other.phone.openPhone('home');
+    assert.deepEqual(other.doc.querySelectorAll('.xbw-p-app-slot').map(s => s.querySelector('button')?.dataset.appId || ''), saved);
+    other.phone.destroy();
+    const action = name => root.querySelectorAll('[data-device-action]').find(b => b.dataset.deviceAction === name).click();
+    p.openPhone('settings');
+    action('home-wind');
+    action('icons-tactical');
+    p.openPhone('home');
+    assert.equal(root.querySelector('.xbw-p-home-scroll.is-wind').dataset.icons, 'tactical');
+    assert.equal(root.querySelectorAll('.xbw-p-app-tile').length, 7);
+    p.openPhone('settings');
+    action('home-apps');
+    p.openPhone('home');
+    assert.deepEqual(ids(), saved);
+    p.openPhone('settings');
+    action('reset-layout');
+    p.openPhone('home');
+    assert.deepEqual(ids(), initial);
+    p.destroy();
+  });
+
+  await check('v0221.localOnlySettingsBoundsAndBall', () => {
+    const key = 'xenoblade-world:phone-layout:v1';
+    const sb = createPhoneSandbox({ initialStorage: { [key]: JSON.stringify({
+      layout: Array(16).fill('messages'), font: 'url(bad)', opacity: -4, height: 999, ballSize: 900,
+    }) } });
+    const p = sb.phone;
+    p.openPhone('home');
+    assert.equal(new Set(sb.doc.querySelectorAll('.xbw-p-app-tile').map(t => t.dataset.appId)).size, 7);
+    const shell = () => sb.doc.querySelector('.xbw-p-shell');
+    assert.equal(shell().style.opacity, '0.5');
+    assert.equal(shell().style.height, '800px');
+    assert.ok(!shell().style.fontFamily.includes('url'));
+    p.openPhone('settings');
+    const read = () => JSON.parse(sb.storageMap.get(key));
+    const action = name => sb.doc.querySelectorAll('[data-device-action]').find(b => b.dataset.deviceAction === name).click();
+    const input = sb.doc.querySelectorAll('.xbw-p-device-range').find(b => b.dataset.deviceKey === 'size');
+    input.value = '16';
+    input.dispatchEvent({ type: 'input', target: input });
+    assert.equal(read().size, 16);
+    action('ball-orbit');
+    action('noDisc-true');
+    assert.equal(read().ballSize, 88);
+    assert.equal(read().ball, 'orbit');
+    assert.ok(read().noDisc);
+    assert.ok(!JSON.stringify(p.getState()).includes('noDisc'));
+    assert.ok(!('layout' in p.getPrefs()));
+    action('reset-ball');
+    action('reset-display');
+    assert.equal(read().ballSize, 0);
+    assert.equal(read().opacity, 100);
+    assert.equal(read().size, 13);
+    p.destroy();
+  });
+
+  await check('v0221.inboxSearchDividerAndDraft', () => {
+    const sb = createPhoneSandbox(), p = sb.phone;
+    p.openPhone('home');
+    p.addContact('nia', { name: '尼娅' });
+    p.addContact('pyra', { name: '焰' });
+    p.openPhoneToChat('dm:nia');
+    const root = sb.doc.getElementById('xbw-phone-overlay');
+    const shell = () => root.querySelector('.xbw-p-shell');
+    assert.ok(shell().classList.contains('has-threads'));
+    const input = root.querySelector('textarea.xbw-p-input');
+    input.value = '给尼娅的草稿';
+    input.dispatchEvent({ type: 'input', target: input });
+    const divider = root.querySelector('.xbw-p-divider');
+    divider.dispatchEvent({ type: 'dblclick' });
+    assert.ok(shell().classList.contains('is-folded'));
+    divider.dispatchEvent({ type: 'keydown', key: 'Enter', preventDefault() {} });
+    assert.ok(!shell().classList.contains('is-folded'));
+    assert.equal(root.querySelector('textarea.xbw-p-input'), input);
+    const search = root.querySelector('.xbw-p-thread-search input');
+    search.value = '焰';
+    search.dispatchEvent({ type: 'input', target: search });
+    const matches = root.querySelectorAll('[data-thread-key]').filter(b => !b.hidden);
+    assert.deepEqual(matches.map(b => b.dataset.threadKey), ['dm:pyra']);
+    matches[0].click();
+    assert.equal(root.querySelector('textarea.xbw-p-input').value, '');
+    p.openPhoneToChat('dm:nia');
+    assert.equal(root.querySelector('textarea.xbw-p-input').value, '给尼娅的草稿');
+    p.destroy();
+  });
+
+  await check('v0220.launcherOnlyExistingAppsAndStableDock', () => {
+    const sb = createPhoneSandbox();
+    const p = sb.phone;
+    p.openPhone('home');
+    const root = sb.doc.getElementById('xbw-phone-overlay');
+    const apps = area => root.querySelectorAll(area + ' .xbw-p-app-tile').map(b => b.dataset.appId);
+    const dock = ['messages', 'contacts', 'wallpaper', 'settings'];
+    const top = ['forum', 'bounties', 'gacha'];
+    assert.deepEqual(apps('.xbw-p-app-dock'), dock);
+    assert.deepEqual(apps('.xbw-p-app-grid'), top);
+    assert.equal(root.querySelectorAll('.xbw-p-app-icon svg').length, 7);
+    assert.ok(root.querySelector('.xbw-p-sky svg'));
+    sb.win.__XBW_CONSOLE__.getMvuSnapshot = () => ({ data: { stat_data: sb.statData } });
+    sb.statData.世界.地点 = { 显示名: '云海-巨神兽船腹-打捞平台-港口作业区' };
+    p.openPhone('home');
+    assert.equal(root.querySelector('.xbw-p-home-place').textContent, '打捞平台 · 港口作业区');
+    assert.equal(root.querySelector('.xbw-p-home-place').title, sb.statData.世界.地点.显示名);
+    sb.statData.世界.地点 = '古拉·托里格镇';
+    p.openPhone('home');
+    assert.equal(root.querySelector('.xbw-p-home-place').textContent, '古拉·托里格镇');
+    for (const id of [...top, ...dock]) {
+      root.querySelectorAll('.xbw-p-app-tile').find(b => b.dataset.appId === id).click();
+      assert.ok(root.querySelector('.xbw-p-body.is-launching'), id);
+      assert.ok(!root.textContent.includes('页面渲染异常'), id);
+      root.querySelector('.is-home-btn').click();
+      assert.ok(root.querySelector('.xbw-p-body.is-returning'));
+    }
+    p.setGachaEnabled(false);
+    p.openPhone('home');
+    assert.deepEqual(apps('.xbw-p-app-grid'), top.slice(0, 2));
+    assert.deepEqual(apps('.xbw-p-app-dock'), dock);
+    assert.equal(root.textContent.includes('起源碎片'), false);
+    p.destroy();
+  });
+
+  await check('v0220.nativeContactUsesCurrentConsoleAvatarWithoutChangingSavedChoice', () => {
+    const id = 'XB2-CHAR-PYRA-001';
+    const sb = createPhoneSandbox();
+    const p = sb.phone;
+    p.openPhone('home');
+    const original = p.getMultiFormDescriptor(id).activeForm;
+    const pyra = 'https://example.com/pyra.webp', mythra = 'https://example.com/mythra.webp';
+    let active = 'pyra';
+    sb.win.__XBW_CONSOLE__.getCharacterFormState = key => key === id ? {
+      exists: true, activeFormId: active,
+      availableForms: [{ formId: 'mythra', avatarUrl: mythra }, { formId: 'pyra', avatarUrl: pyra }],
+    } : null;
+    assert.equal(p.getMultiFormDescriptor(id).activeForm.avatarUrl, pyra);
+    assert.equal(p.getMultiFormDescriptor(id).activeForm.voice, original.voice);
+    active = 'mythra';
+    assert.equal(p.getMultiFormDescriptor(id).activeForm.avatarUrl, mythra);
+    p.addContact(id, { name: '焰', customAvatarUrl: original.avatarUrl });
+    const avatar = () => {
+      p.openPhoneToChat('dm:' + id);
+      return sb.doc.getElementById('xbw-phone-overlay').querySelectorAll('img').map(n => n.src);
+    };
+    assert.ok(avatar().includes(mythra));
+    assert.equal(p.getState().contacts[id].customAvatarUrl, original.avatarUrl);
+    sb.ctx.chatMetadata.xbw_phone_state.contacts[id].customAvatarUrl = 'https://example.com/mine.webp';
+    sb.ctx.chatMetadata.xbw_phone_state.contacts[id].avatarEdited = true;
+    assert.ok(avatar().includes('https://example.com/mine.webp'));
+    p.destroy();
+  });
+
+  await check('v0220.settingsGroupsPreserveInputAndOpenSync', () => {
+    const sb = createPhoneSandbox();
+    const p = sb.phone;
+    p.openPhone('settings');
+    const root = sb.doc.getElementById('xbw-phone-overlay');
+    const tabs = root.querySelectorAll('.xbw-p-settings-tab');
+    assert.deepEqual(tabs.map(t => t.dataset.section), ['appearance', 'api', 'preset', 'sync', 'status']);
+    const active = () => root.querySelectorAll('.xbw-p-settings-panel').filter(t => !t.hidden).map(t => t.dataset.section);
+    assert.deepEqual(active(), ['appearance']);
+    tabs[1].click();
+    const field = root.querySelector('.xbw-p-settings-panel[data-section="api"] textarea');
+    field.value = '本地测试，不提交';
+    for (const t of tabs) {
+      t.click();
+      assert.deepEqual(active(), [t.dataset.section]);
+      assert.equal(t.getAttribute('aria-pressed'), 'true');
+    }
+    tabs[1].click();
+    assert.equal(root.querySelector('.xbw-p-settings-panel[data-section="api"] textarea').value, '本地测试，不提交');
+    root.querySelector('.is-home-btn').click();
+    sb.ctx.chatMetadata.xbw_phone_state.pendingStorySync = [{ id:'queue-test', text:'同步样例', kindLabel:'消息', consumed:false }];
+    p.openPhone('home');
+    const pending = root.querySelectorAll('.xbw-p-statusbar button').find(b => b.textContent.includes('待同步'));
+    assert.ok(pending);
+    pending.click();
+    assert.deepEqual(active(), ['sync']);
+    assert.ok(root.textContent.includes('同步样例'));
+    p.destroy();
+  });
+
+  await check('v0220.localSkyAndWallpaperAdjustmentsSurviveSourceChanges', () => {
+    const sb = createPhoneSandbox();
+    const p = sb.phone;
+    p.openPhone('wallpaper');
+    const root = sb.doc.getElementById('xbw-phone-overlay');
+    const choose = short => root.querySelectorAll('.xbw-p-wall-preset').find(b => b.textContent.includes(short)).click();
+    const sliders = root.querySelectorAll('.xbw-p-wall-range');
+    assert.equal(sliders.length, 2);
+    for (const [i, value] of ['33','7'].entries()) {
+      sliders[i].value = value;
+      sliders[i].dispatchEvent({ type:'input', target:sliders[i] });
+    }
+    for (const short of ['XB2 云海','黑曜石','星轨暮色']) {
+      choose(short);
+      assert.equal(p.getDesktopWallpaper().dim, 33);
+      assert.equal(p.getDesktopWallpaper().blur, 7);
+    }
+    assert.equal(p.getDesktopWallpaper().mode, 'default');
+    assert.equal(root.querySelectorAll('.xbw-p-sky svg').length, 2);
+    root.querySelector('.xbw-p-home-pill').click();
+    assert.equal(root.querySelector('.is-desktop .xbw-p-wall-img').style.filter, 'blur(7px)');
+    assert.equal(root.querySelector('.is-desktop .xbw-p-wall-scrim').style.opacity, '0.33');
+    p.destroy();
   });
 
   // 44. v0.19.0 Package A: Mobile Ergonomics, Blur Downgrade, Hover Isolation & Reduced Motion CSS
@@ -5126,11 +6853,11 @@ async function runTests() {
     }
   });
 
-  // 50. v0.21.0 Three Pure-Character Pools: 9-Guest Limited Pool + Wish UP (55%) + 3 Dual-Form Showcases + All-Disabled Dormancy
-  await check('v0210.threePurePoolsNineGuestsWishUpAndOriginWish', async () => {
+  // 50. v0.21.12 Three Pure-Character Pools: 9-Guest Limited Pool + Wish UP (55%) + 3 Dual-Form Showcases + All-Disabled Dormancy
+  await check('v0213.threePurePoolsNineGuestsWishUpAndOriginWish', async () => {
     const sb = createPhoneSandbox();
     sb.ctx.chat.push({ is_user: false, is_system: false, name: '系统', mes: '世界展开', variables: [{ stat_data: sb.statData }] });
-    // 1. Validate all 12 guest forms (36 pic.91qubaobao.com WebP URLs: 1 avatar + 2 portraits each)
+    // 1. Validate all 12 guest forms (37 pic.91qubaobao.com WebP URLs: 12 avatars, 24 portraits and one extra Frieren visual)
     const guestAssets = sb.phone.GUEST_GACHA_ASSETS;
     const expectedFormKeys = [
       'cartethyia', 'fleurdelys',
@@ -5139,10 +6866,12 @@ async function runTests() {
       'yixuan', 'miyabi', 'frieren', 'amber', 'kanzaki', 'mikoto',
     ];
     assert.deepEqual(Object.keys(guestAssets), expectedFormKeys, 'GUEST_GACHA_ASSETS must contain all 12 forms');
-    const all36 = expectedFormKeys.flatMap(k => [guestAssets[k].avatar, ...guestAssets[k].portraits]);
-    assert.equal(all36.length, 36);
-    assert.ok(all36.every(u => /^https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp$/.test(u)), 'all 36 guest WebP URLs must match pic.91qubaobao.com');
-    assert.equal(new Set(all36).size, 36, 'all 36 guest WebP URLs must be unique');
+    const guestImages = expectedFormKeys.flatMap(k => [guestAssets[k].avatar, ...guestAssets[k].portraits]);
+    assert.equal(guestImages.length, 37);
+    assert.ok(guestImages.every(u => /^https:\/\/pic\.91qubaobao\.com\/i\/[A-Za-z0-9]+\.webp$/.test(u)), 'all 37 guest WebP URLs must match pic.91qubaobao.com');
+    assert.equal(new Set(guestImages).size, 37, 'all 37 guest WebP URLs must be unique');
+    assert.equal(guestAssets.frieren.portraits.length, 3);
+    assert.deepEqual(expectedFormKeys.filter(k => !guestAssets[k].halfPortrait), ['kanzaki']);
     assert.equal(guestAssets.cartethyia.wbProId, 1365);
     assert.equal(guestAssets.fleurdelys.wbLiteId, 1368);
     assert.equal(guestAssets.aemeath.wbProId, 1369);
@@ -5182,6 +6911,25 @@ async function runTests() {
     guestTabBtn.click();
     assert.ok(overlay.querySelector('.xbw-p-guest-showcase'), 'guest_limited pool must render showcase banner');
     const chips = overlay.querySelectorAll('[data-guest-preview-id]');
+    const previewChip = id => overlay.querySelector('[data-guest-preview-id="' + id + '"]');
+    const chipAvatar = id => previewChip(id).querySelector('img')?.src;
+    const rolesBeforePreview = JSON.stringify(sb.statData.角色状态);
+    for (const [id, base, alt] of [
+      ['GUEST-CHAR-CARTETHYIA-001', 'cartethyia', 'fleurdelys'],
+      ['GUEST-CHAR-AEMEATH-001', 'aemeath', 'aemeath_mecha'],
+      ['GUEST-CHAR-YESHUNGUANG-001', 'yeshunguang', 'yeshunguang_mingxin'],
+    ]) {
+      previewChip(id).click();
+      for (const form of [base, alt, base, alt]) {
+        overlay.querySelector('[data-form-preview="' + form + '"]').click();
+        assert.equal(chipAvatar(id), guestAssets[form].avatar, form + ' preview chip matches selected form');
+        assert.equal(overlay.querySelector('.xbw-p-guest-portrait img').src, guestAssets[form].portraits[0]);
+      }
+      previewChip('GUEST-CHAR-FRIEREN-001').click();
+      assert.equal(chipAvatar(id), guestAssets[base].avatar, 'leaving a guest resets its chip');
+      assert.equal(chipAvatar('GUEST-CHAR-FRIEREN-001'), guestAssets.frieren.avatar);
+    }
+    assert.equal(JSON.stringify(sb.statData.角色状态), rolesBeforePreview, 'preview never changes deployed forms');
     assert.equal(chips.length, 9, 'guest avatar strip must render all 9 guests');
     assert.equal(overlay.textContent.includes(String.fromCodePoint(0x1FA99)), false, 'Pool UI must not contain unsupported coin emoji');
     assert.ok(overlay.textContent.includes('◆ 信用点'), 'Credit pill uses clear ◆ glyph');
@@ -5205,12 +6953,25 @@ async function runTests() {
 
     const aemeathChip = overlay.querySelector('[data-guest-preview-id="GUEST-CHAR-AEMEATH-001"]');
     aemeathChip.click();
-    assert.ok(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('热熔 · 迅刀 / 隧者兵装'), 'Aemeath showcase renders clean 热熔 · weapon label without 属性');
+    assert.ok(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('热熔 · 迅刀 · T2'), 'Aemeath showcase renders clean 热熔 · weapon label without 属性');
     assert.equal(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('热熔属性'), false);
     const mechaPill = overlay.querySelector('[data-form-preview="aemeath_mecha"]');
     assert.ok(mechaPill, 'Aemeath showcase must render dual-form switcher pill');
+    const normalImg = overlay.querySelector('.xbw-p-guest-portrait img');
+    assert.equal(normalImg.src, guestAssets.aemeath.portraits[0]);
+    assert.equal(normalImg.dataset.xbwHalf, 'true');
+    normalImg.dispatchEvent({ type: 'error', target: normalImg });
+    assert.equal(normalImg.src, guestAssets.aemeath.portraits[1]);
+    assert.equal(normalImg.dataset.xbwHalf, undefined, 'fallback must clear the half-body framing');
     mechaPill.click();
     assert.equal(overlay.querySelector('.xbw-p-guest-portrait img')?.src, guestAssets.aemeath_mecha.portraits[0]);
+    const suitImage = overlay.querySelector('.xbw-p-guest-portrait img');
+    assert.equal(suitImage.dataset.xbwHalf, 'true');
+    assert.ok(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('热熔 · 隧者兵装 · T2'));
+    assert.ok(overlay.querySelector('.xbw-p-guest-showcase').textContent.includes('青蓝面甲'));
+    suitImage.dispatchEvent({ type: 'error', target: suitImage });
+    assert.equal(suitImage.src, guestAssets.aemeath_mecha.portraits[1]);
+    assert.equal(suitImage.dataset.xbwHalf, 'true');
 
     const miyabiChip = overlay.querySelector('[data-guest-preview-id="GUEST-CHAR-MIYABI-001"]');
     miyabiChip.click();
@@ -5444,6 +7205,12 @@ async function runTests() {
     const p4Blocked = await sb.phone.setCompanionPresence(blades[3].id, true, 3);
     assert.equal(p4Blocked.ok, false);
     assert.equal(p4Blocked.limitReached, true, 'must reject 4th summoned companion when 3 are already in scene');
+    const prevMode = sb.statData.世界.模式;
+    sb.statData.世界.模式 = '自由模式';
+    assert.ok((await sb.phone.setCompanionPresence(blades[3].id, true, 3)).ok);
+    assert.equal(sb.phone.getSummonedCompanionCount(), 4);
+    assert.ok((await sb.phone.setCompanionPresence(blades[3].id, false, 3)).ok);
+    sb.statData.世界.模式 = prevMode;
     const stand1 = await sb.phone.setCompanionPresence(blades[0].id, false, 3);
     assert.equal(stand1.ok, true);
     const p4Allowed = await sb.phone.setCompanionPresence(blades[3].id, true, 3);
@@ -5485,6 +7252,254 @@ async function runTests() {
     sb.phone.destroy();
   });
 
+  await check('v02111.crossingProfilesShareFactsAndHaveDistinctVoices', () => {
+    const phrases = new Set();
+    for (const work of ['xb1', 'xb2', 'xb3', 'xbx', 'fc', 'fr', 'torna', 'guest']) {
+      const dir = path.join(ROOT, 'src/worldbook', work);
+      const pros = fs.readdirSync(path.join(dir, 'char-pro'));
+      for (const lite of fs.readdirSync(path.join(dir, 'char-lite')).filter(x => x.endsWith('.md'))) {
+        const pro = pros.find(x => x.slice(5) === lite.slice(5));
+        const a = fs.readFileSync(path.join(dir, 'char-pro', pro), 'utf8');
+        const b = fs.readFileSync(path.join(dir, 'char-lite', lite), 'utf8');
+        for (const key of ['异乡反应', '初联短讯']) {
+          const read = s => s.split(/\r?\n/).map(line => line.trim()).filter(line => line.startsWith(key + ': '));
+          const [phrase] = read(b);
+          assert.ok(phrase && !phrases.has(phrase), lite);
+          phrases.add(phrase);
+          assert.deepEqual(read(a), [phrase], pro);
+        }
+      }
+    }
+    assert.equal(phrases.size, 244);
+    const world = fs.readFileSync(path.join(ROOT, 'src/worldbook/system/0011_世界观与角色行为规则.md'), 'utf8');
+    for (const [id, at] of Object.entries({xb1:'巨神',xb2:'云海',xb3:'命火',fc:'巨神肩',torna:'伊拉',fr:'旧都市',xbx:'米拉'})) {
+      assert.ok(renderLocalEjs(world, { 世界:{作品ID:id} }).split('本地视角可取一处。')[1].split('\n')[0].includes(at), id);
+    }
+  });
+
+  await check('v0230.freeModeWorldbookAndCrowd', async () => {
+    const read = file => fs.readFileSync(path.join(ROOT,'src/worldbook/system',file),'utf8');
+    const state = {
+      世界:{作品ID:'xb2', 模式:'自由模式', 地点:{显示名:'古尔莫特-古拉领-托里戈斯-旅店'}},
+      控制:{自由模式:true, 散落地点:{'FR-CHAR-SHULK-001':'古尔莫特-古拉领-托里戈斯'}, 详细角色上限:2},
+      角色状态:Object.fromEntries(Array.from({length:40},(_,i)=>['旁观者'+i, {显示名:'甲'+i,当前在场:true,心里话:'不重复的想法'+i,好感度:i}])),
+    };
+    const rules = read('0011_世界观与角色行为规则.md');
+    assert.match(renderLocalEjs(rules,state), /FR-CHAR-SHULK-001/);
+    assert.doesNotMatch(renderLocalEjs(rules,{ 世界:{作品ID:'xb2'} }), /时空隧道/);
+    assert.match(renderLocalEjs(read('0003_核心主持规则.md'),state), /不重演章节任务/);
+    assert.match(renderLocalEjs(read('0002_变量更新规则.md'),state), /禁止补写章节锚点/);
+    state.角色状态.旁观者39.已知信息 = { 约定:'港口的约定' };
+    const projected = renderLocalEjs(read('0001_当前变量列表.md'),state);
+    assert.match(projected,/港口的约定/);
+    assert.match(projected,/旁观者39/);
+    assert.doesNotMatch(projected,/不重复的想法39/);
+    assert.ok(state.角色状态.旁观者39.心里话);
+  });
+
+  await check('v02112.aemeathReturnsWithHerShell', async () => {
+    const id = 'GUEST-CHAR-AEMEATH-001', time = '《春风祝颂你的旅途》结束后';
+    const dir = path.join(ROOT, 'src/worldbook/guest');
+    const load = n => {
+      const d = path.join(dir, n % 2 ? 'char-pro' : 'char-lite');
+      return fs.readFileSync(path.join(d, fs.readdirSync(d).find(f => f.startsWith(n + '_'))), 'utf8');
+    };
+    for (const n of [1369,1370,1371,1372]) {
+      const body = load(n);
+      assert.ok(body.includes(time) && body.includes('原来的肉身没有复活') && body.includes('躯壳随她一同抵达'));
+      assert.ok(body.includes('漂泊者是她的家人') && body.includes('毕业后再去索拉里斯'));
+      assert.doesNotMatch(body, /以太重新凝出|能碰到东西后|找回稳定的数据共鸣支点/);
+    }
+    for (const [form,n] of [['aemeath',1370],['aemeath_mecha',1372]]) {
+      const sb = createPhoneSandbox({ initialStatData:{ 世界:{作品ID:'xb2'} } });
+      const result = await sb.phone.deployPullToStoryAndStatusBar(
+        {id,name:'爱弥斯',isGuest:true,activeFormId:form}, {deployMethod:'ether_dm'});
+      assert.equal(result.ok,true);
+      const role = sb.statData.角色状态[id];
+      assert.equal(role.已知信息.来源时点,time);
+      assert.equal(role.当前在场,false);
+      assert.equal(role.已知信息.接触进展,'远端初联');
+      assert.equal(role.已知信息.降临方式,undefined);
+      const line = load(n).match(/^初联短讯: (.+)$/m)[1].trim();
+      assert.equal(sb.phone.getState().chats[id].messages[0].text,line);
+      sb.phone.destroy();
+    }
+  });
+
+  await check('v02111.routeBeforeSourceAndPhysicalPresence', async () => {
+    const guest = 'GUEST-CHAR-FRIEREN-001', hero = 'XB1-CHAR-SHULK-001';
+    for (const [id, method, label] of [
+      [guest,'standard','据点待命'], [guest,'ether_dm','私信初识'], [guest,'story_foreshadow','旅途伏笔'],
+      [hero,'story_foreshadow','旅途伏笔'], [hero,'ether_dm','私信初识'],
+    ]) {
+      const sb = createPhoneSandbox({ initialStatData:{ 世界:{作品ID:'xb2'} } });
+      const name = id === guest ? '芙莉莲' : '修尔克';
+      const pull = { id, name, isGuest:id === guest, isBondToken:id === hero };
+      if (id === hero && method === 'ether_dm') sb.phone.addContact(id, {name});
+      const deploy = () => sb.phone.deployPullToStoryAndStatusBar(pull, {deployMethod:method, initialPresence:method !== 'standard'});
+      assert.ok((await deploy()).ok);
+      const record = sb.statData.角色状态[id];
+      assert.equal(record.当前在场, false);
+      assert.equal(!!record.即时状态.据点待命, method === 'standard');
+      assert.doesNotMatch(record.当前目标 + record.当前态度, /等对方回信|沿自己的路线继续行程|等候下一步消息/);
+      const lines = () => renderLocalEjs(sync0008Src, sb.statData, sb.ctx);
+      assert.ok(lines().includes('[' + label + '] ' + name));
+      assert.doesNotMatch(lines(), /\[(时空裂缝偶遇|核心水晶破茧)\]/);
+      const contact = () => sb.phone.getState().chats[id]?.messages || [];
+      assert.equal(contact().length, method === 'ether_dm' ? 1 : 0);
+      if (id === guest && method === 'ether_dm') assert.match(lines(), /紫头发/);
+      record.已知信息.故乡牵挂 = '找回同行者';
+      record.已知信息.适应阶段 = '摸索';
+      record.已知信息.机密示例 = '不该显示';
+      record.已知信息.降临补充 = '封印解除后，和同伴失联';
+      assert.equal(sb.phone.canCharacterSendProactiveSms(id, sb.statData), method !== 'story_foreshadow');
+      if (method === 'story_foreshadow') assert.equal(sb.phone.canCharacterUseForum(id, sb.statData).allowed, false);
+      record.即时状态.失联 = true;
+      assert.equal(sb.phone.canCharacterSendProactiveSms(id, sb.statData), false);
+      delete record.即时状态.失联;
+      const vars = renderLocalEjs(fs.readFileSync(path.join(ROOT,'src/worldbook/system/0001_当前变量列表.md'),'utf8'),sb.statData,sb.ctx);
+      assert.ok(vars.includes('找回同行者') && !vars.includes('不该显示'));
+      record.当前在场 = true;
+      delete record.即时状态.据点待命;
+      assert.match(lines(), /\[现场会合\]/);
+      await deploy();
+      assert.equal(sb.statData.角色状态[id].当前在场, true);
+      assert.equal(sb.statData.角色状态[id].已知信息.适应阶段, '摸索');
+      assert.equal(sb.phone.getState().pendingAwakenings.length, 1);
+      assert.equal(contact().length, method === 'ether_dm' ? 1 : 0);
+      sb.phone.destroy();
+    }
+  });
+
+  await check('v02111.retryAndChooseFromCodex', async () => {
+    const id = 'GUEST-CHAR-FRIEREN-001';
+    const sb = createPhoneSandbox({ initialPhoneMeta:{ gacha:{ ownedGuestIds:[id] } } });
+    const bridge = sb.win.__XBW_CONSOLE__;
+    bridge.getMvuSnapshot = () => ({ data: { stat_data: sb.statData } });
+    const commit = bridge.commitMvuChanges;
+    bridge.commitMvuChanges = async () => { throw Error('暂不可写'); };
+    const result = await sb.phone.deployPullToStoryAndStatusBar({ id, isGuest:true }, { deployMethod:'ether_dm' });
+    assert.equal(result.ok, false);
+    assert.equal(sb.phone.getState().pendingAwakenings.length, 0);
+    assert.ok(!sb.phone.getState().contacts[id]);
+    assert.ok(!sb.phone.getState().deployedBladeProfiles[id]);
+    bridge.commitMvuChanges = commit;
+    sb.phone.openPhone('gacha');
+    const overlay = sb.doc.getElementById('xbw-phone-overlay');
+    overlay.querySelector('[data-subtab="codex"]').click();
+    const button = text => overlay.querySelectorAll('button').find(b => b.textContent === text);
+    assert.ok(button('先发以太私信') && button('加入据点待命') && button('留下旅途伏笔'));
+    button('留下旅途伏笔').click();
+    await new Promise(resolve => setTimeout(resolve, 20));
+    assert.equal(sb.statData.角色状态[id].已知信息.接触进展, '旅途伏笔');
+    assert.match(overlay.textContent, /旅途伏笔 · 尚未见面/);
+    assert.ok(!sb.phone.getState().contacts[id]);
+    sb.statData.角色状态[id].当前目标 = '和同行者重聚';
+    assert.equal((await sb.phone.setCompanionPresence(id,true)).ok,true);
+    assert.equal(sb.statData.角色状态[id].已知信息.接触进展,'已会合');
+    assert.equal(sb.statData.角色状态[id].当前目标,'和同行者重聚');
+    assert.equal((await sb.phone.setCompanionPresence(id,false)).ok,true);
+    assert.doesNotMatch(renderLocalEjs(sync0008Src,sb.statData,sb.ctx), /\[旅途伏笔\] 芙莉莲/);
+    sb.phone.destroy();
+  });
+
+  await check('v02111.legacyGuestAndNativeIntroFallback', () => {
+    const render = opts => renderLocalEjs(sync0008Src, {}, { chat:[],chatMetadata:{xbw_phone_state:{ pendingAwakenings:[
+      {id:'GUEST-CHAR-AMBER-001',name:'安柏',sourceLabel:'异域双形态同调',inScene:false,...opts}
+    ]}} });
+    assert.match(render({deployMethod:'ether_dm'}), /\[私信初识\] 安柏/);
+    assert.match(render({deployMethod:'story_foreshadow'}), /\[旅途伏笔\] 安柏/);
+    assert.match(render({}), /\[据点待命\] 安柏/);
+    assert.match(render({id:'XB1-CHAR-REYN-001',name:'莱茵',sourceLabel:'时空结缘·旅途自然偶遇伏笔'}), /\[旅途伏笔\] 莱茵/);
+  });
+
+  await check('v02110.fleurdelysRefreshKeepsBaseAndManualAvatars', () => {
+    const id = 'GUEST-CHAR-CARTETHYIA-001';
+    const previous = 'https://pic.91qubaobao.com/i/1JeF5UgOW4zU.webp';
+    const base = 'https://pic.91qubaobao.com/i/uRLJdLRsSlwK.webp';
+    for (const [form, url, edited] of [
+      ['fleurdelys', previous, false],
+      ['fleurdelys', previous, true],
+      ['cartethyia', base, false],
+    ]) {
+      const contact = { id, activeFormId: form, customAvatarUrl: url, avatarEdited: edited };
+      const sb = createPhoneSandbox({ initialPhoneMeta: { contacts: { [id]: contact } } });
+      const { cartethyia, fleurdelys } = sb.phone.GUEST_GACHA_ASSETS;
+      assert.equal(cartethyia.avatar, base);
+      assert.equal(cartethyia.portraits[0], 'https://pic.91qubaobao.com/i/A5fk19L1RL8U.webp');
+      assert.equal(fleurdelys.halfPortrait, true);
+      assert.equal(fleurdelys.portraits[1], 'https://pic.91qubaobao.com/i/i2xzxa0lwK0f.webp');
+      assert.notEqual(fleurdelys.avatar, previous);
+      const saved = sb.phone.getState().contacts[id];
+      assert.equal(saved.activeFormId, form);
+      assert.equal(saved.customAvatarUrl, edited || form === 'cartethyia' ? url : fleurdelys.avatar);
+      sb.phone.destroy();
+    }
+  });
+
+  await check('v0219.aemeathOutfitKeepsMechaAndManualAvatars', () => {
+    const id = 'GUEST-CHAR-AEMEATH-001';
+    const oldNormal = 'https://pic.91qubaobao.com/i/0H4FG84CQ1Ug.webp';
+    const mecha = 'https://pic.91qubaobao.com/i/Z7GeYObyMQLR.webp';
+    for (const [url, edited, form] of [
+      [oldNormal, false, 'aemeath'],
+      [oldNormal, true, 'aemeath'],
+      [mecha, false, 'aemeath_mecha'],
+      ['https://pic.91qubaobao.com/i/KxRt9B7Va1S9.webp', false, 'aemeath_mecha'],
+      ['https://pic.91qubaobao.com/i/KxRt9B7Va1S9.webp', true, 'aemeath_mecha'],
+    ]) {
+      const contact = { id, activeFormId: form, customAvatarUrl: url, avatarEdited: edited };
+      const sb = createPhoneSandbox({ initialPhoneMeta: { contacts: { [id]: contact } } });
+      const assets = sb.phone.GUEST_GACHA_ASSETS;
+      assert.notEqual(assets.aemeath.avatar, oldNormal);
+      assert.notEqual(assets.aemeath.portraits[0], 'https://pic.91qubaobao.com/i/BiSSphkYv9GE.webp');
+      assert.equal(assets.aemeath_mecha.avatar, mecha);
+      assert.equal(assets.aemeath_mecha.portraits[0], 'https://pic.91qubaobao.com/i/6e740lvjuJ76.webp');
+      const saved = sb.phone.getState().contacts[id];
+      assert.equal(saved.activeFormId, form);
+      assert.equal(saved.customAvatarUrl, edited ? url : assets[form].avatar);
+      sb.phone.destroy();
+    }
+  });
+
+  await check('v0218.onlyRefreshPreviouslyAssignedGuestAvatars', () => {
+    const cart = 'GUEST-CHAR-CARTETHYIA-001';
+    const prev = {
+      "cartethyia": "https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp",
+      "fleurdelys": "https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp",
+      "aemeath": "https://pic.91qubaobao.com/i/UuqWqJ9YdxGr.webp",
+      "miyabi": "https://pic.91qubaobao.com/i/ithNmURr5D2D.webp",
+      "frieren": "https://pic.91qubaobao.com/i/hZngB2lSOMg1.webp",
+      "amber": "https://pic.91qubaobao.com/i/0apGwoArczIa.webp"
+    };
+    for (const form of ['cartethyia', 'fleurdelys']) {
+      const contacts = {
+        [cart]: { id: cart, activeFormId: form, customAvatarUrl: prev[form] },
+        'GUEST-CHAR-AEMEATH-001': { customAvatarUrl: prev.aemeath },
+        'GUEST-CHAR-MIYABI-001': { customAvatarUrl: prev.miyabi },
+        'GUEST-CHAR-FRIEREN-001': { customAvatarUrl: prev.frieren },
+        'GUEST-CHAR-AMBER-001': { customAvatarUrl: prev.amber },
+        'GUEST-CHAR-YIXUAN-001': { customAvatarUrl: prev.amber },
+      };
+      const sb = createPhoneSandbox({ initialPhoneMeta: { contacts } });
+      const actual = sb.phone.getState().contacts;
+      assert.equal(actual[cart].customAvatarUrl, sb.phone.GUEST_GACHA_ASSETS[form].avatar);
+      for (const key of ['aemeath', 'miyabi', 'frieren', 'amber']) {
+        const id = 'GUEST-CHAR-' + key.toUpperCase() + '-001';
+        assert.equal(actual[id].customAvatarUrl, sb.phone.GUEST_GACHA_ASSETS[key].avatar);
+      }
+      assert.equal(actual['GUEST-CHAR-YIXUAN-001'].customAvatarUrl, prev.amber, 'unrelated guest keeps its URL');
+      sb.phone.destroy();
+    }
+    const manual = createPhoneSandbox({ initialPhoneMeta: { contacts: {
+      [cart]: { avatarEdited: true, customAvatarUrl: prev.fleurdelys },
+      'GUEST-CHAR-AMBER-001': { customAvatarUrl: 'https://example.org/private-choice.webp' },
+    } } });
+    assert.equal(manual.phone.getState().contacts[cart].customAvatarUrl, prev.fleurdelys);
+    assert.equal(manual.phone.getState().contacts['GUEST-CHAR-AMBER-001'].customAvatarUrl, 'https://example.org/private-choice.webp');
+    manual.phone.destroy();
+  });
+
   // 54. v0.20.0 Multi-Form Phone Sync (xbw:form-changed) & Single-Session Continuity + Gacha 3.0 CSS/Mobile Check
   await check('v0200.multiFormSingleSessionSyncAndMobileGacha3Ergonomics', async () => {
     const sb = createPhoneSandbox({ viewport: { innerWidth: 360, innerHeight: 800, coarse: true } });
@@ -5515,14 +7530,14 @@ async function runTests() {
         formId: 'fleurdelys',
         displayName: '芙露德莉斯',
         title: '风潮之王',
-        avatarUrl: 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp',
+        avatarUrl: 'https://pic.91qubaobao.com/i/VCIBQut43ytH.webp',
         accentColor: '#E0C070',
       },
     }));
     const contactsAfter = Object.keys(sb.phone.getState().contacts);
     assert.deepEqual(contactsAfter, ['GUEST-CHAR-CARTETHYIA-001'], 'form switch must NOT split into two contacts');
     assert.equal(sb.phone.getState().contacts['GUEST-CHAR-CARTETHYIA-001'].name, '芙露德莉斯');
-    assert.equal(sb.phone.getState().contacts['GUEST-CHAR-CARTETHYIA-001'].customAvatarUrl, 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp');
+    assert.equal(sb.phone.getState().contacts['GUEST-CHAR-CARTETHYIA-001'].customAvatarUrl, 'https://pic.91qubaobao.com/i/VCIBQut43ytH.webp');
     assert.equal(sb.phone.getState().chats['GUEST-CHAR-CARTETHYIA-001'].messages.length, 1, 'original chat messages must persist seamlessly');
     assert.ok(overlay.querySelector('.xbw-p-chat-head')?.textContent.includes('芙露德莉斯'), 'chat header must update to 芙露德莉斯 immediately');
 
@@ -5605,8 +7620,8 @@ async function runTests() {
         name: '卡提希娅',
         defaultFormId: 'cartethyia',
         forms: {
-          cartethyia: { formId: 'cartethyia', displayName: '卡提希娅', title: '流浪骑士', wbPairId: 'GUEST-CHAR-CARTETHYIA-001', combatPower: 'T2 城市毁灭级·巅峰', avatarUrl: 'https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp' },
-          fleurdelys: { formId: 'fleurdelys', displayName: '芙露德莉斯', title: '风潮之王', wbPairId: 'GUEST-CHAR-FLEURDELYS-001', combatPower: 'T1- 区域改写级', avatarUrl: 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp' },
+          cartethyia: { formId: 'cartethyia', displayName: '卡提希娅', title: '流浪骑士', wbPairId: 'GUEST-CHAR-CARTETHYIA-001', combatPower: 'T2 城市毁灭级·巅峰', avatarUrl: 'https://pic.91qubaobao.com/i/uRLJdLRsSlwK.webp' },
+          fleurdelys: { formId: 'fleurdelys', displayName: '芙露德莉斯', title: '风潮之王', wbPairId: 'GUEST-CHAR-FLEURDELYS-001', combatPower: 'T1- 区域改写级', avatarUrl: 'https://pic.91qubaobao.com/i/VCIBQut43ytH.webp' },
         },
       },
     };
@@ -5696,6 +7711,10 @@ async function runTests() {
     assert.equal(sb.phone.getState().chats['GUEST-CHAR-CARTETHYIA-001'].messages.length, 1);
 
     sb.statData.角色状态['GUEST-CHAR-AEMEATH-001'] = { 显示名: '爱弥斯', 当前形态: 'aemeath', 当前在场: true, 好感度: 50 };
+    for (const id of ['GUEST-CHAR-AEMEATH-001', 'GUEST-CHAR-YESHUNGUANG-001']) {
+      assert.equal(sb.phone.addContact(id), null, 'disabled guest must not become a contact');
+      sb.ctx.chatMetadata.xbw_opening_guest_v1[id].mode = 'starter';
+    }
     sb.phone.addContact('GUEST-CHAR-AEMEATH-001', { name: '爱弥斯', activeFormId: 'aemeath' });
     sb.phone.openPhoneToChat('dm:GUEST-CHAR-AEMEATH-001');
     const aemSw = await sb.phone.switchCharacterForm('GUEST-CHAR-AEMEATH-001', 'aemeath_mecha');
@@ -5713,7 +7732,7 @@ async function runTests() {
     sb.phone.destroy();
   });
 
-  console.log(`\nALL ${results.length} PHONE & GACHA V0.21.0 TESTS PASSED.`);
+  console.log(`\nALL ${results.length} PHONE & GACHA V0.23.0 TESTS PASSED.`);
 }
 
 runTests().catch(err => {

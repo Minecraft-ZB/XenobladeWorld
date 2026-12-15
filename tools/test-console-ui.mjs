@@ -969,7 +969,8 @@ function createMockEnvironment() {
     getSendBtnClicks: () => sendBtnClicks,
     getPhoneOpenedCount: () => phoneOpenedCount,
     setPhoneUnread: n => { phoneUnread = n; },
-    getStatData: () => statData,
+    // Read the active message, including direct host writes that never call the MVU mock.
+    getStatData: () => chat.at(-1)?.variables?.[chat.at(-1)?.swipe_id ?? 0]?.stat_data ?? statData,
     setStatData: next => {
       statData = next;
       syncChatMvuVariables(next);
@@ -991,6 +992,359 @@ function createMockEnvironment() {
 }
 
 const wait = ms => new Promise(r => setTimeout(r, ms));
+
+function pendingSignal() {
+  let resolve;
+  const promise = new Promise(done => { resolve = done; });
+  return { promise, resolve };
+}
+
+async function checkStateConsistency(code) {
+  const env = createMockEnvironment();
+  vm.runInContext(code, env.ctx);
+  await wait(30);
+  const api = env.host.__XBW_CONSOLE__;
+  const id = 'XB2-CHAR-PYRA-001';
+  const mythra = 'XB2-CHAR-MYTHRA-001';
+  const state = env.getStatData();
+  state.世界 = { 作品ID: 'xb2', 地点: { 显示名: '古拉港口' } };
+  state.世界线 = {};
+  state.身份 = { 年龄或外观年龄: 22 };
+  state.控制 = { 兽形情欲启用: true };
+  state.剧情状态 = { 待处理事件: { ['角色事件::' + id + '::aff_60']: '待触发', ['高潮事件::' + id]: '焰', 其他事件: '保留' } };
+  state.角色状态 = {
+    路人: { 显示名: '路人甲', 当前在场: true },
+    [id]: { 当前在场: false, 所在地点: '旧城', 显示名: '焰', 当前形态: '焰', 好感度: 90.5, 情欲度: 100,
+      外观与衣着: { 上装: '旅行雨衣', 外貌: '头发扎起' }, 身体资料: { 身高: '161cm' }, 战力基准: 'T1- 区域改写级' },
+    [mythra]: { 当前在场: true, 显示名: '光', 好感度: 61 },
+    a: { 当前在场: true, 即时状态: { 随行同伴: true } },
+    b: { 当前在场: true, 当前关系标签: { 时空同伴: true } },
+    c: { 当前在场: false, 好感度: -30.5 },
+    d: { 当前在场: false, 生死状态: '阵亡' },
+    e: { 当前在场: false, 即时状态: { 昏迷: true } },
+  };
+  env.setStatData(state);
+  const get = () => env.getStatData();
+  const role = () => get().角色状态[id];
+  const save = () => api.commitMvuChanges(d => { d.stat_data.身份.姓名 = '普通保存'; });
+  await save();
+  await wait(50);
+  assert.equal(role().外观与衣着.上装, '旅行雨衣');
+  assert.equal(role().外观与衣着.外貌, '头发扎起');
+  assert.equal(role().身体资料.身高, '161cm');
+  assert.equal(role().战力基准, 'T1- 区域改写级');
+  assert.equal(role()._关系阶段, '亲近');
+  assert.equal(get().角色状态.c._关系阶段, '反感');
+  const keys = Object.keys(get().剧情状态.待处理事件);
+  assert.ok(keys.includes('其他事件'));
+  assert.ok(!keys.some(k => k.includes(id)));
+  assert.ok(keys.includes('角色事件::' + mythra + '::aff_60'));
+  for (const dead of ['d','e']) assert.equal((await api.setCharacterPresence(dead, true)).ok, false);
+  assert.equal((await api.setCharacterPresence(id, true)).ok, true);
+  assert.equal(role().所在地点, '古拉港口');
+  assert.equal(role().即时状态.随行同伴, true);
+  assert.ok(get().剧情状态.待处理事件['高潮事件::' + id]);
+  assert.equal((await api.setCharacterPresence('c', true)).limitReached, true);
+  assert.equal((await api.setCharacterPresence(id, false)).ok, true);
+  assert.equal(role().所在地点, '据点待命');
+  assert.equal(role().即时状态.据点待命, true);
+  assert.ok(!Object.keys(get().剧情状态.待处理事件).some(k => k.includes(id)));
+  assert.equal((await api.setCharacterPresence('c', true)).ok, true);
+  const hard = ['XB2-CHAR-NIA-001','XBX-CHAR-TATSU-001','FC-CHAR-TEELAN-001','GUEST-CHAR-MIKOTO-001','XB2-BLADE-ELECTRA-001','XB2-BLADE-URSULA-001'];
+  await api.commitMvuChanges(d => {
+    const st = d.stat_data;
+    for (const key of [...hard,'XB3-CHAR-NIA-001']) st.角色状态[key] = { 当前在场: true, 情欲度: 100 };
+    st.角色状态.c.好感度 = 91;
+  });
+  assert.equal(get().角色状态.c._关系阶段, '亲密');
+  for (const key of hard) {
+    assert.equal(get().角色状态[key].情欲度, 0, key);
+    assert.ok(!get().剧情状态.待处理事件['高潮事件::' + key]);
+  }
+  assert.equal(get().角色状态['XB3-CHAR-NIA-001'].情欲度, 100);
+  for (const [age,hero] of [[15,''],[22,'XB2-CHAR-REX-001']]) {
+    await api.commitMvuChanges(d => {
+      const st = d.stat_data;
+      st.身份.年龄或外观年龄 = age;
+      st.世界线.扮演原著主角ID = hero;
+      st.角色状态[mythra].情欲度 = 100;
+    });
+    assert.equal(get().角色状态[mythra].情欲度, 0);
+    assert.ok(api.getCharacterModels(get()).find(r => r.id === mythra).desireLocked);
+    assert.ok(!Object.keys(get().剧情状态.待处理事件).some(k => k.startsWith('高潮事件::')));
+  }
+  api.destroy?.();
+}
+
+async function checkWriteGuards(code, openingFirst = false) {
+  const env = createMockEnvironment();
+  const start = pendingSignal();
+  const finish = pendingSignal();
+  const native = env.host.Mvu.replaceMvuData;
+  let pause = false;
+  env.host.Mvu.replaceMvuData = async (...args) => {
+    if (!pause) return native(...args);
+    start.resolve();
+    await finish.promise;
+    if (openingFirst) return true; // Also exercise late native success before the opening bridge mirrors to the host.
+    throw new Error('模拟宿主切档时拒写');
+  };
+  if (openingFirst) {
+    vm.runInContext(fs.readFileSync(OPENING_JS_PATH, 'utf8'), env.ctx);
+    await wait(10);
+    assert.equal(env.host.Mvu.__xbwHostBridgeInstalled, true);
+  }
+  vm.runInContext(code, env.ctx);
+  await wait(30);
+  const api = env.host.__XBW_CONSOLE__;
+  const first = env.chat[1];
+  const change = draft => { draft.stat_data.持有 = { 金钱: 887766 }; };
+  pause = true;
+  const pending = api.commitMvuChanges(change);
+  await start.promise;
+  let ran = false;
+  const queued = api.commitMvuChanges(() => { ran = true; });
+  const outcomes = Promise.allSettled([pending, queued]);
+  env.chatMetadata.chat_id = 'second-chat';
+  env.chat[1] = structuredClone(first);
+  const untouched = JSON.stringify(env.chat[1]);
+  finish.resolve();
+  const results = await outcomes;
+  assert.equal(JSON.stringify(env.chat[1]) === untouched, true, 'failed native write cannot fall back to a different chat');
+  assert.equal(ran, false, 'pending queue must not follow the current chat');
+  assert.ok(results.every(x => x.status === 'rejected' && /已切换/.test(x.reason.message)));
+  pause = false;
+  const msg = env.chat[1];
+  msg.variables.push(structuredClone(msg.variables[0]));
+  const original = JSON.stringify(msg.variables);
+  await assert.rejects(api.commitMvuChanges(async draft => {
+    change(draft);
+    await Promise.resolve();
+    msg.swipe_id = 1;
+  }), /已切换/);
+  assert.equal(JSON.stringify(msg.variables) === original, true);
+  await assert.rejects(api.commitMvuChanges(() => { env.chat[1] = structuredClone(msg); }), /已切换/);
+  const increment = draft => { draft.stat_data.持有.金钱 += 1; };
+  await api.commitMvuChanges(change);
+  await Promise.all([api.commitMvuChanges(increment), api.commitMvuChanges(increment)]);
+  assert.equal(api.getMvuSnapshot().data.stat_data.持有.金钱, 887768, 'a stable queue re-reads the preceding commit');
+}
+
+async function checkWorldbookGuards(code) {
+  const env = createMockEnvironment();
+  const context = env.host.SillyTavern.getContext();
+  env.host.SillyTavern.getContext = () => context;
+  let binding = { primary: 'XenobladeWorld', additional: ['我的补充书'] };
+  let names = [binding.primary, ...binding.additional];
+  let writes = 0, creates = 0, binds = 0;
+  let entries = [{ comment: '本地修改', content: '保留我的内容' }];
+  env.ctx.getWorldbookNames = () => names.slice();
+  env.ctx.getCharWorldbookNames = () => binding;
+  env.ctx.getWorldbook = async () => structuredClone(entries);
+  env.ctx.rebindCharWorldbooks = async (_, next) => { binds++; binding = next; };
+  env.ctx.createOrReplaceWorldbook = async () => { throw new Error('不允许覆盖式创建'); };
+  env.ctx.createWorldbook = async name => { creates++; names.push(name); entries = []; return true; };
+  context.saveWorldInfo = async (_, data) => { writes++; entries = data.entries; };
+  vm.runInContext(code, env.ctx);
+  await wait(30);
+  const api = env.host.__XBW_CONSOLE__;
+  assert.equal(writes, 0, 'boot must preserve an edited worldbook');
+  assert.equal(binds, 0);
+  binding.primary = '';
+  const read = env.ctx.getWorldbook;
+  env.ctx.getWorldbook = async () => { throw new Error('稍后重试'); };
+  assert.equal(await api.ensureBoundWorldbook(), '');
+  assert.equal(writes + binds, 0);
+  env.ctx.getWorldbook = read;
+  assert.equal(await api.ensureBoundWorldbook(), '', 'an unrelated same-name book cannot be auto-bound');
+  assert.equal(writes + binds, 0);
+  entries = env.ctx.getCharData().data.character_book.entries;
+  assert.equal(await api.ensureBoundWorldbook(), 'XenobladeWorld');
+  assert.equal(writes, 0);
+  assert.deepEqual([...binding.additional], ['我的补充书']);
+  binding.primary = '';
+  names = ['我的补充书', 'XenobladeWorld 备份'];
+  await Promise.all([api.ensureBoundWorldbook(), api.ensureBoundWorldbook()]);
+  assert.equal(creates, 1);
+  assert.equal(writes, 1);
+  assert.equal(binding.primary, 'XenobladeWorld');
+  assert.deepEqual([...binding.additional], ['我的补充书']);
+  const total = writes + binds;
+  binding.primary = '';
+  names = ['我的补充书'];
+  env.ctx.createWorldbook = async name => { names.push(name); return false; };
+  assert.equal(await api.ensureBoundWorldbook(), '');
+  assert.equal(writes + binds, total, 'another writer won creation, never populate their book');
+}
+
+async function checkEquipmentGuards(code) {
+  const env = createMockEnvironment();
+  vm.runInContext(code, env.ctx);
+  await wait(30);
+  const api = env.host.__XBW_CONSOLE__;
+  for (const owner of ['__player__', 'test-npc']) {
+    const st = structuredClone(env.getStatData());
+    st.角色状态 ??= {};
+    const bag = owner === '__player__' ? (st.持有 ??= {}) : (st.角色状态[owner] = { 背包: {} }).背包;
+    bag.装备 = { ring: { 显示名: '银环', 数量: 1, 已装备: true } };
+    bag.背包 = { ring: { 显示名: '银环', 数量: 2 }, extra: { 显示名: '银环', 数量: 3 } };
+    env.setStatData(st);
+    const before = JSON.stringify(st);
+    for (const src of ['装备', '背包', '']) assert.equal(await api.toggleInventoryItemEquipped(owner, 'ring', src), false);
+    assert.equal(await api.toggleInventoryItemEquipped(owner, 'extra', '装备'), false);
+    assert.equal(await api.toggleInventoryItemEquipped(owner, 'extra', '素材'), false);
+    assert.equal(JSON.stringify(env.getStatData()) === before, true);
+    const rows = owner === '__player__' ? api.buildPlayerInventoryBuckets(bag) : api.buildNpcInventoryBuckets(st.角色状态[owner]);
+    assert.equal(rows.all.length, 3, 'distinct ids or source groups cannot hide each other');
+    assert.equal(await api.toggleInventoryItemEquipped(owner, 'extra', '背包'), true);
+    assert.equal(await api.toggleInventoryItemEquipped(owner, 'extra', '背包'), false);
+    assert.equal(await api.toggleInventoryItemEquipped(owner, 'extra', '装备'), true);
+    const after = env.getStatData();
+    const now = owner === '__player__' ? after.持有 : after.角色状态[owner].背包;
+    assert.equal(now.背包.extra.数量, 3);
+    assert.equal(now.装备.ring.数量, 1);
+    assert.equal(now.背包.ring.数量, 2);
+  }
+}
+
+async function checkFormSaveLatency(code, openingFirst) {
+  const env = createMockEnvironment();
+  const id = 'GUEST-CHAR-AEMEATH-001', nia = 'XB2-CHAR-NIA-001';
+  const original = env.getStatData();
+  original.角色状态 = {
+    [id]: { 显示名: '爱弥斯', 当前形态: '爱弥斯', 当前在场: true, 好感度: 75, 信任度: 90 },
+    [nia]: { 显示名: '尼娅', 当前在场: true, 好感度: 59 },
+  };
+  env.setStatData(original);
+  if (openingFirst) vm.runInContext(fs.readFileSync(OPENING_JS_PATH, 'utf8'), env.ctx);
+  vm.runInContext(code, env.ctx);
+  await wait(100);
+  const api = env.host.__XBW_CONSOLE__, root = env.doc.querySelector('.xbw-status-root');
+  const active = () => env.chat[1].variables[0].stat_data.角色状态[id];
+  const oldContext = env.host.SillyTavern.getContext;
+  const gate = pendingSignal();
+  let saves = 0;
+  const delayedSave = () => { saves++; return gate.promise; };
+  env.host.SillyTavern.getContext = () => ({
+    ...oldContext(), saveChatDebounced: openingFirst ? undefined : delayedSave, saveChat: delayedSave,
+  });
+  if (!openingFirst) {
+    const get = env.host.Mvu.getMvuData;
+    env.host.Mvu.getMvuData = option => structuredClone(get(option));
+  }
+  const before = structuredClone(env.chat[1].variables[0]);
+  env.chat[1].variables.push(structuredClone(before));
+  const click = async selector => {
+    const b = root.querySelector(selector);
+    assert.ok(b, selector);
+    b.click();
+    await wait(25);
+  };
+  const roundTrip = async (formId, name) => {
+    await click('[data-form-id="' + formId + '"]');
+    const check = () => {
+      assert.equal(root.querySelector('[data-form-id="' + formId + '"]').getAttribute('aria-pressed'), 'true', 'Show the new form before the pending save returns');
+      assert.equal(active().当前形态, name);
+      assert.equal(api.getCharacterFormState(id).activeFormId, formId);
+      assert.equal(root.querySelector('[data-field="portrait"]').dataset.xbwSource, api.getGuestRegistry()[id].forms[formId].portraitUrl);
+    };
+    check();
+    await click('[data-character-id="' + nia + '"]');
+    await click('[data-character-id="' + id + '"]');
+    check();
+  };
+  try {
+    root.dataset.characterId = id;
+    api.refreshStatusBars(null, { forceRender: true });
+    await roundTrip('aemeath_mecha', '爱弥斯·隧者兵装');
+    await roundTrip('aemeath', '爱弥斯');
+    assert.ok(saves >= 2);
+    gate.resolve();
+    await wait(50);
+    assert.equal(active().当前形态, '爱弥斯');
+    assert.equal(active().好感度, 75);
+    assert.equal(active().信任度, 90);
+    assert.deepEqual(env.chat[1].variables[1], before, 'Do not touch another swipe');
+    assert.equal(env.getWorldbookEntries().find(e => e.uid === 1369).enabled, true);
+    assert.equal(env.getWorldbookEntries().find(e => e.uid === 1371).enabled, false);
+  } finally {
+    gate.resolve();
+    env.host.SillyTavern.getContext = oldContext;
+    api.destroy?.();
+  }
+}
+
+async function checkFormRoundTrips(code) {
+  const env = createMockEnvironment();
+  const id = 'GUEST-CHAR-CARTETHYIA-001';
+  const state = env.getStatData();
+  state.角色状态 = { [id]: { 当前形态: '卡提希娅', 显示名: '卡提希娅', 当前在场: true, 好感度: 33, 已知信息: { 约定: '码头见' } } };
+  env.setStatData(state);
+  const entries = env.getWorldbookEntries();
+  for (const uid of [1365, 1366]) {
+    const dir = path.join(ROOT, 'src/worldbook/guest/char-pro');
+    const file = fs.readdirSync(dir).find(n => n.startsWith(uid + '_'));
+    entries.find(e => e.uid === uid).content = fs.readFileSync(path.join(dir, file), 'utf8');
+  }
+  env.setWorldbookEntries(entries);
+  vm.runInContext(code, env.ctx);
+  await wait(70);
+  const api = env.host.__XBW_CONSOLE__;
+  const model = () => api.getCharacterModels(env.getStatData()).find(c => c.id === id);
+  const actions = () => JSON.stringify(model().ability);
+  const blocked = pendingSignal(), started = pendingSignal();
+  try {
+    await api.refreshCharacterProfiles(true);
+    const base = actions();
+    const originalWrite = env.ctx.updateWorldbookWith;
+    let gate = true;
+    env.ctx.updateWorldbookWith = async (...args) => {
+      if (gate) { gate = false; started.resolve(); await blocked.promise; }
+      return originalWrite(...args);
+    };
+    const first = api.switchCharacterForm(id, 'fleurdelys');
+    await Promise.race([started.promise, wait(800).then(() => { if (gate) throw Error('no form book sync'); })]);
+    assert.ok(actions().includes('看潮怒风哮之刃') && actions() !== base, 'Use the active form ability source');
+    assert.ok(model().knownInformation.身份资料.includes('执掌风与潮汐'));
+    assert.equal(model().knownInformation.约定, '码头见');
+    const back = api.switchCharacterForm(id, 'cartethyia');
+    await wait(25);
+    assert.equal(api.getCharacterFormState(id).activeFormId, 'cartethyia', 'Return without waiting for the first book write');
+    blocked.resolve();
+    assert.equal((await first).superseded, true);
+    assert.ok((await back).ok);
+    assert.equal(actions(), base);
+    assert.equal(model().affection, 33);
+    assert.equal(env.getWorldbookEntries().find(e => e.uid === 1365).enabled, true);
+    assert.equal(env.getWorldbookEntries().find(e => e.uid === 1366).enabled, false);
+    const mech = 'GUEST-CHAR-AEMEATH-001';
+    const old = env.getStatData();
+    old.角色状态[mech] = { 当前形态: '隧者兵装', 身体资料: { 身高: '163cm（悬浮机甲足具时视觉约168cm）' },
+      外观与衣着: { 饰品: '手写的蓝色标记' } };
+    const m = api.getCharacterModels(old).find(c => c.id === mech);
+    assert.equal(m.body.身高, '机体高度未标定');
+    assert.equal(m.outfit.饰品, '手写的蓝色标记');
+    assert.match(m.outfit.外貌, /青蓝面甲/);
+    const storyId = '爱弥斯（隧者兵装）';
+    old.角色状态 = { [storyId]: { 显示名: '爱弥斯·隧者兵装', 当前形态: '隧者兵装', 好感度: 75, 信任度: 90 } };
+    env.setStatData(old);
+    assert.equal(api.getCharacterFormState(storyId, old).activeFormId, 'aemeath_mecha');
+    const revert = await api.switchCharacterForm(storyId, 'aemeath', { expectedRoleId: mech });
+    assert.ok(revert.ok, revert.reason);
+    assert.equal(env.getStatData().角色状态[storyId].当前形态, '爱弥斯');
+    assert.equal(env.getStatData().角色状态[storyId].信任度, 90);
+    assert.equal(env.getStatData().角色状态[mech], undefined);
+    assert.equal((await api.switchCharacterForm(storyId, 'aemeath_mecha', { expectedRoleId: id })).ok, false);
+    assert.ok((await api.switchCharacterForm(storyId, 'aemeath_mecha')).ok);
+    assert.equal(env.getStatData().角色状态[storyId].好感度, 75);
+    assert.equal(env.getStatData().角色状态[storyId].当前形态, '爱弥斯·隧者兵装');
+    assert.match(code, /img\[data-xbw-half="true"\]\{object-fit:contain/);
+    assert.doesNotMatch(code, /img\[data-xbw-half="true"\]\{object-fit:cover/);
+  } finally {
+    blocked.resolve();
+    api.destroy?.();
+  }
+}
 
 async function run() {
   const html = fs.readFileSync(STATUS_HTML_PATH, 'utf8');
@@ -1213,6 +1567,12 @@ async function run() {
   assert.equal(env.doc.getElementById('xbw-console-overlay'), null, 'Drawer closes after direct send');
 
   // 7. isFloorDeferred Steady-State Lock & Timeout Failsafe
+  const previewPrompt = () => {
+    env.emitEvent(env.tavernEvents.GENERATION_STARTED, 'normal', {}, true);
+    env.emitEvent(env.tavernEvents.GENERATION_AFTER_COMMANDS, 'normal', {}, true);
+  };
+  previewPrompt();
+  assert.equal(api.getFloorDeferState().isFloorDeferred, false, 'A dry run has no matching end event and must not lock UI');
   env.emitEvent(env.tavernEvents.GENERATION_STARTED);
   assert.equal(api.getFloorDeferState().isFloorDeferred, true, 'GENERATION_STARTED engages isFloorDeferred');
   const floor2 = env.appendAiMessageDom(2, false);
@@ -1221,6 +1581,8 @@ async function run() {
   assert.equal(floor2.textDiv.querySelector('.xbw-status-root'), null, 'While deferred, new floor must not inject status bar prematurely');
   assert.equal(api.getFloorDeferState().floorDeferPendingDom, true, 'Pending DOM refresh recorded');
 
+  previewPrompt();
+  assert.equal(api.getFloorDeferState().floorDeferPendingDom, true, 'A nested dry run cannot drop the real pending update');
   env.emitEvent(env.tavernEvents.GENERATION_ENDED);
   assert.equal(api.getFloorDeferState().isFloorDeferred, true, 'Waits briefly after GENERATION_ENDED for MVU VARIABLE_UPDATE_ENDED');
   env.emitEvent(env.mvuMock.events.VARIABLE_UPDATE_ENDED, { stat_data: env.getStatData() }, { stat_data: env.getStatData() });
@@ -1395,9 +1757,9 @@ async function run() {
   assert.ok(guestReg && guestReg['GUEST-CHAR-CARTETHYIA-001'], 'HOST.__XBW_GUEST_REGISTRY__ exported with Cartethyia pilot');
   assert.deepEqual(api.getGuestRegistry(), guestReg, 'api.getGuestRegistry() matches HOST.__XBW_GUEST_REGISTRY__');
   const cartForms = guestReg['GUEST-CHAR-CARTETHYIA-001'].forms;
-  assert.equal(cartForms.cartethyia.avatarUrl, 'https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp');
-  assert.equal(cartForms.fleurdelys.avatarUrl, 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp');
-  assert.equal(cartForms.fleurdelys.portraitUrl, 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp');
+  assert.equal(cartForms.cartethyia.avatarUrl, 'https://pic.91qubaobao.com/i/uRLJdLRsSlwK.webp');
+  assert.equal(cartForms.fleurdelys.avatarUrl, 'https://pic.91qubaobao.com/i/VCIBQut43ytH.webp');
+  assert.equal(cartForms.fleurdelys.portraitUrl, 'https://pic.91qubaobao.com/i/gBmBxvdJT8yC.webp');
   assert.equal(cartForms.fleurdelys.combatPower, 'T1- 区域改写级');
 
   // 13. Dual-Form (卡提希娅 ⇄ 芙露德莉斯) & Tri-Form (焰 ⇄ 光 ⇄ 佩涅玛) Engine + Zero-Decay Lock + WB + xbw:form-changed
@@ -1458,6 +1820,32 @@ async function run() {
   assert.equal(fSwitchRes.ok, true, 'switchCharacterForm Cartethyia -> Fleurdelys succeeds');
   assert.equal(fSwitchRes.formId, 'fleurdelys');
   assert.equal(fSwitchRes.displayName, '芙露德莉斯');
+  // Implicit reads follow the save. Explicit previews must never change it.
+  function checkGuestVisuals(roleId, activeId) {
+    const entry = env.host.__XBW_GUEST_REGISTRY__[roleId];
+    const active = entry.forms[activeId];
+    const cached = url => env.host.__XBW_MEDIA_CACHE__.getSyncUrl(url) || url;
+    const checkForm = (query, expected, override = '') => {
+      const visual = api.getCharacterVisuals(query, override);
+      assert.equal(visual.avatarUrl, cached(expected.avatarUrl), query + ' avatar ' + expected.formId);
+      assert.equal(visual.portraitUrl, cached(expected.portraitUrl), query + ' portrait ' + expected.formId);
+      assert.equal(visual.accentColor, expected.accentColor, query + ' accent ' + expected.formId);
+      assert.equal(visual.displayName, expected.displayName, query + ' name ' + expected.formId);
+    };
+    checkForm(roleId, active);
+    checkForm(entry.name, active);
+    checkForm(entry.name + '（' + roleId + '）', active);
+    for (const f of Object.values(entry.forms)) {
+      checkForm(roleId, f, f.formId);
+      if (f.formId !== entry.defaultFormId) {
+        checkForm(f.wbPairId, f);
+        checkForm(f.displayName, f);
+      }
+    }
+    checkForm(roleId, active);
+    assert.equal(api.getCharacterFormState(roleId).activeFormId, activeId);
+  }
+  checkGuestVisuals('GUEST-CHAR-CARTETHYIA-001', 'fleurdelys');
   const afterFStat = env.getStatData().角色状态['GUEST-CHAR-CARTETHYIA-001'];
   assert.equal(afterFStat.当前形态, '芙露德莉斯');
   assert.equal(afterFStat.显示名, '芙露德莉斯');
@@ -1479,17 +1867,21 @@ async function run() {
   assert.equal(formEvents.length >= 1, true, 'Dispatches xbw:form-changed event');
   assert.equal(formEvents.at(-1).roleId, 'GUEST-CHAR-CARTETHYIA-001');
   assert.equal(formEvents.at(-1).formId, 'fleurdelys');
-  assert.equal(formEvents.at(-1).avatarUrl, 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp');
-  assert.equal(formEvents.at(-1).portraitUrl, 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp');
+  assert.equal(formEvents.at(-1).avatarUrl, 'https://pic.91qubaobao.com/i/VCIBQut43ytH.webp');
+  assert.equal(formEvents.at(-1).portraitUrl, 'https://pic.91qubaobao.com/i/gBmBxvdJT8yC.webp');
   assert.equal(formEvents.at(-1).accentColor, '#E0C070');
 
   // Render on customRoot & test clickable 2-form capsule (no redundant ⇄ button)
   customRoot.dataset.characterId = 'GUEST-CHAR-CARTETHYIA-001';
   api.refreshStatusBars(env.getStatData(), { targetRoot: customRoot, forceRender: true });
-  assert.equal(customRoot.querySelector('[data-field="portrait"]')?.dataset?.xbwSource, 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp', 'Status portrait updated to Fleurdelys');
+  assert.equal(customRoot.querySelector('[data-field="portrait"]')?.dataset?.xbwSource, 'https://pic.91qubaobao.com/i/gBmBxvdJT8yC.webp', 'Status portrait updated to Fleurdelys');
   const cartPills = [...customRoot.querySelectorAll('[data-xbw-status-action="switch-form"]')];
   assert.equal(cartPills.length, 2, 'Dual-form character renders 2 form pills');
   assert.equal(customRoot.querySelector('[data-xbw-status-action="toggle-form"]'), null, 'Dual-form capsule omits redundant ⇄ swap button');
+  api.refreshStatusBars(env.getStatData(), { targetRoot: customRoot, forceRender: true });
+  assert.ok(cartPills[0] === customRoot.querySelector('[data-xbw-status-action="switch-form"]'), 'Refresh retains the target between press and release');
+  cartPills[0].parentNode.addEventListener('click', event => event.stopPropagation(), { once: true });
+  assert.equal(cartPills[0].dataset.formRoleId, 'GUEST-CHAR-CARTETHYIA-001');
   cartPills[0].click();
   await wait(40);
   assert.equal(env.getStatData().角色状态['GUEST-CHAR-CARTETHYIA-001'].当前形态, '卡提希娅', 'Form pill flips back to Cartethyia');
@@ -1633,10 +2025,40 @@ async function run() {
   assert.ok(openingApi, 'HOST.__XBW_OPENING__ mounted in VM');
   const guestCards = [...env.doc.querySelectorAll('.xbw-guest-card[data-guest-id]')];
   assert.equal(guestCards.length, 9, 'Opening guest list displays all 9 primary character cards (zero secondary leaks)');
+  // Only the default forms of the eight refreshed guests use half-body art at opening.
+  assert.equal(guestCards.filter(card => card.querySelector('.xbw-guest-portrait img')?.dataset.xbwHalf === 'true').length, 8);
+  const testImage = env.doc.createElement('img');
+  testImage.dataset.field = 'portrait';
+  const forms = Object.values(openingApi.getGuestRegistry()).flatMap(g => Object.values(g.forms));
+  assert.equal(forms.filter(f => f.halfPortrait).length, 11);
+  for (const form of forms) {
+    assert.equal(form.portraitUrl, form.portraits[0]);
+    api.setStatusImage(testImage, form.portraitUrl, form.displayName);
+    assert.equal(testImage.dataset.xbwHalf === 'true', !!form.halfPortrait, form.formId);
+    api.setStatusImage(testImage, form.portraits[1], form.displayName);
+    assert.equal(testImage.dataset.xbwHalf === 'true', !!form.halfPortraitAlt);
+  }
+  api.setStatusImage(testImage, forms[0].portraitUrl, 'half');
+  api.setStatusImage(testImage, '', '');
+  assert.equal(testImage.dataset.xbwHalf, undefined);
   const guestCard = guestCards[0];
   assert.equal(guestCard.dataset.guestId, 'GUEST-CHAR-CARTETHYIA-001');
   assert.equal(guestCard.querySelector('[data-guest-initial-form]'), null, 'Opening guest card removes dual initialForm select dropdown');
-  assert.equal(guestCard.querySelector('[data-guest-preview-form]'), null, 'Opening guest card removes dual-character form toggle buttons');
+  for (const [formId, phrase] of [['fleurdelys','风眼'], ['aemeath_mecha','青蓝面甲'], ['yeshunguang_mingxin','以太帷幕']]) {
+    const card = guestCards.find(n => n.querySelector('[data-guest-preview-form="' + formId + '"]'));
+    const pills = card.querySelectorAll('[data-guest-preview-form]');
+    const before = JSON.stringify(api.getOpeningGuestSelections());
+    pills[1].click();
+    assert.ok(card.textContent.includes(phrase), formId);
+    assert.equal(pills[1].getAttribute('aria-pressed'), 'true');
+    const form = forms.find(f => f.formId === formId);
+    const cached = url => env.host.__XBW_MEDIA_CACHE__.getSyncUrl(url) || url;
+    assert.equal(card.querySelector('.xbw-guest-portrait img').src, cached(form.portraitUrl));
+    assert.equal(card.querySelector('.xbw-guest-avatar img').src, cached(form.avatarUrl));
+    assert.equal(JSON.stringify(api.getOpeningGuestSelections()), before);
+    pills[0].click();
+    assert.equal(pills[0].getAttribute('aria-pressed'), 'true');
+  }
   assert.equal(guestCard.querySelectorAll('input[type="range"]').length, 0, 'Opening guest card uses NO range sliders');
 
   // Test starter mode + pure number/text inputs + 4 preset chips
@@ -1659,10 +2081,21 @@ async function run() {
   trustIn.value = '84';
   trustIn.dispatchEvent(new env.ctx.Event('input', { bubbles: true }));
   assert.equal(trustStageEl?.textContent, '生死相托', 'Live trust stage badge updates to 生死相托 at 84');
+  const originalRelation = relIn.value;
+  guestCard.querySelector('[data-guest-reason-preset="old_friend"]').click();
+  assert.equal(relIn.value, '久别重逢的旧友');
+  guestCard.querySelector('[data-guest-reason-preset="tavern"]').click();
+  assert.equal(relIn.value, originalRelation);
   relIn.value = '并肩脱险的战友';
   const rescueBtn = guestCard.querySelector('[data-guest-reason-preset="rescue"]');
   rescueBtn.click();
   assert.ok(reasonIn.value.includes('解围'), 'Clicking rescue preset fills meetReason textarea');
+  const travel = { arrivalMode: '追查异常误入', arrivalTime: '三个月前', originTime: '离开拉古那后', arrivalStage: '熟悉', arrivalDetail: '来此寻找旧友' };
+  for (const [key,value] of Object.entries(travel)) {
+    const field = guestCard.querySelector('[data-arrival-field="' + key + '"]');
+    assert.ok(field, key);
+    field.value = value;
+  }
   reasonIn.value = `${reasonIn.value}（在古拉营地分食苹果结下约定）`;
 
   const nameIn = env.doc.querySelector('#xbw-opening-root [name="identity.name"]');
@@ -1680,6 +2113,33 @@ async function run() {
   assert.equal(api.getOpeningGuestSelections()['GUEST-CHAR-CARTETHYIA-001'].relation, '并肩脱险的战友');
 
   const parsedStarter = openingApi.parseOpeningMessage(openingPromptOut);
+  for (const [key,value] of Object.entries(travel)) assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'][key], value);
+  assert.ok(!openingPromptOut.includes('一道异界时空裂缝'), 'pool-only characters must not leak arrival hooks');
+  assert.equal(api.arrivalSource('XB1-CHAR-MELIA-001', { 作品ID:'fc' }), '');
+  assert.equal(api.arrivalSource('XB3-CHAR-RIKU-001', { 作品ID:'fr' }), '');
+  assert.equal(api.arrivalSource('FC-CHAR-TYREA-001', { 作品ID:'xb1' }), '');
+  assert.equal(api.arrivalSource('XB3-CHAR-MIO-001', { 作品ID:'xb2' }), 'XB3');
+  const roster = { 世界:{作品ID:'xb2'}, 世界线:{原著主角处理模式:'存在且不顶替'}, 控制:{跨作品启用:true} };
+  assert.equal(api.canOfferWorldbookCharacter('XB3-CHAR-NIA-001', roster), false);
+  assert.equal(api.canOfferWorldbookCharacter('XB3-CHAR-MIO-001', roster), true);
+  assert.equal(api.canOfferWorldbookCharacter('XB1-CHAR-SHULK-001', roster), true);
+  roster.世界线.原著主角处理模式 = '存在且顶替';
+  assert.equal(api.canOfferWorldbookCharacter('XB1-CHAR-SHULK-001', roster), false);
+  roster.控制.跨作品启用 = false;
+  assert.equal(api.canOfferWorldbookCharacter('XB3-CHAR-MIO-001', roster), false);
+  assert.equal(api.canOfferWorldbookCharacter('XB2-CHAR-NIA-001', roster), true);
+  const across = openingApi.blankProfile();
+  across.identity.name = '来访旅人';
+  across.opening.workId = 'xb2';
+  across.relationships = [{ character:'弥央（XB3-CHAR-MIO-001）', info:'故人重逢', relation:'旧友', ...travel }];
+  const reread = openingApi.parseOpeningMessage(openingApi.buildOpeningText(across));
+  assert.equal(reread.relationships[0].arrivalMode, travel.arrivalMode);
+  assert.equal(reread.relationships[0].info, '故人重逢');
+  assert.equal(reread.relationships[0].originTime, travel.originTime);
+  const previous = { 当前在场:true, 已知信息:{ 适应阶段:'熟悉', 归返意愿:'正在寻找归途', 接触进展:'远端初联' } };
+  assert.equal(api.syncArrivalHistory(previous, 'XB3-CHAR-MIO-001', { 作品ID:'xb2' }), true);
+  assert.deepEqual(previous.已知信息, { 来源世界:'XB3', 适应阶段:'熟悉', 归返意愿:'正在寻找归途', 接触进展:'已会合' });
+  assert.equal(api.syncArrivalHistory(previous, 'XB3-CHAR-MIO-001', { 作品ID:'xb2' }), false);
   assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].mode, 'starter');
   assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].initialForm, 'cartethyia');
   assert.equal(parsedStarter.guestSelections['GUEST-CHAR-CARTETHYIA-001'].affection, 75);
@@ -1703,6 +2163,44 @@ async function run() {
   assert.equal(clampedNorm['GUEST-CHAR-CARTETHYIA-001'].affection, 100);
   assert.equal(clampedNorm['GUEST-CHAR-CARTETHYIA-001'].trust, 0);
 
+  // v0.21.12 Opening uses the selected work before it becomes the live MVU world.
+  {
+    const native = 'XB3-CHAR-NIA-001', other = 'XB2-CHAR-NIA-001', guest = 'GUEST-CHAR-CARTETHYIA-001';
+    const profile = id => ({
+      id, name: id === guest ? '卡提希娅' : '尼娅',
+      starterLoadout: {
+        金钱: 333, 硬通货: { 诺彭金币: 3, 以太结晶: 4, 起源碎片: 5 },
+        装备: { 护腕: { 数量: 1 } }, 背包: { 饭团: { 数量: 2 } }, 素材: { 矿石: { 数量: 1 } },
+      },
+    });
+    const lookup = key => key === 'xb3::尼娅' ? profile(native)
+      : key === '尼娅' ? profile(other) : [native, other, guest].includes(key) ? profile(key) : null;
+    const target = structuredClone(openingRawStat);
+    target.角色状态 = {};
+    target.世界.作品ID = 'xb2';
+    const opening = {
+      ...parsedStarter, workId: 'xb3', work: '异度之刃3', relationships: [
+        { character: '尼娅' }, { character: '尼娅（' + other + '）' },
+        { character: 'XB1-CHAR-SHULK-001' },
+      ],
+    };
+    assert.ok(openingApi.applyOpeningState(target, opening, lookup));
+    for (const key of [native, other, guest]) {
+      const rec = target.角色状态[key];
+      assert.deepEqual([rec.金钱, rec.硬通货.诺彭金币, rec.硬通货.以太结晶, rec.硬通货.起源碎片],
+        key === native ? [333, 3, 4, 5] : [0, 0, 0, 0], key);
+      assert.ok(rec.初始装备已载入 && rec.背包.装备.护腕 && rec.背包.背包.饭团 && rec.背包.素材.矿石);
+    }
+    const late = target.角色状态['XB1-CHAR-SHULK-001'];
+    assert.equal(late.金钱, 0);
+    assert.ok(!late.初始装备已载入);
+    assert.ok(api.applyStarterLoadoutToRecord(late, profile('XB1-CHAR-SHULK-001'), target.世界));
+    assert.ok(late.背包.装备.护腕 && late.金钱 === 0);
+    target.角色状态[other].金钱 = 71;
+    assert.equal(openingApi.applyOpeningState(target, opening, lookup), false);
+    assert.equal(target.角色状态[other].金钱, 71);
+  }
+
   const initVarTarget = structuredClone(openingRawStat);
   initVarTarget.元数据.身份锁定 = false;
   openingApi.applyOpeningState(initVarTarget, parsedStarter, (...k) => api.getCharacterProfile(...k));
@@ -1717,10 +2215,40 @@ async function run() {
   assert.equal(starterGuestRecord.当前关系标签['并肩脱险的战友'], true, 'InitVar writes custom relation tag');
   assert.ok(starterGuestRecord.已知信息.初遇缘由.includes('在古拉营地分食苹果结下约定'), 'InitVar writes custom meetReason');
   assert.equal(starterGuestRecord.当前在场, true);
+  assert.equal(starterGuestRecord.已知信息.适应阶段, '熟悉');
+  assert.equal(starterGuestRecord.已知信息.抵达时间, '三个月前');
+  assert.equal(starterGuestRecord.已知信息.降临方式, '追查异常误入');
+  assert.equal(starterGuestRecord.已知信息.降临补充, '来此寻找旧友');
 
   await openingApi.applyOpeningGuestWorldbook(parsedStarter.guestSelections);
   assert.equal(env.getWorldbookEntries().find(e => e.uid === 1365).enabled, true, 'Starter Cartethyia activates WB 1365');
   assert.equal(env.getWorldbookEntries().find(e => e.uid === 1366).enabled, false, 'Starter Cartethyia disables WB 1366');
+
+  // v0.21.12 爱弥斯的归来时间随两种形态共用，开局手填和已有记录优先。
+  const aemId = 'GUEST-CHAR-AEMEATH-001';
+  const ending = '《春风祝颂你的旅途》结束后';
+  for (const [form, time] of [['aemeath', ''], ['aemeath_mecha', ''], ['aemeath', '《远航星》开始前']]) {
+    const cfg = openingApi.blankProfile();
+    cfg.identity.name = '旅人';
+    cfg.guestSelections[aemId] = {mode:'starter', initialForm:form, originTime:time};
+    const text = openingApi.buildOpeningText(cfg);
+    const parsed = openingApi.parseOpeningMessage(text);
+    assert.equal(parsed.guestSelections[aemId].originTime, time || ending);
+    if (time) assert.ok(!text.includes(ending) && !text.includes('驾驭躯壳'));
+    const start = structuredClone(openingRawStat);
+    start.元数据.身份锁定 = false;
+    openingApi.applyOpeningState(start, parsed);
+    assert.equal(start.角色状态[aemId].已知信息.来源时点, time || ending);
+  }
+  const newRole = {当前在场:true, 已知信息:{来源世界:'拉海洛'}};
+  api.syncArrivalHistory(newRole, aemId, {作品ID:'xb2'});
+  assert.equal(newRole.已知信息.来源时点, ending);
+  const oldRole = {当前在场:true, 初始装备已载入:true, 已知信息:{来源世界:'拉海洛'}};
+  api.syncArrivalHistory(oldRole, aemId, {作品ID:'xb2'});
+  assert.equal(oldRole.已知信息.来源时点, undefined);
+  newRole.已知信息.来源时点 = '原有自设';
+  api.syncArrivalHistory(newRole, aemId, {作品ID:'xb2'});
+  assert.equal(newRole.已知信息.来源时点, '原有自设');
 
   // Verify pool_only mode keeps InitVar clean
   const poolProfile = openingApi.blankProfile();
@@ -1902,6 +2430,14 @@ async function run() {
 
   const niaCard = [...nativePanel.querySelectorAll('.xbw-companion-card[data-companion-kind="native"]')]
     .find(c => c.dataset.companionId === 'XB2-CHAR-NIA-001' || c.textContent.includes('尼娅'));
+  const arrivalBox = niaCard.querySelector('[data-arrival-editor]');
+  assert.equal(arrivalBox.hidden, true);
+  openWorkSel.value = 'xb1';
+  openWorkSel.dispatchEvent(new env.ctx.Event('change', { bubbles:true }));
+  assert.equal(arrivalBox.hidden, false);
+  openWorkSel.value = 'xb2';
+  openWorkSel.dispatchEvent(new env.ctx.Event('change', { bubbles:true }));
+  assert.equal(arrivalBox.hidden, true);
   niaCard?.querySelector('[data-companion-remove="1"]')?.click();
   const afterRemoveCount = nativePanel.querySelectorAll('.xbw-companion-card[data-companion-kind="native"]').length;
   assert.equal(afterRemoveCount, rexNativeCards.length + 1, 'Removing Nia decrements native card count');
@@ -1972,23 +2508,99 @@ async function run() {
   assert.equal(remainingCardsAfterReset.some(c => Boolean(c.dataset.xbwAutoPreset)), false, 'Switching to custom clears auto-preset native cards');
   assert.equal(remainingCardsAfterReset.length, 2, 'Manually added native (Pyra) & custom (艾尔莎) cards survive custom-mode cleanup');
 
-  // 19. v0.21.0 Version Sync + 0008 Worldbook Prompt Slimming + All 9 Guests / 3 Dual-Form Switches / Mikoto Minor Lock
+  // Free-mode shape, era isolation, travel defaults and reversible UI selection.
+  {
+    const open = env.doc.querySelector('#xbw-opening-root');
+    const selector = open.querySelector('#xbw-opening-mode');
+    const choose = value => {
+      selector.value = value;
+      selector.dispatchEvent(new env.ctx.Event('change', { bubbles: true }));
+    };
+    const ctrl = open._xbwCompanionCtrl;
+    const original = ctrl.readRelationships().length;
+    assert.equal(selector.value, 'main');
+    choose('free');
+    assert.equal(openProtagModeSel.value, 'coexist');
+    open.querySelector('[data-free-pick="all"]').click();
+    const all = ctrl.readRelationships().map(row => row.character);
+    assert.equal(all.length, new Set(all).size);
+    assert.ok(all.some(s => s.includes('XB2-CHAR-NIA-001')) && all.some(s => s.includes('XB3-CHAR-NIA-001')));
+    assert.ok(Object.values(ctrl.readGuests()).every(g => ['disabled','starter'].includes(g.mode)));
+    open.querySelector('[data-free-pick="none"]').click();
+    assert.equal(ctrl.readRelationships().length, original);
+    choose('main');
+    assert.equal(ctrl.readRelationships().length, original);
+    const from = cfg => {
+      const out = {};
+      assert.ok(openingApi.applyOpeningState(out, openingApi.parseOpeningMessage(openingApi.buildOpeningText(cfg))));
+      return out;
+    };
+    const cfg = openingApi.blankProfile();
+    cfg.identity.name = '旅者';
+    assert.equal(from(cfg).世界.模式, '主线');
+    cfg.opening.mode = 'free';
+    cfg.generationSettings.detailedCharacterLimit = 5;
+    const past = 'XB2-CHAR-NIA-001', later = 'XB3-CHAR-NIA-001';
+    cfg.relationships = [
+      { character: '尼娅（' + past + '）', present: true, affection: 63, info:'早就认识' },
+      { character: '尼娅（' + later + '）', quick:true, present:true },
+      { character: '弥央（XB3-CHAR-MIO-001）', arrivalMode:'主动跨越', arrivalTime:'两年前', arrivalStage:'熟悉' },
+    ];
+    cfg.guestSelections['GUEST-CHAR-AEMEATH-001'].mode = 'starter';
+    cfg.guestSelections['GUEST-CHAR-CARTETHYIA-001'].mode = 'disabled';
+    const data = from(cfg), people = data.角色状态;
+    assert.equal(data.世界.模式, '自由模式');
+    assert.equal(data.世界线.原著主角处理模式, '存在且不顶替');
+    assert.equal(data.控制.详细角色上限, 5);
+    assert.equal(data.剧情状态.章节可推进, false);
+    assert.doesNotMatch(data.剧情状态.当前事件, /-C\d+-E/);
+    assert.equal(people[past].好感度, 63);
+    assert.equal(people[past].已知信息.降临方式, undefined);
+    assert.equal(people[later].好感度, 0);
+    assert.equal(people[later].已知信息.降临方式, '时空隧道');
+    assert.equal(people[later].金钱, 0);
+    assert.equal(people['GUEST-CHAR-AEMEATH-001'].已知信息.降临方式, '时空隧道');
+    assert.equal(people['XB3-CHAR-MIO-001'].已知信息.降临方式, '主动跨越');
+    assert.equal(people['XB3-CHAR-MIO-001'].已知信息.抵达时间, '两年前');
+    assert.equal(data.控制.散落地点[later], undefined);
+    assert.equal(data.控制.散落地点['GUEST-CHAR-CARTETHYIA-001'], undefined);
+    assert.equal(Object.keys(people).length, 4);
+    assert.ok(new Set(Object.values(data.控制.散落地点)).size >= 2);
+    assert.ok(api.canOfferWorldbookCharacter(past, data) && api.canOfferWorldbookCharacter(later, data));
+    cfg.identityFlow = { protagonistMode:'play_original', playedProtagonistId:'XB2-CHAR-REX-001' };
+    cfg.identity.name = '莱克斯';
+    cfg.relationships = ['XB2','FR'].map(work => ({ character:'莱克斯（' + work + '-CHAR-REX-001）', quick:true }));
+    const playing = from(cfg);
+    assert.equal(playing.角色状态['XB2-CHAR-REX-001'], undefined);
+    assert.ok(playing.角色状态['FR-CHAR-REX-001']?.当前在场);
+    assert.equal(api.canOfferWorldbookCharacter('XB2-CHAR-REX-001', playing), false);
+    assert.equal(api.canOfferWorldbookCharacter('FR-CHAR-REX-001', playing), true);
+    cfg.opening.workId = 'fc';
+    cfg.identityFlow.playedProtagonistId = 'XB1-CHAR-SHULK-001';
+    assert.equal(from(cfg).世界线.扮演原著主角ID, 'FC-CHAR-SHULK-001');
+    cfg.opening.workId = 'torna';
+    cfg.identityFlow.playedProtagonistId = 'XB2-CHAR-MYTHRA-001';
+    assert.equal(from(cfg).世界线.扮演原著主角ID, 'TORNA-CHAR-MYTHRA-001');
+    assert.notEqual(api.eraDisplayName('TORNA-CHAR-ADDAM-001','阿德尔',data), api.eraDisplayName('XB2-CHAR-ADDAM-001','阿德尔',data));
+  }
+
+  // 19. v0.21.12 Version Sync + 0008 Worldbook Prompt Slimming + All 9 Guests / 3 Dual-Form Switches / Mikoto Minor Lock
   const manifestJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'manifest.json'), 'utf8'));
   const pkgJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
   const cardMetaJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/card.meta.json'), 'utf8'));
   const zodSrc = fs.readFileSync(path.join(ROOT, 'src/scripts/03-Zod.js'), 'utf8');
   const consoleSrcText = fs.readFileSync(CONSOLE_JS_PATH, 'utf8');
-  assert.equal(manifestJson.cardVersion, '0.21.0', 'manifest.json cardVersion bumped to 0.21.0');
-  assert.equal(manifestJson.packaging?.artifactBasename, 'XenobladeWorld-v0.21.0', 'manifest.json artifactBasename bumped to v0.21.0');
-  assert.equal(pkgJson.version, '0.21.0', 'package.json version bumped to 0.21.0');
-  assert.equal(cardMetaJson.dataMeta?.character_version, '0.21.0', 'card.meta.json character_version bumped to 0.21.0');
-  assert.ok(openingSrc.includes("const BUILD = '0.21.0';"), '01-XBW_Opening.js BUILD bumped to 0.21.0');
+  assert.equal(manifestJson.cardVersion, '0.23.0', 'manifest.json cardVersion bumped to 0.23.0');
+  assert.equal(manifestJson.packaging?.artifactBasename, 'XenobladeWorld-v0.23.0', 'manifest.json artifactBasename bumped to v0.23.0');
+  assert.equal(pkgJson.version, '0.23.0', 'package.json version bumped to 0.23.0');
+  assert.equal(cardMetaJson.dataMeta?.character_version, '0.23.0', 'card.meta.json character_version bumped to 0.23.0');
+  assert.ok(openingSrc.includes("const BUILD = '0.23.0';"), '01-XBW_Opening.js BUILD bumped to 0.23.0');
   assert.equal(openingSrc.includes('3.0 抽卡'), false, '01-XBW_Opening.js removes stale 3.0 gacha copy');
-  assert.ok(consoleSrcText.includes("卡版本: '0.21.0'"), '02-XBW_Console.js fallback 卡版本 bumped to 0.21.0');
-  assert.equal(api.revision, 'v0.21.0-20261215', 'HOST.__XBW_CONSOLE__.revision bumped to v0.21.0-20261215');
-  assert.ok(zodSrc.includes("卡版本: z.string().prefault('0.21.0')"), '03-Zod.js 卡版本 bumped to 0.21.0');
+  assert.ok(consoleSrcText.includes("卡版本: '0.23.0'"), '02-XBW_Console.js fallback 卡版本 bumped to 0.23.0');
+  assert.equal(api.revision, 'v0.23.0-20261216', 'HOST.__XBW_CONSOLE__.revision bumped to v0.23.0-20261216');
+  assert.ok(zodSrc.includes("卡版本: z.string().prefault('0.23.0')"), '03-Zod.js 卡版本 bumped to 0.23.0');
 
-  // 20. v0.21.0 All 9 Guests, 3 Dual-Form Groups, 3 Secondary ID Blocks & Mikoto Minor Desire Lock
+  // 20. v0.21.12 All 9 Guests, 3 Dual-Form Groups, 3 Secondary ID Blocks & Mikoto Minor Desire Lock
   const expectedPrimaryGuestIds = [
     'GUEST-CHAR-CARTETHYIA-001',
     'GUEST-CHAR-AEMEATH-001',
@@ -2048,8 +2660,11 @@ async function run() {
     _情欲阶段: '不适用',
   };
   env.setStatData(dualMultiStat);
+  checkGuestVisuals('GUEST-CHAR-AEMEATH-001', 'aemeath');
+  checkGuestVisuals('GUEST-CHAR-YESHUNGUANG-001', 'yeshunguang');
   const aemSw = await api.switchCharacterForm('GUEST-CHAR-AEMEATH-001', 'aemeath_mecha');
   assert.equal(aemSw.ok, true, 'Aemeath switches to Aemeath Mecha form');
+  checkGuestVisuals('GUEST-CHAR-AEMEATH-001', 'aemeath_mecha');
   const afterAem = env.getStatData().角色状态['GUEST-CHAR-AEMEATH-001'];
   assert.equal(afterAem.显示名, '爱弥斯·隧者兵装');
   assert.equal(afterAem.好感度, 55, 'Aemeath dual-form switch preserves affection');
@@ -2061,6 +2676,7 @@ async function run() {
 
   const ysgSw = await api.switchCharacterForm('GUEST-CHAR-YESHUNGUANG-001', 'yeshunguang_mingxin');
   assert.equal(ysgSw.ok, true, 'Ye Shunguang switches to Mingxin form');
+  checkGuestVisuals('GUEST-CHAR-YESHUNGUANG-001', 'yeshunguang_mingxin');
   const afterYsg = env.getStatData().角色状态['GUEST-CHAR-YESHUNGUANG-001'];
   assert.equal(afterYsg.显示名, '叶瞬光·明心境');
   assert.equal(afterYsg.好感度, 70, 'Ye Shunguang dual-form switch preserves affection');
@@ -2166,7 +2782,31 @@ async function run() {
   assert.ok(out0008.includes('/持有/_收支账本'), '0008 preserves terminal transfer anti-double-count rule');
   assert.equal(out0008.includes('旧晶片') || out0008.includes('星海合金晶片'), false, '0008 rendered prompt ignores legacy chip fields');
 
-  console.log('[test-console-ui] All 19 test suites passed!');
+  await checkStateConsistency(code);
+  {
+    const env = createMockEnvironment();
+    vm.runInContext(code, env.ctx);
+    await wait(30);
+    const api = env.host.__XBW_CONSOLE__;
+    const state = env.getStatData();
+    state.角色状态 = { 'XB2-CHAR-NIA-001': { 显示名: '尼娅', 金钱: 2 } };
+    state.持有 = { 金钱: 1500 };
+    env.setStatData(state);
+    assert.equal((await api.adjustCharacterCurrency({ roleId: 'XB3-CHAR-NIA-001', roleName: '尼娅', delta: 100 })).ok, false);
+    assert.equal((await api.transferCurrencyBetweenCharacters({ toId: 'XB3-CHAR-NIA-001', toName: '尼娅', amount: 100 })).ok, false);
+    assert.equal((await api.transferCurrencyBetweenCharacters({ fromId: 'XB2-CHAR-NIA-001', toId: '__player__', amount: 7, allowFromClamp: true })).ok, false);
+    assert.equal(env.getStatData().持有.金钱, 1500);
+    assert.equal(env.getStatData().角色状态['XB2-CHAR-NIA-001'].金钱, 2);
+    api.destroy?.();
+  }
+  await checkWriteGuards(code);
+  await checkWriteGuards(code, true);
+  await checkWorldbookGuards(code);
+  await checkEquipmentGuards(code);
+  await checkFormRoundTrips(code);
+  await checkFormSaveLatency(code, false);
+  await checkFormSaveLatency(code, true);
+  console.log('[test-console-ui] All 28 test suites passed!');
 }
 
 run().catch(err => {

@@ -8,7 +8,7 @@
       "arrayIdx": 98,
       "contentFile": "0098_FR-CHAR-MATTHEW-001_马修.md",
       "contentEol": "lf",
-      "contentSha256": "ac959db397f0c97f5a05799631435135a92ae7174e883209852bc0708aaba3d7",
+      "contentSha256": "443e5366692aa984b93f90d70e1fa162b6c69c0555e26220bb7ba1e6f6a21d1d",
       "keyOrder": [
         "id",
         "keys",
@@ -77,7 +77,7 @@
       "arrayIdx": 99,
       "contentFile": "0099_FR-CHAR-A-001_A.md",
       "contentEol": "lf",
-      "contentSha256": "077499a778a18361bc357728ecf57b8de36716bcbe0fbe1b1498663a2bccee2a",
+      "contentSha256": "88ef1d59f67e62942de54255c28d1f0be2c58469a0617b0b0513a481f091e200",
       "keyOrder": [
         "id",
         "keys",
@@ -148,7 +148,7 @@
       "arrayIdx": 100,
       "contentFile": "0100_FR-CHAR-NIKOL-001_尼科尔.md",
       "contentEol": "lf",
-      "contentSha256": "75bea2ec5fdc25bc9096590caf82f835836c76afc806f9ffd78c6645fc873a61",
+      "contentSha256": "75aad6f4e8e3676c2d585c3c14b03071b6105e8ffe66ec58384b409343a4de90",
       "keyOrder": [
         "id",
         "keys",
@@ -218,7 +218,7 @@
       "arrayIdx": 101,
       "contentFile": "0101_FR-CHAR-GLIMMER-001_火光.md",
       "contentEol": "lf",
-      "contentSha256": "3790a01f2022e587499a41ea2842c3f0d70f9d29efad1a2fbbb39fa23befdf3a",
+      "contentSha256": "68f9f708cd26c7366ef8ba595c6d02a33415698aa4e1b4fb9b8c78c381874168",
       "keyOrder": [
         "id",
         "keys",
@@ -288,7 +288,7 @@
       "arrayIdx": 102,
       "contentFile": "0102_FR-CHAR-NAEL-001_娜艾尔.md",
       "contentEol": "lf",
-      "contentSha256": "87c1faa5825fc275152c8707ab04320f58743b5e63b2d5b0b53c7cd247a19670",
+      "contentSha256": "63f1ed926b5985a20ed0843d77ffa8533fd728af194ff6b6b8bb675158f5b452",
       "keyOrder": [
         "id",
         "keys",
@@ -358,7 +358,7 @@
       "arrayIdx": 103,
       "contentFile": "0103_FR-CHAR-ALPHA-001_阿尔法.md",
       "contentEol": "lf",
-      "contentSha256": "499ce454540ba6391df08198312f1361dff471978b566e2cc57e7e50de9c30e1",
+      "contentSha256": "ad7a410b6538c785b5ce004bb5f60060032d5e130e6e002a6f6df00a49b75d72",
       "keyOrder": [
         "id",
         "keys",
@@ -427,7 +427,7 @@
       "arrayIdx": 6,
       "contentFile": "1332_FR-CHAR-REX-001_莱克斯.md",
       "contentEol": "lf",
-      "contentSha256": "52394aa1017fbbd9c56293348519ffb9b4fd86de3b9f8c8145fcbf7f11cf7180",
+      "contentSha256": "11c201d2adad55cd4ad4eca61618ab5d6222ba3cf40abc6bf6ea6c44521e56d1",
       "keyOrder": [
         "id",
         "keys",
@@ -498,7 +498,7 @@
       "arrayIdx": 7,
       "contentFile": "1334_FR-CHAR-SHULK-001_修尔克.md",
       "contentEol": "lf",
-      "contentSha256": "658390a7915af9627273b0754a560768ab25be70be58f031682ad65be57247b7",
+      "contentSha256": "d36f1817dbc56ec2ff2643fb26a060c2dd8696d3a5dff5f8623b8f933c759d93",
       "keyOrder": [
         "id",
         "keys",

@@ -7,6 +7,7 @@ const 布尔值 = z.preprocess(value => {
   if (typeof value === 'boolean') return value;
   if (typeof value === 'number') return Number.isFinite(value) ? value > 0 : false;
   const text = String(value ?? '').trim().toLowerCase();
+  if (/未同行|不同行|未随行|不随行|未在场|不在场|离场|离队|未到场|未出现|未登场|未陪同|不在队伍中|据点待命|缺席/.test(text)) return false;
   if (
     /^(?:true|1|yes|y|on|是|在场|当前在场|已到场|已出现|已登场|同行|随行|陪同|队伍中|在队伍中)$/i.test(text)
     || /(?:当前在场|已到场|已出现|已登场|同行|随行|陪同|队伍中)/i.test(text)
@@ -136,7 +137,29 @@ const HARD_DESIRE_LOCKED_CHARACTER_IDS = new Set([
   'XB2-BLADE-ELECTRA-001',
   'XB2-BLADE-URSULA-001',
   'GUEST-CHAR-MIKOTO-001',
+  'XB2-CHAR-NIA-001',
+  'XBX-CHAR-TATSU-001',
+  'FC-CHAR-TEELAN-001',
 ]);
+
+function isProtectedAge(entry) {
+  const age = entry?.年龄或外观年龄 ?? entry?.年龄;
+  if (age == null || String(age).trim() === '') return false;
+  const match = String(age).trim().match(/^(?:外观)?(\d+(?:\.\d+)?)\s*(?:岁|$)/);
+  return Boolean(match && Number(match[1]) < 18) || /未成年|儿童|孩童|幼体|幼崽/.test(String(age));
+}
+
+function isProtectedPlayer(state) {
+  const id = String(state?.世界线?.扮演原著主角ID || '').trim().toUpperCase();
+  return isProtectedAge(state?.身份) || HARD_DESIRE_LOCKED_CHARACTER_IDS.has(id);
+}
+
+function isUnavailableRole(record) {
+  if (!record || typeof record !== 'object' || Array.isArray(record)) return true;
+  const unavailable = /死亡|已死|已故|阵亡|消亡|消逝|沉睡|昏迷|封印|囚禁|附身控制|失联|失踪|下落不明/;
+  return unavailable.test(String(record.生死状态 || ''))
+    || Object.entries(record.即时状态 || {}).some(([key, value]) => value === true && unavailable.test(key));
+}
 
 const NON_HUMAN_DESIRE_CHARACTER_IDS = new Set([
   'XB2-CHAR-BANA-001',
@@ -167,7 +190,7 @@ const REDUNDANT_ATTITUDE_NOTE_RE = /[，,](?:不使用|不加|不用|不叫|避�
 
 const affectionStageFor = value => {
   const score = _.clamp(Number.isFinite(Number(value)) ? Number(value) : 0, -100, 100);
-  return AFFECTION_STAGES.find(stage => score >= stage.min && score <= stage.max) ?? AFFECTION_STAGES[5];
+  return AFFECTION_STAGES.findLast(stage => score >= stage.min) ?? AFFECTION_STAGES[5];
 };
 
 const trustStageFor = value => {
@@ -182,7 +205,7 @@ const desireStageFor = value => {
 
 const isHardDesireLockedEntry = (id, entry) => {
   const key = String(id ?? '').trim().toUpperCase();
-  if (HARD_DESIRE_LOCKED_CHARACTER_IDS.has(key)) return true;
+  if (HARD_DESIRE_LOCKED_CHARACTER_IDS.has(key) || isProtectedAge(entry) || /^(塔茨|蒂兰|御坂美琴|雷鼓|七冰)$/.test(key)) return true;
   const tagText = `${entry?.身份标签 ?? ''} ${entry?.身体资料?.躯体特征 ?? ''}`;
   return /胸围：不记录|未成年|儿童|孩童|幼体|幼崽/.test(tagText);
 };
@@ -423,6 +446,8 @@ const 角色状态Schema = z.object({
   御刃者契合度: z.string().transform(value => normalizeAffinityStatus(value)).prefault('不适用'),
   心里话: z.string().prefault(''),
   当前目标: z.string().prefault(''),
+  年龄或外观年龄: z.union([z.number(), z.string()]).optional(),
+  年龄: z.union([z.number(), z.string()]).optional(),
   当前在场: 布尔值.prefault(false),
   即时状态: z.record(z.string(), z.boolean()).prefault({}),
   好感度: 关系值.prefault(0),
@@ -473,7 +498,7 @@ const 角色状态 = 角色状态Schema.transform(entry => {
 const BaseSchema = z.object({
   元数据: z.object({
     schema版本: z.coerce.number().prefault(3),
-    卡版本: z.string().prefault('0.21.0'),
+    卡版本: z.string().prefault('0.23.0'),
     身份锁定: z.boolean().prefault(false),
     最后更新: z.string().prefault(''),
   }).prefault({}),
@@ -505,7 +530,7 @@ const BaseSchema = z.object({
       显示名: z.string().prefault('阿尔特斯·云海-阿祖尔达-巨神兽船腹-打捞平台-港口作业区'),
     }).prefault({}),
     时间点: z.string().prefault('0001-01-01 08:00'),
-    模式: z.enum(['主线', '自由探索', '后日谈', '性爱场景']).prefault('主线'),
+    模式: z.enum(['主线', '自由探索', '后日谈', '自由模式', '性爱场景']).prefault('主线'),
   }).prefault({}),
   剧情状态: z.object({
     长期目标: z.string().prefault(''),
@@ -529,6 +554,12 @@ const BaseSchema = z.object({
     装备: z.record(z.string(), 持有条目).prefault({}),
     背包: z.record(z.string(), 持有条目).prefault({}),
     素材: z.record(z.string(), 持有条目).prefault({}),
+    // Only active player debits. This map is never exposed to the story model.
+    _终端托管: z.record(z.string(), z.object({
+      chatKey: z.string(), messageId: z.string(), toId: z.string(), toName: z.string(),
+      currencyId: z.enum(['信用点', '诺彭金币', '以太结晶', '起源碎片']),
+      amount: z.number().int().positive().max(999999999), note: z.string(), createdAt: z.string(),
+    })).optional(),
     _收支账本: z.array(z.string()).transform(list => list.slice(-10)).prefault([]),
   }).prefault({}),
   能力: z.object({
@@ -544,6 +575,8 @@ const BaseSchema = z.object({
   }).prefault({}),
   控制: z.object({
     详细角色上限: z.coerce.number().transform(value => _.clamp(Math.round(Number.isFinite(Number(value)) ? Number(value) : 3), 1, 8)).prefault(3),
+    自由模式: z.boolean().prefault(false),
+    散落地点: z.record(z.string(), z.string()).prefault({}),
     自由探索模式: z.boolean().prefault(false),
     后日谈模式: z.boolean().prefault(false),
     世界书条目覆盖: z.record(z.string(), z.string()).prefault({}),
@@ -554,14 +587,26 @@ const BaseSchema = z.object({
 });
 
 const finalizeState = state => {
+  if (state.控制.自由模式 || state.世界.模式 === '自由模式') {
+    Object.assign(state.控制, { 自由模式: true, 跨作品启用: true, 后日谈模式: false, 自由探索模式: false });
+    state.世界.模式 = '自由模式';
+    Object.assign(state.剧情状态, { 章节可推进: false, 章节推进依据: '', 终止条件: '' });
+  }
   const roles = state?.角色状态;
   if (roles && typeof roles === 'object' && !Array.isArray(roles)) {
     delete roles.__player__;
     const allowNonHumanDesire = state?.控制?.兽形情欲启用 === true;
     const pendingEvents = state?.剧情状态?.待处理事件;
+    const protectedPlayer = isProtectedPlayer(state);
+    const canParticipate = rec => !isUnavailableRole(rec) && rec.当前在场 === true && !rec.即时状态?.据点待命;
     Object.entries(roles).forEach(([id, record]) => {
       if (!record || typeof record !== 'object' || Array.isArray(record)) return;
-      if (isDesireLockedEntry(id, record, allowNonHumanDesire)) {
+      // 首次会合只以现场事实为准，不随结缘、回合或好感自动增长。
+      const history = record.已知信息;
+      if (canParticipate(record) && ['旅途伏笔','远端初联','据点待命'].includes(history?.接触进展)) {
+        history.接触进展 = '已会合';
+      }
+      if (protectedPlayer || isDesireLockedEntry(id, record, allowNonHumanDesire)) {
         record.情欲度 = 0;
         record._情欲阶段 = '不适用';
         if (record.即时状态 && typeof record.即时状态 === 'object' && record.即时状态.性爱进行中 === true) {
@@ -577,7 +622,7 @@ const finalizeState = state => {
         if (key.startsWith('高潮事件::')) {
           const targetId = key.slice('高潮事件::'.length);
           const target = roles[targetId];
-          if (!targetId || !target || typeof target !== 'object' || isDesireLockedEntry(targetId, target, allowNonHumanDesire)) {
+          if (!targetId || !canParticipate(target) || protectedPlayer || isDesireLockedEntry(targetId, target, allowNonHumanDesire)) {
             delete pendingEvents[key];
           }
           return;
@@ -593,7 +638,8 @@ const finalizeState = state => {
             || !eventKey
             || !target
             || typeof target !== 'object'
-            || (eventKey.startsWith('des_') && isDesireLockedEntry(targetId, target, allowNonHumanDesire))
+            || !canParticipate(target)
+            || (eventKey.startsWith('des_') && (protectedPlayer || isDesireLockedEntry(targetId, target, allowNonHumanDesire)))
           ) {
             delete pendingEvents[key];
           }

@@ -452,7 +452,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     `chapters=${allChapters.length}, standaloneRail=${allStandaloneRail.length}, exits=${totalExitCount}, poolAnchors=${totalPoolAnchors}, jargonHits=${totalJargonHits}, works=${JSON.stringify(perWorkSummary)}`,
   );
 
-  // 7c-2. v0.21.0 646-entry XML+YAML structural integrity & secondary_keys coverage (incl. guest 1365-1388)
+  // 7c-2. v0.21.12 646-entry XML+YAML structural integrity & secondary_keys coverage (incl. guest 1365-1388)
   const nonSysEntries = entries.filter(e => !/^\[本体\]\[(?:变量|剧情|交互)\]/.test(e.comment || ''));
   const commentTagSpec = [
     { re: /^\[本体\]\[(XB1|XB2|XB3|XBX|TORNA|FC|FR)\]\[角色·详\]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR)-CHAR-[A-Z0-9-]+)_(.+)$/, tag: '角色档案_详' },
@@ -536,6 +536,59 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     'xb2.characterSanity',
     xb2Chars.length === 98 && dupAgeHits === 0 && nonBladeMislabel === 0 && missingAliasCount === 0,
     `xb2Chars=${xb2Chars.length}, dupAgeHits=${dupAgeHits}, nonBladeMislabel=${nonBladeMislabel}, missingAliases=${missingAliasCount}`,
+  );
+
+  // Match by the stable ID in the entry, including alternate forms and cross-era names.
+  const castPairs = new Map();
+  const castIssues = [];
+  const castField = (body, key) => body.match(new RegExp('^ *' + key + '[:：] *([^\\r\\n]+)', 'm'))?.[1]?.trim() || '';
+  for (const { content } of entries) {
+    const tag = content?.match(/^<角色档案_(详|略) id="([^"]+)"/);
+    if (!tag) continue;
+    const [, mode, id] = tag;
+    const pair = castPairs.get(id) || {};
+    if (pair[mode]) castIssues.push(id + ':duplicate-' + mode);
+    pair[mode] = content;
+    castPairs.set(id, pair);
+  }
+  for (const [id, { 详: full, 略: brief }] of castPairs) {
+    if (!full || !brief) {
+      castIssues.push(id + ':missing-pair');
+      continue;
+    }
+    for (const key of ['人物ID', '作品ID', '显示名', '性别', '战力等级', '主要御刃者']) {
+      if (castField(full, key) !== castField(brief, key)) castIssues.push(id + ':' + key);
+    }
+    for (const key of ['年龄', '身高']) {
+      const number = body => castField(body, key).match(/\d+/)?.[0];
+      if (castField(brief, key) && number(full) !== number(brief)) castIssues.push(id + ':' + key);
+    }
+    const voice = castField(full, '语言风格');
+    const sample = castField(brief, '对话口吻');
+    if (!voice || !sample.includes(voice) || !castField(full, '与<user>的动态关系') || !castField(brief, '性格速写')) {
+      castIssues.push(id + ':voice-or-interaction');
+    }
+    if (/死心塌地|好感度?[^。\n]{0,8}(?:拉满|瞬间直冲|直线攀升)/.test(full + brief)) castIssues.push(id + ':forced-bond');
+  }
+  const pairedFacts = {
+    'TORNA-CHAR-ZETTAR-001': s => /叔父/.test(s) && !/庶兄|庶出兄长/.test(s),
+    'TORNA-CHAR-ADDAM-001': s => /叔父/.test(s),
+    'TORNA-CHAR-MIKHAIL-001': s => /埃斯塔姆/.test(s) && /人类.{0,8}劫掠/.test(s) && !/波顿村灭灾|被灭屠毁/.test(s),
+    'FC-CHAR-RADZAM-001': s => /机械族/.test(s) && !/高阶层长老|高阶层长者/.test(s),
+    'FR-CHAR-A-001': s => /旧都市遇袭/.test(s) && /冈多/.test(s) && !/存在十余年|分道扬镳十余年/.test(s),
+    'FR-CHAR-SHULK-001': s => /巨神肩.{0,22}失去未来视/.test(s) && /阿尔法.{0,6}失去右臂/.test(s),
+    'XB1-CHAR-FIORA-001': s => castField(s, '年龄') === '18岁' && castField(s, '身高') === '160cm',
+    'XB3-CHAR-NOAH-001': s => /18岁.*第9期/.test(castField(s, '年龄')),
+    'XB3-CHAR-MIO-001': s => /19岁.*第10期/.test(castField(s, '年龄')),
+  };
+  for (const [id, matches] of Object.entries(pairedFacts)) {
+    const pair = castPairs.get(id);
+    if (!pair || !matches(pair.详 || '') || !matches(pair.略 || '')) castIssues.push(id + ':canon');
+  }
+  record(
+    'characters.pairedProfilesAndCanon',
+    castPairs.size === 122 && !castIssues.length,
+    'pairs=' + castPairs.size + ', issues=' + castIssues.length + ' ' + castIssues.slice(0, 12).join(', '),
   );
 
   // 7d. Remaining 6 works character canon & alias sanity checks
@@ -934,7 +987,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && zodText.includes('情欲度: 百分值.prefault(0)')
       && zodText.includes("_情欲阶段: z.string().prefault('平静克制')")
       && zodText.includes('delete roles.__player__;')
-      && zodText.includes('if (isDesireLockedEntry(id, record, allowNonHumanDesire))'),
+      && zodText.includes('if (protectedPlayer || isDesireLockedEntry(id, record, allowNonHumanDesire))'),
     rulesDecoupledDesireAndToggle: outputRuleText.includes('好感度/信任度/情欲度')
       && worldBehaviorText.includes('完全独立于好感与信任')
       && worldBehaviorText.includes('/控制/兽形情欲启用')
@@ -971,6 +1024,8 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
 
   // 7m. v0.10.0 Hybrid EJS system worldbook templates + universal pending event bus + 100-Desire climax loop
   const monitorEntry = byId.get(1354);
+  const charEventEntry = byId.get(1356);
+  const charEventText = String(charEventEntry?.content || '');
   const directorEntry = byId.get(1355);
   const monitorText = String(monitorEntry?.content || '');
   const directorText = String(directorEntry?.content || '');
@@ -1011,13 +1066,13 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       剧情状态: {
         待处理事件: {
           $meta: { extensible: true },
-          '高潮事件::XB2-CHAR-NIA-001': '尼娅',
+          '高潮事件::XB2-CHAR-PYRA-001': '焰',
         },
       },
       角色状态: {
         $meta: { extensible: true },
-        'XB2-CHAR-NIA-001': {
-          显示名: '尼娅',
+        'XB2-CHAR-PYRA-001': {
+          显示名: '焰',
           当前在场: true,
           好感度: 90,
           信任度: 85,
@@ -1034,7 +1089,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
 
     const prevClimaxState = JSON.parse(JSON.stringify(climaxState));
     prevClimaxState.世界.时间点 = '0001-01-01 08:00';
-    prevClimaxState.角色状态['XB2-CHAR-NIA-001'].好感度 = 80;
+    prevClimaxState.角色状态['XB2-CHAR-PYRA-001'].好感度 = 80;
     const prevSTForLog = globalThis.SillyTavern;
     let activeChangeLog = '';
     try {
@@ -1053,7 +1108,45 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       else globalThis.SillyTavern = prevSTForLog;
     }
 
+    // Both ST-Prompt-Template helpers and isolated entry fallbacks must handle a stale MVU queue.
+    const gateChecks = () => {
+      const pyra = 'XB2-CHAR-PYRA-001';
+      const blocked = [
+        { 当前在场: false }, { 当前在场: true, 生死状态: '阵亡' },
+        { 当前在场: true, 即时状态: { 据点待命: true } }, { 当前在场: true, 年龄: '16岁' },
+        { 当前在场: true, 即时状态: { 昏迷: true } }, {},
+      ];
+      const cases = blocked.map(rec => ({ id: pyra, rec }));
+      cases.push({ id: pyra, rec: { 当前在场: true }, 身份: { 年龄或外观年龄: 15 } });
+      cases.push({ id: pyra, rec: { 当前在场: true }, 世界线: { 扮演原著主角ID: 'XB2-CHAR-REX-001' } });
+      for (const id of ['GUEST-CHAR-MIKOTO-001', 'XB2-CHAR-NIA-001', 'XBX-CHAR-TATSU-001', 'FC-CHAR-TEELAN-001']) {
+        cases.push({ id, rec: { 当前在场: true } });
+      }
+      return cases.every(({ id, rec, 身份, 世界线 }) => {
+        const data = {
+          世界: { 作品ID: 'xb2', 章节号: 2 }, 身份, 世界线, 控制: { 兽形情欲启用: true },
+          剧情状态: { 待处理事件: { ['高潮事件::' + id]: '旧事件', ['角色事件::' + id + '::des_50']: true } },
+          角色状态: { [id]: { ...rec, 情欲度: 100, 私密档案: { 旧字段: '不得输出测试' } } },
+        };
+        const render = template => renderLocalEjs(template, data, absRoot);
+        return !render(directorText).trim() && !render(charEventText).trim()
+          && ((id === pyra && !身份 && !世界线 && !rec.年龄) || !render(currentVarText).includes('不得输出测试'))
+          && !render(monitorText).includes('高潮爆发')
+          && !render(updateRuleText).includes('本轮待核销事件回执')
+          && !render(formatRuleText).includes('MANDATORY PENDING-EVENT RECEIPTS');
+      });
+    };
+    const sharedGates = gateChecks();
+    const savedHelpers = cachedEjsHelpers;
+    let fallbackGates;
+    try {
+      cachedEjsHelpers = {};
+      fallbackGates = gateChecks();
+    } finally {
+      cachedEjsHelpers = savedHelpers;
+    }
     ejsRenderChecks = {
+      sharedGates, fallbackGates,
       emptyZeroToken: emptyMonitor === '' && emptyDirector === '' && emptyChangeLog === '' && emptyCurrentVar.includes('{}'),
       worldlineTrimmed: xb1Plot.includes('扮演原著主角（扮演原著主角本人）')
         && !xb1Plot.includes('存在且顶替（顶替原著主角）')
@@ -1063,34 +1156,34 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
         && !xb1Update.includes('御刃者契合度` 格式为')
         && !xb1Update.includes('当前非阿尔斯特异刃主线')
         && !xb1Update.includes('章节终止条件判定（只提示，不自动跳章）'),
-      monitorActiveCues: climaxMonitor.includes('尼娅（XB2-CHAR-NIA-001）')
+      monitorActiveCues: climaxMonitor.includes('焰（XB2-CHAR-PYRA-001）')
         && climaxMonitor.includes('生死相托')
         && climaxMonitor.includes('心动告白窗口')
         && climaxMonitor.includes('高潮爆发（100）'),
       directorClimaxInjected: climaxDirector.includes('强制性高潮爆发')
-        && climaxDirector.includes('XB2-CHAR-NIA-001')
-        && climaxDirector.includes('/剧情状态/待处理事件/高潮事件::XB2-CHAR-NIA-001'),
+        && climaxDirector.includes('XB2-CHAR-PYRA-001')
+        && climaxDirector.includes('/剧情状态/待处理事件/高潮事件::XB2-CHAR-PYRA-001'),
       directorFailsafeDirectDesire100: (() => {
         const directOnlyState = {
           世界: { 作品ID: 'xb2', 章节号: 2, 模式: '主线' },
           控制: { 兽形情欲启用: false },
           剧情状态: { 待处理事件: {} },
           角色状态: {
-            'XB2-CHAR-NIA-001': { 显示名: '尼娅', 当前在场: true, 好感度: 90, 信任度: 85, 情欲度: 100, 即时状态: { 性爱进行中: false } },
+            'XB2-CHAR-PYRA-001': { 显示名: '焰', 当前在场: true, 好感度: 90, 信任度: 85, 情欲度: 100, 即时状态: { 性爱进行中: false } },
             'XB2-CHAR-REX-001': { 显示名: '莱克斯', 当前在场: true, 好感度: 80, 信任度: 80, 情欲度: 100 },
           },
         };
         const out = renderLocalEjs(directorText, directOnlyState, absRoot);
-        return out.includes('强制性高潮爆发') && out.includes('XB2-CHAR-NIA-001') && !out.includes('XB2-CHAR-REX-001');
+        return out.includes('强制性高潮爆发') && out.includes('XB2-CHAR-PYRA-001') && !out.includes('XB2-CHAR-REX-001');
       })(),
       updateReceiptInjected: climaxUpdate.includes('本轮待核销事件回执')
-        && climaxUpdate.includes('/剧情状态/待处理事件/高潮事件::XB2-CHAR-NIA-001')
-        && climaxFormat.includes('高潮事件::XB2-CHAR-NIA-001')
+        && climaxUpdate.includes('/剧情状态/待处理事件/高潮事件::XB2-CHAR-PYRA-001')
+        && climaxFormat.includes('高潮事件::XB2-CHAR-PYRA-001')
         && climaxFormat.includes('MANDATORY PENDING-EVENT RECEIPTS'),
       minorNeverInMonitor: !xb1Monitor.includes('情欲') && !xb1Monitor.includes('高潮'),
       currentVarAndChangeLogRendered: activeCurrentVar.includes('<status_current_variables>')
         && activeCurrentVar.includes('_作品ID: xb2')
-        && activeCurrentVar.includes('XB2-CHAR-NIA-001')
+        && activeCurrentVar.includes('XB2-CHAR-PYRA-001')
         && !activeCurrentVar.includes('待处理事件')
         && activeChangeLog.includes('<mvu变量上一轮次修改日志>')
         && activeChangeLog.includes('推进1小时')
@@ -1145,9 +1238,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     ejsRenderError ? `renderError=${ejsRenderError}` : JSON.stringify(v0100Guards),
   );
 
-  // 7n. v0.12.0 Per-character exclusive milestone & climax library (All 7 works: 25 adult heroines x 4 tiers = 100 scenes) + zero-cliche audit
-  const charEventEntry = byId.get(1356);
-  const charEventText = String(charEventEntry?.content || '');
+  // 7n. v0.12.0 Per-character exclusive milestone & climax library (All 7 works: 25 character event sets, XB2 Nia restricted to friendship) + zero-cliche audit
   const all25HeroineIds = [
     // XB2 (7)
     'XB2-CHAR-PYRA-001',
@@ -1399,8 +1490,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
         && clashDirOut.includes('焰专属高潮演出')
         && clashUpdateOut.includes('/剧情状态/待处理事件/高潮事件::XB2-CHAR-PYRA-001')
         && !clashUpdateOut.includes('/剧情状态/待处理事件/角色事件::XB2-CHAR-NIA-001::aff_60')
-        && niaClimaxC02Out.includes('尼娅专属高潮演出')
-        && niaClimaxC02Out.includes('严禁暴露食人种真身'),
+        && niaClimaxC02Out.trim() === '',
       completedMilestoneNeverRepeats: completedDoneOut === '',
       openingSameLocTriggersAndSleepingExcluded: openingSameLocOut.includes('灶火旁停下的手')
         && !openingSameLocOut.includes('被戳破的逞强')
@@ -1462,7 +1552,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && updateRuleText.includes('/剧情状态/已完成角色事件'),
     all25HeroinesAcross7WorksCovered: all25HeroineIds.every(id => (
       consoleRegSlice.includes(`'${id}':`)
-      && dirProfilesSlice.includes(`'${id}':`)
+      && (id === 'XB2-CHAR-NIA-001' ? !dirProfilesSlice.includes("'XB2-CHAR-NIA-001':") : dirProfilesSlice.includes(`'${id}':`))
       && charEventsSlice.includes(`'${id}':`)
     )),
     tier1MinorsExcludedFromEventLibraries: forbiddenMinorEventIds.every(id => (
@@ -1563,8 +1653,10 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     phoneGachaAndForumAndApiWired: phoneText.includes('function rollSingleResonance(')
       && phoneText.includes('async function deployPullToStoryAndStatusBar(')
       && phoneText.includes('async function callPhoneLlm(')
-      && phoneText.includes('async function requestPrivateReply(')
-      && phoneText.includes('async function requestGroupReplies(')
+      && phoneText.includes('function requestPrivateReply(')
+      && phoneText.includes('async function requestPrivateReplyForSession(')
+      && phoneText.includes('function requestGroupReplies(')
+      && phoneText.includes('async function requestGroupRepliesForSession(')
       && phoneText.includes('async function generateForumPosts(')
       && phoneText.includes('function canCharacterUseForum(')
       && phoneText.includes('function parseMessageSegments('),
@@ -1578,7 +1670,8 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && phoneText.includes('function recallLastUserTurn(')
       && phoneText.includes('function batchDeleteThreadMessages(')
       && phoneText.includes('function sendOrQueueUserMessages(')
-      && phoneText.includes('async function triggerPoke(')
+      && phoneText.includes('function triggerPoke(')
+      && phoneText.includes('async function triggerPokeForSession(')
       && phoneText.includes('function updateFloatingBallUi(')
       && phoneText.includes('async function fetchCustomModelList(')
       && phoneText.includes('function saveCustomApiProfile(')
@@ -1617,7 +1710,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     phoneEjsError ? `renderError=${phoneEjsError}` : JSON.stringify(v0140Guards),
   );
 
-  // 7p. v0.21.0 9-Guest Roster (1365-1388), 3 Dual-Form Groups, Minor Hard-Lock & Gacha Overhaul
+  // 7p. v0.21.12 9-Guest Roster (1365-1388), 3 Dual-Form Groups, Minor Hard-Lock & Gacha Overhaul
   const bookMetaJson = JSON.parse(fs.readFileSync(path.join(absRoot, 'src', 'worldbook', 'book.meta.json'), 'utf8'));
   const all24GuestUids = Array.from({ length: 24 }, (_, idx) => 1365 + idx);
   const guestEntriesOk = all24GuestUids.every(id => {
@@ -1681,7 +1774,7 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     JSON.stringify(v0200Guards),
   );
 
-  // 7q. v0.21.0 All 9 Guests Registration, Self-Hosted cnUrl Policy, Mikoto Minor Lock & Version Sync
+  // 7q. v0.21.12 All 9 Guests Registration, Self-Hosted cnUrl Policy, Mikoto Minor Lock & Version Sync
   const pkgV21 = JSON.parse(fs.readFileSync(path.join(absRoot, 'package.json'), 'utf8'));
   const cardMetaV21 = JSON.parse(fs.readFileSync(path.join(absRoot, 'src', 'card.meta.json'), 'utf8'));
   const initVar0004Text = fs.readFileSync(path.join(absRoot, 'src', 'worldbook', 'system', '0004_InitVar.md'), 'utf8');
@@ -1713,17 +1806,17 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     phoneText.indexOf('const GUEST_GACHA_ASSETS ='),
     phoneText.indexOf('const MULTI_FORM_CANON_FALLBACK ='),
   );
-  const v0210Guards = {
-    versionSynced0210: targetVer === '0.21.0'
-      && manifest.packaging?.artifactBasename === 'XenobladeWorld-v0.21.0'
-      && pkgV21.version === '0.21.0'
-      && cardMetaV21.dataMeta?.character_version === '0.21.0'
-      && openingText.includes("const BUILD = '0.21.0';")
-      && consoleText.includes("卡版本: '0.21.0'")
-      && zodText.includes("卡版本: z.string().prefault('0.21.0')")
-      && phoneText.includes("const BUILD = '0.21.0';")
-      && initVar0004Text.includes("卡版本: '0.21.0'")
-      && pub0009Text.includes('v0.21.0'),
+  const v0230Guards = {
+    versionSynced0230: targetVer === '0.23.0'
+      && manifest.packaging?.artifactBasename === 'XenobladeWorld-v0.23.0'
+      && pkgV21.version === '0.23.0'
+      && cardMetaV21.dataMeta?.character_version === '0.23.0'
+      && openingText.includes("const BUILD = '0.23.0';")
+      && consoleText.includes("卡版本: '0.23.0'")
+      && zodText.includes("卡版本: z.string().prefault('0.23.0')")
+      && phoneText.includes("const BUILD = '0.23.0';")
+      && initVar0004Text.includes("卡版本: '0.23.0'")
+      && pub0009Text.includes('v0.23.0'),
     allNinePrimaryAndThreeSecondaryInAllScripts: [...ninePrimaryGuestIds, ...threeSecondaryGuestIds].every(
       id => consoleText.includes(id) && openingText.includes(id) && phoneText.includes(id),
     ),
@@ -1746,9 +1839,9 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && !phoneText.includes(String.fromCodePoint(0x1FA99)),
   };
   record(
-    'v0210.nineGuestsMinorLockAndCnUrl',
-    Object.values(v0210Guards).every(Boolean),
-    JSON.stringify(v0210Guards),
+    'v0230.nineGuestsMinorLockAndCnUrl',
+    Object.values(v0230Guards).every(Boolean),
+    JSON.stringify(v0230Guards),
   );
 
   // 8. Optional dist artifact parity check

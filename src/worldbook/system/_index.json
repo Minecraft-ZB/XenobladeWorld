@@ -8,7 +8,7 @@
       "arrayIdx": 0,
       "contentFile": "0009_公共函数.md",
       "contentEol": "lf",
-      "contentSha256": "0cbd6a7708578033fb9d3b9cf0918f3858d6b1f6466510ab2d23d9bb4ccc64a3",
+      "contentSha256": "727fc6ed3b824fd7efcd93b9425b585b4ba1a0a45948b9da13a15a8122b0fa9b",
       "keyOrder": [
         "id",
         "keys",
@@ -74,7 +74,7 @@
       "arrayIdx": 1,
       "contentFile": "0010_变量输出规则.md",
       "contentEol": "lf",
-      "contentSha256": "b191fa154e5c95f74a6e4c787a2df716763cf8206e872bfd9455b0b54fd5cf24",
+      "contentSha256": "0ef5ca505560452c7b81d712763605109a69984159ca6d17df16c6a951f23e4f",
       "keyOrder": [
         "id",
         "keys",
@@ -140,7 +140,7 @@
       "arrayIdx": 2,
       "contentFile": "0002_变量更新规则.md",
       "contentEol": "lf",
-      "contentSha256": "b04f3ec3175115753c76d4f3bbf7285bcdc03f5a8982a71d1d5edbb83e8762f8",
+      "contentSha256": "22d12e43b8cd8e32c3fba07960a57a9889c1f8ba2a756e751a96aa3b54f4c003",
       "keyOrder": [
         "id",
         "keys",
@@ -206,7 +206,7 @@
       "arrayIdx": 3,
       "contentFile": "0003_核心主持规则.md",
       "contentEol": "lf",
-      "contentSha256": "7c06de89105c590b3558b29d6d169aef898c1d3e1b8e7e3ea7e0f389e0540956",
+      "contentSha256": "d454214e425ef1ec4bbeb6d37956a70572f227087b19e43a444c419863c79c87",
       "keyOrder": [
         "id",
         "keys",
@@ -272,7 +272,7 @@
       "arrayIdx": 4,
       "contentFile": "0011_世界观与角色行为规则.md",
       "contentEol": "lf",
-      "contentSha256": "7a9f0f2664ad9454e665628c132ad33454f06beb1e8f3dfa6588bf9ede81fb18",
+      "contentSha256": "c7ae72f49851e2e31c3532f6242643ef40b3af84bcf9b01c4fb976878d3574d7",
       "keyOrder": [
         "id",
         "keys",
@@ -338,7 +338,7 @@
       "arrayIdx": 5,
       "contentFile": "0001_当前变量列表.md",
       "contentEol": "lf",
-      "contentSha256": "f4a0759cf3d360e320337a9cd1366121aae7e53f464224a971054b0aa0f598d5",
+      "contentSha256": "1752f1bb963b1c459c73efffa5937aca276aef12e0789212f8eb8314f7d9fa94",
       "keyOrder": [
         "id",
         "keys",
@@ -404,7 +404,7 @@
       "arrayIdx": 6,
       "contentFile": "0012_mvu变量修改日志.md",
       "contentEol": "lf",
-      "contentSha256": "bb12b28d952bf07678db5c607809335b6507924b02f451a198d4bad5972833ae",
+      "contentSha256": "19397f5e0096a04ffd35bb50443d254e9a58c5a5d61ea399c16c6d0b6983854b",
       "keyOrder": [
         "id",
         "keys",
@@ -470,7 +470,7 @@
       "arrayIdx": 7,
       "contentFile": "0005_在场角色动态监视器.md",
       "contentEol": "lf",
-      "contentSha256": "42127dfaa2e152d5201a0195796018709d018fb95c8edbd0a0141c64952d21b9",
+      "contentSha256": "d8eb6b9bac5aa33aedcd582de993d7fccf0590dd248ea6e70f735f47b41be171",
       "keyOrder": [
         "id",
         "keys",
@@ -536,7 +536,7 @@
       "arrayIdx": 8,
       "contentFile": "0006_待处理事件导演.md",
       "contentEol": "lf",
-      "contentSha256": "e0a0fb7e85691a3b121cbc3b344284a8054f032d83a5526adb779f1b5cc2eb89",
+      "contentSha256": "99e705b2ec5533c31a497d0e74709c6f69c015f076e3017e7876e511d2f79782",
       "keyOrder": [
         "id",
         "keys",
@@ -602,7 +602,7 @@
       "arrayIdx": 9,
       "contentFile": "0007_角色专属事件导演.md",
       "contentEol": "lf",
-      "contentSha256": "8bc6a745578fc6d97b01dce8a16acc461111356296cddf84ba8d851058a65cf5",
+      "contentSha256": "54e627e4f5d6240dcea34f96535ec4599bfe41497dc0e557d3cfb05a0a10eeac",
       "keyOrder": [
         "id",
         "keys",
@@ -668,7 +668,7 @@
       "arrayIdx": 10,
       "contentFile": "0008_小手机与抽卡同步.md",
       "contentEol": "lf",
-      "contentSha256": "82063437cbe9f43c0e4df3fd3a3b359e002bdb6d8de77a097f631b66ba8fa9f3",
+      "contentSha256": "8dcb06ed0cfe6b5a7fa1fe1d6ecd2115b9a36bac135623c9dd20d7cb4e0b22c3",
       "keyOrder": [
         "id",
         "keys",
@@ -800,7 +800,7 @@
       "arrayIdx": 12,
       "contentFile": "0000_变量输出格式.md",
       "contentEol": "lf",
-      "contentSha256": "b4a47117e33b2e352876dd35dae0db125cd2d8ae72b957b01a7a0987ec6941ee",
+      "contentSha256": "32fd048f0246e4b91eaf7e4630909ec2e066b7e9afbba1117b77681640e0bc7b",
       "keyOrder": [
         "id",
         "keys",
@@ -932,7 +932,7 @@
       "arrayIdx": 14,
       "contentFile": "0004_InitVar.md",
       "contentEol": "lf",
-      "contentSha256": "e03db41fa5503b2b72f2d7fb9233fa21fdd016e4fd93d2b634cb874c9ca02a3f",
+      "contentSha256": "bb6e9b5f7f1d31f5a3594656f4e573a613a4a469187a830953c3a5e31b466f96",
       "keyOrder": [
         "id",
         "keys",

@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.21.0';
+  const BUILD = '0.23.0';
   const MOUNT_ID = 'xbw-opening-mount';
   const MOUNT_SELECTOR = `#${MOUNT_ID}`;
   const OPENING_START = '[XBW_OPENING]';
@@ -51,7 +51,7 @@
       hardDesireLocked: false,
       tags: Object.freeze(['异域来客', '双形态', 'SSR']),
       defaultFormId: 'cartethyia',
-      summary: '坠入异度时空裂缝的流浪骑士。体内共栖娇小少女「卡提希娅」与风潮圣女「芙露德莉斯」双形态，切形态时好感、信任与记忆完全互通。',
+      summary: '来自黎那汐塔的流浪骑士。她愿意为陌生人停下脚步，走哪条路由她自己选。',
       starterDefaults: Object.freeze({
         affection: 20,
         trust: 30,
@@ -71,11 +71,12 @@
           wbProId: 1365,
           wbLiteId: 1367,
           wbPairId: 'GUEST-CHAR-CARTETHYIA-001',
-          avatarUrl: 'https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp',
-          avatars: Object.freeze(['https://pic.91qubaobao.com/i/7pRhrxtWBM2c.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/dcd2bHXcfA3x.webp',
+          avatarUrl: 'https://pic.91qubaobao.com/i/uRLJdLRsSlwK.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/uRLJdLRsSlwK.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/A5fk19L1RL8U.webp',
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/dcd2bHXcfA3x.webp',
+            'https://pic.91qubaobao.com/i/A5fk19L1RL8U.webp',
             'https://pic.91qubaobao.com/i/4RrkV9jxQJR2.webp',
           ]),
           power: 'T2 城市毁灭级·巅峰',
@@ -89,7 +90,7 @@
           outfitBottom: '同套白青骑士短裙与贴身衬裤，足踏深色长途防滑旅人长靴',
           outfitAccessory: '头顶微光荆棘冠环、胸前鸢尾银扣、腰悬神权/人权/异权三柄迅刀',
           outfitOther: '斗篷内侧携褪色旧木剑与刻名旧铜币，左掌心留有剑形旧疤',
-          intro: '146cm｜T2 巅峰。表面强装端庄威严、实则贪吃甜点的娇小流浪骑士。',
+          intro: '流浪骑士卡提希娅总说自己只是路过。遇到有人求救，三柄剑倒比她的自我介绍先到。',
         }),
         fleurdelys: Object.freeze({
           formId: 'fleurdelys',
@@ -103,11 +104,12 @@
           wbProId: 1366,
           wbLiteId: 1368,
           wbPairId: 'GUEST-CHAR-FLEURDELYS-001',
-          avatarUrl: 'https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp',
-          avatars: Object.freeze(['https://pic.91qubaobao.com/i/4VVAWjqe1e6w.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp',
+          avatarUrl: 'https://pic.91qubaobao.com/i/VCIBQut43ytH.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/VCIBQut43ytH.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/gBmBxvdJT8yC.webp',
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/3uQKXjCmjeBY.webp',
+            'https://pic.91qubaobao.com/i/gBmBxvdJT8yC.webp',
             'https://pic.91qubaobao.com/i/i2xzxa0lwK0f.webp',
           ]),
           power: 'T1- 区域改写级',
@@ -121,7 +123,7 @@
           outfitBottom: '开衩圣殿长裙下摆配白青长筒战靴，外披自带低沉潮声的垂地潮汐披风',
           outfitAccessory: '不可夺取的鸢尾荆棘冠冕、圣女金青臂环、悬停身侧缓慢旋转的三芒剑阵（三权剑·鸢尾）',
           outfitOther: '身周流转细青风潮纹路，随时凝聚看潮怒风哮之刃，左掌心留有同源剑疤',
-          intro: '224cm（可调）｜T1- 区域改写级。自风潮漩涡显现的圣女姿态，沉稳威严。',
+          intro: '芙露德莉斯立在风眼里，三剑合一。她先让狂风绕开人群，等最后一个人上岸，才把潮水推回海里。',
         }),
       }),
     }),
@@ -136,7 +138,8 @@
       hardDesireLocked: false,
       tags: Object.freeze(['异域来客', '双形态', 'SSR']),
       defaultFormId: 'aemeath',
-      summary: '星炬学院出身的隧者适格者与电子幽灵歌姬「飞行雪绒」。常态轻灵明快，同步展开「隧者兵装」后化作披翼机兵，双形态好感、信任与记忆完全互通。',
+      defaultOriginTime: '《春风祝颂你的旅途》结束后',
+      summary: '星炬学院的「飞行雪绒」。已从隧门彼端归来，能驾驭躯壳与人接触。她想先拿到毕业证，再去旅行。两种形态共享记忆和关系。',
       starterDefaults: Object.freeze({
         affection: 20,
         trust: 30,
@@ -156,11 +159,12 @@
           wbProId: 1369,
           wbLiteId: 1370,
           wbPairId: 'GUEST-CHAR-AEMEATH-001',
-          avatarUrl: 'https://pic.91qubaobao.com/i/UuqWqJ9YdxGr.webp',
-          avatars: Object.freeze(['https://pic.91qubaobao.com/i/UuqWqJ9YdxGr.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/KjeMueJSgXVU.webp',
+          avatarUrl: 'https://pic.91qubaobao.com/i/u2Gst43HStth.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/u2Gst43HStth.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/KfmcqLpmQZk8.webp',
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/KjeMueJSgXVU.webp',
+            'https://pic.91qubaobao.com/i/KfmcqLpmQZk8.webp',
             'https://pic.91qubaobao.com/i/4Pujssq1oNc5.webp',
           ]),
           power: 'T2 城市毁灭级·中阶',
@@ -174,7 +178,7 @@
           outfitBottom: '高叉连体战衣下摆配右侧战术腿环与半透科幻长筒袜，足踩白银高机动机能短靴',
           outfitAccessory: '过肘白色科幻长手套、左耳星环型通讯耳饰、雪绒海豹全息挂坠',
           outfitOther: '数据与星辉在袖口微微流动，指尖常顺手在空中哼唱旋律调音',
-          intro: '163cm｜T2 中阶。爱吃冰激凌也爱恶作剧的电子幽灵歌姬，星辉落在肩头时依然爱笑。',
+          intro: '爱弥斯走到哪儿都爱录一段声音。听见渡船的汽笛，她已经在哼下一首歌的开头了。',
         }),
         aemeath_mecha: Object.freeze({
           formId: 'aemeath_mecha',
@@ -184,29 +188,31 @@
           title: '长航的星辉',
           roles: Object.freeze(['异域来客', '隧者兵装']),
           gender: '女',
-          accentColor: '#FBBF24',
+          accentColor: '#6DDEFF',
           wbProId: 1371,
           wbLiteId: 1372,
           wbPairId: 'GUEST-CHAR-AEMEATH-MECHA-001',
-          avatarUrl: 'https://pic.91qubaobao.com/i/KxRt9B7Va1S9.webp',
-          avatars: Object.freeze(['https://pic.91qubaobao.com/i/KxRt9B7Va1S9.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/3z8iWdxbyko1.webp',
+          avatarUrl: 'https://pic.91qubaobao.com/i/Z7GeYObyMQLR.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/Z7GeYObyMQLR.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/6e740lvjuJ76.webp',
+          halfPortraitAlt: true,
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/3z8iWdxbyko1.webp',
-            'https://pic.91qubaobao.com/i/gBwPcVLpVx8x.webp',
+            'https://pic.91qubaobao.com/i/6e740lvjuJ76.webp',
+            'https://pic.91qubaobao.com/i/YNhMpytueb8f.webp',
           ]),
           power: 'T2 城市毁灭级·巅峰',
           combatPower: 'T2 城市毁灭级·巅峰',
-          height: '163cm（悬浮机甲足具时视觉约168cm）',
-          weight: '47kg',
-          bodyMetrics: '胸围：83.5cm；腰围：58.0cm；臀围：86.5cm；罩杯：C（163cm披覆光翼机兵外装甲）',
-          coreCrystal: '无天然核心水晶（异域机兵融合体，胸口声痕与隧者炉芯共振）',
-          appearance: '163cm配展开近3米的多重推进光翼，樱粉高马尾与星辉金瞳不变，披挂白金红流线型机兵外装甲',
-          outfitTop: '贴合战斗服外覆的流线型白金红星穹装甲胸甲与肩翼单元，胸口声痕核心绽放暖亮光流',
-          outfitBottom: '高机动机兵腿甲与悬浮推进脚部模块，凌空悬浮姿态干脆利落',
-          outfitAccessory: '悬浮背脊与耳际的星环校准仪、由炉芯投影构筑的双侧光翼矩阵',
-          outfitOther: '周身环绕星屑推进环与数据轨迹，随时释放热能星芒与轨道突袭',
-          intro: '163cm｜T2 巅峰。与隧者炉芯完全同步的披翼决战姿态，光翼展开时将漫天星辉化作流光。',
+          height: '机体高度未标定',
+          weight: '机体重量未标定',
+          bodyMetrics: '封闭式人形机体，躯干修长，肩后展开分节机械翼',
+          coreCrystal: '无天然核心水晶，额部与胸前的青蓝光窗属于机体',
+          appearance: '白金机首两侧伸出羽状翼片，青蓝面甲完全封闭，额心和胸前透出冷光',
+          outfitTop: '白色肩甲扣在深蓝色关节上，胸甲中央的菱形光窗随共鸣明灭',
+          outfitBottom: '深色腿部骨架外覆分段白甲，足端收尖，悬停时双腿自然垂下',
+          outfitAccessory: '金色额棱向两侧挑起，机首侧面的白色翼片向后舒展',
+          outfitOther: '肩后机械翼可分片收拢，转向时翼尖划出青蓝色光迹',
+          intro: '白色机翼逐片展开，青蓝面甲映出下方的灯火。爱弥斯在空中悬停，通讯里传来她的声音。“听得见吗？抬头，我来接你了。”',
         }),
       }),
     }),
@@ -221,7 +227,7 @@
       hardDesireLocked: false,
       tags: Object.freeze(['异域来客', '双形态', 'SSR']),
       defaultFormId: 'yeshunguang',
-      summary: '云岿山青溟剑当代承传人「小光师姐」。常态温柔爱笑、绒耳蓬尾微摇；解鞘入「明心境」则白发赤瞳御万剑凌空，切形态时好感、信任与记忆完全互通。',
+      summary: '云岿山的师姐，青溟剑的传人。她知道每次拔剑可能失去一段记忆。',
       starterDefaults: Object.freeze({
         affection: 20,
         trust: 30,
@@ -243,9 +249,10 @@
           wbPairId: 'GUEST-CHAR-YESHUNGUANG-001',
           avatarUrl: 'https://pic.91qubaobao.com/i/k0nUw6V2Zh45.webp',
           avatars: Object.freeze(['https://pic.91qubaobao.com/i/k0nUw6V2Zh45.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/LZr3Gf80OBRa.webp',
+          portraitUrl: 'https://pic.91qubaobao.com/i/FxKprBjsFd2o.webp',
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/LZr3Gf80OBRa.webp',
+            'https://pic.91qubaobao.com/i/FxKprBjsFd2o.webp',
             'https://pic.91qubaobao.com/i/arYuI5reUrNs.webp',
           ]),
           power: 'T2 城市毁灭级·初阶',
@@ -259,7 +266,7 @@
           outfitBottom: '改良旗袍开衩短裙配贴身黑色安全打底、青金绑带护腕与轻便黑棕短靴',
           outfitAccessory: '腰间云岿山玉佩与绳结流苏，颈侧及袖口系有青碧丝带',
           outfitOther: '身旁总带一本怕遗忘的日记本，激动时尾巴会在身后悄悄扫动',
-          intro: '162cm｜T2 初阶。珍视每个平凡晨昏与笔记的云岿山师姐，温柔又坚韧。',
+          intro: '叶瞬光把约定记在随身的本子里。要教人练剑，她会放慢动作，陪对方从第一式重新走一遍。',
         }),
         yeshunguang_mingxin: Object.freeze({
           formId: 'yeshunguang_mingxin',
@@ -275,9 +282,10 @@
           wbPairId: 'GUEST-CHAR-YESHUNGUANG-MINGXIN-001',
           avatarUrl: 'https://pic.91qubaobao.com/i/f3AR4wM0omUx.webp',
           avatars: Object.freeze(['https://pic.91qubaobao.com/i/f3AR4wM0omUx.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/2Eh6BgdsgOy7.webp',
+          portraitUrl: 'https://pic.91qubaobao.com/i/b21GDzVfW1AA.webp',
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/2Eh6BgdsgOy7.webp',
+            'https://pic.91qubaobao.com/i/b21GDzVfW1AA.webp',
             'https://pic.91qubaobao.com/i/FCKgRfAhHewi.webp',
           ]),
           power: 'T2 城市毁灭级·巅峰',
@@ -291,7 +299,7 @@
           outfitBottom: '开衩裙摆随腾空剑阵翻飞，黑棕短靴踏剑而行、足尖不染尘埃',
           outfitAccessory: '云岿玉佩、青碧丝带以及周身悬列如林的灵剑阵光影',
           outfitOther: '万剑成林随指尖落定，清冷剑意下独独会为熟悉呼唤收锋',
-          intro: '162cm｜T2 巅峰。青溟剑完全出鞘的白发剑仙态，万剑悬林只为护身后人周全。',
+          intro: '青溟出鞘，叶瞬光白发赤瞳，踏剑升空。剑阵在以太帷幕中铺开。收剑后，她会翻开笔记，核对方才有没有漏掉谁的名字。',
         }),
       }),
     }),
@@ -328,9 +336,10 @@
           wbPairId: 'GUEST-CHAR-YIXUAN-001',
           avatarUrl: 'https://pic.91qubaobao.com/i/AINDjLv3pwjq.webp',
           avatars: Object.freeze(['https://pic.91qubaobao.com/i/AINDjLv3pwjq.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/JDkDItM67jjq.webp',
+          portraitUrl: 'https://pic.91qubaobao.com/i/22U4JT3jMlqV.webp',
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/JDkDItM67jjq.webp',
+            'https://pic.91qubaobao.com/i/22U4JT3jMlqV.webp',
             'https://pic.91qubaobao.com/i/WTyePUWWbF5J.webp',
           ]),
           power: 'T2 城市毁灭级·巅峰',
@@ -379,11 +388,12 @@
           wbProId: 1379,
           wbLiteId: 1380,
           wbPairId: 'GUEST-CHAR-MIYABI-001',
-          avatarUrl: 'https://pic.91qubaobao.com/i/ithNmURr5D2D.webp',
-          avatars: Object.freeze(['https://pic.91qubaobao.com/i/ithNmURr5D2D.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/48PdYcDSZQ2v.webp',
+          avatarUrl: 'https://pic.91qubaobao.com/i/OZsKQ1KRXZve.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/OZsKQ1KRXZve.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/xE6Jfl7Eyhwf.webp',
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/48PdYcDSZQ2v.webp',
+            'https://pic.91qubaobao.com/i/xE6Jfl7Eyhwf.webp',
             'https://pic.91qubaobao.com/i/SyTZBtnMnRxz.webp',
           ]),
           power: 'T2 城市毁灭级·巅峰',
@@ -432,11 +442,13 @@
           wbProId: 1381,
           wbLiteId: 1382,
           wbPairId: 'GUEST-CHAR-FRIEREN-001',
-          avatarUrl: 'https://pic.91qubaobao.com/i/hZngB2lSOMg1.webp',
-          avatars: Object.freeze(['https://pic.91qubaobao.com/i/hZngB2lSOMg1.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/Yv5CU2WQtbHC.webp',
+          avatarUrl: 'https://pic.91qubaobao.com/i/lQUpp83q0Gvs.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/lQUpp83q0Gvs.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/GRJsAwfytNir.webp',
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/Yv5CU2WQtbHC.webp',
+            'https://pic.91qubaobao.com/i/GRJsAwfytNir.webp',
+            'https://pic.91qubaobao.com/i/h6bM5gofrw7A.webp',
             'https://pic.91qubaobao.com/i/HN0Nh9tnm1HY.webp',
           ]),
           power: 'T2 城市毁灭级·中阶',
@@ -485,11 +497,12 @@
           wbProId: 1383,
           wbLiteId: 1384,
           wbPairId: 'GUEST-CHAR-AMBER-001',
-          avatarUrl: 'https://pic.91qubaobao.com/i/0apGwoArczIa.webp',
-          avatars: Object.freeze(['https://pic.91qubaobao.com/i/0apGwoArczIa.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/rbpPili1xkpX.webp',
+          avatarUrl: 'https://pic.91qubaobao.com/i/xFG1lsDeLJxs.webp',
+          avatars: Object.freeze(['https://pic.91qubaobao.com/i/xFG1lsDeLJxs.webp']),
+          portraitUrl: 'https://pic.91qubaobao.com/i/67UF06JUUWdo.webp',
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/rbpPili1xkpX.webp',
+            'https://pic.91qubaobao.com/i/67UF06JUUWdo.webp',
             'https://pic.91qubaobao.com/i/9eYDuhmiyX7r.webp',
           ]),
           power: 'T4 常规战斗级·巅峰',
@@ -593,9 +606,10 @@
           wbPairId: 'GUEST-CHAR-MIKOTO-001',
           avatarUrl: 'https://pic.91qubaobao.com/i/5TTw24mzW5IN.webp',
           avatars: Object.freeze(['https://pic.91qubaobao.com/i/5TTw24mzW5IN.webp']),
-          portraitUrl: 'https://pic.91qubaobao.com/i/tCC5naXDVRbq.webp',
+          portraitUrl: 'https://pic.91qubaobao.com/i/iu1voHYaEkA1.webp',
+          halfPortrait: true,
           portraits: Object.freeze([
-            'https://pic.91qubaobao.com/i/tCC5naXDVRbq.webp',
+            'https://pic.91qubaobao.com/i/iu1voHYaEkA1.webp',
             'https://pic.91qubaobao.com/i/snuJVMK0VWIU.webp',
           ]),
           power: 'T3 战场王牌级·巅峰',
@@ -627,6 +641,63 @@
   const GUEST_MODES = Object.freeze(['starter', 'pool_only', 'disabled']);
   const GUEST_CHAT_META_KEY = 'xbw_opening_guest_v1';
 
+  // 来到这片土地，与认识玩家，可能相隔数年。只采集玩家实际选填的事实。
+  const ARRIVAL_FIELDS = Object.freeze([
+    ['arrivalMode', '降临方式', ['意外卷入裂隙', '时空隧道', '主动跨越', '战斗中转移', '追查异常误入', '回应召唤', '自定义来历']],
+    ['arrivalStage', '适应阶段', ['初临', '摸索', '熟悉', '融入']],
+    ['originTime', '来源时点', '如离开伊拉前夕，尚不知后世'],
+    ['arrivalTime', '抵达时间', '如刚到、三个月前、已定居两年'],
+    ['arrivalDetail', '降临补充', '可写来意、失散经过或自定义来历。与玩家怎样相识请另填。'],
+  ]);
+
+  function arrivalValues(raw, labels = false) {
+    const facts = {};
+    for (const [key, label, options] of ARRIVAL_FIELDS) {
+      const value = safeText(raw?.[key]).replace(/[\r\n|]+/g, ' ').trim().slice(0, key === 'arrivalDetail' ? 240 : 64);
+      if (value && (!Array.isArray(options) || options.includes(value))) facts[labels ? label : key] = value;
+    }
+    return facts;
+  }
+
+  function companionSource(id, workId, free = false) {
+    const origin = HOST.__XBW_CONSOLE__?.arrivalSource?.(id, { 作品ID: workId, 模式: free ? '自由模式' : '主线' });
+    if (origin !== undefined) return origin;
+    const code = safeText(id).split('-')[0].toLowerCase();
+    return code === 'guest' ? '异域' : WORKS[code] && code !== workId ? code.toUpperCase() : '';
+  }
+
+  function arrivalDescription(raw) {
+    return Object.entries(arrivalValues(raw, true)).map(([k,v]) => k + '＝' + v).join('，');
+  }
+
+  function arrivalEditor(raw, onChange) {
+    const box = uiEl('div', 'xbw-guest-starter-grid');
+    box.dataset.arrivalEditor = '1';
+    const controls = {};
+    for (const [key, label, options] of ARRIVAL_FIELDS) {
+      const control = Array.isArray(options)
+        ? createSelect(key, [['', '随剧情交代'], ...options.map(s => [s,s])])
+        : key === 'arrivalDetail' ? textarea(key, '', 2) : input(key);
+      control.dataset.arrivalField = key;
+      if (typeof options === 'string') {
+        setControlGuide(control, options);
+        control.maxLength = key === 'arrivalDetail' ? 240 : 64;
+      }
+      control.addEventListener('change', () => onChange?.());
+      controls[key] = control;
+      box.append(makeField(label, control));
+    }
+    const write = value => {
+      const facts = arrivalValues(value);
+      for (const [k, ctrl] of Object.entries(controls)) ctrl.value = facts[k] || '';
+    };
+    write(raw);
+    const read = () => arrivalValues(Object.fromEntries(Object.entries(controls).map(([k,c]) => [k,c.value])));
+    return { box, read, write };
+  }
+
+  const DEFAULT_GUEST_MEETING = '两人在此地碰面，决定先同行一段路。';
+
   const GUEST_RIFT_HOOKS = Object.freeze({
     xb1: '近旁巨神界的以太气流突然泛起异样涡旋，一道跨界时空裂缝短暂敞开——来自异世界的旅者正自涟漪中稳住身形，目光落向你所在之地。',
     xb2: '高空云海边缘忽地涌起异界时空涟漪，微小的裂隙在近处一闪而逝，一位迷途至此的异域来客落足阿尔特斯并步入视野。',
@@ -637,26 +708,34 @@
     fr: '起源融合的频谱边缘荡开一圈清澈涟漪，一道异界时空裂缝在近前凝实又散去，来自远方世界的同行者就此步入此地。',
   });
 
+  // 旧版预填的裂隙初遇只在没有新经历与之冲突时保留，不改用户手填的相识经过。
+  function guestMeeting(value, trip) {
+    const text = safeText(value).trim();
+    const changed = (trip.arrivalMode && trip.arrivalMode !== '意外卷入裂隙')
+      || (trip.arrivalStage && trip.arrivalStage !== '初临') || trip.arrivalTime || trip.arrivalDetail;
+    return changed && Object.values(GUEST_RIFT_HOOKS).includes(text) ? DEFAULT_GUEST_MEETING : text;
+  }
+
   const GUEST_REASON_PRESETS = Object.freeze([
     Object.freeze({
       id: 'rift',
-      label: '时空裂缝初遇',
-      buildText: workId => GUEST_RIFT_HOOKS[workId] || GUEST_RIFT_HOOKS.xb2,
+      label: '降临时碰面',
+      buildText: () => '抵达这里时恰好遇见你，还没来得及弄清四周的状况。',
     }),
     Object.freeze({
       id: 'rescue',
       label: '绝境出手相救',
-      buildText: () => '遭遇强敌突袭陷入危局之际，对方恰逢其会出手破局解围，与你联手化险为夷后暂且结伴同行。',
+      buildText: () => '你遇险时，对方赶来解围。脱险后两人商量了一下，决定先走一段同路。',
     }),
     Object.freeze({
       id: 'tavern',
       label: '旅店共餐结伴',
-      buildText: () => '在城镇旅店中因分食点心与交流异界见闻而颇为投缘，短暂休整后便决定随你一同踏上接下来的旅途。',
+      buildText: () => '旅店里只剩一张空桌。两人拼桌吃了顿饭，聊起明天的去处，才发现正好顺路。',
     }),
     Object.freeze({
       id: 'old_friend',
       label: '早已相识的旧友',
-      buildText: () => '彼此早在过往漂泊期间便曾数度并肩、早已熟识信赖，如今在这片土地重逢并再次并肩启程。',
+      buildText: () => '你们从前就认识。分别已久，如今在这里重逢，彼此都还不知道对方是怎么来的。',
     }),
   ]);
 
@@ -797,7 +876,7 @@
 
   function affectionStageFor(value) {
     const score = normalizeAffection(value);
-    return AFFECTION_STAGES.find(stage => score >= stage.min && score <= stage.max) || AFFECTION_STAGES[5];
+    return AFFECTION_STAGES.findLast(stage => score >= stage.min) || AFFECTION_STAGES[5];
   }
 
   const TRUST_STAGES = Object.freeze([
@@ -1042,11 +1121,13 @@
 #xbw-opening-root .xbw-guest-avatar,#xbw-opening-root .xbw-guest-portrait{border-radius:10px;border:1px solid rgba(255,255,255,.16);background:#090b13;overflow:hidden;flex:0 0 auto}
 #xbw-opening-root .xbw-guest-avatar{width:64px;height:64px}
 #xbw-opening-root .xbw-guest-portrait{width:48px;height:64px}
+#xbw-opening-root .xbw-guest-portrait img[data-xbw-half="true"]{object-position:50% 8%}
 #xbw-opening-root .xbw-guest-avatar img,#xbw-opening-root .xbw-guest-portrait img{display:block;width:100%;height:100%;object-fit:cover;object-position:center top}
 #xbw-opening-root .xbw-guest-info{display:grid;gap:4px;min-width:0}
 #xbw-opening-root .xbw-guest-title-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
 #xbw-opening-root .xbw-guest-title-row strong{font-size:15.5px;color:#faf8ff}
 #xbw-opening-root .xbw-guest-pill-tag{padding:2px 8px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:11px;font-weight:700;color:#dbe4ff;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#xbw-opening-root .xbw-guest-card .xbw-guest-pill-tag{white-space:normal;overflow-wrap:anywhere;line-height:1.4;border-radius:11px}
 #xbw-opening-root .xbw-guest-pill-tag.is-accent{border-color:var(--xbw-guest-accent);color:var(--xbw-guest-accent);background:rgba(15,23,42,.72)}
 #xbw-opening-root .xbw-guest-pill-tag.is-safety{border-color:rgba(56,189,248,.52);color:#bae6fd;background:rgba(14,116,144,.28)}
 #xbw-opening-root .xbw-guest-meta{font-size:12px;color:#a5adc7;line-height:1.45;overflow-wrap:anywhere}
@@ -1065,8 +1146,9 @@
 #xbw-opening-root .xbw-guest-preset-label{font-size:11.5px;font-weight:700;color:#b8c0da}
 #xbw-opening-root .xbw-guest-preset-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-width:0}
 #xbw-opening-root .xbw-guest-preset-btn{appearance:none;max-width:100%;min-height:32px;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.15);background:rgba(15,23,42,.74);color:#cbd5f5;font:600 11.5px/1.2 inherit;cursor:pointer;white-space:nowrap;transition:border-color .15s ease,background .15s ease,color .15s ease}
+#xbw-opening-root [data-guest-preview-form][aria-pressed="true"]{border-color:var(--xbw-guest-accent);color:var(--xbw-guest-accent);background:#0f172a}
 #xbw-opening-root .xbw-guest-preset-btn:hover,#xbw-opening-root .xbw-guest-preset-btn:focus-visible{border-color:var(--xbw-guest-accent);background:rgba(30,41,66,.92);color:#fff;outline:none}
-#xbw-opening-root .xbw-companion-hub{grid-column:1/-1;display:grid;gap:12px;min-width:0}
+#xbw-opening-root .xbw-companion-hub{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;min-width:0}
 #xbw-opening-root .xbw-companion-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:4px;border-radius:12px;border:1px solid rgba(255,255,255,.1);background:rgba(7,9,16,.84);min-width:0}
 #xbw-opening-root .xbw-companion-tab{appearance:none;min-height:44px;padding:8px 10px;border:1px solid transparent;border-radius:9px;background:transparent;color:#b8c0da;display:inline-flex;align-items:center;justify-content:center;gap:6px;font:700 13px/1.2 inherit;cursor:pointer;white-space:nowrap;min-width:0;max-width:100%;transition:border-color .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease}
 #xbw-opening-root .xbw-companion-tab:hover,#xbw-opening-root .xbw-companion-tab:focus-visible{color:#fff;border-color:rgba(255,255,255,.16);outline:none}
@@ -1075,6 +1157,10 @@
 #xbw-opening-root .xbw-companion-tab.is-active .xbw-companion-tab-badge{background:color-mix(in srgb,var(--xbw-accent) 28%,#0f172a);color:var(--xbw-accent)}
 #xbw-opening-root .xbw-companion-panel{display:grid;gap:12px;min-width:0}
 #xbw-opening-root .xbw-companion-panel[hidden]{display:none}
+#xbw-opening-root .xbw-free-toolbar:not([hidden]){min-width:0;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:12px;border:1px solid var(--xbw-accent);border-radius:12px;background:rgba(7,23,39,.72)}
+#xbw-opening-root .xbw-free-toolbar strong{margin-right:auto;color:var(--xbw-accent)}
+#xbw-opening-root .xbw-free-toolbar select{min-width:0;max-width:100%;width:auto;flex:1 1 205px}
+#xbw-opening-root .xbw-free-toolbar [hidden]{display:none}
 #xbw-opening-root .xbw-companion-toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;min-width:0}
 #xbw-opening-root .xbw-companion-picker-toggle{min-height:44px;flex:0 0 auto;max-width:100%;white-space:normal;text-align:center}
 #xbw-opening-root .xbw-companion-picker{display:grid;gap:10px;padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(9,12,21,.92);min-width:0}
@@ -1186,6 +1272,8 @@
       },
       控制: {
         详细角色上限: 3,
+        自由模式: false,
+        散落地点: {},
         自由探索模式: false,
         后日谈模式: false,
         兽形情欲启用: false,
@@ -1298,7 +1386,7 @@
       aliases: ['XB1-CHAR-MELIA-001', 'XB3-CHAR-MELIA-001', '梅里亚', '梅莉亚', 'melia'],
       pronoun: '女',
       age: 88,
-      appearance: '银白色长发配双翼发饰，淡蓝瞳孔，头顶生有较短的高阶层羽翼，身高170cm，仪态端庄；着蓝白相间皇室以太礼装，手持以太法杖。',
+      appearance: '银白色长发配双翼发饰，淡蓝瞳孔，头顶生有较短的高阶层羽翼，身高156cm，仪态端庄；着蓝白相间皇室以太礼装，手持以太法杖。',
       personality: '端庄克制、外冷内热，兼具皇室担当与少女柔情；习惯把沉重责任扛在肩上，对信赖的同伴极其真诚。',
       raceOrigin: '高阶层与荷姆斯混血（阿尔卡莫斯皇室第一王女）',
       languageAndAddress: '通用语；举止典雅礼貌，自称“我”',
@@ -1319,7 +1407,7 @@
           relationships: Object.freeze([
             Object.freeze({ character: '修尔克（XB1-CHAR-SHULK-001）', affection: 85, trust: 92, present: true, relation: '生死与共的挚友战友', info: '并肩经历巨神界决战的最可信赖伙伴，一同乘船重返阿尔卡莫斯' }),
             Object.freeze({ character: '泰蕾娅（FC-CHAR-TYREA-001）', affection: 42, trust: 38, present: false, relation: '关系复杂的异父异母继姐妹', info: '曾奉尤梅亚之命刺杀自己，经历大战后正逐步走向微妙理解' }),
-            Object.freeze({ character: '拉兹达姆（FC-CHAR-RADZAM-001）', affection: 62, trust: 72, present: false, relation: '信赖的高阶层旧臣学者', info: '在格兰戴尔致力于研究雾兽与特雷西亚问题的稳重长者' }),
+            Object.freeze({ character: '拉兹达姆（FC-CHAR-RADZAM-001）', affection: 62, trust: 72, present: false, relation: '格兰戴尔的机械族研究员', info: '认识蒂兰，正在观测皇都周围特雷西亚的动向' }),
             Object.freeze({ character: '奇诺（FC-CHAR-KINO-001）', affection: 38, trust: 40, present: true, relation: '同船的诺彭少年', info: '力奇养子，怀抱英雄梦想偷偷躲上扬克斯号' }),
             Object.freeze({ character: '妮妮（FC-CHAR-NENE-001）', affection: 38, trust: 42, present: true, relation: '同船的诺彭少女', info: '力奇长女，细心照顾奇诺并一同乘船来到巨神之肩' }),
           ]),
@@ -1678,7 +1766,7 @@
           relationships: Object.freeze([
             Object.freeze({ character: '真（TORNA-CHAR-JIN-001）', affection: 92, trust: 96, present: true, relation: '十七年相依为命的最重要家人与异刃', info: '十岁意外共鸣以来彼此毫无主仆隔阂的灵魂依靠，厨艺极佳的温和剑士' }),
             Object.freeze({ character: '霞（TORNA-CHAR-HAZE-001）', affection: 86, trust: 92, present: true, relation: '如亲姐妹般亲密的异刃家人', info: '劳拉的另一位风属性异刃，温柔细心，擅长以太压制与治愈' }),
-            Object.freeze({ character: '米哈伊尔（TORNA-CHAR-MIKHAIL-001）', affection: 82, trust: 80, present: true, relation: '波顿村收留的孤儿家人', info: '亲情羁绊；十二岁灭灾幸存少年，内向依赖劳拉与真，正学着帮大家做事' }),
+            Object.freeze({ character: '米哈伊尔（TORNA-CHAR-MIKHAIL-001）', affection: 82, trust: 80, present: true, relation: '在波顿村收留的孩子', info: '十二岁，从埃斯塔姆被卖到波顿村。村子遭人类劫掠焚毁后，跟随劳拉和真同行' }),
           ]),
         }),
       }),
@@ -1730,7 +1818,7 @@
       isMaleProtagonist: true,
       aliases: ['FR-CHAR-MATTHEW-001', '马修', 'matthew'],
       pronoun: '男',
-      age: 18,
+      age: 22,
       appearance: '深黑偏棕长发半束，琥珀双眸，笑时微露标志性虎牙，身高175cm，精悍有力；着红棕无袖战甲背心与深色战裤，双手配衔尾蛇拳套。',
       personality: '热血赤诚、重情重义、先挥拳再讲理的直肠子；嘴上冲动但极其护短，一心找回妹妹娜艾尔与失散的都市幸存者。',
       raceOrigin: '都市幸存者 / 范达姆家后人（衔尾蛇拳手）',
@@ -1770,7 +1858,7 @@
       personality: '冷静通透、言简意赅、带一丝不动声色的冷幽默；总能在冲动失控时点破要害，珍视生命自由选择的可能。',
       raceOrigin: '翁托斯意识分离出的良心与观测者',
       languageAndAddress: '通用语；语调平淡干脆、口头禅“真让人头疼”，自称“我”',
-      originSummary: '在起源异变中脱离阿尔法而诞生的独立存在，持有阿尔维斯的记忆与良心，选择站在自由生命一侧。',
+      originSummary: '旧都市遇袭时从阿尔法分离，承继了阿尔维斯的记忆与良知。眼下正陪马修寻找幸存者。',
       openingByWork: Object.freeze({
         fr: Object.freeze({
           chapter: 1,
@@ -1899,6 +1987,8 @@
     }
   }
 
+  let statusChatEpoch = 0;
+
   function hostMessageIndex(option = {}) {
     const messages = Array.isArray(liveContext()?.chat) ? liveContext().chat : [];
     const requested = option.message_id;
@@ -1912,10 +2002,48 @@
     return Number.isInteger(numeric) && numeric >= 0 && numeric < messages.length ? numeric : -1;
   }
 
+  // Opening and Console can install the shared MVU bridge in either order.
+  function captureMvuTarget(request = {}) {
+    const context = liveContext();
+    const chat = context?.chat;
+    const metadata = context?.chatMetadata ?? context?.chat_metadata;
+    const scope = request.type === 'chat' ? 'chat' : 'message';
+    const index = scope === 'message' ? hostMessageIndex(request) : -1;
+    const message = chat?.[index];
+    const latest = chat?.[hostMessageIndex()];
+    const option = Object.freeze(scope === 'chat'
+      ? { ...request }
+      : { ...request, type: scope, message_id: index });
+    const chatId = () => {
+      const live = liveContext();
+      const meta = live?.chatMetadata ?? live?.chat_metadata;
+      return meta?.chat_id || meta?.chatId || meta?.file_name || meta?.fileName
+        || live?.chatId || live?.chat_id || live?.getCurrentChatId?.() || '';
+    };
+    const id = chatId();
+    const epoch = statusChatEpoch;
+    const swipe = Number(message?.swipe_id ?? 0);
+    const latestSwipe = Number(latest?.swipe_id ?? 0);
+    function assertCurrent() {
+      const live = liveContext();
+      const tail = live?.chat?.[hostMessageIndex()];
+      if (epoch !== statusChatEpoch || chatId() !== id || live?.characterId !== context?.characterId
+        || live?.chat !== chat || metadata !== (live?.chatMetadata ?? live?.chat_metadata)
+        || tail !== latest || Number(tail?.swipe_id ?? 0) !== latestSwipe
+        || (scope === 'message' && (!message || chat[index] !== message || Number(message.swipe_id ?? 0) !== swipe))
+        || (scope === 'chat' && !metadata)) {
+        const error = new Error('聊天、楼层或回复分支已切换，已停止旧操作。');
+        error.code = 'XBW_STALE_TARGET';
+        throw error;
+      }
+    }
+    return { option, assertCurrent };
+  }
+
   function readHostMessageMvu(message) {
     const swipe = Number(message?.swipe_id ?? 0);
     const slot = Array.isArray(message?.variables)
-      ? message.variables[swipe] ?? message.variables[0]
+      ? message.variables[swipe]
       : message?.variables;
     return slot && typeof slot === 'object' && slot.stat_data && typeof slot.stat_data === 'object'
       ? slot
@@ -1973,6 +2101,7 @@
     const nativeReplace = typeof mvu.replaceMvuData === 'function' ? mvu.replaceMvuData.bind(mvu) : null;
     try {
       mvu.getMvuData = option => {
+        if (option?.type && !['message', 'chat'].includes(option.type)) return nativeGet?.(option);
         const stored = getStoredHostMvuData(option);
         if (stored?.stat_data && typeof stored.stat_data === 'object') return stored;
         try {
@@ -1983,13 +2112,18 @@
         }
         return getHostMvuData(option);
       };
-      mvu.replaceMvuData = async (data, option) => {
+      mvu.replaceMvuData = async (data, request) => {
+        if (request?.type && !['message', 'chat'].includes(request.type)) return nativeReplace?.(data, request) ?? false;
+        const { option, assertCurrent } = captureMvuTarget(request);
+        assertCurrent();
         try {
           if (nativeReplace) await nativeReplace(data, option);
         } catch {
-          // Persist through the host chat below when the iframe helper cannot write.
+          // A failed native write can only fall back to the original host slot.
         }
+        assertCurrent();
         await writeHostMvuData(data, option);
+        assertCurrent();
         return true;
       };
       mvuHostBridgeInstalled = true;
@@ -2155,7 +2289,7 @@
     main.append(
       uiEl('div', 'xbw-eyebrow', `XENOBLADE WORLD · ${BUILD}`),
       uiEl('h2', '', '创建你的唯一身份'),
-      uiEl('p', '', '覆盖《异度之刃》全系列七部作品。先选作品与原著主角模式，确认后生成可修改的玩家开场（不会自动发送）。'),
+      uiEl('p', '', '选择主线或自由模式，再决定从哪部作品出发。确认后可以编辑开场，需手动发送。'),
       ribbon,
     );
     const closeButton = uiEl('button', 'xbw-button xbw-close', '关闭');
@@ -2428,6 +2562,7 @@
         summary: '',
       },
       opening: {
+        mode: 'main',
         workId: 'xb2',
         work: '异度之刃2',
         version: '异度之刃2 / 1.0',
@@ -2453,8 +2588,7 @@
 
   function defaultGuestSelections(workId = DEFAULT_WORK_ID) {
     const reg = getGuestRegistryMap();
-    const resolvedWork = WORKS[workId] ? workId : DEFAULT_WORK_ID;
-    const defaultReason = GUEST_RIFT_HOOKS[resolvedWork] || GUEST_RIFT_HOOKS.xb2;
+    const defaultReason = DEFAULT_GUEST_MEETING;
     const out = {};
     Object.values(reg).forEach(entry => {
       if (!entry?.id) return;
@@ -2465,6 +2599,7 @@
         trust: clampGuestPercent(entry.starterDefaults?.trust, 30),
         relation: safeText(entry.starterDefaults?.relation).trim() || '异界初遇的同行旅伴',
         meetReason: defaultReason,
+        ...(entry.defaultOriginTime ? { originTime: entry.defaultOriginTime } : {}),
       };
     });
     return out;
@@ -2485,7 +2620,7 @@
         fid.toLowerCase() === rawForm || safeText(entry.forms[fid]?.displayName).toLowerCase() === rawForm
       ));
       const cleanRelation = safeText(item.relation).trim();
-      const cleanReason = safeText(item.meetReason).trim();
+      const cleanReason = guestMeeting(item.meetReason, arrivalValues(item));
       base[guestId] = {
         mode,
         initialForm: matchedForm || base[guestId].initialForm,
@@ -2493,6 +2628,8 @@
         trust: clampGuestPercent(item.trust, base[guestId].trust),
         relation: cleanRelation || base[guestId].relation,
         meetReason: cleanReason || base[guestId].meetReason,
+        ...(entry?.defaultOriginTime ? { originTime: entry.defaultOriginTime } : {}),
+        ...arrivalValues(item),
       };
     });
     return base;
@@ -2523,7 +2660,9 @@
     const config = workConfig(workId);
     const chapter = Math.max(1, Math.min(config.chapters.length, Number(rawOpening.chapter) || 1));
     const mergedFlow = { ...base.identityFlow, ...(raw.identityFlow ?? {}) };
-    const protagonistMode = deriveIdentityFlowMode(mergedFlow);
+    const free = rawOpening.mode === 'free';
+    const requested = deriveIdentityFlowMode(mergedFlow);
+    const protagonistMode = free && requested !== 'play_original' ? 'coexist' : requested;
     const playedPreset = playableProtagonistById(mergedFlow.playedProtagonistId)
       || (protagonistMode === 'play_original' ? defaultPlayedProtagonistForWork(workId) : null);
     return {
@@ -2546,6 +2685,7 @@
       opening: {
         ...base.opening,
         ...rawOpening,
+        mode: free ? 'free' : 'main',
         workId,
         work: config.name,
         version: config.version,
@@ -2774,6 +2914,7 @@
     ['XB2-CHAR-PYRA-001', '焰', 'xb2', '天之圣杯·炎'],
     ['XB2-CHAR-MYTHRA-001', '光', 'xb2', '天之圣杯·光'],
     ['XB2-CHAR-NIA-001', '尼娅', 'xb2', '古拉剑士与食刃种'],
+    ['XB3-CHAR-NIA-001', '尼娅', 'xb3', '安格努斯女王'],
     ['XB2-CHAR-TORA-001', '托拉', 'xb2', '诺彭工程师与御刃者'],
     ['XB2-CHAR-POPPI-001', '花', 'xb2', '人工智能异刃'],
     ['XB2-CHAR-MORAG-001', '莫拉格', 'xb2', '莫尔·阿尔丹帝国特别执政官'],
@@ -2881,18 +3022,27 @@
     return {
       avatarUrl: sanitizeOpeningAssetUrl(visuals?.avatarUrl || ''),
       portraitUrl: sanitizeOpeningAssetUrl(visuals?.portraitUrl || ''),
+      halfPortrait: Boolean(visuals?.halfPortrait),
       accentColor: safeText(visuals?.accentColor).trim() || '#8FC7E8',
       workId: WORKS[rawWork] ? rawWork : (rawWork || ''),
       displayName: safeText(visuals?.displayName).trim(),
     };
   }
 
-  function collectNativeCompanionCatalog() {
+  function freeEraId(id, workId, free) {
+    if (!free) return id;
+    if (workId === 'fc' && /^XB1-CHAR-(SHULK|MELIA)-001$/.test(id)) return id.replace(/^XB1-/, 'FC-');
+    if (workId === 'torna' && id === 'XB2-CHAR-MYTHRA-001') return 'TORNA-CHAR-MYTHRA-001';
+    return id;
+  }
+
+  function collectNativeCompanionCatalog(free = false) {
     const byId = new Map();
     const bridge = HOST.__XBW_CONSOLE__;
     let profiles = [];
     try {
-      profiles = Array.isArray(bridge?.getAllCharacterProfiles?.()) ? bridge.getAllCharacterProfiles() : [];
+      const roster = bridge?.getAllCharacterProfiles?.(free);
+      if (Array.isArray(roster)) profiles = roster;
     } catch {}
     profiles.forEach(profile => {
       const id = safeText(profile?.id).trim();
@@ -3042,14 +3192,90 @@
     guestGrid.setAttribute('data-xbw-guest-grid', '1');
     guestPanel.append(guestGrid);
 
+    // 批量点选只存 ID。只有逐人调整关系时才创建完整编辑器。
+    const quick = new Map();
+    let freeMode = false;
+    let playingId = '';
+    const bulk = uiEl('div', 'xbw-free-toolbar');
+    bulk.hidden = true;
+    const summary = uiEl('strong', 'xbw-guest-meta');
+    summary.setAttribute('aria-live', 'polite');
+    const selectAll = uiEl('button', 'xbw-button', '一键全选');
+    const clearAll = uiEl('button', 'xbw-button xbw-secondary', '取消全选');
+    selectAll.type = clearAll.type = 'button';
+    selectAll.dataset.freePick = 'all';
+    clearAll.dataset.freePick = 'none';
+    const editor = createSelect('freeEdit', [['', '单独调整关系与来历…']]);
+    editor.setAttribute('aria-label', '选择已勾选角色调整关系与来历');
+    bulk.append(summary, selectAll, clearAll, editor);
+    const freeDefault = entry => ({
+      character: entry.name + '（' + entry.id + '）', quick: true,
+      present: true, affection: 0, trust: 0, relation: '同处一地', info: '',
+    });
+    const nativeCards = () => [...nativeList.querySelectorAll('.xbw-companion-card')];
+    const pickId = card => parseCompanionCharacterMeta(card._readData().character).stableId;
+    const readNative = () => [...quick.values(), ...nativeCards().map(card => card._readData())]
+      .filter(item => !playingId || parseCompanionCharacterMeta(item.character).stableId !== playingId);
+    const updateFreeSummary = () => {
+      if (!freeMode) return;
+      const list = readNative();
+      const guests = [...guestControllers.values()].filter(ctrl => ctrl.getState().mode === 'starter').length;
+      const count = list.filter(inferOpeningRelationshipPresence).length + guests;
+      nativeTabBadge.textContent = String(count - guests);
+      guestTabBadge.textContent = String(guests);
+      summary.textContent = '开局在场 ' + count + ' 人 · 含异域来客 ' + guests + ' 人';
+      const emptyOption = uiEl('option', '', '单独调整关系与来历…');
+      emptyOption.value = '';
+      editor.replaceChildren(emptyOption);
+      for (const [id, item] of quick) {
+        const name = parseCompanionCharacterMeta(item.character).bareName;
+        const option = uiEl('option', '', name + ' · ' + id.split('-')[0]);
+        option.value = id;
+        editor.append(option);
+      }
+      editor.hidden = !quick.size;
+    };
+    const updatePicks = () => {
+      renderNativeEmptyState();
+      syncTabBadges();
+      renderPickerGrid();
+      onChange?.();
+    };
+    const bulkPick = all => {
+      const cards = new Map(nativeCards().map(card => [pickId(card), card]));
+      quick.clear();
+      for (const entry of collectNativeCompanionCatalog(true)) {
+        if (entry.id === playingId) continue;
+        const card = cards.get(entry.id);
+        if (card) card._setPresent(all);
+        else if (all) quick.set(entry.id, freeDefault(entry));
+      }
+      for (const ctrl of guestControllers.values()) {
+        const val = ctrl.getState();
+        if (val.mode !== 'disabled') ctrl.setState({ ...val, mode: all ? 'starter' : 'pool_only' });
+      }
+      updatePicks();
+    };
+    selectAll.addEventListener('click', () => bulkPick(true));
+    clearAll.addEventListener('click', () => bulkPick(false));
+    editor.addEventListener('change', () => {
+      const item = quick.get(editor.value);
+      if (!item) return;
+      quick.delete(editor.value);
+      const card = createNativeCompanionCard(item);
+      nativeList.prepend(card);
+      updatePicks();
+      card.scrollIntoView({ block: 'nearest' });
+    });
     const syncTabBadges = () => {
       const nativeCount = nativeList.querySelectorAll('.xbw-companion-card').length;
-      nativeTabBadge.textContent = String(nativeCount);
+      nativeTabBadge.textContent = String(nativeCount + quick.size);
       let activeGuests = 0;
       guestControllers.forEach(ctrl => {
         if (ctrl.getState().mode !== 'disabled') activeGuests += 1;
       });
       guestTabBadge.textContent = String(activeGuests);
+      updateFreeSummary();
     };
 
     const syncTabUi = () => {
@@ -3083,7 +3309,7 @@
     const renderNativeEmptyState = () => {
       const existingEmpty = nativeList.querySelector('.xbw-companion-empty');
       const cardCount = nativeList.querySelectorAll('.xbw-companion-card').length;
-      if (cardCount > 0) {
+      if (cardCount > 0 || freeMode) {
         existingEmpty?.remove();
         return;
       }
@@ -3113,9 +3339,9 @@
 
     const createNativeCompanionCard = (item = {}, { autoPresetId = '' } = {}) => {
       const meta = parseCompanionCharacterMeta(item.character);
-      const catalogMatch = collectNativeCompanionCatalog().find(entry => (
+      const catalogMatch = collectNativeCompanionCatalog(freeMode).find(entry => (
         (meta.stableId && entry.id.toUpperCase() === meta.stableId)
-        || (meta.bareName && entry.name.toLowerCase() === meta.bareName.toLowerCase())
+        || (!meta.stableId && meta.bareName && entry.name.toLowerCase() === meta.bareName.toLowerCase())
       ));
       const resolvedWork = catalogMatch?.workId || (meta.stableId ? meta.stableId.split('-')[0].toLowerCase() : '');
       const vis = resolveCharacterVisualMeta(meta.stableId || meta.bareName || item.character, resolvedWork);
@@ -3157,6 +3383,7 @@
             once: false,
             onFail: () => { portraitBox.hidden = true; },
           });
+          if (nextVis.halfPortrait) ptImg.dataset.xbwHalf = 'true';
           portraitBox.append(ptImg);
         } else {
           portraitBox.hidden = true;
@@ -3209,6 +3436,8 @@
         btn.append(uiEl('strong', '', lbl), uiEl('small', '', sub));
         btn.addEventListener('click', () => {
           presentState = val;
+          updateFreeSummary();
+          if (freeMode) renderPickerGrid();
           delete card.dataset.xbwAutoPreset;
           syncPresenceUi();
           onChange?.();
@@ -3343,7 +3572,15 @@
         onChange?.();
       });
 
-      bodyWrap.append(fieldsGrid, presetWrap, makeField('相见缘由 / 已知信息', infoInput));
+      const arrival = arrivalEditor(item, () => { markEdited(); onChange?.(); });
+      const showArrival = () => {
+        const id = parseCompanionCharacterMeta(charInput.value).stableId || catalogMatch?.id;
+        arrival.box.hidden = !companionSource(id, resolveActiveWork(), freeMode);
+        arrival.box.style.display = arrival.box.hidden ? 'none' : '';
+      };
+      showArrival();
+      charInput.addEventListener('change', showArrival);
+      bodyWrap.append(fieldsGrid, arrival.box, presetWrap, makeField('相见缘由 / 已知信息', infoInput));
       card.append(head, presenceGrid, bodyWrap);
 
       card._readData = () => {
@@ -3357,9 +3594,13 @@
           trust: trustVal,
           relation: safeText(relInput.value).trim(),
           info: safeText(infoInput.value).trim(),
+          ...arrival.read(),
         };
       };
+      card._setPresent = value => { presentState = value; syncPresenceUi(); };
+      card._refreshArrival = showArrival;
       card._refreshVisuals = () => {
+        showArrival();
         const curName = safeText(charInput.value).trim();
         const nextVis = resolveCharacterVisualMeta(meta.stableId || curName || displayName, resolvedWork);
         if (nextVis.avatarUrl || nextVis.portraitUrl) {
@@ -3376,9 +3617,10 @@
       currentScopeBtn.classList.toggle('is-active', pickerScope === 'current');
       allScopeBtn.classList.toggle('is-active', pickerScope === 'all');
 
-      const catalog = collectNativeCompanionCatalog();
+      const catalog = collectNativeCompanionCatalog(freeMode);
       const needle = pickerSearch.trim().toLowerCase();
       const activeTokens = configuredNativeTokens();
+      const configured = new Map(nativeCards().map(card => [pickId(card), card]));
       const filtered = catalog.filter(entry => {
         if (pickerScope === 'current' && entry.workId && entry.workId !== activeWork) return false;
         if (!needle) return true;
@@ -3392,11 +3634,18 @@
       }
 
       filtered.forEach(entry => {
-        const isAdded = activeTokens.has(entry.id.toLowerCase()) || activeTokens.has(entry.name.toLowerCase());
+        const card = configured.get(entry.id);
+        const self = playingId === entry.id;
+        const isAdded = freeMode ? !self && (quick.has(entry.id) || Boolean(card?._readData().present))
+          : activeTokens.has(entry.id.toLowerCase()) || activeTokens.has(entry.name.toLowerCase());
         const tile = DOC.createElement('button');
         tile.type = 'button';
         tile.className = `xbw-companion-pick-tile${isAdded ? ' is-added' : ''}`;
         tile.dataset.companionPickId = entry.id;
+        if (freeMode) {
+          tile.disabled = self;
+          tile.setAttribute('aria-pressed', String(isAdded));
+        }
 
         const av = uiEl('span', 'xbw-companion-pick-av');
         if (entry.avatarUrl) {
@@ -3409,10 +3658,21 @@
         }
         const metaBox = uiEl('span', 'xbw-companion-pick-meta');
         metaBox.append(uiEl('strong', '', entry.name), uiEl('small', '', `${entry.workCode} · ${entry.roleHint || entry.id}`));
-        const statePill = uiEl('span', 'xbw-companion-pick-state', isAdded ? '✓ 已添加' : '+ 添加');
+        const statePill = uiEl('span', 'xbw-companion-pick-state', freeMode
+          ? self ? '本人' : isAdded ? '✓ 在场' : '＋' : isAdded ? '✓ 已添加' : '+ 添加');
         tile.append(av, metaBox, statePill);
 
         tile.addEventListener('click', () => {
+          if (freeMode) {
+            if (card) card._setPresent(!isAdded);
+            else if (isAdded) quick.delete(entry.id);
+            else quick.set(entry.id, freeDefault(entry));
+            const scroll = pickerGrid.scrollTop;
+            updatePicks();
+            pickerGrid.scrollTop = scroll;
+            pickerGrid.querySelector('[data-companion-pick-id="' + entry.id + '"]')?.focus({ preventScroll: true });
+            return;
+          }
           if (isAdded) return;
           const empty = nativeList.querySelector('.xbw-companion-empty');
           empty?.remove();
@@ -3487,7 +3747,10 @@
       const defaultAff = clampGuestPercent(entry.starterDefaults?.affection, 20);
       const defaultTrust = clampGuestPercent(entry.starterDefaults?.trust, 30);
       const defaultRelation = safeText(entry.starterDefaults?.relation).trim() || '异界初遇的同行旅伴';
-      let lastAutoReason = GUEST_RIFT_HOOKS[resolveActiveWork()] || GUEST_RIFT_HOOKS.xb2;
+      const arrival = arrivalEditor({ originTime: entry.defaultOriginTime }, () => {
+        reasonInput.value = guestMeeting(reasonInput.value, arrival.read());
+        onChange?.();
+      });
       let selectedMode = 'pool_only';
 
       const card = uiEl('div', 'xbw-guest-card');
@@ -3497,33 +3760,41 @@
       const head = uiEl('div', 'xbw-guest-head');
       const visuals = uiEl('div', 'xbw-guest-visuals');
       const avatarBox = uiEl('div', 'xbw-guest-avatar');
-      const avatarImg = buildUiImage(pf.avatarUrl || '', {
-        eager: true,
-        once: false,
-        onFail: () => mountMonogram(avatarBox, entry.name || pf.displayName),
-      });
-      avatarImg.alt = `${entry.name || pf.displayName}头像`;
-      avatarBox.append(avatarImg);
       const portraitBox = uiEl('div', 'xbw-guest-portrait');
-      const portraitImg = buildUiImage(pf.portraitUrl || '', {
-        eager: true,
-        once: false,
-        onFail: () => { portraitBox.hidden = true; },
-      });
-      portraitImg.alt = `${entry.name || pf.displayName}立绘`;
-      portraitBox.append(portraitImg);
+      const showGuestImages = form => {
+        const name = form.displayName || entry.name;
+        const avatar = buildUiImage(form.avatarUrl || '', {
+          eager: true, alt: name + '头像',
+          onFail: img => { if (avatarBox.contains(img)) mountMonogram(avatarBox, name); },
+        });
+        const portrait = buildUiImage(form.portraitUrl || '', {
+          eager: true, alt: name + '立绘',
+          onFail: img => { if (portraitBox.contains(img)) portraitBox.hidden = true; },
+        });
+        if (form.halfPortrait) portrait.dataset.xbwHalf = 'true';
+        portraitBox.hidden = false;
+        avatarBox.replaceChildren(avatar);
+        portraitBox.replaceChildren(portrait);
+      };
+      showGuestImages(pf);
       visuals.append(avatarBox, portraitBox);
 
       const info = uiEl('div', 'xbw-guest-info');
       const titleRow = uiEl('div', 'xbw-guest-title-row');
       const nameStrong = uiEl('strong', '', entry.name || pf.displayName);
       const titleTag = uiEl('span', 'xbw-guest-pill-tag is-accent', pf.title || '异域来客');
-      const dualLabel = secondaryForms.length
-        ? `双形态 · 局内可切「${secondaryForms.map(f => f.displayName).join('/')}」`
-        : (entry.originWork || '异域来客');
+      const dualLabel = secondaryForms.length ? '开局 · ' + pf.displayName : (entry.originWork || '异域来客');
       const formNoteTag = uiEl('span', 'xbw-guest-pill-tag', dualLabel);
-      const specTag = uiEl('span', 'xbw-guest-pill-tag', [pf.height, pf.combatPower].filter(Boolean).join(' · '));
-      titleRow.append(nameStrong, titleTag, formNoteTag, specTag);
+      const heightTag = uiEl('span', 'xbw-guest-pill-tag');
+      const powerTag = uiEl('span', 'xbw-guest-pill-tag');
+      const showSpecs = form => {
+        heightTag.textContent = form.height || '';
+        heightTag.hidden = !form.height || form.height.endsWith('未标定');
+        powerTag.textContent = form.combatPower || '';
+        powerTag.hidden = !form.combatPower;
+      };
+      showSpecs(pf);
+      titleRow.append(nameStrong, titleTag, formNoteTag, heightTag, powerTag);
       const isMinorLocked = Boolean(entry.hardDesireLocked || entry.safetyTier === 'minor');
       if (isMinorLocked) {
         const safetyTag = uiEl('span', 'xbw-guest-pill-tag is-safety', '未成年保护 · 情欲锁 0');
@@ -3536,7 +3807,33 @@
         entry.summary || pf.intro || '',
       );
       const formIntroP = uiEl('p', 'xbw-guest-meta', pf.intro || '');
-      info.append(titleRow, metaP, formIntroP);
+      info.append(titleRow);
+      if (secondaryForms.length) {
+        // Browsing a form must not change initialForm or any starter edits.
+        const previews = uiEl('div', 'xbw-guest-title-row');
+        previews.setAttribute('role', 'group');
+        previews.setAttribute('aria-label', entry.name + '形态预览');
+        previews.append(uiEl('span', 'xbw-guest-meta', '预览'));
+        const buttons = forms.map(form => {
+          const button = uiEl('button', 'xbw-guest-preset-btn', form.shortLabel || form.displayName);
+          button.type = 'button';
+          button.dataset.guestPreviewForm = form.formId;
+          button.setAttribute('aria-pressed', String(form === pf));
+          button.addEventListener('click', () => {
+            buttons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+            card.style.setProperty('--xbw-guest-accent', form.accentColor || '#8FC7E8');
+            nameStrong.textContent = form.displayName;
+            titleTag.textContent = form.title;
+            showSpecs(form);
+            formIntroP.textContent = form.intro || '';
+            showGuestImages(form);
+          });
+          previews.append(button);
+          return button;
+        });
+        formIntroP.setAttribute('aria-live', 'polite');
+        info.append(previews, formIntroP);
+      } else info.append(metaP, formIntroP);
       head.append(visuals, info);
 
       const modeGrid = uiEl('div', 'xbw-guest-mode-grid');
@@ -3609,7 +3906,7 @@
       const presetWrap = uiEl('div', 'xbw-guest-preset-wrap');
       presetWrap.append(uiEl('span', 'xbw-guest-preset-label', '快捷情景填入（可继续自由编辑）：'));
       const presetBar = uiEl('div', 'xbw-guest-preset-bar');
-      const reasonInput = textarea(`guest.${entry.id}.meetReason`, lastAutoReason, 2);
+      const reasonInput = textarea(`guest.${entry.id}.meetReason`, DEFAULT_GUEST_MEETING, 2);
       reasonInput.dataset.guestMeetReason = entry.id;
       setControlGuide(reasonInput, '填写两人在开局前的相遇缘由或背景引子');
 
@@ -3620,9 +3917,11 @@
         pBtn.dataset.guestReasonPreset = preset.id;
         pBtn.textContent = preset.label;
         pBtn.addEventListener('click', () => {
-          const text = preset.buildText(resolveActiveWork());
-          reasonInput.value = text;
-          if (preset.id === 'rift') lastAutoReason = text;
+          const oldFriend = GUEST_REASON_PRESETS.find(p => p.id === 'old_friend');
+          const autoFriend = reasonInput.value === oldFriend.buildText() && relationInput.value === '久别重逢的旧友';
+          reasonInput.value = preset.buildText();
+          if (preset.id === 'old_friend' && relationInput.value === defaultRelation) relationInput.value = '久别重逢的旧友';
+          else if (preset.id !== 'old_friend' && autoFriend) relationInput.value = defaultRelation;
           onChange?.();
         });
         presetBar.append(pBtn);
@@ -3654,6 +3953,7 @@
       starterRow.append(
         starterTip,
         starterGrid,
+        arrival.box,
         presetWrap,
         makeField('相见缘由 / 初遇背景', reasonInput),
       );
@@ -3678,34 +3978,35 @@
           affection: clampGuestPercent(affInput.value, defaultAff),
           trust: clampGuestPercent(trustInput.value, defaultTrust),
           relation: safeText(relationInput.value).trim() || defaultRelation,
-          meetReason: safeText(reasonInput.value).trim() || lastAutoReason,
+          meetReason: guestMeeting(reasonInput.value, arrival.read()) || DEFAULT_GUEST_MEETING,
+          ...arrival.read(),
         }),
         setState: val => {
           const mode = GUEST_MODES.includes(val?.mode) ? val.mode : 'pool_only';
           const nextAff = clampGuestPercent(val?.affection, defaultAff);
           const nextTrust = clampGuestPercent(val?.trust, defaultTrust);
           const nextRel = safeText(val?.relation).trim() || defaultRelation;
-          const workHook = GUEST_RIFT_HOOKS[resolveActiveWork()] || GUEST_RIFT_HOOKS.xb2;
+          arrival.write(val);
+          const workHook = DEFAULT_GUEST_MEETING;
           const nextReason = safeText(val?.meetReason).trim() || workHook;
           selectedMode = mode;
           affInput.value = String(nextAff);
           trustInput.value = String(nextTrust);
           relationInput.value = nextRel;
           reasonInput.value = nextReason;
-          if (!val?.meetReason || nextReason === workHook) lastAutoReason = workHook;
           syncCardUi();
         },
         syncWorkDefault: nextWorkId => {
           const nextHook = GUEST_RIFT_HOOKS[nextWorkId] || GUEST_RIFT_HOOKS.xb2;
           const cur = safeText(reasonInput.value).trim();
-          const isAnyAutoHook = !cur || cur === lastAutoReason || Object.values(GUEST_RIFT_HOOKS).includes(cur);
-          lastAutoReason = nextHook;
+          // 仅迁移旧开局档内自动填入的分作裂隙文案。
+          const isAnyAutoHook = Object.values(GUEST_RIFT_HOOKS).includes(cur) && !arrival.read().arrivalMode;
           if (isAnyAutoHook) reasonInput.value = nextHook;
         },
       });
     });
 
-    hub.append(tabBar, nativePanel, guestPanel);
+    hub.append(bulk, tabBar, nativePanel, guestPanel);
     sectionEl.append(hub);
     renderNativeEmptyState();
     syncTabBadges();
@@ -3735,12 +4036,42 @@
         syncTabUi();
       },
       getActiveTab: () => activeTab,
-      readRelationships: () => [...nativeList.querySelectorAll('.xbw-companion-card')]
-        .map(card => card._readData?.())
-        .filter(Boolean),
+      readRelationships: readNative,
+      setMode: (free, playedId = '') => {
+        const reset = free !== freeMode;
+        freeMode = free;
+        playingId = free ? playedId : '';
+        bulk.hidden = !free;
+        nativeCards().forEach(card => {
+          card.hidden = Boolean(playingId && pickId(card) === playingId);
+          card.style.display = card.hidden ? 'none' : '';
+        });
+        if (reset) {
+          nativeTabLabel.textContent = free ? '七作角色' : '原版异度角色';
+          guestTabLabel.textContent = free ? '异域来客' : '异域来客角色';
+          pickerScope = free ? 'all' : 'current';
+          pickerSearch = searchBox.value = '';
+          pickerOpen = free;
+          pickerDrawer.hidden = !free;
+          pickerToggleBtn.textContent = free ? '收起选人面板' : '+ 添加原版角色 / 自定义角色';
+          pickerHint.textContent = free
+            ? '点头像切换在场。全选包含七作和已启用的异域来客。取消后保留单独设置的旧识关系。'
+            : '支持自动同步所选原著主角默认同伴，也可按作品挑选或自建原创角色。';
+        }
+        renderNativeEmptyState();
+        syncTabBadges();
+        renderPickerGrid();
+      },
       writeRelationships: items => {
         const list = Array.isArray(items) ? items : [];
-        nativeList.replaceChildren(...list.map(item => createNativeCompanionCard(item)));
+        quick.clear();
+        const cards = [];
+        for (const item of list) {
+          const id = parseCompanionCharacterMeta(item.character).stableId;
+          if (freeMode && item.quick && id) quick.set(id, item);
+          else cards.push(createNativeCompanionCard(item));
+        }
+        nativeList.replaceChildren(...cards);
         renderNativeEmptyState();
         syncTabBadges();
         renderPickerGrid();
@@ -3748,16 +4079,25 @@
       syncAutoRelationships: (items, presetId, { forceReplace = false } = {}) => {
         const list = Array.isArray(items) ? items : [];
         const existingCards = [...nativeList.querySelectorAll('.xbw-companion-card')];
+        if (freeMode) {
+          if (forceReplace) quick.clear();
+          for (const item of list) quick.delete(parseCompanionCharacterMeta(item.character).stableId);
+        }
         if (forceReplace) {
           nativeList.replaceChildren(...list.map(item => createNativeCompanionCard(item, { autoPresetId: presetId })));
         } else {
           const manualCards = existingCards.filter(card => !card.dataset.xbwAutoPreset);
           const manualTokens = new Set();
           manualCards.forEach(card => {
-            companionIdentityTokens(card._readData?.().character).forEach(t => manualTokens.add(t));
+            const character = card._readData?.().character;
+            const stableId = freeMode && parseCompanionCharacterMeta(character).stableId;
+            (stableId ? [stableId] : companionIdentityTokens(character)).forEach(t => manualTokens.add(t));
           });
           const autoCards = list
-            .filter(item => !companionIdentityTokens(item?.character).some(t => manualTokens.has(t)))
+            .filter(item => {
+              const stableId = freeMode && parseCompanionCharacterMeta(item?.character).stableId;
+              return stableId ? !manualTokens.has(stableId) : !companionIdentityTokens(item?.character).some(t => manualTokens.has(t));
+            })
             .map(item => createNativeCompanionCard(item, { autoPresetId: presetId }));
           nativeList.replaceChildren(...autoCards, ...manualCards);
         }
@@ -3783,6 +4123,11 @@
   }
 
   function addOpeningFields(sceneSectionEl, workSectionEl = sceneSectionEl) {
+    const mode = createSelect('opening.mode', [['main', '主线模式'], ['free', '自由模式 · 时空隧道']]);
+    mode.id = 'xbw-opening-mode';
+    const field = makeField('游玩模式', mode, '自由模式下，所选作品是落脚世界，章节只决定起点。来历不明的时空隧道把其他世界和年代的人带到各地。你可以勾选谁在身边。');
+    field.classList.add('xbw-field-wide');
+    workSectionEl.append(field);
     const work = createSelect('opening.work', WORK_OPTIONS);
     const chapter = createSelect('opening.chapter', []);
     const location = input('opening.location');
@@ -3814,7 +4159,7 @@
     customScene.addEventListener('input', () => { delete customScene.dataset.xbwAutoPreset; });
     syncChapterOptions();
     timePoint.pattern = '\\d{4}-\\d{2}-\\d{2} \\d{2}:\\d{2}';
-    const workField = makeField('作品版本', work, '先选作品版本，再决定原著主角处理方式；七部作品各自按独立章节与世界书加载。');
+    const workField = makeField('作品版本', work, '决定可探索的地区、当地规则和通用货币。');
     workField.classList.add('xbw-field-wide');
     workSectionEl.append(workField);
 
@@ -3826,7 +4171,7 @@
       locationField,
       makeField('自定义开局场景', customScene),
     );
-    return { work, chapter, location, timePoint, customScene, syncChapterOptions, syncLocationPlaceholder };
+    return { mode, work, chapter, location, timePoint, customScene, syncChapterOptions, syncLocationPlaceholder };
   }
 
   function addLimitField(sectionEl, settings = {}) {
@@ -3944,12 +4289,15 @@
   function buildOpeningText(profile) {
     const flow = profile.identityFlow;
     const workId = profile.opening.workId || DEFAULT_WORK_ID;
-    const mode = deriveIdentityFlowMode(flow);
-    const playedPreset = mode === 'play_original'
+    const free = profile.opening.mode === 'free';
+    const selectedMode = deriveIdentityFlowMode(flow);
+    const mode = free && selectedMode !== 'play_original' ? 'coexist' : selectedMode;
+    const basePreset = mode === 'play_original'
       ? (playableProtagonistById(flow.playedProtagonistId)
         || playableProtagonistByName(profile.identity.name, workId)
         || defaultPlayedProtagonistForWork(workId))
       : null;
+    const playedPreset = basePreset && { ...basePreset, id: freeEraId(basePreset.id, workId, free) };
     const protagonistText = mode === 'play_original'
       ? `扮演原著主角：${playedPreset?.name || profile.identity.name || '原著主角'}（${playedPreset?.id || ''}）；玩家即为该原著主角本人，对应同名 NPC 条目自动关闭，其余原作角色正常保留`
       : mode === 'coexist'
@@ -3966,15 +4314,20 @@
       .filter(item => safeText(item.name).trim())
       .map(item => `- [${item.type || '道具'}] ${item.name}：${safeText(item.usage).trim() || '未说明现实用途'}；数量、来源与损耗：${safeText(item.limits).trim() || '未说明'}`)
       .join('\n') || '- 无特别物品';
-    const relationText = profile.relationships
-      .filter(item => safeText(item.character).trim())
+    const others = profile.relationships.filter(item => !free || !playedPreset || parseCompanionCharacterMeta(item.character).stableId !== playedPreset.id);
+    const quickNames = free ? others.filter(item => item.quick).map(item => item.character) : [];
+    const relationText = others
+      .filter(item => (!free || !item.quick) && safeText(item.character).trim())
       .map(item => {
         const affection = normalizeAffection(item.affection);
         const stage = affectionStageFor(affection);
         const trust = normalizeTrust(item.trust);
         const trustStage = trustStageFor(trust);
         const isPresent = inferOpeningRelationshipPresence(item);
-        return `- ${item.character}：好感度 ${affection}；关系阶段 ${stage.name}；信任度 ${trust}；信任阶段 ${trustStage.name}；当前态度：${stage.attitude}；当前在场：${isPresent ? '是' : '否'}；关系：${safeText(item.relation).trim() || '未说明'}；已知信息：${safeText(item.info).trim() || '无特别记录'}`;
+        const roleId = parseCompanionCharacterMeta(item.character).stableId;
+        const origin = companionSource(roleId, workId, free);
+        const travel = origin ? Object.entries(arrivalValues(item, true)).map(([key, value]) => '；' + key + '：' + value.replace(/[；;]/g, '，')).join('') : '';
+        return `- ${item.character}：好感度 ${affection}；关系阶段 ${stage.name}；信任度 ${trust}；信任阶段 ${trustStage.name}；当前态度：${stage.attitude}；当前在场：${isPresent ? '是' : '否'}${travel}；关系：${safeText(item.relation).trim() || '未说明'}；已知信息：${safeText(item.info).trim() || '无特别记录'}`;
       })
       .join('\n') || '- 无预设关系';
     const openingTime = normalizeStoryTime(profile.opening.timePoint, profile.opening.chapter);
@@ -3984,30 +4337,39 @@
     const guestLines = Object.entries(guestSelections).map(([guestId, sel]) => {
       const entry = guestReg[guestId];
       const formObj = entry?.forms?.[sel.initialForm];
-      return `- ${guestId} | mode=${sel.mode} | initialForm=${sel.initialForm} | affection=${sel.affection} | trust=${sel.trust} | relation=${escPipe(sel.relation)} | meetReason=${escPipe(sel.meetReason)} | ${entry?.name || guestId}（${guestModeLabel(sel.mode)}·${formObj?.displayName || sel.initialForm}）`;
+      if (sel.mode !== 'starter') return `- ${guestId} | mode=${sel.mode} | initialForm=${sel.initialForm} | ${entry?.name || guestId}（${guestModeLabel(sel.mode)}，尚未据此登场）`;
+      const travel = Object.entries(arrivalValues(sel)).map(([k,v]) => k + '=' + escPipe(v) + ' | ').join('');
+      return `- ${guestId} | mode=${sel.mode} | initialForm=${sel.initialForm} | affection=${sel.affection} | trust=${sel.trust} | relation=${escPipe(sel.relation)} | ${travel}meetReason=${escPipe(sel.meetReason)} | ${entry?.name || guestId}（${guestModeLabel(sel.mode)}·${formObj?.displayName || sel.initialForm}）`;
     }).join('\n') || '- 无异域来客配置';
     const starterHooks = Object.entries(guestSelections)
       .filter(([, sel]) => sel.mode === 'starter')
       .map(([guestId, sel]) => {
         const entry = guestReg[guestId];
         const formObj = entry?.forms?.[sel.initialForm];
-        const baseHook = GUEST_RIFT_HOOKS[workId] || GUEST_RIFT_HOOKS.xb2;
+        const baseHook = DEFAULT_GUEST_MEETING;
         const reasonText = safeText(sel.meetReason).trim() || baseHook;
         const relText = safeText(sel.relation).trim() || '异界初遇的同行旅伴';
         const altForms = Object.values(entry?.forms || {}).filter(f => f.formId !== (formObj?.formId || sel.initialForm));
         const altNote = altForms.length ? `；局内可随时切至形态「${altForms.map(f => f.displayName).join('/')}」` : '';
-        return `【异域同行相遇引子】${reasonText} 当前「${formObj?.displayName || entry?.name || guestId}（${formObj?.title || '异域来客'}）」伴随在侧（初始关系：${relText}，好感 ${sel.affection} / 信任 ${sel.trust}${altNote}）。`;
+        const profile = HOST.__XBW_CONSOLE__?.getCharacterProfile?.(guestId);
+        const arrival = profile?.arrivalForms?.[sel.initialForm] || profile?.arrival;
+        const context = sel.originTime && sel.originTime === entry?.defaultOriginTime ? arrival?.context || entry.summary : '';
+        const cue = [context, arrival?.cue].filter(Boolean).join('');
+        const travel = arrivalDescription(sel);
+        return `【异域同行相遇引子】${travel ? travel + '。' : ''}${cue ? '若合乎现场，可参考：' + cue : ''}相识经过：${reasonText} 当前「${formObj?.displayName || entry?.name || guestId}（${formObj?.title || '异域来客'}）」伴随在侧（初始关系：${relText}，好感 ${sel.affection} / 信任 ${sel.trust}${altNote}）。`;
       });
 
     return [
       OPENING_START,
       `档案名：${profile.profileName}`,
+      ...(free ? ['游玩模式：自由模式', '详细角色上限：' + (profile.generationSettings?.detailedCharacterLimit || 3),
+        '同场初遇：' + (quickNames.join('、') || '无')] : []),
       `作品ID：${workId}`,
       `作品：${profile.opening.work}`,
       `版本与章节：${profile.opening.version} / 第 ${profile.opening.chapter} 章`,
       `世界线：${protagonistText}`,
       ...(playedPreset?.id ? [`扮演原著主角ID：${playedPreset.id}`] : []),
-      `是否为原著主角：${isOriginalProtagonistIdentity(workId, profile.identity.name, worldline) ? '是' : '否'}`,
+      `是否为原著主角：${(free ? playedPreset : isOriginalProtagonistIdentity(workId, profile.identity.name, worldline)) ? '是' : '否'}`,
       `姓名：${profile.identity.name}`,
       `性别与代词：${profile.identity.pronoun}`,
       `年龄或外观年龄：${profile.identity.age}`,
@@ -4027,13 +4389,17 @@
       itemText,
       '关系：',
       relationText,
-      `自定义开局场景：${profile.opening.customScene || '使用章节默认开场'}`,
+      `自定义开局场景：${profile.opening.customScene || (free ? '隧道刚刚闭合。先从落脚处的动静和眼前人的反应写起。' : '使用章节默认开场')}`,
       OPENING_END,
-      ...starterHooks,
+      ...(free ? [
+        '自由模式。来历不明的时空隧道把其他世界与年代的人带到各地。本地人仍在此生活，另有来历的以明设为准。所选章节只作环境起点，不走强制主线。',
+        '同场初遇名单都在眼前，尚无预设交情。另有关系的按各自经历来。只跟进当下有动作的几人，其余人各忙各的。未选者散落各地，别替他们发消息或安排全员集合。',
+        '同一人的不同年代可以相遇。按作品和身份编号分别记忆、各自行动，不能互通经历。'
+      ] : starterHooks),
+      '只演当前在场者。先看来历和相识先后，以自定义经历为准。旧友也会初到异乡，久居者也会初见玩家；没有来路证据不补写裂隙，未登场者不发消息。',
       '请根据上述设定，直接开始描写开场剧情。',
       '请聚焦于环境描写、角色登场以及主角的感官体验。',
       '如果前文没有特别要求，登场角色无论是谁，都应该穿着其默认装扮。',
-      '如果互动角色无法登场，请使用留下消息等手段，制造无法登场的遗憾感。',
     ].join('\n');
   }
 
@@ -4189,6 +4555,11 @@
       relation = relationMatch[1].trim();
       remaining = remaining.slice(0, relationMatch.index).trim();
     }
+    const arrival = {};
+    for (const [key,label] of ARRIVAL_FIELDS) {
+      const field = new RegExp('[；;]\\s*' + label + '：([^；;]*)').exec(remaining);
+      if (field) { arrival[key] = field[1]; remaining = remaining.replace(field[0], ''); }
+    }
     let presenceRaw = '';
     const presenceMatch = remaining.match(/[；;]\s*当前在场(?:\s*[：:]\s*|\s+)([\s\S]*)$/);
     if (presenceMatch) {
@@ -4223,6 +4594,7 @@
       present,
       relation,
       info: parsedInfo,
+      ...arrivalValues(arrival),
     };
   }
 
@@ -4270,7 +4642,11 @@
       : normalizeLocationPath(requestedLocation, chapterDefaultLocation(workId, chapter));
     const customLocation = !useChapterDefault;
     const explicitPlayedId = safeText(fields['扮演原著主角ID']).trim();
-    const worldline = parseWorldline(fields['世界线'], explicitPlayedId);
+    const free = fields['游玩模式'] === '自由模式';
+    const worldline = parseWorldline(free && !/^扮演原著主角/.test(fields['世界线']) ? '原著主角共存' : fields['世界线'], explicitPlayedId);
+    const quick = free ? safeText(fields['同场初遇']).split('、')
+      .filter(character => parseCompanionCharacterMeta(character).stableId)
+      .map(character => ({ character, present: true, affection: 0, trust: 0, relation: '同处一地' })) : [];
     const name = safeText(fields['姓名']).trim();
     if (!name) return null;
     if (worldline.原著主角处理模式 === '扮演原著主角' && !worldline.扮演原著主角ID) {
@@ -4294,12 +4670,15 @@
         else if (k === 'trust') item.trust = v;
         else if (k === 'relation') item.relation = v;
         else if (k === 'meetReason') item.meetReason = v;
+        else if (ARRIVAL_FIELDS.some(([key]) => key === k)) item[k] = v;
       });
       if (item.mode) parsedGuests[guestId] = item;
     });
 
     return {
       profileName: safeText(fields['档案名']).trim(),
+      free,
+      detailLimit: free ? Number(fields['详细角色上限']) : 0,
       workId,
       work: config.name,
       version: config.version,
@@ -4323,7 +4702,7 @@
       customScene: safeText(fields['自定义开局场景']).trim(),
       abilities: sections.能力.map(parseAbility).filter(Boolean),
       items: sections.持有.map(parseItem).filter(Boolean),
-      relationships: sections.关系.map(parseRelationship).filter(Boolean),
+      relationships: [...quick, ...sections.关系.map(parseRelationship).filter(Boolean)],
       guestSelections: normalizeGuestSelections(parsedGuests, workId),
     };
   }
@@ -4349,6 +4728,26 @@
       return '无链接';
     }
     return affinity;
+  }
+
+  // 路人先记落点，不为未相遇者建立关系、钱包或终端联系人。
+  function distributeFreeCast(opening, roles, guests) {
+    const pool = workChapters(opening.workId).slice(0, 6)
+      .map(([, path]) => splitLocationPath(path).slice(0, 3).join('-'))
+      .filter(path => path && !opening.location.startsWith(path));
+    const sites = [...new Set(pool)];
+    if (!sites.length) sites.push('附近聚落', '郊外道路');
+    const cast = collectNativeCompanionCatalog(true).map(entry => entry.id)
+      .concat(Object.keys(guests).filter(id => guests[id].mode !== 'disabled'));
+    const spots = {};
+    let offset = 0;
+    for (const id of cast) {
+      if (id === opening.worldline?.扮演原著主角ID || roles[id]?.当前在场 || spots[id]) continue;
+      const site = sites[offset++ % sites.length];
+      if (roles[id]) roles[id].所在地点 ||= site;
+      else spots[id] = site;
+    }
+    return spots;
   }
 
   function applyOpeningState(statData, opening, profileLookup) {
@@ -4403,13 +4802,13 @@
         显示名: opening.location,
       },
       时间点: normalizeStoryTime(opening.timePoint, opening.chapter),
-      模式: safeText(statData.世界?.模式).trim() || '主线',
+      模式: opening.free ? '自由模式' : safeText(statData.世界?.模式).trim() || '主线',
     };
     const nextWorldline = {
       ...(statData.世界线 ?? {}),
       ...opening.worldline,
       扮演原著主角ID: safeText(opening.worldline?.扮演原著主角ID).trim(),
-      是否是原著主角: isOriginalProtagonistIdentity(
+      是否是原著主角: opening.free ? Boolean(opening.worldline?.扮演原著主角ID) : isOriginalProtagonistIdentity(
         opening.workId,
         opening.identity.姓名,
         opening.worldline,
@@ -4421,13 +4820,15 @@
     statData.世界线 = nextWorldline;
     statData.控制 = {
       ...(statData.控制 ?? {}),
-      详细角色上限: Math.max(1, Math.min(8, Number(statData.控制?.详细角色上限) || 3)),
+      自由模式: Boolean(opening.free),
+      散落地点: {},
+      详细角色上限: Math.max(1, Math.min(8, Math.round(opening.detailLimit || Number(statData.控制?.详细角色上限) || 3))),
       自由探索模式: Boolean(statData.控制?.自由探索模式),
       后日谈模式: Boolean(statData.控制?.后日谈模式),
       兽形情欲启用: Boolean(statData.控制?.兽形情欲启用),
       世界书条目覆盖: statData.控制?.世界书条目覆盖 && typeof statData.控制.世界书条目覆盖 === 'object' ? statData.控制.世界书条目覆盖 : {},
       手动固定详细角色: statData.控制?.手动固定详细角色 && typeof statData.控制.手动固定详细角色 === 'object' ? statData.控制.手动固定详细角色 : {},
-      跨作品启用: statData.控制?.跨作品启用 !== false,
+      跨作品启用: Boolean(opening.free) || statData.控制?.跨作品启用 !== false,
     };
     delete statData.控制.战斗力结算版本;
     const chapterCode = `${workConfig(opening.workId).code}-C${String(opening.chapter).padStart(2, '0')}`;
@@ -4446,6 +4847,11 @@
       已完成角色事件: {},
       剧情触发器: statData.剧情状态?.剧情触发器 && typeof statData.剧情状态.剧情触发器 === 'object' ? statData.剧情状态.剧情触发器 : {},
     };
+
+    if (opening.free) {
+      Object.assign(statData.剧情状态, { 长期目标: '', 当前事件: '不明时空隧道', 当前节点: '散落各地', 下一节点: '' });
+      Object.assign(statData.控制, { 后日谈模式: false, 自由探索模式: false });
+    }
 
     const abilities = opening.abilities.length
       ? Object.fromEntries(opening.abilities.map(item => [item.name, {
@@ -4516,11 +4922,8 @@
     statData.持有 = nextHoldings;
 
     const extractRelationshipTarget = raw => {
-      const text = safeText(raw).trim();
-      const idMatch = text.match(/[（(]((?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-CHAR-[A-Z0-9-]+)[)）]/);
-      const stableId = idMatch?.[1] || (/^(?:XB1|XB2|XB3|XBX|TORNA|FC|FR|GUEST)-CHAR-[A-Z0-9-]+$/.test(text) ? text : '');
-      const displayName = idMatch ? text.replace(idMatch[0], '').trim() : (stableId ? '' : text);
-      return { stableId, displayName, raw: text };
+      const { raw: text, stableId, bareName } = parseCompanionCharacterMeta(raw);
+      return { raw: text, stableId, displayName: bareName };
     };
     const playerIdentityKeys = new Set([
       opening.identity.姓名,
@@ -4528,26 +4931,32 @@
       opening.worldline?.扮演原著主角ID,
       opening.worldline?.扮演原著主角ID ? String(opening.worldline.扮演原著主角ID).trim().toLowerCase() : '',
     ].filter(Boolean));
+    // 开局尚未提交，必须用本次选中的作品。档案未就绪时先留零，稍后由控制台补齐装备。
+    const lookup = profileLookup || HOST.__XBW_CONSOLE__?.getCharacterProfile;
+    const starterFields = profile => {
+      const fields = { 金钱: 0, 硬通货: { 诺彭金币: 0, 以太结晶: 0, 起源碎片: 0 } };
+      HOST.__XBW_CONSOLE__?.applyStarterLoadoutToRecord?.(fields, profile, statData.世界);
+      return fields;
+    };
     const relationships = Object.fromEntries(opening.relationships
       .map(item => ({ item, target: extractRelationshipTarget(item.character) }))
-      .filter(({ target }) => (
+      .filter(({ target }) => opening.free && target.stableId
+        ? target.stableId !== opening.worldline?.扮演原著主角ID : (
         !playerIdentityKeys.has(target.raw.toLowerCase())
         && !playerIdentityKeys.has(target.stableId.toLowerCase())
         && !playerIdentityKeys.has(target.displayName.toLowerCase())
       ))
       .map(({ item, target }) => {
-        const profile = typeof profileLookup === 'function'
-          ? (profileLookup(target.stableId || target.displayName || target.raw) || profileLookup(target.displayName || target.raw))
-          : null;
+        const name = target.displayName || target.raw;
+        const profile = target.stableId
+          ? lookup?.(target.stableId)
+          : lookup?.(`${opening.workId}::${name}`) || lookup?.(name);
         const recordKey = target.stableId || profile?.id || target.raw;
         const displayName = profile?.name || target.displayName || target.raw;
         const affection = normalizeAffection(item.affection);
         const relationshipStage = affectionStageFor(affection);
         const trust = normalizeTrust(item.trust);
         const trustStage = trustStageFor(trust);
-        const starter = profile?.starterLoadout && typeof profile.starterLoadout === 'object'
-          ? JSON.parse(JSON.stringify(profile.starterLoadout))
-          : null;
         const isPresent = inferOpeningRelationshipPresence(item);
         return [recordKey, {
           ...(displayName ? { 显示名: displayName } : {}),
@@ -4574,23 +4983,14 @@
               核心水晶: safeText(profile.body.核心水晶).trim(),
             },
           } : {}),
-          ...(starter ? {
-            金钱: Number(starter.金钱 || 0),
-            硬通货: {
-              诺彭金币: Number(starter.硬通货?.诺彭金币 || 0),
-              以太结晶: Number(starter.硬通货?.以太结晶 || 0),
-              起源碎片: Number(starter.硬通货?.起源碎片 || 0),
-            },
-            背包: {
-              装备: starter.装备 || {},
-              背包: starter.背包 || {},
-              素材: starter.素材 || {},
-            },
-            资产: starter.资产 || {},
-            初始装备已载入: true,
-          } : {}),
+          ...starterFields(profile),
           已知信息: {
             开局档案: item.info || '无特别记录',
+            ...(companionSource(recordKey, opening.workId, opening.free) ? {
+              来源世界: companionSource(recordKey, opening.workId, opening.free),
+              ...arrivalValues(item, true),
+              ...(item.info && item.info !== '无特别记录' ? { 初遇缘由: item.info } : {}),
+            } : {}),
           },
           当前关系标签: item.relation ? { [item.relation]: true } : {},
           详细版优先: false,
@@ -4615,11 +5015,10 @@
       const affStage = affectionStageFor(aff);
       const trStage = trustStageFor(trust);
       const relLabel = safeText(sel.relation).trim() || '异界初遇的同行旅伴';
-      const meetReasonText = safeText(sel.meetReason).trim()
-        || GUEST_RIFT_HOOKS[activeOpeningWork]
-        || `通过跨界时空裂缝降临当前世界线，当前呈「${formObj.displayName}」姿态同行`;
+      const meetReasonText = safeText(sel.meetReason).trim() || DEFAULT_GUEST_MEETING;
       const isMinorLocked = Boolean(entry.hardDesireLocked || entry.safetyTier === 'minor');
       starterGuestEntries[guestId] = {
+        ...starterFields(lookup?.(guestId)),
         显示名: formObj.displayName,
         当前形态: formObj.displayName,
         ...(formsList.length > 1 ? { 可用形态: formsList.map(f => f.displayName) } : {}),
@@ -4653,6 +5052,8 @@
           其他: formObj.outfitOther || '',
         },
         已知信息: {
+          来源世界: companionSource(guestId, activeOpeningWork),
+          ...arrivalValues(sel, true),
           初遇缘由: meetReasonText,
         },
         当前关系标签: { [relLabel]: true },
@@ -4666,6 +5067,12 @@
       ...starterGuestEntries,
     };
     delete nextRoles.__player__;
+    if (opening.free) {
+      statData.控制.散落地点 = distributeFreeCast(opening, nextRoles, normalizedGuests);
+      for (const [id, role] of Object.entries(nextRoles)) {
+        HOST.__XBW_CONSOLE__?.syncArrivalHistory?.(role, id, statData.世界);
+      }
+    }
     statData.角色状态 = nextRoles;
     return true;
   }
@@ -4691,10 +5098,7 @@
     if (!enableUids.size && !disableUids.size) return false;
     if (typeof updateWorldbookWith !== 'function') return false;
     try {
-      const boundName = (typeof getCharWorldbookNames === 'function' ? getCharWorldbookNames('current')?.primary : '')
-        || (typeof getWorldbookNames === 'function'
-          ? (getWorldbookNames().find(n => n === 'XenobladeWorld') || getWorldbookNames().find(n => /Xenoblade/i.test(n)) || '')
-          : '');
+      const boundName = typeof getCharWorldbookNames === 'function' ? getCharWorldbookNames('current')?.primary : '';
       if (!boundName) return false;
       await updateWorldbookWith(boundName, current => current.map(item => {
         const uid = Number(item?.uid ?? item?.id);
@@ -4822,6 +5226,7 @@
       }
       const current = findWritableMvuData();
       if (!current) return false;
+      const openingTarget = captureMvuTarget(current.option);
       if (current.data?.stat_data?.元数据?.身份锁定 === true) {
         hideOpeningUi();
         return false;
@@ -4836,6 +5241,7 @@
       const profileLookup = typeof bridge?.getCharacterProfile === 'function'
         ? (...keys) => bridge.getCharacterProfile(...keys)
         : null;
+      openingTarget.assertCurrent();
       const result = await bridge.commitMvuChanges(
         data => applyOpeningState(data.stat_data, opening, profileLookup),
         {
@@ -4849,6 +5255,7 @@
       const state = result.data?.stat_data;
       if (changed || isIdentityLocked()) {
         await applyOpeningGuestWorldbook(opening.guestSelections);
+        openingTarget.assertCurrent();
         hideOpeningUi();
         bridge.refreshStatusBars?.(state);
         refreshConsoleFromState(state);
@@ -4928,7 +5335,7 @@
     const chapterNo = Number($(root, '#xbw-opening-chapter')?.value) || 1;
 
     const workChip = $(root, '#xbw-chip-work');
-    if (workChip) workChip.textContent = workConfig(workId).name;
+    if (workChip) workChip.textContent = ($(root, '#xbw-opening-mode')?.value === 'free' ? '自由模式 · ' : '') + workConfig(workId).name;
     const modeChip = $(root, '#xbw-chip-mode');
     if (modeChip) {
       modeChip.textContent = mode === 'play_original'
@@ -5037,7 +5444,11 @@
       const forceLists = !onlyIfEmptyOrPreset;
       syncAutoDynamicList(root, 'ability', openingDefaults.abilities, preset.id, { forceReplace: forceLists });
       syncAutoDynamicList(root, 'item', openingDefaults.items, preset.id, { forceReplace: forceLists });
-      syncAutoDynamicList(root, 'relationship', openingDefaults.relationships, preset.id, { forceReplace: forceLists });
+      const companions = openingDefaults.relationships.map(item => ({
+        ...item, character: item.character.replace(/XB1-CHAR-(?:SHULK|MELIA)-001/g,
+          id => freeEraId(id, resolvedWork, $(root, '#xbw-opening-mode').value === 'free')),
+      }));
+      syncAutoDynamicList(root, 'relationship', companions, preset.id, { forceReplace: forceLists });
       openingUpdated = true;
     }
 
@@ -5063,6 +5474,9 @@
         if (element) element.value = value ?? '';
       };
       const mode = deriveIdentityFlowMode(profile.identityFlow);
+      root._modeRosters = {};
+      set('#xbw-opening-mode', profile.opening.mode || 'main');
+      root._xbwCompanionCtrl?.setMode(profile.opening.mode === 'free');
       set('[name="opening.work"]', profile.opening.workId || DEFAULT_WORK_ID);
       $(root, '#xbw-opening-work')?.dispatchEvent(new HOST.Event('change', { bubbles: true }));
       set('#xbw-protagonist-mode', mode);
@@ -5174,6 +5588,7 @@
         summary: value('[name="origin.summary"]'),
       },
       opening: {
+        mode: value('#xbw-opening-mode'),
         workId,
         work: config.name,
         version: config.version,
@@ -5197,6 +5612,12 @@
   }
 
   function refreshIdentityFlow(root) {
+    const free = $(root, '#xbw-opening-mode')?.value === 'free';
+    const selector = $(root, '#xbw-protagonist-mode');
+    for (const opt of selector.querySelectorAll('option')) {
+      opt.hidden = opt.disabled = free && ['absent', 'replace'].includes(opt.value);
+    }
+    if (free && selector.value !== 'play_original') selector.value = 'coexist';
     const mode = deriveIdentityFlowMode({ protagonistMode: $(root, '#xbw-protagonist-mode')?.value });
     const playedField = $(root, '#xbw-played-protagonist-field');
     const playedSelect = $(root, '#xbw-played-protagonist');
@@ -5225,6 +5646,12 @@
         note.textContent = '默认模式：你以原创身份取代本作主角位，全作原著男主（含 FR 前辈修尔克/莱克斯）同步隐藏不登场，各作女主（弥央、梅里亚、劳拉、焰、光、菲奥伦等）全部正常保留。';
       }
     }
+    if (free && note) note.textContent = isPlayOriginal
+      ? '只排除你正在扮演的这一位。另一个年代的你仍能出现，记忆、物品与关系各自独立。'
+      : '七作的主角都保留。不同年代的同一人可以相遇，记忆与关系各自独立。未勾选的人散落各地。';
+    root._xbwCompanionCtrl?.setMode(free, isPlayOriginal ? freeEraId(playedSelect.value, $(root, '#xbw-opening-work').value, free) : '');
+    // 手选同伴切换作品后继续保留，立刻更新本地人和跨作来客各自可填的字段。
+    root.querySelectorAll('.xbw-companion-card').forEach(card => card._refreshArrival?.());
     syncOpeningSummaryRibbon(root);
   }
 
@@ -5490,6 +5917,21 @@
       }
     };
 
+    openingControls.mode.addEventListener('change', () => {
+      const free = openingControls.mode.value === 'free';
+      const rosters = root._modeRosters;
+      const previous = rosters[free ? 'main' : 'free'] = {
+        mode: identityControls.mode.value,
+        items: companionCtrl.readRelationships(), guests: companionCtrl.readGuests(),
+      };
+      const next = rosters[openingControls.mode.value];
+      identityControls.mode.value = next?.mode || (previous.mode === 'play_original' ? previous.mode : free ? 'coexist' : 'replace');
+      companionCtrl.setMode(free);
+      companionCtrl.writeRelationships(next?.items || previous.items.filter(item => !item.quick));
+      companionCtrl.writeGuests(next?.guests || (free ? previous.guests : defaultGuestSelections()));
+      refreshIdentityFlow(root);
+      scheduleDraftSave();
+    });
     identityControls.mode.addEventListener('change', () => {
       const mode = deriveIdentityFlowMode({ protagonistMode: identityControls.mode.value });
       if (mode === 'play_original') {
@@ -5728,8 +6170,7 @@
     ensureMvuInstance();
     installMvuHostBridge();
     const liveContext = HOST.SillyTavern?.getContext?.();
-    const canCreateWorldbook = typeof createOrReplaceWorldbook === 'function'
-      || typeof createWorldbook === 'function'
+    const canCreateWorldbook = typeof createWorldbook === 'function'
       || typeof liveContext?.createWorldBook === 'function';
     const canConvertWorldbook = typeof liveContext?.convertCharacterBook === 'function';
     const canSaveWorldbook = typeof liveContext?.saveWorldInfo === 'function';
@@ -5783,7 +6224,7 @@
       {
         ok: canCreateWorldbook,
         label: '世界书 API：创建',
-        hint: '缺少 createOrReplaceWorldbook、createWorldbook 与宿主 createWorldBook，无法生成内嵌世界书。',
+        hint: '缺少 createWorldbook 与宿主 createWorldBook，无法生成内嵌世界书。',
       },
       {
         ok: canConvertWorldbook,
@@ -5837,6 +6278,7 @@
         HOST.setTimeout(mountOpening, 0);
       });
       eventOn(tavern_events.CHAT_CHANGED, () => {
+        statusChatEpoch += 1;
         openingClosed = false;
         mounted = false;
         HOST.setTimeout(async () => {

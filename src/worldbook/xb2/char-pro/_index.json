@@ -8,7 +8,7 @@
       "arrayIdx": 5,
       "contentFile": "0005_XB2-CHAR-PYRA-001_焰.md",
       "contentEol": "lf",
-      "contentSha256": "afa8fc8aa1072aeeb24f3d5e3ff0889b0dd7f5fe06dc984929a67ef0b9f12fa3",
+      "contentSha256": "6a653188abfb792dfd9a0d8e0c6e3ca7d07276a68ab398050da0d504a7a35378",
       "keyOrder": [
         "id",
         "keys",
@@ -77,7 +77,7 @@
       "arrayIdx": 6,
       "contentFile": "0006_XB2-CHAR-NIA-001_尼娅.md",
       "contentEol": "lf",
-      "contentSha256": "8134673aa96ab0a20bb65bdf08852a74ee565883cc11a5d852cbbde5b61a6e30",
+      "contentSha256": "b8f5d6f2774b80478dd51ba076bf4a0829e2daf2b3621d040fa2418fa353f0f8",
       "keyOrder": [
         "id",
         "keys",
@@ -146,7 +146,7 @@
       "arrayIdx": 7,
       "contentFile": "0007_XB2-CHAR-JIN-001_真.md",
       "contentEol": "lf",
-      "contentSha256": "c8ee9b45291f68e8c6e1a8d0ab1a3ed8db101e8525dd5ead366deaf2577bf672",
+      "contentSha256": "52b621e7b24e93041129a98b567273f326a02394d799cc450f59963abaf40449",
       "keyOrder": [
         "id",
         "keys",
@@ -215,7 +215,7 @@
       "arrayIdx": 8,
       "contentFile": "0008_XB2-CHAR-REX-001_莱克斯.md",
       "contentEol": "lf",
-      "contentSha256": "16e1ce598c4127d0b6d462572a547ba401a223c2ac6bc822b27f8954a685cc5b",
+      "contentSha256": "9df35071b412c1622387acb3ea1cee740f9abc134bd36f12c74517271cb97572",
       "keyOrder": [
         "id",
         "keys",
@@ -286,7 +286,7 @@
       "arrayIdx": 9,
       "contentFile": "0009_XB2-CHAR-DROMARCH-001_多罗马克.md",
       "contentEol": "lf",
-      "contentSha256": "ac4fb4a7cabfbaaeecadb283fff25b8b51d563b08ac28163389feb439413d2de",
+      "contentSha256": "82a5bb139595c40a10f7e432eae1ce32a9b2018645ecc5884c8df5dfeb49a21f",
       "keyOrder": [
         "id",
         "keys",
@@ -356,7 +356,7 @@
       "arrayIdx": 10,
       "contentFile": "0010_XB2-CHAR-AZURDA-001_阿祖尔达.md",
       "contentEol": "lf",
-      "contentSha256": "6de1e4be96b55a38a63ae1c04cb7203e53a963079a0e9d154eb22056ec4867ae",
+      "contentSha256": "59bdb96a91bee1667b2492dfacc6f2a9689140d625a5418307054d867d950d4f",
       "keyOrder": [
         "id",
         "keys",
@@ -427,7 +427,7 @@
       "arrayIdx": 11,
       "contentFile": "0011_XB2-CHAR-MALOS-001_灭.md",
       "contentEol": "lf",
-      "contentSha256": "4531263dd7b755be8102a12480cd92a490bdb059ff88b76d2f45994675ed6a2c",
+      "contentSha256": "e1b68c2c8f47fb300a82376cc8d6a25053a3f709852d152973fa9817b546567b",
       "keyOrder": [
         "id",
         "keys",
@@ -496,7 +496,7 @@
       "arrayIdx": 12,
       "contentFile": "0012_XB2-CHAR-BANA-001_巴纳.md",
       "contentEol": "lf",
-      "contentSha256": "1cbb0b359935b5a95603a63e48e3a4b6061c4af3aa6ad89d23b17609ef84936d",
+      "contentSha256": "31fa469977dc55561cd1114e28ea9de8c9af4d58e5e665ae3dc65c726a5c11c1",
       "keyOrder": [
         "id",
         "keys",
@@ -565,7 +565,7 @@
       "arrayIdx": 13,
       "contentFile": "0013_XB2-CHAR-PUPUNIN-001_普普宁.md",
       "contentEol": "lf",
-      "contentSha256": "3b0472f9e611a44d7c8d48f00f71ccb21345a6a5157826eff33e637bb3d885cb",
+      "contentSha256": "6af996b6339a8975171df3bb1f9b04123e3cd15391f0ca331764b7ead6cb1f91",
       "keyOrder": [
         "id",
         "keys",
@@ -634,7 +634,7 @@
       "arrayIdx": 14,
       "contentFile": "0014_XB2-CHAR-TORA-001_托拉.md",
       "contentEol": "lf",
-      "contentSha256": "149df3ad31f6950d6795cba55cc7b53b363238aefde99d5c774490fa189b97ce",
+      "contentSha256": "424a8ade4d8b4ebe47400384465252cb2064b95a87d1722c34e867db4b982de1",
       "keyOrder": [
         "id",
         "keys",
@@ -703,7 +703,7 @@
       "arrayIdx": 15,
       "contentFile": "0015_XB2-CHAR-BRIGHID-001_邦蒂.md",
       "contentEol": "lf",
-      "contentSha256": "54d0dda6a6f85411c347c871afcab0490203f6756cdc9f18f2e9424811c6fea7",
+      "contentSha256": "6c670978e1e1af2f122af794b5a179d7c522032d0e954f1103d0a44964cc533c",
       "keyOrder": [
         "id",
         "keys",
@@ -774,7 +774,7 @@
       "arrayIdx": 16,
       "contentFile": "0016_XB2-CHAR-POPPI-001_珀比.md",
       "contentEol": "lf",
-      "contentSha256": "875fc94fcc0bbc899f15a0b3bc935af1855c387db836952eaba2cc534079dfea",
+      "contentSha256": "47c09905ebedefafddcb41d05d8940c1c635c647f5a87db772ebdedbd0c7829c",
       "keyOrder": [
         "id",
         "keys",
@@ -844,7 +844,7 @@
       "arrayIdx": 17,
       "contentFile": "0017_XB2-CHAR-MORAG-001_莫拉格.md",
       "contentEol": "lf",
-      "contentSha256": "b31eabc2d1e51e5cbc4ba3ef8ed78913eaa02ee28de78ddd99833544b0849352",
+      "contentSha256": "74132d0ad393386155812c3cff239cb01d4035e77f5418ff6b632b42ae2d01cb",
       "keyOrder": [
         "id",
         "keys",
@@ -914,7 +914,7 @@
       "arrayIdx": 18,
       "contentFile": "0018_XB2-CHAR-PADRAIG-001_帕德拉伊格.md",
       "contentEol": "lf",
-      "contentSha256": "59485c2b33bedf5ad8e0183a837819b4eadfdb87a07a0ec6f1a74a015301bfae",
+      "contentSha256": "c2f38d21fa61fedea5770da873ef585ce9aaefffc999af47388232908cbd6cb7",
       "keyOrder": [
         "id",
         "keys",
@@ -983,7 +983,7 @@
       "arrayIdx": 19,
       "contentFile": "0019_XB2-CHAR-DUGHALL-001_杜格尔.md",
       "contentEol": "lf",
-      "contentSha256": "2a4f75f254605131995cee59d23666d158f1ae9a0877018080d11a9270c24a59",
+      "contentSha256": "94aa96f38c150c6d7ec5edee534a691c5358d1000e294b18f62437703ddd761c",
       "keyOrder": [
         "id",
         "keys",
@@ -1052,7 +1052,7 @@
       "arrayIdx": 20,
       "contentFile": "0020_XB2-CHAR-DOLMES-001_多尔梅斯.md",
       "contentEol": "lf",
-      "contentSha256": "ef23ca3d77733a2ae3dc2f8d06e89c5aa25317b462ce833d0a76926f564a7f36",
+      "contentSha256": "154f96d82e00a86cf7e8a177ef0e798e63a757c10249546964e0d870edabe06d",
       "keyOrder": [
         "id",
         "keys",
@@ -1121,7 +1121,7 @@
       "arrayIdx": 21,
       "contentFile": "0021_XB2-CHAR-MYTHRA-001_光.md",
       "contentEol": "lf",
-      "contentSha256": "c38be76f1a5794cc17ca4b10a11c0b732d05b1b977a718deb723313beddc60be",
+      "contentSha256": "ce2c424837cf7a2d91e1cf263454a5c86b8972fe8e0787fd09b95a146efaaf09",
       "keyOrder": [
         "id",
         "keys",
@@ -1190,7 +1190,7 @@
       "arrayIdx": 22,
       "contentFile": "0022_XB2-CHAR-VANDHAM-001_范德姆.md",
       "contentEol": "lf",
-      "contentSha256": "9a5206359ae8cfebd0c5f7f5ea2b651955539f13f6b7d4dac9e592703afcf712",
+      "contentSha256": "85ec2c8d812ca1eff82f2eb5e64b364ddfb2516f24aaf7f361be57595c9a6a3b",
       "keyOrder": [
         "id",
         "keys",
@@ -1260,7 +1260,7 @@
       "arrayIdx": 23,
       "contentFile": "0023_XB2-CHAR-ROC-001_罗克.md",
       "contentEol": "lf",
-      "contentSha256": "d882fcd60899e0e6e95e4623790f3befd0ef2499337fd9b9b05637ae0e1079a0",
+      "contentSha256": "cc5f1d0ac113608a8d8b5da2356ae09445b3af5098e20b44e32b585be0a64f67",
       "keyOrder": [
         "id",
         "keys",
@@ -1329,7 +1329,7 @@
       "arrayIdx": 24,
       "contentFile": "0024_XB2-CHAR-COLE-001_科尔.md",
       "contentEol": "lf",
-      "contentSha256": "0a19ab5337567ad4bed1af282a0f8094519bc96905126da491a811f2cee07a09",
+      "contentSha256": "15de833b1a27bda372e1c4de3698eab1d9ce53e5279299a7c35c37cd5512f2e3",
       "keyOrder": [
         "id",
         "keys",
@@ -1399,7 +1399,7 @@
       "arrayIdx": 25,
       "contentFile": "0025_XB2-CHAR-AKHOS-001_义经.md",
       "contentEol": "lf",
-      "contentSha256": "50228124a18757d7444a66b8abee91660c20910466d90ca7db49e0020e6cf617",
+      "contentSha256": "730851665cf925a66fe8400642a04ae15c15ee796bb4465bcb0a2a3b47587f54",
       "keyOrder": [
         "id",
         "keys",
@@ -1468,7 +1468,7 @@
       "arrayIdx": 26,
       "contentFile": "0026_XB2-CHAR-OBRONA-001_奥布罗娜.md",
       "contentEol": "lf",
-      "contentSha256": "7ff57d8ac13d62071735daef21eb112c360e9e5cef6b2efd67778fe31c5e8c21",
+      "contentSha256": "e7f269cd739f67b43ecb8fdbe1686d97b5f148900bcdc2af128da21f7475ee05",
       "keyOrder": [
         "id",
         "keys",
@@ -1537,7 +1537,7 @@
       "arrayIdx": 27,
       "contentFile": "0027_XB2-CHAR-PATROKA-001_帕特罗卡.md",
       "contentEol": "lf",
-      "contentSha256": "5785b2bcedb17d06ecdf1e6136e8a7ccb032f0b3109c74e376d01295420415af",
+      "contentSha256": "78e06d06c4833f3e0c1cb8f6b52adbc8ad83ac7f0625892f26f80bbcfc20eae8",
       "keyOrder": [
         "id",
         "keys",
@@ -1606,7 +1606,7 @@
       "arrayIdx": 28,
       "contentFile": "0028_XB2-CHAR-SEVER-001_塞维罗.md",
       "contentEol": "lf",
-      "contentSha256": "26d9ef2a4bcee5e57f037642da9bbb74712a694e343f6ef7364d8bab99570e7b",
+      "contentSha256": "b09f93c1241897bf535c4825f38cf509e5697ca3d8d2d67cbb72e6c293b269f5",
       "keyOrder": [
         "id",
         "keys",
@@ -1675,7 +1675,7 @@
       "arrayIdx": 29,
       "contentFile": "0029_XB2-CHAR-AMALTHUS-001_阿玛尔萨斯.md",
       "contentEol": "lf",
-      "contentSha256": "0e3fb1f63fc5407326c671360dd0cfe3edd0d18ff95b9482e3eb31419bed1388",
+      "contentSha256": "34119de25758d88bc86a1bfcaecb1eb7e975ca8a4f1eda8803ed0afef9ffb83d",
       "keyOrder": [
         "id",
         "keys",
@@ -1745,7 +1745,7 @@
       "arrayIdx": 30,
       "contentFile": "0030_XB2-CHAR-IONA-001_伊奥娜.md",
       "contentEol": "lf",
-      "contentSha256": "e592209e7730647d87d8180ff05c6898958512084e98cfb407ca176db8a16ace",
+      "contentSha256": "169a292d72eee5fe8c5053d22a11b78107f22f85b78d8ccc4367728c4a2fe70c",
       "keyOrder": [
         "id",
         "keys",
@@ -1814,7 +1814,7 @@
       "arrayIdx": 31,
       "contentFile": "0031_XB2-CHAR-UMON-001_乌蒙.md",
       "contentEol": "lf",
-      "contentSha256": "379f617b6dce2ade50c4e29e5fdf4d858d47591f1edb32597cc19b7b162d9643",
+      "contentSha256": "7d165951f6b141c11b16d09c07d3c4a0f82c6c64963e01d652febae7da75e4da",
       "keyOrder": [
         "id",
         "keys",
@@ -1883,7 +1883,7 @@
       "arrayIdx": 32,
       "contentFile": "0032_XB2-CHAR-FAN-001_凡·拉·诺恩.md",
       "contentEol": "lf",
-      "contentSha256": "b9fe8252fb95d7df405f125bb1102052f649795ffcd3b0fd91d28d9f437ca5a8",
+      "contentSha256": "47cc2d938acb7d87a8cc3829d0391c2683bf0558f25b99ae635ddacd32521f09",
       "keyOrder": [
         "id",
         "keys",
@@ -1953,7 +1953,7 @@
       "arrayIdx": 33,
       "contentFile": "0033_XB2-CHAR-AEGAEON-001_艾盖翁.md",
       "contentEol": "lf",
-      "contentSha256": "4c17f21cafae79d20a94309ecb996651ac4fce9e55934f16e68ad656c3fe919f",
+      "contentSha256": "99c8e45c59eee141373b6609f8714a1793e1bfcd83c7972508d6c76aba18aa84",
       "keyOrder": [
         "id",
         "keys",
@@ -2022,7 +2022,7 @@
       "arrayIdx": 34,
       "contentFile": "0034_XB2-CHAR-MIKHAIL-001_米哈伊尔.md",
       "contentEol": "lf",
-      "contentSha256": "9f39d36c88fc006d8d1d5b2f0c397bf83c7e009e2a3d2deb25e7971eb307b46c",
+      "contentSha256": "b55ff4a19af7400da665abe2238432df9697de7d5666b485d7ba3bf9f6cfe203",
       "keyOrder": [
         "id",
         "keys",
@@ -2092,7 +2092,7 @@
       "arrayIdx": 35,
       "contentFile": "0035_XB2-CHAR-PERDIDO-001_佩尔迪多.md",
       "contentEol": "lf",
-      "contentSha256": "af414ee52921c1e5fb6e42c55bab11a8b71edce84cde1e4ed64dc1761bfcfbeb",
+      "contentSha256": "6d97c694407a6917bdfed138e7816e0aac30ac9803eee689da1f180a33570425",
       "keyOrder": [
         "id",
         "keys",
@@ -2161,7 +2161,7 @@
       "arrayIdx": 36,
       "contentFile": "0036_XB2-CHAR-CRESSIDUS-001_克雷西杜斯.md",
       "contentEol": "lf",
-      "contentSha256": "9155c1f3703cd3683297e24f9bdcef7b7f8c531a286e1959698a6612954d6398",
+      "contentSha256": "a496dba75a4c77aef07f0dab4f31421ded760fb458bc059d1d63f1e089900d40",
       "keyOrder": [
         "id",
         "keys",
@@ -2230,7 +2230,7 @@
       "arrayIdx": 37,
       "contentFile": "0037_XB2-CHAR-MUIMUI-001_穆伊穆伊.md",
       "contentEol": "lf",
-      "contentSha256": "031c1b1c0ef7505701e93ca3189a97bcaa51051199921c5e2d9a1b158c44842b",
+      "contentSha256": "70ff274a95788907b9e03bbe06e3104c9f74ca2afbfec9aa16bdc173fd29be43",
       "keyOrder": [
         "id",
         "keys",
@@ -2299,7 +2299,7 @@
       "arrayIdx": 38,
       "contentFile": "0038_XB2-CHAR-TATAZO-001_塔塔佐.md",
       "contentEol": "lf",
-      "contentSha256": "422a4a57ea787e8d7d4c2f34fb9636add5c5b809b9709e06b9d86f92e2d9b91b",
+      "contentSha256": "fb5cf948e01a0e4c8c1a2dddb0303dfd206a0e36d323aa23ca5926706cd2a361",
       "keyOrder": [
         "id",
         "keys",
@@ -2368,7 +2368,7 @@
       "arrayIdx": 39,
       "contentFile": "0039_XB2-CHAR-NIALL-001_尼奥尔.md",
       "contentEol": "lf",
-      "contentSha256": "fe991ab16949161bf99ec4f252ac19b9e121082e804cdc85803439cf6d24252e",
+      "contentSha256": "34420ff77699a5fd6a870c9b3f4c08111b078ff6a88df02fb31a409db9222f00",
       "keyOrder": [
         "id",
         "keys",
@@ -2438,7 +2438,7 @@
       "arrayIdx": 40,
       "contentFile": "0040_XB2-CHAR-RAQURA-001_拉库拉.md",
       "contentEol": "lf",
-      "contentSha256": "8f797baaa7b2ac9b93d26434aa85e47fe53840ac83cdcee156b36d4a1c228beb",
+      "contentSha256": "8896690aeb8824cc99279ef1295e15828e8c3cdf2c61e479f7d155f8596f0562",
       "keyOrder": [
         "id",
         "keys",
@@ -2507,7 +2507,7 @@
       "arrayIdx": 41,
       "contentFile": "0041_XB2-CHAR-RHYS-001_里斯.md",
       "contentEol": "lf",
-      "contentSha256": "79a68bb1eb4a4cff74c467522d4ca2dc8b6f13b41db40c449d570a1f8f1d0822",
+      "contentSha256": "f62656920e0b881dc74df1b93cc6c35bed9b3e2205c339afc7433f3513492474",
       "keyOrder": [
         "id",
         "keys",
@@ -2576,7 +2576,7 @@
       "arrayIdx": 42,
       "contentFile": "0042_XB2-CHAR-ZEKE-001_齐格.md",
       "contentEol": "lf",
-      "contentSha256": "fde826dab2286a8e63b2fdccce5dae0182883eca4d3db434ced7d72069824e3b",
+      "contentSha256": "9b8e96e1ccbce05533fbce828aaf4c2e63aa3ad8e41850e4c6d919442f43bc0f",
       "keyOrder": [
         "id",
         "keys",
@@ -2647,7 +2647,7 @@
       "arrayIdx": 43,
       "contentFile": "0043_XB2-CHAR-PANDORIA-001_潘多莉亚.md",
       "contentEol": "lf",
-      "contentSha256": "e55a9543e9c220da39b40b12db7ee525e50299dfbac97fec55f4bf85764c51cd",
+      "contentSha256": "02977d4e1ff0950cd1e1147827ed1e77288b074b18b73682daf9a1f92e34e83d",
       "keyOrder": [
         "id",
         "keys",
@@ -2716,7 +2716,7 @@
       "arrayIdx": 44,
       "contentFile": "0044_XB2-CHAR-CORINNE-001_科琳.md",
       "contentEol": "lf",
-      "contentSha256": "ee0e14e66e3d8672a8e00a7934d764b6eed11ef85ad2e0f840ed8da77df9c218",
+      "contentSha256": "a05b47848bff348d3278beeaff9efb1f2896bd3a53543f92b92fe6f605af2af3",
       "keyOrder": [
         "id",
         "keys",
@@ -2785,7 +2785,7 @@
       "arrayIdx": 45,
       "contentFile": "0045_XB2-CHAR-EULOGIMENOS-001_欧罗基梅诺斯.md",
       "contentEol": "lf",
-      "contentSha256": "3d6a8fd7b6ad0405b79d8206af401977beb4dbc78a564de1fd4758d9bd82d74b",
+      "contentSha256": "4e87aa68e7c1663225dc0887328b53b4d8077f727b217df30a4620fb2bc4703b",
       "keyOrder": [
         "id",
         "keys",
@@ -2854,7 +2854,7 @@
       "arrayIdx": 46,
       "contentFile": "0046_XB2-CHAR-ADDAM-001_阿德尔.md",
       "contentEol": "lf",
-      "contentSha256": "2d6af84cc0dcfda764ea294d305f640a7f618daabc3fe6b01769605cbaf01e56",
+      "contentSha256": "9c0b893de52ebfa26d50927efa28b161066c13d8b5bf23519e61a32b02466394",
       "keyOrder": [
         "id",
         "keys",
@@ -2923,7 +2923,7 @@
       "arrayIdx": 47,
       "contentFile": "0047_XB2-CHAR-LORA-001_劳拉.md",
       "contentEol": "lf",
-      "contentSha256": "a8fc02c17678b0d7c31f30bd1691615108f59b2b47281887a51841d8690592db",
+      "contentSha256": "abc8f0dd19805e3b19fc7471f886c5c089fee9686a8cdeb9d730ad4e93761b85",
       "keyOrder": [
         "id",
         "keys",
@@ -2992,7 +2992,7 @@
       "arrayIdx": 48,
       "contentFile": "0048_XB2-CHAR-HUGO-001_胡戈.md",
       "contentEol": "lf",
-      "contentSha256": "5f54cc57e54488799db6e775c065c221ded408c8f96e8aeb4444691d5121423a",
+      "contentSha256": "c070341b20998e32ca58ba0e759af8f3a32b0adcd2911a886d36e3bbef763ca0",
       "keyOrder": [
         "id",
         "keys",
@@ -3061,7 +3061,7 @@
       "arrayIdx": 49,
       "contentFile": "0049_XB2-CHAR-MILTON-001_米尔顿.md",
       "contentEol": "lf",
-      "contentSha256": "1b9000b277b810fbc81c2f7ac0dcc92f41fbda379571b3abbbd1e866cbbe1b75",
+      "contentSha256": "9700ed61b3a6dc1434ba322910f8749763a02eb4996ca8766b16eea0ffe234ba",
       "keyOrder": [
         "id",
         "keys",
@@ -3130,7 +3130,7 @@
       "arrayIdx": 50,
       "contentFile": "0050_XB2-CHAR-NIRANIRA-001_尼拉尼拉.md",
       "contentEol": "lf",
-      "contentSha256": "b5bc0a0c7e9daec707974aaec9ad3d38d52e8e5d0990ac89a3db39e01e10d24a",
+      "contentSha256": "bebc15e50d6b88042af2683935fc1db51349513f997762086ada72f9cd633e5c",
       "keyOrder": [
         "id",
         "keys",
@@ -3199,7 +3199,7 @@
       "arrayIdx": 51,
       "contentFile": "0051_XB2-CHAR-PNEUMA-001_佩涅玛.md",
       "contentEol": "lf",
-      "contentSha256": "9cbb765a2622a11b9ae855341328627ea829d5262afd9e417c93b900b949208d",
+      "contentSha256": "89da2ed9abe101f18832bac17fcef15644cbcba3f2fd3b138d422f22f98f3498",
       "keyOrder": [
         "id",
         "keys",
@@ -3269,7 +3269,7 @@
       "arrayIdx": 52,
       "contentFile": "0052_XB2-CHAR-GALEA-001_盖莉亚.md",
       "contentEol": "lf",
-      "contentSha256": "5c5cbc69f76edbbdb9643bb02304d0ce1145cb1eeb1fb97e699ab1bf7b54c86b",
+      "contentSha256": "d3a34afdc6b76d0e227dd7a72aeff3a9673df1aa89c3cf9739ab8f5e9de34c08",
       "keyOrder": [
         "id",
         "keys",
@@ -3338,7 +3338,7 @@
       "arrayIdx": 53,
       "contentFile": "0053_XB2-CHAR-KLAUS-001_克劳斯.md",
       "contentEol": "lf",
-      "contentSha256": "ccb3d880822906b7b01dc088b1022cc848d867461218816314592d1a97ab6200",
+      "contentSha256": "9d3420995ee77d287388c57885e924e58b0265dee0f5ec4e221d740f1ba05fb6",
       "keyOrder": [
         "id",
         "keys",
