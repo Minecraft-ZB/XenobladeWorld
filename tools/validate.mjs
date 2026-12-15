@@ -1806,17 +1806,17 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
     phoneText.indexOf('const GUEST_GACHA_ASSETS ='),
     phoneText.indexOf('const MULTI_FORM_CANON_FALLBACK ='),
   );
-  const v0230Guards = {
-    versionSynced0230: targetVer === '0.23.0'
-      && manifest.packaging?.artifactBasename === 'XenobladeWorld-v0.23.0'
-      && pkgV21.version === '0.23.0'
-      && cardMetaV21.dataMeta?.character_version === '0.23.0'
-      && openingText.includes("const BUILD = '0.23.0';")
-      && consoleText.includes("卡版本: '0.23.0'")
-      && zodText.includes("卡版本: z.string().prefault('0.23.0')")
-      && phoneText.includes("const BUILD = '0.23.0';")
-      && initVar0004Text.includes("卡版本: '0.23.0'")
-      && pub0009Text.includes('v0.23.0'),
+  const v0231Guards = {
+    versionSynced0231: targetVer === '0.23.1'
+      && manifest.packaging?.artifactBasename === 'XenobladeWorld-v0.23.1'
+      && pkgV21.version === '0.23.1'
+      && cardMetaV21.dataMeta?.character_version === '0.23.1'
+      && openingText.includes("const BUILD = '0.23.1';")
+      && consoleText.includes("卡版本: '0.23.1'")
+      && zodText.includes("卡版本: z.string().prefault('0.23.1')")
+      && phoneText.includes("const BUILD = '0.23.1';")
+      && initVar0004Text.includes("卡版本: '0.23.1'")
+      && pub0009Text.includes('v0.23.1'),
     allNinePrimaryAndThreeSecondaryInAllScripts: [...ninePrimaryGuestIds, ...threeSecondaryGuestIds].every(
       id => consoleText.includes(id) && openingText.includes(id) && phoneText.includes(id),
     ),
@@ -1839,9 +1839,9 @@ export function validateWorkspace({ rootDir, checkDist = false }) {
       && !phoneText.includes(String.fromCodePoint(0x1FA99)),
   };
   record(
-    'v0230.nineGuestsMinorLockAndCnUrl',
-    Object.values(v0230Guards).every(Boolean),
-    JSON.stringify(v0230Guards),
+    'v0231.nineGuestsMinorLockAndCnUrl',
+    Object.values(v0231Guards).every(Boolean),
+    JSON.stringify(v0231Guards),
   );
 
   // 8. Optional dist artifact parity check

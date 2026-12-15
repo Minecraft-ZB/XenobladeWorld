@@ -68,7 +68,7 @@
     {
       "contentFile": "01-XBW_Opening.js",
       "contentEol": "lf",
-      "contentSha256": "79b8ce2731a9bca06dd14c01047a38a579fc4f88b8a3c4ed459d02a7af64ad5c",
+      "contentSha256": "4322f91c54d535683566c4fcdd727d744f4f3280e4dd6d47a14cc46842c4d322",
       "keyOrder": [
         "type",
         "enabled",
@@ -100,7 +100,7 @@
     {
       "contentFile": "02-XBW_Console.js",
       "contentEol": "lf",
-      "contentSha256": "50bd911c78cae13de05ca3efe56bda8ed1b920914adda73a57cc17f9fa18de71",
+      "contentSha256": "70080fd4366c288755fca7ac34a06f65fb48cfc7c1de4ad198d8a38b33db2c66",
       "keyOrder": [
         "type",
         "enabled",
@@ -145,7 +145,7 @@
     {
       "contentFile": "03-Zod.js",
       "contentEol": "lf",
-      "contentSha256": "3549377200ead6dfb913669264f51224de6108f5f1f0e01fa725c99b6b5bb7dc",
+      "contentSha256": "5030bee5ca3d94749a36336a29d72810bc90944bc9fade7b1cf8cfcb771d17fb",
       "keyOrder": [
         "type",
         "enabled",
@@ -177,7 +177,7 @@
     {
       "contentFile": "04-XBW_Phone.js",
       "contentEol": "lf",
-      "contentSha256": "1f3aba5bdefc5a6bdc37e99c5c8530ce0659fbcc8cbb743a85d8c07da9c9a136",
+      "contentSha256": "3246ac49732d877765c643d2a685e0a566d5173f89559210d4db939d9331212d",
       "keyOrder": [
         "type",
         "enabled",

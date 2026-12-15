@@ -2590,15 +2590,15 @@ async function run() {
   const cardMetaJson = JSON.parse(fs.readFileSync(path.join(ROOT, 'src/card.meta.json'), 'utf8'));
   const zodSrc = fs.readFileSync(path.join(ROOT, 'src/scripts/03-Zod.js'), 'utf8');
   const consoleSrcText = fs.readFileSync(CONSOLE_JS_PATH, 'utf8');
-  assert.equal(manifestJson.cardVersion, '0.23.0', 'manifest.json cardVersion bumped to 0.23.0');
-  assert.equal(manifestJson.packaging?.artifactBasename, 'XenobladeWorld-v0.23.0', 'manifest.json artifactBasename bumped to v0.23.0');
-  assert.equal(pkgJson.version, '0.23.0', 'package.json version bumped to 0.23.0');
-  assert.equal(cardMetaJson.dataMeta?.character_version, '0.23.0', 'card.meta.json character_version bumped to 0.23.0');
-  assert.ok(openingSrc.includes("const BUILD = '0.23.0';"), '01-XBW_Opening.js BUILD bumped to 0.23.0');
+  assert.equal(manifestJson.cardVersion, '0.23.1', 'manifest.json cardVersion bumped to 0.23.1');
+  assert.equal(manifestJson.packaging?.artifactBasename, 'XenobladeWorld-v0.23.1', 'manifest.json artifactBasename bumped to v0.23.1');
+  assert.equal(pkgJson.version, '0.23.1', 'package.json version bumped to 0.23.1');
+  assert.equal(cardMetaJson.dataMeta?.character_version, '0.23.1', 'card.meta.json character_version bumped to 0.23.1');
+  assert.ok(openingSrc.includes("const BUILD = '0.23.1';"), '01-XBW_Opening.js BUILD bumped to 0.23.1');
   assert.equal(openingSrc.includes('3.0 抽卡'), false, '01-XBW_Opening.js removes stale 3.0 gacha copy');
-  assert.ok(consoleSrcText.includes("卡版本: '0.23.0'"), '02-XBW_Console.js fallback 卡版本 bumped to 0.23.0');
-  assert.equal(api.revision, 'v0.23.0-20261216', 'HOST.__XBW_CONSOLE__.revision bumped to v0.23.0-20261216');
-  assert.ok(zodSrc.includes("卡版本: z.string().prefault('0.23.0')"), '03-Zod.js 卡版本 bumped to 0.23.0');
+  assert.ok(consoleSrcText.includes("卡版本: '0.23.1'"), '02-XBW_Console.js fallback 卡版本 bumped to 0.23.1');
+  assert.equal(api.revision, 'v0.23.1-20261216', 'HOST.__XBW_CONSOLE__.revision bumped to v0.23.1-20261216');
+  assert.ok(zodSrc.includes("卡版本: z.string().prefault('0.23.1')"), '03-Zod.js 卡版本 bumped to 0.23.1');
 
   // 20. v0.21.12 All 9 Guests, 3 Dual-Form Groups, 3 Secondary ID Blocks & Mikoto Minor Desire Lock
   const expectedPrimaryGuestIds = [

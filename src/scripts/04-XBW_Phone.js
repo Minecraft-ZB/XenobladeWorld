@@ -1,7 +1,7 @@
 (async () => {
   'use strict';
 
-  const BUILD = '0.23.0';
+  const BUILD = '0.23.1';
   const FLOATING_BALL_ID = 'xbw-phone-ball';
   const TOOL_UNWRAP_STATE_KEY = '__XBW_PHONE_TOOLCALL_UNWRAP_STATE__';
   const PHONE_REQ_MARKER = '[XBW_PHONE_REQ]';
@@ -2580,12 +2580,27 @@
 #${OVERLAY_ID} .xbw-p-app-icon svg{display:block;width:100%;height:100%;color:#202732;fill:#e9eff7;stroke:currentColor;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 3px 3px #060e205e)}
 #${OVERLAY_ID} .xbw-p-app-label{font-size:13px;font-weight:600;line-height:1.5;color:white;text-shadow:0 1px 3px #04162e,0 1px 6px #07101f}
 #${OVERLAY_ID} .xbw-p-app-badge{position:absolute;top:-4px;right:-6px;min-width:20px;height:20px;padding:0 5px;border-radius:20px;background:#ee3852;color:#fff;font:700 12px/20px system-ui;text-align:center;box-shadow:0 1px 4px #13233c66}
-#${OVERLAY_ID} .xbw-p-settings-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));flex:none;margin:11px 12px 0;gap:2px;padding:4px;background:var(--xp-input-bg);border:1px solid var(--xp-card-border);border-radius:16px}
+#${OVERLAY_ID} .xbw-p-settings-tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));flex:none;margin:11px 12px 0;gap:2px;padding:4px;background:var(--xp-input-bg);border:1px solid var(--xp-card-border);border-radius:16px}
 #${OVERLAY_ID} .xbw-p-settings-tab{font:inherit;font-size:13px;line-height:1.5;font-weight:600;border:0;background:none;min-height:38px;min-width:0;padding:0 3px;cursor:pointer;border-radius:12px;color:var(--xp-sub)}
 #${OVERLAY_ID} .xbw-p-settings-tab[aria-pressed="true"]{background:#244667;color:#f3f9ff;box-shadow:inset 0 0 0 1px #a9d7ff40}
 #${OVERLAY_ID}[data-theme="light"] .xbw-p-settings-tab[aria-pressed="true"]{background:#246392}
 #${OVERLAY_ID} .xbw-p-settings-panel{flex:none;min-width:0;display:flex;flex-direction:column;gap:12px}
 #${OVERLAY_ID} .xbw-p-settings-panel[hidden]{display:none!important}
+#${OVERLAY_ID} .xbw-p-odds{font-size:13px;color:var(--xp-text);font-variant-numeric:tabular-nums}
+#${OVERLAY_ID} .xbw-p-odds .xbw-p-sec-head{font-size:15px}
+#${OVERLAY_ID} .xbw-p-odds-grid{display:grid;grid-template-columns:minmax(68px,1.25fr) repeat(2,minmax(0,1fr));gap:8px;align-items:center}
+#${OVERLAY_ID} .xbw-p-odds-grid small{font-size:12px;color:var(--xp-sub);text-align:center}
+#${OVERLAY_ID} .xbw-p-odds-grid small:first-child{text-align:left}
+#${OVERLAY_ID} .xbw-p-odds input[type=number]{font:inherit;font-size:14px;text-align:center;min-width:0;width:100%;height:38px;line-height:1.2;margin:0;padding:4px;background:var(--xp-input-bg);color:var(--xp-text);border:1px solid var(--xp-input-border);border-radius:9px;appearance:textfield}
+#${OVERLAY_ID} .xbw-p-odds input::-webkit-inner-spin-button{appearance:none}
+#${OVERLAY_ID} .xbw-p-odds input:focus{outline:2px solid #52a9dc;outline-offset:0}
+#${OVERLAY_ID} .xbw-p-odds input[aria-invalid=true]{outline:2px solid #e06a56}
+#${OVERLAY_ID} .xbw-p-odds-line{display:grid;grid-template-columns:1fr minmax(78px,28%);align-items:center;gap:6px}
+#${OVERLAY_ID} .xbw-p-odds details{border-block:1px solid var(--xp-card-border);padding:3px 0}
+#${OVERLAY_ID} .xbw-p-odds summary{cursor:pointer;line-height:38px;font-weight:600}
+#${OVERLAY_ID} .xbw-p-odds details .xbw-p-odds-line{margin:7px 0}
+#${OVERLAY_ID} .xbw-p-odds-actions{display:grid;grid-template-columns:1fr 1.3fr;gap:8px}
+#${OVERLAY_ID} .xbw-p-odds-actions button{min-height:40px}
 #${OVERLAY_ID} .xbw-p-settings-panel > .xbw-p-card,#${OVERLAY_ID} .xbw-p-wall-editor.is-desktop-editor{border-radius:19px;gap:12px;padding:15px;flex:none;overflow-wrap:anywhere}
 #${OVERLAY_ID} .xbw-p-settings-panel .xbw-p-sec-head,#${OVERLAY_ID} .is-desktop-editor .xbw-p-sec-head{font-size:15px;line-height:1.5}
 #${OVERLAY_ID} .xbw-p-settings-panel[data-section="appearance"] > .xbw-p-card:not(.xbw-p-wall-editor):not(.xbw-p-device){gap:0}
@@ -4657,6 +4672,7 @@
         items: cloneStarterMoments(cleanWork),
       },
       gacha: {
+        odds: normalizeGachaOdds(),
         seedGroupIndex: hashSeedGroup(currentChatKey()),
         pityCount: 0,
         totalPulls: 0,
@@ -4725,11 +4741,13 @@
         : base.moments,
       gacha: (() => {
         const rawG = raw.gacha && typeof raw.gacha === 'object' ? raw.gacha : {};
-        const hardPityMax = Math.max(0, (Number(GACHA_CONFIG.hardPity) || 20) - 1);
+        // Lowering pity must not erase progress if it is raised again before the next draw.
+        const hardPityMax = GACHA_ODDS_FIELDS.hardPity.max - 1;
         const legacyPity = Math.max(Number(rawG.pity40 || 0), Number(rawG.pity80 || 0));
         const pitySource = Number.isFinite(Number(rawG.pityCount)) ? Number(rawG.pityCount) : legacyPity;
         const rawMs = rawG.milestones && typeof rawG.milestones === 'object' ? rawG.milestones : {};
         return {
+          odds: normalizeGachaOdds(rawG.odds),
           seedGroupIndex: Number.isFinite(Number(rawG.seedGroupIndex))
             ? Math.abs(Math.trunc(Number(rawG.seedGroupIndex))) % SAVE_SEED_GROUPS.length
             : base.gacha.seedGroupIndex,
@@ -6217,12 +6235,71 @@
     };
   }
 
-  function pickWeightedRareBlade(pool, seedGroup, rng = Math.random, wishRoleId = '') {
-    const weighted = pool.map(blade => {
-      let w = Number(blade.weight || 40);
-      if (seedGroup?.bonusElements?.includes(blade.element) && blade.id !== 'XB2-BLADE-KOSMOS-001') {
-        w *= 1.35;
+  // Persist percentages (12 means 12%) alongside the shared pity counter, independently for each chat.
+  const GACHA_ODDS_FIELDS = Object.freeze({
+    ...Object.fromEntries(Object.values(GACHA_POOL_CONFIG).map(pool =>
+      [pool.id, { label: pool.title + '出角率', initial: GACHA_CONFIG.baseCharRate * 100, max: 100 }])),
+    guest_limited_wish: { label: '异域来客定轨直达率', initial: GACHA_CONFIG.wishHitChance * 100, max: 100 },
+    origin_hero_wish: { label: '时空结缘定轨直达率', initial: GACHA_CONFIG.wishHitChance * 100, max: 100 },
+    hardPity: { label: '三池共享保底', initial: GACHA_CONFIG.hardPity, min: 1, max: 999, integer: true },
+    bladeBonusPct: { label: '倾向属性权重加成', initial: 35, max: 999 },
+    ...Object.fromEntries(RARE_BLADE_POOL.map(b =>
+      [b.id, { label: b.name + ' 权重', initial: b.weight, min: 1, max: 9999, integer: true }])),
+  });
+
+  function validOddsValue(field, value) {
+    return Number.isFinite(value) && value >= (field.min ?? 0) && value <= field.max
+      && (field.integer ? Number.isInteger(value) : Number(value.toFixed(2)) === value);
+  }
+
+  function normalizeGachaOdds(source) {
+    return Object.fromEntries(Object.entries(GACHA_ODDS_FIELDS).map(([key, field]) => [
+      key, validOddsValue(field, source?.[key]) ? source[key] : Number(field.initial.toFixed(2)),
+    ]));
+  }
+
+  function getGachaOdds() {
+    if (!phoneSessionIsCurrent(phoneSession)) loadPhoneState();
+    return { ...phoneState.gacha.odds };
+  }
+
+  function setGachaOdds(patch, refresh = true) {
+    const odds = getGachaOdds();
+    if (phoneSession?.pullPending) return { ok: false, error: '正在结算，结束后再保存。' };
+    if (!patch || typeof patch !== 'object' || Array.isArray(patch)) return { ok: false, error: '请提供抽卡设置。' };
+    for (const [key, value] of Object.entries(patch)) {
+      if (!Object.hasOwn(GACHA_ODDS_FIELDS, key)) return { ok: false, error: '未知抽卡设置。' };
+      const field = GACHA_ODDS_FIELDS[key];
+      if (!validOddsValue(field, value)) {
+        const suffix = field.integer ? '的整数' : '的数值，最多两位小数';
+        return { ok: false, key, error: field.label + '请输入 ' + (field.min ?? 0) + ' 到 ' + field.max + ' ' + suffix + '。' };
       }
+      odds[key] = value;
+    }
+    phoneState.gacha.odds = odds;
+    savePhoneState();
+    if (refresh && uiState.open && ['gacha', 'settings'].includes(uiState.activeTab)) renderPhone();
+    return { ok: true, odds: { ...odds } };
+  }
+
+  function resetGachaOdds() {
+    return setGachaOdds(normalizeGachaOdds());
+  }
+
+  function formatOddsPct(value) {
+    if (value > 0 && value < 0.005) return '<0.01%';
+    if (value < 100 && value >= 99.995) return '>99.99%';
+    return Number(value.toFixed(2)) + '%';
+  }
+
+  function rareBladeWeight(blade, seedGroup, odds) {
+    const boosted = blade.id !== 'XB2-BLADE-KOSMOS-001' && seedGroup?.bonusElements?.includes(blade.element);
+    return odds[blade.id] * (boosted ? 1 + odds.bladeBonusPct / 100 : 1);
+  }
+
+  function pickWeightedRareBlade(pool, seedGroup, odds, rng = Math.random, wishRoleId = '') {
+    const weighted = pool.map(blade => {
+      let w = rareBladeWeight(blade, seedGroup, odds);
       if (wishRoleId && blade.id === wishRoleId) {
         w *= 2.5;
       }
@@ -6322,11 +6399,11 @@
     }
 
     g.totalPulls = Math.max(0, Math.trunc(Number(g.totalPulls) || 0)) + 1;
-    const hardPityMax = Math.max(1, Math.trunc(Number(GACHA_CONFIG.hardPity) || 20));
+    const hardPityMax = g.odds.hardPity;
     const curPity = clamp(Math.trunc(Number(g.pityCount) || 0), 0, hardPityMax - 1);
     const nextPity = curPity + 1;
     const hitPity = nextPity >= hardPityMax;
-    const isCharHit = hitPity || rng() < Number(GACHA_CONFIG.baseCharRate);
+    const isCharHit = hitPity || rng() < g.odds[normalizedPool] / 100;
     const seedGroup = SAVE_SEED_GROUPS[g.seedGroupIndex % SAVE_SEED_GROUPS.length] || SAVE_SEED_GROUPS[0];
 
     const recordHistory = item => {
@@ -6383,7 +6460,7 @@
           let picked = unowned[Math.floor(rng() * unowned.length)];
           if (cleanWish) {
             const wished = unowned.find(item => item.id === cleanWish);
-            if (wished && rng() < Number(GACHA_CONFIG.wishHitChance)) picked = wished;
+            if (wished && rng() < g.odds[normalizedPool + '_wish'] / 100) picked = wished;
           }
           const form = resolveGuestFormEntry(picked, picked.defaultFormId) || picked.forms[0];
           const isMultiForm = Array.isArray(picked.forms) && picked.forms.length >= 2;
@@ -6449,7 +6526,7 @@
           if (wishRoleId) {
             const cleanWish = canonicalizeRoleId(wishRoleId) || wishRoleId;
             const wished = available.find(p => p.id === wishRoleId || canonicalizeRoleId(p.id) === cleanWish);
-            if (wished && rng() < Number(GACHA_CONFIG.wishHitChance)) picked = wished;
+            if (wished && rng() < g.odds[normalizedPool + '_wish'] / 100) picked = wished;
           }
           const attrs = resolveHeroProfileAttributes(picked, picked.work || workId);
           if (!Array.isArray(g.ownedHeroIds)) g.ownedHeroIds = [];
@@ -6502,7 +6579,7 @@
         const statRoles = stat?.角色状态 && typeof stat.角色状态 === 'object' ? stat.角色状态 : {};
         const unownedRares = RARE_BLADE_POOL.filter(b => !g.ownedRareIds.includes(b.id) && !statRoles[b.id]);
         if (unownedRares.length > 0) {
-          const chosenRare = pickWeightedRareBlade(unownedRares, seedGroup, rng, wishRoleId);
+          const chosenRare = pickWeightedRareBlade(unownedRares, seedGroup, g.odds, rng, wishRoleId);
           g.ownedRareIds.push(chosenRare.id);
           const isSsr = String(chosenRare.rarity || '').startsWith('SSR');
           result = {
@@ -6635,6 +6712,7 @@
       dupConvCount,
       newCharCount,
       pityCount: g.pityCount,
+      hardPity: g.odds.hardPity,
       results: items,
       mvuPromise: Promise.all([shardPromise, creditPromise]).catch(() => {}),
     };
@@ -17530,7 +17608,17 @@
     if (previewGuest) uiState.gachaGuestPreviewId = previewGuest.id;
     const isGuestPoolSleeping = enabledGuests.length === 0;
     let selectedHeroName = '';
-    const wishTip = '抽中新角色时有 ' + Math.round(GACHA_CONFIG.wishHitChance * 100) + '% 概率改为定轨角色。';
+    const odds = g.odds;
+    const hardPityMax = odds.hardPity;
+    const curPity = g.pityCount;
+    const remaining = Math.max(1, hardPityMax - curPity);
+    const nextPct = remaining === 1 ? 100 : odds[activePool];
+    const wishTip = (count, selected) => {
+      const direct = odds[activePool + '_wish'];
+      if (!selected) return '定轨后，出角时有 ' + direct + '% 直达目标，其余在未拥有角色中均分。';
+      const share = direct + (100 - direct) / count;
+      return '出角时定轨直达 ' + direct + '%，算上随机抽中，下一抽获得目标的概率为 ' + formatOddsPct(share * nextPct / 100) + '。';
+    };
     const previewGuestStatus = previewGuest ? getOpeningGuestStatus(previewGuest.id, stat) : null;
 
     if (activePool === 'guest_limited') {
@@ -17679,7 +17767,7 @@
 
         body.append(artWrap, infoCol);
         showcase.append(body, switcherRow);
-        if (unownedGuests.length) showcase.appendChild(el('div', 'xbw-p-muted', wishTip));
+        if (unownedGuests.length) showcase.appendChild(el('div', 'xbw-p-muted', wishTip(unownedGuests.length, uiState.gachaGuestWishId)));
         scroll.appendChild(showcase);
       }
     } else if (activePool === 'origin_hero') {
@@ -17690,7 +17778,7 @@
       const p3Banner = el('div', 'xbw-p-card');
       p3Banner.append(
         el('div', 'xbw-p-sec-head', `时空结缘池 · 剩余 ${available.length}/${allEligible.length} 位可结缘原著人物`),
-        el('div', 'xbw-p-muted', available.length ? wishTip : '当前没有可结缘的新角色，命中时将折算为信用点。'),
+        el('div', 'xbw-p-muted', available.length ? wishTip(available.length, uiState.gachaWishRoleId) : '当前没有可结缘的新角色，命中时将折算为信用点。'),
       );
       const wishRow = el('div', 'xbw-p-res-wish');
       const query = el('input');
@@ -17765,25 +17853,25 @@
         el('div', 'xbw-p-sec-head', `阿尔斯特 22 稀有异刃池（已拥有 ${ownedRareCount}/${RARE_BLADE_POOL.length}）`),
         el('div', 'xbw-p-muted', '优先抽取未拥有的异刃。全员解锁后，SR 折算 ' + GACHA_CONFIG.dupSrCreditReward + '，SSR 折算 ' + GACHA_CONFIG.dupSsrCreditReward + ' 信用点。'),
       );
+      const weight = b => rareBladeWeight(b, SAVE_SEED_GROUPS[g.seedGroupIndex], odds);
+      const total = RARE_BLADE_POOL.reduce((sum, b) => sum + (hasBlade(b) ? 0 : weight(b)), 0);
       const gallery = el('div', 'xbw-p-res-blades');
       const info = el('div', 'xbw-p-res-blade-info');
       for (const b of RARE_BLADE_POOL) {
         const owned = hasBlade(b);
         const tile = feedButton('查看异刃 ' + b.name, () => {
           for (const other of gallery.querySelectorAll('button')) other.setAttribute('aria-pressed', String(other === tile));
-          info.textContent = b.name + ' · ' + b.rarity + ' · ' + b.element + ' · ' + b.weapon + ' · ' + (owned ? '已拥有' : '未唤醒');
+          info.textContent = b.name + ' · ' + b.rarity + ' · ' + b.element + ' · ' + b.weapon + ' · ' + (owned ? '已拥有' : '下抽 ' + formatOddsPct(nextPct * weight(b) / total));
         }, '', 'xbw-p-res-tile', '');
         tile.append(buildAvatarNode(b.id, b.name, 'is-sm', 'xb2'), el('span', '', (owned ? '✓ ' : '') + b.name));
         gallery.appendChild(tile);
       }
-      info.textContent = '点头像查看属性';
+      info.textContent = '点头像查看属性和下一抽获得概率';
       p1Banner.append(info, gallery);
       scroll.appendChild(p1Banner);
     }
 
     // Core Stage + Currency & Pity Status Bar
-    const hardPityMax = Math.max(1, Math.trunc(Number(GACHA_CONFIG.hardPity) || 20));
-    const curPity = clamp(Math.trunc(Number(g.pityCount) || 0), 0, hardPityMax - 1);
     const stage = el('div', 'xbw-p-gacha-stage');
     const altarUrl = sanitizeAssetUrl(GACHA_UI_ASSETS.altarBg);
     if (altarUrl) {
@@ -17807,13 +17895,14 @@
     curRow.append(
       el('div', 'xbw-p-gacha-shard-pill', `💠 ${GACHA_CONFIG.currency}：${liveShards}`),
       el('div', 'xbw-p-gacha-credit-pill', `◆ ${creditUnit}：${liveCredits.toLocaleString('en-US')}`),
-      el('div', 'xbw-p-gacha-pity-pill', `保底 ${curPity}/${hardPityMax}`),
+      el('div', 'xbw-p-gacha-pity-pill', remaining === 1 ? '下抽保底' : `保底 ${curPity}/${hardPityMax}`),
     );
     stage.appendChild(curRow);
 
     const status = el('div', 'xbw-p-res-status', uiState.gachaAnimating
       ? ['正在校准以太…', '正在寻找共鸣…', '正在确认钱包…'][uiState.gachaSilhouetteStep - 1]
-      : '距保底最多 ' + (hardPityMax - curPity) + ' 抽 · 三池共享');
+      : activePool === 'guest_limited' && isGuestPoolSleeping ? '本池休眠中'
+        : '基础 ' + odds[activePool] + '% · 距保底最多 ' + remaining + ' 抽 · 三池共享');
     stage.appendChild(status);
     const pityBar = el('div', 'xbw-p-pity-bar');
     const pityFill = el('div', 'xbw-p-pity-fill');
@@ -17906,7 +17995,7 @@
 
   function renderPullResults(container, scroll, batch, workId, creditUnit) {
     const session = phoneSession;
-    const hardPityMax = GACHA_CONFIG.hardPity;
+    const hardPityMax = batch.hardPity;
     const summary = el('section', 'xbw-p-res-summary');
     summary.append(el('div', '', GACHA_POOL_CONFIG[batch.poolMode].title + ' · ' + batch.count + ' 抽'),
       el('strong', '', '新增 ' + batch.newCharCount + ' 位同伴　+' + batch.totalCreditReward.toLocaleString('en-US') + ' ' + creditUnit),
@@ -18225,11 +18314,14 @@
     const rulesCard = el('div', 'xbw-p-card is-highlight');
     rulesCard.appendChild(el('div', 'xbw-p-sec-head', '抽卡数值与保底规则一览'));
     [
-      '单抽消耗 ' + GACHA_CONFIG.singleShardCost + ' 枚起源碎片，十连消耗 ' + GACHA_CONFIG.tenShardCost + ' 枚。基础出角率 ' + Math.round(GACHA_CONFIG.baseCharRate * 100) + '%。',
-      '三池共享 ' + GACHA_CONFIG.hardPity + ' 抽硬保底，出角后重新计数。抽中新角色时有 ' + Math.round(GACHA_CONFIG.wishHitChance * 100) + '% 概率改为当前定轨角色。',
+      '单抽消耗 ' + GACHA_CONFIG.singleShardCost + ' 枚起源碎片，十连消耗 ' + GACHA_CONFIG.tenShardCost + ' 枚。',
+      ...Object.keys(GACHA_POOL_CONFIG).map(id => GACHA_POOL_CONFIG[id].title + ' · 基础出角率 ' + g.odds[id] + '%'
+        + (id === 'alrest_blade' ? ' · 倾向加成 ' + g.odds.bladeBonusPct : ' · 定轨直达 ' + g.odds[id + '_wish']) + '%'),
+      '三池共享 ' + g.odds.hardPity + ' 抽硬保底，出角后重新计数。可在设置里的「抽卡」调整本局概率。',
       '未出角返还 ' + GACHA_CONFIG.failCreditReward + ' 信用点。满图鉴时 SR 折算 ' + GACHA_CONFIG.dupSrCreditReward + '，SSR 折算 ' + GACHA_CONFIG.dupSsrCreditReward + ' 信用点。',
       `完成委托可获得碎片。第 2 章起首次推进每章 +10，同伴好感首次到 40、75、90 时分别 +6、+10、+15。已结算 ${summary?.claimedCount || 0} 项里程碑。`,
     ].forEach(line => rulesCard.appendChild(el('div', 'xbw-p-muted', line)));
+    rulesCard.appendChild(feedButton('调整抽卡概率', () => launchPhoneApp('settings', 'odds'), '', 'xbw-p-icon-btn'));
     scroll.appendChild(rulesCard);
 
     const logList = Array.isArray(summary?.autoLog) ? summary.autoLog : [];
@@ -18408,6 +18500,83 @@
     );
     refresh();
     return [desktop, display, ball];
+  }
+
+  function buildGachaOddsCard() {
+    const g = phoneState.gacha;
+    const group = SAVE_SEED_GROUPS[g.seedGroupIndex];
+    const card = el('div', 'xbw-p-card xbw-p-odds');
+    const header = el('div', 'xbw-p-sec-head', '抽卡概率');
+    header.appendChild(el('span', 'xbw-p-pill', '仅当前聊天'));
+    const grid = el('div', 'xbw-p-odds-grid');
+    const message = el('div', 'xbw-p-muted');
+    message.setAttribute('role', 'status');
+    const fields = new Map();
+    const field = key => {
+      const spec = GACHA_ODDS_FIELDS[key];
+      const input = el('input');
+      input.type = 'number';
+      input.inputMode = spec.integer ? 'numeric' : 'decimal';
+      input.min = String(spec.min ?? 0);
+      input.max = String(spec.max);
+      input.step = spec.integer ? '1' : '0.01';
+      input.value = String(g.odds[key]);
+      input.dataset.odds = key;
+      input.setAttribute('aria-label', spec.label);
+      input.addEventListener('input', () => {
+        input.removeAttribute('aria-invalid');
+        message.textContent = '有改动尚未保存。';
+      });
+      fields.set(key, input);
+      return input;
+    };
+    const line = (key, text) => {
+      const row = el('label', 'xbw-p-odds-line');
+      row.append(el('span', '', text), field(key));
+      return row;
+    };
+    grid.append(el('small', '', '卡池'), el('small', '', '出角率 %'), el('small', '', '定轨直达 %'));
+    for (const [key, label] of [['guest_limited', '异域来客'], ['origin_hero', '时空结缘'], ['alrest_blade', '稀有异刃']]) {
+      grid.append(el('strong', '', label), field(key), key === 'alrest_blade' ? el('small', '', '按权重') : field(key + '_wish'));
+    }
+    const weights = el('details');
+    weights.append(el('summary', '', '异刃权重 · ' + group.label),
+      el('div', 'xbw-p-muted', '权重填 1–9999 的整数。出角时只在未拥有的异刃中按权重分配。倾向属性额外加权，KOS-MOS 除外。'),
+      line('bladeBonusPct', '倾向属性加成（%）'));
+    for (const blade of RARE_BLADE_POOL) weights.appendChild(line(blade.id, blade.name + ' · ' + blade.element));
+    const actions = el('div', 'xbw-p-odds-actions');
+    actions.append(
+      feedButton('恢复默认', () => {
+        const defaults = normalizeGachaOdds();
+        for (const [key, input] of fields) {
+          input.value = String(defaults[key]);
+          input.removeAttribute('aria-invalid');
+        }
+        message.textContent = '已填入默认值，保存后生效。';
+      }, '', 'xbw-p-icon-btn'),
+      feedButton('保存概率', () => {
+        const patch = {};
+        for (const [key, input] of fields) {
+          patch[key] = input.value.trim() ? Number(input.value) : NaN;
+          input.removeAttribute('aria-invalid');
+        }
+        const result = setGachaOdds(patch, false);
+        const invalid = fields.get(result.key);
+        if (invalid) {
+          if (weights.contains(invalid)) weights.open = true;
+          invalid.setAttribute('aria-invalid', 'true');
+          invalid.focus();
+        }
+        message.textContent = result.ok ? '已保存，从下一抽开始生效。' : result.error;
+        if (!result.ok) showToast(result.error);
+      }, '', 'xbw-p-icon-btn is-accent'),
+    );
+    card.append(header, grid,
+      el('div', 'xbw-p-muted', '概率填 0–100，最多两位小数。出角时先按定轨直达率选中心愿角色，剩余机会由未拥有的角色均分，包含心愿角色。'),
+      line('hardPity', '三池共享保底（抽）'),
+      el('div', 'xbw-p-muted', '已累计 ' + g.pityCount + ' 抽。可设 1–999 抽，修改保留进度。出角率为 0% 时仍有保底。'),
+      weights, actions, message);
+    return card;
   }
 
   function buildIncomingCard() {
@@ -19475,6 +19644,7 @@
       ['api', '连接', [apiCard]],
       ['preset', '预设', [presetCard]],
       ['sync', '同步', [buildIncomingCard(), syncCard, cloudCard]],
+      ['odds', '抽卡', [buildGachaOddsCard()]],
       ['status', '诊断', [diagCard, devCard]],
     ];
     // Keep unsaved input fields mounted when switching groups.
@@ -21619,6 +21789,9 @@
     syncFloatingBallPosition,
     getRareBladePool: () => RARE_BLADE_POOL,
     GACHA_CONFIG,
+    getGachaOdds,
+    setGachaOdds,
+    resetGachaOdds,
     GACHA_POOL_CONFIG,
     GACHA_UI_ASSETS,
     GUEST_GACHA_ASSETS,

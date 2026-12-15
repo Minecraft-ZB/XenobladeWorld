@@ -968,10 +968,10 @@ async function runTests() {
   const sync0008Src = fs.readFileSync(path.join(ROOT, 'src', 'worldbook', 'system', '0008_小手机与抽卡同步.md'), 'utf8');
 
   // 1. Security & build guardrails + v0.20.3 Centralized GACHA_CONFIG / Zero Legacy Gacha Residue
-  await check('security.zeroInnerHtmlAndBuild0230GachaConfig', () => {
+  await check('security.zeroInnerHtmlAndBuild0231GachaConfig', () => {
     assert.equal(/\.innerHTML\s*=|\.outerHTML\s*=|document\.write\s*\(|\beval\s*\(|new\s+Function\s*\(/.test(phoneSrc), false);
     const sb = createPhoneSandbox();
-    assert.equal(sb.phone.build, '0.23.0');
+    assert.equal(sb.phone.build, '0.23.1');
     const cfg = sb.phone.GACHA_CONFIG;
     assert.ok(cfg && Object.isFrozen(cfg), 'GACHA_CONFIG must be exported and Object.freeze()');
     assert.deepEqual({ ...cfg }, {
@@ -6522,7 +6522,7 @@ async function runTests() {
     p.openPhone('settings');
     const root = sb.doc.getElementById('xbw-phone-overlay');
     const tabs = root.querySelectorAll('.xbw-p-settings-tab');
-    assert.deepEqual(tabs.map(t => t.dataset.section), ['appearance', 'api', 'preset', 'sync', 'status']);
+    assert.deepEqual(tabs.map(t => t.dataset.section), ['appearance', 'api', 'preset', 'sync', 'odds', 'status']);
     const active = () => root.querySelectorAll('.xbw-p-settings-panel').filter(t => !t.hidden).map(t => t.dataset.section);
     assert.deepEqual(active(), ['appearance']);
     tabs[1].click();
@@ -7126,6 +7126,127 @@ async function runTests() {
   });
 
   // 52. v0.20.3 Binary Pity & Math: 20-Pull Hard Pity Guarantee, Reset & Atomic 10-Pull Ledger Settlement
+  await check('v0231.oddsSettingsAtomicSaveResetAndPerChatPersistence', () => {
+    const sb = createPhoneSandbox({ initialPhoneMeta: { gacha: { pityCount: 28, totalPulls: 74 } } });
+    const p = sb.phone;
+    p.openPhone('settings');
+    const root = sb.doc.getElementById('xbw-phone-overlay');
+    root.querySelector('.xbw-p-settings-tab[data-section="odds"]').click();
+    const field = key => root.querySelector('[data-odds="' + key + '"]');
+    const save = () => root.querySelector('[aria-label="保存概率"]').click();
+    assert.equal(root.querySelectorAll('[data-odds]').length, 29);
+    assert.equal(field('guest_limited_wish').value, '55');
+    field('guest_limited').value = '42.37';
+    for (const bad of ['', '-1', '1.001', '101', 'NaN']) {
+      field('alrest_blade').value = bad;
+      save();
+      assert.equal(field('alrest_blade').getAttribute('aria-invalid'), 'true');
+      assert.equal(p.getGachaOdds().guest_limited, 12, 'bad input must not partially save');
+    }
+    field('alrest_blade').value = '0';
+    field('hardPity').value = '12';
+    field('XB2-BLADE-KOSMOS-001').value = '0';
+    save();
+    assert.equal(root.querySelector('.xbw-p-odds details').open, true);
+    field('XB2-BLADE-KOSMOS-001').value = '600';
+    save();
+    const odds = p.getGachaOdds();
+    assert.equal(odds.guest_limited, 42.37);
+    assert.equal(odds.alrest_blade, 0);
+    assert.equal(odds['XB2-BLADE-KOSMOS-001'], 600);
+    assert.equal(odds.hardPity, 12);
+    const copy = createPhoneSandbox({ initialPhoneMeta: sb.ctx.chatMetadata.xbw_phone_state });
+    assert.equal(copy.phone.getGachaOdds().guest_limited, 42.37);
+    assert.equal(copy.phone.getState().gacha.pityCount, 28);
+    assert.equal(copy.phone.setGachaOdds({ hardPity: 40 }).ok, true);
+    copy.phone.openPhone('gacha');
+    assert.equal(copy.phone.getState().gacha.pityCount, 28);
+    const fresh = createPhoneSandbox();
+    assert.equal(fresh.phone.getGachaOdds().guest_limited, 12);
+    root.querySelector('[aria-label="恢复默认"]').click();
+    assert.equal(p.getGachaOdds().guest_limited, 42.37);
+    save();
+    assert.equal(JSON.stringify(p.getGachaOdds()), JSON.stringify(fresh.phone.getGachaOdds()));
+    assert.equal(p.getState().gacha.totalPulls, 74);
+    assert.equal(p.getState().gacha.pityCount, 28);
+    for (const s of [sb, copy, fresh]) s.phone.destroy();
+  });
+
+  await check('v0231.oddsApiGuardAndDamagedSaveRecovery', () => {
+    const p = createPhoneSandbox({ initialPhoneMeta: { gacha: { odds: {
+      guest_limited: -2, origin_hero: 0, alrest_blade: '100', hardPity: 1.1, bogus: 9,
+    } } } }).phone;
+    const odds = p.getGachaOdds();
+    assert.equal(odds.guest_limited, 12);
+    assert.equal(odds.origin_hero, 0);
+    assert.equal(odds.alrest_blade, 12);
+    assert.equal(odds.hardPity, 20);
+    assert.equal(odds.bogus, undefined);
+    odds.origin_hero = 33;
+    for (const change of [{ hardPity: 0 }, { hardPity: 1000 }, { hardPity: 1.1 }, { guest_limited_wish: Infinity },
+      { origin_hero_wish: -2 }, { bladeBonusPct: -1 }, { totalPulls: 0 }, { constructor: 2 }, { guest_limited: null }]) {
+      assert.equal(p.setGachaOdds({ origin_hero: 55, ...change }).ok, false);
+      assert.equal(p.getGachaOdds().origin_hero, 0);
+    }
+    const result = p.setGachaOdds({ hardPity: 999, guest_limited: 0.01 });
+    result.odds.hardPity = 1;
+    assert.equal(p.getGachaOdds().hardPity, 999);
+    assert.equal(p.resetGachaOdds().odds.hardPity, 20);
+    p.destroy();
+  });
+
+  await check('v0231.independentPoolsDirectWishAndWeightedBlade', () => {
+    const sb = createPhoneSandbox({ profiles: [
+      { id: 'XB1-CHAR-SHULK-001', name: '修尔克', work: 'xb1' },
+      { id: 'XB3-CHAR-NOAH-001', name: '诺亚', work: 'xb3' },
+    ] });
+    const p = sb.phone;
+    const top = 'XB2-BLADE-KOSMOS-001';
+    const pull = (poolMode, wishRoleId, roll) => p.rollSingleResonance({
+      poolMode, wishRoleId, rng: () => roll, skipShardCharge: true, skipCreditReward: true,
+    }).result;
+    assert.equal(p.setGachaOdds({ guest_limited: 100, origin_hero: 0, alrest_blade: 100,
+      guest_limited_wish: 100, origin_hero_wish: 0, [top]: 9999, bladeBonusPct: 0 }).ok, true);
+    assert.equal(pull('origin_hero', '', 0).isCreditReward, true);
+    assert.equal(pull('guest_limited', 'GUEST-CHAR-MIKOTO-001', 0.9999).id, 'GUEST-CHAR-MIKOTO-001');
+    assert.equal(pull('alrest_blade', '', 0.75).id, top);
+    assert.notEqual(pull('alrest_blade', '', 0).id, top);
+    const candidates = p.getOriginHeroPoolCandidates().available;
+    assert.ok(candidates.length >= 2);
+    p.setGachaOdds({ origin_hero: 100 });
+    assert.equal(pull('origin_hero', candidates[0].id, 0.999).id, candidates.at(-1).id);
+    p.setGachaOdds({ origin_hero_wish: 100 });
+    assert.equal(pull('origin_hero', candidates[0].id, 0.999).id, candidates[0].id);
+    p.destroy();
+  });
+
+  await check('v0231.customPityCrossPoolBatchAndWallet', async () => {
+    const sb = createPhoneSandbox({ initialPhoneMeta: { gacha: { pityCount: 14 } } });
+    const p = sb.phone;
+    sb.ctx.chatMetadata.variables = { stat_data: sb.statData };
+    sb.statData.持有.硬通货.起源碎片 = 50;
+    p.syncInventoryFromMvu();
+    p.setGachaOdds({ guest_limited: 0, alrest_blade: 0, hardPity: 3 });
+    const hit = p.rollSingleResonance({ poolMode: 'guest_limited', rng: () => 0.99 });
+    await hit.mvuPromise;
+    assert.equal(hit.pityTriggered, true);
+    const money = sb.statData.持有.金钱;
+    const batch = p.rollResonanceBatch({ count: 10, poolMode: 'alrest_blade', rng: () => 0 });
+    await batch.mvuPromise;
+    assert.equal(batch.hardPity, 3);
+    assert.equal(batch.newCharCount, 3);
+    assert.equal(batch.pityCount, 1);
+    assert.equal(sb.statData.持有.硬通货.起源碎片, 39);
+    assert.equal(sb.statData.持有.金钱, money + 7 * 200);
+    p.openPhone('gacha');
+    const root = sb.doc.getElementById('xbw-phone-overlay');
+    root.querySelector('[data-subtab="history"]').click();
+    assert.ok(root.textContent.includes('3 抽硬保底'));
+    root.querySelector('[aria-label="调整抽卡概率"]').click();
+    assert.equal(root.querySelector('.xbw-p-settings-tab[data-section="odds"]').getAttribute('aria-pressed'), 'true');
+    p.destroy();
+  });
+
   await check('v0203.hardPity20GuaranteeResetAndAtomicTenPullLedger', async () => {
     const sb = createPhoneSandbox();
     sb.ctx.chatMetadata.variables = { stat_data: sb.statData };
@@ -7732,7 +7853,7 @@ async function runTests() {
     sb.phone.destroy();
   });
 
-  console.log(`\nALL ${results.length} PHONE & GACHA V0.23.0 TESTS PASSED.`);
+  console.log(`\nALL ${results.length} PHONE & GACHA V0.23.1 TESTS PASSED.`);
 }
 
 runTests().catch(err => {
