@@ -3,7 +3,7 @@
 ## 当前交接 · v0.23.1 · 2026-12-16
 
 - 新卡 [PNG](dist/XenobladeWorld-v0.23.1.png) 为 17,178,541 字节，SHA-256 为 `77c191d14dd71d2cd1325a99c803613be2a00d7646fa4b368c95d54ea869fd18`。配套 [JSON](dist/XenobladeWorld-v0.23.1.json) 为 6,298,379 字节，SHA-256 为 `8ca93cce7c740950ba71b12927855754c8d23ea4646d565b17eadfacba75b4c2`。
-- 本次获授权提交并推送 GitHub main，先把此前未提交的 v0.21.1 至 v0.23.0 累积成果单独归档为 `90ac780`，再提交本版。推送包含此前本地领先的 15 个提交。按仓库规则 dist 仅保留在本机，不打标签、不发 Release。未改正式酒馆。
+- 2026-12-16 已将本地积累的 17 个提交推送至 main，卡包源码对应 `14210f4`。2026-12-17 作者授权同步 README 并发布 [v0.23.1 正式版](https://github.com/Minecraft-ZB/XenobladeWorld/releases/tag/v0.23.1)，仅附 [角色卡 PNG](https://github.com/Minecraft-ZB/XenobladeWorld/releases/download/v0.23.1/XenobladeWorld-v0.23.1.png)。从 Git 跟踪文件独立构建的 PNG 与上面记录的成品逐字节一致。未改角色卡源码或正式酒馆。
 - 新增「小手机 → 设置 → 抽卡」。同调的「记录 → 调整抽卡概率」也可进入。三池出角率、来客和时空结缘的定轨直达率可分别填 0–100，最多两位小数。共享保底 1–999 抽。展开「异刃权重」可改倾向属性加成及 22 位异刃各自的基础权重。点击「保存概率」从下一抽起生效。「恢复默认」仅回填，仍需保存。无效值整批拒绝，结算中禁止改概率。
 - 保存在当前聊天的 `xbw_phone_state.gacha.odds`。Schema 保持 3，旧聊天逐项补默认值。默认出角 12%、定轨直达 55%、20 抽保底。调低保底不丢进度，已满足条件时下抽保底。基础概率设 0% 时保底仍有效。定轨未直达时仍在未拥有角色中均分，因而 0% 直达仍可能抽中。卡池显示下抽获得所定角色或选中异刃的实际概率。异刃权重 1–9999，默认倾向额外加 35%，KOS-MOS 不吃倾向加成。满池折算、休眠条件、碎片消耗与信用点规则沿用原版。
 - 脚本可用 `__XBW_PHONE__.getGachaOdds()` 读取副本，`__XBW_PHONE__.setGachaOdds({ guest_limited: 25, origin_hero_wish: 80, hardPity: 30 })` 修改部分字段，`__XBW_PHONE__.resetGachaOdds()` 直接恢复默认。返回值的 ok 表示写入请求是否通过。按百分数填写，例如 25 表示 25%。字段另有 origin_hero、alrest_blade、guest_limited_wish、bladeBonusPct 和各异刃编号。
