@@ -11,8 +11,8 @@
   - 大小：`17,407,133` 字节 ｜ SHA-256：`56B83A8B750FBF6493E8313722B01B07A03308D528F0C886B74D2D82EFF46D35`
 - **当前版本 `v0.23.3` 构建产物（`npm run build` 实测退出码 0，独立回读自检通过）**：
   - `dist/XenobladeWorld-v0.23.3.json`：`5,938,795` 字节 ｜ SHA-256：`1A8C2B7B1327D92EE34FC40FC9ED6918AABC9D76E24FBD9F2A9C6DA9A13EE130`
-  - `dist/XenobladeWorld-v0.23.3.png`：`17,407,989` 字节 ｜ 31/31 PNG chunk CRC32 通过、`chara === ccv3 === dist JSON` ｜ SHA-256：`955C50A1B7F648631C2E8FE101F35CD7E05763A11F5F91E06CA86002F179130A`
-- **仓库独立构建封面壳**：`src/card/cover.png`（`1,571,162` 字节，29 chunks CRC32 全通过，零 `chara`/`ccv3` 负载，已纳入仓库确保 `git clone` 后 `npm run build` 开箱可用）
+  - `dist/XenobladeWorld-v0.23.3.png`：`17,316,707` 字节 ｜ 30/30 PNG chunk CRC32 通过、`chara === ccv3 === dist JSON` ｜ SHA-256：`23B905D1771374367704C35415EBDE6C4C8DBCD86619463D7013A9B5B8ABF41A`
+- **仓库独立构建封面壳**：`src/card/cover.png`（已更换为焰持火夜景立绘，`833×1000` 24-bit RGB 无损 PNG，`1,479,880` 字节，28 chunks CRC32 全通过，SHA-256 `1567F5EA3AF8F18E2A19C72A6A2A2F96E5C992AC0783C3E810942D5C7865ACBE`，零 `chara`/`ccv3` 负载，已纳入仓库确保 `git clone` 后 `npm run build` 开箱可用）
 
 ## 本轮改动与交叉验证闭环摘要
 1. **版本号继承递增（`0.23.2` → `0.23.3`）**：同步更新 `package.json`、`src/card/card.json`（`character_version`）、`[InitVar]`、`公共函数`、`01_xbw_opening.js`、`02_xbw_console.js`、`03_zod_schema.js`、`04_xbw_phone.js` 及 `tools/build.mjs` 自动版本命名输出。
