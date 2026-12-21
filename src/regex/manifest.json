@@ -1,0 +1,261 @@
+{
+  "schemaVersion": 1,
+  "itemKeyOrder": [
+    "id",
+    "scriptName",
+    "findRegex",
+    "replaceString",
+    "trimStrings",
+    "placement",
+    "disabled",
+    "markdownOnly",
+    "promptOnly",
+    "runOnEdit",
+    "substituteRegex",
+    "minDepth",
+    "maxDepth"
+  ],
+  "scripts": [
+    {
+      "id": "b5f2606f-69cc-4a6a-8ebb-bd8a3b7f671f",
+      "scriptName": "对AI隐藏状态栏",
+      "findRegex": "<StatusPlaceHolderImpl/>",
+      "replaceString": "",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": false,
+      "promptOnly": true,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "ce6da13c-4e35-4057-8964-3192b7903acc",
+      "scriptName": "状态栏界面",
+      "findRegex": "<StatusPlaceHolderImpl/>",
+      "replaceStringFile": "ui/regex/01_status_bar.html",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "aa12731a-97c4-4450-ac2f-0bfe1d6a4f64",
+      "scriptName": "对AI隐藏变量更新",
+      "findRegex": "/<(update(?:variable)?)>(?:(?!.*<\\/\\1>)(?:(?!<\\1>).)*$|(?:(?!<\\1>).)*<\\/\\1?>)/gsi",
+      "replaceString": "",
+      "trimStrings": [],
+      "placement": [
+        1,
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": false,
+      "promptOnly": true,
+      "runOnEdit": false,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "b9d5f25b-a9d0-41bf-8a69-602d64bbde22",
+      "scriptName": "变量更新中美化",
+      "findRegex": "/<(update(?:variable)?)>(?!.*<\\/\\1>)\\s*((?:(?!<\\1>).)*)\\s*$/gsi",
+      "replaceStringFile": "ui/regex/03_var_updating.html",
+      "trimStrings": [],
+      "placement": [
+        1,
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": false,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "92d49340-fe5e-4929-871f-43d110e5ec76",
+      "scriptName": "变量更新美化",
+      "findRegex": "/<(update(?:variable)?)>\\s*((?:(?!<\\1>).)*)\\s*<\\/\\1>/gsi",
+      "replaceStringFile": "ui/regex/04_var_updated.html",
+      "trimStrings": [],
+      "placement": [
+        1,
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": false,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "6c19dca4-9d83-4a03-bf7d-24a350c71001",
+      "scriptName": "对AI隐藏开局界面",
+      "findRegex": "<div id=\"xbw-opening-shell\">[\\s\\S]*?<\\/div>",
+      "replaceString": "",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": false,
+      "promptOnly": true,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "4da3d3a1-d085-46ac-b03b-829bb4aebef9",
+      "scriptName": "[演出]伴侣私语与蒙纳多微章",
+      "findRegex": "/<(?<tag>aegis_whisper|monado_vision)(?=(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*?\\s+speaker\\s*=\\s*(?:(?<qs>[\"'])(?<speaker>(?:(?!\\k<qs>)[^<>])*)\\k<qs>|“(?<speaker2>[^”<>]*)”)|(?!(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*?\\s+speaker\\s*=))(?=(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*?\\s+mood\\s*=\\s*(?:(?<qm>[\"'])(?<mood>(?:(?!\\k<qm>)[^<>])*)\\k<qm>|“(?<mood2>[^”<>]*)”)|(?!(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*?\\s+mood\\s*=))(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*\\s*>\\s*(?<body>\\S[\\s\\S]{0,1999}?)\\s*<\\/\\k<tag>\\s*>/gi",
+      "replaceStringFile": "ui/regex/06_whisper_vision.html",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "9051eff6-5241-4366-8973-0eac96d6b948",
+      "scriptName": "[不发送]对AI隐藏过往楼层选项与控制标签",
+      "findRegex": "/[ \\t]*<(xbw_options|selection|aegis_whisper|monado_vision|xbw_bounty_done|xbw_forum_seed)\\b(?:\"[^\"\\r\\n]*\"|'[^'\\r\\n]*'|[^'\">\\r\\n])*?(?:\\/>|>[\\s\\S]{0,8000}?<\\/\\1\\s*>)[ \\t]*(?:\\r?\\n)?/gi",
+      "replaceString": "",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": false,
+      "promptOnly": true,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": 1,
+      "maxDepth": null
+    },
+    {
+      "id": "18c6b008-b410-4bca-a1e2-8151c9b17d65",
+      "scriptName": "[演出]诺彭商会委托达成勋带",
+      "findRegex": "/<xbw_bounty_done(?=(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*?\\s+id\\s*=\\s*(?:(?<qi>[\"'])(?<id>(?:(?!\\k<qi>)[^<>])*)\\k<qi>|“(?<id2>[^”<>]*)”)|(?!(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*?\\s+id\\s*=))(?=(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*?\\s+title\\s*=\\s*(?:(?<qt>[\"'])(?<title>(?:(?!\\k<qt>)[^<>])*)\\k<qt>|“(?<title2>[^”<>]*)”)|(?!(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*?\\s+title\\s*=))(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*\\s*(?:\\/>|>(?:[\\s\\S]{0,400}?)<\\/xbw_bounty_done\\s*>)/gi",
+      "replaceStringFile": "ui/regex/08_bounty_ribbon.html",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "6e8292de-9308-4946-9640-94de51d4138f",
+      "scriptName": "[清理]远楼层开场面板自净",
+      "findRegex": "/[ \\t]*<div\\b(?:\"[^\"]*\"|'[^']*'|[^'\">])*\\bid\\s*=\\s*([\"'])xbw-opening-shell\\1(?:\"[^\"]*\"|'[^']*'|[^'\">])*>[\\s\\S]*?<\\/div\\s*>[ \\t]*(?:\\r?\\n)*/gi",
+      "replaceString": "",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": 2,
+      "maxDepth": null
+    },
+    {
+      "id": "3e3e96f8-9e97-4ac4-b220-22d031fc6540",
+      "scriptName": "[插图]纯CSS可折叠内嵌CG图卡",
+      "findRegex": "/<xbw_cg(?=(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*?\\s+title\\s*=\\s*(?:(?<qt>[\"'])(?<title>(?:(?!\\k<qt>)[^<>])*)\\k<qt>|“(?<title2>[^”<>]*)”)|(?!(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*?\\s+title\\s*=))(?:\\s+[\\w:-]+\\s*=\\s*(?:\"[^\"<>]*\"|'[^'<>]*'|“[^”<>]*”))*\\s*>\\s*(?<body>\\S[\\s\\S]{0,4000}?)\\s*<\\/xbw_cg\\s*>/gi",
+      "replaceStringFile": "ui/regex/10_cg_card.html",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "0b72e8c0-8b04-49b1-b69c-76f6a8ce3dfa",
+      "scriptName": "[杀八股]清理AI高频套话修饰（默认关闭）",
+      "findRegex": "/(<UpdateVariable\\b[^>]*>[\\s\\S]*?(?:<\\/UpdateVariable\\s*>|$)|<update\\b[^>]*>[\\s\\S]*?(?:<\\/update\\s*>|$)|<div\\b[^>]*class\\s*=\\s*[\"'][^\"']*xbw-status-root[^\"']*[\"'][^>]*>[\\s\\S]*?<\\/nav\\s*>\\s*<\\/div\\s*>|<div\\b[^>]*class\\s*=\\s*[\"'][^\"']*(?:xbw-whisper-head|xbw-cg-head)[^\"']*[\"'][^>]*>[\\s\\S]*?<\\/div\\s*>|<strong\\b[^>]*class\\s*=\\s*[\"'][^\"']*xbw-bounty-title[^\"']*[\"'][^>]*>[\\s\\S]*?<\\/strong\\s*>|<div\\b[^>]*class\\s*=\\s*[\"'][^\"']*xbw-bounty-ribbon[^\"']*[\"'][^>]*>[\\s\\S]*?<\\/span\\s*>\\s*<\\/div\\s*>|<details\\b[^>]*class\\s*=\\s*[\"'][^\"']*(?:loading-details|thinking-description)[^\"']*[\"'][^>]*>[\\s\\S]*?<\\/details\\s*>|<style\\b[^>]*>[\\s\\S]*?<\\/style\\s*>|<script\\b[^>]*>[\\s\\S]*?<\\/script\\s*>|<mvu变量(?:上一轮次)?修改日志(?=\\s|>|$)[^>]*>[\\s\\S]*?(?:<\\/mvu变量(?:上一轮次)?修改日志\\s*>|$)|mvu变量(?:上一轮次)?修改日志[^\\r\\n]*|<status_current_variables\\b[^>]*>[\\s\\S]*?(?:<\\/status_current_variables\\s*>|$)|<StatusPlaceHolderImpl\\s*\\/?>|<(?:xbw_msg|xbw_log|xbw_forum_seed|xbw_bounty_done|selection)\\b[^>]*?(?:\\/>|>[\\s\\S]*?<\\/(?:xbw_msg|xbw_log|xbw_forum_seed|xbw_bounty_done|selection)\\s*>)|```[\\s\\S]*?(?:```|$)|~~~[\\s\\S]*?(?:~~~|$)|`[^`\\r\\n]+`|<!--[\\s\\S]*?-->|<\\/?[a-zA-Z_\\u4e00-\\u9fa5][a-zA-Z0-9_:.\\-\\u4e00-\\u9fa5]*(?:\\s+(?:\"[^\"]*\"|'[^']*'|[^\"'<>\\r\\n])*)?\\/?>)|(?:(?:^|(?<=[。！？；\\n]))[ \\t]*(?:(?:周围的|四周的)?(?:空气|时间)仿佛(?:在这一[刻瞬]|瞬间|忽然|彻底)?(?:凝固|静止|停滞)(?:了)?|(?:他|她)?(?:推了推(?:鼻梁上)?不存在的眼镜|理智的弦(?:仿佛|似乎)?(?:彻底)?(?:崩断|断了)|防线彻底崩塌|理智彻底崩塌)|嘴角(?:勾起|扬起|浮现)(?:一抹|一丝)[^，。；？！\\n]{0,10}弧度|指(?:尖|节)(?:微微)?(?:泛白|发白))(?:[ \\t]*[，,、][ \\t]*(?:(?:周围的|四周的)?(?:空气|时间)仿佛(?:在这一[刻瞬]|瞬间|忽然|彻底)?(?:凝固|静止|停滞)(?:了)?|(?:他|她)?(?:推了推(?:鼻梁上)?不存在的眼镜|理智的弦(?:仿佛|似乎)?(?:彻底)?(?:崩断|断了)|防线彻底崩塌|理智彻底崩塌)|嘴角(?:勾起|扬起|浮现)(?:一抹|一丝)[^，。；？！\\n]{0,10}弧度|指(?:尖|节)(?:微微)?(?:泛白|发白)))*[，,。；]?[ \\t]*|[，,、][ \\t]*(?:(?:周围的|四周的)?(?:空气|时间)仿佛(?:在这一[刻瞬]|瞬间|忽然|彻底)?(?:凝固|静止|停滞)(?:了)?|(?:他|她)?(?:推了推(?:鼻梁上)?不存在的眼镜|理智的弦(?:仿佛|似乎)?(?:彻底)?(?:崩断|断了)|防线彻底崩塌|理智彻底崩塌)|嘴角(?:勾起|扬起|浮现)(?:一抹|一丝)[^，。；？！\\n]{0,10}弧度|指(?:尖|节)(?:微微)?(?:泛白|发白))(?:[ \\t]*[，,、][ \\t]*(?:(?:周围的|四周的)?(?:空气|时间)仿佛(?:在这一[刻瞬]|瞬间|忽然|彻底)?(?:凝固|静止|停滞)(?:了)?|(?:他|她)?(?:推了推(?:鼻梁上)?不存在的眼镜|理智的弦(?:仿佛|似乎)?(?:彻底)?(?:崩断|断了)|防线彻底崩塌|理智彻底崩塌)|嘴角(?:勾起|扬起|浮现)(?:一抹|一丝)[^，。；？！\\n]{0,10}弧度|指(?:尖|节)(?:微微)?(?:泛白|发白)))*(?=[，,。；？！\\n]|$)|(?:微不可察|几不可察|几不可查|不易察觉|难以察觉|几不可闻|不由自主|鬼使神差|生理性|不受控制)(?:地\\s*|的|之)|(?:不容置疑|不容抗拒|不容拒绝|不容错辨|毫无征兆)地\\s*|(?:仿佛|好像|好似|如同|犹如|宛如|宛若)(?:一只|一头|一个)?(?:提线木偶|手术刀|精密的机器人)(?:一般|一样|似的|般)?(?:地\\s*|的)?|(?:提线木偶般|手术刀般|机器人般|鬼魅般|野兽般|惩罚性)(?:地\\s*|的)?|(?:难以言喻|若有若无|刻进骨血|揉入骨血|深入骨髓)(?:地\\s*|的|之)?|(?:细若蚊呐|低不可闻)地\\s*)/gi",
+      "replaceString": "$1",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": true,
+      "markdownOnly": true,
+      "promptOnly": true,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": 6
+    },
+    {
+      "id": "ee65fd74-5c40-4d0c-8ad2-5ef774eac4c0",
+      "scriptName": "[隐藏]前台隐藏见闻坛联动标签",
+      "findRegex": "/[ \\t]*<xbw_forum_seed\\b(?:\"[^\"]*\"|'[^']*'|[^'\">])*?(?:\\/>|>[\\s\\S]*?<\\/xbw_forum_seed\\s*>)[ \\t]*(?:\\r?\\n)?/gi",
+      "replaceString": "",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    },
+    {
+      "id": "d439e0c5-6ce4-454c-a630-160df92e8196",
+      "scriptName": "[演出]快捷行动选项默认折叠胶囊",
+      "findRegex": "/<(?<tag>xbw_options|selection)\\b(?:\"[^\"\\r\\n]*\"|'[^'\\r\\n]*'|[^\"'>\\r\\n])*>\\s*(?<body>\\S[\\s\\S]{0,3999}?)\\s*<\\/\\k<tag>\\s*>/gi",
+      "replaceStringFile": "ui/regex/13_quick_options.html",
+      "trimStrings": [],
+      "placement": [
+        2
+      ],
+      "disabled": false,
+      "markdownOnly": true,
+      "promptOnly": false,
+      "runOnEdit": true,
+      "substituteRegex": 0,
+      "minDepth": null,
+      "maxDepth": null
+    }
+  ]
+}

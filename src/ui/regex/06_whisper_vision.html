@@ -1,0 +1,44 @@
+<div class="xbw-whisper-wrap" data-xbw-whisper="$<tag>">
+  <input type="checkbox" class="xbw-whisper-cb" aria-label="展开或收起伴侣私语">
+  <span class="xbw-whisper-badge" aria-hidden="true"><span class="xbw-whisper-gem"></span></span>
+  <div class="xbw-whisper-bubble">
+    <div class="xbw-whisper-head">
+      <span class="xbw-whisper-kind"></span>
+      <span class="xbw-whisper-speaker">$<speaker>$<speaker2></span>
+      <span class="xbw-whisper-mood">$<mood>$<mood2></span>
+    </div>
+    <div class="xbw-whisper-body">$<body></div>
+  </div>
+</div>
+<style>
+.xbw-whisper-wrap{position:relative;display:flex;flex-direction:column;align-items:flex-end;margin:8px 0 6px;min-height:22px;font:13px/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;color:#f2f4f8;box-sizing:border-box}
+.xbw-whisper-wrap *{box-sizing:border-box}
+.xbw-whisper-cb{appearance:none;-webkit-appearance:none;position:absolute;top:0;right:0;width:22px;height:22px;margin:0;padding:0;border:0;opacity:0;cursor:pointer;z-index:3}
+.xbw-whisper-badge{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;border:1px solid rgba(62,224,181,.58);background:radial-gradient(circle at 50% 45%,rgba(62,224,181,.26),rgba(13,16,28,.95) 74%);box-shadow:0 0 10px rgba(62,224,181,.36),inset 0 0 6px rgba(34,211,238,.25);transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+.xbw-whisper-gem{display:block;width:10px;height:14px;background:linear-gradient(135deg,#6ee7b7,#22d3ee);clip-path:polygon(50% 0%,96% 50%,50% 100%,4% 50%);filter:drop-shadow(0 0 4px rgba(62,224,181,.8));transition:transform .22s ease}
+.xbw-whisper-wrap[data-xbw-whisper="monado_vision"] .xbw-whisper-badge{border-color:rgba(251,113,133,.66);background:radial-gradient(circle at 50% 50%,rgba(56,189,248,.24),rgba(24,11,19,.95) 76%);box-shadow:0 0 10px rgba(251,113,133,.38),inset 0 0 6px rgba(56,189,248,.3)}
+.xbw-whisper-wrap[data-xbw-whisper="monado_vision"] .xbw-whisper-gem{width:12px;height:12px;clip-path:none;border-radius:50%;border:2px solid #fb7185;background:radial-gradient(circle,#38bdf8 0%,rgba(56,189,248,.18) 65%,transparent 100%);filter:drop-shadow(0 0 4px rgba(56,189,248,.75))}
+@media (hover:hover){.xbw-whisper-cb:hover + .xbw-whisper-badge{transform:scale(1.1);box-shadow:0 0 14px rgba(62,224,181,.55),inset 0 0 8px rgba(34,211,238,.36)}.xbw-whisper-wrap[data-xbw-whisper="monado_vision"] .xbw-whisper-cb:hover + .xbw-whisper-badge{box-shadow:0 0 14px rgba(251,113,133,.58),inset 0 0 8px rgba(56,189,248,.4)}}
+.xbw-whisper-cb:focus-visible + .xbw-whisper-badge{outline:2px solid #3ee0b5;outline-offset:2px}
+.xbw-whisper-cb:checked + .xbw-whisper-badge{border-color:#6ee7b7;box-shadow:0 0 16px rgba(62,224,181,.65),inset 0 0 8px rgba(34,211,238,.45)}
+.xbw-whisper-cb:checked + .xbw-whisper-badge .xbw-whisper-gem{transform:scale(1.12)}
+.xbw-whisper-wrap[data-xbw-whisper="monado_vision"] .xbw-whisper-cb:checked + .xbw-whisper-badge{border-color:#fda4af;box-shadow:0 0 16px rgba(251,113,133,.66),inset 0 0 8px rgba(56,189,248,.45)}
+.xbw-whisper-bubble{display:none;position:relative;width:100%;max-width:min(100%,560px);margin-top:8px;padding:11px 14px;border:1px solid rgba(62,224,181,.35);border-left:3px solid #3ee0b5;border-radius:10px;background:linear-gradient(160deg,rgba(17,20,31,.96),rgba(11,13,22,.98));box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 18px rgba(62,224,181,.12);text-align:left}
+.xbw-whisper-wrap[data-xbw-whisper="monado_vision"] .xbw-whisper-bubble{border-color:rgba(251,113,133,.4);border-left-color:#fb7185;box-shadow:0 10px 26px rgba(0,0,0,.42),0 0 18px rgba(56,189,248,.14)}
+.xbw-whisper-cb:checked ~ .xbw-whisper-bubble{display:block;animation:xbwWhisperReveal .22s ease-out}
+.xbw-whisper-head{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:6px;padding-bottom:5px;border-bottom:1px solid rgba(255,255,255,.08)}
+.xbw-whisper-kind{display:inline-flex;align-items:center;padding:1px 7px;border-radius:999px;border:1px solid rgba(62,224,181,.45);background:rgba(16,42,40,.72);color:#6ee7b7;font-size:10px;font-weight:700;letter-spacing:.4px}
+.xbw-whisper-kind::before{content:"核心私语"}
+.xbw-whisper-wrap[data-xbw-whisper="monado_vision"] .xbw-whisper-kind{border-color:rgba(251,113,133,.5);background:rgba(49,17,30,.75);color:#fda4af}
+.xbw-whisper-wrap[data-xbw-whisper="monado_vision"] .xbw-whisper-kind::before{content:"蒙纳多预知"}
+.xbw-whisper-speaker{font-size:12.5px;font-weight:700;color:#f1effa}
+.xbw-whisper-speaker:empty::before{content:"同行伙伴"}
+.xbw-whisper-wrap[data-xbw-whisper="monado_vision"] .xbw-whisper-speaker:empty::before{content:"命运预兆"}
+.xbw-whisper-mood{padding:1px 7px;border-radius:999px;border:1px solid rgba(192,132,252,.35);background:rgba(36,24,52,.72);color:#e9d5ff;font-size:11px;line-height:1.4}
+.xbw-whisper-mood:empty{display:none}
+.xbw-whisper-body{color:#e2e8f0;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+@keyframes xbwWhisperReveal{from{opacity:0;transform:translateY(-4px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media (hover:none) and (pointer:coarse){.xbw-whisper-cb{width:38px;height:38px;top:-8px;right:-8px}}
+@media (max-width:440px){.xbw-whisper-bubble{padding:10px 12px;border-radius:8px}}
+@media (prefers-reduced-motion:reduce){.xbw-whisper-badge,.xbw-whisper-gem,.xbw-whisper-cb:checked ~ .xbw-whisper-bubble{animation:none!important;transition:none!important}}
+</style>

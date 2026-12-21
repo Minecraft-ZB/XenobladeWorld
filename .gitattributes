@@ -1,0 +1,4 @@
+* text=auto eol=lf
+src/card/description.md text eol=crlf
+src/card/first_mes.html text eol=crlf
+*.png binary

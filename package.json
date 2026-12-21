@@ -1,0 +1,14 @@
+{
+  "name": "xenoblade-world-card",
+  "version": "0.23.3",
+  "private": true,
+  "type": "module",
+  "description": "XenobladeWorld SillyTavern character card lossless build and round-trip verification pipeline",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "verify": "node tools/verify-roundtrip.mjs"
+  }
+}

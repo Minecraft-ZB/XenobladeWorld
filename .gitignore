@@ -1,0 +1,11 @@
+# Build outputs, temp sandboxes & large binary baseline
+dist/
+.sandbox/
+baseline/*.png
+node_modules/
+.env
+.env.*
+!.env.example
+*.log
+Thumbs.db
+Desktop.ini
