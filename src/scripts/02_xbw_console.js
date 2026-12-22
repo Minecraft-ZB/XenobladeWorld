@@ -1268,18 +1268,19 @@
   });
   const TYREA_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://pic.91qubaobao.com/i/ZzTa6p870yYU.webp',
+      'https://static.wikia.nocookie.net/xenoblade/images/0/05/DE_Tyrea.png/revision/latest/scale-to-width-down/1000?cb=20241026191621',
     ]),
     avatars: Object.freeze([
-      'https://pic.91qubaobao.com/i/u3us64XqfpOW.webp',
+      'https://static.wikia.nocookie.net/xenoblade/images/c/c5/DE_Tyrea_Portrait.png/revision/latest?cb=20201025094341',
     ]),
   });
   const MATTHEW_VISUAL_ASSETS = Object.freeze({
     portraits: Object.freeze([
-      'https://pic.91qubaobao.com/i/vYP5Ty7NJUK2.webp',
+      'https://static.wikia.nocookie.net/xenoblade/images/9/91/XC3FR_Matthew.png/revision/latest?cb=20230425003222',
     ]),
     avatars: Object.freeze([
-      'https://pic.91qubaobao.com/i/6yNHrzrWjI34.webp',
+      'https://static.wikia.nocookie.net/xenoblade/images/0/06/NSO_Matthew_Character_Icon.png/revision/latest?cb=20250130032939',
+      'https://static.wikia.nocookie.net/xenoblade/images/6/69/XC3FR_Matthew_crop.png/revision/latest?cb=20250714181022',
     ]),
   });
   const NIKOL_VISUAL_ASSETS = Object.freeze({

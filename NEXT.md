@@ -10,8 +10,8 @@
 - **只读基线原卡（未入库，本地只读完好无损）**：`baseline/XenobladeWorld-v0.23.2 (2).png`
   - 大小：`17,407,133` 字节 ｜ SHA-256：`56B83A8B750FBF6493E8313722B01B07A03308D528F0C886B74D2D82EFF46D35`
 - **当前版本 `v0.23.3` 构建产物（`npm run build` 实测退出码 0，独立回读自检通过）**：
-  - `dist/XenobladeWorld-v0.23.3.json`：`5,935,325` 字节 ｜ SHA-256：`E6C8C9A32B9B6E77F77F3836702CBA5E58C4CEF8DED0122E0C319865F83B9D09`
-  - `dist/XenobladeWorld-v0.23.3.png`：`17,307,451` 字节 ｜ 30/30 PNG chunk CRC32 通过、`chara === ccv3 === dist JSON` ｜ SHA-256：`2B3F8EAC28BA0C3C5B00604587A9CB0DD3A172117313834FC9EE9994A2159A6A`
+  - `dist/XenobladeWorld-v0.23.3.json`：`5,935,973` 字节 ｜ SHA-256：`12B131C213777C43C6543843D152D7F07B95909E6A42D375AEFDC784DEA73722`
+  - `dist/XenobladeWorld-v0.23.3.png`：`17,309,179` 字节 ｜ 30/30 PNG chunk CRC32 通过、`chara === ccv3 === dist JSON` ｜ SHA-256：`730F7BB1FC3E079161B53DFE41BC1508DCD81CAB5FC530D5F83E25F6693191CD`
 - **仓库独立构建封面壳**：`src/card/cover.png`（已更换为焰持火夜景立绘，`833×1000` 24-bit RGB 无损 PNG，`1,479,880` 字节，28 chunks CRC32 全通过，SHA-256 `1567F5EA3AF8F18E2A19C72A6A2A2F96E5C992AC0783C3E810942D5C7865ACBE`，零 `chara`/`ccv3` 负载，已纳入仓库确保 `git clone` 后 `npm run build` 开箱可用）
 
 ## 本轮改动与交叉验证闭环摘要
@@ -33,6 +33,7 @@
    - 将 `tools/build.mjs` 默认暂存目录切换为系统临时目录并自动回收，避免构建时在工作区留下缓存目录。
 7. **全系列 122 位角色瞳色/发色/核心水晶全量排查与纠偏（46 文件）**：
    - 对照 Xeno Series Wiki 并实看 58 张角色官图/头像，统一修正光（XB2/伊拉/开局页/状态栏 4 处统一为金色双眸）、真（两作统一为清冷浅蓝眸）、灭（伊拉对齐冷灰眸）、迦具土（伊拉对齐紫晶瞳）、花（全形态紫发橙瞳）、麦佩尼（伊拉白发金黄瞳）、米诺奇（棕发高马尾/橄榄肤/右眼疤）、弁庆（冷蓝带红环锐眸）、米尔托（古拉猫耳/浅灰短发/翠绿眼）、奈费尔（与尤格同模深蓝黑短发）、菲奥伦/梅里亚/阿德尔/艾尔玛（开局页脚本对齐）、兰兹（雪白短发）、圣奈（侧马尾+暖棕眸）、N（失光深蓝眸）、A（及腰银白长发+纯粹蓝眸，去除捏造异瞳）、火光（祖母绿十字形圣杯核心+琥珀金眸）、娜艾尔（红蓝交织菱形核心+米灰外套短裤）、马修（明亮蓝眸）、修尔克 FR（及腰金色长发）、阿尔法（冷冽银蓝瞳）、范丹 XBX（金色竖刺发+下垂马蹄胡）、林 XBX（红蓝配色莫纳德发卡）。
+   - 替换 `02_xbw_console.js` 与 `04_xbw_phone.js` 中挂错人的 **马修（FR）** 与 **泰蕾娅（FC）** 立绘与头像为经实看与代理校验通过的官方原图（`XC3FR_Matthew.png`、`NSO_Matthew_Character_Icon.png`、`XC3FR_Matthew_crop.png`、`DE_Tyrea.png`、`DE_Tyrea_Portrait.png`），并同步对齐泰蕾娅详/略世界书的银紫白长发与暗紫黑风衣外貌描述。
    - 独立校验闭环：5/5 JS 脚本、12/12 EJS 模板、14/14 正则编译、30/30 PNG chunk CRC32、`chara === ccv3 === JSON`、全 122 组角色详/略档零瞳色矛盾、全仓与成品零残留扫描全部通过。
 
 ## 文档索引（`docs/`）

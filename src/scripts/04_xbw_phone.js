@@ -1639,8 +1639,8 @@
     'TORNA-CHAR-LORA-001': 'https://pic.91qubaobao.com/i/XhG3vR9UkUZ7.webp',
     'TORNA-CHAR-ADDAM-001': 'https://pic.91qubaobao.com/i/DTxDInB1JSLV.webp',
     'FC-CHAR-KINO-001': 'https://pic.91qubaobao.com/i/TBx7vIG0oJg2.webp',
-    'FC-CHAR-TYREA-001': 'https://pic.91qubaobao.com/i/u3us64XqfpOW.webp',
-    'FR-CHAR-MATTHEW-001': 'https://pic.91qubaobao.com/i/6yNHrzrWjI34.webp',
+    'FC-CHAR-TYREA-001': 'https://static.wikia.nocookie.net/xenoblade/images/c/c5/DE_Tyrea_Portrait.png/revision/latest?cb=20201025094341',
+    'FR-CHAR-MATTHEW-001': 'https://static.wikia.nocookie.net/xenoblade/images/0/06/NSO_Matthew_Character_Icon.png/revision/latest?cb=20250130032939',
     'FR-CHAR-NIKOL-001': 'https://pic.91qubaobao.com/i/nt9xmAXBVJri.webp',
   });
 
