@@ -255,7 +255,6 @@
       role: '双形态强袭',
       faction: '异域来客 · 时空旅人',
       defaultFormId: 'cartethyia',
-      safetyTier: 'adult',
       accent: '#8FC7E8',
       forms: Object.freeze([
         Object.freeze({
@@ -313,7 +312,6 @@
       faction: '异域来客 · 星炬学院',
       defaultFormId: 'aemeath',
       defaultOriginTime: '《春风祝颂你的旅途》结束后',
-      safetyTier: 'adult',
       accent: '#F48FB1',
       forms: Object.freeze([
         Object.freeze({
@@ -370,7 +368,6 @@
       role: '虚狩双形态剑姬',
       faction: '异域来客 · 云岿山',
       defaultFormId: 'yeshunguang',
-      safetyTier: 'adult',
       accent: '#C89B6E',
       forms: Object.freeze([
         Object.freeze({
@@ -427,7 +424,6 @@
       role: '玄墨宗师',
       faction: '异域来客 · 云岿山随便观',
       defaultFormId: 'yixuan',
-      safetyTier: 'adult',
       accent: '#EAB308',
       forms: Object.freeze([
         Object.freeze({
@@ -461,7 +457,6 @@
       role: '极冰斩击',
       faction: '异域来客 · 对空六课',
       defaultFormId: 'miyabi',
-      safetyTier: 'adult',
       accent: '#60A5FA',
       forms: Object.freeze([
         Object.freeze({
@@ -495,7 +490,6 @@
       role: '奥术魔导',
       faction: '异域来客 · 旅途魔法使',
       defaultFormId: 'frieren',
-      safetyTier: 'adult',
       accent: '#CBD5E1',
       forms: Object.freeze([
         Object.freeze({
@@ -529,7 +523,6 @@
       role: '高机动游侠',
       faction: '异域来客 · 西风骑士团',
       defaultFormId: 'amber',
-      safetyTier: 'adult',
       accent: '#F97316',
       forms: Object.freeze([
         Object.freeze({
@@ -563,7 +556,6 @@
       role: '近战圣人剑豪',
       faction: '异域来客 · 必要之恶教会',
       defaultFormId: 'kanzaki',
-      safetyTier: 'adult',
       accent: '#A78BFA',
       forms: Object.freeze([
         Object.freeze({
@@ -597,7 +589,6 @@
       role: '电磁强袭',
       faction: '异域来客 · 常盘台中学',
       defaultFormId: 'mikoto',
-      safetyTier: 'adult',
       accent: '#38BDF8',
       forms: Object.freeze([
         Object.freeze({
@@ -683,7 +674,7 @@
       voice: '平直礼貌的敬语与精准数据化措辞，偶尔对人类情感流露微妙的认真思考。',
       greeting: '同调程序确认完毕。我是 KOS-MOS。今后将由我负责排除御刃者前方的一切威胁，请下达指令。',
       avatar: 'https://pic.91qubaobao.com/i/vbc3kxLo0pBd.webp',
-      forumHandle: '观测终端_K', forumActive: true, safetyTier: 'adult',
+      forumHandle: '观测终端_K', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-TELOS-001', name: 'T-elos Re:', en: 'T-elos', gender: '女',
@@ -696,7 +687,7 @@
       voice: '挑衅傲气、直爽利落，战斗兴奋时会轻笑，对 KOS-MOS 抱有强烈竞争意识。',
       greeting: '哼，唤醒我的人就是你？希望你别太快倒下——让我看看你配不配挥动我的力量吧。',
       avatar: 'https://pic.91qubaobao.com/i/RW25Q6YPQtua.webp',
-      forumHandle: '赤红战刃_T', forumActive: true, safetyTier: 'adult',
+      forumHandle: '赤红战刃_T', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-ZENOBIA-001', name: '八重切', en: 'Zenobia', gender: '女',
@@ -709,7 +700,7 @@
       voice: '大笑爽朗、嗓门明亮，开口闭口都是“哪里有强敌让我打一场”。',
       greeting: '哈！终于能活动筋骨了！我叫八重切——别带我去打杂鱼，咱们直奔最凶的大家伙去！',
       avatar: 'https://pic.91qubaobao.com/i/VFm2uqlPG3lM.webp',
-      forumHandle: '珍稀种猎手八重切', forumActive: true, safetyTier: 'adult',
+      forumHandle: '珍稀种猎手八重切', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-ADENINE-001', name: '式', en: 'Adenine', gender: '女',
@@ -722,7 +713,7 @@
       voice: '条理清晰、温文尔雅，一旦聊到古代书卷语速会明显加快。',
       greeting: '初次见面，我叫式。你的旅途一定藏着不少未载入典籍的秘密吧？请务必让我同行记录。',
       avatar: 'https://pic.91qubaobao.com/i/U8OLVeZNTSgD.webp',
-      forumHandle: '失落文献考据', forumActive: true, safetyTier: 'adult',
+      forumHandle: '失落文献考据', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-AGATE-001', name: '玛瑙', en: 'Agate', gender: '女',
@@ -735,7 +726,7 @@
       voice: '干脆利落带点小暴躁，聊到稀有矿脉眼睛发光，见虫瞬间破功尖叫。',
       greeting: '我叫玛瑙！先说好，路上看到稀有矿石不准拦着我挖——至于虫子，离我十步远！',
       avatar: 'https://pic.91qubaobao.com/i/FJMnSWdOnzVb.webp',
-      forumHandle: '矿脉鉴赏家玛瑙', forumActive: true, safetyTier: 'adult',
+      forumHandle: '矿脉鉴赏家玛瑙', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-AZAMI-001', name: '蓟', en: 'Azami', gender: '女',
@@ -748,7 +739,7 @@
       voice: '轻柔缓慢、语调甜腻却藏着令人脊背发凉的认真（“无论你去哪，我都会一直看着你哦”）。',
       greeting: '终于见到你了，我的御刃者……我是蓟。从今往后，你的视线只能留给我一个人，好吗？',
       avatar: 'https://pic.91qubaobao.com/i/97WU0Rykrj86.webp',
-      forumHandle: '盯着你看的蓟', forumActive: true, safetyTier: 'adult',
+      forumHandle: '盯着你看的蓟', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-VALE-001', name: '鸣', en: 'Vale', gender: '女',
@@ -761,7 +752,7 @@
       voice: '慵懒优雅、带一点居高临下的戏谑，被夸赞手艺时会罕见别过脸。',
       greeting: '叫我鸣就好。敢唤醒暗夜之刃的胆量我认可了——不过，别指望我会乖乖听话哦。',
       avatar: 'https://pic.91qubaobao.com/i/AEta0fY5XGYq.webp',
-      forumHandle: '夜织丝线', forumActive: true, safetyTier: 'adult',
+      forumHandle: '夜织丝线', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-PERUN-001', name: '时叶', en: 'Perun', gender: '女',
@@ -774,7 +765,7 @@
       voice: '堂堂正正、庄重干脆，遇到不义之事立刻拔枪相助。',
       greeting: '在下时叶，冰之长枪只为公义而挥。御刃者，愿与你同行扫除世间不平！',
       avatar: 'https://pic.91qubaobao.com/i/P5aP2oQeicMa.webp',
-      forumHandle: '冰枪义侠时叶', forumActive: true, safetyTier: 'adult',
+      forumHandle: '冰枪义侠时叶', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-DAHLIA-001', name: '月', en: 'Dahlia', gender: '女',
@@ -787,7 +778,7 @@
       voice: '语调轻柔婉转带温暖笑意，像知心大姐姐一样慢条斯理开解他人。',
       greeting: '初次见面，我是月。路途漫长辛苦了，有烦恼的话随时可以跟我说说看哦。',
       avatar: 'https://pic.91qubaobao.com/i/B43BnujxmGYr.webp',
-      forumHandle: '雪兔茶话会', forumActive: true, safetyTier: 'adult',
+      forumHandle: '雪兔茶话会', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-NEWT-001', name: '纽兹', en: 'Newt', gender: '女',
@@ -800,7 +791,7 @@
       voice: '军人式爽朗干练，谈起武器口径与装甲厚度滔滔不绝。',
       greeting: '纽兹报到！防御阵线交给我和这双装甲臂就好——顺便一提，你对军用战舰有研究吗？',
       avatar: 'https://pic.91qubaobao.com/i/NfLVwn1KlJtQ.webp',
-      forumHandle: '重装兵工评论员', forumActive: true, safetyTier: 'adult',
+      forumHandle: '重装兵工评论员', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-NIM-001', name: '宇迦', en: 'Nim', gender: '女',
@@ -813,7 +804,7 @@
       voice: '明快轻快、爱用拟声词，和同伴聊天时总关心路边小生物。',
       greeting: '嘿嘿，你就是新御刃者吗？我是宇迦！森林和云海里的声音我都能听懂一点点哦！',
       avatar: 'https://pic.91qubaobao.com/i/RDGKdBFZFqp8.webp',
-      forumHandle: '狐灵语翻译官', forumActive: true, safetyTier: 'adult',
+      forumHandle: '狐灵语翻译官', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-KASANDRA-001', name: '重音', en: 'Kasandra', gender: '女',
@@ -826,7 +817,7 @@
       voice: '诚恳礼貌略带慌张，随后又元气满满给自己打气。',
       greeting: '那、那个，我是重音！我好像有点容易招来倒霉事，但我一定会拼尽全力保护你的！',
       avatar: 'https://pic.91qubaobao.com/i/E4mdh4P5Cxw5.webp',
-      forumHandle: '今天也没摔跤的重音', forumActive: true, safetyTier: 'adult',
+      forumHandle: '今天也没摔跤的重音', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-KORA-001', name: '石榴', en: 'Kora', gender: '女',
@@ -839,7 +830,7 @@
       voice: '语速超快、表情丰富，最爱追问恋爱绯闻和流行穿搭。',
       greeting: '呀吼！我叫石榴！以后不光战斗，队伍里的恋爱八卦和时尚顾问也全包在我身上吧！',
       avatar: 'https://pic.91qubaobao.com/i/9DiyoRN2VCvi.webp',
-      forumHandle: '阿尔斯特八卦女王', forumActive: true, safetyTier: 'adult',
+      forumHandle: '阿尔斯特八卦女王', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-FINCH-001', name: '伊吹', en: 'Finch', gender: '女',
@@ -852,7 +843,7 @@
       voice: '轻快跳脱、常在句尾反问“诶，刚才说到哪儿来着？”。',
       greeting: '你好呀！我叫……呃，伊吹！对，伊吹！虽然记性不太好，但挨打抗伤我超厉害的！',
       avatar: 'https://pic.91qubaobao.com/i/QJ3WRM30exuQ.webp',
-      forumHandle: '忘了叫啥的飞鸟', forumActive: true, safetyTier: 'adult',
+      forumHandle: '忘了叫啥的飞鸟', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-FLOREN-001', name: '萤', en: 'Floren', gender: '男',
@@ -865,7 +856,7 @@
       voice: '软糯俏皮带点小机灵，偶尔会笑嘻嘻强调“我可是男孩子哦”。',
       greeting: '你好呀，御刃者！我是萤——一路上要是遇到漂亮的花草和好心人，交给我来打交道准没错！',
       avatar: 'https://pic.91qubaobao.com/i/7K3cKRCAbLkC.webp',
-      forumHandle: '花语小信使', forumActive: true, safetyTier: 'adult',
+      forumHandle: '花语小信使', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-DAGAS-001', name: '宫比罗', en: 'Dagas', gender: '男',
@@ -878,7 +869,7 @@
       voice: '威严浮夸的王者腔（“本王”“尔等”），被揭穿没领地时会立刻转移话题。',
       greeting: '抬起头吧，能够唤醒本王宫比罗，乃尔今生最大的荣幸。好了，先去替本王寻找像样的王座！',
       avatar: 'https://pic.91qubaobao.com/i/E0l21MZh2tJE.webp',
-      forumHandle: '真王宫比罗驾到', forumActive: true, safetyTier: 'adult',
+      forumHandle: '真王宫比罗驾到', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-PERCEVAL-001', name: '婆娑罗', en: 'Perceval', gender: '男',
@@ -891,7 +882,7 @@
       voice: '低沉克制、用词古雅简短，极少废话。',
       greeting: '吾名婆娑罗。暗影之刃只为守护应护之人而出鞘。若你心怀正道，吾便为你斩开前路。',
       avatar: 'https://pic.91qubaobao.com/i/rDFDlw0X9KwI.webp',
-      forumHandle: '无名夜行刀', forumActive: false, safetyTier: 'adult',
+      forumHandle: '无名夜行刀', forumActive: false,
     }),
     Object.freeze({
       id: 'XB2-BLADE-GODFREY-001', name: '红莲', en: 'Godfrey', gender: '男',
@@ -904,7 +895,7 @@
       voice: '慷慨激昂、满嘴“正义的烈火”，永远第一个冲在队伍最前面。',
       greeting: '正义的灵魂正在燃烧！我乃红莲！御刃者，让我们用滚烫的信念击碎世间一切邪恶吧！',
       avatar: 'https://pic.91qubaobao.com/i/ieRD9eGiTc5y.webp',
-      forumHandle: '正义之焰红莲', forumActive: true, safetyTier: 'adult',
+      forumHandle: '正义之焰红莲', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-GORG-001', name: '雄黄', en: 'Gorg', gender: '男',
@@ -917,7 +908,7 @@
       voice: '低沉温和、认真考究，谈起奶油打发和水果酸甜度比谈战斗还投入。',
       greeting: '我叫雄黄。战斗和守卫交给我便是……对了，你平时喜欢偏甜还是微苦的点心？',
       avatar: 'https://pic.91qubaobao.com/i/VOw66vLalh19.webp',
-      forumHandle: '巨斧甜点铺', forumActive: true, safetyTier: 'adult',
+      forumHandle: '巨斧甜点铺', forumActive: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-BOREAS-001', name: '韦驮天', en: 'Boreas', gender: '男',
@@ -930,7 +921,7 @@
       voice: '洪亮欢快、三句话不离美食与仓库存粮。',
       greeting: '哈哈哈！我是韦驮天！走得快、吃得多、奶得稳——对了，咱们船上厨房在哪边？',
       avatar: 'https://pic.91qubaobao.com/i/OSeFWZ5qccpB.webp',
-      forumHandle: '云海吃货速递', forumActive: true, safetyTier: 'nonhuman',
+      forumHandle: '云海吃货速递', forumActive: true, nonHumanDesire: true,
     }),
     Object.freeze({
       id: 'XB2-BLADE-ELECTRA-001', name: '雷鼓', en: 'Electra', gender: '女',
@@ -943,7 +934,7 @@
       voice: '软萌元气、一紧张就结巴道歉（“哇啊又漏电了！对不起！”）。',
       greeting: '呜哇、终于出来啦！我叫雷鼓！我、我会努力控制好电流不电到大家的！',
       avatar: 'https://pic.91qubaobao.com/i/rwXU0IRZUghT.webp',
-      forumHandle: '', forumActive: false, safetyTier: 'adult',
+      forumHandle: '', forumActive: false,
     }),
     Object.freeze({
       id: 'XB2-BLADE-URSULA-001', name: '七冰', en: 'Ursula', gender: '女',
@@ -956,7 +947,7 @@
       voice: '轻声细语、礼貌怯生生，唱起歌来格外清澈动人。',
       greeting: '你、你好……我是七冰，旁边这是白熊先生。虽然我还很怕生，但请让我为你唱歌加油……',
       avatar: 'https://pic.91qubaobao.com/i/q2MYitzjd9R2.webp',
-      forumHandle: '', forumActive: false, safetyTier: 'adult',
+      forumHandle: '', forumActive: false,
     }),
   ]);
 
@@ -5083,7 +5074,6 @@
       faction: safeText(raw.faction).trim() || safeText(fallback?.faction || '异域来客').trim(),
       defaultFormId: safeText(raw.defaultFormId || fallback?.defaultFormId || forms[0].id).trim(),
       defaultOriginTime: safeText(raw.defaultOriginTime || fallback?.defaultOriginTime || '').trim(),
-      safetyTier: safeText(raw.safetyTier).trim() || safeText(fallback?.safetyTier || 'adult').trim(),
       accent: safeText(raw.accent || fallback?.accent || forms[0].accentColor || '#8FC7E8').trim(),
       forms,
     };
@@ -5375,7 +5365,6 @@
         currentFormName: activeForm?.name || guest.name,
         isGuest: true,
         isMultiForm: true,
-        safetyTier: guest.safetyTier || 'adult',
         statRec,
       };
     }
@@ -5397,7 +5386,7 @@
         weapon: b.weapon,
         greeting: b.greeting,
         isRareBlade: true,
-        safetyTier: b.safetyTier,
+        nonHumanDesire: b.nonHumanDesire === true,
       };
     }
     const contact = phoneState?.contacts?.[cleanId];
@@ -5695,7 +5684,7 @@
     const id = safeText(roleId).trim().toUpperCase();
     if (!id || id === '__PLAYER__') return { allowed: false, reason: '玩家本人' };
     if (FORUM_BLOCKED_CHARACTER_IDS.has(id)) {
-      return { allowed: false, reason: '受原作背景/立场/年龄限制，不参与日常论坛发评' };
+      return { allowed: false, reason: '受原作背景或立场设定限制，不参与日常论坛发评' };
     }
     const s = stat || getLiveStatData();
     const rec = s?.角色状态?.[roleId] || s?.角色状态?.[id] || null;
@@ -6499,7 +6488,6 @@
             persona: form?.persona || '',
             voice: form?.voice || '',
             greeting: form?.greeting || '',
-            safetyTier: picked.safetyTier || 'adult',
             pulledAt: nowLabel(),
             pityTriggered: hitPity,
             pityCountAfter: 0,
@@ -6558,7 +6546,7 @@
             persona: picked.knownInformation?.行为与气质 || picked.knownInfo?.行为与气质 || picked.identity || '循着旅途契机而来的原著同伴，严格保持本传性格与实力定位。',
             voice: '严格保持该角色原著性格、背景与惯用称呼，不做无端数值魔改。',
             greeting: `时空结缘「${picked.name}」已响应：可选择「作为旅途自然偶遇伏笔注入」或「先发来一封以太私信结识」。`,
-            safetyTier: picked.nonHumanDesire ? 'nonhuman' : 'adult',
+            nonHumanDesire: picked.nonHumanDesire === true,
             pulledAt: nowLabel(),
             pityTriggered: hitPity,
             pityCountAfter: 0,
@@ -6807,8 +6795,7 @@
     const sourceLabel = (isGuest ? '异域来客' : isBondToken ? '时空结缘' : '起源碎片同调') + '·' + route;
     // 临时联络说明由同步条目按实时状态给出，目标和态度不预写一次性的等候动作。
     let established = Boolean(phoneState.deployedBladeProfiles[cleanId] || stat?.角色状态?.[cleanId]);
-    const isMinor = false;
-    const isNonHuman = pull.safetyTier === 'nonhuman';
+    const isNonHuman = pull.nonHumanDesire === true;
     const safetyNote = isNonHuman ? '非人兽形同伴：受 /控制/兽形情欲启用 开关控制。' : '';
 
     // 1. Commit canonical MVU record into /角色状态/<id>, defaulting to 据点待命 (当前在场: false)
@@ -6875,7 +6862,7 @@
               身体资料: {
                 身高: guestForm?.height || '',
                 体重: '',
-                躯体特征: isMinor ? '胸围：不记录；腰围：不记录；臀围：不记录；罩杯：不适用' : (isNonHuman ? '非人兽形圆润体型' : (guestForm?.appearance || '')),
+                躯体特征: isNonHuman ? '非人兽形圆润体型' : (guestForm?.appearance || ''),
                 核心水晶: pull.coreCrystal || '',
               },
               外观与衣着: {
@@ -11881,16 +11868,6 @@
     updateFeedItems('moments', [...added, ...mState.items]);
     savePhoneState();
     return added;
-  }
-
-  const HARD_DESIRE_LOCKED_CHARACTER_IDS = new Set([]);
-
-  function isProtectedAge() {
-    return false;
-  }
-
-  function isProtectedPlayer() {
-    return false;
   }
 
   function isUnavailableRole(record) {
@@ -18166,14 +18143,13 @@
       const pairFormsTitle = isDualGuest
         ? `${guest.name || curForm.name}（双形态：${(mf?.forms || guest.forms).map(f => f.name).join(' ⇄ ')}）`
         : `${guest.name || curForm.name}（${curForm?.title || guest.role || '异域来客'}）`;
-      const minorNote = '';
       info.append(
         el('div', 'xbw-p-item-name', `${pairFormsTitle} · ${guest.rarity}`),
         el('div', 'xbw-p-muted', gSt.isOwned
-          ? `${isDualGuest ? `当前激活形态：${curForm.name}（${curForm.title}）` : `${curForm.name}（${curForm.title}）`} · ${meetingLabel(guestRec)} · ${curForm.power}${minorNote}`
+          ? `${isDualGuest ? `当前激活形态：${curForm.name}（${curForm.title}）` : `${curForm.name}（${curForm.title}）`} · ${meetingLabel(guestRec)} · ${curForm.power}`
           : (gSt.isDisabled
-            ? `本局未启用 · 在开场大厅恢复启用后可于限定池获取${minorNote}`
-            : `${isDualGuest ? '异域双形态限定 UP' : '异域来客限定 UP'} · 在限定池抽取「${guest.name}」即可解锁同行${minorNote}`)),
+            ? '本局未启用 · 在开场大厅恢复启用后可于限定池获取'
+            : `${isDualGuest ? '异域双形态限定 UP' : '异域来客限定 UP'} · 在限定池抽取「${guest.name}」即可解锁同行`)),
       );
       left.appendChild(info);
       row.appendChild(left);

@@ -1,13 +1,13 @@
 /**
  * XenobladeWorld 无损源码打包器（纯 Node.js ESM，零第三方依赖）。
- * 严格遵循 .sandbox/raw-decoded/src-contract.md 第 3/4/5 节契约：
  * - 读取 src/ 4 个 manifest 及全部外部引用文件（禁止路径逃逸出 src/）
  * - 校验重复 ID、缺失文件、字段冲突与 KeyOrder 完整性
  * - 严格按 KeyOrder 组装完整角色卡 JSON
- * - 先原子写入 .sandbox/staging/ 并回读校验 PNG CRC32 与 chara/ccv3 解码一致，再原子发布到 dist/
+ * - 先在系统临时目录原子暂存并回读校验 PNG CRC32 与 chara/ccv3 解码一致，校验通过后原子发布到 dist/ 并自动清理临时目录
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -21,7 +21,7 @@ export const DEFAULT_PATHS = {
   srcDir: path.join(ROOT_DIR, 'src'),
   coverPng: path.join(ROOT_DIR, 'src', 'card', 'cover.png'),
   baselinePng: path.join(ROOT_DIR, 'baseline', 'XenobladeWorld-v0.23.2 (2).png'),
-  stagingDir: path.join(ROOT_DIR, '.sandbox', 'staging'),
+  stagingDir: null,
   distDir: path.join(ROOT_DIR, 'dist'),
   jsonName: null,
   pngName: null,
@@ -455,55 +455,66 @@ export function buildCard(options = {}) {
   const shellPngBuffer = fs.readFileSync(shellPngPath);
   const pngBuffer = embedCardIntoPng(shellPngBuffer, jsonBuffer);
 
-  // 1) 原子写入暂存区 .sandbox/staging/
-  const stagingJsonPath = path.join(cfg.stagingDir, jsonName);
-  const stagingPngPath = path.join(cfg.stagingDir, pngName);
-  writeFileAtomic(stagingJsonPath, jsonBuffer);
-  writeFileAtomic(stagingPngPath, pngBuffer);
+  // 1) 原子写入临时暂存区（未显式指定 stagingDir 时使用系统临时目录，发布后自动清理，不在项目内留残渣）
+  const ownTempStaging = !cfg.stagingDir;
+  const effectiveStagingDir = ownTempStaging
+    ? fs.mkdtempSync(path.join(os.tmpdir(), 'xbw-build-'))
+    : cfg.stagingDir;
+  const stagingJsonPath = path.join(effectiveStagingDir, jsonName);
+  const stagingPngPath = path.join(effectiveStagingDir, pngName);
 
-  // 2) 回读校验暂存产物（PNG 全部 chunk CRC32 + chara/ccv3 解码与 JSON 字节一致）
-  const readBackJson = fs.readFileSync(stagingJsonPath);
-  if (!readBackJson.equals(jsonBuffer)) {
-    throw new Error('暂存区 JSON 回读字节不一致，中止发布到 dist/');
-  }
+  try {
+    writeFileAtomic(stagingJsonPath, jsonBuffer);
+    writeFileAtomic(stagingPngPath, pngBuffer);
 
-  const readBackPng = fs.readFileSync(stagingPngPath);
-  const { parsed, payloads } = decodeCardPayloads(readBackPng);
-  if (!payloads.chara || !payloads.ccv3) {
-    throw new Error('暂存区 PNG 回读缺少 chara 或 ccv3 chunk，中止发布到 dist/');
-  }
-  if (!payloads.chara.jsonBuffer.equals(jsonBuffer)) {
-    throw new Error('暂存区 PNG 回读 chara payload 与 JSON 字节不一致，中止发布到 dist/');
-  }
-  if (!payloads.ccv3.jsonBuffer.equals(jsonBuffer)) {
-    throw new Error('暂存区 PNG 回读 ccv3 payload 与 JSON 字节不一致，中止发布到 dist/');
-  }
+    // 2) 回读校验暂存产物（PNG 全部 chunk CRC32 + chara/ccv3 解码与 JSON 字节一致）
+    const readBackJson = fs.readFileSync(stagingJsonPath);
+    if (!readBackJson.equals(jsonBuffer)) {
+      throw new Error('暂存区 JSON 回读字节不一致，中止发布到 dist/');
+    }
 
-  // 3) 自检通过后，原子输出到 dist/
-  const distJsonPath = path.join(cfg.distDir, jsonName);
-  const distPngPath = path.join(cfg.distDir, pngName);
-  writeFileAtomic(distJsonPath, readBackJson);
-  writeFileAtomic(distPngPath, readBackPng);
+    const readBackPng = fs.readFileSync(stagingPngPath);
+    const { parsed, payloads } = decodeCardPayloads(readBackPng);
+    if (!payloads.chara || !payloads.ccv3) {
+      throw new Error('暂存区 PNG 回读缺少 chara 或 ccv3 chunk，中止发布到 dist/');
+    }
+    if (!payloads.chara.jsonBuffer.equals(jsonBuffer)) {
+      throw new Error('暂存区 PNG 回读 chara payload 与 JSON 字节不一致，中止发布到 dist/');
+    }
+    if (!payloads.ccv3.jsonBuffer.equals(jsonBuffer)) {
+      throw new Error('暂存区 PNG 回读 ccv3 payload 与 JSON 字节不一致，中止发布到 dist/');
+    }
 
-  return {
-    version: ver,
-    stats,
-    staging: {
-      jsonPath: stagingJsonPath,
-      pngPath: stagingPngPath,
-    },
-    dist: {
-      jsonName,
-      pngName,
-      jsonPath: distJsonPath,
-      pngPath: distPngPath,
-      jsonBytes: readBackJson.length,
-      jsonSha256: sha256Upper(readBackJson),
-      pngBytes: readBackPng.length,
-      pngSha256: sha256Upper(readBackPng),
-      pngChunkCount: parsed.chunks.length,
-    },
-  };
+    // 3) 自检通过后，原子输出到 dist/
+    const distJsonPath = path.join(cfg.distDir, jsonName);
+    const distPngPath = path.join(cfg.distDir, pngName);
+    writeFileAtomic(distJsonPath, readBackJson);
+    writeFileAtomic(distPngPath, readBackPng);
+
+    return {
+      version: ver,
+      stats,
+      staging: {
+        jsonPath: stagingJsonPath,
+        pngPath: stagingPngPath,
+      },
+      dist: {
+        jsonName,
+        pngName,
+        jsonPath: distJsonPath,
+        pngPath: distPngPath,
+        jsonBytes: readBackJson.length,
+        jsonSha256: sha256Upper(readBackJson),
+        pngBytes: readBackPng.length,
+        pngSha256: sha256Upper(readBackPng),
+        pngChunkCount: parsed.chunks.length,
+      },
+    };
+  } finally {
+    if (ownTempStaging) {
+      fs.rmSync(effectiveStagingDir, { recursive: true, force: true });
+    }
+  }
 }
 
 const isCliEntry = process.argv[1] && path.resolve(process.argv[1]) === __filename;

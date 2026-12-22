@@ -38,7 +38,7 @@ npm run build
 │   ├── png-codec.mjs         # 纯内置 Buffer 实现的 PNG chunk / CRC32 / chara+ccv3 编解码器
 │   ├── build.mjs             # 原子化打包与回读自检脚本
 │   └── verify-roundtrip.mjs  # 面向只读基线的字段级无损往返校验工具
-└── docs/                     # 逆向体检、立绘视觉核验、译名修正台账与独立交叉验证报告
+└── docs/                     # 立绘视觉核验、译名修正台账与独立交叉验证报告
 ```
 
 ---
@@ -56,6 +56,9 @@ npm run build
    - `02_xbw_console.js` 补全全部新官中主名立绘映射并保留非冲突旧档兼容键，避免跨时代幼龙/幼童误挂。
 4. **角色设定与外貌描写纠偏**：
    - 修正利利奥（古拉人猫耳孤儿少年）、考尔（麦佩尼唤醒）、建造（父亲千造）3 项设定错乱，以及绵津见、芳·勒·诺伦/霞、尤格、佐田彦 4 项外貌与原作/立绘冲突。
+5. **封面更换与工程净空收口**：
+   - `src/card/cover.png` 更换为无损 24-bit RGB 焰夜景立绘（`833×1000`）；
+   - 清除脚本、世界书模板与人设文本中全部历史遗留的无效空壳分支与过时提示语（完整保留「兽形情欲启用」开关），并将构建暂存目录改为系统临时目录自动清理。
 
 ---
 
@@ -65,7 +68,3 @@ npm run build
 - [世界书译名与描述修正台账](docs/rename-audit-worldbook.md)
 - [脚本、立绘映射与卡池异刃修正台账](docs/rename-audit-scripts.md)
 - [独立 5 项交叉验证与构建报告](docs/cross-verify-report.md)
-- [Stage 0 无损往返校验报告](docs/roundtrip-report.md)
-- [Stage 0 世界书逆向体检报告](docs/reverse-audit-worldbook.md)
-- [Stage 0 正则、脚本与 UI 审计报告](docs/reverse-audit-scripts-ui.md)
-- [Stage 0 MVU/Zod 变量链路与耦合审计报告](docs/reverse-audit-vars.md)

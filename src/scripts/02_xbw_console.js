@@ -181,8 +181,6 @@
       fullName: '卡提希娅 / 芙露德莉斯',
       originWork: '异域来客 · 风潮双形态',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', '双形态', 'SSR']),
       defaultFormId: 'cartethyia',
       goal: '在异度世界中寻找归途与风潮平衡之道',
@@ -265,8 +263,6 @@
       fullName: '爱弥斯 / 爱弥斯·隧者兵装',
       originWork: '异域来客 · 星辉兵装双形态',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', '双形态', 'SSR']),
       defaultFormId: 'aemeath',
       defaultOriginTime: '《春风祝颂你的旅途》结束后',
@@ -351,8 +347,6 @@
       fullName: '叶瞬光 / 叶瞬光·明心境',
       originWork: '异域来客 · 青溟双形态',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', '双形态', 'SSR']),
       defaultFormId: 'yeshunguang',
       goal: '守住手心记忆的温度，护持身边同行之人',
@@ -435,8 +429,6 @@
       fullName: '仪玄',
       originWork: '异域来客 · 云岿山门主',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'yixuan',
       goal: '以玄墨卦理观照异界因果，顺心安住随便观',
@@ -488,8 +480,6 @@
       fullName: '星见雅',
       originWork: '异域来客 · 对空六课课长',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'miyabi',
       goal: '持守“除恶务尽”之誓，以无尾之刃护佑秩序',
@@ -541,8 +531,6 @@
       fullName: '芙莉莲',
       originWork: '异域来客 · 千年大魔法使',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'frieren',
       goal: '去了解人们的心意，并收集异界古怪而温柔的魔法',
@@ -594,8 +582,6 @@
       fullName: '安柏',
       originWork: '异域来客 · 西风侦察骑士',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'amber',
       goal: '乘着风与火焰为远方旅人照亮安全前路',
@@ -647,8 +633,6 @@
       fullName: '神裂火织',
       originWork: '异域来客 · 必要之恶圣人',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'kanzaki',
       goal: '贯彻“救赎世人”之祈愿，斩断降临身边的不公厄运',
@@ -699,8 +683,6 @@
       fullName: '御坂美琴',
       originWork: '异域来客 · 学园都市超电磁炮',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'mikoto',
       goal: '在未知异世界凭超电磁炮护住同伴，查明时空异动',
@@ -1733,16 +1715,6 @@
     ]),
   });
 
-  const HARD_DESIRE_LOCKED_CHARACTER_IDS = new Set([]);
-
-  function isProtectedAge() {
-    return false;
-  }
-
-  function isProtectedPlayer() {
-    return false;
-  }
-
   function isUnavailableRole(record) {
     if (!record || typeof record !== 'object' || Array.isArray(record)) return true;
     const unavailable = /死亡|已死|已故|阵亡|消亡|消逝|沉睡|昏迷|封印|囚禁|附身控制|失联|失踪|下落不明/;
@@ -1796,13 +1768,13 @@
     return state?.控制?.兽形情欲启用 === true;
   }
 
-  function isHardDesireLockedCharacter(id, record = null, profile = null) {
+  function isPlayerRecordId(id, profile = null) {
     const key = safeText(id || profile?.id).trim().toUpperCase();
     return key === PLAYER_CHARACTER_ID.toUpperCase();
   }
 
   function isNonHumanDesireCharacter(id, record = null, profile = null) {
-    if (isHardDesireLockedCharacter(id, record, profile)) return false;
+    if (isPlayerRecordId(id, profile)) return false;
     const key = safeText(id || profile?.id).trim().toUpperCase();
     if (NON_HUMAN_DESIRE_CHARACTER_IDS.has(key)) return true;
     if (profile?.nonHumanDesire === true) return true;
@@ -1810,8 +1782,8 @@
     return /诺彭|巨神兽|兽型|兽形|人造刃/.test(tagText);
   }
 
-  function isDesireLockedForCharacter(id, record = null, profile = null, allowNonHuman = false, state = null) {
-    return isProtectedPlayer(state) || isHardDesireLockedCharacter(id, record, profile)
+  function isDesireLockedForCharacter(id, record = null, profile = null, allowNonHuman = false) {
+    return isPlayerRecordId(id, profile)
       || (!allowNonHuman && isNonHumanDesireCharacter(id, record, profile));
   }
 
@@ -2183,7 +2155,6 @@
     }
     if (!guestEntry || !form) return null;
     const upperId = safeText(guestEntry.id).trim().toUpperCase();
-    const hardDesireLocked = false;
     const aliasSet = new Set([
       guestEntry.id,
       guestEntry.roleId,
@@ -2200,7 +2171,6 @@
       isGuest: true,
       aliases: [...aliasSet],
       gender: form.gender || '女',
-      hardDesireLocked,
       nonHumanDesire: false,
       title: form.title || '异域来客',
       roles: [...(form.roles || ['异域来客'])],
@@ -10989,7 +10959,7 @@
         const trust = normalizeTrust(source.信任度);
         const trustStage = trustStageFor(trust);
         const allowNonHumanDesire = isNonHumanDesireEnabled(state);
-        const isNonHumanDesireTarget = !isProtectedPlayer(state) && isNonHumanDesireCharacter(id, source, effectiveProfile);
+        const isNonHumanDesireTarget = isNonHumanDesireCharacter(id, source, effectiveProfile);
         const desireLocked = isDesireLockedForCharacter(id, source, effectiveProfile, allowNonHumanDesire, state);
         const desire = desireLocked ? 0 : normalizeDesire(source.情欲度);
         const desireStage = desireLocked ? '不适用' : desireStageFor(desire).name;
@@ -14883,11 +14853,9 @@
         || hasAffinitySignal
         || (isAlrestWork && hasBladeIdentity),
       );
-      const ageField = worldbookField(source, '年龄');
       const bodyRawField = worldbookField(source, '三维与罩杯') || worldbookField(source, '躯体特征');
       const upperId = safeText(id).trim().toUpperCase();
-      const hardDesireLocked = false;
-      const nonHumanDesire = !hardDesireLocked && (
+      const nonHumanDesire = (
         NON_HUMAN_DESIRE_CHARACTER_IDS.has(upperId)
         || /诺彭|巨神兽|兽型|兽形|人造刃/.test(`${raceIdentity} ${bodyRawField}`)
       );
@@ -14903,7 +14871,6 @@
         isGuest: isGuestProfile,
         aliases: [...new Set([id, name, ...aliases].map(value => safeText(value).trim()).filter(Boolean))],
         gender: worldbookField(source, '性别'),
-        hardDesireLocked,
         nonHumanDesire,
         title: groupName || '人物',
         roles: groupName ? [groupName] : [],

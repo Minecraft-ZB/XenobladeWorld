@@ -47,8 +47,6 @@
       fullName: '卡提希娅 / 芙露德莉斯',
       originWork: '异域来客 · 风潮双形态',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', '双形态', 'SSR']),
       defaultFormId: 'cartethyia',
       summary: '来自黎那汐塔的流浪骑士。她愿意为陌生人停下脚步，走哪条路由她自己选。',
@@ -134,8 +132,6 @@
       fullName: '爱弥斯 / 爱弥斯·隧者兵装',
       originWork: '异域来客 · 星辉兵装双形态',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', '双形态', 'SSR']),
       defaultFormId: 'aemeath',
       defaultOriginTime: '《春风祝颂你的旅途》结束后',
@@ -223,8 +219,6 @@
       fullName: '叶瞬光 / 叶瞬光·明心境',
       originWork: '异域来客 · 青溟双形态',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', '双形态', 'SSR']),
       defaultFormId: 'yeshunguang',
       summary: '云岿山的师姐，青溟剑的传人。她知道每次拔剑可能失去一段记忆。',
@@ -310,8 +304,6 @@
       fullName: '仪玄',
       originWork: '异域来客 · 云岿山门主',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'yixuan',
       summary: '云岿山当代门主、随便观观主。银发金绿竖瞳，表面嗜睡爱开无伤大雅的卦象玩笑，实则为术法与玄墨皆臻巅峰的宗师级靠山。',
@@ -364,8 +356,6 @@
       fullName: '星见雅',
       originWork: '异域来客 · 对空六课课长',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'miyabi',
       summary: '史上最年轻的虚狩、对空六课课长。黑发狐耳冷面剑豪，将日常小事皆视作严苛修行，独独在蜜瓜与身侧人面前显露一本正经的反差萌。',
@@ -418,8 +408,6 @@
       fullName: '芙莉莲',
       originWork: '异域来客 · 千年大魔法使',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'frieren',
       summary: '曾讨伐魔王的千年精灵大魔法使。嗜睡赖床且对宝箱怪毫无抵抗力，却在漫长时光中把与旅伴并肩的瞬间细细收藏。',
@@ -473,8 +461,6 @@
       fullName: '安柏',
       originWork: '异域来客 · 西风侦察骑士',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'amber',
       summary: '蒙德城西风骑士团唯一现役侦察骑士兼飞行冠军。红兔耳蝴蝶结永远昂扬，带着「兔兔伯爵」和满腔热忱陪你翻过每道险坡。',
@@ -527,8 +513,6 @@
       fullName: '神裂火织',
       originWork: '异域来客 · 必要之恶圣人',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'kanzaki',
       summary: '英国清教「必要之恶教会」顶尖「圣人」、天草式十字凄教前女教皇。高马尾长腿背负超长令刀「七天七刀」，极度强大却因不会摆弄电子设备而屡屡手忙脚乱。',
@@ -580,8 +564,6 @@
       fullName: '御坂美琴',
       originWork: '异域来客 · 学园都市超电磁炮',
       rarity: 'SSR',
-      safetyTier: 'adult',
-      hardDesireLocked: false,
       tags: Object.freeze(['异域来客', 'SSR']),
       defaultFormId: 'mikoto',
       summary: '学园都市仅七位 Level 5 中位列第三的「超电磁炮」。常盘台制服配安全裤与花朵发卡，直率要强又喜欢呱太周边。',
@@ -3795,7 +3777,6 @@
       };
       showSpecs(pf);
       titleRow.append(nameStrong, titleTag, formNoteTag, heightTag, powerTag);
-      const isMinorLocked = false;
       const metaP = uiEl(
         'p',
         'xbw-guest-meta',
@@ -3856,11 +3837,10 @@
       const dualFormHint = secondaryForms.length
         ? `局内可随时于状态栏或小手机切换形态（${secondaryForms.map(f => f.displayName).join('/')}），好感、信任与记忆完全互通。`
         : '可在下方自设初始好感、信任、关系标签与初遇背景。';
-      const minorTipSuffix = '';
       const starterTip = uiEl(
         'p',
         'xbw-guest-starter-tip',
-        `开局以「${pf.displayName}」姿态同行；${dualFormHint}${minorTipSuffix}`,
+        `开局以「${pf.displayName}」姿态同行；${dualFormHint}`,
       );
 
       const starterGrid = uiEl('div', 'xbw-guest-starter-grid');
@@ -5011,7 +4991,6 @@
       const trStage = trustStageFor(trust);
       const relLabel = safeText(sel.relation).trim() || '异界初遇的同行旅伴';
       const meetReasonText = safeText(sel.meetReason).trim() || DEFAULT_GUEST_MEETING;
-      const isMinorLocked = false;
       starterGuestEntries[guestId] = {
         ...starterFields(lookup?.(guestId)),
         显示名: formObj.displayName,
@@ -5024,8 +5003,8 @@
         _关系阶段: affStage.name,
         信任度: trust,
         _信任阶段: trStage.name,
-        情欲度: isMinorLocked ? 0 : (entry.starterDefaults?.desire ?? 0),
-        _情欲阶段: isMinorLocked ? '不适用' : '平静克制',
+        情欲度: entry.starterDefaults?.desire ?? 0,
+        _情欲阶段: '平静克制',
         当前态度: affStage.attitude,
         生死状态: '存活',
         所在地点: opening.location || '',

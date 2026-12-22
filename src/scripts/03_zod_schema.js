@@ -124,16 +124,6 @@ const DESIRE_STAGES = Object.freeze([
   Object.freeze({ min: 100, max: 100, name: '高潮爆发' }),
 ]);
 
-const HARD_DESIRE_LOCKED_CHARACTER_IDS = new Set([]);
-
-function isProtectedAge() {
-  return false;
-}
-
-function isProtectedPlayer() {
-  return false;
-}
-
 function isUnavailableRole(record) {
   if (!record || typeof record !== 'object' || Array.isArray(record)) return true;
   const unavailable = /死亡|已死|已故|阵亡|消亡|消逝|沉睡|昏迷|封印|囚禁|附身控制|失联|失踪|下落不明/;
@@ -183,8 +173,6 @@ const desireStageFor = value => {
   return DESIRE_STAGES.find(stage => score >= stage.min && score <= stage.max) ?? DESIRE_STAGES[0];
 };
 
-const isHardDesireLockedEntry = () => false;
-
 const isNonHumanDesireEntry = (id, entry) => {
   const key = String(id ?? '').trim().toUpperCase();
   if (NON_HUMAN_DESIRE_CHARACTER_IDS.has(key)) return true;
@@ -193,8 +181,7 @@ const isNonHumanDesireEntry = (id, entry) => {
 };
 
 const isDesireLockedEntry = (id, entry, allowNonHuman = false) => (
-  isHardDesireLockedEntry(id, entry)
-  || (!allowNonHuman && isNonHumanDesireEntry(id, entry))
+  !allowNonHuman && isNonHumanDesireEntry(id, entry)
 );
 
 const normalizePlayerAttitude = (value, fallback = '') => {
@@ -572,7 +559,6 @@ const finalizeState = state => {
     delete roles.__player__;
     const allowNonHumanDesire = state?.控制?.兽形情欲启用 === true;
     const pendingEvents = state?.剧情状态?.待处理事件;
-    const protectedPlayer = isProtectedPlayer(state);
     const canParticipate = rec => !isUnavailableRole(rec) && rec.当前在场 === true && !rec.即时状态?.据点待命;
     Object.entries(roles).forEach(([id, record]) => {
       if (!record || typeof record !== 'object' || Array.isArray(record)) return;
@@ -581,7 +567,7 @@ const finalizeState = state => {
       if (canParticipate(record) && ['旅途伏笔','远端初联','据点待命'].includes(history?.接触进展)) {
         history.接触进展 = '已会合';
       }
-      if (protectedPlayer || isDesireLockedEntry(id, record, allowNonHumanDesire)) {
+      if (isDesireLockedEntry(id, record, allowNonHumanDesire)) {
         record.情欲度 = 0;
         record._情欲阶段 = '不适用';
         if (record.即时状态 && typeof record.即时状态 === 'object' && record.即时状态.性爱进行中 === true) {
@@ -597,7 +583,7 @@ const finalizeState = state => {
         if (key.startsWith('高潮事件::')) {
           const targetId = key.slice('高潮事件::'.length);
           const target = roles[targetId];
-          if (!targetId || !canParticipate(target) || protectedPlayer || isDesireLockedEntry(targetId, target, allowNonHumanDesire)) {
+          if (!targetId || !canParticipate(target) || isDesireLockedEntry(targetId, target, allowNonHumanDesire)) {
             delete pendingEvents[key];
           }
           return;
@@ -614,7 +600,7 @@ const finalizeState = state => {
             || !target
             || typeof target !== 'object'
             || !canParticipate(target)
-            || (eventKey.startsWith('des_') && (protectedPlayer || isDesireLockedEntry(targetId, target, allowNonHumanDesire)))
+            || (eventKey.startsWith('des_') && isDesireLockedEntry(targetId, target, allowNonHumanDesire))
           ) {
             delete pendingEvents[key];
           }
